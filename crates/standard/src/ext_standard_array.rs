@@ -24516,20 +24516,20 @@ pub unsafe fn zif_array_combine(
     }
 }
 pub const PHP_EXTR_OVERWRITE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const PHP_EXTR_SKIP: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const PHP_EXTR_PREFIX_SAME: zend_long = 2 as zend_long;
-pub const PHP_EXTR_PREFIX_ALL: zend_long = 3 as zend_long;
-pub const PHP_EXTR_PREFIX_INVALID: zend_long = 4 as zend_long;
-pub const PHP_EXTR_PREFIX_IF_EXISTS: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-pub const PHP_EXTR_IF_EXISTS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
+
+
+
+
+
+
 pub const PHP_EXTR_REFS: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
 pub const PHP_SORT_REGULAR: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const PHP_SORT_NUMERIC: zend_long = 1 as zend_long;
+
 pub const PHP_SORT_STRING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_SORT_DESC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const PHP_SORT_ASC: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-pub const PHP_SORT_LOCALE_STRING: zend_long = 5 as zend_long;
-pub const PHP_SORT_NATURAL: zend_long = 6 as zend_long;
+
+
 pub const PHP_SORT_FLAG_CASE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const PHP_COUNT_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_COUNT_RECURSIVE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

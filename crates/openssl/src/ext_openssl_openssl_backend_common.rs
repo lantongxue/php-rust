@@ -1012,7 +1012,7 @@ fn php_openssl_pkey_from_obj(
 pub const V_ASN1_UTF8STRING: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const V_ASN1_UTCTIME: ::core::ffi::c_int = 23 as ::core::ffi::c_int;
 pub const V_ASN1_GENERALIZEDTIME: ::core::ffi::c_int = 24 as ::core::ffi::c_int;
-pub const MBSTRING_FLAG: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
+
 pub const MBSTRING_UTF8: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 #[inline]
 fn ossl_check_X509_type(mut ptr: *mut X509) -> *mut X509 {

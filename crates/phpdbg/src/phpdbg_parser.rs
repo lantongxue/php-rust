@@ -340,32 +340,32 @@ pub type yy_state_t = yytype_int8;
 pub type yytype_int8 = ::core::ffi::c_schar;
 pub type PHPDBG_STYPE = phpdbg_param_t;
 pub type yysymbol_kind_t = ::core::ffi::c_int;
-pub const YYSYMBOL_full_expression: yysymbol_kind_t = 29;
-pub const YYSYMBOL_req_id: yysymbol_kind_t = 28;
+
+
 pub const YYSYMBOL_parameter: yysymbol_kind_t = 27;
-pub const YYSYMBOL_parameters: yysymbol_kind_t = 26;
-pub const YYSYMBOL_command: yysymbol_kind_t = 25;
-pub const YYSYMBOL_input: yysymbol_kind_t = 24;
+
+
+
 pub const YYSYMBOL_YYACCEPT: yysymbol_kind_t = 23;
-pub const YYSYMBOL_T_REQ_ID: yysymbol_kind_t = 22;
-pub const YYSYMBOL_T_UNEXPECTED: yysymbol_kind_t = 21;
-pub const YYSYMBOL_T_INPUT: yysymbol_kind_t = 20;
-pub const YYSYMBOL_T_ID: yysymbol_kind_t = 19;
-pub const YYSYMBOL_T_OPCODE: yysymbol_kind_t = 18;
-pub const YYSYMBOL_T_ADDR: yysymbol_kind_t = 17;
-pub const YYSYMBOL_T_LITERAL: yysymbol_kind_t = 16;
-pub const YYSYMBOL_T_DIGITS: yysymbol_kind_t = 15;
-pub const YYSYMBOL_T_PROTO: yysymbol_kind_t = 14;
-pub const YYSYMBOL_T_SEPARATOR: yysymbol_kind_t = 13;
-pub const YYSYMBOL_T_POUND: yysymbol_kind_t = 12;
-pub const YYSYMBOL_T_DCOLON: yysymbol_kind_t = 11;
-pub const YYSYMBOL_T_COLON: yysymbol_kind_t = 10;
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_T_STRING: yysymbol_kind_t = 9;
-pub const YYSYMBOL_T_FALSY: yysymbol_kind_t = 8;
-pub const YYSYMBOL_T_TRUTHY: yysymbol_kind_t = 7;
+
+
 pub const YYSYMBOL_T_IF: yysymbol_kind_t = 6;
-pub const YYSYMBOL_T_SHELL: yysymbol_kind_t = 5;
-pub const YYSYMBOL_T_RUN: yysymbol_kind_t = 4;
+
+
 pub const YYSYMBOL_T_EVAL: yysymbol_kind_t = 3;
 pub const YYSYMBOL_YYUNDEF: yysymbol_kind_t = 2;
 pub const YYSYMBOL_YYerror: yysymbol_kind_t = 1;

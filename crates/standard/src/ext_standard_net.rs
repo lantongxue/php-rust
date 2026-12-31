@@ -190,20 +190,20 @@ pub type sockaddr_in = php_zend_layout::SockaddrIn<sa_family_t, in_port_t, in_ad
 pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
 pub type in_addr_t = uint32_t;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
-pub const IFF_DYNAMIC: C2RustUnnamed_16 = 32768;
-pub const IFF_AUTOMEDIA: C2RustUnnamed_16 = 16384;
-pub const IFF_PORTSEL: C2RustUnnamed_16 = 8192;
-pub const IFF_MULTICAST: C2RustUnnamed_16 = 4096;
-pub const IFF_SLAVE: C2RustUnnamed_16 = 2048;
-pub const IFF_MASTER: C2RustUnnamed_16 = 1024;
-pub const IFF_ALLMULTI: C2RustUnnamed_16 = 512;
-pub const IFF_PROMISC: C2RustUnnamed_16 = 256;
-pub const IFF_NOARP: C2RustUnnamed_16 = 128;
-pub const IFF_RUNNING: C2RustUnnamed_16 = 64;
-pub const IFF_NOTRAILERS: C2RustUnnamed_16 = 32;
+
+
+
+
+
+
+
+
+
+
+
 pub const IFF_POINTOPOINT: C2RustUnnamed_16 = 16;
-pub const IFF_LOOPBACK: C2RustUnnamed_16 = 8;
-pub const IFF_DEBUG: C2RustUnnamed_16 = 4;
+
+
 pub const IFF_BROADCAST: C2RustUnnamed_16 = 2;
 pub const IFF_UP: C2RustUnnamed_16 = 1;
 #[derive(Copy, Clone)]

@@ -279,52 +279,52 @@ pub struct _php_password_algo {
     pub get_info: php_zend_layout::OptRustFn2<*mut zval, *const zend_string, ::core::ffi::c_int>,
     pub valid: php_zend_layout::OptRustFn1<*const zend_string, bool>,
 }
-pub type argon2_type = Argon2_type;
-pub type Argon2_type = ::core::ffi::c_uint;
-pub const Argon2_id: Argon2_type = 2;
-pub const Argon2_i: Argon2_type = 1;
-pub const Argon2_d: Argon2_type = 0;
-pub const ARGON2_OK: Argon2_ErrorCodes = 0;
-pub const ARGON2_VERSION_NUMBER: Argon2_version = 19;
-pub type Argon2_ErrorCodes = ::core::ffi::c_int;
-pub const ARGON2_VERIFY_MISMATCH: Argon2_ErrorCodes = -35;
-pub const ARGON2_DECODING_LENGTH_FAIL: Argon2_ErrorCodes = -34;
-pub const ARGON2_THREAD_FAIL: Argon2_ErrorCodes = -33;
-pub const ARGON2_DECODING_FAIL: Argon2_ErrorCodes = -32;
-pub const ARGON2_ENCODING_FAIL: Argon2_ErrorCodes = -31;
-pub const ARGON2_MISSING_ARGS: Argon2_ErrorCodes = -30;
-pub const ARGON2_THREADS_TOO_MANY: Argon2_ErrorCodes = -29;
-pub const ARGON2_THREADS_TOO_FEW: Argon2_ErrorCodes = -28;
-pub const ARGON2_OUT_PTR_MISMATCH: Argon2_ErrorCodes = -27;
-pub const ARGON2_INCORRECT_TYPE: Argon2_ErrorCodes = -26;
-pub const ARGON2_INCORRECT_PARAMETER: Argon2_ErrorCodes = -25;
-pub const ARGON2_ALLOCATE_MEMORY_CBK_NULL: Argon2_ErrorCodes = -24;
-pub const ARGON2_FREE_MEMORY_CBK_NULL: Argon2_ErrorCodes = -23;
-pub const ARGON2_MEMORY_ALLOCATION_ERROR: Argon2_ErrorCodes = -22;
-pub const ARGON2_AD_PTR_MISMATCH: Argon2_ErrorCodes = -21;
-pub const ARGON2_SECRET_PTR_MISMATCH: Argon2_ErrorCodes = -20;
-pub const ARGON2_SALT_PTR_MISMATCH: Argon2_ErrorCodes = -19;
-pub const ARGON2_PWD_PTR_MISMATCH: Argon2_ErrorCodes = -18;
-pub const ARGON2_LANES_TOO_MANY: Argon2_ErrorCodes = -17;
-pub const ARGON2_LANES_TOO_FEW: Argon2_ErrorCodes = -16;
-pub const ARGON2_MEMORY_TOO_MUCH: Argon2_ErrorCodes = -15;
-pub const ARGON2_MEMORY_TOO_LITTLE: Argon2_ErrorCodes = -14;
-pub const ARGON2_TIME_TOO_LARGE: Argon2_ErrorCodes = -13;
-pub const ARGON2_TIME_TOO_SMALL: Argon2_ErrorCodes = -12;
-pub const ARGON2_SECRET_TOO_LONG: Argon2_ErrorCodes = -11;
-pub const ARGON2_SECRET_TOO_SHORT: Argon2_ErrorCodes = -10;
-pub const ARGON2_AD_TOO_LONG: Argon2_ErrorCodes = -9;
-pub const ARGON2_AD_TOO_SHORT: Argon2_ErrorCodes = -8;
-pub const ARGON2_SALT_TOO_LONG: Argon2_ErrorCodes = -7;
-pub const ARGON2_SALT_TOO_SHORT: Argon2_ErrorCodes = -6;
-pub const ARGON2_PWD_TOO_LONG: Argon2_ErrorCodes = -5;
-pub const ARGON2_PWD_TOO_SHORT: Argon2_ErrorCodes = -4;
-pub const ARGON2_OUTPUT_TOO_LONG: Argon2_ErrorCodes = -3;
-pub const ARGON2_OUTPUT_TOO_SHORT: Argon2_ErrorCodes = -2;
-pub const ARGON2_OUTPUT_PTR_NULL: Argon2_ErrorCodes = -1;
-pub type Argon2_version = ::core::ffi::c_uint;
-pub const ARGON2_VERSION_13: Argon2_version = 19;
-pub const ARGON2_VERSION_10: Argon2_version = 16;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

@@ -2492,7 +2492,7 @@ pub const HELPC_CE_NAME_OFFSET: usize = 8;
 // offsetof(zend_reference, val) / sizeof(zend_reference)
 // (measured).
 pub const HELPC_REF_VAL_OFFSET: usize = 8;
-pub const HELPC_SIZEOF_ZEND_REFERENCE: usize = 32;
+
 // GC_FLAGS_MASK (zend_types.h:782).
 pub const HELPC_GC_FLAGS_MASK: u32 = 0x0000_03f0;
 // GC_STRING (zend_types.h): IS_STRING |
@@ -5391,7 +5391,7 @@ pub const HELP603B_HT_N_TABLE_MASK_OFFSET: usize = 12;
 pub const HELP603B_HT_N_ITERATORS_COUNT_OFFSET: usize = HASH_TABLE_U_FLAGS_OFFSET + 2;
 // sizeof(HashTable) (measured), the FREE_HASHTABLE
 // efree_size size.
-pub const HELP603B_SIZEOF_HASH_TABLE: usize = 56;
+
 
 /// `HashTableIterator` view (zend_types.h:583-587):
 /// ht@0, pos@8, next_copy@12, sizeof 16 (measured).

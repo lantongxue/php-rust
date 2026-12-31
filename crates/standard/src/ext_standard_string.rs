@@ -2700,7 +2700,7 @@ pub unsafe fn php_explode_negative_limit(
         zend_hash_next_index_insert_new((*return_value).value.arr as *mut HashTable, &raw mut tmp);
     }
 }
-pub const EXPLODE_ALLOC_STEP: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
+
 pub unsafe fn zif_explode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10874,8 +10874,8 @@ pub unsafe fn php_stripslashes(str: *mut zend_string) {
         (*str).len = written;
     }
 }
-pub const _HEB_BLOCK_TYPE_ENG: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const _HEB_BLOCK_TYPE_HEB: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
+
+
 unsafe fn php_str_replace_in_subject(
     mut search_str: *mut zend_string,
     mut search_ht: *mut HashTable,
@@ -12751,7 +12751,7 @@ pub unsafe fn zif_parse_str(
     res = _estrndup(arg, arglen);
     sapi_module.treat_data.expect("non-null function pointer")(PARSE_STRING, res, arrayArg);
 }
-pub const PHP_TAG_BUF_SIZE: ::core::ffi::c_int = 1023 as ::core::ffi::c_int;
+
 
 pub unsafe fn php_strip_tags_ex(
     mut rbuf: *mut ::core::ffi::c_char,
@@ -15424,57 +15424,57 @@ pub const PHP_PATHINFO_ALL: ::core::ffi::c_int =
 pub const LC_CTYPE: ::core::ffi::c_int = __LC_CTYPE;
 pub const LC_ALL: ::core::ffi::c_int = __LC_ALL;
 pub const PARSE_STRING: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-pub const ABDAY_1_0: zend_long = 131072 as zend_long;
-pub const ABDAY_2_0: zend_long = 131073 as zend_long;
-pub const ABDAY_3_0: zend_long = 131074 as zend_long;
-pub const ABDAY_4_0: zend_long = 131075 as zend_long;
-pub const ABDAY_5_0: zend_long = 131076 as zend_long;
-pub const ABDAY_6_0: zend_long = 131077 as zend_long;
-pub const ABDAY_7_0: zend_long = 131078 as zend_long;
-pub const DAY_1_0: zend_long = 131079 as zend_long;
-pub const DAY_2_0: zend_long = 131080 as zend_long;
-pub const DAY_3_0: zend_long = 131081 as zend_long;
-pub const DAY_4_0: zend_long = 131082 as zend_long;
-pub const DAY_5_0: zend_long = 131083 as zend_long;
-pub const DAY_6_0: zend_long = 131084 as zend_long;
-pub const DAY_7_0: zend_long = 131085 as zend_long;
-pub const ABMON_1_0: zend_long = 131086 as zend_long;
-pub const ABMON_2_0: zend_long = 131087 as zend_long;
-pub const ABMON_3_0: zend_long = 131088 as zend_long;
-pub const ABMON_4_0: zend_long = 131089 as zend_long;
-pub const ABMON_5_0: zend_long = 131090 as zend_long;
-pub const ABMON_6_0: zend_long = 131091 as zend_long;
-pub const ABMON_7_0: zend_long = 131092 as zend_long;
-pub const ABMON_8_0: zend_long = 131093 as zend_long;
-pub const ABMON_9_0: zend_long = 131094 as zend_long;
-pub const ABMON_10_0: zend_long = 131095 as zend_long;
-pub const ABMON_11_0: zend_long = 131096 as zend_long;
-pub const ABMON_12_0: zend_long = 131097 as zend_long;
-pub const MON_1_0: zend_long = 131098 as zend_long;
-pub const MON_2_0: zend_long = 131099 as zend_long;
-pub const MON_3_0: zend_long = 131100 as zend_long;
-pub const MON_4_0: zend_long = 131101 as zend_long;
-pub const MON_5_0: zend_long = 131102 as zend_long;
-pub const MON_6_0: zend_long = 131103 as zend_long;
-pub const MON_7_0: zend_long = 131104 as zend_long;
-pub const MON_8_0: zend_long = 131105 as zend_long;
-pub const MON_9_0: zend_long = 131106 as zend_long;
-pub const MON_10_0: zend_long = 131107 as zend_long;
-pub const MON_11_0: zend_long = 131108 as zend_long;
-pub const MON_12_0: zend_long = 131109 as zend_long;
-pub const AM_STR_0: zend_long = 131110 as zend_long;
-pub const PM_STR_0: zend_long = 131111 as zend_long;
-pub const D_T_FMT_0: zend_long = 131112 as zend_long;
-pub const D_FMT_0: zend_long = 131113 as zend_long;
-pub const T_FMT_0: zend_long = 131114 as zend_long;
-pub const T_FMT_AMPM_0: zend_long = 131115 as zend_long;
-pub const ERA_0: zend_long = 131116 as zend_long;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const ERA_YEAR: zend_long = 131117 as zend_long;
-pub const ERA_D_FMT_0: zend_long = 131118 as zend_long;
-pub const ALT_DIGITS_0: zend_long = 131119 as zend_long;
-pub const ERA_D_T_FMT_0: zend_long = 131120 as zend_long;
-pub const ERA_T_FMT_0: zend_long = 131121 as zend_long;
-pub const CODESET_0: zend_long = 14 as zend_long;
+
+
+
+
+
 pub const INT_CURR_SYMBOL: zend_long = 262144 as zend_long;
 pub const CURRENCY_SYMBOL: zend_long = 262145 as zend_long;
 pub const MON_DECIMAL_POINT: zend_long = 262146 as zend_long;

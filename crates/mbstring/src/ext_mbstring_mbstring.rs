@@ -13537,13 +13537,13 @@ unsafe fn mb_fast_check_utf8(str: *mut zend_string) -> bool {
     std::str::from_utf8(bytes).is_ok()
 }
 
-pub const BAD_BYTE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
-pub const OVERLONG_2BYTE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-pub const _1BYTE: ::core::ffi::c_int = BAD_BYTE | OVERLONG_2BYTE;
-pub const OVERLONG_3BYTE: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
-pub const SURROGATE: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
-pub const OVERLONG_4BYTE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
-pub const INVALID_CP: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
+
+
+
+
+
+
+
 unsafe fn mb_check_str_encoding(
     mut str: *mut zend_string,
     mut encoding: *const mbfl_encoding,

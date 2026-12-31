@@ -87,7 +87,7 @@ pub const PHP_GLOB_NOCHECK: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const PHP_GLOB_NOSORT: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const PHP_GLOB_NOESCAPE: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 pub const PHP_GLOB_NOSPACE: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-pub const PHP_GLOB_ABORTED: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
+
 pub const PHP_GLOB_NOMATCH: ::core::ffi::c_int = -(3 as ::core::ffi::c_int);
 pub const PHP_GLOB_ALTDIRFUNC: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
 pub const PHP_GLOB_BRACE: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;

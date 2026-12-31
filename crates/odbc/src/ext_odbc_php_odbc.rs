@@ -8058,8 +8058,8 @@ pub const SQL_FETCH_FIRST: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const SQL_FETCH_ABSOLUTE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const SQL_COMMIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SQL_ROLLBACK: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const SQL_NULL_HENV: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const SQL_NULL_HDBC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+
+
 pub const SQL_NULL_HSTMT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SQL_FETCH_DIRECTION: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const SQL_DATA_SOURCE_READ_ONLY: ::core::ffi::c_int = 25 as ::core::ffi::c_int;

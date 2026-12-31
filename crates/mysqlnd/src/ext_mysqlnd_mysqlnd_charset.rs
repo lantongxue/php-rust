@@ -53,12 +53,7 @@ pub const check_mb_utf16_id: mysqlnd_encoding_valid = 11;
 pub const mysqlnd_mbcharlen_utf16_id: mysqlnd_encoding_charlen = 11;
 pub type mysqlnd_encoding_valid = ::core::ffi::c_uint;
 pub type mysqlnd_encoding_charlen = ::core::ffi::c_uint;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_plugin_charsets {
-    pub plugin_header: st_mysqlnd_plugin_header,
-    pub methods: C2RustUnnamed_1,
-}
+
 pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V14<MYSQLND_CHARSET>;
 use php_zend_helpers::DBG_INF_FMT;
 use php_zend_helpers::sys::{strcasecmp};
@@ -3644,46 +3639,7 @@ pub unsafe fn mysqlnd_cset_escape_slashes(
     *newstr = '\0' as i32 as ::core::ffi::c_char;
     return newstr.offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
 }
-static mut mysqlnd_plugin_charsets_plugin: st_mysqlnd_plugin_charsets = {
-    st_mysqlnd_plugin_charsets {
-        plugin_header: st_mysqlnd_plugin_header {
-            plugin_api_version: MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint,
-            plugin_name: b"charsets\0" as *const u8 as *const ::core::ffi::c_char,
-            plugin_version: MYSQLND_VERSION_ID as zend_ulong,
-            plugin_string_version: b"mysqlnd 8.5.14-dev\0" as *const u8
-                as *const ::core::ffi::c_char,
-            plugin_license: b"PHP License 3.01\0" as *const u8
-                as *const ::core::ffi::c_char,
-            plugin_author: b"Andrey Hristov <andrey@php.net>,  Ulf Wendel <uw@php.net>, Georg Richter <georg@php.net>\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            plugin_stats: C2RustUnnamed_0 {
-                values: ::core::ptr::null::<MYSQLND_STATS>() as *mut MYSQLND_STATS,
-                names: ::core::ptr::null::<MYSQLND_STRING>(),
-            },
-            m: C2RustUnnamed {
-                plugin_shutdown: None,
-            },
-        },
-        methods: C2RustUnnamed_1 {
-            find_charset_by_nr: Some(
-                mysqlnd_find_charset_nr
-                   ,
-            ),
-            find_charset_by_name: Some(
-                mysqlnd_find_charset_name
-                   ,
-            ),
-            escape_quotes: Some(
-                mysqlnd_cset_escape_quotes
-                   ,
-            ),
-            escape_slashes: Some(
-                mysqlnd_cset_escape_slashes
-                   ,
-            ),
-        },
-    }
-};
+
 
 pub const PHP_VERSION_ID: ::core::ffi::c_int = 80514 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

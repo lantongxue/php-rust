@@ -24,12 +24,7 @@ pub struct AvifInfoFeatures {
     pub primary_item_id_location: uint64_t,
     pub primary_item_id_bytes: uint8_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct AvifInfoInternalForward {
-    pub data: *const uint8_t,
-    pub data_size: size_t,
-}
+
 pub type skip_stream_t = php_zend_layout::SkipStreamT;
 pub type read_stream_t = php_zend_layout::ReadStreamT;
 pub type AvifInfoInternalStatus = ::core::ffi::c_uint;

@@ -308,9 +308,9 @@ pub type _php_stream_filter_factory = php_zend_layout::PhpStreamFilterFactory<zv
 pub type php_stream_filter_factory = _php_stream_filter_factory;
 pub type _php_conv_err_t = ::core::ffi::c_uint;
 pub const PHP_CONV_ERR_NOT_FOUND: _php_conv_err_t = 8;
-pub const PHP_CONV_ERR_ALLOC: _php_conv_err_t = 7;
-pub const PHP_CONV_ERR_MORE: _php_conv_err_t = 6;
-pub const PHP_CONV_ERR_EXISTS: _php_conv_err_t = 5;
+
+
+
 pub const PHP_CONV_ERR_UNEXPECTED_EOS: _php_conv_err_t = 4;
 pub const PHP_CONV_ERR_INVALID_SEQ: _php_conv_err_t = 3;
 pub const PHP_CONV_ERR_TOO_BIG: _php_conv_err_t = 2;

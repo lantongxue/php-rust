@@ -777,7 +777,7 @@ pub const ATOMIC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::redis_strncmp;
 
-pub const RESP_MULTI_CMD: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"*1\r\n$5\r\nMULTI\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+
 #[inline]
 pub(crate) unsafe fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);

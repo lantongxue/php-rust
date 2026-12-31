@@ -356,14 +356,14 @@ pub struct _zend_cli_readline_globals {
 pub type zend_cli_readline_globals = _zend_cli_readline_globals;
 pub const outside: php_code_type = 9;
 pub const heredoc: php_code_type = 8;
-pub const comment_block: php_code_type = 6;
-pub const dstring_esc: php_code_type = 4;
-pub const dstring: php_code_type = 2;
-pub const sstring_esc: php_code_type = 3;
+
+
+
+
 pub const sstring: php_code_type = 1;
 pub type php_code_type = ::core::ffi::c_uint;
-pub const heredoc_start: php_code_type = 7;
-pub const comment_line: php_code_type = 5;
+
+
 pub const body: php_code_type = 0;
 pub const RTLD_DEFAULT: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

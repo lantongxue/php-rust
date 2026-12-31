@@ -552,10 +552,10 @@ pub const RS_NEXT: RecursiveIteratorState = 0;
 pub const RTIT_BYPASS_KEY: C2RustUnnamed_22 = 8;
 pub const RTIT_BYPASS_CURRENT: C2RustUnnamed_22 = 4;
 pub type recursive_it_it_type = ::core::ffi::c_int;
-pub const RIT_Unknow: recursive_it_it_type = -1;
+
 pub const RIT_RecursiveTreeIterator: recursive_it_it_type = 1;
 pub const RIT_RecursiveIteratorIterator: recursive_it_it_type = 0;
-pub const RIT_Default: recursive_it_it_type = 0;
+
 pub const CIT_CATCH_GET_CHILD: C2RustUnnamed_23 = 16;
 pub type spl_dual_it_object = _spl_dual_it_object;
 #[derive(Copy, Clone)]
@@ -595,7 +595,7 @@ pub const DIT_LimitIterator: dual_it_type = 1;
 pub const DIT_ParentIterator: dual_it_type = 0;
 pub const DIT_RecursiveFilterIterator: dual_it_type = 0;
 pub const DIT_FilterIterator: dual_it_type = 0;
-pub const DIT_Default: dual_it_type = 0;
+
 pub type C2RustUnnamed_20 = php_zend_layout::C2rustunnamed20V18<zval>;
 pub type C2RustUnnamed_21 = php_zend_layout::C2rustunnamed21V16<zval, zend_class_entry, zend_object, zend_object_iterator>;
 pub const CIT_PUBLIC: C2RustUnnamed_23 = 65535;
@@ -615,7 +615,7 @@ pub struct _spl_recursive_it_iterator {
 }
 pub type C2RustUnnamed_22 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_23 = ::core::ffi::c_uint;
-pub const CIT_HAS_CHILDREN: C2RustUnnamed_23 = 131072;
+
 pub type C2RustUnnamed_24 = ::core::ffi::c_uint;
 pub type spl_iterator_apply_func_t = php_zend_layout::OptRustFn2<*mut zend_object_iterator, *mut ::core::ffi::c_void, ::core::ffi::c_int>;
 #[derive(Copy, Clone)]

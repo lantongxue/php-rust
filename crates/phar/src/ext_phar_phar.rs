@@ -658,8 +658,8 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 pub const DEFAULT_DIR_SEPARATOR: ::core::ffi::c_int = ':' as i32;
 pub const PHP_PHAR_API_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"1.1.1\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const PHAR_API_VERSION: ::core::ffi::c_int = 0x1110 as ::core::ffi::c_int;
-pub const PHAR_API_VERSION_NODIR: ::core::ffi::c_int = 0x1100 as ::core::ffi::c_int;
+
+
 pub const PHAR_API_MIN_DIR: ::core::ffi::c_int = 0x1110 as ::core::ffi::c_int;
 pub const PHAR_API_MIN_READ: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 pub const PHAR_API_VER_MASK: ::core::ffi::c_int = 0xfff0 as ::core::ffi::c_int;

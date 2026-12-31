@@ -298,19 +298,19 @@ pub type zend_object_clone_obj_t = php_zend_layout::NominalObjectCloneObj;
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
-pub const _PC_2_SYMLINKS: C2RustUnnamed_15 = 20;
+
 pub const _PC_SYMLINK_MAX: C2RustUnnamed_15 = 19;
 pub const _PC_ALLOC_SIZE_MIN: C2RustUnnamed_15 = 18;
-pub const _PC_REC_XFER_ALIGN: C2RustUnnamed_15 = 17;
-pub const _PC_REC_MIN_XFER_SIZE: C2RustUnnamed_15 = 16;
-pub const _PC_REC_MAX_XFER_SIZE: C2RustUnnamed_15 = 15;
-pub const _PC_REC_INCR_XFER_SIZE: C2RustUnnamed_15 = 14;
-pub const _PC_FILESIZEBITS: C2RustUnnamed_15 = 13;
-pub const _PC_SOCK_MAXBUF: C2RustUnnamed_15 = 12;
-pub const _PC_PRIO_IO: C2RustUnnamed_15 = 11;
-pub const _PC_ASYNC_IO: C2RustUnnamed_15 = 10;
-pub const _PC_SYNC_IO: C2RustUnnamed_15 = 9;
-pub const _PC_VDISABLE: C2RustUnnamed_15 = 8;
+
+
+
+
+
+
+
+
+
+
 pub const _PC_NO_TRUNC: C2RustUnnamed_15 = 7;
 pub const _PC_CHOWN_RESTRICTED: C2RustUnnamed_15 = 6;
 pub const _PC_PIPE_BUF: C2RustUnnamed_15 = 5;

@@ -27,11 +27,11 @@ pub extern "C" fn __msan_unpoison(a: *const ::core::ffi::c_void, size: size_t) {
 pub extern "C" fn __msan_unpoison_string(a: *const ::core::ffi::c_char) {
 }
 
-pub static ini_scanner_globals_0: php_zend_helpers::SyncStatic<zend_ini_scanner_globals> = php_zend_helpers::SyncStatic(unsafe { ::core::mem::zeroed() });
+
 
 pub use crate::ext_opcache_shared_alloc_mmap::jit_globals;
 
-pub static language_scanner_globals_0: php_zend_helpers::SyncStatic<zend_php_scanner_globals> = php_zend_helpers::SyncStatic(unsafe { ::core::mem::zeroed() });
+
 
 pub use php_zend_core::sapi_globals::sapi_globals;
 

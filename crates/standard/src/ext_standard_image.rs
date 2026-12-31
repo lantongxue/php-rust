@@ -992,20 +992,20 @@ pub const M_EOI: ::core::ffi::c_int = 0xd9 as ::core::ffi::c_int;
 pub const M_SOS: ::core::ffi::c_uint = 218 as ::core::ffi::c_uint;
 pub const M_APP0: ::core::ffi::c_int = 0xe0 as ::core::ffi::c_int;
 pub const M_APP1: ::core::ffi::c_uint = 225 as ::core::ffi::c_uint;
-pub const M_APP2: ::core::ffi::c_uint = 226 as ::core::ffi::c_uint;
-pub const M_APP3: ::core::ffi::c_uint = 227 as ::core::ffi::c_uint;
-pub const M_APP4: ::core::ffi::c_uint = 228 as ::core::ffi::c_uint;
-pub const M_APP5: ::core::ffi::c_uint = 229 as ::core::ffi::c_uint;
-pub const M_APP6: ::core::ffi::c_uint = 230 as ::core::ffi::c_uint;
-pub const M_APP7: ::core::ffi::c_uint = 231 as ::core::ffi::c_uint;
-pub const M_APP8: ::core::ffi::c_uint = 232 as ::core::ffi::c_uint;
-pub const M_APP9: ::core::ffi::c_uint = 233 as ::core::ffi::c_uint;
-pub const M_APP10: ::core::ffi::c_uint = 234 as ::core::ffi::c_uint;
-pub const M_APP11: ::core::ffi::c_uint = 235 as ::core::ffi::c_uint;
+
+
+
+
+
+
+
+
+
+
 pub const M_APP12: ::core::ffi::c_uint = 236 as ::core::ffi::c_uint;
 pub const M_APP13: ::core::ffi::c_uint = 237 as ::core::ffi::c_uint;
-pub const M_APP14: ::core::ffi::c_uint = 238 as ::core::ffi::c_uint;
-pub const M_APP15: ::core::ffi::c_uint = 239 as ::core::ffi::c_uint;
+
+
 pub const M_PSEUDO: ::core::ffi::c_int = 0xffd8 as ::core::ffi::c_int;
 unsafe fn php_read2(mut stream: *mut php_stream) -> ::core::ffi::c_ushort {
     let mut a: [::core::ffi::c_uchar; 2] = [0; 2];

@@ -80,10 +80,10 @@ const ELFSECT_TYPE_STRTAB: u32 = 3;
 const ELFSECT_TYPE_NOBITS: u32 = 8;
 // ELFSECT_TYPE_DYNSYM = 11 (unused in ir_gdb.c)
 
-const ELFSECT_FLAGS_WRITE: usize = 1 << 0;
+
 const ELFSECT_FLAGS_ALLOC: usize = 1 << 1;
 const ELFSECT_FLAGS_EXEC: usize = 1 << 2;
-const ELFSECT_FLAGS_TLS: usize = 1 << 10;
+
 
 /// `typedef struct ir_elf_symbol` (ir_elf.h:65-81, ELF64).
 #[repr(C)]
@@ -103,7 +103,7 @@ const fn elfsym_info(bind: u8, type_: u8) -> u8 {
     (bind << 4) | type_
 }
 
-const ELFSYM_TYPE_DATA: u8 = 2;
+
 const ELFSYM_TYPE_FUNC: u8 = 2;
 const ELFSYM_TYPE_FILE: u8 = 4;
 
@@ -117,10 +117,10 @@ const DW_CIE_VERSION: u8 = 1;
 
 /* CFA (Canonical frame address) */
 const DW_CFA_nop: u8 = 0x0;
-const DW_CFA_offset_extended: u8 = 0x5;
+
 const DW_CFA_def_cfa: u8 = 0xc;
 const DW_CFA_def_cfa_offset: u8 = 0xe;
-const DW_CFA_offset_extended_sf: u8 = 0x11;
+
 const DW_CFA_advance_loc: u8 = 0x40;
 const DW_CFA_offset: u8 = 0x80;
 
@@ -130,7 +130,7 @@ const DW_EH_PE_textrel: u8 = 0x20;
 const DW_TAG_compile_unit: u32 = 0x11;
 
 const DW_children_no: u8 = 0;
-const DW_children_yes: u8 = 1;
+
 
 const DW_AT_name: u32 = 0x03;
 const DW_AT_stmt_list: u32 = 0x10;
@@ -151,25 +151,25 @@ const DW_LNE_set_address: u8 = 2;
 
 /* IR_TARGET_X64 register numbering (ir_gdb.c:95-101).
  * Yes, the order is strange, but correct. */
-const DW_REG_AX: u8 = 0;
-const DW_REG_DX: u8 = 1;
-const DW_REG_CX: u8 = 2;
-const DW_REG_BX: u8 = 3;
-const DW_REG_SI: u8 = 4;
-const DW_REG_DI: u8 = 5;
-const DW_REG_BP: u8 = 6;
+
+
+
+
+
+
+
 const DW_REG_SP: u8 = 7;
-const DW_REG_8: u8 = 8;
-const DW_REG_9: u8 = 9;
-const DW_REG_10: u8 = 10;
-const DW_REG_11: u8 = 11;
-const DW_REG_12: u8 = 12;
-const DW_REG_13: u8 = 13;
-const DW_REG_14: u8 = 14;
-const DW_REG_15: u8 = 15;
+
+
+
+
+
+
+
+
 const DW_REG_RA: u8 = 16;
 
-const GDBJIT_SECT_NULL: usize = 0;
+
 const GDBJIT_SECT_text: usize = 1;
 const GDBJIT_SECT_eh_frame: usize = 2;
 const GDBJIT_SECT_shstrtab: usize = 3;
@@ -180,7 +180,7 @@ const GDBJIT_SECT_debug_abbrev: usize = 7;
 const GDBJIT_SECT_debug_line: usize = 8;
 const GDBJIT_SECT__MAX: usize = 9;
 
-const GDBJIT_SYM_UNDEF: usize = 0;
+
 const GDBJIT_SYM_FILE: usize = 1;
 const GDBJIT_SYM_FUNC: usize = 2;
 const GDBJIT_SYM__MAX: usize = 3;
@@ -515,7 +515,7 @@ unsafe fn ir_gdbjit_debugline(ctx: *mut ir_gdbjit_ctx) {
     (*ctx).p = p;
 }
 
-type ir_gdbjit_initf = unsafe fn(*mut ir_gdbjit_ctx);
+
 
 fn ir_gdbjit_initsect(ctx: &mut ir_gdbjit_ctx, sect: usize) {
     (*ctx).startp = (*ctx).p;
@@ -575,7 +575,7 @@ unsafe fn ir_gdbjit_buildobj(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustm
     debug_assert!((*ctx).objsize < ::core::mem::size_of::<ir_gdbjit_obj>());
 }
 
-const IR_GDBJIT_NOACTION: u32 = 0;
+
 const IR_GDBJIT_REGISTER: u32 = 1;
 const IR_GDBJIT_UNREGISTER: u32 = 2;
 

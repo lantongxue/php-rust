@@ -648,12 +648,12 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zend_string_tolower;
 
-pub const O_ASYNC: ::core::ffi::c_int = 0o20000 as ::core::ffi::c_int;
+
 pub const F_GETFL: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const F_SETFL: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-pub const __F_SETOWN: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-pub const F_SETOWN: ::core::ffi::c_int = __F_SETOWN;
-pub const FASYNC: ::core::ffi::c_int = O_ASYNC;
+
+
+
 static mut colors: [phpdbg_color_t; 26] = [_phpdbg_color_t {
     name: ::core::ptr::null_mut::<::core::ffi::c_char>(),
     name_length: 0,

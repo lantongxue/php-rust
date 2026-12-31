@@ -267,14 +267,14 @@ pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
 pub type in_addr_t = uint32_t;
 pub type hostent = php_zend_layout::Hostent;
 pub type __ns_class = ::core::ffi::c_uint;
-pub const ns_c_max: __ns_class = 65536;
-pub const ns_c_any: __ns_class = 255;
-pub const ns_c_none: __ns_class = 254;
-pub const ns_c_hs: __ns_class = 4;
-pub const ns_c_chaos: __ns_class = 3;
-pub const ns_c_2: __ns_class = 2;
+
+
+
+
+
+
 pub const ns_c_in: __ns_class = 1;
-pub const ns_c_invalid: __ns_class = 0;
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct HEADER {

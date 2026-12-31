@@ -47,8 +47,7 @@ pub use ::core::arch::x86_64::{
 pub type __m128i_u = __m128i;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m256i_u = __m256i;
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-pub type __m512i_u = __m512i;
+
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -262,20 +261,18 @@ pub type zend_expected_type = _zend_expected_type;
 pub type __loadu_si256 = php_zend_layout::SimdLoadu<__m256i_u>;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __storeu_si256 = php_zend_layout::SimdStoreu<__m256i_u>;
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-pub type __loadu_si512 = php_zend_layout::SimdLoadu<__m512i_u>;
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-pub type __storeu_si512 = php_zend_layout::SimdStoreu<__m512i_u>;
-pub type __mmask64 = ::core::ffi::c_ulonglong;
-pub const _MM_CMPINT_EQ: C2RustUnnamed_15 = 0;
-pub const _MM_CMPINT_NE: C2RustUnnamed_15 = 4;
-pub const _MM_CMPINT_NLE: C2RustUnnamed_15 = 6;
-pub type __mmask16 = ::core::ffi::c_ushort;
+
+
+
+
+
+
+
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
-pub const _MM_CMPINT_NLT: C2RustUnnamed_15 = 5;
-pub const _MM_CMPINT_UNUSED: C2RustUnnamed_15 = 3;
-pub const _MM_CMPINT_LE: C2RustUnnamed_15 = 2;
-pub const _MM_CMPINT_LT: C2RustUnnamed_15 = 1;
+
+
+
+
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

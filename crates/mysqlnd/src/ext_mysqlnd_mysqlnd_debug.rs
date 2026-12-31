@@ -258,7 +258,7 @@ pub struct st_mysqlnd_dbg_function_profile {
 }
 pub const PARSER_WAIT_COLON: mysqlnd_debug_parser_state = 1;
 pub type mysqlnd_debug_parser_state = ::core::ffi::c_uint;
-pub const PARSER_WAIT_VALUE: mysqlnd_debug_parser_state = 2;
+
 pub const PARSER_WAIT_MODIFIER: mysqlnd_debug_parser_state = 0;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;

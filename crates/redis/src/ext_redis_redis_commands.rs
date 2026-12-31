@@ -944,21 +944,21 @@ use php_zend_helpers::toupper;
 
 use php_zend_helpers::php_hash_bin2hex;
 
-pub const REDIS_OPT_SERIALIZER: zend_long = 1 as zend_long;
-pub const REDIS_OPT_PREFIX: zend_long = 2 as zend_long;
-pub const REDIS_OPT_READ_TIMEOUT: zend_long = 3 as zend_long;
-pub const REDIS_OPT_SCAN: zend_long = 4 as zend_long;
-pub const REDIS_OPT_FAILOVER: zend_long = 5 as zend_long;
-pub const REDIS_OPT_TCP_KEEPALIVE: zend_long = 6 as zend_long;
-pub const REDIS_OPT_COMPRESSION: zend_long = 7 as zend_long;
-pub const REDIS_OPT_REPLY_LITERAL: zend_long = 8 as zend_long;
-pub const REDIS_OPT_COMPRESSION_LEVEL: zend_long = 9 as zend_long;
-pub const REDIS_OPT_NULL_MBULK_AS_NULL: zend_long = 10 as zend_long;
-pub const REDIS_OPT_MAX_RETRIES: zend_long = 11 as zend_long;
-pub const REDIS_OPT_BACKOFF_ALGORITHM: zend_long = 12 as zend_long;
-pub const REDIS_OPT_BACKOFF_BASE: zend_long = 13 as zend_long;
-pub const REDIS_OPT_BACKOFF_CAP: zend_long = 14 as zend_long;
-pub const REDIS_OPT_PACK_IGNORE_NUMBERS: zend_long = 15 as zend_long;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const REDIS_FAILOVER_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const REDIS_FAILOVER_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const REDIS_FAILOVER_DISTRIBUTE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -972,8 +972,8 @@ pub const REDIS_SCAN_RETRY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const REDIS_SCAN_PREFIX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const REDIS_SCAN_NOPREFIX: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const REDIS_BACKOFF_ALGORITHMS: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
-pub const BITOP_MIN_OFFSET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const BITOP_MAX_OFFSET: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_uint;
+
+
 use php_zend_helpers::redis_strncmp;
 
 #[inline(always)]

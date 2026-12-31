@@ -49,8 +49,8 @@ use crate::ext_opcache_jit_ir::{ir_mem_free, ir_mem_realloc};
 use crate::zend_API::VaListImpl;
 
 // ---- dasm_proto.h ----
-pub const DASM_IDENT: &[u8] = b"DynASM 1.5.0\0";
-pub const DASM_VERSION: c_int = 10500; // 1.5.0
+
+ // 1.5.0
 
 // ---- dasm_x86.h action definitions ----
 // DASM_STOP must be 255.
@@ -87,14 +87,14 @@ pub const DASM_MAXSECPOS: c_int = 25;
 pub const DASM_S_OK: c_int = 0x00000000;
 pub const DASM_S_NOMEM: c_int = 0x01000000;
 pub const DASM_S_PHASE: c_int = 0x02000000;
-pub const DASM_S_MATCH_SEC: c_int = 0x03000000;
-pub const DASM_S_RANGE_I: c_int = 0x11000000;
-pub const DASM_S_RANGE_SEC: c_int = 0x12000000;
-pub const DASM_S_RANGE_LG: c_int = 0x13000000;
-pub const DASM_S_RANGE_PC: c_int = 0x14000000;
-pub const DASM_S_RANGE_VREG: c_int = 0x15000000;
-pub const DASM_S_UNDEF_L: c_int = 0x21000000;
-pub const DASM_S_UNDEF_PC: c_int = 0x22000000;
+
+
+
+
+
+
+
+
 
 // Macros to convert positions (8 bit section + 24
 // bit index).
@@ -168,10 +168,10 @@ pub fn dasm_psz(ms: c_int) -> usize {
 // Section numbers from the generated header
 // (ir_emit_x86.h:1468-1472, |.section code,
 // cold_code, rodata, jmp_table).
-pub const DASM_SECTION_CODE: c_int = 0;
-pub const DASM_SECTION_COLD_CODE: c_int = 1;
-pub const DASM_SECTION_RODATA: c_int = 2;
-pub const DASM_SECTION_JMP_TABLE: c_int = 3;
+
+
+
+
 pub const DASM_MAXSECTION: c_int = 4;
 
 /// DASM_M_GROW as overridden in ir_emit.c:35-50.

@@ -857,7 +857,7 @@ pub struct uffdio_api {
     pub ioctls: __u64,
 }
 pub type C2RustUnnamed_45 = ::core::ffi::c_uint;
-pub const PTHREAD_CANCEL_DEFERRED: C2RustUnnamed_45 = 0;
+
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

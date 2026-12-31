@@ -1692,10 +1692,7 @@ unsafe fn vmh_symtable_find(
 // The Rust VM handler shape (see header):
 // ZEND_OPCODE_HANDLER_ARGS / _RET in the
 // non-global-regs form.
-type vmh_opcode_handler = unsafe extern "C" fn(
-    *mut zend_execute_data,
-    *const zend_op,
-) -> *const zend_op;
+
 
 // call_handler slots hold HYBRID trampolines (r14 =
 // execute_data, r15 = opline, updated in place), so

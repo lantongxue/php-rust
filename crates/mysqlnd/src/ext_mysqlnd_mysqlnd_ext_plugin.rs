@@ -751,19 +751,7 @@ pub type func_mysqlnd_object_factory__get_pfc = php_zend_layout::FuncMysqlndObje
 pub type func_mysqlnd_object_factory__get_prepared_statement = php_zend_layout::FuncMysqlndObjectFactoryGetPreparedStatement<MYSQLND_CONN_DATA, MYSQLND_STMT>;
 pub type func_mysqlnd_object_factory__clone_connection_object = php_zend_layout::FuncMysqlndObjectFactoryCloneConnectionObject<MYSQLND>;
 pub type func_mysqlnd_object_factory__get_connection = php_zend_layout::FuncMysqlndObjectFactoryGetConnection<st_mysqlnd_object_factory_methods, MYSQLND>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_plugin__plugin_area_getters {
-    pub get_connection_area: php_zend_layout::OptRustFn2<*const MYSQLND, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_connection_data_area: php_zend_layout::OptRustFn2<*const MYSQLND_CONN_DATA, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_result_area: php_zend_layout::OptRustFn2<*const MYSQLND_RES, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_unbuffered_area: php_zend_layout::OptRustFn2<*const MYSQLND_RES_UNBUFFERED, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_result_buffered_aread: php_zend_layout::OptRustFn2<*const MYSQLND_RES_BUFFERED, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_stmt_area: php_zend_layout::OptRustFn2<*const MYSQLND_STMT, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_protocol_decoder_area: php_zend_layout::OptRustFn2<*const MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_pfc_area: php_zend_layout::OptRustFn2<*const MYSQLND_PFC, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-    pub get_vio_area: php_zend_layout::OptRustFn2<*const MYSQLND_VIO, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void>,
-}
+
 pub type st_mysqlnd_plugin_methods_xetters = php_zend_layout::StMysqlndPluginMethodsXetters<st_mnd_object_factory_xetters, st_mnd_connection_xetters, st_mnd_connection_data_xetters, st_mnd_result_xetters, st_mnd_unbuffered_result_xetters, st_mnd_buffered_result_xetters, st_mnd_stmt_xetters, st_mnd_protocol_xetters, st_mnd_pfc_xetters, st_mnd_vio_xetters, st_mnd_error_info_xetters, st_mnd_command_xetters>;
 pub type st_mnd_command_xetters = php_zend_layout::StMndCommandXetters<st_mysqlnd_command_methods>;
 pub type st_mnd_error_info_xetters = php_zend_layout::StMndErrorInfoXetters<st_mysqlnd_error_info_methods>;
@@ -985,46 +973,7 @@ unsafe fn mysqlnd_plugin__get_plugin_vio_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-pub static mysqlnd_plugin_area_getters: st_mysqlnd_plugin__plugin_area_getters = {
-    st_mysqlnd_plugin__plugin_area_getters {
-        get_connection_area: Some(
-            mysqlnd_plugin__get_plugin_connection_data
-               ,
-        ),
-        get_connection_data_area: Some(
-            mysqlnd_plugin__get_plugin_connection_data_data
-               ,
-        ),
-        get_result_area: Some(
-            mysqlnd_plugin__get_plugin_result_data
-               ,
-        ),
-        get_unbuffered_area: Some(
-            mysqlnd_plugin__get_plugin_result_unbuffered_data
-               ,
-        ),
-        get_result_buffered_aread: Some(
-            mysqlnd_plugin__get_plugin_result_buffered_data
-               ,
-        ),
-        get_stmt_area: Some(
-            mysqlnd_plugin__get_plugin_stmt_data
-               ,
-        ),
-        get_protocol_decoder_area: Some(
-            mysqlnd_plugin__get_plugin_protocol_data
-               ,
-        ),
-        get_pfc_area: Some(
-            mysqlnd_plugin__get_plugin_pfc_data
-               ,
-        ),
-        get_vio_area: Some(
-            mysqlnd_plugin__get_plugin_vio_data
-               ,
-        ),
-    }
-};
+
 fn _mysqlnd_object_factory_get_methods() -> *mut st_mysqlnd_object_factory_methods
 {
     return &raw mut mysqlnd_mysqlnd_object_factory_methods;

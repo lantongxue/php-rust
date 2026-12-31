@@ -801,8 +801,8 @@ pub type mysqlnd_timestamp_type = ::core::ffi::c_int;
 pub const MYSQLND_TIMESTAMP_TIME: mysqlnd_timestamp_type = 2;
 pub const MYSQLND_TIMESTAMP_DATETIME: mysqlnd_timestamp_type = 1;
 pub const MYSQLND_TIMESTAMP_DATE: mysqlnd_timestamp_type = 0;
-pub const MYSQLND_TIMESTAMP_ERROR: mysqlnd_timestamp_type = -1;
-pub const MYSQLND_TIMESTAMP_NONE: mysqlnd_timestamp_type = -2;
+
+
 pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;
 pub const INT64_MIN: i64 = i64::MIN;
 pub const INT64_MAX: i64 = i64::MAX;

@@ -1305,8 +1305,8 @@ pub const MAX_HASH_VALUE: C2RustUnnamed_16 = 218;
 pub const MIN_WORD_LENGTH: C2RustUnnamed_16 = 3;
 pub const MAX_WORD_LENGTH: C2RustUnnamed_16 = 20;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
-pub const MIN_HASH_VALUE: C2RustUnnamed_16 = 3;
-pub const TOTAL_KEYWORDS: C2RustUnnamed_16 = 95;
+
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct clusterKeyValHT {

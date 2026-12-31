@@ -320,7 +320,7 @@ pub struct entity_cp_map {
     pub codepoint2: ::core::ffi::c_uint,
 }
 pub type entity_charset = ::core::ffi::c_uint;
-pub const cs_numelems: entity_charset = 14;
+
 pub const cs_eucjp: entity_charset = 13;
 pub const cs_sjis: entity_charset = 12;
 pub const cs_big5hkscs: entity_charset = 11;

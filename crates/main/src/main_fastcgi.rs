@@ -312,16 +312,16 @@ pub const IPPROTO_IP: C2RustUnnamed_28 = 0;
 pub type hostent = php_zend_layout::Hostent;
 pub type nfds_t = ::core::ffi::c_ulong;
 pub type pollfd = php_zend_layout::Pollfd;
-pub type _fcgi_role = ::core::ffi::c_uint;
-pub const FCGI_FILTER: _fcgi_role = 3;
-pub const FCGI_AUTHORIZER: _fcgi_role = 2;
-pub const FCGI_RESPONDER: _fcgi_role = 1;
+
+
+
+
 pub type C2RustUnnamed_29 = ::core::ffi::c_uint;
-pub const FCGI_ALERT: C2RustUnnamed_29 = 5;
+
 pub const FCGI_ERROR: C2RustUnnamed_29 = 4;
 pub const FCGI_WARNING: C2RustUnnamed_29 = 3;
-pub const FCGI_NOTICE: C2RustUnnamed_29 = 2;
-pub const FCGI_DEBUG: C2RustUnnamed_29 = 1;
+
+
 pub type _fcgi_request_type = ::core::ffi::c_uint;
 pub const FCGI_GET_VALUES_RESULT: _fcgi_request_type = 10;
 pub const FCGI_GET_VALUES: _fcgi_request_type = 9;
@@ -335,9 +335,9 @@ pub const FCGI_ABORT_REQUEST: _fcgi_request_type = 2;
 pub const FCGI_BEGIN_REQUEST: _fcgi_request_type = 1;
 pub type fcgi_request_type = _fcgi_request_type;
 pub type _fcgi_protocol_status = ::core::ffi::c_uint;
-pub const FCGI_UNKNOWN_ROLE: _fcgi_protocol_status = 3;
-pub const FCGI_OVERLOADED: _fcgi_protocol_status = 2;
-pub const FCGI_CANT_MPX_CONN: _fcgi_protocol_status = 1;
+
+
+
 pub const FCGI_REQUEST_COMPLETE: _fcgi_protocol_status = 0;
 pub type fcgi_apply_func = php_zend_layout::FcgiApplyFunc;
 #[derive(Copy, Clone)]

@@ -63,7 +63,7 @@ pub const IR_REG_RSI: i8 = 6;
 pub const IR_REG_RDI: i8 = 7;
 pub const IR_REG_R8: i8 = 8;
 pub const IR_REG_R9: i8 = 9;
-pub const IR_REG_R10: i8 = 10;
+
 pub const IR_REG_R11: i8 = 11;
 pub const IR_REG_R12: i8 = 12;
 pub const IR_REG_R13: i8 = 13;
@@ -77,18 +77,18 @@ pub const IR_REG_XMM4: i8 = 20;
 pub const IR_REG_XMM5: i8 = 21;
 pub const IR_REG_XMM6: i8 = 22;
 pub const IR_REG_XMM7: i8 = 23;
-pub const IR_REG_XMM8: i8 = 24;
-pub const IR_REG_XMM9: i8 = 25;
-pub const IR_REG_XMM10: i8 = 26;
-pub const IR_REG_XMM11: i8 = 27;
-pub const IR_REG_XMM12: i8 = 28;
-pub const IR_REG_XMM13: i8 = 29;
-pub const IR_REG_XMM14: i8 = 30;
+
+
+
+
+
+
+
 pub const IR_REG_XMM15: i8 = 31;
 pub const IR_REG_GP_FIRST: i8 = 0;
 pub const IR_REG_GP_LAST: i8 = 15;
 pub const IR_REG_FP_LAST: i8 = 31;
-pub const IR_REG_ALL: i8 = 32;
+
 pub const IR_REG_SET_1: i8 = 33;
 pub const IR_REG_SET_2: i8 = 34;
 pub const IR_REG_SET_3: i8 = 35;
@@ -282,7 +282,7 @@ pub const IR_SSE_TRUNC: u32 = 207;
 pub const IR_SSE_NEARBYINT: u32 = 208;
 pub const IR_BIT_OP: u32 = 209;
 pub const IR_IGOTO_DUP: u32 = 210;
-pub const IR_LAST_RULE: u32 = 211;
+
 pub const IR_STATIC_ALLOCA: u32 = IR_SKIPPED | IR_FUSED | IR_SIMPLE | IR_ALLOCA as u32;
 
 pub const IR_MAX_REG_ARGS: usize = 64;

@@ -3170,7 +3170,7 @@ pub const EX_FUNC_OFFSET: usize = 24;
 pub const EX_THIS_OFFSET: usize = 32;
 pub const EX_RUN_TIME_CACHE_OFFSET: usize = 64;
 // zend_op field offsets (measured).
-pub const OP_HANDLER_OFFSET: usize = 0;
+
 pub const OP_OP1_OFFSET: usize = 8;
 pub const OP_OP2_OFFSET: usize = 12;
 pub const OP_RESULT_OFFSET: usize = 16;
@@ -4539,7 +4539,7 @@ pub const ZEND_JIT_DEBUG_ASM_STUBS: i64 = 1 << 3;
 pub const ZEND_JIT_DEBUG_PERF: i64 = 1 << 4;
 pub const ZEND_JIT_DEBUG_PERF_DUMP: i64 = 1 << 5;
 pub const ZEND_JIT_DEBUG_GDB: i64 = 1 << 8;
-pub const ZEND_JIT_DEBUG_ASM_ADDR: i64 = 1 << 10;
+
 pub const ZEND_JIT_DEBUG_IR_SRC: i64 = 1 << 24;
 pub const ZEND_JIT_DEBUG_IR_FINAL: i64 = 1 << 25;
 pub const ZEND_JIT_DEBUG_IR_AFTER_SCCP: i64 = 1 << 26;
@@ -13141,7 +13141,7 @@ pub const CLOSURE_FUNC_FN_FLAGS_OFFSET: usize = 60;
 pub const CLOSURE_FUNC_NUM_ARGS_OFFSET: usize = 88;
 pub const CLOSURE_FUNC_LAST_VAR_OFFSET: usize = 148;
 pub const CLOSURE_FUNC_T_OFFSET: usize = 128;
-pub const CLOSURE_THIS_PTR_OFFSET: usize = 312;
+
 pub const CLOSURE_THIS_PTR_VALUE_PTR_OFFSET: usize = 312;
 pub const CLOSURE_THIS_PTR_TYPE_OFFSET: usize = 320;
 pub const CLOSURE_CALLED_SCOPE_OFFSET: usize = 328;
@@ -14544,15 +14544,15 @@ pub const ZEND_FETCH_CLASS_MASK: u32 = 0x0f;
 // zend_jit_trace_op (zend_jit_internal.h:365-375).
 pub const ZEND_JIT_TRACE_INIT_CALL: u8 = 4;
 // Field offsets (offsetof-probed, see header note).
-pub const CALL_INFO_CALLER_INIT_OPLINE_OFFSET: usize = 8;
-pub const CALL_INFO_CALLEE_FUNC_OFFSET: usize = 24;
-pub const CALL_INFO_NEXT_CALLEE_OFFSET: usize = 40;
-pub const CALL_INFO_IS_PROTOTYPE_OFFSET: usize = 51;
-pub const FUNC_INFO_CALLEE_INFO_OFFSET: usize = 96;
+
+
+
+
+
 pub const TRACE_REC_STOP_OFFSET: usize = 2;
 pub const TRACE_REC_FUNC_OFFSET: usize = 8;
 pub const CE_CE_FLAGS_OFFSET: usize = 28;
-pub const CE_FUNCTION_TABLE_OFFSET: usize = 64;
+
 pub const OBJECT_CE_OFFSET: usize = 16;
 pub const OP_ARRAY_SCOPE_OFFSET: usize = 16;
 pub const FUNC_SCOPE_OFFSET: usize = 16;

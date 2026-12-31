@@ -22766,10 +22766,8 @@ pub const PG_DIAG_CONTEXT: ::core::ffi::c_int = 'W' as i32;
 pub const PG_DIAG_SOURCE_FILE: ::core::ffi::c_int = 'F' as i32;
 pub const PG_DIAG_SOURCE_LINE: ::core::ffi::c_int = 'L' as i32;
 pub const PG_DIAG_SOURCE_FUNCTION: ::core::ffi::c_int = 'R' as i32;
-pub const PQTRACE_SUPPRESS_TIMESTAMPS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 0 as ::core::ffi::c_int;
-pub const PQTRACE_REGRESS_MODE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 1 as ::core::ffi::c_int;
+
+
 pub const PHP_PGSQL_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PGSQL_CONNECT_FORCE_NEW: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;

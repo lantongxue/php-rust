@@ -535,7 +535,7 @@ pub const DBSETPWD: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const DBSETAPP: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const DBSETCHARSET: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const DBSETDBNAME: ::core::ffi::c_int = 14 as ::core::ffi::c_int;
-pub static pdo_dblib_datatypes: php_zend_helpers::SyncStatic<*mut zval> = php_zend_helpers::SyncStatic(::core::ptr::null::<zval>() as *mut zval);
+
 unsafe fn dblib_fetch_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,

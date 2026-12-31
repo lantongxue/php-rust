@@ -147,17 +147,10 @@ pub type _mbfl_string = php_zend_layout::MbflString<mbfl_encoding>;
 pub type mbfl_string = _mbfl_string;
 pub type _mbfl_memory_device = php_zend_layout::MbflMemoryDevice;
 pub type mbfl_memory_device = _mbfl_memory_device;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mbfl_wchar_device {
-    pub buffer: *mut ::core::ffi::c_uint,
-    pub length: size_t,
-    pub pos: size_t,
-    pub allocsz: size_t,
-}
-pub type mbfl_wchar_device = _mbfl_wchar_device;
+
+
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
-pub const MBFL_MEMORY_DEVICE_ALLOC_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
+
 pub unsafe fn mbfl_memory_device_init(
     mut device: *mut mbfl_memory_device,
     mut initsz: size_t,

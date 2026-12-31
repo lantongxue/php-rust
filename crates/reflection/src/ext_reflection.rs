@@ -986,7 +986,7 @@ pub const ZEND_RECV_VARIADIC: ::core::ffi::c_int = 164 as ::core::ffi::c_int;
 pub const ZEND_BIND_STATIC: ::core::ffi::c_int = 183 as ::core::ffi::c_int;
 pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const NO_VERSION_YET: *mut ::core::ffi::c_void = NULL_0;
+
 pub const MODULE_PERSISTENT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MODULE_TEMPORARY: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const MODULE_DEP_REQUIRED: ::core::ffi::c_int = 1;

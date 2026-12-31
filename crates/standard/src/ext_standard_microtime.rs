@@ -228,7 +228,7 @@ pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 pub type __rusage_who = ::core::ffi::c_int;
-pub const RUSAGE_THREAD: __rusage_who = 1;
+
 pub const RUSAGE_CHILDREN: __rusage_who = -1;
 pub const RUSAGE_SELF: __rusage_who = 0;
 #[derive(Copy, Clone)]

@@ -686,7 +686,7 @@ impl pdo_odbc_param {
 pub const PDO_ODBC_ATTR_ASSUME_UTF8: C2RustUnnamed_18 = 1001;
 pub const PDO_ODBC_CONV_OK: pdo_odbc_conv_result = 1;
 pub const PDO_ODBC_CONV_NOT_REQUIRED: pdo_odbc_conv_result = 0;
-pub const PDO_ODBC_CONV_FAIL: pdo_odbc_conv_result = 2;
+
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const PDO_ODBC_ATTR_USE_CURSOR_LIBRARY: C2RustUnnamed_18 = 1000;
 pub type pdo_odbc_conv_result = ::core::ffi::c_uint;

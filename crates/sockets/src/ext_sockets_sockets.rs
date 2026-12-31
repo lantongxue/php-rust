@@ -517,13 +517,13 @@ pub const IPPROTO_IGMP: C2RustUnnamed_19 = 2;
 pub const IPPROTO_ICMP: C2RustUnnamed_19 = 1;
 pub const IPPROTO_IP: C2RustUnnamed_19 = 0;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
-pub const IPPROTO_MH: C2RustUnnamed_20 = 135;
-pub const IPPROTO_DSTOPTS: C2RustUnnamed_20 = 60;
-pub const IPPROTO_NONE: C2RustUnnamed_20 = 59;
+
+
+
 pub const IPPROTO_ICMPV6: C2RustUnnamed_20 = 58;
-pub const IPPROTO_FRAGMENT: C2RustUnnamed_20 = 44;
-pub const IPPROTO_ROUTING: C2RustUnnamed_20 = 43;
-pub const IPPROTO_HOPOPTS: C2RustUnnamed_20 = 0;
+
+
+
 pub type hostent = php_zend_layout::Hostent;
 pub type addrinfo = php_zend_layout::Addrinfo<socklen_t, sockaddr>;
 pub type php_socket_t = ::core::ffi::c_int;
@@ -576,7 +576,7 @@ pub struct sockaddr_ll {
     pub sll_addr: [::core::ffi::c_uchar; 8],
 }
 pub type C2RustUnnamed_21 = ::core::ffi::c_uint;
-pub const SK_MEMINFO_VARS: C2RustUnnamed_21 = 9;
+
 pub const EAGAIN: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
 pub const ESPIPE: ::core::ffi::c_int = 29 as ::core::ffi::c_int;
 pub const SOL_SOCKET: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

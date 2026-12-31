@@ -429,7 +429,7 @@ unsafe fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
     }
 }
 
-pub const REDIS_MB_HDR: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"PHPREDISPHP\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+
 pub const REDIS_MB_HDR_LEN: usize = (::core::mem::size_of::<[::core::ffi::c_char; 14]>()
     as usize)
     .wrapping_sub(1 as usize);

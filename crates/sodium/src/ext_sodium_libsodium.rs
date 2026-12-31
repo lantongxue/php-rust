@@ -879,10 +879,7 @@ pub struct crypto_generichash_blake2b_state(pub crypto_generichash_blake2b_state
 pub struct crypto_generichash_blake2b_state_Inner {
     pub opaque: [::core::ffi::c_uchar; 384],
 }
-#[allow(dead_code, non_upper_case_globals)]
-const crypto_generichash_blake2b_state_PADDING: usize = ::core::mem::size_of::<
-    crypto_generichash_blake2b_state,
->() - ::core::mem::size_of::<crypto_generichash_blake2b_state_Inner>();
+
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

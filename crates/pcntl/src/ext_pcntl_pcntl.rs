@@ -591,10 +591,10 @@ pub const SI_MESGQ: C2RustUnnamed_26 = -3;
 pub const SI_ASYNCIO: C2RustUnnamed_26 = -4;
 pub const SI_SIGIO: C2RustUnnamed_26 = -5;
 pub const SI_TKILL: C2RustUnnamed_26 = -6;
-pub const SI_DETHREAD: C2RustUnnamed_26 = -7;
-pub const SI_ASYNCNL: C2RustUnnamed_26 = -60;
+
+
 pub type C2RustUnnamed_27 = ::core::ffi::c_uint;
-pub const ILL_BADIADDR: C2RustUnnamed_27 = 9;
+
 pub const ILL_BADSTK: C2RustUnnamed_27 = 8;
 pub const ILL_COPROC: C2RustUnnamed_27 = 7;
 pub const ILL_PRVREG: C2RustUnnamed_27 = 6;
@@ -604,8 +604,8 @@ pub const ILL_ILLADR: C2RustUnnamed_27 = 3;
 pub const ILL_ILLOPN: C2RustUnnamed_27 = 2;
 pub const ILL_ILLOPC: C2RustUnnamed_27 = 1;
 pub type C2RustUnnamed_28 = ::core::ffi::c_uint;
-pub const FPE_CONDTRAP: C2RustUnnamed_28 = 15;
-pub const FPE_FLTUNK: C2RustUnnamed_28 = 14;
+
+
 pub const FPE_FLTSUB: C2RustUnnamed_28 = 8;
 pub const FPE_FLTINV: C2RustUnnamed_28 = 7;
 pub const FPE_FLTRES: C2RustUnnamed_28 = 6;
@@ -615,26 +615,26 @@ pub const FPE_FLTDIV: C2RustUnnamed_28 = 3;
 pub const FPE_INTOVF: C2RustUnnamed_28 = 2;
 pub const FPE_INTDIV: C2RustUnnamed_28 = 1;
 pub type C2RustUnnamed_29 = ::core::ffi::c_uint;
-pub const SEGV_CPERR: C2RustUnnamed_29 = 10;
-pub const SEGV_MTESERR: C2RustUnnamed_29 = 9;
-pub const SEGV_MTEAERR: C2RustUnnamed_29 = 8;
-pub const SEGV_ADIPERR: C2RustUnnamed_29 = 7;
-pub const SEGV_ADIDERR: C2RustUnnamed_29 = 6;
-pub const SEGV_ACCADI: C2RustUnnamed_29 = 5;
-pub const SEGV_PKUERR: C2RustUnnamed_29 = 4;
-pub const SEGV_BNDERR: C2RustUnnamed_29 = 3;
+
+
+
+
+
+
+
+
 pub const SEGV_ACCERR: C2RustUnnamed_29 = 2;
 pub const SEGV_MAPERR: C2RustUnnamed_29 = 1;
 pub type C2RustUnnamed_30 = ::core::ffi::c_uint;
-pub const BUS_MCEERR_AO: C2RustUnnamed_30 = 5;
-pub const BUS_MCEERR_AR: C2RustUnnamed_30 = 4;
+
+
 pub const BUS_OBJERR: C2RustUnnamed_30 = 3;
 pub const BUS_ADRERR: C2RustUnnamed_30 = 2;
 pub const BUS_ADRALN: C2RustUnnamed_30 = 1;
 pub type C2RustUnnamed_31 = ::core::ffi::c_uint;
-pub const TRAP_UNK: C2RustUnnamed_31 = 5;
-pub const TRAP_HWBKPT: C2RustUnnamed_31 = 4;
-pub const TRAP_BRANCH: C2RustUnnamed_31 = 3;
+
+
+
 pub const TRAP_TRACE: C2RustUnnamed_31 = 2;
 pub const TRAP_BRKPT: C2RustUnnamed_31 = 1;
 pub type C2RustUnnamed_32 = ::core::ffi::c_uint;
@@ -804,8 +804,8 @@ pub struct cpu_set_t {
 }
 pub type __cpu_mask = ::core::ffi::c_ulong;
 pub const __NR_waitid: ::core::ffi::c_int = 247 as ::core::ffi::c_int;
-pub const __NR_pidfd_open: ::core::ffi::c_int = 434 as ::core::ffi::c_int;
-pub const SYS_pidfd_open: ::core::ffi::c_int = __NR_pidfd_open;
+
+
 pub const SYS_waitid: ::core::ffi::c_int = __NR_waitid;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
@@ -10025,9 +10025,9 @@ pub const EBADF: ::core::ffi::c_int = 9;
 pub const EAGAIN: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
 pub const ENOMEM: ::core::ffi::c_int = 12;
 pub const EACCES: ::core::ffi::c_int = 13;
-pub const ENODEV: ::core::ffi::c_int = 19;
+
 pub const EINVAL: ::core::ffi::c_int = 22;
-pub const ENFILE: ::core::ffi::c_int = 23;
+
 pub const ENOSPC: ::core::ffi::c_int = 28;
 pub const __ATOMIC_SEQ_CST: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 unsafe fn run_static_initializers() {

@@ -6900,43 +6900,41 @@ pub const USM_AUTH_KU_LEN: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const USM_PRIV_KU_LEN: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const MAX_OID_LEN: ::core::ffi::c_int = 128 as ::core::ffi::c_int;
 pub const MAX_NAME_LEN: ::core::ffi::c_int = MAX_OID_LEN;
-pub const ASN_INTEGER: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const ASN_BIT_STR: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-pub const ASN_OCTET_STR: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-pub const ASN_NULL: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-pub const ASN_OBJECT_ID: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-pub const ASN_APPLICATION: ::core::ffi::c_uint = 0x40 as ::core::ffi::c_uint;
+
+
+
+
+
+
 pub const ASN_CONTEXT: ::core::ffi::c_uint = 0x80 as ::core::ffi::c_uint;
 pub const ASN_PRIMITIVE: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
 pub const ASN_CONSTRUCTOR: ::core::ffi::c_uint = 0x20 as ::core::ffi::c_uint;
-pub const ASN_OPAQUE_TAG2: ::core::ffi::c_uint = 0x30 as ::core::ffi::c_uint;
-pub const ASN_APP_FLOAT: ::core::ffi::c_uint = ASN_APPLICATION
-    | 8 as ::core::ffi::c_uint;
-pub const ASN_APP_DOUBLE: ::core::ffi::c_uint = ASN_APPLICATION
-    | 9 as ::core::ffi::c_uint;
-pub const ASN_APP_I64: ::core::ffi::c_uint = ASN_APPLICATION | 10 as ::core::ffi::c_uint;
-pub const ASN_APP_U64: ::core::ffi::c_uint = ASN_APPLICATION | 11 as ::core::ffi::c_uint;
-pub const ASN_OPAQUE_FLOAT: ::core::ffi::c_int = 120 as ::core::ffi::c_int;
-pub const ASN_OPAQUE_DOUBLE: ::core::ffi::c_int = 121 as ::core::ffi::c_int;
-pub const ASN_OPAQUE_I64: ::core::ffi::c_int = 122 as ::core::ffi::c_int;
-pub const ASN_OPAQUE_U64: ::core::ffi::c_int = 123 as ::core::ffi::c_int;
+
+
+
+
+
+
+
+
+
 pub const NETSNMP_LOGHANDLER_NONE: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const SNMP_DEFAULT_RETRIES: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const SNMP_DEFAULT_TIMEOUT: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const SNMP_DEFAULT_VERSION: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-pub const NETSNMP_OID_OUTPUT_SUFFIX: zend_long = 1 as zend_long;
-pub const NETSNMP_OID_OUTPUT_MODULE: zend_long = 2 as zend_long;
-pub const NETSNMP_OID_OUTPUT_FULL: zend_long = 3 as zend_long;
-pub const NETSNMP_OID_OUTPUT_NUMERIC: zend_long = 4 as zend_long;
-pub const NETSNMP_OID_OUTPUT_UCD: zend_long = 5 as zend_long;
-pub const NETSNMP_OID_OUTPUT_NONE: zend_long = 6 as zend_long;
-pub const ASN_IPADDRESS: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
-pub const ASN_COUNTER: ::core::ffi::c_int = 65 as ::core::ffi::c_int;
-pub const ASN_GAUGE: ::core::ffi::c_int = 66 as ::core::ffi::c_int;
-pub const ASN_TIMETICKS: ::core::ffi::c_int = 67 as ::core::ffi::c_int;
-pub const ASN_OPAQUE: ::core::ffi::c_int = 68 as ::core::ffi::c_int;
-pub const ASN_COUNTER64: ::core::ffi::c_int = 70 as ::core::ffi::c_int;
-pub const ASN_UINTEGER: ::core::ffi::c_int = 71 as ::core::ffi::c_int;
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const SNMP_PORT: ::core::ffi::c_int = 161 as ::core::ffi::c_int;
 pub const SNMP_VERSION_1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SNMP_VERSION_2c: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -6958,7 +6956,7 @@ pub const SNMP_ENDOFMIBVIEW: ::core::ffi::c_uint = ASN_CONTEXT | ASN_PRIMITIVE
 pub const SNMP_ERR_NOERROR: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SNMP_ERR_TOOBIG: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SNMP_ERR_NOSUCHNAME: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const SNMP_SEC_LEVEL_NOAUTH: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+
 pub const SNMP_SEC_LEVEL_AUTHNOPRIV: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const SNMP_SEC_LEVEL_AUTHPRIV: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const STAT_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

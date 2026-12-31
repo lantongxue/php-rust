@@ -815,17 +815,17 @@ use php_zend_helpers::zval_try_get_tmp_string;
 pub const PCRE2_ANCHORED: ::core::ffi::c_uint = 0x80000000 as ::core::ffi::c_uint;
 pub const PCRE2_NO_UTF_CHECK: ::core::ffi::c_uint = 0x40000000 as ::core::ffi::c_uint;
 pub const PCRE2_CASELESS: ::core::ffi::c_uint = 0x8 as ::core::ffi::c_uint;
-pub const PCRE2_DOLLAR_ENDONLY: ::core::ffi::c_uint = 0x10 as ::core::ffi::c_uint;
-pub const PCRE2_DOTALL: ::core::ffi::c_uint = 0x20 as ::core::ffi::c_uint;
-pub const PCRE2_DUPNAMES: ::core::ffi::c_uint = 0x40 as ::core::ffi::c_uint;
-pub const PCRE2_EXTENDED: ::core::ffi::c_uint = 0x80 as ::core::ffi::c_uint;
+
+
+
+
 pub const PCRE2_MULTILINE: ::core::ffi::c_uint = 0x400 as ::core::ffi::c_uint;
 pub const PCRE2_NO_AUTO_CAPTURE: ::core::ffi::c_uint = 0x2000 as ::core::ffi::c_uint;
-pub const PCRE2_UCP: ::core::ffi::c_uint = 0x20000 as ::core::ffi::c_uint;
-pub const PCRE2_UNGREEDY: ::core::ffi::c_uint = 0x40000 as ::core::ffi::c_uint;
+
+
 pub const PCRE2_UTF: ::core::ffi::c_uint = 0x80000 as ::core::ffi::c_uint;
 pub const PCRE2_NEVER_BACKSLASH_C: ::core::ffi::c_uint = 0x100000 as ::core::ffi::c_uint;
-pub const PCRE2_EXTRA_CASELESS_RESTRICT: ::core::ffi::c_uint = 0x80 as ::core::ffi::c_uint;
+
 pub const PCRE2_JIT_COMPLETE: ::core::ffi::c_uint = 0x1 as ::core::ffi::c_uint;
 pub const PCRE2_NOTEMPTY_ATSTART: ::core::ffi::c_uint = 0x8 as ::core::ffi::c_uint;
 pub const PCRE2_ERROR_BACKSLASH_C_CALLER_DISABLED: ::core::ffi::c_int = 183 as ::core::ffi::c_int;

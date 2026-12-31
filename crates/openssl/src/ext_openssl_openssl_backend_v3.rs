@@ -613,8 +613,8 @@ pub type d2i_of_void = unsafe extern "C" fn(
     ::core::ffi::c_long,
 ) -> *mut ::core::ffi::c_void;
 pub type point_conversion_form_t = ::core::ffi::c_uint;
-pub const POINT_CONVERSION_HYBRID: point_conversion_form_t = 6;
-pub const POINT_CONVERSION_UNCOMPRESSED: point_conversion_form_t = 4;
+
+
 pub const POINT_CONVERSION_COMPRESSED: point_conversion_form_t = 2;
 pub type EC_GROUP = ec_group_st;
 pub type EC_POINT = ec_point_st;
@@ -755,8 +755,7 @@ pub const OSSL_KEYMGMT_SELECT_DOMAIN_PARAMETERS: ::core::ffi::c_int = 0x4
     as ::core::ffi::c_int;
 pub const OSSL_KEYMGMT_SELECT_OTHER_PARAMETERS: ::core::ffi::c_int = 0x80
     as ::core::ffi::c_int;
-pub const OSSL_KEYMGMT_SELECT_ALL_PARAMETERS: ::core::ffi::c_int = OSSL_KEYMGMT_SELECT_DOMAIN_PARAMETERS
-    | OSSL_KEYMGMT_SELECT_OTHER_PARAMETERS;
+
 pub unsafe fn php_openssl_backend_init() {
     OPENSSL_init_ssl(
         OPENSSL_INIT_LOAD_CONFIG as uint64_t,

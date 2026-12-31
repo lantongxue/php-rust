@@ -714,11 +714,11 @@ unsafe fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
 
 pub const SQLITE_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SQLITE_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const SQLITE_INTERRUPT: ::core::ffi::c_uint = 9 as ::core::ffi::c_uint;
-pub const SQLITE_NOTFOUND: ::core::ffi::c_uint = 12 as ::core::ffi::c_uint;
-pub const SQLITE_TOOBIG: ::core::ffi::c_uint = 18 as ::core::ffi::c_uint;
-pub const SQLITE_CONSTRAINT: ::core::ffi::c_uint = 19 as ::core::ffi::c_uint;
-pub const SQLITE_NOLFS: ::core::ffi::c_uint = 22 as ::core::ffi::c_uint;
+
+
+
+
+
 pub const SQLITE_OPEN_READWRITE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const SQLITE_OPEN_CREATE: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const SQLITE_OPEN_URI: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;

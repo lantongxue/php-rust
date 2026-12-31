@@ -102,17 +102,17 @@ pub const IR_LAST_TYPE: usize = 14;
 
 pub const IR_NOP: u8 = 0;
 pub const IR_C_BOOL: u8 = 1;
-pub const IR_C_U8: u8 = 2;
-pub const IR_C_U16: u8 = 3;
-pub const IR_C_U32: u8 = 4;
-pub const IR_C_U64: u8 = 5;
+
+
+
+
 pub const IR_C_ADDR: u8 = 6;
-pub const IR_C_CHAR: u8 = 7;
-pub const IR_C_I8: u8 = 8;
-pub const IR_C_I16: u8 = 9;
-pub const IR_C_I32: u8 = 10;
-pub const IR_C_I64: u8 = 11;
-pub const IR_C_DOUBLE: u8 = 12;
+
+
+
+
+
+
 pub const IR_C_FLOAT: u8 = 13;
 pub const IR_EQ: u8 = 14;
 pub const IR_NE: u8 = 15;
@@ -223,7 +223,7 @@ pub const IR_ASM_GOTO: u8 = 119;
 pub const IR_EXITCALL: u8 = 120;
 pub const IR_LAST_OP: usize = 121;
 
-pub static ir_type_flags: [u8; IR_LAST_TYPE] = [0, ((1<<7)|(1<<5))|1, ((1<<5))|1, ((1<<5))|2, ((1<<5))|4, ((1<<5))|8, ((1<<7)|(1<<5))|8, ((1<<7)|(1<<4))|1, ((1<<4))|1, ((1<<4))|2, ((1<<4))|4, ((1<<4))|8, ((1<<6))|8, ((1<<6))|4];
+
 pub static ir_type_name: IrPtrTable<IR_LAST_TYPE> = IrPtrTable([c"void".as_ptr(), c"BOOL".as_ptr(), c"U8".as_ptr(), c"U16".as_ptr(), c"U32".as_ptr(), c"U64".as_ptr(), c"ADDR".as_ptr(), c"CHAR".as_ptr(), c"I8".as_ptr(), c"I16".as_ptr(), c"I32".as_ptr(), c"I64".as_ptr(), c"DOUBLE".as_ptr(), c"FLOAT".as_ptr()]);
 pub static ir_type_size: [u8; IR_LAST_TYPE] = [0, 1, 1, 2, 4, 8, 8, 1, 1, 2, 4, 8, 8, 4];
 pub static ir_type_cname: IrPtrTable<IR_LAST_TYPE> = IrPtrTable([c"void".as_ptr(), c"bool".as_ptr(), c"uint8_t".as_ptr(), c"uint16_t".as_ptr(), c"uint32_t".as_ptr(), c"uint64_t".as_ptr(), c"uintptr_t".as_ptr(), c"char".as_ptr(), c"int8_t".as_ptr(), c"int16_t".as_ptr(), c"int32_t".as_ptr(), c"int64_t".as_ptr(), c"double".as_ptr(), c"float".as_ptr()]);
@@ -607,12 +607,12 @@ pub static ir_rule_name: IrPtrTable<IR_LAST_OP> = IrPtrTable([
 // @generated-tables-end
 
 // Type aliases / derived constants (ir.h:156-166, IR_64).
-pub const IR_SIZE_T: u8 = IR_U64;
-pub const IR_SSIZE_T: u8 = IR_I64;
+
+
 pub const IR_UINTPTR_T: u8 = IR_U64;
 pub const IR_INTPTR_T: u8 = IR_I64;
-pub const IR_C_UINTPTR: u8 = IR_U64;
-pub const IR_C_INTPTR: u8 = IR_I64;
+
+
 
 // IR_IS_TYPE_* (ir.h:143-146).
 pub fn ir_is_type_unsigned(t: u8) -> bool {
@@ -712,7 +712,7 @@ impl ir_insn {
 }
 
 // Context flags used by this round's TUs (ir.h:550-604).
-pub const IR_PROTO_MASK: u32 = 0xff;
+
 pub const IR_CALL_CONV_MASK: u32 = 0x0f;
 pub const IR_VARARG_FUNC: u32 = 1 << 4;
 pub const IR_CONST_FUNC: u32 = 1 << 5;
@@ -1201,12 +1201,7 @@ pub struct ir_hashtab {
     pub pos: u32,
 }
 
-#[repr(C)]
-pub struct ir_addrtab_bucket {
-    pub key: u64,
-    pub val: ir_ref,
-    pub next: u32,
-}
+
 
 fn ir_hashtab_hash_size(mut size: u32) -> u32 {
     size -= 1;
@@ -1684,7 +1679,7 @@ pub const IR_COPY_HARD: ir_ref = 1 << 0;
 pub const IR_OPT_FOLDING: u32 = 1 << 20;
 pub const IR_CONSTS_LIMIT_MIN: ir_ref = -(IR_TRUE - 1);
 pub const IR_INSNS_LIMIT_MIN: ir_ref = IR_UNUSED + 1;
-pub const IR_MAX_PROTO_PARAMS: u32 = 255;
+
 
 pub fn ir_is_sym_const(op: u8) -> bool {
     op == IR_STR || op == IR_SYM || op == IR_FUNC || op == IR_LABEL
