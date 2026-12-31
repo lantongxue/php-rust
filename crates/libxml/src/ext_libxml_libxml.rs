@@ -1,3 +1,5 @@
+use php_zend_core::zend_hash::zend_empty_array;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -91,8 +93,6 @@ pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 extern "C" {
     fn php_libxml_sniff_charset_from_stream(s: *const php_stream) -> *mut zend_string;
-    static std_object_handlers: zend_object_handlers;
-    static zend_empty_array: HashTable;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,

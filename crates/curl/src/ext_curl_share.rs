@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;
@@ -23,7 +24,6 @@ use crate::ext_curl_interface::curl_share_persistent_ce;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
     fn curl_share_init() -> *mut ::core::ffi::c_void;
     fn curl_share_setopt(
         share: *mut ::core::ffi::c_void,

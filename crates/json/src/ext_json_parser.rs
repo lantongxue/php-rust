@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_finit;
 use php_zend_core::zend_object_handlers::zend_std_write_property;
@@ -35,7 +36,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static zend_empty_array: HashTable;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

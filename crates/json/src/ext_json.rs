@@ -42,7 +42,6 @@ extern "C" {
         options: ::core::ffi::c_int,
         encoder: *mut php_json_encoder,
     ) -> zend_result;
-    static std_object_handlers: zend_object_handlers;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -312,6 +311,7 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::zend_argument_value_error;

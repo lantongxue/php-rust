@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -98,7 +99,6 @@ pub struct curl_mimepart {
 }
 extern "C" {
     static mut stderr: *mut FILE;
-    static std_object_handlers: zend_object_handlers;
     fn curl_mime_init(easy: *mut ::core::ffi::c_void) -> *mut curl_mime;
     fn curl_mime_free(mime: *mut curl_mime);
     fn curl_mime_addpart(mime: *mut curl_mime) -> *mut curl_mimepart;

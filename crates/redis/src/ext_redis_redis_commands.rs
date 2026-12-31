@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend::zend_type_error;
 use php_zend_core::zend_API::zend_wrong_param_count;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
@@ -151,7 +152,6 @@ extern "C" {
         dest: *mut *mut zval,
         arg_num: uint32_t,
     ) -> bool;
-    static zend_empty_array: HashTable;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
 }
 pub type size_t = usize;

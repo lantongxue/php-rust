@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -69,7 +70,6 @@ pub struct ldap {
     _private: [u8; 0],
 }
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
     static mut ber_pvt_opt_on: ::core::ffi::c_char;
     fn ber_scanf(
         ber: *mut BerElement,

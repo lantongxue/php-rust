@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::zend_empty_array;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_interfaces::zend_ce_iterator;
 use php_zend_core::zend_compile::executor_globals;
@@ -1271,8 +1273,6 @@ extern "C" {
     ) -> *mut RedisCmd;
     fn redis_add_reply_callback(redis_sock: *mut RedisSock) -> *mut fold_item;
     fn srand(__seed: ::core::ffi::c_uint);
-    static std_object_handlers: zend_object_handlers;
-    static zend_empty_array: HashTable;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     fn ZSTD_minCLevel() -> ::core::ffi::c_int;
 }

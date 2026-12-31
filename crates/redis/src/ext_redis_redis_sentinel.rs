@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
@@ -95,7 +96,6 @@ extern "C" {
         z_tab: *mut zval,
         ctx: RedisCmdCtx,
     ) -> ::core::ffi::c_int;
-    static std_object_handlers: zend_object_handlers;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

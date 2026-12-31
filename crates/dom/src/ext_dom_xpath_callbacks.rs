@@ -1,3 +1,4 @@
+use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_execute_API::zend_call_function;
@@ -60,7 +61,6 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 extern "C" {
-    static zend_empty_array: HashTable;
     static mut xmlFree: xmlFreeFunc;
     fn valuePop(ctxt: xmlXPathParserContextPtr) -> xmlXPathObjectPtr;
     fn valuePush(

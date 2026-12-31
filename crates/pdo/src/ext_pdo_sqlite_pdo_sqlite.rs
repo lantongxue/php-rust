@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_execute_API::get_active_function_or_method_name;
@@ -35,7 +36,6 @@ extern "C" {
     static pdo_sqlite_driver: pdo_driver_t;
     fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut pdo_dbh_ce: *mut zend_class_entry;
-    static std_object_handlers: zend_object_handlers;
     fn zend_declare_class_constant_ex(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

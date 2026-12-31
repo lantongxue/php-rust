@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_interfaces::zend_ce_aggregate;
 use php_zend_core::zend_compile::executor_globals;
@@ -404,7 +405,6 @@ extern "C" {
     fn php_dom_private_data_create() -> *mut php_dom_private_data;
     static php_dom_obj_map_noop: php_dom_obj_map_handler;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    static std_object_handlers: zend_object_handlers;
     static mut xmlFree: xmlFreeFunc;
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
 }

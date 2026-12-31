@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_exceptions::zend_ce_value_error;
@@ -145,7 +146,6 @@ extern "C" {
     static php_hash_3haval192_ops: php_hash_ops;
     static php_hash_3haval160_ops: php_hash_ops;
     static php_hash_3haval128_ops: php_hash_ops;
-    static std_object_handlers: zend_object_handlers;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

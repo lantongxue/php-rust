@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend::zend_standard_class_def;
 use php_zend_core::zend_string::zend_string_init_interned;
@@ -176,7 +177,6 @@ extern "C" {
         close_type: ::core::ffi::c_int,
         resource_status: ::core::ffi::c_int,
     );
-    static std_object_handlers: zend_object_handlers;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

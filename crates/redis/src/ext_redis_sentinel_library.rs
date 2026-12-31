@@ -25,7 +25,6 @@ extern "C" {
         z_tab: *mut zval,
         ctx: RedisCmdCtx,
     ) -> ::core::ffi::c_int;
-    static std_object_handlers: zend_object_handlers;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -297,6 +296,7 @@ pub const REDIS_CTX_DEFAULT: RedisCtxMode = 0;
 pub type FailableResultCallback = php_zend_layout::FailableResultCallback<zend_execute_data, zval, RedisSock, RedisCmdCtx>;
 pub type redis_object = php_zend_layout::RedisObject<RedisSock, zend_object>;
 pub type redis_sentinel_object = redis_object;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_hash::_zend_new_array_0;

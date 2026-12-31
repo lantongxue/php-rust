@@ -1,3 +1,4 @@
+use php_zend_core::zend_hash::zend_empty_array;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -152,7 +153,6 @@ extern "C" {
         res: *mut ::core::ffi::c_char,
     ) -> *const mbfl_encoding;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static zend_empty_array: HashTable;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     static mbfl_encoding_utf8: mbfl_encoding;

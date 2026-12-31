@@ -1,6 +1,5 @@
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
-    static zend_empty_array: HashTable;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -909,6 +908,7 @@ pub const IS_STRING_EX: ::core::ffi::c_int = IS_STRING | IS_TYPE_REFCOUNTED << Z
 pub const IS_ARRAY_EX: ::core::ffi::c_int =
     IS_ARRAY | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
+use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_API::add_index_long;
 use php_zend_core::zend::zend_strpprintf;
 use php_zend_core::zend::zend_throw_error;

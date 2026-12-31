@@ -1,3 +1,4 @@
+use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_string::zend_string_init_existing_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -115,7 +116,6 @@ extern "C" {
     fn zend_separate_class_constants_table(
         class_type: *mut zend_class_entry,
     ) -> *mut HashTable;
-    static zend_empty_array: HashTable;
     fn zend_get_property_info_for_slot_slow(
         obj: *mut zend_object,
         slot: *mut zval,

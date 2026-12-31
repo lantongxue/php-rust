@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_index_string;
@@ -47,7 +48,6 @@ extern "C" {
     fn _php_setup_easy_copy_handlers(ch: *mut php_curl, source: *mut php_curl);
     fn _php_curl_verify_handlers(ch: *mut php_curl, reporterror: bool);
     fn _php_curl_cleanup_handle(_: *mut php_curl);
-    static std_object_handlers: zend_object_handlers;
     fn curl_multi_init() -> *mut ::core::ffi::c_void;
     fn curl_multi_add_handle(
         multi_handle: *mut ::core::ffi::c_void,

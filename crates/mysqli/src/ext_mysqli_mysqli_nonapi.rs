@@ -1,3 +1,4 @@
+use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_init;
 use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
@@ -77,7 +78,6 @@ extern "C" {
     );
     fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
     static mut mysqli_globals: zend_mysqli_globals;
-    static zend_empty_array: HashTable;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

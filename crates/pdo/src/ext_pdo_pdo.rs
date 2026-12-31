@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::module_registry;
@@ -26,7 +27,6 @@ use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_fini_error_table;
 use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_init_error_table;
 use crate::ext_pdo_pdo_stmt::pdo_stmt_init;
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

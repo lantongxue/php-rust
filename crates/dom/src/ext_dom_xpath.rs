@@ -1,3 +1,4 @@
+use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -87,7 +88,6 @@ extern "C" {
     ) -> php_dom_in_scope_ns;
     static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
-    static zend_empty_array: HashTable;
     fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
     fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);
     fn xmlXPathNewContext(doc: xmlDocPtr) -> xmlXPathContextPtr;

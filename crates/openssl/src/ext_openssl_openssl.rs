@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_exceptions::zend_ce_value_error;
 use php_zend_core::zend_compile::executor_globals;
@@ -214,7 +215,6 @@ extern "C" {
         bio: *mut BIO,
         extension: *mut PHP_OPENSSL_X509_EXTENSION,
     ) -> ::core::ffi::c_int;
-    static std_object_handlers: zend_object_handlers;
     fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;
     fn OPENSSL_sk_value(
         _: *const OPENSSL_STACK,

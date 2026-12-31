@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_interfaces::zend_ce_aggregate;
 use php_zend_core::zend_exceptions::zend_ce_error;
@@ -237,7 +238,6 @@ extern "C" {
         -> *mut timelib_time;
     fn timelib_add(t: *mut timelib_time, interval: *mut timelib_rel_time) -> *mut timelib_time;
     fn round(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    static std_object_handlers: zend_object_handlers;
     fn rebuild_object_properties_internal(zobj: *mut zend_object) -> *mut HashTable;
     fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_parse_arg_number_slow(arg: *mut zval, dest: *mut *mut zval, arg_num: uint32_t) -> bool;

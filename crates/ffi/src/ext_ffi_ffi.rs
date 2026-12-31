@@ -1,6 +1,13 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_post_startup_cb;
+use php_zend_core::zend::zend_write;
+use php_zend_core::zend_exceptions::zend_ce_error;
+use php_zend_core::zend_hash::zend_empty_array;
+use php_zend_core::zend_object_handlers::std_object_handlers;
+use php_zend_core::zend_observer::zend_observer_fcall_op_array_extension;
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_known_strings;
@@ -67,15 +74,8 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    static std_object_handlers: zend_object_handlers;
-    static mut zend_write: zend_write_func_t;
-    static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static zend_empty_array: HashTable;
-    static mut zend_ce_error: *mut zend_class_entry;
     static mut sapi_module: sapi_module_struct;
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut ffi_type_void: ffi_type;
     static mut ffi_type_uint8: ffi_type;
     static mut ffi_type_sint8: ffi_type;

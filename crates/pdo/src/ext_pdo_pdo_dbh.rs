@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_observer::zend_observer_fcall_op_array_extension;
@@ -84,7 +85,6 @@ extern "C" {
         namelen: ::core::ffi::c_int,
     ) -> *mut pdo_driver_t;
     static mut pdo_dbh_ce: *mut zend_class_entry;
-    static std_object_handlers: zend_object_handlers;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,

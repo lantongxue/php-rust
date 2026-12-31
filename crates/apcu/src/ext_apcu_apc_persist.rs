@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_helpers::decl4::{apc_sma_malloc};
 use crate::ext_apcu_apc_cache::php_apc_serializer;
@@ -12,7 +13,6 @@ use crate::ext_apcu_apc_cache::php_apc_unserializer;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static zend_empty_array: HashTable;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
