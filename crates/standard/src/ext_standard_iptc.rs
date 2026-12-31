@@ -328,7 +328,7 @@ use php_zend_helpers::zend_string_efree;
 pub const M_EOI: ::core::ffi::c_int = 0xd9 as ::core::ffi::c_int;
 pub const M_SOS: ::core::ffi::c_uint = 218 as ::core::ffi::c_uint;
 pub const M_APP0: ::core::ffi::c_uint = 224 as ::core::ffi::c_uint;
-pub const M_APP1: ::core::ffi::c_uint = 225 as ::core::ffi::c_uint;
+
 pub const M_APP13: ::core::ffi::c_int = 0xed as ::core::ffi::c_int;
 unsafe fn php_iptc_put1(
     mut fp: *mut FILE,

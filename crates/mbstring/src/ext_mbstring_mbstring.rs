@@ -16737,9 +16737,9 @@ pub unsafe fn zif_mb_decode_mimeheader(
         }) as uint32_t;
 }
 pub const PHP_MBSTRING_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
-pub const PHP_STR_PAD_LEFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+
 pub const PHP_STR_PAD_RIGHT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const PHP_STR_PAD_BOTH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
+
 pub const PCRE2_CASELESS: ::core::ffi::c_uint = 0x8 as ::core::ffi::c_uint;
 pub const PCRE2_ZERO_TERMINATED: size_t = !(0 as ::core::ffi::c_int as size_t);
 pub const FIRST_DOUBLEWIDTH_CODEPOINT: ::core::ffi::c_int = 0x1100 as ::core::ffi::c_int;

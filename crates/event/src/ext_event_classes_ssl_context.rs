@@ -308,13 +308,13 @@ pub const PHP_EVENT_TLSv12_CLIENT_METHOD: C2RustUnnamed_16 = 11;
 pub const PHP_EVENT_TLSv11_SERVER_METHOD: C2RustUnnamed_16 = 10;
 pub const PHP_EVENT_TLSv11_CLIENT_METHOD: C2RustUnnamed_16 = 9;
 pub const PHP_EVENT_TLS_SERVER_METHOD: C2RustUnnamed_16 = 8;
-pub const PHP_EVENT_SSLv23_SERVER_METHOD: C2RustUnnamed_16 = 7;
-pub const PHP_EVENT_SSLv3_SERVER_METHOD: C2RustUnnamed_16 = 6;
-pub const PHP_EVENT_SSLv2_SERVER_METHOD: C2RustUnnamed_16 = 5;
+
+
+
 pub const PHP_EVENT_TLS_CLIENT_METHOD: C2RustUnnamed_16 = 4;
-pub const PHP_EVENT_SSLv23_CLIENT_METHOD: C2RustUnnamed_16 = 3;
-pub const PHP_EVENT_SSLv3_CLIENT_METHOD: C2RustUnnamed_16 = 2;
-pub const PHP_EVENT_SSLv2_CLIENT_METHOD: C2RustUnnamed_16 = 1;
+
+
+
 pub type _php_event_ssl_context_t = php_zend_layout::PhpEventSslContext<HashTable, SSL_CTX, zend_object>;
 pub type php_event_ssl_context_t = _php_event_ssl_context_t;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

@@ -411,7 +411,7 @@ pub type lxb_css_at_rule_type_t = uintptr_t;
 pub type lxb_css_rule_at_t = lxb_css_rule_at;
 pub type lxb_css_entry_at_rule_data_t = php_lexbor_layout::LxbCssEntryAtRuleData<lxb_char_t, uintptr_t, lxb_css_style_create_f, lxb_css_style_destroy_f, lxb_css_style_serialize_f>;
 pub type C2RustUnnamed_2 = ::core::ffi::c_uint;
-pub const LXB_CSS_AT_RULE__LAST_ENTRY: C2RustUnnamed_2 = 5;
+
 pub const LXB_CSS_AT_RULE_NAMESPACE: C2RustUnnamed_2 = 4;
 pub const LXB_CSS_AT_RULE_MEDIA: C2RustUnnamed_2 = 3;
 pub const LXB_CSS_AT_RULE_FONT_FACE: C2RustUnnamed_2 = 2;

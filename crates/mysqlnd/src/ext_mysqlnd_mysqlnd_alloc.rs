@@ -44,7 +44,6 @@ use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 
 use php_zend_helpers::sys::{free, memcpy};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_read_header_name;
-use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_read_body_name;
 
 pub type size_t = usize;
 pub type __uint8_t = u8;

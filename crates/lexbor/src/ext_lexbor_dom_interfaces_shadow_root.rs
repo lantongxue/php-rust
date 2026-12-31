@@ -98,8 +98,8 @@ pub struct lxb_dom_shadow_root {
     pub host: *mut lxb_dom_element_t,
 }
 pub type lxb_dom_shadow_root_mode_t = ::core::ffi::c_uint;
-pub const LXB_DOM_SHADOW_ROOT_MODE_CLOSED: lxb_dom_shadow_root_mode_t = 1;
-pub const LXB_DOM_SHADOW_ROOT_MODE_OPEN: lxb_dom_shadow_root_mode_t = 0;
+
+
 pub type lxb_dom_shadow_root_t = lxb_dom_shadow_root;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

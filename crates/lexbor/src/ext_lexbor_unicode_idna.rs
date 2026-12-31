@@ -90,7 +90,7 @@ pub const LXB_UNICODE_IDNA_MAPPED: C2RustUnnamed_0 = 4;
 pub const LXB_UNICODE_IDNA_IGNORED: C2RustUnnamed_0 = 3;
 pub const LXB_UNICODE_IDNA_DISALLOWED: C2RustUnnamed_0 = 2;
 pub const LXB_UNICODE_IDNA_DEVIATION: C2RustUnnamed_0 = 1;
-pub const LXB_UNICODE_IDNA__UNDEF: C2RustUnnamed_0 = 0;
+
 pub type lxb_unicode_idna_type_t = uint8_t;
 pub type lxb_unicode_normalizer = php_lexbor_layout::NominalLxbUnicodeNormalizer2<lxb_codepoint_t, lxb_char_t>;
 pub type lxb_unicode_buffer_t = php_lexbor_layout::LxbUnicodeBuffer<lxb_codepoint_t>;
@@ -106,18 +106,18 @@ pub struct lxb_unicode_idna_entry_t {
 }
 pub type lxb_unicode_idna_cb_f = php_zend_layout::OptRustFn4<*const lxb_codepoint_t, size_t, *mut ::core::ffi::c_void, lxb_status_t, lxb_status_t>;
 pub type lxb_unicode_idna_flag_t = ::core::ffi::c_uint;
-pub const LXB_UNICODE_IDNA_FLAG_VERIFY_DNS_LENGTH: lxb_unicode_idna_flag_t = 64;
+
 pub const LXB_UNICODE_IDNA_FLAG_TRANSITIONAL_PROCESSING: lxb_unicode_idna_flag_t = 32;
 pub const LXB_UNICODE_IDNA_FLAG_CHECK_JOINERS: lxb_unicode_idna_flag_t = 16;
 pub const LXB_UNICODE_IDNA_FLAG_CHECK_BIDI: lxb_unicode_idna_flag_t = 8;
 pub const LXB_UNICODE_IDNA_FLAG_CHECK_HYPHENS: lxb_unicode_idna_flag_t = 4;
-pub const LXB_UNICODE_IDNA_FLAG_USE_STD3ASCII_RULES: lxb_unicode_idna_flag_t = 2;
+
 pub const LXB_UNICODE_IDNA_FLAG_UNDEF: lxb_unicode_idna_flag_t = 0;
 pub type lxb_unicode_idna_t = php_lexbor_layout::LxbUnicodeIdna<lxb_unicode_normalizer_t>;
 pub type lxb_unicode_form_t = ::core::ffi::c_uint;
-pub const LXB_UNICODE_NFKD: lxb_unicode_form_t = 3;
-pub const LXB_UNICODE_NFKC: lxb_unicode_form_t = 2;
-pub const LXB_UNICODE_NFD: lxb_unicode_form_t = 1;
+
+
+
 pub const LXB_UNICODE_NFC: lxb_unicode_form_t = 0;
 #[derive(Copy, Clone)]
 #[repr(C)]

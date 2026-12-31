@@ -321,39 +321,39 @@ pub const MSGPACK_CS_HEADER: C2RustUnnamed_19 = 0;
 pub const MSGPACK_CT_MAP_KEY: C2RustUnnamed_20 = 1;
 pub const MSGPACK_CT_MAP_VALUE: C2RustUnnamed_20 = 2;
 pub const MSGPACK_CT_ARRAY_ITEM: C2RustUnnamed_20 = 0;
-pub const MSGPACK_CS_MAP_32: C2RustUnnamed_19 = 31;
-pub const MSGPACK_CS_MAP_16: C2RustUnnamed_19 = 30;
-pub const MSGPACK_CS_ARRAY_32: C2RustUnnamed_19 = 29;
-pub const MSGPACK_CS_ARRAY_16: C2RustUnnamed_19 = 28;
+
+
+
+
 pub const MSGPACK_ACS_EXT_VALUE: C2RustUnnamed_19 = 34;
 pub const MSGPACK_ACS_BIN_VALUE: C2RustUnnamed_19 = 33;
 pub const MSGPACK_ACS_STR_VALUE: C2RustUnnamed_19 = 32;
-pub const MSGPACK_CS_EXT_32: C2RustUnnamed_19 = 9;
-pub const MSGPACK_CS_BIN_32: C2RustUnnamed_19 = 6;
-pub const MSGPACK_CS_STR_32: C2RustUnnamed_19 = 27;
-pub const MSGPACK_CS_EXT_16: C2RustUnnamed_19 = 8;
-pub const MSGPACK_CS_BIN_16: C2RustUnnamed_19 = 5;
-pub const MSGPACK_CS_STR_16: C2RustUnnamed_19 = 26;
-pub const MSGPACK_CS_EXT_8: C2RustUnnamed_19 = 7;
-pub const MSGPACK_CS_BIN_8: C2RustUnnamed_19 = 4;
-pub const MSGPACK_CS_STR_8: C2RustUnnamed_19 = 25;
-pub const MSGPACK_CS_FIXEXT_16: C2RustUnnamed_19 = 24;
-pub const MSGPACK_CS_FIXEXT_8: C2RustUnnamed_19 = 23;
-pub const MSGPACK_CS_FIXEXT_4: C2RustUnnamed_19 = 22;
-pub const MSGPACK_CS_FIXEXT_2: C2RustUnnamed_19 = 21;
-pub const MSGPACK_CS_FIXEXT_1: C2RustUnnamed_19 = 20;
-pub const MSGPACK_CS_INT_64: C2RustUnnamed_19 = 19;
-pub const MSGPACK_CS_INT_32: C2RustUnnamed_19 = 18;
-pub const MSGPACK_CS_INT_16: C2RustUnnamed_19 = 17;
-pub const MSGPACK_CS_INT_8: C2RustUnnamed_19 = 16;
-pub const MSGPACK_CS_UINT_64: C2RustUnnamed_19 = 15;
-pub const MSGPACK_CS_UINT_32: C2RustUnnamed_19 = 14;
-pub const MSGPACK_CS_UINT_16: C2RustUnnamed_19 = 13;
-pub const MSGPACK_CS_UINT_8: C2RustUnnamed_19 = 12;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V33;
-pub const MSGPACK_CS_DOUBLE: C2RustUnnamed_19 = 11;
+
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V26;
-pub const MSGPACK_CS_FLOAT: C2RustUnnamed_19 = 10;
+
 pub const MSGPACK_SERIALIZE_TYPE_NONE: msgpack_serialize_type = 0;
 pub type msgpack_serialize_data_t = *mut HashTable;
 pub type msgpack_serialize_type = ::core::ffi::c_uint;

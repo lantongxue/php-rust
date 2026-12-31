@@ -231,15 +231,15 @@ pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 pub type CURLSH = ();
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
-pub const CURL_LOCK_DATA_LAST: C2RustUnnamed_15 = 8;
-pub const CURL_LOCK_DATA_HSTS: C2RustUnnamed_15 = 7;
+
+
 pub const CURL_LOCK_DATA_PSL: C2RustUnnamed_15 = 6;
 pub const CURL_LOCK_DATA_CONNECT: C2RustUnnamed_15 = 5;
 pub const CURL_LOCK_DATA_SSL_SESSION: C2RustUnnamed_15 = 4;
 pub const CURL_LOCK_DATA_DNS: C2RustUnnamed_15 = 3;
 pub const CURL_LOCK_DATA_COOKIE: C2RustUnnamed_15 = 2;
-pub const CURL_LOCK_DATA_SHARE: C2RustUnnamed_15 = 1;
-pub const CURL_LOCK_DATA_NONE: C2RustUnnamed_15 = 0;
+
+
 pub type CURLSHcode = ::core::ffi::c_uint;
 
 
@@ -249,10 +249,10 @@ pub type CURLSHcode = ::core::ffi::c_uint;
 pub const CURLSHE_BAD_OPTION: CURLSHcode = 1;
 pub const CURLSHE_OK: CURLSHcode = 0;
 pub type CURLSHoption = ::core::ffi::c_uint;
-pub const CURLSHOPT_LAST: CURLSHoption = 6;
-pub const CURLSHOPT_USERDATA: CURLSHoption = 5;
-pub const CURLSHOPT_UNLOCKFUNC: CURLSHoption = 4;
-pub const CURLSHOPT_LOCKFUNC: CURLSHoption = 3;
+
+
+
+
 pub const CURLSHOPT_UNSHARE: CURLSHoption = 2;
 pub const CURLSHOPT_SHARE: CURLSHoption = 1;
 pub const CURLSHOPT_NONE: CURLSHoption = 0;

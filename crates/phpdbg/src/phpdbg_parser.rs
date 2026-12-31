@@ -342,7 +342,7 @@ pub type PHPDBG_STYPE = phpdbg_param_t;
 pub type yysymbol_kind_t = ::core::ffi::c_int;
 
 
-pub const YYSYMBOL_parameter: yysymbol_kind_t = 27;
+
 
 
 
@@ -360,13 +360,13 @@ pub const YYSYMBOL_YYACCEPT: yysymbol_kind_t = 23;
 
 
 
-pub const YYSYMBOL_T_STRING: yysymbol_kind_t = 9;
 
 
-pub const YYSYMBOL_T_IF: yysymbol_kind_t = 6;
 
 
-pub const YYSYMBOL_T_EVAL: yysymbol_kind_t = 3;
+
+
+
 pub const YYSYMBOL_YYUNDEF: yysymbol_kind_t = 2;
 pub const YYSYMBOL_YYerror: yysymbol_kind_t = 1;
 pub const YYSYMBOL_YYEOF: yysymbol_kind_t = 0;
@@ -391,12 +391,12 @@ pub const PHPDBG_error: phpdbg_tokentype = 256;
 pub type yyalloc = php_zend_layout::YyallocV2<yy_state_t, PHPDBG_STYPE>;
 pub type phpdbg_tokentype = ::core::ffi::c_int;
 pub const T_REQ_ID: phpdbg_tokentype = 277;
-pub const T_UNEXPECTED: phpdbg_tokentype = 276;
+
 pub const T_INPUT: phpdbg_tokentype = 275;
 pub const T_ID: phpdbg_tokentype = 274;
 pub const T_OPCODE: phpdbg_tokentype = 273;
 pub const T_ADDR: phpdbg_tokentype = 272;
-pub const T_LITERAL: phpdbg_tokentype = 271;
+
 pub const T_DIGITS: phpdbg_tokentype = 270;
 pub const T_PROTO: phpdbg_tokentype = 269;
 pub const T_SEPARATOR: phpdbg_tokentype = 268;

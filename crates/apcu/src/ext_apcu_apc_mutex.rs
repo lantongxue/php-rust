@@ -80,7 +80,7 @@ pub type zend_signal_globals_t = _zend_signal_globals_t;
 pub type zend_bool = bool;
 pub type C2RustUnnamed_10 = ::core::ffi::c_uint;
 pub const PTHREAD_PROCESS_SHARED: C2RustUnnamed_10 = 1;
-pub const PTHREAD_PROCESS_PRIVATE: C2RustUnnamed_10 = 0;
+
 pub type apc_mutex_t = pthread_mutex_t;
 static mut apc_mutex_ready: zend_bool = false;
 static mut apc_mutex_attr: pthread_mutexattr_t = pthread_mutexattr_t {

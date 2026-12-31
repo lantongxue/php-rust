@@ -1719,8 +1719,8 @@ pub const GrayChannel: ChannelType = 1;
 pub const RedChannel: ChannelType = 1;
 pub const UndefinedChannel: ChannelType = 0;
 pub type ClassType = ::core::ffi::c_uint;
-pub const PseudoClass: ClassType = 2;
-pub const DirectClass: ClassType = 1;
+
+
 pub const UndefinedClass: ClassType = 0;
 pub type MagickBooleanType = ::core::ffi::c_uint;
 pub const MagickTrue: MagickBooleanType = 1;
@@ -1901,16 +1901,16 @@ pub struct _Image {
     pub tietz_offset: ::core::ffi::c_long,
 }
 pub type PixelIntensityMethod = ::core::ffi::c_uint;
-pub const MSPixelIntensityMethod: PixelIntensityMethod = 9;
-pub const RMSPixelIntensityMethod: PixelIntensityMethod = 8;
-pub const Rec709LuminancePixelIntensityMethod: PixelIntensityMethod = 7;
-pub const Rec709LumaPixelIntensityMethod: PixelIntensityMethod = 6;
-pub const Rec601LuminancePixelIntensityMethod: PixelIntensityMethod = 5;
-pub const Rec601LumaPixelIntensityMethod: PixelIntensityMethod = 4;
-pub const LightnessPixelIntensityMethod: PixelIntensityMethod = 3;
-pub const BrightnessPixelIntensityMethod: PixelIntensityMethod = 2;
-pub const AveragePixelIntensityMethod: PixelIntensityMethod = 1;
-pub const UndefinedPixelIntensityMethod: PixelIntensityMethod = 0;
+
+
+
+
+
+
+
+
+
+
 pub type ImageType = ::core::ffi::c_uint;
 pub const PaletteBilevelMatteType: ImageType = 11;
 pub const OptimizeType: ImageType = 10;
@@ -1978,9 +1978,9 @@ pub struct _TimerInfo {
     pub signature: size_t,
 }
 pub type TimerState = ::core::ffi::c_uint;
-pub const RunningTimerState: TimerState = 2;
-pub const StoppedTimerState: TimerState = 1;
-pub const UndefinedTimerState: TimerState = 0;
+
+
+
 pub type Timer = _Timer;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2088,9 +2088,9 @@ pub const NorthWestGravity: GravityType = 1;
 pub const ForgetGravity: GravityType = 0;
 pub const UndefinedGravity: GravityType = 0;
 pub type EndianType = ::core::ffi::c_uint;
-pub const MSBEndian: EndianType = 2;
-pub const LSBEndian: EndianType = 1;
-pub const UndefinedEndian: EndianType = 0;
+
+
+
 pub type InterlaceType = ::core::ffi::c_uint;
 pub const PNGInterlace: InterlaceType = 7;
 pub const JPEGInterlace: InterlaceType = 6;
@@ -2359,7 +2359,7 @@ pub const IntegerPixel: StorageType = 4;
 pub const FloatPixel: StorageType = 3;
 pub const DoublePixel: StorageType = 2;
 pub const CharPixel: StorageType = 1;
-pub const UndefinedPixel: StorageType = 0;
+
 pub type AlphaChannelType = ::core::ffi::c_uint;
 pub const DisassociateAlphaChannel: AlphaChannelType = 14;
 pub const AssociateAlphaChannel: AlphaChannelType = 13;
@@ -2438,7 +2438,7 @@ pub const DilateMorphology: MorphologyMethod = 4;
 pub const ErodeMorphology: MorphologyMethod = 3;
 pub const CorrelateMorphology: MorphologyMethod = 2;
 pub const ConvolveMorphology: MorphologyMethod = 1;
-pub const UndefinedMorphology: MorphologyMethod = 0;
+
 pub type KernelInfo = php_zend_layout::Kernelinfo<KernelInfoType>;
 pub type ImageLayerMethod = ::core::ffi::c_uint;
 pub const TrimBoundsLayer: ImageLayerMethod = 16;
@@ -2460,7 +2460,7 @@ pub const CoalesceLayer: ImageLayerMethod = 1;
 pub const UndefinedLayer: ImageLayerMethod = 0;
 pub type MetricType = ::core::ffi::c_uint;
 pub const PerceptualHashErrorMetric: MetricType = 255;
-pub const UndefinedErrorMetric: MetricType = 0;
+
 pub const FuzzErrorMetric: MetricType = 9;
 pub const NormalizedCrossCorrelationErrorMetric: MetricType = 8;
 pub const RootMeanSquaredErrorMetric: MetricType = 7;
@@ -2519,12 +2519,12 @@ pub const ImpulseNoise: NoiseType = 4;
 pub const MultiplicativeGaussianNoise: NoiseType = 3;
 pub const GaussianNoise: NoiseType = 2;
 pub const UniformNoise: NoiseType = 1;
-pub const UndefinedNoise: NoiseType = 0;
+
 pub type MontageMode = ::core::ffi::c_uint;
 pub const ConcatenateMode: MontageMode = 3;
 pub const UnframeMode: MontageMode = 2;
 pub const FrameMode: MontageMode = 1;
-pub const UndefinedMode: MontageMode = 0;
+
 pub type ResourceType = ::core::ffi::c_uint;
 pub const ListLengthResource: ResourceType = 11;
 pub const HeightResource: ResourceType = 10;
@@ -2557,7 +2557,7 @@ pub struct _ChannelStatistics {
 }
 pub type ChannelStatistics = _ChannelStatistics;
 pub type MagickEvaluateOperator = ::core::ffi::c_uint;
-pub const InverseLogEvaluateOperator: MagickEvaluateOperator = 33;
+
 pub const RootMeanSquareEvaluateOperator: MagickEvaluateOperator = 32;
 pub const SumEvaluateOperator: MagickEvaluateOperator = 31;
 pub const MedianEvaluateOperator: MagickEvaluateOperator = 30;
@@ -2607,7 +2607,7 @@ pub const MedianStatistic: StatisticType = 4;
 pub const MeanStatistic: StatisticType = 3;
 pub const MaximumStatistic: StatisticType = 2;
 pub const GradientStatistic: StatisticType = 1;
-pub const UndefinedStatistic: StatisticType = 0;
+
 pub type PixelWand = _PixelWand;
 pub type DrawingWand = _DrawingWand;
 pub type PixelIterator = _PixelIterator;
@@ -2663,7 +2663,7 @@ pub const ImagickWriteImages: ImagickOperationType = 4;
 pub const ImagickWriteImage: ImagickOperationType = 3;
 pub const ImagickPingImage: ImagickOperationType = 2;
 pub const ImagickReadImage: ImagickOperationType = 1;
-pub const ImagickUndefinedOperation: ImagickOperationType = 0;
+
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

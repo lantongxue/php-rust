@@ -372,7 +372,7 @@ pub const ImagickWriteImages: ImagickOperationType = 4;
 pub const ImagickWriteImage: ImagickOperationType = 3;
 pub const ImagickPingImage: ImagickOperationType = 2;
 pub const ImagickReadImage: ImagickOperationType = 1;
-pub const ImagickUndefinedOperation: ImagickOperationType = 0;
+
 pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR

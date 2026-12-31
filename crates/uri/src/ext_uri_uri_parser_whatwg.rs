@@ -489,7 +489,7 @@ pub type lxb_unicode_de_handler_f = php_zend_layout::LxbUnicodeDeHandlerF<lxb_un
 pub type lxb_unicode_normalizer_t = lxb_unicode_normalizer;
 pub type lxb_unicode_idna_t = php_lexbor_layout::LxbUnicodeIdna<lxb_unicode_normalizer_t>;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
-pub const LXB_URL_ERROR_TYPE__LAST_ENTRY: C2RustUnnamed_17 = 29;
+
 pub const LXB_URL_ERROR_TYPE_FILE_INVALID_WINDOWS_DRIVE_LETTER_HOST: C2RustUnnamed_17 = 28;
 pub const LXB_URL_ERROR_TYPE_FILE_INVALID_WINDOWS_DRIVE_LETTER: C2RustUnnamed_17 = 27;
 pub const LXB_URL_ERROR_TYPE_PORT_INVALID: C2RustUnnamed_17 = 26;
@@ -517,10 +517,10 @@ pub const LXB_URL_ERROR_TYPE_IPV4_TOO_MANY_PARTS: C2RustUnnamed_17 = 5;
 pub const LXB_URL_ERROR_TYPE_IPV4_EMPTY_PART: C2RustUnnamed_17 = 4;
 pub const LXB_URL_ERROR_TYPE_HOST_INVALID_CODE_POINT: C2RustUnnamed_17 = 3;
 pub const LXB_URL_ERROR_TYPE_DOMAIN_INVALID_CODE_POINT: C2RustUnnamed_17 = 2;
-pub const LXB_URL_ERROR_TYPE_DOMAIN_TO_UNICODE: C2RustUnnamed_17 = 1;
+
 pub const LXB_URL_ERROR_TYPE_DOMAIN_TO_ASCII: C2RustUnnamed_17 = 0;
 pub type lxb_url_scheme_type_t = ::core::ffi::c_uint;
-pub const LXB_URL_SCHEMEL_TYPE__LAST_ENTRY: lxb_url_scheme_type_t = 8;
+
 pub const LXB_URL_SCHEMEL_TYPE_FILE: lxb_url_scheme_type_t = 7;
 pub const LXB_URL_SCHEMEL_TYPE_FTP: lxb_url_scheme_type_t = 6;
 pub const LXB_URL_SCHEMEL_TYPE_WSS: lxb_url_scheme_type_t = 5;

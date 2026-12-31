@@ -1408,16 +1408,16 @@ pub unsafe extern "C" fn file_trycdf(
 pub const HWP5_SIGNATURE: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"HWP Document File\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const CDF_DIR_TYPE_USER_STORAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const CDF_DIR_TYPE_USER_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const CDF_NULL: uint32_t = 1 as uint32_t;
-pub const CDF_SIGNED16: uint32_t = 2 as uint32_t;
-pub const CDF_SIGNED32: uint32_t = 3 as uint32_t;
-pub const CDF_FLOAT: uint32_t = 4 as uint32_t;
-pub const CDF_DOUBLE: uint32_t = 5 as uint32_t;
-pub const CDF_UNSIGNED32: uint32_t = 19 as uint32_t;
-pub const CDF_LENGTH32_STRING: uint32_t = 30 as uint32_t;
+
+
+
+
+
+
+
 pub const CDF_LENGTH32_WSTRING: ::core::ffi::c_int = 0x1f as ::core::ffi::c_int;
-pub const CDF_FILETIME: uint32_t = 64 as uint32_t;
-pub const CDF_CLIPBOARD: uint32_t = 71 as uint32_t;
+
+
 pub const CDF_PROPERTY_NAME_OF_APPLICATION: ::core::ffi::c_int = 0x12
     as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

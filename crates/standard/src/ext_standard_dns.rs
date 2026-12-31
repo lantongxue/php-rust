@@ -5310,16 +5310,4 @@ pub const PHP_DNS_NAPTR: ::core::ffi::c_int = 0x4000000 as ::core::ffi::c_int;
 pub const PHP_DNS_AAAA: ::core::ffi::c_int = 0x8000000 as ::core::ffi::c_int;
 pub const PHP_DNS_ANY: ::core::ffi::c_int = 0x10000000 as ::core::ffi::c_int;
 pub const PHP_DNS_NUM_TYPES: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
-pub const PHP_DNS_ALL: ::core::ffi::c_int = PHP_DNS_A
-    | PHP_DNS_NS
-    | PHP_DNS_CNAME
-    | PHP_DNS_SOA
-    | PHP_DNS_PTR
-    | PHP_DNS_HINFO
-    | PHP_DNS_CAA
-    | PHP_DNS_MX
-    | PHP_DNS_TXT
-    | PHP_DNS_A6
-    | PHP_DNS_SRV
-    | PHP_DNS_NAPTR
-    | PHP_DNS_AAAA;
+

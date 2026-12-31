@@ -258,7 +258,7 @@ pub struct DBT {
     pub size: size_t,
 }
 pub type DBTYPE = ::core::ffi::c_uint;
-pub const DB_RECNO: DBTYPE = 2;
+
 pub const DB_HASH: DBTYPE = 1;
 pub const DB_BTREE: DBTYPE = 0;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

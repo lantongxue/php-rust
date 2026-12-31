@@ -1478,38 +1478,38 @@ pub const LXB_CSS_PROPERTY_ALIGN_CONTENT: C2RustUnnamed_9 = 2;
 pub const LXB_CSS_PROPERTY__CUSTOM: C2RustUnnamed_9 = 1;
 pub const LXB_CSS_PROPERTY__UNDEF: C2RustUnnamed_9 = 0;
 pub type C2RustUnnamed_10 = ::core::ffi::c_uint;
-pub const LXB_CSS_ALIGN_CONTENT_STRETCH: C2RustUnnamed_10 = 10;
-pub const LXB_CSS_ALIGN_CONTENT_SPACE_AROUND: C2RustUnnamed_10 = 9;
-pub const LXB_CSS_ALIGN_CONTENT_SPACE_BETWEEN: C2RustUnnamed_10 = 8;
-pub const LXB_CSS_ALIGN_CONTENT_CENTER: C2RustUnnamed_10 = 7;
-pub const LXB_CSS_ALIGN_CONTENT_FLEX_END: C2RustUnnamed_10 = 6;
-pub const LXB_CSS_ALIGN_CONTENT_FLEX_START: C2RustUnnamed_10 = 5;
+
+
+
+
+
+
 pub type C2RustUnnamed_11 = ::core::ffi::c_uint;
-pub const LXB_CSS_ALIGN_ITEMS_STRETCH: C2RustUnnamed_11 = 10;
-pub const LXB_CSS_ALIGN_ITEMS_BASELINE: C2RustUnnamed_11 = 11;
-pub const LXB_CSS_ALIGN_ITEMS_CENTER: C2RustUnnamed_11 = 7;
-pub const LXB_CSS_ALIGN_ITEMS_FLEX_END: C2RustUnnamed_11 = 6;
-pub const LXB_CSS_ALIGN_ITEMS_FLEX_START: C2RustUnnamed_11 = 5;
+
+
+
+
+
 pub type C2RustUnnamed_12 = ::core::ffi::c_uint;
-pub const LXB_CSS_ALIGN_SELF_STRETCH: C2RustUnnamed_12 = 10;
-pub const LXB_CSS_ALIGN_SELF_BASELINE: C2RustUnnamed_12 = 11;
-pub const LXB_CSS_ALIGN_SELF_CENTER: C2RustUnnamed_12 = 7;
-pub const LXB_CSS_ALIGN_SELF_FLEX_END: C2RustUnnamed_12 = 6;
-pub const LXB_CSS_ALIGN_SELF_FLEX_START: C2RustUnnamed_12 = 5;
-pub const LXB_CSS_ALIGN_SELF_AUTO: C2RustUnnamed_12 = 12;
+
+
+
+
+
+
 pub type C2RustUnnamed_13 = ::core::ffi::c_uint;
-pub const LXB_CSS_ALIGNMENT_BASELINE_TEXT_TOP: C2RustUnnamed_13 = 19;
-pub const LXB_CSS_ALIGNMENT_BASELINE_MATHEMATICAL: C2RustUnnamed_13 = 18;
-pub const LXB_CSS_ALIGNMENT_BASELINE_CENTRAL: C2RustUnnamed_13 = 17;
-pub const LXB_CSS_ALIGNMENT_BASELINE_MIDDLE: C2RustUnnamed_13 = 16;
-pub const LXB_CSS_ALIGNMENT_BASELINE_IDEOGRAPHIC: C2RustUnnamed_13 = 15;
-pub const LXB_CSS_ALIGNMENT_BASELINE_ALPHABETIC: C2RustUnnamed_13 = 14;
-pub const LXB_CSS_ALIGNMENT_BASELINE_TEXT_BOTTOM: C2RustUnnamed_13 = 13;
-pub const LXB_CSS_ALIGNMENT_BASELINE_BASELINE: C2RustUnnamed_13 = 11;
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_14 = ::core::ffi::c_uint;
-pub const LXB_CSS_BASELINE_SOURCE_LAST: C2RustUnnamed_14 = 27;
-pub const LXB_CSS_BASELINE_SOURCE_FIRST: C2RustUnnamed_14 = 26;
-pub const LXB_CSS_BASELINE_SOURCE_AUTO: C2RustUnnamed_14 = 12;
+
+
+
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 
 
@@ -1529,15 +1529,15 @@ pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 
 
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
-pub const LXB_CSS_CLEAR_NONE: C2RustUnnamed_17 = 31;
-pub const LXB_CSS_CLEAR_BOTTOM: C2RustUnnamed_17 = 25;
-pub const LXB_CSS_CLEAR_TOP: C2RustUnnamed_17 = 24;
-pub const LXB_CSS_CLEAR_RIGHT: C2RustUnnamed_17 = 48;
-pub const LXB_CSS_CLEAR_LEFT: C2RustUnnamed_17 = 47;
-pub const LXB_CSS_CLEAR_BLOCK_END: C2RustUnnamed_17 = 46;
-pub const LXB_CSS_CLEAR_BLOCK_START: C2RustUnnamed_17 = 45;
-pub const LXB_CSS_CLEAR_INLINE_END: C2RustUnnamed_17 = 44;
-pub const LXB_CSS_CLEAR_INLINE_START: C2RustUnnamed_17 = 43;
+
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
 pub const LXB_CSS_COLOR_COLOR: C2RustUnnamed_18 = 228;
 pub const LXB_CSS_COLOR_OKLCH: C2RustUnnamed_18 = 227;
@@ -1720,124 +1720,124 @@ pub const LXB_CSS_COLOR_HEX: C2RustUnnamed_18 = 51;
 pub const LXB_CSS_COLOR_TRANSPARENT: C2RustUnnamed_18 = 50;
 pub const LXB_CSS_COLOR_CURRENTCOLOR: C2RustUnnamed_18 = 49;
 pub type C2RustUnnamed_19 = ::core::ffi::c_uint;
-pub const LXB_CSS_DIRECTION_RTL: C2RustUnnamed_19 = 230;
-pub const LXB_CSS_DIRECTION_LTR: C2RustUnnamed_19 = 229;
+
+
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
-pub const LXB_CSS_DISPLAY_INLINE_GRID: C2RustUnnamed_20 = 257;
-pub const LXB_CSS_DISPLAY_INLINE_FLEX: C2RustUnnamed_20 = 256;
-pub const LXB_CSS_DISPLAY_INLINE_TABLE: C2RustUnnamed_20 = 255;
-pub const LXB_CSS_DISPLAY_INLINE_BLOCK: C2RustUnnamed_20 = 254;
-pub const LXB_CSS_DISPLAY_NONE: C2RustUnnamed_20 = 31;
-pub const LXB_CSS_DISPLAY_CONTENTS: C2RustUnnamed_20 = 253;
-pub const LXB_CSS_DISPLAY_RUBY_TEXT_CONTAINER: C2RustUnnamed_20 = 252;
-pub const LXB_CSS_DISPLAY_RUBY_BASE_CONTAINER: C2RustUnnamed_20 = 251;
-pub const LXB_CSS_DISPLAY_RUBY_TEXT: C2RustUnnamed_20 = 250;
-pub const LXB_CSS_DISPLAY_RUBY_BASE: C2RustUnnamed_20 = 249;
-pub const LXB_CSS_DISPLAY_TABLE_CAPTION: C2RustUnnamed_20 = 248;
-pub const LXB_CSS_DISPLAY_TABLE_COLUMN: C2RustUnnamed_20 = 247;
-pub const LXB_CSS_DISPLAY_TABLE_COLUMN_GROUP: C2RustUnnamed_20 = 246;
-pub const LXB_CSS_DISPLAY_TABLE_CELL: C2RustUnnamed_20 = 245;
-pub const LXB_CSS_DISPLAY_TABLE_ROW: C2RustUnnamed_20 = 244;
-pub const LXB_CSS_DISPLAY_TABLE_FOOTER_GROUP: C2RustUnnamed_20 = 243;
-pub const LXB_CSS_DISPLAY_TABLE_HEADER_GROUP: C2RustUnnamed_20 = 242;
-pub const LXB_CSS_DISPLAY_TABLE_ROW_GROUP: C2RustUnnamed_20 = 241;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const LXB_CSS_DISPLAY_LIST_ITEM: C2RustUnnamed_20 = 240;
-pub const LXB_CSS_DISPLAY_RUBY: C2RustUnnamed_20 = 239;
-pub const LXB_CSS_DISPLAY_GRID: C2RustUnnamed_20 = 238;
-pub const LXB_CSS_DISPLAY_FLEX: C2RustUnnamed_20 = 237;
-pub const LXB_CSS_DISPLAY_TABLE: C2RustUnnamed_20 = 236;
-pub const LXB_CSS_DISPLAY_FLOW_ROOT: C2RustUnnamed_20 = 235;
-pub const LXB_CSS_DISPLAY_FLOW: C2RustUnnamed_20 = 234;
-pub const LXB_CSS_DISPLAY_RUN_IN: C2RustUnnamed_20 = 233;
-pub const LXB_CSS_DISPLAY_INLINE: C2RustUnnamed_20 = 232;
-pub const LXB_CSS_DISPLAY_BLOCK: C2RustUnnamed_20 = 231;
+
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_21 = ::core::ffi::c_uint;
-pub const LXB_CSS_DOMINANT_BASELINE_TEXT_TOP: C2RustUnnamed_21 = 19;
-pub const LXB_CSS_DOMINANT_BASELINE_HANGING: C2RustUnnamed_21 = 258;
-pub const LXB_CSS_DOMINANT_BASELINE_MATHEMATICAL: C2RustUnnamed_21 = 18;
-pub const LXB_CSS_DOMINANT_BASELINE_CENTRAL: C2RustUnnamed_21 = 17;
-pub const LXB_CSS_DOMINANT_BASELINE_MIDDLE: C2RustUnnamed_21 = 16;
-pub const LXB_CSS_DOMINANT_BASELINE_IDEOGRAPHIC: C2RustUnnamed_21 = 15;
-pub const LXB_CSS_DOMINANT_BASELINE_ALPHABETIC: C2RustUnnamed_21 = 14;
-pub const LXB_CSS_DOMINANT_BASELINE_TEXT_BOTTOM: C2RustUnnamed_21 = 13;
-pub const LXB_CSS_DOMINANT_BASELINE_AUTO: C2RustUnnamed_21 = 12;
+
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_22 = ::core::ffi::c_uint;
-pub const LXB_CSS_FLEX_DIRECTION_COLUMN_REVERSE: C2RustUnnamed_22 = 263;
-pub const LXB_CSS_FLEX_DIRECTION_COLUMN: C2RustUnnamed_22 = 262;
-pub const LXB_CSS_FLEX_DIRECTION_ROW_REVERSE: C2RustUnnamed_22 = 261;
-pub const LXB_CSS_FLEX_DIRECTION_ROW: C2RustUnnamed_22 = 260;
+
+
+
+
 pub type C2RustUnnamed_23 = ::core::ffi::c_uint;
 pub const LXB_CSS_FLEX_GROW__NUMBER: C2RustUnnamed_23 = 264;
 pub type C2RustUnnamed_24 = ::core::ffi::c_uint;
 pub const LXB_CSS_FLEX_SHRINK__NUMBER: C2RustUnnamed_24 = 264;
 pub type C2RustUnnamed_25 = ::core::ffi::c_uint;
-pub const LXB_CSS_FLEX_WRAP_WRAP_REVERSE: C2RustUnnamed_25 = 267;
-pub const LXB_CSS_FLEX_WRAP_WRAP: C2RustUnnamed_25 = 266;
-pub const LXB_CSS_FLEX_WRAP_NOWRAP: C2RustUnnamed_25 = 265;
+
+
+
 pub type C2RustUnnamed_26 = ::core::ffi::c_uint;
-pub const LXB_CSS_FLOAT_NONE: C2RustUnnamed_26 = 31;
-pub const LXB_CSS_FLOAT_BOTTOM: C2RustUnnamed_26 = 25;
-pub const LXB_CSS_FLOAT_TOP: C2RustUnnamed_26 = 24;
-pub const LXB_CSS_FLOAT_RIGHT: C2RustUnnamed_26 = 48;
-pub const LXB_CSS_FLOAT_LEFT: C2RustUnnamed_26 = 47;
+
+
+
+
+
 pub const LXB_CSS_FLOAT_SNAP_INLINE: C2RustUnnamed_26 = 272;
-pub const LXB_CSS_FLOAT_NEAR: C2RustUnnamed_26 = 271;
-pub const LXB_CSS_FLOAT_END: C2RustUnnamed_26 = 270;
-pub const LXB_CSS_FLOAT_START: C2RustUnnamed_26 = 269;
+
+
+
 pub const LXB_CSS_FLOAT_SNAP_BLOCK: C2RustUnnamed_26 = 268;
-pub const LXB_CSS_FLOAT_INLINE_END: C2RustUnnamed_26 = 44;
-pub const LXB_CSS_FLOAT_INLINE_START: C2RustUnnamed_26 = 43;
-pub const LXB_CSS_FLOAT_BLOCK_END: C2RustUnnamed_26 = 46;
-pub const LXB_CSS_FLOAT_BLOCK_START: C2RustUnnamed_26 = 45;
+
+
+
+
 pub type C2RustUnnamed_27 = ::core::ffi::c_uint;
-pub const LXB_CSS_FLOAT_DEFER_NONE: C2RustUnnamed_27 = 31;
-pub const LXB_CSS_FLOAT_DEFER_LAST: C2RustUnnamed_27 = 27;
+
+
 pub const LXB_CSS_FLOAT_DEFER__INTEGER: C2RustUnnamed_27 = 273;
 pub type C2RustUnnamed_28 = ::core::ffi::c_uint;
-pub const LXB_CSS_FLOAT_REFERENCE_PAGE: C2RustUnnamed_28 = 275;
-pub const LXB_CSS_FLOAT_REFERENCE_REGION: C2RustUnnamed_28 = 274;
-pub const LXB_CSS_FLOAT_REFERENCE_COLUMN: C2RustUnnamed_28 = 262;
-pub const LXB_CSS_FLOAT_REFERENCE_INLINE: C2RustUnnamed_28 = 232;
+
+
+
+
 pub type C2RustUnnamed_29 = ::core::ffi::c_uint;
 pub const LXB_CSS_FONT_SIZE__LENGTH: C2RustUnnamed_29 = 20;
-pub const LXB_CSS_FONT_SIZE_MATH: C2RustUnnamed_29 = 283;
-pub const LXB_CSS_FONT_SIZE_SMALLER: C2RustUnnamed_29 = 297;
-pub const LXB_CSS_FONT_SIZE_LARGER: C2RustUnnamed_29 = 296;
-pub const LXB_CSS_FONT_SIZE_XXX_LARGE: C2RustUnnamed_29 = 295;
-pub const LXB_CSS_FONT_SIZE_XX_LARGE: C2RustUnnamed_29 = 294;
-pub const LXB_CSS_FONT_SIZE_X_LARGE: C2RustUnnamed_29 = 293;
-pub const LXB_CSS_FONT_SIZE_LARGE: C2RustUnnamed_29 = 292;
-pub const LXB_CSS_FONT_SIZE_MEDIUM: C2RustUnnamed_29 = 29;
-pub const LXB_CSS_FONT_SIZE_SMALL: C2RustUnnamed_29 = 291;
-pub const LXB_CSS_FONT_SIZE_X_SMALL: C2RustUnnamed_29 = 290;
-pub const LXB_CSS_FONT_SIZE_XX_SMALL: C2RustUnnamed_29 = 289;
+
+
+
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_30 = ::core::ffi::c_uint;
-pub const LXB_CSS_FONT_STRETCH_ULTRA_EXPANDED: C2RustUnnamed_30 = 306;
-pub const LXB_CSS_FONT_STRETCH_EXTRA_EXPANDED: C2RustUnnamed_30 = 305;
-pub const LXB_CSS_FONT_STRETCH_EXPANDED: C2RustUnnamed_30 = 304;
-pub const LXB_CSS_FONT_STRETCH_SEMI_EXPANDED: C2RustUnnamed_30 = 303;
-pub const LXB_CSS_FONT_STRETCH_SEMI_CONDENSED: C2RustUnnamed_30 = 302;
-pub const LXB_CSS_FONT_STRETCH_CONDENSED: C2RustUnnamed_30 = 301;
-pub const LXB_CSS_FONT_STRETCH_EXTRA_CONDENSED: C2RustUnnamed_30 = 300;
-pub const LXB_CSS_FONT_STRETCH_ULTRA_CONDENSED: C2RustUnnamed_30 = 299;
+
+
+
+
+
+
+
+
 pub const LXB_CSS_FONT_STRETCH__PERCENTAGE: C2RustUnnamed_30 = 21;
-pub const LXB_CSS_FONT_STRETCH_NORMAL: C2RustUnnamed_30 = 298;
+
 pub type C2RustUnnamed_31 = ::core::ffi::c_uint;
-pub const LXB_CSS_FONT_STYLE_OBLIQUE: C2RustUnnamed_31 = 308;
-pub const LXB_CSS_FONT_STYLE_ITALIC: C2RustUnnamed_31 = 307;
-pub const LXB_CSS_FONT_STYLE_NORMAL: C2RustUnnamed_31 = 298;
+
+
+
 pub type C2RustUnnamed_32 = ::core::ffi::c_uint;
-pub const LXB_CSS_FONT_WEIGHT_LIGHTER: C2RustUnnamed_32 = 311;
-pub const LXB_CSS_FONT_WEIGHT_BOLDER: C2RustUnnamed_32 = 310;
+
+
 pub const LXB_CSS_FONT_WEIGHT__NUMBER: C2RustUnnamed_32 = 264;
-pub const LXB_CSS_FONT_WEIGHT_BOLD: C2RustUnnamed_32 = 309;
-pub const LXB_CSS_FONT_WEIGHT_NORMAL: C2RustUnnamed_32 = 298;
+
+
 pub type C2RustUnnamed_33 = ::core::ffi::c_uint;
-pub const LXB_CSS_HANGING_PUNCTUATION_LAST: C2RustUnnamed_33 = 27;
-pub const LXB_CSS_HANGING_PUNCTUATION_ALLOW_END: C2RustUnnamed_33 = 313;
-pub const LXB_CSS_HANGING_PUNCTUATION_FORCE_END: C2RustUnnamed_33 = 312;
-pub const LXB_CSS_HANGING_PUNCTUATION_FIRST: C2RustUnnamed_33 = 26;
-pub const LXB_CSS_HANGING_PUNCTUATION_NONE: C2RustUnnamed_33 = 31;
+
+
+
+
+
 pub type C2RustUnnamed_34 = ::core::ffi::c_uint;
 
 
@@ -1847,29 +1847,29 @@ pub type C2RustUnnamed_34 = ::core::ffi::c_uint;
 
 
 pub type C2RustUnnamed_35 = ::core::ffi::c_uint;
-pub const LXB_CSS_HYPHENS_AUTO: C2RustUnnamed_35 = 12;
-pub const LXB_CSS_HYPHENS_MANUAL: C2RustUnnamed_35 = 317;
-pub const LXB_CSS_HYPHENS_NONE: C2RustUnnamed_35 = 31;
+
+
+
 pub type C2RustUnnamed_36 = ::core::ffi::c_uint;
-pub const LXB_CSS_JUSTIFY_CONTENT_SPACE_AROUND: C2RustUnnamed_36 = 9;
-pub const LXB_CSS_JUSTIFY_CONTENT_SPACE_BETWEEN: C2RustUnnamed_36 = 8;
-pub const LXB_CSS_JUSTIFY_CONTENT_CENTER: C2RustUnnamed_36 = 7;
-pub const LXB_CSS_JUSTIFY_CONTENT_FLEX_END: C2RustUnnamed_36 = 6;
-pub const LXB_CSS_JUSTIFY_CONTENT_FLEX_START: C2RustUnnamed_36 = 5;
+
+
+
+
+
 pub type C2RustUnnamed_37 = ::core::ffi::c_uint;
 
 
 pub type C2RustUnnamed_38 = ::core::ffi::c_uint;
-pub const LXB_CSS_LINE_BREAK_ANYWHERE: C2RustUnnamed_38 = 320;
-pub const LXB_CSS_LINE_BREAK_STRICT: C2RustUnnamed_38 = 319;
-pub const LXB_CSS_LINE_BREAK_NORMAL: C2RustUnnamed_38 = 298;
-pub const LXB_CSS_LINE_BREAK_LOOSE: C2RustUnnamed_38 = 318;
-pub const LXB_CSS_LINE_BREAK_AUTO: C2RustUnnamed_38 = 12;
+
+
+
+
+
 pub type C2RustUnnamed_39 = ::core::ffi::c_uint;
-pub const LXB_CSS_LINE_HEIGHT__PERCENTAGE: C2RustUnnamed_39 = 21;
-pub const LXB_CSS_LINE_HEIGHT__LENGTH: C2RustUnnamed_39 = 20;
-pub const LXB_CSS_LINE_HEIGHT__NUMBER: C2RustUnnamed_39 = 264;
-pub const LXB_CSS_LINE_HEIGHT_NORMAL: C2RustUnnamed_39 = 298;
+
+
+
+
 pub type C2RustUnnamed_40 = ::core::ffi::c_uint;
 
 
@@ -1920,15 +1920,15 @@ pub type C2RustUnnamed_47 = ::core::ffi::c_uint;
 
 
 pub type C2RustUnnamed_48 = ::core::ffi::c_uint;
-pub const LXB_CSS_OVERFLOW_WRAP_ANYWHERE: C2RustUnnamed_48 = 320;
-pub const LXB_CSS_OVERFLOW_WRAP_BREAK_WORD: C2RustUnnamed_48 = 324;
-pub const LXB_CSS_OVERFLOW_WRAP_NORMAL: C2RustUnnamed_48 = 298;
+
+
+
 pub type C2RustUnnamed_49 = ::core::ffi::c_uint;
-pub const LXB_CSS_OVERFLOW_X_AUTO: C2RustUnnamed_49 = 12;
-pub const LXB_CSS_OVERFLOW_X_SCROLL: C2RustUnnamed_49 = 323;
-pub const LXB_CSS_OVERFLOW_X_CLIP: C2RustUnnamed_49 = 322;
-pub const LXB_CSS_OVERFLOW_X_HIDDEN: C2RustUnnamed_49 = 32;
-pub const LXB_CSS_OVERFLOW_X_VISIBLE: C2RustUnnamed_49 = 321;
+
+
+
+
+
 pub type C2RustUnnamed_50 = ::core::ffi::c_uint;
 
 
@@ -1936,90 +1936,90 @@ pub type C2RustUnnamed_50 = ::core::ffi::c_uint;
 
 
 pub type C2RustUnnamed_51 = ::core::ffi::c_uint;
-pub const LXB_CSS_POSITION_FIXED: C2RustUnnamed_51 = 329;
-pub const LXB_CSS_POSITION_STICKY: C2RustUnnamed_51 = 328;
-pub const LXB_CSS_POSITION_ABSOLUTE: C2RustUnnamed_51 = 327;
-pub const LXB_CSS_POSITION_RELATIVE: C2RustUnnamed_51 = 326;
-pub const LXB_CSS_POSITION_STATIC: C2RustUnnamed_51 = 325;
+
+
+
+
+
 pub type C2RustUnnamed_52 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_ALIGN_JUSTIFY_ALL: C2RustUnnamed_52 = 332;
-pub const LXB_CSS_TEXT_ALIGN_MATCH_PARENT: C2RustUnnamed_52 = 331;
-pub const LXB_CSS_TEXT_ALIGN_JUSTIFY: C2RustUnnamed_52 = 330;
-pub const LXB_CSS_TEXT_ALIGN_CENTER: C2RustUnnamed_52 = 7;
-pub const LXB_CSS_TEXT_ALIGN_RIGHT: C2RustUnnamed_52 = 48;
-pub const LXB_CSS_TEXT_ALIGN_LEFT: C2RustUnnamed_52 = 47;
-pub const LXB_CSS_TEXT_ALIGN_END: C2RustUnnamed_52 = 270;
-pub const LXB_CSS_TEXT_ALIGN_START: C2RustUnnamed_52 = 269;
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_53 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_ALIGN_ALL_MATCH_PARENT: C2RustUnnamed_53 = 331;
-pub const LXB_CSS_TEXT_ALIGN_ALL_JUSTIFY: C2RustUnnamed_53 = 330;
-pub const LXB_CSS_TEXT_ALIGN_ALL_CENTER: C2RustUnnamed_53 = 7;
-pub const LXB_CSS_TEXT_ALIGN_ALL_RIGHT: C2RustUnnamed_53 = 48;
-pub const LXB_CSS_TEXT_ALIGN_ALL_LEFT: C2RustUnnamed_53 = 47;
-pub const LXB_CSS_TEXT_ALIGN_ALL_END: C2RustUnnamed_53 = 270;
-pub const LXB_CSS_TEXT_ALIGN_ALL_START: C2RustUnnamed_53 = 269;
+
+
+
+
+
+
+
 pub type C2RustUnnamed_54 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_ALIGN_LAST_MATCH_PARENT: C2RustUnnamed_54 = 331;
-pub const LXB_CSS_TEXT_ALIGN_LAST_JUSTIFY: C2RustUnnamed_54 = 330;
-pub const LXB_CSS_TEXT_ALIGN_LAST_CENTER: C2RustUnnamed_54 = 7;
-pub const LXB_CSS_TEXT_ALIGN_LAST_RIGHT: C2RustUnnamed_54 = 48;
-pub const LXB_CSS_TEXT_ALIGN_LAST_LEFT: C2RustUnnamed_54 = 47;
-pub const LXB_CSS_TEXT_ALIGN_LAST_END: C2RustUnnamed_54 = 270;
-pub const LXB_CSS_TEXT_ALIGN_LAST_START: C2RustUnnamed_54 = 269;
-pub const LXB_CSS_TEXT_ALIGN_LAST_AUTO: C2RustUnnamed_54 = 12;
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_55 = ::core::ffi::c_uint;
 pub const LXB_CSS_TEXT_COMBINE_UPRIGHT_DIGITS: C2RustUnnamed_55 = 334;
-pub const LXB_CSS_TEXT_COMBINE_UPRIGHT_ALL: C2RustUnnamed_55 = 333;
-pub const LXB_CSS_TEXT_COMBINE_UPRIGHT_NONE: C2RustUnnamed_55 = 31;
+
+
 pub type C2RustUnnamed_56 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_DECORATION_LINE_BLINK: C2RustUnnamed_56 = 338;
-pub const LXB_CSS_TEXT_DECORATION_LINE_LINE_THROUGH: C2RustUnnamed_56 = 337;
-pub const LXB_CSS_TEXT_DECORATION_LINE_OVERLINE: C2RustUnnamed_56 = 336;
-pub const LXB_CSS_TEXT_DECORATION_LINE_UNDERLINE: C2RustUnnamed_56 = 335;
+
+
+
+
 pub const LXB_CSS_TEXT_DECORATION_LINE_NONE: C2RustUnnamed_56 = 31;
 pub type C2RustUnnamed_57 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_DECORATION_STYLE_WAVY: C2RustUnnamed_57 = 339;
-pub const LXB_CSS_TEXT_DECORATION_STYLE_DASHED: C2RustUnnamed_57 = 34;
-pub const LXB_CSS_TEXT_DECORATION_STYLE_DOTTED: C2RustUnnamed_57 = 33;
-pub const LXB_CSS_TEXT_DECORATION_STYLE_DOUBLE: C2RustUnnamed_57 = 36;
+
+
+
+
 pub const LXB_CSS_TEXT_DECORATION_STYLE_SOLID: C2RustUnnamed_57 = 35;
 pub type C2RustUnnamed_58 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_JUSTIFY_INTER_CHARACTER: C2RustUnnamed_58 = 342;
-pub const LXB_CSS_TEXT_JUSTIFY_INTER_WORD: C2RustUnnamed_58 = 341;
-pub const LXB_CSS_TEXT_JUSTIFY_NONE: C2RustUnnamed_58 = 31;
-pub const LXB_CSS_TEXT_JUSTIFY_AUTO: C2RustUnnamed_58 = 12;
+
+
+
+
 pub type C2RustUnnamed_59 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_ORIENTATION_SIDEWAYS: C2RustUnnamed_59 = 345;
-pub const LXB_CSS_TEXT_ORIENTATION_UPRIGHT: C2RustUnnamed_59 = 344;
-pub const LXB_CSS_TEXT_ORIENTATION_MIXED: C2RustUnnamed_59 = 343;
+
+
+
 pub type C2RustUnnamed_60 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_OVERFLOW_ELLIPSIS: C2RustUnnamed_60 = 346;
-pub const LXB_CSS_TEXT_OVERFLOW_CLIP: C2RustUnnamed_60 = 322;
+
+
 pub type C2RustUnnamed_61 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_TRANSFORM_FULL_SIZE_KANA: C2RustUnnamed_61 = 351;
-pub const LXB_CSS_TEXT_TRANSFORM_FULL_WIDTH: C2RustUnnamed_61 = 350;
-pub const LXB_CSS_TEXT_TRANSFORM_LOWERCASE: C2RustUnnamed_61 = 349;
-pub const LXB_CSS_TEXT_TRANSFORM_UPPERCASE: C2RustUnnamed_61 = 348;
-pub const LXB_CSS_TEXT_TRANSFORM_CAPITALIZE: C2RustUnnamed_61 = 347;
-pub const LXB_CSS_TEXT_TRANSFORM_NONE: C2RustUnnamed_61 = 31;
+
+
+
+
+
+
 pub type C2RustUnnamed_62 = ::core::ffi::c_uint;
-pub const LXB_CSS_UNICODE_BIDI_PLAINTEXT: C2RustUnnamed_62 = 356;
-pub const LXB_CSS_UNICODE_BIDI_ISOLATE_OVERRIDE: C2RustUnnamed_62 = 355;
-pub const LXB_CSS_UNICODE_BIDI_BIDI_OVERRIDE: C2RustUnnamed_62 = 354;
-pub const LXB_CSS_UNICODE_BIDI_ISOLATE: C2RustUnnamed_62 = 353;
-pub const LXB_CSS_UNICODE_BIDI_EMBED: C2RustUnnamed_62 = 352;
-pub const LXB_CSS_UNICODE_BIDI_NORMAL: C2RustUnnamed_62 = 298;
+
+
+
+
+
+
 pub type C2RustUnnamed_63 = ::core::ffi::c_uint;
-pub const LXB_CSS_VISIBILITY_COLLAPSE: C2RustUnnamed_63 = 357;
-pub const LXB_CSS_VISIBILITY_HIDDEN: C2RustUnnamed_63 = 32;
-pub const LXB_CSS_VISIBILITY_VISIBLE: C2RustUnnamed_63 = 321;
+
+
+
 pub type C2RustUnnamed_64 = ::core::ffi::c_uint;
-pub const LXB_CSS_WHITE_SPACE_PRE_LINE: C2RustUnnamed_64 = 361;
-pub const LXB_CSS_WHITE_SPACE_BREAK_SPACES: C2RustUnnamed_64 = 360;
-pub const LXB_CSS_WHITE_SPACE_PRE_WRAP: C2RustUnnamed_64 = 359;
-pub const LXB_CSS_WHITE_SPACE_NOWRAP: C2RustUnnamed_64 = 265;
-pub const LXB_CSS_WHITE_SPACE_PRE: C2RustUnnamed_64 = 358;
-pub const LXB_CSS_WHITE_SPACE_NORMAL: C2RustUnnamed_64 = 298;
+
+
+
+
+
+
 pub type C2RustUnnamed_65 = ::core::ffi::c_uint;
 
 
@@ -2028,38 +2028,38 @@ pub type C2RustUnnamed_65 = ::core::ffi::c_uint;
 
 
 pub const LXB_CSS_WIDTH_AUTO: C2RustUnnamed_65 = 12;
-pub type C2RustUnnamed_66 = ::core::ffi::c_uint;
-pub const LXB_CSS_WORD_BREAK_BREAK_WORD: C2RustUnnamed_66 = 324;
-pub const LXB_CSS_WORD_BREAK_BREAK_ALL: C2RustUnnamed_66 = 363;
-pub const LXB_CSS_WORD_BREAK_KEEP_ALL: C2RustUnnamed_66 = 362;
-pub const LXB_CSS_WORD_BREAK_NORMAL: C2RustUnnamed_66 = 298;
-pub type C2RustUnnamed_67 = ::core::ffi::c_uint;
-pub const LXB_CSS_WORD_SPACING__LENGTH: C2RustUnnamed_67 = 20;
-pub const LXB_CSS_WORD_SPACING_NORMAL: C2RustUnnamed_67 = 298;
 
 
 
 
-pub type C2RustUnnamed_69 = ::core::ffi::c_uint;
-pub const LXB_CSS_WRAP_FLOW_CLEAR: C2RustUnnamed_69 = 367;
-pub const LXB_CSS_WRAP_FLOW_MAXIMUM: C2RustUnnamed_69 = 366;
-pub const LXB_CSS_WRAP_FLOW_MINIMUM: C2RustUnnamed_69 = 365;
-pub const LXB_CSS_WRAP_FLOW_END: C2RustUnnamed_69 = 270;
-pub const LXB_CSS_WRAP_FLOW_START: C2RustUnnamed_69 = 269;
-pub const LXB_CSS_WRAP_FLOW_BOTH: C2RustUnnamed_69 = 364;
-pub const LXB_CSS_WRAP_FLOW_AUTO: C2RustUnnamed_69 = 12;
-pub type C2RustUnnamed_70 = ::core::ffi::c_uint;
-pub const LXB_CSS_WRAP_THROUGH_NONE: C2RustUnnamed_70 = 31;
-pub const LXB_CSS_WRAP_THROUGH_WRAP: C2RustUnnamed_70 = 266;
-pub type C2RustUnnamed_71 = ::core::ffi::c_uint;
-pub const LXB_CSS_WRITING_MODE_SIDEWAYS_LR: C2RustUnnamed_71 = 372;
-pub const LXB_CSS_WRITING_MODE_SIDEWAYS_RL: C2RustUnnamed_71 = 371;
-pub const LXB_CSS_WRITING_MODE_VERTICAL_LR: C2RustUnnamed_71 = 370;
-pub const LXB_CSS_WRITING_MODE_VERTICAL_RL: C2RustUnnamed_71 = 369;
-pub const LXB_CSS_WRITING_MODE_HORIZONTAL_TB: C2RustUnnamed_71 = 368;
-pub type C2RustUnnamed_72 = ::core::ffi::c_uint;
-pub const LXB_CSS_Z_INDEX__INTEGER: C2RustUnnamed_72 = 273;
-pub const LXB_CSS_Z_INDEX_AUTO: C2RustUnnamed_72 = 12;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub type lxb_css_property_min_width_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_min_height_t = lxb_css_value_length_percentage_t;
 pub type lxb_css_property_max_width_t = lxb_css_value_length_percentage_t;

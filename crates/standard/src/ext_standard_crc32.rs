@@ -273,10 +273,10 @@ pub const PSFS_ERR_FATAL: php_stream_filter_status_t = 0;
 pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type X86_CRC32_TYPE = ::core::ffi::c_uint;
-pub const X86_CRC32_MAX: X86_CRC32_TYPE = 3;
-pub const X86_CRC32C: X86_CRC32_TYPE = 2;
-pub const X86_CRC32B: X86_CRC32_TYPE = 1;
-pub const X86_CRC32: X86_CRC32_TYPE = 0;
+
+
+
+
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;

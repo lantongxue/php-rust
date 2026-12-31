@@ -11,8 +11,8 @@
 // these exported symbols keep their C signatures.
 pub type size_t = usize;
 pub type KeccakWidth1600_SpongeInstance = php_hash_algorithms::sha3::KeccakSponge;
-pub type BitSequence = ::core::ffi::c_uchar;
-pub type DataLength = size_t;
+
+
 pub type HashReturn = ::core::ffi::c_uint;
 pub const BAD_HASHLEN: HashReturn = 2;
 pub const FAIL: HashReturn = 1;

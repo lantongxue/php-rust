@@ -233,34 +233,34 @@ pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const MSGPACK_ACS_EXT_VALUE: C2RustUnnamed_16 = 34;
 pub const MSGPACK_ACS_BIN_VALUE: C2RustUnnamed_16 = 33;
 pub const MSGPACK_ACS_STR_VALUE: C2RustUnnamed_16 = 32;
-pub const MSGPACK_CS_MAP_32: C2RustUnnamed_16 = 31;
-pub const MSGPACK_CS_MAP_16: C2RustUnnamed_16 = 30;
-pub const MSGPACK_CS_ARRAY_32: C2RustUnnamed_16 = 29;
-pub const MSGPACK_CS_ARRAY_16: C2RustUnnamed_16 = 28;
-pub const MSGPACK_CS_STR_32: C2RustUnnamed_16 = 27;
-pub const MSGPACK_CS_STR_16: C2RustUnnamed_16 = 26;
-pub const MSGPACK_CS_STR_8: C2RustUnnamed_16 = 25;
-pub const MSGPACK_CS_FIXEXT_16: C2RustUnnamed_16 = 24;
-pub const MSGPACK_CS_FIXEXT_8: C2RustUnnamed_16 = 23;
-pub const MSGPACK_CS_FIXEXT_4: C2RustUnnamed_16 = 22;
-pub const MSGPACK_CS_FIXEXT_2: C2RustUnnamed_16 = 21;
-pub const MSGPACK_CS_FIXEXT_1: C2RustUnnamed_16 = 20;
-pub const MSGPACK_CS_INT_64: C2RustUnnamed_16 = 19;
-pub const MSGPACK_CS_INT_32: C2RustUnnamed_16 = 18;
-pub const MSGPACK_CS_INT_16: C2RustUnnamed_16 = 17;
-pub const MSGPACK_CS_INT_8: C2RustUnnamed_16 = 16;
-pub const MSGPACK_CS_UINT_64: C2RustUnnamed_16 = 15;
-pub const MSGPACK_CS_UINT_32: C2RustUnnamed_16 = 14;
-pub const MSGPACK_CS_UINT_16: C2RustUnnamed_16 = 13;
-pub const MSGPACK_CS_UINT_8: C2RustUnnamed_16 = 12;
-pub const MSGPACK_CS_DOUBLE: C2RustUnnamed_16 = 11;
-pub const MSGPACK_CS_FLOAT: C2RustUnnamed_16 = 10;
-pub const MSGPACK_CS_EXT_32: C2RustUnnamed_16 = 9;
-pub const MSGPACK_CS_EXT_16: C2RustUnnamed_16 = 8;
-pub const MSGPACK_CS_EXT_8: C2RustUnnamed_16 = 7;
-pub const MSGPACK_CS_BIN_32: C2RustUnnamed_16 = 6;
-pub const MSGPACK_CS_BIN_16: C2RustUnnamed_16 = 5;
-pub const MSGPACK_CS_BIN_8: C2RustUnnamed_16 = 4;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const MSGPACK_CS_HEADER: C2RustUnnamed_16 = 0;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub const MSGPACK_CT_MAP_VALUE: C2RustUnnamed_17 = 2;

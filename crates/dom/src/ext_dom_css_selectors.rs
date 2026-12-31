@@ -296,7 +296,7 @@ pub const LXB_STATUS_OK: C2RustUnnamed_18 = 0;
 pub type lxb_selectors_opt_t = ::core::ffi::c_uint;
 pub const LXB_SELECTORS_OPT_QUIRKS_MODE: lxb_selectors_opt_t = 8;
 pub const LXB_SELECTORS_OPT_MATCH_FIRST: lxb_selectors_opt_t = 4;
-pub const LXB_SELECTORS_OPT_MATCH_ROOT: lxb_selectors_opt_t = 2;
+
 pub const LXB_SELECTORS_OPT_DEFAULT: lxb_selectors_opt_t = 0;
 pub type lxb_css_selector_specificity_t = uint32_t;
 pub const LXB_STATUS_STOP: C2RustUnnamed_18 = 19;

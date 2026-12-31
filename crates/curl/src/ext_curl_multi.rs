@@ -334,46 +334,46 @@ pub const Z_EXPECTED_BOOL: _zend_expected_type = 2;
 pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
-pub type CURL = ();
+
 pub type CURLSH = ();
 pub type curl_socket_t = ::core::ffi::c_int;
 pub type CURLcode = ::core::ffi::c_uint;
-pub const CURL_LAST: CURLcode = 100;
-pub const CURLE_UNRECOVERABLE_POLL: CURLcode = 99;
-pub const CURLE_SSL_CLIENTCERT: CURLcode = 98;
+
+
+
 pub const CURLE_PROXY: CURLcode = 97;
-pub const CURLE_QUIC_CONNECT_ERROR: CURLcode = 96;
-pub const CURLE_HTTP3: CURLcode = 95;
-pub const CURLE_AUTH_ERROR: CURLcode = 94;
-pub const CURLE_RECURSIVE_API_CALL: CURLcode = 93;
-pub const CURLE_HTTP2_STREAM: CURLcode = 92;
-pub const CURLE_SSL_INVALIDCERTSTATUS: CURLcode = 91;
+
+
+
+
+
+
 pub const CURLE_SSL_PINNEDPUBKEYNOTMATCH: CURLcode = 90;
-pub const CURLE_NO_CONNECTION_AVAILABLE: CURLcode = 89;
-pub const CURLE_CHUNK_FAILED: CURLcode = 88;
-pub const CURLE_FTP_BAD_FILE_LIST: CURLcode = 87;
-pub const CURLE_RTSP_SESSION_ERROR: CURLcode = 86;
-pub const CURLE_RTSP_CSEQ_ERROR: CURLcode = 85;
-pub const CURLE_FTP_PRET_FAILED: CURLcode = 84;
-pub const CURLE_SSL_ISSUER_ERROR: CURLcode = 83;
-pub const CURLE_SSL_CRL_BADFILE: CURLcode = 82;
-pub const CURLE_AGAIN: CURLcode = 81;
-pub const CURLE_SSL_SHUTDOWN_FAILED: CURLcode = 80;
+
+
+
+
+
+
+
+
+
+
 pub const CURLE_SSH: CURLcode = 79;
-pub const CURLE_REMOTE_FILE_NOT_FOUND: CURLcode = 78;
+
 pub const CURLE_SSL_CACERT_BADFILE: CURLcode = 77;
-pub const CURLE_OBSOLETE76: CURLcode = 76;
-pub const CURLE_OBSOLETE75: CURLcode = 75;
-pub const CURLE_TFTP_NOSUCHUSER: CURLcode = 74;
-pub const CURLE_REMOTE_FILE_EXISTS: CURLcode = 73;
-pub const CURLE_TFTP_UNKNOWNID: CURLcode = 72;
-pub const CURLE_TFTP_ILLEGAL: CURLcode = 71;
-pub const CURLE_REMOTE_DISK_FULL: CURLcode = 70;
-pub const CURLE_TFTP_PERM: CURLcode = 69;
-pub const CURLE_TFTP_NOTFOUND: CURLcode = 68;
-pub const CURLE_LOGIN_DENIED: CURLcode = 67;
-pub const CURLE_SSL_ENGINE_INITFAILED: CURLcode = 66;
-pub const CURLE_SEND_FAIL_REWIND: CURLcode = 65;
+
+
+
+
+
+
+
+
+
+
+
+
 pub const CURLE_USE_SSL_FAILED: CURLcode = 64;
 pub const CURLE_FILESIZE_EXCEEDED: CURLcode = 63;
 pub const CURLE_OBSOLETE62: CURLcode = 62;
@@ -387,7 +387,7 @@ pub const CURLE_SEND_ERROR: CURLcode = 55;
 pub const CURLE_SSL_ENGINE_SETFAILED: CURLcode = 54;
 pub const CURLE_SSL_ENGINE_NOTFOUND: CURLcode = 53;
 pub const CURLE_GOT_NOTHING: CURLcode = 52;
-pub const CURLE_OBSOLETE51: CURLcode = 51;
+
 pub const CURLE_OBSOLETE50: CURLcode = 50;
 pub const CURLE_SETOPT_OPTION_SYNTAX: CURLcode = 49;
 pub const CURLE_UNKNOWN_OPTION: CURLcode = 48;
@@ -441,15 +441,15 @@ pub const CURLE_UNSUPPORTED_PROTOCOL: CURLcode = 1;
 pub const CURLE_OK: CURLcode = 0;
 
 pub type CURLMcode = ::core::ffi::c_int;
-pub const CURLM_LAST: CURLMcode = 13;
-pub const CURLM_UNRECOVERABLE_POLL: CURLMcode = 12;
-pub const CURLM_ABORTED_BY_CALLBACK: CURLMcode = 11;
-pub const CURLM_BAD_FUNCTION_ARGUMENT: CURLMcode = 10;
-pub const CURLM_WAKEUP_FAILURE: CURLMcode = 9;
-pub const CURLM_RECURSIVE_API_CALL: CURLMcode = 8;
+
+
+
+
+
+
 pub const CURLM_ADDED_ALREADY: CURLMcode = 7;
 pub const CURLM_UNKNOWN_OPTION: CURLMcode = 6;
-pub const CURLM_BAD_SOCKET: CURLMcode = 5;
+
 pub const CURLM_INTERNAL_ERROR: CURLMcode = 4;
 pub const CURLM_OUT_OF_MEMORY: CURLMcode = 3;
 pub const CURLM_BAD_EASY_HANDLE: CURLMcode = 2;
@@ -457,9 +457,9 @@ pub const CURLM_BAD_HANDLE: CURLMcode = 1;
 pub const CURLM_OK: CURLMcode = 0;
 pub const CURLM_CALL_MULTI_PERFORM: CURLMcode = -1;
 pub type CURLMSG = ::core::ffi::c_uint;
-pub const CURLMSG_LAST: CURLMSG = 2;
+
 pub const CURLMSG_DONE: CURLMSG = 1;
-pub const CURLMSG_NONE: CURLMSG = 0;
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct CURLMsg {
@@ -476,23 +476,23 @@ pub struct curl_waitfd {
     pub revents: ::core::ffi::c_short,
 }
 pub type CURLMoption = ::core::ffi::c_uint;
-pub const CURLMOPT_LASTENTRY: CURLMoption = 17;
+
 pub const CURLMOPT_MAX_CONCURRENT_STREAMS: CURLMoption = 16;
 pub const CURLMOPT_PUSHDATA: CURLMoption = 10015;
 pub const CURLMOPT_PUSHFUNCTION: CURLMoption = 20014;
 pub const CURLMOPT_MAX_TOTAL_CONNECTIONS: CURLMoption = 13;
-pub const CURLMOPT_PIPELINING_SERVER_BL: CURLMoption = 10012;
-pub const CURLMOPT_PIPELINING_SITE_BL: CURLMoption = 10011;
+
+
 pub const CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE: CURLMoption = 30010;
 pub const CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE: CURLMoption = 30009;
 pub const CURLMOPT_MAX_PIPELINE_LENGTH: CURLMoption = 8;
 pub const CURLMOPT_MAX_HOST_CONNECTIONS: CURLMoption = 7;
 pub const CURLMOPT_MAXCONNECTS: CURLMoption = 6;
-pub const CURLMOPT_TIMERDATA: CURLMoption = 10005;
-pub const CURLMOPT_TIMERFUNCTION: CURLMoption = 20004;
+
+
 pub const CURLMOPT_PIPELINING: CURLMoption = 3;
-pub const CURLMOPT_SOCKETDATA: CURLMoption = 10002;
-pub const CURLMOPT_SOCKETFUNCTION: CURLMoption = 20001;
+
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_curl_write {

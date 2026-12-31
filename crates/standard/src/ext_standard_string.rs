@@ -15412,9 +15412,9 @@ pub unsafe fn zif_utf8_decode(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub const PHP_STR_PAD_LEFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+
 pub const PHP_STR_PAD_RIGHT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const PHP_STR_PAD_BOTH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
+
 pub const PHP_PATHINFO_DIRNAME: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_PATHINFO_BASENAME: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_PATHINFO_EXTENSION: ::core::ffi::c_int = 4 as ::core::ffi::c_int;

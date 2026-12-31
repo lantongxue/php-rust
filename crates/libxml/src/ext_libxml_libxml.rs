@@ -1685,16 +1685,16 @@ pub const XML_PARSE_DTDLOAD: C2RustUnnamed_16 = 4;
 pub const XML_PARSE_NOENT: C2RustUnnamed_16 = 2;
 pub const XML_PARSE_RECOVER: C2RustUnnamed_16 = 1;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
-pub const HTML_PARSE_IGNORE_ENC: C2RustUnnamed_17 = 2097152;
+
 pub const HTML_PARSE_COMPACT: C2RustUnnamed_17 = 65536;
 pub const HTML_PARSE_NOIMPLIED: C2RustUnnamed_17 = 8192;
-pub const HTML_PARSE_NONET: C2RustUnnamed_17 = 2048;
-pub const HTML_PARSE_NOBLANKS: C2RustUnnamed_17 = 256;
-pub const HTML_PARSE_PEDANTIC: C2RustUnnamed_17 = 128;
-pub const HTML_PARSE_NOWARNING: C2RustUnnamed_17 = 64;
+
+
+
+
 pub const HTML_PARSE_NOERROR: C2RustUnnamed_17 = 32;
 pub const HTML_PARSE_NODEFDTD: C2RustUnnamed_17 = 4;
-pub const HTML_PARSE_RECOVER: C2RustUnnamed_17 = 1;
+
 pub type _xmlURI = php_zend_layout::Xmluri;
 pub type xmlURI = _xmlURI;
 pub type xmlURIPtr = *mut xmlURI;

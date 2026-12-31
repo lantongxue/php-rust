@@ -229,16 +229,16 @@ pub type lxb_unicode_co_handler_f = php_zend_layout::LxbUnicodeCoHandlerF<lxb_un
 pub type lxb_unicode_de_handler_f = php_zend_layout::LxbUnicodeDeHandlerF<lxb_unicode_normalizer_t, lxb_codepoint_t, lxb_unicode_buffer_t>;
 pub type lxb_unicode_normalizer_t = lxb_unicode_normalizer;
 pub type lxb_unicode_idna_flag_t = ::core::ffi::c_uint;
-pub const LXB_UNICODE_IDNA_FLAG_VERIFY_DNS_LENGTH: lxb_unicode_idna_flag_t = 64;
+
 pub const LXB_UNICODE_IDNA_FLAG_TRANSITIONAL_PROCESSING: lxb_unicode_idna_flag_t = 32;
 pub const LXB_UNICODE_IDNA_FLAG_CHECK_JOINERS: lxb_unicode_idna_flag_t = 16;
 pub const LXB_UNICODE_IDNA_FLAG_CHECK_BIDI: lxb_unicode_idna_flag_t = 8;
 pub const LXB_UNICODE_IDNA_FLAG_CHECK_HYPHENS: lxb_unicode_idna_flag_t = 4;
-pub const LXB_UNICODE_IDNA_FLAG_USE_STD3ASCII_RULES: lxb_unicode_idna_flag_t = 2;
+
 pub const LXB_UNICODE_IDNA_FLAG_UNDEF: lxb_unicode_idna_flag_t = 0;
 pub type lxb_unicode_idna_t = php_lexbor_layout::LxbUnicodeIdna<lxb_unicode_normalizer_t>;
 pub type lxb_url_error_type_t = ::core::ffi::c_uint;
-pub const LXB_URL_ERROR_TYPE__LAST_ENTRY: lxb_url_error_type_t = 29;
+
 pub const LXB_URL_ERROR_TYPE_FILE_INVALID_WINDOWS_DRIVE_LETTER_HOST: lxb_url_error_type_t = 28;
 pub const LXB_URL_ERROR_TYPE_FILE_INVALID_WINDOWS_DRIVE_LETTER: lxb_url_error_type_t = 27;
 pub const LXB_URL_ERROR_TYPE_PORT_INVALID: lxb_url_error_type_t = 26;
@@ -266,7 +266,7 @@ pub const LXB_URL_ERROR_TYPE_IPV4_TOO_MANY_PARTS: lxb_url_error_type_t = 5;
 pub const LXB_URL_ERROR_TYPE_IPV4_EMPTY_PART: lxb_url_error_type_t = 4;
 pub const LXB_URL_ERROR_TYPE_HOST_INVALID_CODE_POINT: lxb_url_error_type_t = 3;
 pub const LXB_URL_ERROR_TYPE_DOMAIN_INVALID_CODE_POINT: lxb_url_error_type_t = 2;
-pub const LXB_URL_ERROR_TYPE_DOMAIN_TO_UNICODE: lxb_url_error_type_t = 1;
+
 pub const LXB_URL_ERROR_TYPE_DOMAIN_TO_ASCII: lxb_url_error_type_t = 0;
 pub type lxb_url_state_t = ::core::ffi::c_uint;
 pub const LXB_URL_STATE_FRAGMENT_STATE: lxb_url_state_t = 21;
@@ -292,7 +292,7 @@ pub const LXB_URL_STATE_NO_SCHEME_STATE: lxb_url_state_t = 3;
 pub const LXB_URL_STATE_SCHEME_START_STATE: lxb_url_state_t = 1;
 pub const LXB_URL_STATE__UNDEF: lxb_url_state_t = 0;
 pub type lxb_url_scheme_type_t = ::core::ffi::c_uint;
-pub const LXB_URL_SCHEMEL_TYPE__LAST_ENTRY: lxb_url_scheme_type_t = 8;
+
 pub const LXB_URL_SCHEMEL_TYPE_FILE: lxb_url_scheme_type_t = 7;
 pub const LXB_URL_SCHEMEL_TYPE_FTP: lxb_url_scheme_type_t = 6;
 pub const LXB_URL_SCHEMEL_TYPE_WSS: lxb_url_scheme_type_t = 5;

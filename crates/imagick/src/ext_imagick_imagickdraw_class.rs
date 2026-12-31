@@ -594,8 +594,8 @@ pub const GrayChannel: ChannelType = 1;
 pub const RedChannel: ChannelType = 1;
 pub const UndefinedChannel: ChannelType = 0;
 pub type ClassType = ::core::ffi::c_uint;
-pub const PseudoClass: ClassType = 2;
-pub const DirectClass: ClassType = 1;
+
+
 pub const UndefinedClass: ClassType = 0;
 pub type MagickBooleanType = ::core::ffi::c_uint;
 pub const MagickTrue: MagickBooleanType = 1;
@@ -776,16 +776,16 @@ pub struct _Image {
     pub tietz_offset: ::core::ffi::c_long,
 }
 pub type PixelIntensityMethod = ::core::ffi::c_uint;
-pub const MSPixelIntensityMethod: PixelIntensityMethod = 9;
-pub const RMSPixelIntensityMethod: PixelIntensityMethod = 8;
-pub const Rec709LuminancePixelIntensityMethod: PixelIntensityMethod = 7;
-pub const Rec709LumaPixelIntensityMethod: PixelIntensityMethod = 6;
-pub const Rec601LuminancePixelIntensityMethod: PixelIntensityMethod = 5;
-pub const Rec601LumaPixelIntensityMethod: PixelIntensityMethod = 4;
-pub const LightnessPixelIntensityMethod: PixelIntensityMethod = 3;
-pub const BrightnessPixelIntensityMethod: PixelIntensityMethod = 2;
-pub const AveragePixelIntensityMethod: PixelIntensityMethod = 1;
-pub const UndefinedPixelIntensityMethod: PixelIntensityMethod = 0;
+
+
+
+
+
+
+
+
+
+
 pub type ImageType = ::core::ffi::c_uint;
 pub const PaletteBilevelMatteType: ImageType = 11;
 pub const OptimizeType: ImageType = 10;
@@ -853,9 +853,9 @@ pub struct _TimerInfo {
     pub signature: size_t,
 }
 pub type TimerState = ::core::ffi::c_uint;
-pub const RunningTimerState: TimerState = 2;
-pub const StoppedTimerState: TimerState = 1;
-pub const UndefinedTimerState: TimerState = 0;
+
+
+
 pub type Timer = _Timer;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -963,9 +963,9 @@ pub const NorthWestGravity: GravityType = 1;
 pub const ForgetGravity: GravityType = 0;
 pub const UndefinedGravity: GravityType = 0;
 pub type EndianType = ::core::ffi::c_uint;
-pub const MSBEndian: EndianType = 2;
-pub const LSBEndian: EndianType = 1;
-pub const UndefinedEndian: EndianType = 0;
+
+
+
 pub type InterlaceType = ::core::ffi::c_uint;
 pub const PNGInterlace: InterlaceType = 7;
 pub const JPEGInterlace: InterlaceType = 6;
@@ -1281,14 +1281,14 @@ pub const CondensedStretch: StretchType = 4;
 pub const ExtraCondensedStretch: StretchType = 3;
 pub const UltraCondensedStretch: StretchType = 2;
 pub const NormalStretch: StretchType = 1;
-pub const UndefinedStretch: StretchType = 0;
+
 pub type StyleType = ::core::ffi::c_uint;
 pub const BoldStyle: StyleType = 5;
 pub const AnyStyle: StyleType = 4;
 pub const ObliqueStyle: StyleType = 3;
 pub const ItalicStyle: StyleType = 2;
 pub const NormalStyle: StyleType = 1;
-pub const UndefinedStyle: StyleType = 0;
+
 pub type AlignType = ::core::ffi::c_uint;
 pub const RightAlign: AlignType = 3;
 pub const CenterAlign: AlignType = 2;
@@ -1304,12 +1304,12 @@ pub const LineThroughDecoration: DecorationType = 4;
 pub const OverlineDecoration: DecorationType = 3;
 pub const UnderlineDecoration: DecorationType = 2;
 pub const NoDecoration: DecorationType = 1;
-pub const UndefinedDecoration: DecorationType = 0;
+
 pub type DirectionType = ::core::ffi::c_uint;
-pub const TopToBottomDirection: DirectionType = 3;
+
 pub const LeftToRightDirection: DirectionType = 2;
 pub const RightToLeftDirection: DirectionType = 1;
-pub const UndefinedDirection: DirectionType = 0;
+
 pub type FillRule = ::core::ffi::c_uint;
 pub const NonZeroRule: FillRule = 2;
 pub const EvenOddRule: FillRule = 1;
@@ -1334,7 +1334,7 @@ pub const FillToBorderMethod: PaintMethod = 4;
 pub const FloodfillMethod: PaintMethod = 3;
 pub const ReplaceMethod: PaintMethod = 2;
 pub const PointMethod: PaintMethod = 1;
-pub const UndefinedMethod: PaintMethod = 0;
+
 pub type ReferenceType = ::core::ffi::c_uint;
 
 

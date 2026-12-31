@@ -464,12 +464,12 @@ pub type xmlNode = _xmlNode;
 pub type xmlDocPtr = *mut xmlDoc;
 pub type xmlDoc = _xmlDoc;
 pub type xmlBufferAllocationScheme = ::core::ffi::c_uint;
-pub const XML_BUFFER_ALLOC_BOUNDED: xmlBufferAllocationScheme = 5;
-pub const XML_BUFFER_ALLOC_HYBRID: xmlBufferAllocationScheme = 4;
-pub const XML_BUFFER_ALLOC_IO: xmlBufferAllocationScheme = 3;
-pub const XML_BUFFER_ALLOC_IMMUTABLE: xmlBufferAllocationScheme = 2;
-pub const XML_BUFFER_ALLOC_EXACT: xmlBufferAllocationScheme = 1;
-pub const XML_BUFFER_ALLOC_DOUBLEIT: xmlBufferAllocationScheme = 0;
+
+
+
+
+
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _xmlBuffer {

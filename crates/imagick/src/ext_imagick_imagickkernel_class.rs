@@ -230,32 +230,32 @@ pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type Quantum = ::core::ffi::c_ushort;
 pub type MagickStatusType = ::core::ffi::c_uint;
 pub type GeometryFlags = ::core::ffi::c_uint;
-pub const AllValues: GeometryFlags = 2147483647;
-pub const AlphaValue: GeometryFlags = 2097152;
-pub const AspectRatioValue: GeometryFlags = 1048576;
-pub const SeparatorValue: GeometryFlags = 524288;
-pub const DecimalValue: GeometryFlags = 262144;
-pub const AreaValue: GeometryFlags = 131072;
+
+
+
+
+
+
 pub const CorrelateNormalizeValue: GeometryFlags = 65536;
-pub const MinimumValue: GeometryFlags = 65536;
-pub const GreaterValue: GeometryFlags = 32768;
-pub const LessValue: GeometryFlags = 16384;
+
+
+
 pub const NormalizeValue: GeometryFlags = 8192;
 pub const AspectValue: GeometryFlags = 8192;
 pub const PercentValue: GeometryFlags = 4096;
-pub const ChiNegative: GeometryFlags = 128;
-pub const YNegative: GeometryFlags = 64;
-pub const PsiNegative: GeometryFlags = 64;
-pub const XNegative: GeometryFlags = 32;
-pub const XiNegative: GeometryFlags = 32;
-pub const ChiValue: GeometryFlags = 16;
-pub const SigmaValue: GeometryFlags = 8;
+
+
+
+
+
+
+
 pub const HeightValue: GeometryFlags = 8;
-pub const RhoValue: GeometryFlags = 4;
+
 pub const WidthValue: GeometryFlags = 4;
-pub const PsiValue: GeometryFlags = 2;
+
 pub const YValue: GeometryFlags = 2;
-pub const XiValue: GeometryFlags = 1;
+
 pub const XValue: GeometryFlags = 1;
 pub const NoValue: GeometryFlags = 0;
 #[derive(Copy, Clone)]

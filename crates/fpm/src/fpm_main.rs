@@ -511,13 +511,13 @@ pub type http_response_status_code_pair = _http_response_status_code_pair;
 pub type _fcgi_request_type = ::core::ffi::c_uint;
 pub const FCGI_GET_VALUES_RESULT: _fcgi_request_type = 10;
 pub const FCGI_GET_VALUES: _fcgi_request_type = 9;
-pub const FCGI_DATA: _fcgi_request_type = 8;
+
 pub const FCGI_STDERR: _fcgi_request_type = 7;
 pub const FCGI_STDOUT: _fcgi_request_type = 6;
 pub const FCGI_STDIN: _fcgi_request_type = 5;
 pub const FCGI_PARAMS: _fcgi_request_type = 4;
 pub const FCGI_END_REQUEST: _fcgi_request_type = 3;
-pub const FCGI_ABORT_REQUEST: _fcgi_request_type = 2;
+
 pub const FCGI_BEGIN_REQUEST: _fcgi_request_type = 1;
 pub type fcgi_request_type = _fcgi_request_type;
 pub type fcgi_apply_func = php_zend_layout::FcgiApplyFunc;

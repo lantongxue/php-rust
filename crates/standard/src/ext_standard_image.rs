@@ -991,7 +991,7 @@ pub const M_SOF15: ::core::ffi::c_uint = 207 as ::core::ffi::c_uint;
 pub const M_EOI: ::core::ffi::c_int = 0xd9 as ::core::ffi::c_int;
 pub const M_SOS: ::core::ffi::c_uint = 218 as ::core::ffi::c_uint;
 pub const M_APP0: ::core::ffi::c_int = 0xe0 as ::core::ffi::c_int;
-pub const M_APP1: ::core::ffi::c_uint = 225 as ::core::ffi::c_uint;
+
 
 
 
@@ -1394,21 +1394,7 @@ unsafe fn php_handle_jp2(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     }
     return result;
 }
-pub static php_tiff_bytes_per_format: [::core::ffi::c_int; 13] = [
-    0 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    2 as ::core::ffi::c_int,
-    4 as ::core::ffi::c_int,
-    8 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    2 as ::core::ffi::c_int,
-    4 as ::core::ffi::c_int,
-    8 as ::core::ffi::c_int,
-    4 as ::core::ffi::c_int,
-    8 as ::core::ffi::c_int,
-];
+
 pub const TAG_IMAGEWIDTH: ::core::ffi::c_int = 256;
 pub const TAG_IMAGEHEIGHT: ::core::ffi::c_int = 257;
 pub const TAG_COMP_IMAGEWIDTH: ::core::ffi::c_int = 40962;

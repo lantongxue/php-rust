@@ -733,12 +733,12 @@ pub type _php_event_t = php_zend_layout::PhpEvent<zval, HashTable, zend_object, 
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
-pub const PHP_EVENT_SSLv23_SERVER_METHOD: C2RustUnnamed_18 = 7;
-pub const PHP_EVENT_SSLv3_SERVER_METHOD: C2RustUnnamed_18 = 6;
-pub const PHP_EVENT_SSLv2_SERVER_METHOD: C2RustUnnamed_18 = 5;
-pub const PHP_EVENT_SSLv23_CLIENT_METHOD: C2RustUnnamed_18 = 3;
-pub const PHP_EVENT_SSLv3_CLIENT_METHOD: C2RustUnnamed_18 = 2;
-pub const PHP_EVENT_SSLv2_CLIENT_METHOD: C2RustUnnamed_18 = 1;
+
+
+
+
+
+
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

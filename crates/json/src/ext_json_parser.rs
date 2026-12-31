@@ -301,14 +301,14 @@ pub type yysymbol_kind_t = ::core::ffi::c_int;
 
 
 
-pub const YYSYMBOL_start: yysymbol_kind_t = 19;
+
 pub const YYSYMBOL_YYACCEPT: yysymbol_kind_t = 18;
-pub const YYSYMBOL_17_: yysymbol_kind_t = 17;
-pub const YYSYMBOL_16_: yysymbol_kind_t = 16;
-pub const YYSYMBOL_15_: yysymbol_kind_t = 15;
-pub const YYSYMBOL_14_: yysymbol_kind_t = 14;
-pub const YYSYMBOL_13_: yysymbol_kind_t = 13;
-pub const YYSYMBOL_12_: yysymbol_kind_t = 12;
+
+
+
+
+
+
 
 
 

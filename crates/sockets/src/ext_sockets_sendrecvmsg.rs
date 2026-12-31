@@ -294,8 +294,8 @@ pub struct cmsghdr {
     pub __cmsg_data: [::core::ffi::c_uchar; 0],
 }
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
-pub const SCM_PIDFD: C2RustUnnamed_15 = 4;
-pub const SCM_SECURITY: C2RustUnnamed_15 = 3;
+
+
 pub const SCM_CREDENTIALS: C2RustUnnamed_15 = 2;
 pub const SCM_RIGHTS: C2RustUnnamed_15 = 1;
 #[derive(Copy, Clone)]

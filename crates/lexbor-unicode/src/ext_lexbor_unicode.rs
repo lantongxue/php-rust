@@ -94,7 +94,7 @@ pub const LXB_UNICODE_IDNA_MAPPED: C2RustUnnamed_2 = 4;
 pub const LXB_UNICODE_IDNA_IGNORED: C2RustUnnamed_2 = 3;
 pub const LXB_UNICODE_IDNA_DISALLOWED: C2RustUnnamed_2 = 2;
 pub const LXB_UNICODE_IDNA_DEVIATION: C2RustUnnamed_2 = 1;
-pub const LXB_UNICODE_IDNA__UNDEF: C2RustUnnamed_2 = 0;
+
 pub type lxb_unicode_idna_type_t = uint8_t;
 pub type lxb_unicode_normalizer = php_lexbor_layout::NominalLxbUnicodeNormalizer2<lxb_codepoint_t, lxb_char_t>;
 pub type lxb_unicode_buffer_t = php_lexbor_layout::LxbUnicodeBuffer<lxb_codepoint_t>;
@@ -138,9 +138,9 @@ pub struct lxb_unicode_composition_cp_t {
     pub exclusion: bool,
 }
 pub type lxb_unicode_form_t = ::core::ffi::c_uint;
-pub const LXB_UNICODE_NFKD: lxb_unicode_form_t = 3;
-pub const LXB_UNICODE_NFKC: lxb_unicode_form_t = 2;
-pub const LXB_UNICODE_NFD: lxb_unicode_form_t = 1;
+
+
+
 pub const LXB_UNICODE_NFC: lxb_unicode_form_t = 0;
 pub const LXB_ENCODING_ERROR_CODEPOINT: C2RustUnnamed_4 = 2097151;
 #[derive(Copy, Clone)]

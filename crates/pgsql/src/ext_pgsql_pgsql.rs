@@ -933,13 +933,13 @@ pub const PG_INT2: _php_pgsql_data_type = 2;
 pub const PG_OID: _php_pgsql_data_type = 1;
 pub const PG_BOOL: _php_pgsql_data_type = 0;
 pub type ConnStatusType = ::core::ffi::c_uint;
-pub const CONNECTION_CHECK_STANDBY: ConnStatusType = 13;
-pub const CONNECTION_CHECK_TARGET: ConnStatusType = 12;
-pub const CONNECTION_GSS_STARTUP: ConnStatusType = 11;
-pub const CONNECTION_CONSUME: ConnStatusType = 10;
-pub const CONNECTION_CHECK_WRITABLE: ConnStatusType = 9;
-pub const CONNECTION_NEEDED: ConnStatusType = 8;
-pub const CONNECTION_SSL_STARTUP: ConnStatusType = 7;
+
+
+
+
+
+
+
 pub type PGnotify = pgNotify;
 #[derive(Copy, Clone)]
 #[repr(C)]

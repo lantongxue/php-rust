@@ -190,10 +190,10 @@ pub struct PHP_CRC32_CTX {
     pub state: uint32_t,
 }
 pub type X86_CRC32_TYPE = ::core::ffi::c_uint;
-pub const X86_CRC32_MAX: X86_CRC32_TYPE = 3;
-pub const X86_CRC32C: X86_CRC32_TYPE = 2;
-pub const X86_CRC32B: X86_CRC32_TYPE = 1;
-pub const X86_CRC32: X86_CRC32_TYPE = 0;
+
+
+
+
 pub unsafe fn PHP_CRC32Init(mut context: *mut PHP_CRC32_CTX, mut args: *mut HashTable) {
     (*context).state = php_hash_algorithms::crc::INIT;
 }

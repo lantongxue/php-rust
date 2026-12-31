@@ -325,13 +325,13 @@ pub const FCGI_WARNING: C2RustUnnamed_29 = 3;
 pub type _fcgi_request_type = ::core::ffi::c_uint;
 pub const FCGI_GET_VALUES_RESULT: _fcgi_request_type = 10;
 pub const FCGI_GET_VALUES: _fcgi_request_type = 9;
-pub const FCGI_DATA: _fcgi_request_type = 8;
+
 pub const FCGI_STDERR: _fcgi_request_type = 7;
 pub const FCGI_STDOUT: _fcgi_request_type = 6;
 pub const FCGI_STDIN: _fcgi_request_type = 5;
 pub const FCGI_PARAMS: _fcgi_request_type = 4;
 pub const FCGI_END_REQUEST: _fcgi_request_type = 3;
-pub const FCGI_ABORT_REQUEST: _fcgi_request_type = 2;
+
 pub const FCGI_BEGIN_REQUEST: _fcgi_request_type = 1;
 pub type fcgi_request_type = _fcgi_request_type;
 pub type _fcgi_protocol_status = ::core::ffi::c_uint;

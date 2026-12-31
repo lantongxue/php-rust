@@ -3140,19 +3140,19 @@ pub const CDF_DIR_TYPE_USER_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int
 pub const CDF_DIR_TYPE_ROOT_STORAGE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const CDF_DIRECTORY_SIZE: ::core::ffi::c_int = 128 as ::core::ffi::c_int;
 
-pub const CDF_NULL: uint32_t = 1 as uint32_t;
-pub const CDF_SIGNED16: uint32_t = 2 as uint32_t;
-pub const CDF_SIGNED32: uint32_t = 3 as uint32_t;
-pub const CDF_FLOAT: uint32_t = 4 as uint32_t;
-pub const CDF_DOUBLE: uint32_t = 5 as uint32_t;
-
-pub const CDF_UNSIGNED32: uint32_t = 19 as uint32_t;
 
 
-pub const CDF_LENGTH32_STRING: uint32_t = 30 as uint32_t;
+
+
+
+
+
+
+
+
 pub const CDF_LENGTH32_WSTRING: uint32_t = 31 as uint32_t;
-pub const CDF_FILETIME: uint32_t = 64 as uint32_t;
-pub const CDF_CLIPBOARD: uint32_t = 71 as uint32_t;
+
+
 pub const CDF_VECTOR: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 pub const CDF_ARRAY: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_int;
 pub const CDF_BYREF: ::core::ffi::c_int = 0x4000 as ::core::ffi::c_int;

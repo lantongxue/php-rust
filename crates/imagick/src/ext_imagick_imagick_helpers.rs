@@ -666,32 +666,32 @@ pub const ShearPreview: C2RustUnnamed_29 = 2;
 pub const RotatePreview: C2RustUnnamed_29 = 1;
 pub const UndefinedPreview: C2RustUnnamed_29 = 0;
 pub type C2RustUnnamed_30 = ::core::ffi::c_uint;
-pub const AllValues: C2RustUnnamed_30 = 2147483647;
-pub const AlphaValue: C2RustUnnamed_30 = 2097152;
-pub const AspectRatioValue: C2RustUnnamed_30 = 1048576;
-pub const SeparatorValue: C2RustUnnamed_30 = 524288;
-pub const DecimalValue: C2RustUnnamed_30 = 262144;
-pub const AreaValue: C2RustUnnamed_30 = 131072;
+
+
+
+
+
+
 pub const CorrelateNormalizeValue: C2RustUnnamed_30 = 65536;
-pub const MinimumValue: C2RustUnnamed_30 = 65536;
-pub const GreaterValue: C2RustUnnamed_30 = 32768;
-pub const LessValue: C2RustUnnamed_30 = 16384;
+
+
+
 pub const NormalizeValue: C2RustUnnamed_30 = 8192;
 pub const AspectValue: C2RustUnnamed_30 = 8192;
 pub const PercentValue: C2RustUnnamed_30 = 4096;
-pub const ChiNegative: C2RustUnnamed_30 = 128;
-pub const YNegative: C2RustUnnamed_30 = 64;
-pub const PsiNegative: C2RustUnnamed_30 = 64;
-pub const XNegative: C2RustUnnamed_30 = 32;
-pub const XiNegative: C2RustUnnamed_30 = 32;
-pub const ChiValue: C2RustUnnamed_30 = 16;
-pub const SigmaValue: C2RustUnnamed_30 = 8;
+
+
+
+
+
+
+
 pub const HeightValue: C2RustUnnamed_30 = 8;
-pub const RhoValue: C2RustUnnamed_30 = 4;
+
 pub const WidthValue: C2RustUnnamed_30 = 4;
-pub const PsiValue: C2RustUnnamed_30 = 2;
+
 pub const YValue: C2RustUnnamed_30 = 2;
-pub const XiValue: C2RustUnnamed_30 = 1;
+
 pub const XValue: C2RustUnnamed_30 = 1;
 pub const NoValue: C2RustUnnamed_30 = 0;
 pub type C2RustUnnamed_31 = ::core::ffi::c_uint;
@@ -702,7 +702,7 @@ pub const IntegerPixel: C2RustUnnamed_31 = 4;
 pub const FloatPixel: C2RustUnnamed_31 = 3;
 pub const DoublePixel: C2RustUnnamed_31 = 2;
 pub const CharPixel: C2RustUnnamed_31 = 1;
-pub const UndefinedPixel: C2RustUnnamed_31 = 0;
+
 pub type C2RustUnnamed_32 = ::core::ffi::c_uint;
 pub const DisassociateAlphaChannel: C2RustUnnamed_32 = 14;
 pub const AssociateAlphaChannel: C2RustUnnamed_32 = 13;
@@ -781,7 +781,7 @@ pub const DilateMorphology: C2RustUnnamed_34 = 4;
 pub const ErodeMorphology: C2RustUnnamed_34 = 3;
 pub const CorrelateMorphology: C2RustUnnamed_34 = 2;
 pub const ConvolveMorphology: C2RustUnnamed_34 = 1;
-pub const UndefinedMorphology: C2RustUnnamed_34 = 0;
+
 pub type C2RustUnnamed_35 = ::core::ffi::c_uint;
 pub const TrimBoundsLayer: C2RustUnnamed_35 = 16;
 pub const MosaicLayer: C2RustUnnamed_35 = 15;
@@ -811,14 +811,14 @@ pub const CondensedStretch: C2RustUnnamed_36 = 4;
 pub const ExtraCondensedStretch: C2RustUnnamed_36 = 3;
 pub const UltraCondensedStretch: C2RustUnnamed_36 = 2;
 pub const NormalStretch: C2RustUnnamed_36 = 1;
-pub const UndefinedStretch: C2RustUnnamed_36 = 0;
+
 pub type C2RustUnnamed_37 = ::core::ffi::c_uint;
 pub const BoldStyle: C2RustUnnamed_37 = 5;
 pub const AnyStyle: C2RustUnnamed_37 = 4;
 pub const ObliqueStyle: C2RustUnnamed_37 = 3;
 pub const ItalicStyle: C2RustUnnamed_37 = 2;
 pub const NormalStyle: C2RustUnnamed_37 = 1;
-pub const UndefinedStyle: C2RustUnnamed_37 = 0;
+
 pub type C2RustUnnamed_38 = ::core::ffi::c_uint;
 pub const RightAlign: C2RustUnnamed_38 = 3;
 pub const CenterAlign: C2RustUnnamed_38 = 2;
@@ -834,12 +834,12 @@ pub const LineThroughDecoration: C2RustUnnamed_40 = 4;
 pub const OverlineDecoration: C2RustUnnamed_40 = 3;
 pub const UnderlineDecoration: C2RustUnnamed_40 = 2;
 pub const NoDecoration: C2RustUnnamed_40 = 1;
-pub const UndefinedDecoration: C2RustUnnamed_40 = 0;
+
 pub type C2RustUnnamed_41 = ::core::ffi::c_uint;
-pub const TopToBottomDirection: C2RustUnnamed_41 = 3;
+
 pub const LeftToRightDirection: C2RustUnnamed_41 = 2;
 pub const RightToLeftDirection: C2RustUnnamed_41 = 1;
-pub const UndefinedDirection: C2RustUnnamed_41 = 0;
+
 pub type C2RustUnnamed_42 = ::core::ffi::c_uint;
 pub const NonZeroRule: C2RustUnnamed_42 = 2;
 pub const EvenOddRule: C2RustUnnamed_42 = 1;
@@ -860,7 +860,7 @@ pub const FillToBorderMethod: C2RustUnnamed_45 = 4;
 pub const FloodfillMethod: C2RustUnnamed_45 = 3;
 pub const ReplaceMethod: C2RustUnnamed_45 = 2;
 pub const PointMethod: C2RustUnnamed_45 = 1;
-pub const UndefinedMethod: C2RustUnnamed_45 = 0;
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _PointInfo {
@@ -870,7 +870,7 @@ pub struct _PointInfo {
 pub type PointInfo = _PointInfo;
 pub type C2RustUnnamed_46 = ::core::ffi::c_uint;
 pub const PerceptualHashErrorMetric: C2RustUnnamed_46 = 255;
-pub const UndefinedErrorMetric: C2RustUnnamed_46 = 0;
+
 pub const FuzzErrorMetric: C2RustUnnamed_46 = 9;
 pub const NormalizedCrossCorrelationErrorMetric: C2RustUnnamed_46 = 8;
 pub const RootMeanSquaredErrorMetric: C2RustUnnamed_46 = 7;
@@ -924,12 +924,12 @@ pub const ImpulseNoise: C2RustUnnamed_50 = 4;
 pub const MultiplicativeGaussianNoise: C2RustUnnamed_50 = 3;
 pub const GaussianNoise: C2RustUnnamed_50 = 2;
 pub const UniformNoise: C2RustUnnamed_50 = 1;
-pub const UndefinedNoise: C2RustUnnamed_50 = 0;
+
 pub type C2RustUnnamed_51 = ::core::ffi::c_uint;
 pub const ConcatenateMode: C2RustUnnamed_51 = 3;
 pub const UnframeMode: C2RustUnnamed_51 = 2;
 pub const FrameMode: C2RustUnnamed_51 = 1;
-pub const UndefinedMode: C2RustUnnamed_51 = 0;
+
 pub type C2RustUnnamed_52 = ::core::ffi::c_uint;
 pub const ListLengthResource: C2RustUnnamed_52 = 11;
 pub const HeightResource: C2RustUnnamed_52 = 10;
@@ -944,7 +944,7 @@ pub const DiskResource: C2RustUnnamed_52 = 2;
 pub const AreaResource: C2RustUnnamed_52 = 1;
 pub const UndefinedResource: C2RustUnnamed_52 = 0;
 pub type C2RustUnnamed_53 = ::core::ffi::c_uint;
-pub const InverseLogEvaluateOperator: C2RustUnnamed_53 = 33;
+
 pub const RootMeanSquareEvaluateOperator: C2RustUnnamed_53 = 32;
 pub const SumEvaluateOperator: C2RustUnnamed_53 = 31;
 pub const MedianEvaluateOperator: C2RustUnnamed_53 = 30;
@@ -994,7 +994,7 @@ pub const MedianStatistic: C2RustUnnamed_55 = 4;
 pub const MeanStatistic: C2RustUnnamed_55 = 3;
 pub const MaximumStatistic: C2RustUnnamed_55 = 2;
 pub const GradientStatistic: C2RustUnnamed_55 = 1;
-pub const UndefinedStatistic: C2RustUnnamed_55 = 0;
+
 pub type PixelWand = _PixelWand;
 pub type DrawingWand = _DrawingWand;
 pub type PixelIterator = _PixelIterator;

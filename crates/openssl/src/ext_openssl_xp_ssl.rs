@@ -949,7 +949,7 @@ unsafe fn php_pollfd_for(
 pub const ERR_SYSTEM_FLAG: ::core::ffi::c_uint = (INT_MAX as ::core::ffi::c_uint)
     .wrapping_add(1 as ::core::ffi::c_uint);
 pub const ERR_SYSTEM_MASK: ::core::ffi::c_uint = INT_MAX as ::core::ffi::c_uint;
-pub const ERR_REASON_MASK: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
+
 #[inline]
 fn ERR_GET_REASON(
     mut errcode: ::core::ffi::c_ulong,

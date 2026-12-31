@@ -356,40 +356,40 @@ pub type pdo_data_src_parser = php_zend_layout::PdoDataSrcParser;
 pub type RETCODE = ::core::ffi::c_int;
 pub type STATUS = ::core::ffi::c_int;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
-pub const SYBMSDATETIMEOFFSET: C2RustUnnamed_18 = 43;
-pub const SYBMSDATETIME2: C2RustUnnamed_18 = 42;
-pub const SYBMSTIME: C2RustUnnamed_18 = 41;
-pub const SYBMSDATE: C2RustUnnamed_18 = 40;
-pub const SYBBIGTIME: C2RustUnnamed_18 = 188;
-pub const SYBBIGDATETIME: C2RustUnnamed_18 = 187;
-pub const SYBTIME: C2RustUnnamed_18 = 51;
-pub const SYBDATE: C2RustUnnamed_18 = 49;
-pub const SYBNVARCHAR: C2RustUnnamed_18 = 103;
-pub const SYBDATETIMN: C2RustUnnamed_18 = 111;
-pub const SYBMONEYN: C2RustUnnamed_18 = 110;
-pub const SYBFLTN: C2RustUnnamed_18 = 109;
-pub const SYBDECIMAL: C2RustUnnamed_18 = 106;
-pub const SYBNUMERIC: C2RustUnnamed_18 = 108;
-pub const SYBVARBINARY: C2RustUnnamed_18 = 37;
-pub const SYBVOID: C2RustUnnamed_18 = 31;
-pub const SYBBINARY: C2RustUnnamed_18 = 45;
-pub const SYBREAL: C2RustUnnamed_18 = 59;
-pub const SYBDATETIME4: C2RustUnnamed_18 = 58;
-pub const SYBMONEY: C2RustUnnamed_18 = 60;
-pub const SYBMONEY4: C2RustUnnamed_18 = 122;
-pub const SYBIMAGE: C2RustUnnamed_18 = 34;
-pub const SYBNTEXT: C2RustUnnamed_18 = 99;
-pub const SYBTEXT: C2RustUnnamed_18 = 35;
-pub const SYBBITN: C2RustUnnamed_18 = 104;
-pub const SYBBIT: C2RustUnnamed_18 = 50;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const SYBDATETIME: C2RustUnnamed_18 = 61;
 pub const SYBFLT8: C2RustUnnamed_18 = 62;
-pub const SYBINT8: C2RustUnnamed_18 = 127;
-pub const SYBINT4: C2RustUnnamed_18 = 56;
-pub const SYBINT2: C2RustUnnamed_18 = 52;
-pub const SYBINT1: C2RustUnnamed_18 = 48;
-pub const SYBINTN: C2RustUnnamed_18 = 38;
-pub const SYBVARCHAR: C2RustUnnamed_18 = 39;
+
+
+
+
+
+
 pub const SYBCHAR: C2RustUnnamed_18 = 47;
 pub type DBINT = int32_t;
 pub type LOGINREC = tds_dblib_loginrec;

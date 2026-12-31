@@ -599,13 +599,13 @@ pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_strea
 pub type Oid = ::core::ffi::c_uint;
 pub type pg_int64 = ::core::ffi::c_long;
 pub type ConnStatusType = ::core::ffi::c_uint;
-pub const CONNECTION_CHECK_STANDBY: ConnStatusType = 13;
-pub const CONNECTION_CHECK_TARGET: ConnStatusType = 12;
-pub const CONNECTION_GSS_STARTUP: ConnStatusType = 11;
-pub const CONNECTION_CONSUME: ConnStatusType = 10;
-pub const CONNECTION_CHECK_WRITABLE: ConnStatusType = 9;
-pub const CONNECTION_NEEDED: ConnStatusType = 8;
-pub const CONNECTION_SSL_STARTUP: ConnStatusType = 7;
+
+
+
+
+
+
+
 pub const CONNECTION_SETENV: ConnStatusType = 6;
 pub const CONNECTION_AUTH_OK: ConnStatusType = 5;
 pub const CONNECTION_AWAITING_RESPONSE: ConnStatusType = 4;

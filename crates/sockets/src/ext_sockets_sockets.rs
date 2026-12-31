@@ -462,8 +462,8 @@ pub const MSG_DONTROUTE: C2RustUnnamed_15 = 4;
 pub const MSG_PEEK: C2RustUnnamed_15 = 2;
 pub const MSG_OOB: C2RustUnnamed_15 = 1;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
-pub const SCM_PIDFD: C2RustUnnamed_16 = 4;
-pub const SCM_SECURITY: C2RustUnnamed_16 = 3;
+
+
 pub const SCM_CREDENTIALS: C2RustUnnamed_16 = 2;
 pub const SCM_RIGHTS: C2RustUnnamed_16 = 1;
 #[derive(Copy, Clone)]

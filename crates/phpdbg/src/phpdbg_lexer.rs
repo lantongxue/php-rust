@@ -338,8 +338,8 @@ pub const T_POUND: phpdbg_tokentype = 267;
 pub const T_DIGITS: phpdbg_tokentype = 270;
 pub const T_ID: phpdbg_tokentype = 274;
 pub type phpdbg_tokentype = ::core::ffi::c_int;
-pub const T_UNEXPECTED: phpdbg_tokentype = 276;
-pub const T_LITERAL: phpdbg_tokentype = 271;
+
+
 pub const T_STRING: phpdbg_tokentype = 264;
 pub const PHPDBG_UNDEF: phpdbg_tokentype = 257;
 pub const PHPDBG_error: phpdbg_tokentype = 256;

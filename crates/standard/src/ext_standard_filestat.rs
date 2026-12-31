@@ -551,7 +551,7 @@ pub const S_IFDIR: __mode_t = __S_IFDIR;
 pub const S_IFCHR: __mode_t = __S_IFCHR;
 pub const S_IFBLK: __mode_t = __S_IFBLK;
 pub const S_IFREG: __mode_t = __S_IFREG;
-pub const S_IFIFO: __mode_t = __S_IFIFO;
+
 pub const S_IFSOCK: __mode_t = __S_IFSOCK;
 pub const S_IRUSR: ::core::ffi::c_int = __S_IREAD;
 pub const S_IWUSR: ::core::ffi::c_int = __S_IWRITE;
