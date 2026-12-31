@@ -1009,7 +1009,7 @@ pub unsafe fn lxb_css_syntax_ident_or_string_serialize(
     }
     return cb.expect("non-null function pointer")(data, length, ctx);
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

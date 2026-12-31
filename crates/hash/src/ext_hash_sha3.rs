@@ -517,7 +517,7 @@ pub unsafe fn PHP_SHA3512Update(
     let data = if php_zend_type_core::value_is_zero(inputLen) { &[] } else { ::core::slice::from_raw_parts(input, inputLen) };
     (*ctx).update(data, inputLen.wrapping_mul(8));
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

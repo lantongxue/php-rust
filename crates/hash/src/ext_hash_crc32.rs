@@ -440,7 +440,7 @@ pub static php_hash_crc32c_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
     });
 pub const PHP_CRC32_SPEC: [::core::ffi::c_char; 3] =
     { const __S: &[u8; 3] = b"l.\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

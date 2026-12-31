@@ -472,7 +472,7 @@ pub const PHP_FNV132_SPEC: [::core::ffi::c_char; 3] =
     [b'l' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];
 pub const PHP_FNV164_SPEC: [::core::ffi::c_char; 3] =
     [b'q' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

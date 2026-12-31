@@ -558,7 +558,7 @@ pub static php_hash_4tiger192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
     });
 pub const PHP_TIGER_SPEC: [::core::ffi::c_char; 8] =
     { const __S: &[u8; 8] = b"q3qb64l\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -491,7 +491,7 @@ unsafe fn lxb_css_str_cb(
         LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
     }) as lxb_status_t;
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

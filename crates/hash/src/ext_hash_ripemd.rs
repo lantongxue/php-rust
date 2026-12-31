@@ -508,7 +508,7 @@ pub const PHP_RIPEMD256_SPEC: [::core::ffi::c_char; 9] =
     { const __S: &[u8; 9] = b"l8l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_RIPEMD320_SPEC: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b"l10l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -3765,7 +3765,7 @@ pub unsafe fn lxb_css_syntax_parser_end_consume_token(
     }
     return lxb_css_syntax_parser_call_back(parser, token);
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

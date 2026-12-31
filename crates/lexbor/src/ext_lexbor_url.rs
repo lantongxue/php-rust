@@ -8529,7 +8529,7 @@ pub const LEXBOR_MEM_ALIGN_STEP: ::core::ffi::c_ulong =
     ::core::mem::size_of::<*mut ::core::ffi::c_void>() as ::core::ffi::c_ulong;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
