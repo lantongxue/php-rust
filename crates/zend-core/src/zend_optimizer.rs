@@ -24,6 +24,10 @@ extern "C" {
         op_array: *const zend_op_array,
     ) -> *mut *mut zend_call_info;
 }
+use crate::zend_API::module_registry;
+use crate::zend_compile::executor_globals;
+use crate::zend_func_info::zend_func_info_rid;
+use crate::zend_string::zend_empty_string;
 use crate::zend_API::zend_arena_destroy;
 use crate::zend_opcode::get_binary_op;
 use crate::zend_opcode::get_unary_op;
@@ -85,11 +89,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    static mut module_registry: HashTable;
-    static mut zend_empty_string: *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
-    static mut zend_func_info_rid: ::core::ffi::c_int;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
     fn zend_vm_set_opcode_handler_ex(
         opcode: *mut zend_op,

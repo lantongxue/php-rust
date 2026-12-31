@@ -13,9 +13,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -196,6 +194,7 @@ pub const ZEND_DISCARD_EXCEPTION: ::core::ffi::c_int = 159 as ::core::ffi::c_int
 pub const ZEND_GENERATOR_RETURN: ::core::ffi::c_int = 161 as ::core::ffi::c_int;
 pub const ZEND_FAST_CALL: ::core::ffi::c_int = 162 as ::core::ffi::c_int;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
+use crate::zend_observer::zend_observer_fcall_op_array_extension;
 use php_zend_helpers::zend_arena_alloc;
 use php_zend_helpers::sys::{memset};
 

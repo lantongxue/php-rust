@@ -1,6 +1,11 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_interrupt_function;
+use crate::zend::zend_on_timeout;
+use crate::zend_compile::zend_compile_string;
+use crate::zend_extensions::zend_extensions;
+use crate::zend_observer::zend_observer_fcall_op_array_extension;
 use crate::zend_execute::zend_deprecated_function;
 use crate::zend_execute::zend_free_extra_named_params;
 use crate::zend_execute::zend_vm_stack_destroy;
@@ -138,7 +143,6 @@ extern "C" {
         passed_args: uint32_t,
         additional_args: uint32_t,
     ) -> *mut zend_execute_data;
-    static mut zend_on_timeout: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
     fn zend_init_func_execute_data(
         execute_data: *mut zend_execute_data,
         op_array: *mut zend_op_array,
@@ -157,8 +161,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> size_t;
-    static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
     fn zend_is_compiling() -> bool;
@@ -168,8 +170,6 @@ extern "C" {
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn zend_vm_stack_extend(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_handle_undef_args(call: *mut zend_execute_data) -> zend_result;
-    static mut zend_extensions: zend_llist;
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     fn setitimer(
         __which: __itimer_which_t,
         __new: *const itimerval,

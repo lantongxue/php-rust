@@ -1,5 +1,11 @@
-extern "C" {
-}
+
+use crate::zend::zend_standard_class_def;
+use crate::zend_closures::zend_ce_closure;
+use crate::zend_exceptions::zend_ce_arithmetic_error;
+use crate::zend_exceptions::zend_ce_division_by_zero_error;
+use crate::zend_string::zend_empty_string;
+use crate::zend_string::zend_known_strings;
+use crate::zend_string::zend_one_char_string;
 use crate::zend_API::object_init;
 use crate::zend::zend_error;
 use crate::zend::zend_error_unchecked;
@@ -88,16 +94,9 @@ pub type __m128i_u = __m128i;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_ce_closure: *mut zend_class_entry;
-    static mut zend_standard_class_def: *mut zend_class_entry;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut zend_known_strings: *mut *mut zend_string;
     pub static mut compiler_globals: _zend_compiler_globals;
     pub static mut executor_globals: zend_executor_globals;
-    static mut zend_ce_arithmetic_error: *mut zend_class_entry;
-    static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;
 }
 pub type __uint8_t = u8;

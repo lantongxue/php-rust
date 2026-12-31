@@ -1,3 +1,4 @@
+use crate::zend_compile::executor_globals;
 use crate::zend::zend_throw_error;
 use crate::zend_operators::zend_long_to_str;
 use crate::zend_operators::zend_str_tolower_copy;
@@ -67,9 +68,7 @@ pub use ::core::arch::x86_64::{__m128i, _mm_cmpeq_epi8, _mm_setzero_si128, _mm_s
 // __m128i_u is the unaligned 128-bit vector type from emmintrin.h
 // (typedef __m128i __m128i_u); c2rust used it without defining it.
 pub type __m128i_u = __m128i;
-extern "C" {
-    static mut executor_globals: zend_executor_globals;
-}
+
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;

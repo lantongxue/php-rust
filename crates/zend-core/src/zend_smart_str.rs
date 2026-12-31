@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_printf_to_smart_str;
+use crate::zend_compile::executor_globals;
 use crate::zend_alloc::__zend_realloc;
 use crate::zend_alloc::_erealloc;
 use crate::zend_alloc::_erealloc2;
@@ -49,10 +51,6 @@ extern "C" {
             ::core::ffi::VaList,
         ) -> (),
     >;
-    static mut zend_printf_to_smart_str: Option<
-        unsafe extern "C" fn(*mut smart_str, *const ::core::ffi::c_char, ::core::ffi::VaList) -> (),
-    >;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

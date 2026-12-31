@@ -1,8 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
-}
+
+use crate::zend::zend_getenv;
+use crate::zend_string::zend_empty_string;
 use crate::zend::zend_error;
 use crate::zend::zend_get_configuration_directive;
 use crate::zend_execute_API::zval_update_constant_ex;
@@ -52,13 +53,11 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
-    static mut zend_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>;
     fn stpcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     static mut stderr: *mut FILE;
-    static mut zend_empty_string: *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;

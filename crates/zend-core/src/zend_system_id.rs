@@ -2,6 +2,11 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use crate::zend::zend_interrupt_function;
+use crate::zend_API::module_registry;
+use crate::zend_compile::zend_compile_file;
+use crate::zend_execute_API::zend_execute_ex;
+use crate::zend_execute_API::zend_execute_internal;
 use crate::zend_language_scanner::compile_file;
 use crate::zend_execute::zend_get_user_opcode_handler;
 use php_zend_helpers::decl5::{PHP_MD5Final, PHP_MD5InitArgs, PHP_MD5Update};
@@ -37,12 +42,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut module_registry: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

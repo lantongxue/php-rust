@@ -1,6 +1,14 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::executor_globals;
+use crate::zend_exceptions::zend_ce_exception;
+use crate::zend_exceptions::zend_ce_throwable;
+use crate::zend_execute_API::zend_execute_ex;
+use crate::zend_interfaces::zend_ce_iterator;
+use crate::zend_observer::zend_observer_fcall_op_array_extension;
+use crate::zend_string::zend_known_strings;
+use crate::zend_string::zend_string_init_interned;
 use crate::zend_execute::zend_clean_and_cache_symbol_table;
 use crate::zend_execute::zend_free_extra_named_params;
 use crate::zend_exceptions::zend_exception_set_previous;
@@ -66,16 +74,8 @@ extern "C" {
         catch_op_num: uint32_t,
     );
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_free_compiled_variables(execute_data: *mut zend_execute_data);
-    static mut zend_ce_iterator: *mut zend_class_entry;
-    static mut zend_ce_throwable: *mut zend_class_entry;
-    static mut zend_ce_exception: *mut zend_class_entry;
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,6 +1,12 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_standard_class_def;
+use crate::zend_closures::zend_ce_closure;
+use crate::zend_compile::executor_globals;
+use crate::zend_hash::zend_empty_array;
+use crate::zend_string::zend_empty_string;
+use crate::zend_string::zend_known_strings;
 use crate::zend_API::array_set_zval_key;
 use crate::zend_API::object_init_ex;
 use crate::zend::zend_error;
@@ -93,12 +99,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_standard_class_def: *mut zend_class_entry;
-    static zend_empty_array: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -7156,9 +7157,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
     mut expr: *mut zval,
     mut op1_type: uint8_t,
 ) {
-    extern "C" {
-        static mut zend_ce_closure: *mut zend_class_entry;
-    }
+    
     if op1_type as ::core::ffi::c_int == IS_CONST
         || zval_get_type(expr) as ::core::ffi::c_int != IS_OBJECT
         || (*(*expr).value.obj).ce == zend_ce_closure

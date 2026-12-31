@@ -9,6 +9,16 @@ extern "C" {
     fn zend_wrong_parameter_type_error(num: uint32_t, expected_type: zend_expected_type, arg: *mut zval);
     fn zend_class_redeclaration_error_ex(type_0: ::core::ffi::c_int, new_name: *mut zend_string, old_ce: *mut zend_class_entry);
 }
+use crate::zend::zend_standard_class_def;
+use crate::zend::zend_write;
+use crate::zend_API::module_registry;
+use crate::zend_closures::zend_ce_closure;
+use crate::zend_compile::executor_globals;
+use crate::zend_extensions::zend_extensions;
+use crate::zend_gc::gc_collect_cycles;
+use crate::zend_hash::zend_empty_array;
+use crate::zend_string::zend_known_strings;
+use crate::zend_string::zend_string_init_interned;
 use crate::zend_API::zend_wrong_parameters_none_error;
 use crate::zend_exceptions::zend_trace_to_string;
 use crate::zend_operators::zend_binary_strcasecmp;
@@ -98,24 +108,16 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
-    static mut zend_write: zend_write_func_t;
-    static mut zend_standard_class_def: *mut zend_class_entry;
     static mut zend_flf_functions: *mut *mut zend_function;
-    static mut module_registry: HashTable;
     fn zend_register_module_ex(
         module: *mut zend_module_entry,
         module_type: ::core::ffi::c_int,
     ) -> *mut zend_module_entry;
     fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     fn zend_rebuild_symbol_table() -> *mut zend_array;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static zend_empty_array: HashTable;
     fn _zend_fnew_array_0() -> *mut HashTable;
     fn _zend_fnew_array(size: uint32_t) -> *mut HashTable;
-    static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
     fn zend_get_zval_ptr(
         opline: *const zend_op,
@@ -123,7 +125,6 @@ extern "C" {
         node: *const znode_op,
         execute_data: *const zend_execute_data,
     ) -> *mut zval;
-    static mut zend_extensions: zend_llist;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -13456,11 +13457,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // translation of ZEND_FUNCTION(method_exists),
 // Zend/zend_builtin_functions.c:972-1042. `zend_ce_closure` is extern
 // here; gen-shim stubs it NULL until zend_closures.c lands.
-extern "C" {
-    // Resolves to the real zend_ce_closure since round 6 landed
-    // zend_closures.c (was a NULL gen-shim stub in round 5).
-    static mut zend_ce_closure: *mut zend_class_entry;
-}
+
 
 pub unsafe fn zif_method_exists(
     mut execute_data: *mut zend_execute_data,

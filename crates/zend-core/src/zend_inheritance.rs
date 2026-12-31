@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_closures::zend_ce_closure;
+use crate::zend_compile::executor_globals;
+use crate::zend_interfaces::zend_ce_stringable;
+use crate::zend_string::zend_known_strings;
 use crate::zend::_zend_bailout;
 use crate::zend_API::zend_class_redeclaration_error;
 use crate::zend_API::zend_declare_typed_property;
@@ -112,10 +116,7 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
-    static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
-    static mut zend_ce_stringable: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -11772,9 +11773,7 @@ pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 // Faithful manual translation of Zend/zend_inheritance.c:474-595.
 // `zend_ce_closure` is extern here; gen-shim stubs it NULL until
 // zend_closures.c lands (then it resolves to the real class entry).
-extern "C" {
-    static mut zend_ce_closure: *mut zend_class_entry;
-}
+
 
 unsafe extern "C" fn zend_is_class_subtype_of_type(
     mut fe_scope: *mut zend_class_entry,

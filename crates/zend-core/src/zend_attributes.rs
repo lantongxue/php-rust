@@ -1,5 +1,8 @@
-extern "C" {
-}
+
+use crate::zend_compile::executor_globals;
+use crate::zend_hash::zend_empty_array;
+use crate::zend_string::zend_known_strings;
+use crate::zend_string::zend_string_init_interned;
 use crate::zend_API::object_init_with_constructor;
 use crate::zend_API::zend_declare_typed_class_constant;
 use crate::zend_API::zend_declare_typed_property;
@@ -68,11 +71,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static zend_empty_array: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

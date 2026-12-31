@@ -13,10 +13,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
-    static zend_empty_array: HashTable;
-    static mut executor_globals: zend_executor_globals;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -242,8 +239,9 @@ pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
-extern "C" {
-}
+
+use crate::zend_compile::executor_globals;
+use crate::zend_hash::zend_empty_array;
 use crate::zend_API::zend_read_property_ex;
 use crate::zend_execute::zend_ref_add_type_source;
 use crate::zend::zend_throw_error;

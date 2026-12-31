@@ -4,6 +4,21 @@
 extern "C" {
     fn fast_registration() -> bool;
 }
+use crate::zend::zend_standard_class_def;
+use crate::zend_closures::zend_ce_closure;
+use crate::zend_compile::executor_globals;
+use crate::zend_exceptions::zend_ce_type_error;
+use crate::zend_exceptions::zend_ce_value_error;
+use crate::zend_hash::zend_empty_array;
+use crate::zend_interfaces::zend_ce_countable;
+use crate::zend_interfaces::zend_ce_stringable;
+use crate::zend_interfaces::zend_ce_traversable;
+use crate::zend_observer::zend_observer_class_linked_observed;
+use crate::zend_observer::zend_observer_fcall_op_array_extension;
+use crate::zend_string::zend_empty_string;
+use crate::zend_string::zend_known_strings;
+use crate::zend_string::zend_new_interned_string;
+use crate::zend_string::zend_string_init_interned;
 use crate::zend_execute_API::get_active_class_name;
 use crate::zend_execute_API::get_active_function_arg_name;
 use crate::zend_execute_API::get_active_function_name;
@@ -154,26 +169,12 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
-    static mut zend_standard_class_def: *mut zend_class_entry;
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
     fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
     static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
     static mut zend_flf_functions: *mut *mut zend_function;
-    static mut zend_new_interned_string: zend_new_interned_string_func_t;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static zend_empty_array: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn zend_incompatible_double_to_long_error(d: ::core::ffi::c_double);
-    static mut zend_ce_traversable: *mut zend_class_entry;
-    static mut zend_ce_countable: *mut zend_class_entry;
-    static mut zend_ce_stringable: *mut zend_class_entry;
-    static mut zend_ce_type_error: *mut zend_class_entry;
-    static mut zend_ce_value_error: *mut zend_class_entry;
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-    static mut zend_observer_class_linked_observed: bool;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -11754,9 +11755,7 @@ pub use crate::zend_va_list::VaListImpl; // pure-Rust line round 171: crates/zen
 // zend_ce_closure is defined in Zend/zend_closures.c (not translated
 // yet); gen-shim.py provides a zeroed static for it. The closure branch
 // of zend_get_callable_name_ex below is unreachable while it is NULL.
-extern "C" {
-    static mut zend_ce_closure: *mut zend_class_entry;
-}
+
 
 // zend_get_callable_name_ex() failed to translate (name not declared:
 // `zend_ce_closure`). Faithful hand-written version of

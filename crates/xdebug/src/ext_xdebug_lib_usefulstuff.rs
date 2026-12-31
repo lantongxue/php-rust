@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_ini::zend_ini_string;
@@ -32,7 +33,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut xdebug_globals: zend_xdebug_globals;
     fn freopen(
         __filename: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,

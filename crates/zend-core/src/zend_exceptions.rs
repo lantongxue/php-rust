@@ -1,8 +1,14 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
-}
+
+use crate::zend::zend_error_cb;
+use crate::zend_compile::executor_globals;
+use crate::zend_hash::zend_empty_array;
+use crate::zend_interfaces::zend_ce_stringable;
+use crate::zend_string::zend_empty_string;
+use crate::zend_string::zend_known_strings;
+use crate::zend_string::zend_string_init_interned;
 use crate::zend::_zend_bailout;
 use crate::zend_API::object_init_ex;
 use crate::zend_API::object_properties_init;
@@ -60,13 +66,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static zend_empty_array: HashTable;
-    static mut executor_globals: zend_executor_globals;
-    static mut zend_ce_stringable: *mut zend_class_entry;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

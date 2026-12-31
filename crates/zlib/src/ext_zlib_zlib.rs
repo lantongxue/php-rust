@@ -1,4 +1,5 @@
 // The format strings below need a static, NUL-terminated status message.
+use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
 use php_c2rust_standard::ext_standard_file::php_le_stream_context;
@@ -135,7 +136,6 @@ pub struct internal_state {
 extern "C" {
     static mut sapi_globals: sapi_globals_struct;
     static mut core_globals: _php_core_globals;
-    static mut file_globals: php_file_globals;
     fn zlibVersion() -> *const ::core::ffi::c_char;
     fn deflate(strm: z_streamp, flush: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn deflateEnd(strm: z_streamp) -> ::core::ffi::c_int;

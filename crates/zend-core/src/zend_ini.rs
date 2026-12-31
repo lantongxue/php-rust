@@ -4,8 +4,14 @@
 
 extern "C" {
     static mut zend_printf: Option<unsafe extern "C" fn(*const ::core::ffi::c_char, ...) -> usize>;
-    static mut zend_uv: zend_utility_values;
 }
+use crate::zend::zend_uv;
+use crate::zend::zend_write;
+use crate::zend_API::module_registry;
+use crate::zend_compile::executor_globals;
+use crate::zend_string::zend_empty_string;
+use crate::zend_string::zend_new_interned_string;
+use crate::zend_string::zend_string_init_interned;
 use crate::zend::zend_error;
 use crate::zend::zend_get_configuration_directive;
 use crate::zend_operators::zend_binary_strcasecmp;
@@ -72,14 +78,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
-    static mut zend_write: zend_write_func_t;
-    static mut module_registry: HashTable;
-    static mut zend_new_interned_string: zend_new_interned_string_func_t;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

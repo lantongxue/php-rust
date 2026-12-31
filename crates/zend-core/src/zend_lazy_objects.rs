@@ -1,8 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
-}
+
+use crate::zend::zend_standard_class_def;
+use crate::zend_compile::executor_globals;
 use crate::zend_API::object_init_ex;
 use crate::zend_execute::zend_ref_add_type_source;
 use crate::zend_API::zend_std_get_properties_ex;
@@ -67,10 +68,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 // for the pointer-only uses in this translation).
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
-extern "C" {
-    static mut zend_standard_class_def: *mut zend_class_entry;
-    static mut executor_globals: zend_executor_globals;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

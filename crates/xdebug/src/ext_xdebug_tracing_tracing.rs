@@ -1,3 +1,5 @@
+use crate::ext_xdebug_xdebug::xdebug_global_mode;
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_compile::zend_get_compiled_variable_name;
 use php_zend_core::zend_API::zend_parse_parameters;
@@ -39,8 +41,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut xdebug_globals: zend_xdebug_globals;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
 }
 pub type size_t = usize;

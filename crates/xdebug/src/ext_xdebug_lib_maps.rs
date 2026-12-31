@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_c2rust_main::main_php_glob::php_glob;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_virtual_cwd::virtual_getcwd_ex;
@@ -27,7 +28,6 @@ extern "C" {
         user: *mut ::core::ffi::c_void,
         cb: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
     );
-    static mut xdebug_globals: zend_xdebug_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

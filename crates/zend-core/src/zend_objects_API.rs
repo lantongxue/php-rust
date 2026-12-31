@@ -23,9 +23,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
-extern "C" {
-    static mut executor_globals: zend_executor_globals;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -236,6 +234,7 @@ pub type _zend_objects_store = php_zend_layout::ZendObjectsStore<zend_object>;
 pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_executor_globals = _zend_executor_globals;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
+use crate::zend_compile::executor_globals;
 use crate::zend_alloc::_erealloc;
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};

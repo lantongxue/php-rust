@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_func_info::zend_func_info_rid;
 use crate::zend_operators::zend_binary_strcasecmp;
 use crate::zend_ssa::zend_build_ssa;
 use crate::zend_cfg::zend_cfg_build_predecessors;
@@ -50,9 +51,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    static mut zend_func_info_rid: ::core::ffi::c_int;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

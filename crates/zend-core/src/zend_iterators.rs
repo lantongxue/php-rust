@@ -15,7 +15,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -171,6 +170,7 @@ pub type zend_object_clone_obj_t = php_zend_layout::ZendObjectCloneObjT<zend_obj
 pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
+use crate::zend_string::zend_string_init_interned;
 use crate::zend_objects::zend_object_std_init;
 use php_zend_helpers::zend_gc_delref;
 

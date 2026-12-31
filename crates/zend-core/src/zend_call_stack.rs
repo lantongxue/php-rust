@@ -55,7 +55,6 @@ pub type _zend_vm_stack = php_zend_layout::ZendVmStackV2;
 
 extern "C" {
     fn gettid() -> __pid_t;
-    static mut executor_globals: zend_executor_globals;
     fn getrlimit(__resource: __rlimit_resource_t, __rlimits: *mut rlimit) -> ::core::ffi::c_int;
     fn pthread_self() -> pthread_t;
     fn pthread_attr_destroy(__attr: *mut pthread_attr_t) -> ::core::ffi::c_int;
@@ -328,6 +327,7 @@ fn zend_call_stack_default_size() -> size_t {
 // exported one would be a duplicate symbol). The callers are in
 // `zend_call_stack_init` (the stack-base fallback when
 // `zend_call_stack_get` fails to detect the stack).
+use crate::zend_compile::executor_globals;
 use php_zend_helpers::zend_call_stack_position;
 use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{fclose, fgets, fopen, getpid};

@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend::zend_error;
 use php_zend_helpers::sys::{malloc, strcmp, strftime};
 
@@ -9,7 +10,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut xdebug_globals: zend_xdebug_globals;
     fn gmtime(__timer: *const time_t) -> *mut tm;
 }
 pub type size_t = usize;

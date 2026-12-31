@@ -28,9 +28,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 // for the pointer-only uses in this translation).
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
-    static mut executor_globals: zend_executor_globals;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -241,6 +239,7 @@ pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use crate::zend_compile::executor_globals;
 use crate::zend_execute_API::get_active_class_name;
 use crate::zend_execute_API::get_active_function_name;
 use crate::zend::zend_type_error;

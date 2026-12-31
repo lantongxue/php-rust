@@ -1,8 +1,12 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-extern "C" {
-}
+
+use crate::zend_compile::executor_globals;
+use crate::zend_execute_API::zend_execute_ex;
+use crate::zend_observer::zend_observer_fcall_op_array_extension;
+use crate::zend_string::zend_empty_string;
+use crate::zend_string::zend_known_strings;
 use crate::zend_execute::execute_ex;
 use crate::zend_execute::zend_assign_to_typed_ref_ex;
 use crate::zend_execute::zend_asymmetric_visibility_property_modification_error;
@@ -120,12 +124,7 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 extern "C" {
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
-    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

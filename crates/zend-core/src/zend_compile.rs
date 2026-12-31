@@ -4,6 +4,14 @@
 extern "C" {
     fn fast_registration() -> bool;
 }
+use crate::zend_execute_API::zend_execute_ex;
+use crate::zend_hash::zend_empty_array;
+use crate::zend_language_scanner::language_scanner_globals;
+use crate::zend_observer::zend_observer_function_declared_observed;
+use crate::zend_string::zend_empty_string;
+use crate::zend_string::zend_known_strings;
+use crate::zend_string::zend_new_interned_string;
+use crate::zend_string::zend_one_char_string;
 use crate::zend::zend_alloc_ce_cache;
 use crate::zend_ast::zend_ast_destroy;
 use crate::zend_opcode::get_binary_op;
@@ -220,7 +228,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_class_redeclaration_error(type_0: ::core::ffi::c_int, old_ce: *mut zend_class_entry);
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
-    static zend_empty_array: HashTable;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -241,17 +248,10 @@ extern "C" {
         delayed_early_binding: *mut zval,
     ) -> *mut zend_class_entry;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:
         php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
-    static mut zend_new_interned_string: zend_new_interned_string_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut language_scanner_globals: zend_php_scanner_globals;
-    static mut zend_observer_function_declared_observed: bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
