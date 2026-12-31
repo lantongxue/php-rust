@@ -68,18 +68,7 @@ pub static mut timelib_error_messages: [*const ::core::ffi::c_char; 10] = [
     b"The embedded POSIX string is not valid\0" as *const u8 as *const ::core::ffi::c_char,
     b"The embedded POSIX string is empty\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-pub unsafe fn timelib_get_error_message(
-    mut error_code: ::core::ffi::c_int,
-) -> *const ::core::ffi::c_char {
-    let mut entries: ::core::ffi::c_int =
-        (::core::mem::size_of::<[*const ::core::ffi::c_char; 10]>() as usize)
-            .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
-            as ::core::ffi::c_int;
-    if error_code >= 0 as ::core::ffi::c_int && error_code < entries {
-        return timelib_error_messages[error_code as usize];
-    }
-    return b"Unknown error code\0" as *const u8 as *const ::core::ffi::c_char;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn timelib_time_ctor() -> *mut timelib_time {
     let mut t: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
@@ -226,14 +215,7 @@ pub unsafe extern "C" fn timelib_time_offset_dtor(mut t: *mut timelib_time_offse
         t = ::core::ptr::null_mut::<timelib_time_offset>();
     }
 }
-pub unsafe fn timelib_get_tz_abbr_ptr(
-    mut t: *mut timelib_time,
-) -> *mut ::core::ffi::c_char {
-    if php_zend_type_core::value_is_zero((*t).sse_uptodate) {
-        timelib_update_ts(t, ::core::ptr::null_mut::<timelib_tzinfo>());
-    }
-    return (*t).tz_abbr;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn timelib_error_container_dtor(mut errors: *mut timelib_error_container) {
     let mut i: ::core::ffi::c_int = 0;
@@ -271,44 +253,8 @@ pub unsafe extern "C" fn timelib_date_to_int(
     }
     return (*d).sse as timelib_long;
 }
-pub unsafe fn timelib_decimal_hour_to_hms(
-    mut h: ::core::ffi::c_double,
-    mut hour: *mut ::core::ffi::c_int,
-    mut min: *mut ::core::ffi::c_int,
-    mut sec: *mut ::core::ffi::c_int,
-) {
-    let mut swap: bool = false_0 != 0;
-    let mut seconds: ::core::ffi::c_int = 0;
-    if h < 0 as ::core::ffi::c_int as ::core::ffi::c_double {
-        swap = true_0 != 0;
-        h = fabs(h);
-    }
-    *hour = floor(h) as ::core::ffi::c_int;
-    seconds = floor(
-        (h - *hour as ::core::ffi::c_double) * 3600 as ::core::ffi::c_int as ::core::ffi::c_double,
-    ) as ::core::ffi::c_int;
-    *min = seconds / 60 as ::core::ffi::c_int;
-    *sec = seconds % 60 as ::core::ffi::c_int;
-    if swap {
-        *hour = 0 as ::core::ffi::c_int - *hour;
-    }
-}
-pub unsafe fn timelib_hms_to_decimal_hour(
-    mut hour: ::core::ffi::c_int,
-    mut min: ::core::ffi::c_int,
-    mut sec: ::core::ffi::c_int,
-    mut h: *mut ::core::ffi::c_double,
-) {
-    if hour >= 0 as ::core::ffi::c_int {
-        *h = hour as ::core::ffi::c_double
-            + min as ::core::ffi::c_double / 60 as ::core::ffi::c_int as ::core::ffi::c_double
-            + sec as ::core::ffi::c_double / 3600 as ::core::ffi::c_int as ::core::ffi::c_double;
-    } else {
-        *h = hour as ::core::ffi::c_double
-            - min as ::core::ffi::c_double / 60 as ::core::ffi::c_int as ::core::ffi::c_double
-            - sec as ::core::ffi::c_double / 3600 as ::core::ffi::c_int as ::core::ffi::c_double;
-    };
-}
+
+
 pub unsafe fn timelib_hmsf_to_decimal_hour(
     mut hour: ::core::ffi::c_int,
     mut min: ::core::ffi::c_int,
@@ -671,176 +617,8 @@ pub unsafe fn timelib_strncasecmp(
         .wrapping_sub((if length < len2 { length } else { len2 }))
         as ::core::ffi::c_int;
 }
-pub unsafe fn timelib_dump_date(
-    mut d: *mut timelib_time,
-    mut options: ::core::ffi::c_int,
-) {
-    if options & 2 as ::core::ffi::c_int == 2 as ::core::ffi::c_int {
-        printf(
-            b"TYPE: %d \0" as *const u8 as *const ::core::ffi::c_char,
-            (*d).zone_type,
-        );
-    }
-    printf(
-        b"TS: %lld | %s%04lld-%02lld-%02lld %02lld:%02lld:%02lld\0" as *const u8
-            as *const ::core::ffi::c_char,
-        (*d).sse,
-        if php_zend_type_core::value_is_negative((*d).y) {
-            b"-\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
-        if php_zend_type_core::value_is_negative((*d).y) {
-            (*d).y * -(1 as ::core::ffi::c_int) as timelib_sll
-        } else {
-            (*d).y
-        },
-        (*d).m,
-        (*d).d,
-        (*d).h,
-        (*d).i,
-        (*d).s,
-    );
-    if php_zend_type_core::value_is_positive((*d).us) {
-        printf(
-            b" 0.%06lld\0" as *const u8 as *const ::core::ffi::c_char,
-            (*d).us,
-        );
-    }
-    if php_zend_type_core::value_is_nonzero((*d).is_localtime) {
-        match (*d).zone_type {
-            1 => {
-                printf(
-                    b" GMT %05d%s\0" as *const u8 as *const ::core::ffi::c_char,
-                    (*d).z,
-                    if (*d).dst == 1 as ::core::ffi::c_int {
-                        b" (DST)\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
-                );
-            }
-            3 => {
-                if php_zend_type_core::ptr_is_present((*d).tz_abbr.is_null()) {
-                    printf(
-                        b" %s\0" as *const u8 as *const ::core::ffi::c_char,
-                        (*d).tz_abbr,
-                    );
-                }
-                if php_zend_type_core::ptr_is_present((*d).tz_info.is_null()) {
-                    printf(
-                        b" %s\0" as *const u8 as *const ::core::ffi::c_char,
-                        (*(*d).tz_info).name,
-                    );
-                }
-            }
-            2 => {
-                printf(
-                    b" %s\0" as *const u8 as *const ::core::ffi::c_char,
-                    (*d).tz_abbr,
-                );
-                printf(
-                    b" %05d%s\0" as *const u8 as *const ::core::ffi::c_char,
-                    (*d).z,
-                    if (*d).dst == 1 as ::core::ffi::c_int {
-                        b" (DST)\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
-                );
-            }
-            _ => {}
-        }
-    }
-    if options & 1 as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
-        if php_zend_type_core::value_is_nonzero((*d).have_relative) {
-            printf(
-                b"%3lldY %3lldM %3lldD / %3lldH %3lldM %3lldS\0" as *const u8
-                    as *const ::core::ffi::c_char,
-                (*d).relative.y,
-                (*d).relative.m,
-                (*d).relative.d,
-                (*d).relative.h,
-                (*d).relative.i,
-                (*d).relative.s,
-            );
-            if php_zend_type_core::value_is_nonzero((*d).relative.us) {
-                printf(
-                    b" 0.%06lld\0" as *const u8 as *const ::core::ffi::c_char,
-                    (*d).relative.us,
-                );
-            }
-            if (*d).relative.first_last_day_of != 0 as ::core::ffi::c_int {
-                match (*d).relative.first_last_day_of {
-                    1 => {
-                        printf(b" / first day of\0" as *const u8 as *const ::core::ffi::c_char);
-                    }
-                    2 => {
-                        printf(b" / last day of\0" as *const u8 as *const ::core::ffi::c_char);
-                    }
-                    _ => {}
-                }
-            }
-            if php_zend_type_core::value_is_nonzero((*d).relative.have_weekday_relative) {
-                printf(
-                    b" / %d.%d\0" as *const u8 as *const ::core::ffi::c_char,
-                    (*d).relative.weekday,
-                    (*d).relative.weekday_behavior,
-                );
-            }
-            if php_zend_type_core::value_is_nonzero((*d).relative.have_special_relative) {
-                match (*d).relative.special.type_0 {
-                    1 => {
-                        printf(
-                            b" / %lld weekday\0" as *const u8 as *const ::core::ffi::c_char,
-                            (*d).relative.special.amount,
-                        );
-                    }
-                    2 => {
-                        printf(b" / x y of z month\0" as *const u8 as *const ::core::ffi::c_char);
-                    }
-                    3 => {
-                        printf(
-                            b" / last y of z month\0" as *const u8 as *const ::core::ffi::c_char,
-                        );
-                    }
-                    _ => {}
-                }
-            }
-        }
-    }
-    printf(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
-}
-pub unsafe fn timelib_dump_rel_time(mut d: *mut timelib_rel_time) {
-    printf(
-        b"%3lldY %3lldM %3lldD / %3lldH %3lldM %3lldS (days: %lld)%s\0" as *const u8
-            as *const ::core::ffi::c_char,
-        (*d).y,
-        (*d).m,
-        (*d).d,
-        (*d).h,
-        (*d).i,
-        (*d).s,
-        (*d).days,
-        if php_zend_type_core::value_is_nonzero((*d).invert) {
-            b" inverted\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
-    );
-    if (*d).first_last_day_of != 0 as ::core::ffi::c_int {
-        match (*d).first_last_day_of {
-            1 => {
-                printf(b" / first day of\0" as *const u8 as *const ::core::ffi::c_char);
-            }
-            2 => {
-                printf(b" / last day of\0" as *const u8 as *const ::core::ffi::c_char);
-            }
-            _ => {}
-        }
-    }
-    printf(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
-}
+
+
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;

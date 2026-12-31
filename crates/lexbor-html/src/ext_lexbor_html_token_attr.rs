@@ -40,15 +40,7 @@ pub unsafe fn lxb_html_token_attr_create(
 ) -> *mut lxb_html_token_attr_t {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_attr_t;
 }
-pub unsafe fn lxb_html_token_attr_clean(
-    mut attr: *mut lxb_html_token_attr_t,
-) {
-    memset(
-        attr as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<lxb_html_token_attr_t>() as size_t,
-    );
-}
+
 pub unsafe fn lxb_html_token_attr_destroy(
     mut attr: *mut lxb_html_token_attr_t,
     mut dobj: *mut lexbor_dobject_t,
@@ -56,18 +48,4 @@ pub unsafe fn lxb_html_token_attr_destroy(
     return lexbor_dobject_free(dobj, attr as *mut ::core::ffi::c_void)
         as *mut lxb_html_token_attr_t;
 }
-pub unsafe fn lxb_html_token_attr_name(
-    mut attr: *mut lxb_html_token_attr_t,
-    mut length: *mut size_t,
-) -> *const lxb_char_t {
-    if php_zend_type_core::ptr_is_absent((*attr).name.is_null()) {
-        if php_zend_type_core::ptr_is_present(length.is_null()) {
-            *length = 0 as size_t;
-        }
-        return ::core::ptr::null::<lxb_char_t>();
-    }
-    if php_zend_type_core::ptr_is_present(length.is_null()) {
-        *length = (*(*attr).name).entry.length;
-    }
-    return lexbor_hash_entry_str(&raw const (*(*attr).name).entry);
-}
+

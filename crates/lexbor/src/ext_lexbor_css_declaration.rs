@@ -640,15 +640,4 @@ pub unsafe extern "C" fn lxb_css_declaration_create(
         }
     };
 }
-pub unsafe fn lxb_css_declaration_list_parse(
-    mut parser: *mut lxb_css_parser_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_css_rule_declaration_list_t {
-    return lxb_css_syntax_parse_declarations(
-        parser,
-        lxb_css_state_cb_declarations(),
-        data,
-        length,
-    );
-}
+

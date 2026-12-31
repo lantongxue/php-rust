@@ -655,48 +655,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_init(
     (*tkz).ref_count = 1 as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_html_tokenizer_inherit(
-    mut tkz_to: *mut lxb_html_tokenizer_t,
-    mut tkz_from: *mut lxb_html_tokenizer_t,
-) -> lxb_status_t {
-    let mut status: lxb_status_t = 0;
-    (*tkz_to).tags = (*tkz_from).tags;
-    (*tkz_to).attrs = (*tkz_from).attrs;
-    (*tkz_to).attrs_mraw = (*tkz_from).attrs_mraw;
-    (*tkz_to).mraw = (*tkz_from).mraw;
-    (*tkz_to).token = ::core::ptr::null_mut::<lxb_html_token_t>();
-    (*tkz_to).dobj_token = (*tkz_from).dobj_token;
-    (*tkz_to).dobj_token_attr = (*tkz_from).dobj_token_attr;
-    (*tkz_to).parse_errors = lexbor_array_obj_create();
-    status = lexbor_array_obj_init(
-        (*tkz_to).parse_errors,
-        16 as size_t,
-        ::core::mem::size_of::<lxb_html_tokenizer_error_t>() as size_t,
-    );
-    if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        return status;
-    }
-    (*tkz_to).state = Some(
-        lxb_html_tokenizer_state_data_before
-           ,
-    );
-    (*tkz_to).state_return = None;
-    (*tkz_to).callback_token_done = Some(
-        lxb_html_tokenizer_token_done
-           ,
-    );
-    (*tkz_to).callback_token_ctx = NULL;
-    (*tkz_to).is_eof = false_0 != 0;
-    (*tkz_to).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-    (*tkz_to).base = tkz_from;
-    (*tkz_to).ref_count = 1 as size_t;
-    (*tkz_to).start = (*tkz_from).start;
-    (*tkz_to).end = (*tkz_from).end;
-    (*tkz_to).pos = (*tkz_to).start;
-    (*tkz_to).current_line = (*tkz_from).current_line;
-    (*tkz_to).current_column = (*tkz_from).current_column;
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_ref(
     mut tkz: *mut lxb_html_tokenizer_t,
@@ -1536,66 +1495,14 @@ pub unsafe extern "C" fn lxb_html_tokenizer_validate_close_tag(
         );
     }
 }
-pub unsafe fn lxb_html_tokenizer_status_set_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut status: lxb_status_t,
-) {
-    lxb_html_tokenizer_status_set(&mut *(tkz), status);
-}
-pub unsafe fn lxb_html_tokenizer_callback_token_done_set_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut call_func: lxb_html_tokenizer_token_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) {
-    lxb_html_tokenizer_callback_token_done_set(&mut *(tkz), call_func, &mut *(ctx));
-}
-pub unsafe fn lxb_html_tokenizer_callback_token_done_ctx_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-) -> *mut ::core::ffi::c_void {
-    return lxb_html_tokenizer_callback_token_done_ctx(&*(tkz));
-}
-pub unsafe fn lxb_html_tokenizer_state_set_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut state: lxb_html_tokenizer_state_f,
-) {
-    lxb_html_tokenizer_state_set(&mut *(tkz), state);
-}
-pub unsafe fn lxb_html_tokenizer_tmp_tag_id_set_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut tag_id: lxb_tag_id_t,
-) {
-    lxb_html_tokenizer_tmp_tag_id_set(&mut *(tkz), tag_id);
-}
-pub unsafe fn lxb_html_tokenizer_tree_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-) -> *mut lxb_html_tree_t {
-    return lxb_html_tokenizer_tree(&*(tkz));
-}
-pub unsafe fn lxb_html_tokenizer_tree_set_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut tree: *mut lxb_html_tree_t,
-) {
-    lxb_html_tokenizer_tree_set(&mut *(tkz), tree);
-}
-pub unsafe fn lxb_html_tokenizer_input_validation_set_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut enabled: bool,
-) {
-    lxb_html_tokenizer_input_validation_set(&mut *(tkz), enabled);
-}
-pub unsafe fn lxb_html_tokenizer_mraw_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-) -> *mut lexbor_mraw_t {
-    return lxb_html_tokenizer_mraw(&*(tkz));
-}
-pub unsafe fn lxb_html_tokenizer_tags_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-) -> *mut lexbor_hash_t {
-    return lxb_html_tokenizer_tags(&*(tkz));
-}
-pub unsafe fn lxb_html_tokenizer_keep_duplicate_set_noi(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut keep: bool,
-) {
-    lxb_html_tokenizer_keep_duplicate_set(&mut *(tkz), keep);
-}
+
+
+
+
+
+
+
+
+
+
+

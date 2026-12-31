@@ -108,29 +108,5 @@ use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
 use php_lexbor_helpers::lxb_html_document_original_ref;
 
-pub unsafe fn lxb_html_window_create(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lxb_html_window_t {
-    let mut element: *mut lxb_html_window_t = ::core::ptr::null_mut::<
-        lxb_html_window_t,
-    >();
-    element = lexbor_mraw_calloc(
-        (*document).dom_document.mraw,
-        ::core::mem::size_of::<lxb_html_window_t>() as size_t,
-    ) as *mut lxb_html_window_t;
-    if php_zend_type_core::ptr_is_absent(element.is_null()) {
-        return ::core::ptr::null_mut::<lxb_html_window_t>();
-    }
-    let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
-    (*node).owner_document = lxb_html_document_original_ref(document);
-    (*node).type_0 = LXB_DOM_NODE_TYPE_ELEMENT;
-    return element;
-}
-pub unsafe fn lxb_html_window_destroy(
-    mut window: *mut lxb_html_window_t,
-) -> *mut lxb_html_window_t {
-    return lexbor_mraw_free(
-        (*(*(window as *mut lxb_dom_node_t)).owner_document).mraw,
-        window as *mut ::core::ffi::c_void,
-    ) as *mut lxb_html_window_t;
-}
+
+

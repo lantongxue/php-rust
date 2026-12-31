@@ -373,20 +373,8 @@ pub unsafe fn cdf_tole2(mut sv: uint16_t) -> uint16_t {
         sv as ::core::ffi::c_int
     }) as uint16_t;
 }
-pub unsafe fn cdf_tole4(mut sv: uint32_t) -> uint32_t {
-    return if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
-        _cdf_tole4(sv)
-    } else {
-        sv
-    };
-}
-pub unsafe fn cdf_tole8(mut sv: uint64_t) -> uint64_t {
-    return if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
-        _cdf_tole8(sv)
-    } else {
-        sv
-    };
-}
+
+
 pub unsafe fn cdf_swap_header(mut h: *mut cdf_header_t) {
     let mut i: size_t = 0;
     (*h).h_magic = if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
@@ -2952,29 +2940,7 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
     (**cat).cat_num = j;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn cdf_print_classid(
-    mut buf: *mut ::core::ffi::c_char,
-    mut buflen: size_t,
-    mut id: *const cdf_classid_t,
-) -> ::core::ffi::c_int {
-    return ap_php_snprintf(
-        buf,
-        buflen,
-        b"%.8x-%.4x-%.4x-%.2x%.2x-%.2x%.2x%.2x%.2x%.2x%.2x\0" as *const u8
-            as *const ::core::ffi::c_char,
-        (*id).cl_dword,
-        (*id).cl_word[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-        (*id).cl_word[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-        (*id).cl_two[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-        (*id).cl_two[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-        (*id).cl_six[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-        (*id).cl_six[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-        (*id).cl_six[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-        (*id).cl_six[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-        (*id).cl_six[4 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-        (*id).cl_six[5 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
-    );
-}
+
 static vn: php_zend_helpers::SyncStatic<[C2RustUnnamed_2; 20]> = php_zend_helpers::SyncStatic([
     C2RustUnnamed_2 {
         v: CDF_PROPERTY_CODE_PAGE as uint32_t,

@@ -214,31 +214,10 @@ pub unsafe fn lexbor_mem_alloc(
         .offset((*(*mem).chunk).length.wrapping_sub(length) as isize) as *mut uint8_t
         as *mut ::core::ffi::c_void;
 }
-pub unsafe fn lexbor_mem_calloc(
-    mut mem: *mut lexbor_mem_t,
-    mut length: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut data: *mut ::core::ffi::c_void = lexbor_mem_alloc(mem, length);
-    if php_zend_type_core::ptr_is_present(data.is_null()) {
-        memset(data, 0 as ::core::ffi::c_int, length);
-    }
-    return data;
-}
-pub unsafe fn lexbor_mem_current_length_noi(
-    mut mem: *mut lexbor_mem_t,
-) -> size_t {
-    return lexbor_mem_current_length(mem);
-}
-pub unsafe fn lexbor_mem_current_size_noi(
-    mut mem: *mut lexbor_mem_t,
-) -> size_t {
-    return lexbor_mem_current_size(mem);
-}
-pub unsafe fn lexbor_mem_chunk_length_noi(
-    mut mem: *mut lexbor_mem_t,
-) -> size_t {
-    return lexbor_mem_chunk_length(&*(mem));
-}
+
+
+
+
 pub fn lexbor_mem_align_noi(mut size: size_t) -> size_t {
     return lexbor_mem_align(size);
 }

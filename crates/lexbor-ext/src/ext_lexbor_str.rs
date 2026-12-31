@@ -2585,10 +2585,7 @@ pub static mut lexbor_str_res_char_to_two_hex_value_lowercase: [*const ::core::f
     b"ff\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ];
-pub unsafe fn lexbor_str_create() -> *mut lexbor_str_t {
-    return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_str_t>() as size_t)
-        as *mut lexbor_str_t;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_str_init(
     mut str: *mut lexbor_str_t,
@@ -2737,50 +2734,7 @@ pub unsafe extern "C" fn lexbor_str_append(
     *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
     return data_begin;
 }
-pub unsafe fn lexbor_str_append_before(
-    mut str: *mut lexbor_str_t,
-    mut mraw: *mut lexbor_mraw_t,
-    mut buff: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_char_t {
-    let mut data_begin: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut tmp: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-        ::core::ffi::c_void,
-    >();
-    if (*str).length
-        > SIZE_MAX.wrapping_sub(length.wrapping_add(1 as size_t))
-    {
-        return ::core::ptr::null_mut::<lxb_char_t>();
-    }
-    if (*str).length.wrapping_add(length.wrapping_add(1 as size_t))
-        > lexbor_str_size(str)
-    {
-        tmp = lexbor_mraw_realloc(
-            mraw,
-            (*str).data as *mut ::core::ffi::c_void,
-            (*str).length.wrapping_add(length.wrapping_add(1 as size_t)),
-        );
-        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
-            return ::core::ptr::null_mut::<lxb_char_t>();
-        }
-        (*str).data = tmp as *mut lxb_char_t;
-    }
-    data_begin = (*str).data.offset((*str).length as isize) as *mut lxb_char_t;
-    memmove(
-        (*str).data.offset(length as isize) as *mut lxb_char_t
-            as *mut ::core::ffi::c_void,
-        (*str).data as *const ::core::ffi::c_void,
-        (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul((*str).length),
-    );
-    memcpy(
-        (*str).data as *mut ::core::ffi::c_void,
-        buff as *const ::core::ffi::c_void,
-        (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(length),
-    );
-    (*str).length = (*str).length.wrapping_add(length);
-    *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
-    return data_begin;
-}
+
 pub unsafe fn lexbor_str_append_one(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
@@ -2849,82 +2803,7 @@ pub unsafe fn lexbor_str_append_lowercase(
     (*str).length = (*str).length.wrapping_add(length);
     return data_begin;
 }
-pub unsafe fn lexbor_str_append_with_rep_null_chars(
-    mut str: *mut lexbor_str_t,
-    mut mraw: *mut lexbor_mraw_t,
-    mut buff: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_char_t {
-    let mut pos: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut res: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut current_len: size_t = (*str).length;
-    let mut tmp: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-        ::core::ffi::c_void,
-    >();
-    if (*str).length
-        > SIZE_MAX.wrapping_sub(length.wrapping_add(1 as size_t))
-    {
-        return ::core::ptr::null_mut::<lxb_char_t>();
-    }
-    if (*str).length.wrapping_add(length.wrapping_add(1 as size_t))
-        > lexbor_str_size(str)
-    {
-        tmp = lexbor_mraw_realloc(
-            mraw,
-            (*str).data as *mut ::core::ffi::c_void,
-            (*str).length.wrapping_add(length.wrapping_add(1 as size_t)),
-        );
-        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
-            return ::core::ptr::null_mut::<lxb_char_t>();
-        }
-        (*str).data = tmp as *mut lxb_char_t;
-    }
-    end = buff.offset(length as isize);
-    while buff != end {
-        pos = memchr(
-            buff as *const ::core::ffi::c_void,
-            '\0' as i32,
-            (::core::mem::size_of::<lxb_char_t>() as size_t)
-                .wrapping_mul(end.offset_from(buff) as ::core::ffi::c_long as size_t),
-        ) as *const lxb_char_t;
-        if php_zend_type_core::ptr_is_absent(pos.is_null()) {
-            break;
-        }
-        res = lexbor_str_append(
-            str,
-            mraw,
-            buff,
-            pos.offset_from(buff) as ::core::ffi::c_long as size_t,
-        );
-        if php_zend_type_core::ptr_is_absent(res.is_null()) {
-            return ::core::ptr::null_mut::<lxb_char_t>();
-        }
-        res = lexbor_str_append(
-            str,
-            mraw,
-            &raw const lexbor_str_res_ansi_replacement_character as *const lxb_char_t,
-            (::core::mem::size_of::<[lxb_char_t; 4]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        );
-        if php_zend_type_core::ptr_is_absent(res.is_null()) {
-            return ::core::ptr::null_mut::<lxb_char_t>();
-        }
-        buff = pos.offset(1 as ::core::ffi::c_int as isize);
-    }
-    if buff != end {
-        res = lexbor_str_append(
-            str,
-            mraw,
-            buff,
-            end.offset_from(buff) as ::core::ffi::c_long as size_t,
-        );
-        if php_zend_type_core::ptr_is_absent(res.is_null()) {
-            return ::core::ptr::null_mut::<lxb_char_t>();
-        }
-    }
-    return (*str).data.offset(current_len as isize) as *mut lxb_char_t;
-}
+
 pub unsafe fn lexbor_str_copy(
     mut dest: *mut lexbor_str_t,
     mut target: *const lexbor_str_t,
@@ -3019,34 +2898,7 @@ pub unsafe extern "C" fn lexbor_str_strip_collapse_whitespace(
         (*target).length = offset;
     }
 }
-pub unsafe fn lexbor_str_crop_whitespace_from_begin(
-    mut target: *mut lexbor_str_t,
-) -> size_t {
-    let mut i: size_t = 0;
-    let mut data: *mut lxb_char_t = (*target).data;
-    i = 0 as size_t;
-    while i < (*target).length {
-        if *data.offset(i as isize) as ::core::ffi::c_int != ' ' as i32
-            && *data.offset(i as isize) as ::core::ffi::c_int != '\t' as i32
-            && *data.offset(i as isize) as ::core::ffi::c_int != '\n' as i32
-            && *data.offset(i as isize) as ::core::ffi::c_int != '\u{c}' as i32
-            && *data.offset(i as isize) as ::core::ffi::c_int != '\r' as i32
-        {
-            break;
-        }
-        i = i.wrapping_add(1);
-    }
-    if php_zend_type_core::value_is_nonzero(i) && i != (*target).length {
-        memmove(
-            (*target).data as *mut ::core::ffi::c_void,
-            (*target).data.offset(i as isize) as *mut lxb_char_t
-                as *const ::core::ffi::c_void,
-            (*target).length.wrapping_sub(i),
-        );
-    }
-    (*target).length = (*target).length.wrapping_sub(i);
-    return i;
-}
+
 pub unsafe fn lexbor_str_whitespace_from_begin(
     mut target: *mut lexbor_str_t,
 ) -> size_t {
@@ -3066,24 +2918,7 @@ pub unsafe fn lexbor_str_whitespace_from_begin(
     }
     return i;
 }
-pub unsafe fn lexbor_str_whitespace_from_end(
-    mut target: *mut lexbor_str_t,
-) -> size_t {
-    let mut i: size_t = (*target).length;
-    let mut data: *mut lxb_char_t = (*target).data;
-    while php_zend_type_core::value_is_nonzero(i) {
-        i = i.wrapping_sub(1);
-        if *data.offset(i as isize) as ::core::ffi::c_int != ' ' as i32
-            && *data.offset(i as isize) as ::core::ffi::c_int != '\t' as i32
-            && *data.offset(i as isize) as ::core::ffi::c_int != '\n' as i32
-            && *data.offset(i as isize) as ::core::ffi::c_int != '\u{c}' as i32
-            && *data.offset(i as isize) as ::core::ffi::c_int != '\r' as i32
-        {
-            return (*target).length.wrapping_sub(i.wrapping_add(1 as size_t));
-        }
-    }
-    return 0 as size_t;
-}
+
 pub unsafe fn lexbor_str_copy_to(
     mut str: *mut lexbor_str_t,
     mut buff: *const lxb_char_t,
@@ -3302,100 +3137,13 @@ pub unsafe extern "C" fn lexbor_str_data_cmp(
         sec = sec.offset(1);
     };
 }
-pub unsafe fn lexbor_str_data_cmp_ws(
-    mut first: *const lxb_char_t,
-    mut sec: *const lxb_char_t,
-) -> bool {
-    loop {
-        if *first as ::core::ffi::c_int != *sec as ::core::ffi::c_int {
-            return false_0 != 0;
-        }
-        if *first as ::core::ffi::c_int == ' ' as i32
-            || *first as ::core::ffi::c_int == '\t' as i32
-            || *first as ::core::ffi::c_int == '\n' as i32
-            || *first as ::core::ffi::c_int == '\u{c}' as i32
-            || *first as ::core::ffi::c_int == '\r' as i32
-            || *first as ::core::ffi::c_int == '\0' as i32
-        {
-            return true_0 != 0;
-        }
-        first = first.offset(1);
-        sec = sec.offset(1);
-    };
-}
-pub unsafe fn lexbor_str_data_to_lowercase(
-    mut to: *mut lxb_char_t,
-    mut from: *const lxb_char_t,
-    mut len: size_t,
-) {
-    while php_zend_type_core::value_is_nonzero(len) {
-        len = len.wrapping_sub(1);
-        *to.offset(len as isize) = lexbor_str_res_map_lowercase[*from
-            .offset(len as isize) as usize];
-    }
-}
-pub unsafe fn lexbor_str_data_to_uppercase(
-    mut to: *mut lxb_char_t,
-    mut from: *const lxb_char_t,
-    mut len: size_t,
-) {
-    while php_zend_type_core::value_is_nonzero(len) {
-        len = len.wrapping_sub(1);
-        *to.offset(len as isize) = lexbor_str_res_map_uppercase[*from
-            .offset(len as isize) as usize];
-    }
-}
-pub unsafe fn lexbor_str_data_find_lowercase(
-    mut data: *const lxb_char_t,
-    mut len: size_t,
-) -> *const lxb_char_t {
-    while php_zend_type_core::value_is_nonzero(len) {
-        len = len.wrapping_sub(1);
-        if *data.offset(len as isize) as ::core::ffi::c_int
-            == lexbor_str_res_map_lowercase[*data.offset(len as isize) as usize]
-                as ::core::ffi::c_int
-        {
-            return data.offset(len as isize) as *const lxb_char_t;
-        }
-    }
-    return ::core::ptr::null::<lxb_char_t>();
-}
-pub unsafe fn lexbor_str_data_find_uppercase(
-    mut data: *const lxb_char_t,
-    mut len: size_t,
-) -> *const lxb_char_t {
-    while php_zend_type_core::value_is_nonzero(len) {
-        len = len.wrapping_sub(1);
-        if *data.offset(len as isize) as ::core::ffi::c_int
-            == lexbor_str_res_map_uppercase[*data.offset(len as isize) as usize]
-                as ::core::ffi::c_int
-        {
-            return data.offset(len as isize) as *const lxb_char_t;
-        }
-    }
-    return ::core::ptr::null::<lxb_char_t>();
-}
-pub unsafe fn lexbor_str_data_noi(
-    mut str: *mut lexbor_str_t,
-) -> *mut lxb_char_t {
-    return lexbor_str_data(&*(str));
-}
-pub unsafe fn lexbor_str_length_noi(mut str: *mut lexbor_str_t) -> size_t {
-    return lexbor_str_length(&*(str));
-}
-pub unsafe fn lexbor_str_size_noi(mut str: *mut lexbor_str_t) -> size_t {
-    return lexbor_str_size(str);
-}
-pub unsafe fn lexbor_str_data_set_noi(
-    mut str: *mut lexbor_str_t,
-    mut data: *mut lxb_char_t,
-) {
-    lexbor_str_data_set(&mut *(str), data);
-}
-pub unsafe fn lexbor_str_length_set_noi(
-    mut str: *mut lexbor_str_t,
-    mut mraw: *mut lexbor_mraw_t,
-    mut length: size_t,
-) -> *mut lxb_char_t {
-    return lexbor_str_length_set(str, mraw, length);
-}
+
+
+
+
+
+
+
+
+
+

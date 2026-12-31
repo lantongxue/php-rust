@@ -9647,50 +9647,7 @@ pub unsafe fn apc_cache_exists(
     apc_cache_runlock(cache);
     return php_zend_type_core::ptr_is_present(entry.is_null());
 }
-pub unsafe fn apc_cache_update(
-    mut cache: *mut apc_cache_t,
-    mut key: *mut zend_string,
-    mut updater: apc_cache_updater_t,
-    mut data: *mut ::core::ffi::c_void,
-    mut insert_if_not_found: zend_bool,
-    mut ttl: zend_long,
-) -> zend_bool {
-    let mut entry: *mut apc_cache_entry_t = ::core::ptr::null_mut::<apc_cache_entry_t>();
-    let mut retval: zend_bool = false;
-    let mut t: time_t = apc_time();
-    if php_zend_type_core::ptr_is_absent(cache.is_null()) {
-        return false;
-    }
-    loop {
-        if !apc_cache_wlock(cache) {
-            return false;
-        }
-        entry = apc_cache_rlocked_find_nostat(cache, key, t);
-        if php_zend_type_core::ptr_is_present(entry.is_null()) {
-            if (zval_get_type(&raw mut (*entry).val) as ::core::ffi::c_int) < IS_STRING {
-                retval = updater.expect("non-null function pointer")(cache, entry, data);
-                (*entry).mtime = t;
-            }
-            apc_cache_wunlock(cache);
-            return retval;
-        }
-        apc_cache_wunlock(cache);
-        if !insert_if_not_found {
-            break;
-        }
-        let mut val: zval = _zval_struct {
-            value: _zend_value { lval: 0 },
-            u1: C2RustUnnamed_0 { type_info: 0 },
-            u2: C2RustUnnamed { next: 0 },
-        };
-        let mut __z: *mut zval = &raw mut val;
-        (*__z).value.lval = 0 as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
-        apc_cache_store(cache, key, &raw mut val, ttl, true);
-        insert_if_not_found = false;
-    }
-    return false;
-}
+
 pub unsafe fn apc_cache_atomic_update_long(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,

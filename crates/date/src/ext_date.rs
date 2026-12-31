@@ -1109,9 +1109,7 @@ static mut date_ce_date_malformed_period_string_exception: *mut zend_class_entry
 pub unsafe extern "C" fn php_date_get_date_ce() -> *mut zend_class_entry {
     return date_ce_date;
 }
-pub unsafe fn php_date_get_immutable_ce() -> *mut zend_class_entry {
-    return date_ce_immutable;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn php_date_get_interface_ce() -> *mut zend_class_entry {
     return date_ce_interface;
@@ -1120,12 +1118,8 @@ pub unsafe extern "C" fn php_date_get_interface_ce() -> *mut zend_class_entry {
 pub unsafe extern "C" fn php_date_get_timezone_ce() -> *mut zend_class_entry {
     return date_ce_timezone;
 }
-pub unsafe fn php_date_get_interval_ce() -> *mut zend_class_entry {
-    return date_ce_interval;
-}
-pub unsafe fn php_date_get_period_ce() -> *mut zend_class_entry {
-    return date_ce_period;
-}
+
+
 static mut date_object_handlers_date: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -3101,50 +3095,8 @@ pub unsafe fn zif_idate(
     (*__z_1).value.lval = ret as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe fn php_date_set_tzdb(mut tzdb: *mut timelib_tzdb) {
-    let mut builtin: *const timelib_tzdb = timelib_builtin_db();
-    if php_version_compare((*tzdb).version, (*builtin).version) > 0 as ::core::ffi::c_int {
-        php_date_global_timezone_db = tzdb;
-        php_date_global_timezone_db_enabled = 1 as ::core::ffi::c_int;
-    }
-}
-pub unsafe fn php_parse_date(
-    mut string: *const ::core::ffi::c_char,
-    mut now: *mut zend_long,
-) -> zend_long {
-    let mut parsed_time: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
-    let mut error: *mut timelib_error_container =
-        ::core::ptr::null_mut::<timelib_error_container>();
-    let mut error2: ::core::ffi::c_int = 0;
-    let mut retval: zend_long = 0;
-    parsed_time = timelib_strtotime(
-        string,
-        strlen(string),
-        &raw mut error,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
-        } else {
-            timelib_builtin_db()
-        },
-        Some(
-            php_date_parse_tzfile_wrapper
-               ,
-        ),
-    );
-    if php_zend_type_core::value_is_nonzero((*error).error_count) {
-        timelib_time_dtor(parsed_time);
-        timelib_error_container_dtor(error);
-        return -(1 as ::core::ffi::c_int) as zend_long;
-    }
-    timelib_error_container_dtor(error);
-    timelib_update_ts(parsed_time, ::core::ptr::null_mut::<timelib_tzinfo>());
-    retval = timelib_date_to_int(parsed_time, &raw mut error2) as zend_long;
-    timelib_time_dtor(parsed_time);
-    if php_zend_type_core::value_is_nonzero(error2) {
-        return -(1 as ::core::ffi::c_int) as zend_long;
-    }
-    return retval;
-}
+
+
 pub unsafe fn zif_strtotime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

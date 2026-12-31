@@ -171,37 +171,6 @@ pub unsafe extern "C" fn lexbor_dobject_free(
     }
     return data;
 }
-pub unsafe fn lexbor_dobject_by_absolute_position(
-    mut dobject: *mut lexbor_dobject_t,
-    mut pos: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut chunk_idx: size_t = 0;
-    let mut chunk_pos: size_t = 0;
-    let mut i: size_t = 0;
-    let mut chunk: *mut lexbor_mem_chunk_t = ::core::ptr::null_mut::<
-        lexbor_mem_chunk_t,
-    >();
-    if pos >= (*dobject).allocated {
-        return NULL;
-    }
-    chunk = (*(*dobject).mem).chunk_first;
-    chunk_pos = pos.wrapping_mul((*dobject).struct_size);
-    chunk_idx = chunk_pos.wrapping_div((*(*dobject).mem).chunk_min_size);
-    i = 0 as size_t;
-    while i < chunk_idx {
-        chunk = (*chunk).next;
-        i = i.wrapping_add(1);
-    }
-    return (*chunk).data.offset(chunk_pos.wrapping_rem((*chunk).size) as isize)
-        as *mut uint8_t as *mut ::core::ffi::c_void;
-}
-pub unsafe fn lexbor_dobject_allocated_noi(
-    mut dobject: *mut lexbor_dobject_t,
-) -> size_t {
-    return lexbor_dobject_allocated(&*(dobject));
-}
-pub unsafe fn lexbor_dobject_cache_length_noi(
-    mut dobject: *mut lexbor_dobject_t,
-) -> size_t {
-    return lexbor_dobject_cache_length(dobject);
-}
+
+
+

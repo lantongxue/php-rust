@@ -986,27 +986,7 @@ pub unsafe extern "C" fn ftp_login(
     }
     return (*ftp).resp == 230 as ::core::ffi::c_int;
 }
-pub unsafe fn ftp_reinit(mut ftp: *mut ftpbuf_t) -> bool {
-    if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
-        return false_0 != 0;
-    }
-    ftp_gc(ftp);
-    (*ftp).nb = false;
-    if !ftp_putcmd(
-        ftp,
-        b"REIN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        ::core::ptr::null::<::core::ffi::c_char>(),
-        0 as ::core::ffi::c_int as size_t,
-    ) {
-        return false_0 != 0;
-    }
-    if !ftp_getresp(ftp) || (*ftp).resp != 220 as ::core::ffi::c_int {
-        return false_0 != 0;
-    }
-    return true_0 != 0;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn ftp_syst(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char {
     let mut syst: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

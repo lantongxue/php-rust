@@ -181,34 +181,7 @@ pub unsafe fn lexbor_array_insert(
     (*array).length = (*array).length.wrapping_add(1);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lexbor_array_set(
-    mut array: *mut lexbor_array_t,
-    mut idx: size_t,
-    mut value: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    if idx >= (*array).length {
-        let mut up_to: size_t = idx
-            .wrapping_sub((*array).length)
-            .wrapping_add(1 as size_t);
-        if idx >= (*array).size {
-            if lexbor_array_expand(array, up_to).is_null() {
-                return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
-                    as lxb_status_t;
-            }
-        }
-        memset(
-            (*array).list.offset((*array).length as isize)
-                as *mut *mut ::core::ffi::c_void as *mut ::core::ffi::c_void,
-            0 as ::core::ffi::c_int,
-            (::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
-                .wrapping_mul(up_to),
-        );
-        (*array).length = (*array).length.wrapping_add(up_to);
-    }
-    let ref mut fresh3 = *(*array).list.offset(idx as isize);
-    *fresh3 = value;
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_array_delete(
     mut array: *mut lexbor_array_t,
@@ -233,19 +206,6 @@ pub unsafe extern "C" fn lexbor_array_delete(
     );
     (*array).length = (*array).length.wrapping_sub(length);
 }
-pub unsafe fn lexbor_array_get_noi(
-    mut array: *mut lexbor_array_t,
-    mut idx: size_t,
-) -> *mut ::core::ffi::c_void {
-    return lexbor_array_get(array, idx);
-}
-pub unsafe fn lexbor_array_length_noi(
-    mut array: *mut lexbor_array_t,
-) -> size_t {
-    return lexbor_array_length(array);
-}
-pub unsafe fn lexbor_array_size_noi(
-    mut array: *mut lexbor_array_t,
-) -> size_t {
-    return lexbor_array_size(&*(array));
-}
+
+
+

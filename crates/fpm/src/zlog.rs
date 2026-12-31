@@ -873,12 +873,7 @@ unsafe fn zlog_stream_init_internal(
             );
     };
 }
-pub unsafe fn zlog_stream_init(
-    mut stream: *mut zlog_stream,
-    mut flags: ::core::ffi::c_int,
-) {
-    zlog_stream_init_internal(stream, flags, 1024 as size_t, 0 as ::core::ffi::c_int);
-}
+
 pub unsafe fn zlog_stream_init_ex(
     mut stream: *mut zlog_stream,
     mut flags: ::core::ffi::c_int,

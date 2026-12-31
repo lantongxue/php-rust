@@ -350,11 +350,7 @@ pub unsafe fn lxb_css_memory_ref_inc(
     (*memory).ref_count = (*memory).ref_count.wrapping_add(1);
     return memory;
 }
-pub unsafe fn lxb_css_memory_ref_dec(mut memory: *mut lxb_css_memory_t) {
-    if php_zend_type_core::value_is_positive((*memory).ref_count) {
-        (*memory).ref_count = (*memory).ref_count.wrapping_sub(1);
-    }
-}
+
 pub unsafe fn lxb_css_memory_ref_dec_destroy(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_memory_t {
@@ -393,59 +389,7 @@ pub unsafe extern "C" fn lxb_css_make_data(
     *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_serialize_char_handler(
-    mut style: *const ::core::ffi::c_void,
-    mut cb: lxb_css_style_serialize_f,
-    mut out_length: *mut size_t,
-) -> *mut lxb_char_t {
-    let mut length: size_t = 0 as size_t;
-    let mut status: lxb_status_t = 0;
-    let mut str: lexbor_str_t = lexbor_str_t {
-        data: ::core::ptr::null_mut::<lxb_char_t>(),
-        length: 0,
-    };
-    status = cb
-        .expect(
-            "non-null function pointer",
-        )(
-        style,
-        Some(
-            lexbor_serialize_length_cb
-               ,
-        ),
-        &raw mut length as *mut ::core::ffi::c_void,
-    );
-    if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
-        str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
-            str.length = 0 as size_t;
-            status = cb
-                .expect(
-                    "non-null function pointer",
-                )(
-                style,
-                Some(
-                    lexbor_serialize_copy_cb
-                       ,
-                ),
-                &raw mut str as *mut ::core::ffi::c_void,
-            );
-            if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-                lexbor_free(str.data as *mut ::core::ffi::c_void);
-            } else {
-                *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                    *out_length = str.length;
-                }
-                return str.data;
-            }
-        }
-    }
-    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-        *out_length = 0 as size_t;
-    }
-    return ::core::ptr::null_mut::<lxb_char_t>();
-}
+
 pub unsafe fn lxb_css_serialize_str_handler(
     mut style: *const ::core::ffi::c_void,
     mut str: *mut lexbor_str_t,

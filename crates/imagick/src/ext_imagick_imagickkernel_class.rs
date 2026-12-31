@@ -560,22 +560,7 @@ unsafe fn createKernelZval(
     );
     (*intern_return).kernel_info = kernel_info;
 }
-pub unsafe fn zim_ImagickKernel___construct(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        zend_wrong_parameters_none_error();
-        FAILURE as ::core::ffi::c_int
-    }) == FAILURE as ::core::ffi::c_int
-    {
-        return;
-    }
-}
+
 pub const MATRIX_ERROR_EMPTY: [::core::ffi::c_char; 39] = { const __S: &[u8; 39] = b"Cannot create kernel, matrix is empty.\0"; let mut __a = [0 as ::core::ffi::c_char; 39]; let mut __i = 0usize; while __i < 39 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MATRIX_ERROR_UNEVEN: [::core::ffi::c_char; 68] = { const __S: &[u8; 68] = b"Values must be matrix, with the same number of columns in each row.\0"; let mut __a = [0 as ::core::ffi::c_char; 68]; let mut __i = 0usize; while __i < 68 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MATRIX_ERROR_BAD_VALUE: [::core::ffi::c_char; 59] = { const __S: &[u8; 59] = b"Only numbers or false are valid values in a kernel matrix.\0"; let mut __a = [0 as ::core::ffi::c_char; 59]; let mut __i = 0usize; while __i < 59 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

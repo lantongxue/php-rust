@@ -139,33 +139,4 @@ pub unsafe extern "C" fn lxb_html_element_interface_destroy(
     lxb_dom_node_interface_destroy(element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_element_t>();
 }
-pub unsafe fn lxb_html_element_inner_html_set(
-    mut element: *mut lxb_html_element_t,
-    mut html: *const lxb_char_t,
-    mut size: size_t,
-) -> *mut lxb_html_element_t {
-    let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    let mut child: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    let mut root: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
-    let mut doc: *mut lxb_html_document_t = (*root).owner_document
-        as *mut lxb_html_document_t;
-    node = lxb_html_document_parse_fragment(
-        doc,
-        &raw mut (*element).element,
-        html,
-        size,
-    );
-    if php_zend_type_core::ptr_is_absent(node.is_null()) {
-        return ::core::ptr::null_mut::<lxb_html_element_t>();
-    }
-    while php_zend_type_core::ptr_is_present((*root).first_child.is_null()) {
-        lxb_dom_node_destroy_deep((*root).first_child);
-    }
-    while php_zend_type_core::ptr_is_present((*node).first_child.is_null()) {
-        child = (*node).first_child;
-        lxb_dom_node_remove(child);
-        lxb_dom_node_insert_child(root, child);
-    }
-    lxb_dom_node_destroy(node);
-    return root as *mut lxb_html_element_t;
-}
+

@@ -335,70 +335,7 @@ pub unsafe extern "C" fn lxb_html_encoding_destroy(
     }
     return em;
 }
-pub unsafe fn lxb_html_encoding_prescan(
-    mut em: *mut lxb_html_encoding_t,
-    mut data: *const lxb_char_t,
-    mut end: *const lxb_char_t,
-    mut out_length: *mut size_t,
-) -> *const lxb_char_t {
-    let mut len: size_t = 0;
-    let mut length: size_t = 0;
-    let mut status: lxb_status_t = 0;
-    let mut entry: *mut lxb_html_encoding_entry_t = ::core::ptr::null_mut::<
-        lxb_html_encoding_entry_t,
-    >();
-    let mut name: *const lxb_html_encoding_name_t = ::core::ptr::null::<
-        lxb_html_encoding_name_t,
-    >();
-    len = end.offset_from(data) as ::core::ffi::c_long as size_t;
-    match crate::lexbor_html_core::utf16_xml_sniff(
-        ::core::slice::from_raw_parts(data, len),
-    ) {
-        1 => {
-            *out_length = lxb_html_encoding_utf_16le.length;
-            return lxb_html_encoding_utf_16le.data;
-        }
-        2 => {
-            *out_length = lxb_html_encoding_utf_16be.length;
-            return lxb_html_encoding_utf_16be.data;
-        }
-        _ => {}
-    }
-    status = lxb_html_encoding_determine(em, data, end);
-    if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
-        if !(lxb_html_encoding_meta_length(em) == 0 as size_t) {
-            entry = lxb_html_encoding_meta_entry(em, 0 as size_t);
-            len = (*entry).end.offset_from((*entry).name) as ::core::ffi::c_long
-                as size_t;
-            length = (::core::mem::size_of::<[lxb_html_encoding_name_t; 10]>() as usize)
-                .wrapping_div(
-                    ::core::mem::size_of::<lxb_html_encoding_name_t>() as usize,
-                ) as size_t;
-            let mut i: size_t = 0 as size_t;
-            while i < length {
-                name = (&raw const lxb_html_encoding_names.0
-                    as *const lxb_html_encoding_name_t)
-                    .offset(i as isize) as *const lxb_html_encoding_name_t;
-                if len == (*name).alias.length
-                    && lexbor_str_data_ncasecmp(
-                        (*entry).name,
-                        (*name).alias.data,
-                        (*name).alias.length,
-                    ) as ::core::ffi::c_int != 0
-                {
-                    *out_length = lxb_html_encoding_names[i as usize].name.length;
-                    return lxb_html_encoding_names[i as usize].name.data;
-                }
-                i = i.wrapping_add(1);
-            }
-            *out_length = (*entry).end.offset_from((*entry).name) as ::core::ffi::c_long
-                as size_t;
-            return (*entry).name;
-        }
-    }
-    *out_length = 0 as size_t;
-    return ::core::ptr::null::<lxb_char_t>();
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_encoding_determine(
     mut em: *mut lxb_html_encoding_t,
@@ -875,28 +812,11 @@ unsafe fn lxb_html_get_attribute(
     *value = ::core::ptr::null::<lxb_char_t>();
     return data;
 }
-pub unsafe fn lxb_html_encoding_create_noi() -> *mut lxb_html_encoding_t {
-    return lxb_html_encoding_create();
-}
-pub unsafe fn lxb_html_encoding_clean_noi(mut em: *mut lxb_html_encoding_t) {
-    lxb_html_encoding_clean(em);
-}
-pub unsafe fn lxb_html_encoding_meta_entry_noi(
-    mut em: *mut lxb_html_encoding_t,
-    mut idx: size_t,
-) -> *mut lxb_html_encoding_entry_t {
-    return lxb_html_encoding_meta_entry(em, idx);
-}
-pub unsafe fn lxb_html_encoding_meta_length_noi(
-    mut em: *mut lxb_html_encoding_t,
-) -> size_t {
-    return lxb_html_encoding_meta_length(em);
-}
-pub unsafe fn lxb_html_encoding_meta_result_noi(
-    mut em: *mut lxb_html_encoding_t,
-) -> *mut lexbor_array_obj_t {
-    return lxb_html_encoding_meta_result(&mut *(em));
-}
+
+
+
+
+
 fn run_static_initializers() {
 }
 #[used]

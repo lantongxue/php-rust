@@ -322,57 +322,8 @@ pub unsafe fn lexbor_hash_insert(
     (*entry).next = _lexbor_hash_entry_create(hash, (*insert).copy, key, length);
     return (*entry).next as *mut ::core::ffi::c_void;
 }
-pub unsafe fn lexbor_hash_insert_by_entry(
-    mut hash: *mut lexbor_hash_t,
-    mut entry: *mut lexbor_hash_entry_t,
-    mut search: *const lexbor_hash_search_t,
-    mut key: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut str: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut hash_id: uint32_t = 0;
-    let mut table_idx: uint32_t = 0;
-    let mut item: *mut lexbor_hash_entry_t = ::core::ptr::null_mut::<
-        lexbor_hash_entry_t,
-    >();
-    hash_id = (*search).hash.expect("non-null function pointer")(key, length);
-    table_idx = (hash_id as size_t).wrapping_rem((*hash).table_size) as uint32_t;
-    item = *(*hash).table.offset(table_idx as isize);
-    if php_zend_type_core::ptr_is_absent(item.is_null()) {
-        let ref mut fresh1 = *(*hash).table.offset(table_idx as isize);
-        *fresh1 = entry;
-        return entry as *mut ::core::ffi::c_void;
-    }
-    loop {
-        str = lexbor_hash_entry_str(item);
-        if (*item).length == length
-            && (*search).cmp.expect("non-null function pointer")(str, key, length)
-                as ::core::ffi::c_int != 0
-        {
-            return item as *mut ::core::ffi::c_void;
-        }
-        if php_zend_type_core::ptr_is_absent((*item).next.is_null()) {
-            break;
-        }
-        item = (*item).next;
-    }
-    (*item).next = entry;
-    return entry as *mut ::core::ffi::c_void;
-}
-pub unsafe fn lexbor_hash_remove(
-    mut hash: *mut lexbor_hash_t,
-    mut search: *const lexbor_hash_search_t,
-    mut key: *const lxb_char_t,
-    mut length: size_t,
-) {
-    lexbor_hash_remove_by_hash_id(
-        hash,
-        (*search).hash.expect("non-null function pointer")(key, length),
-        key,
-        length,
-        (*search).cmp,
-    );
-}
+
+
 #[no_mangle]
 pub unsafe fn lexbor_hash_search(
     mut hash: *mut lexbor_hash_t,

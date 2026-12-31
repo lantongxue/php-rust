@@ -81,41 +81,4 @@ pub unsafe extern "C" fn lexbor_shs_entry_get_lower_static(
     }
     return ::core::ptr::null::<lexbor_shs_entry_t>();
 }
-pub unsafe fn lexbor_shs_entry_get_upper_static(
-    mut root: *const lexbor_shs_entry_t,
-    mut key: *const lxb_char_t,
-    mut key_len: size_t,
-) -> *const lexbor_shs_entry_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    entry = root
-        .offset(
-            ((lexbor_str_res_map_uppercase[*key.offset(0 as ::core::ffi::c_int as isize)
-                as usize] as ::core::ffi::c_int
-                * lexbor_str_res_map_uppercase[*key
-                    .offset(key_len.wrapping_sub(1 as size_t) as isize) as usize]
-                    as ::core::ffi::c_int
-                * lexbor_str_res_map_uppercase[*key
-                    .offset(0 as ::core::ffi::c_int as isize) as usize]
-                    as ::core::ffi::c_int) as size_t)
-                .wrapping_add(key_len)
-                .wrapping_rem((*root).key_len)
-                .wrapping_add(0x1 as size_t) as isize,
-        );
-    while php_zend_type_core::ptr_is_present((*entry).key.is_null()) {
-        if (*entry).key_len == key_len {
-            if lexbor_str_data_nupcmp_right(
-                (*entry).key as *const lxb_char_t,
-                key,
-                key_len,
-            ) {
-                return entry;
-            }
-            entry = root.offset((*entry).next as isize) as *const lexbor_shs_entry_t;
-        } else if (*entry).key_len > key_len {
-            return ::core::ptr::null::<lexbor_shs_entry_t>()
-        } else {
-            entry = root.offset((*entry).next as isize) as *const lexbor_shs_entry_t;
-        }
-    }
-    return ::core::ptr::null::<lexbor_shs_entry_t>();
-}
+

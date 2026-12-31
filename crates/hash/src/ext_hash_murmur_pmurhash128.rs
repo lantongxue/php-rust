@@ -48,17 +48,7 @@ pub unsafe fn PMurHash128x86_Process(
     php_hash_algorithms::murmur128::process_x86(h, carry, input);
 }
 
-pub unsafe fn PMurHash128x86(
-    key: *const ::core::ffi::c_void,
-    len: ::core::ffi::c_int,
-    seed: uint32_t,
-    out: *mut ::core::ffi::c_void,
-) {
-    let mut carry = [0 as uint32_t; 4];
-    let mut h = [seed; 4];
-    PMurHash128x86_Process(h.as_mut_ptr(), carry.as_mut_ptr(), key, len);
-    PMurHash128x86_Result(h.as_ptr(), carry.as_ptr(), len as uint32_t, out as *mut uint32_t);
-}
+
 
 pub unsafe fn PMurHash128x64_Result(
     ph: *const uint64_t,
@@ -88,14 +78,4 @@ pub unsafe fn PMurHash128x64_Process(
     php_hash_algorithms::murmur128::process_x64(h, carry, input);
 }
 
-pub unsafe fn PMurHash128x64(
-    key: *const ::core::ffi::c_void,
-    len: ::core::ffi::c_int,
-    seed: uint32_t,
-    out: *mut ::core::ffi::c_void,
-) {
-    let mut carry = [0 as uint64_t; 2];
-    let mut h = [seed as uint64_t; 2];
-    PMurHash128x64_Process(h.as_mut_ptr(), carry.as_mut_ptr(), key, len);
-    PMurHash128x64_Result(h.as_ptr(), carry.as_ptr(), len as uint32_t, out as *mut uint64_t);
-}
+

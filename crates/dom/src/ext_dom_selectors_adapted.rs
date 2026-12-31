@@ -1358,15 +1358,7 @@ pub unsafe extern "C" fn lxb_selectors_match_node(
     lxb_selectors_clean(selectors);
     return status;
 }
-pub unsafe fn lxb_selectors_find_reverse(
-    mut selectors: *mut lxb_selectors_t,
-    mut root: *const xmlNode,
-    mut list: *const lxb_css_selector_list_t,
-    mut cb: lxb_selectors_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    return lxb_selectors_find(selectors, root, list, cb, ctx);
-}
+
 unsafe fn lxb_selectors_tree(
     mut selectors: *mut lxb_selectors_t,
     mut root: *const xmlNode,

@@ -1108,15 +1108,9 @@ static mut imagickkernel_object_handlers: zend_object_handlers = _zend_object_ha
     compare: None,
     get_properties_for: None,
 };
-pub unsafe fn php_imagick_get_class_entry() -> *mut zend_class_entry {
-    return php_imagick_sc_entry;
-}
-pub unsafe fn php_imagickdraw_get_class_entry() -> *mut zend_class_entry {
-    return php_imagickdraw_sc_entry;
-}
-pub unsafe fn php_imagickpixel_get_class_entry() -> *mut zend_class_entry {
-    return php_imagickpixel_sc_entry;
-}
+
+
+
 static mut php_imagick_functions: [zend_function_entry; 1] = [
     _zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),

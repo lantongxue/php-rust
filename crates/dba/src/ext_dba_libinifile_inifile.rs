@@ -1080,18 +1080,7 @@ unsafe fn inifile_delete_replace_append(
     _php_stream_seek((*dba).fp, 0 as zend_off_t, 0 as ::core::ffi::c_int);
     return ret;
 }
-pub unsafe fn inifile_delete(
-    mut dba: *mut inifile,
-    mut key: *const key_type,
-) -> ::core::ffi::c_int {
-    return inifile_delete_replace_append(
-        dba,
-        key,
-        ::core::ptr::null::<val_type>(),
-        0 as ::core::ffi::c_int,
-        ::core::ptr::null_mut::<bool>(),
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn inifile_delete_ex(
     mut dba: *mut inifile,
@@ -1120,20 +1109,7 @@ pub unsafe extern "C" fn inifile_replace(
         ::core::ptr::null_mut::<bool>(),
     );
 }
-pub unsafe fn inifile_replace_ex(
-    mut dba: *mut inifile,
-    mut key: *const key_type,
-    mut value: *const val_type,
-    mut found: *mut bool,
-) -> ::core::ffi::c_int {
-    return inifile_delete_replace_append(
-        dba,
-        key,
-        value,
-        0 as ::core::ffi::c_int,
-        found,
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn inifile_append(
     mut dba: *mut inifile,

@@ -52,48 +52,10 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe fn lexbor_avl_create() -> *mut lexbor_avl_t {
-    return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_avl_t>() as size_t)
-        as *mut lexbor_avl_t;
-}
-pub unsafe fn lexbor_avl_init(
-    mut avl: *mut lexbor_avl_t,
-    mut chunk_len: size_t,
-    mut struct_size: size_t,
-) -> lxb_status_t {
-    if php_zend_type_core::ptr_is_absent(avl.is_null()) {
-        return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
-    }
-    if php_zend_type_core::value_is_zero(chunk_len)
-        || php_zend_type_core::value_is_nonzero(struct_size)
-            && struct_size < ::core::mem::size_of::<lexbor_avl_node_t>() as usize
-    {
-        return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
-    }
-    if php_zend_type_core::value_is_zero(struct_size) {
-        struct_size = ::core::mem::size_of::<lexbor_avl_node_t>() as usize as size_t;
-    }
-    (*avl).last_right = ::core::ptr::null_mut::<lexbor_avl_node_t>();
-    (*avl).nodes = lexbor_dobject_create();
-    return lexbor_dobject_init((*avl).nodes, chunk_len, struct_size);
-}
-pub unsafe fn lexbor_avl_clean(mut avl: *mut lexbor_avl_t) {
-    (*avl).last_right = ::core::ptr::null_mut::<lexbor_avl_node_t>();
-    lexbor_dobject_clean((*avl).nodes);
-}
-pub unsafe fn lexbor_avl_destroy(
-    mut avl: *mut lexbor_avl_t,
-    mut self_destroy: bool,
-) -> *mut lexbor_avl_t {
-    if php_zend_type_core::ptr_is_absent(avl.is_null()) {
-        return ::core::ptr::null_mut::<lexbor_avl_t>();
-    }
-    (*avl).nodes = lexbor_dobject_destroy((*avl).nodes, true_0 != 0);
-    if self_destroy {
-        return lexbor_free(avl as *mut ::core::ffi::c_void) as *mut lexbor_avl_t;
-    }
-    return avl;
-}
+
+
+
+
 pub unsafe fn lexbor_avl_node_make(
     mut avl: *mut lexbor_avl_t,
     mut type_0: size_t,
@@ -108,27 +70,8 @@ pub unsafe fn lexbor_avl_node_make(
     (*node).value = value;
     return node;
 }
-pub unsafe fn lexbor_avl_node_clean(mut node: *mut lexbor_avl_node_t) {
-    memset(
-        node as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<lexbor_avl_node_t>() as size_t,
-    );
-}
-pub unsafe fn lexbor_avl_node_destroy(
-    mut avl: *mut lexbor_avl_t,
-    mut node: *mut lexbor_avl_node_t,
-    mut self_destroy: bool,
-) -> *mut lexbor_avl_node_t {
-    if php_zend_type_core::ptr_is_absent(node.is_null()) {
-        return ::core::ptr::null_mut::<lexbor_avl_node_t>();
-    }
-    if self_destroy {
-        return lexbor_dobject_free((*avl).nodes, node as *mut ::core::ffi::c_void)
-            as *mut lexbor_avl_node_t;
-    }
-    return node;
-}
+
+
 #[inline]
 unsafe fn lexbor_avl_node_height(
     mut node: *mut lexbor_avl_node_t,
@@ -249,53 +192,7 @@ unsafe fn lexbor_avl_node_balance(
     }
     return (*node).parent;
 }
-pub unsafe fn lexbor_avl_insert(
-    mut avl: *mut lexbor_avl_t,
-    mut scope: *mut *mut lexbor_avl_node_t,
-    mut type_0: size_t,
-    mut value: *mut ::core::ffi::c_void,
-) -> *mut lexbor_avl_node_t {
-    let mut node: *mut lexbor_avl_node_t = ::core::ptr::null_mut::<lexbor_avl_node_t>();
-    let mut new_node: *mut lexbor_avl_node_t = ::core::ptr::null_mut::<
-        lexbor_avl_node_t,
-    >();
-    if php_zend_type_core::ptr_is_absent((*scope).is_null()) {
-        *scope = lexbor_avl_node_make(avl, type_0, value);
-        return *scope;
-    }
-    node = *scope;
-    new_node = lexbor_dobject_calloc((*avl).nodes) as *mut lexbor_avl_node_t;
-    loop {
-        if type_0 == (*node).type_0 {
-            (*node).value = value;
-            return node;
-        } else if type_0 < (*node).type_0 {
-            if php_zend_type_core::ptr_is_absent((*node).left.is_null()) {
-                (*node).left = new_node;
-                (*new_node).parent = node;
-                (*new_node).type_0 = type_0;
-                (*new_node).value = value;
-                node = new_node;
-                break;
-            } else {
-                node = (*node).left;
-            }
-        } else if php_zend_type_core::ptr_is_absent((*node).right.is_null()) {
-            (*node).right = new_node;
-            (*new_node).parent = node;
-            (*new_node).type_0 = type_0;
-            (*new_node).value = value;
-            node = new_node;
-            break;
-        } else {
-            node = (*node).right;
-        }
-    }
-    while php_zend_type_core::ptr_is_present(node.is_null()) {
-        node = lexbor_avl_node_balance(node, scope);
-    }
-    return new_node;
-}
+
 #[inline]
 unsafe fn lexbor_avl_find_min(
     mut node: *mut lexbor_avl_node_t,
@@ -366,136 +263,10 @@ unsafe fn lexbor_avl_rotate_for_delete(
         balance_node = lexbor_avl_node_balance(balance_node, scope);
     }
 }
-pub unsafe fn lexbor_avl_remove(
-    mut avl: *mut lexbor_avl_t,
-    mut scope: *mut *mut lexbor_avl_node_t,
-    mut type_0: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut value: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-        ::core::ffi::c_void,
-    >();
-    let mut node: *mut lexbor_avl_node_t = *scope;
-    while php_zend_type_core::ptr_is_present(node.is_null()) {
-        if type_0 == (*node).type_0 {
-            (*avl).last_right = lexbor_avl_find_min((*node).left);
-            lexbor_avl_rotate_for_delete(node, (*avl).last_right, scope);
-            value = (*node).value;
-            lexbor_dobject_free((*avl).nodes, node as *mut ::core::ffi::c_void);
-            return value;
-        } else if type_0 < (*node).type_0 {
-            node = (*node).left;
-        } else {
-            node = (*node).right;
-        }
-    }
-    return NULL;
-}
-pub unsafe fn lexbor_avl_remove_by_node(
-    mut avl: *mut lexbor_avl_t,
-    mut root: *mut *mut lexbor_avl_node_t,
-    mut node: *mut lexbor_avl_node_t,
-) {
-    (*avl).last_right = lexbor_avl_find_min((*node).left);
-    lexbor_avl_rotate_for_delete(node, (*avl).last_right, root);
-    lexbor_dobject_free((*avl).nodes, node as *mut ::core::ffi::c_void);
-}
-pub unsafe fn lexbor_avl_search(
-    mut avl: *mut lexbor_avl_t,
-    mut node: *mut lexbor_avl_node_t,
-    mut type_0: size_t,
-) -> *mut lexbor_avl_node_t {
-    while php_zend_type_core::ptr_is_present(node.is_null()) {
-        if type_0 == (*node).type_0 {
-            return node
-        } else if type_0 < (*node).type_0 {
-            node = (*node).left;
-        } else {
-            node = (*node).right;
-        }
-    }
-    return ::core::ptr::null_mut::<lexbor_avl_node_t>();
-}
-pub unsafe fn lexbor_avl_foreach(
-    mut avl: *mut lexbor_avl_t,
-    mut scope: *mut *mut lexbor_avl_node_t,
-    mut cb: lexbor_avl_node_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut status: lxb_status_t = 0;
-    let mut state: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut from_right: bool = false_0 != 0;
-    let mut node: *mut lexbor_avl_node_t = ::core::ptr::null_mut::<lexbor_avl_node_t>();
-    let mut parent: *mut lexbor_avl_node_t = ::core::ptr::null_mut::<
-        lexbor_avl_node_t,
-    >();
-    let mut root: *mut lexbor_avl_node_t = ::core::ptr::null_mut::<lexbor_avl_node_t>();
-    if php_zend_type_core::ptr_is_absent(scope.is_null()) || php_zend_type_core::ptr_is_absent((*scope).is_null()) {
-        return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
-    }
-    node = *scope;
-    root = node;
-    while php_zend_type_core::ptr_is_present((*node).left.is_null()) {
-        node = (*node).left;
-    }
-    loop {
-        parent = (*node).parent;
-        if !from_right {
-            if node == root {
-                state = 2 as ::core::ffi::c_int;
-            } else {
-                state = ((*parent).left == node) as ::core::ffi::c_int;
-            }
-            status = cb.expect("non-null function pointer")(avl, scope, node, ctx);
-            if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-                return status;
-            }
-            if state == 2 as ::core::ffi::c_int {
-                if *scope != root {
-                    root = *scope;
-                    if php_zend_type_core::ptr_is_absent(root.is_null()) {
-                        return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
-                    } else if (*avl).last_right == root {
-                        node = root;
-                    } else {
-                        node = root;
-                        continue;
-                    }
-                }
-            } else if (*parent).left != node && (*parent).right != node {
-                if php_zend_type_core::value_is_nonzero(state) {
-                    if php_zend_type_core::ptr_is_present((*parent).left.is_null()) && !(*(*parent).left).right.is_null() {
-                        node = (*parent).left;
-                    } else {
-                        node = parent;
-                        continue;
-                    }
-                } else if php_zend_type_core::ptr_is_present((*parent).right.is_null()) {
-                    node = (*parent).right;
-                    if node != (*avl).last_right {
-                        continue;
-                    }
-                } else {
-                    node = parent;
-                }
-            }
-        }
-        if php_zend_type_core::ptr_is_present((*node).right.is_null()) && !from_right {
-            node = (*node).right;
-            while php_zend_type_core::ptr_is_present((*node).left.is_null()) {
-                node = (*node).left;
-            }
-        } else {
-            if parent == (*root).parent {
-                return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
-            } else if node == (*parent).left {
-                from_right = false_0 != 0;
-            } else {
-                from_right = true_0 != 0;
-            }
-            node = parent;
-        }
-    };
-}
+
+
+
+
 pub unsafe fn lexbor_avl_foreach_recursion(
     mut avl: *mut lexbor_avl_t,
     mut scope: *mut lexbor_avl_node_t,

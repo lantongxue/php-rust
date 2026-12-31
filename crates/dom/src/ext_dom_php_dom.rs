@@ -9227,42 +9227,7 @@ pub unsafe fn php_dom_get_attribute_node(
     }
     return ret;
 }
-pub unsafe fn php_dom_libxml_fix_file_path(
-    mut path: *mut xmlChar,
-) -> *mut xmlChar {
-    if strncmp(
-        path as *mut ::core::ffi::c_char,
-        b"file:/\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    ) == 0 as ::core::ffi::c_int
-    {
-        if *path.offset(6 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            != '/' as i32
-            && *path.offset(6 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                != '\0' as i32
-            && *path.offset(7 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                != '/' as i32
-            && *path.offset(7 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                != '\0' as i32
-        {
-            let mut new_path: *mut xmlChar = xmlStrdup(
-                b"file:///\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
-            );
-            if php_zend_type_core::ptr_is_absent(new_path.is_null()) {
-                return path;
-            }
-            new_path = xmlStrcat(
-                new_path,
-                path.offset(6 as ::core::ffi::c_int as isize),
-            );
-            xmlFree
-                .expect("non-null function pointer")(path as *mut ::core::ffi::c_void);
-            return new_path;
-        }
-    }
-    return path;
-}
+
 pub unsafe fn php_dom_create_html_doc() -> xmlDocPtr {
     let mut lxml_doc: xmlDocPtr = htmlNewDocNoDtD(
         ::core::ptr::null::<xmlChar>(),

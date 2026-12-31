@@ -181,25 +181,7 @@ pub unsafe fn lexbor_array_obj_push_wo_cls(
     (*array).length = (*array).length.wrapping_add(1);
     return entry;
 }
-pub unsafe fn lexbor_array_obj_push_n(
-    mut array: *mut lexbor_array_obj_t,
-    mut count: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut entry: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-        ::core::ffi::c_void,
-    >();
-    if (*array).length.wrapping_add(count) > (*array).size {
-        if lexbor_array_obj_expand(array, count.wrapping_add(128 as size_t)).is_null() {
-            return NULL;
-        }
-    }
-    entry = (*array)
-        .list
-        .offset((*array).length.wrapping_mul((*array).struct_size) as isize)
-        as *mut ::core::ffi::c_void;
-    (*array).length = (*array).length.wrapping_add(count);
-    return entry;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_pop(
     mut array: *mut lexbor_array_obj_t,
@@ -213,57 +195,10 @@ pub unsafe extern "C" fn lexbor_array_obj_pop(
         .offset((*array).length.wrapping_mul((*array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
 }
-pub unsafe fn lexbor_array_obj_delete(
-    mut array: *mut lexbor_array_obj_t,
-    mut begin: size_t,
-    mut length: size_t,
-) {
-    if begin >= (*array).length || php_zend_type_core::value_is_zero(length) {
-        return;
-    }
-    let mut end_len: size_t = begin.wrapping_add(length);
-    if end_len >= (*array).length {
-        (*array).length = begin;
-        return;
-    }
-    memmove(
-        (*array).list.offset(begin.wrapping_mul((*array).struct_size) as isize)
-            as *mut uint8_t as *mut ::core::ffi::c_void,
-        (*array).list.offset(end_len.wrapping_mul((*array).struct_size) as isize)
-            as *mut uint8_t as *const ::core::ffi::c_void,
-        (::core::mem::size_of::<*mut uint8_t>() as size_t)
-            .wrapping_mul(
-                (*array).length.wrapping_sub(end_len).wrapping_mul((*array).struct_size),
-            ),
-    );
-    (*array).length = (*array).length.wrapping_sub(length);
-}
-pub unsafe fn lexbor_array_obj_erase_noi(mut array: *mut lexbor_array_obj_t) {
-    lexbor_array_obj_erase(array);
-}
-pub unsafe fn lexbor_array_obj_get_noi(
-    mut array: *mut lexbor_array_obj_t,
-    mut idx: size_t,
-) -> *mut ::core::ffi::c_void {
-    return lexbor_array_obj_get(array, idx);
-}
-pub unsafe fn lexbor_array_obj_length_noi(
-    mut array: *mut lexbor_array_obj_t,
-) -> size_t {
-    return lexbor_array_obj_length(array);
-}
-pub unsafe fn lexbor_array_obj_size_noi(
-    mut array: *mut lexbor_array_obj_t,
-) -> size_t {
-    return lexbor_array_obj_size(&*(array));
-}
-pub unsafe fn lexbor_array_obj_struct_size_noi(
-    mut array: *mut lexbor_array_obj_t,
-) -> size_t {
-    return lexbor_array_obj_struct_size(&*(array));
-}
-pub unsafe fn lexbor_array_obj_last_noi(
-    mut array: *mut lexbor_array_obj_t,
-) -> *mut ::core::ffi::c_void {
-    return lexbor_array_obj_last(array);
-}
+
+
+
+
+
+
+

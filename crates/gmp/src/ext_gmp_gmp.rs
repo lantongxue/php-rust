@@ -761,9 +761,7 @@ static mut gmp_object_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-pub unsafe fn php_gmp_class_entry() -> *mut zend_class_entry {
-    return gmp_ce;
-}
+
 pub const GMP_MAX_BASE: ::core::ffi::c_int = 62 as ::core::ffi::c_int;
 unsafe fn gmp_zend_parse_arg_into_mpz_ex(
     mut arg: *mut zval,

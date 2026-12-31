@@ -303,27 +303,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_remove_by_node(
         break;
     }
 }
-pub unsafe fn lxb_html_tree_active_formatting_find_by_node(
-    mut tree: *mut lxb_html_tree_t,
-    mut node: *mut lxb_dom_node_t,
-    mut return_pos: *mut size_t,
-) -> bool {
-    let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).active_formatting).list;
-    let mut i: size_t = 0 as size_t;
-    while i < (*(*tree).active_formatting).length {
-        if *list.offset(i as isize) == node as *mut ::core::ffi::c_void {
-            if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
-                *return_pos = i;
-            }
-            return true_0 != 0;
-        }
-        i = i.wrapping_add(1);
-    }
-    if php_zend_type_core::ptr_is_present(return_pos.is_null()) {
-        *return_pos = 0 as size_t;
-    }
-    return false_0 != 0;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_active_formatting_find_by_node_reverse(
     mut tree: *mut lxb_html_tree_t,

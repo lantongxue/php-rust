@@ -181,13 +181,7 @@ pub unsafe fn lxb_html_token_create(
 ) -> *mut lxb_html_token_t {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_t;
 }
-pub unsafe fn lxb_html_token_destroy(
-    mut token: *mut lxb_html_token_t,
-    mut dobj: *mut lexbor_dobject_t,
-) -> *mut lxb_html_token_t {
-    return lexbor_dobject_free(dobj, token as *mut ::core::ffi::c_void)
-        as *mut lxb_html_token_t;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_attr_append(
     mut token: *mut lxb_html_token_t,
@@ -489,36 +483,9 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
     }
     return LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_html_token_find_attr(
-    mut tkz: *mut lxb_html_tokenizer_t,
-    mut token: *mut lxb_html_token_t,
-    mut name: *const lxb_char_t,
-    mut name_len: size_t,
-) -> *mut lxb_html_token_attr_t {
-    let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
-        lxb_dom_attr_data_t,
-    >();
-    let mut attr: *mut lxb_html_token_attr_t = (*token).attr_first;
-    data = lxb_dom_attr_data_by_local_name((*tkz).attrs, name, name_len);
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return ::core::ptr::null_mut::<lxb_html_token_attr_t>();
-    }
-    while php_zend_type_core::ptr_is_present(attr.is_null()) {
-        if (*(*attr).name).attr_id == (*data).attr_id {
-            return attr;
-        }
-        attr = (*attr).next;
-    }
-    return ::core::ptr::null_mut::<lxb_html_token_attr_t>();
-}
-pub unsafe fn lxb_html_token_clean_noi(mut token: *mut lxb_html_token_t) {
-    lxb_html_token_clean(token);
-}
-pub unsafe fn lxb_html_token_create_eof_noi(
-    mut dobj: *mut lexbor_dobject_t,
-) -> *mut lxb_html_token_t {
-    return lxb_html_token_create_eof(dobj);
-}
+
+
+
 pub(crate) unsafe fn run_static_initializers() {
     rep_len = (::core::mem::size_of::<[lxb_char_t; 4]>() as usize)
         .wrapping_sub(1 as usize) as ::core::ffi::c_uint;

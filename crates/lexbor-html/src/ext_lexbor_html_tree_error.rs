@@ -102,24 +102,7 @@ pub unsafe fn lxb_html_tree_error_add(
         as size_t;
     return entry;
 }
-pub unsafe fn lxb_html_tree_error_to_string(
-    mut id: lxb_html_tree_error_id_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    if id as usize
-        >= (::core::mem::size_of::<[lexbor_str_t; 42]>() as usize)
-            .wrapping_div(::core::mem::size_of::<lexbor_str_t>() as usize)
-    {
-        if php_zend_type_core::ptr_is_present(len.is_null()) {
-            *len = unknown.length;
-        }
-        return unknown.data;
-    }
-    if php_zend_type_core::ptr_is_present(len.is_null()) {
-        *len = errors[id as usize].length;
-    }
-    return errors[id as usize].data;
-}
+
 unsafe fn run_static_initializers() {
     unknown = lexbor_str_t {
         data: b"unknown error\0" as *const u8 as *const ::core::ffi::c_char

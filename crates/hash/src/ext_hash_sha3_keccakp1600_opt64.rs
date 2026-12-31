@@ -41,27 +41,8 @@ pub unsafe fn KeccakP1600_Initialize(state: *mut ::core::ffi::c_void) {
     let lanes = php_hash_algorithms::keccak::initialized_lanes();
     { state.cast::<[u64; 25]>().write_unaligned(lanes) };
 }
-pub unsafe fn KeccakP1600_AddBytesInLane(
-    state: *mut ::core::ffi::c_void,
-    lanePosition: ::core::ffi::c_uint,
-    data: *const ::core::ffi::c_uchar,
-    offset: ::core::ffi::c_uint,
-    length: ::core::ffi::c_uint,
-) {
-    if lanePosition >= 25 || offset > 8 || length > 8 - offset {
-        return;
-    }
-    { KeccakP1600_AddBytes(state, data, 8 * lanePosition + offset, length) };
-}
-pub unsafe fn KeccakP1600_AddLanes(
-    state: *mut ::core::ffi::c_void,
-    data: *const ::core::ffi::c_uchar,
-    laneCount: ::core::ffi::c_uint,
-) {
-    if laneCount <= 25 {
-        { KeccakP1600_AddBytes(state, data, 0, 8 * laneCount) };
-    }
-}
+
+
 pub unsafe fn KeccakP1600_AddBytes(
     state: *mut ::core::ffi::c_void,
     data: *const ::core::ffi::c_uchar,
@@ -82,27 +63,8 @@ pub unsafe fn KeccakP1600_AddBytes(
         { p.write_unaligned(lanes) };
     }
 }
-pub unsafe fn KeccakP1600_OverwriteBytesInLane(
-    state: *mut ::core::ffi::c_void,
-    lanePosition: ::core::ffi::c_uint,
-    data: *const ::core::ffi::c_uchar,
-    offset: ::core::ffi::c_uint,
-    length: ::core::ffi::c_uint,
-) {
-    if lanePosition >= 25 || offset > 8 || length > 8 - offset {
-        return;
-    }
-    { KeccakP1600_OverwriteBytes(state, data, 8 * lanePosition + offset, length) };
-}
-pub unsafe fn KeccakP1600_OverwriteLanes(
-    state: *mut ::core::ffi::c_void,
-    data: *const ::core::ffi::c_uchar,
-    laneCount: ::core::ffi::c_uint,
-) {
-    if laneCount <= 25 {
-        { KeccakP1600_OverwriteBytes(state, data, 0, 8 * laneCount) };
-    }
-}
+
+
 pub unsafe fn KeccakP1600_OverwriteBytes(
     state: *mut ::core::ffi::c_void,
     data: *const ::core::ffi::c_uchar,
@@ -121,23 +83,7 @@ pub unsafe fn KeccakP1600_OverwriteBytes(
         { p.write_unaligned(lanes) };
     }
 }
-pub unsafe fn KeccakP1600_OverwriteWithZeroes(
-    state: *mut ::core::ffi::c_void,
-    byteCount: ::core::ffi::c_uint,
-) {
-    if php_zend_type_core::value_is_zero(byteCount) || byteCount > 200 {
-        return;
-    }
-    if byteCount == 200 {
-        { KeccakP1600_Initialize(state) };
-        return;
-    }
-    let p = state.cast::<[u64; 25]>();
-    let mut lanes = { p.read_unaligned() };
-    if php_hash_algorithms::keccak::zero_prefix(&mut lanes, byteCount as usize) {
-        { p.write_unaligned(lanes) };
-    }
-}
+
 pub unsafe fn KeccakP1600_Permute_Nrounds(
     state: *mut ::core::ffi::c_void,
     rounds: ::core::ffi::c_uint,
@@ -153,38 +99,10 @@ pub unsafe fn KeccakP1600_Permute_Nrounds(
         { lane_state.write_unaligned(lanes) };
     }
 }
-pub unsafe fn KeccakP1600_Permute_24rounds(state: *mut ::core::ffi::c_void) {
-    // The callers provide 200 initialized bytes in the PHP lane representation.
-    let lane_state = state.cast::<[u64; 25]>();
-    let mut lanes = { lane_state.read_unaligned() };
-    php_hash_algorithms::keccak::permute_complemented(&mut lanes);
-    { lane_state.write_unaligned(lanes); }
-}
-pub unsafe fn KeccakP1600_Permute_12rounds(state: *mut ::core::ffi::c_void) {
-    // Use the same checked adapter and the final twelve round constants.
-    { KeccakP1600_Permute_Nrounds(state, 12) };
-}
-pub unsafe fn KeccakP1600_ExtractBytesInLane(
-    state: *const ::core::ffi::c_void,
-    lanePosition: ::core::ffi::c_uint,
-    data: *mut ::core::ffi::c_uchar,
-    offset: ::core::ffi::c_uint,
-    length: ::core::ffi::c_uint,
-) {
-    if lanePosition >= 25 || offset > 8 || length > 8 - offset {
-        return;
-    }
-    { KeccakP1600_ExtractBytes(state, data, 8 * lanePosition + offset, length) };
-}
-pub unsafe fn KeccakP1600_ExtractLanes(
-    state: *const ::core::ffi::c_void,
-    data: *mut ::core::ffi::c_uchar,
-    laneCount: ::core::ffi::c_uint,
-) {
-    if laneCount <= 25 {
-        { KeccakP1600_ExtractBytes(state, data, 0, 8 * laneCount) };
-    }
-}
+
+
+
+
 pub unsafe fn KeccakP1600_ExtractBytes(
     state: *const ::core::ffi::c_void,
     data: *mut ::core::ffi::c_uchar,
@@ -202,29 +120,8 @@ pub unsafe fn KeccakP1600_ExtractBytes(
         { std::ptr::copy_nonoverlapping(output.as_ptr(), data, len) };
     }
 }
-pub unsafe fn KeccakP1600_ExtractAndAddBytesInLane(
-    state: *const ::core::ffi::c_void,
-    lanePosition: ::core::ffi::c_uint,
-    input: *const ::core::ffi::c_uchar,
-    output: *mut ::core::ffi::c_uchar,
-    offset: ::core::ffi::c_uint,
-    length: ::core::ffi::c_uint,
-) {
-    if lanePosition >= 25 || offset > 8 || length > 8 - offset {
-        return;
-    }
-    { KeccakP1600_ExtractAndAddBytes(state, input, output, 8 * lanePosition + offset, length) };
-}
-pub unsafe fn KeccakP1600_ExtractAndAddLanes(
-    state: *const ::core::ffi::c_void,
-    input: *const ::core::ffi::c_uchar,
-    output: *mut ::core::ffi::c_uchar,
-    laneCount: ::core::ffi::c_uint,
-) {
-    if laneCount <= 25 {
-        { KeccakP1600_ExtractAndAddBytes(state, input, output, 0, 8 * laneCount) };
-    }
-}
+
+
 pub unsafe fn KeccakP1600_ExtractAndAddBytes(
     state: *const ::core::ffi::c_void,
     input: *const ::core::ffi::c_uchar,
@@ -245,23 +142,4 @@ pub unsafe fn KeccakP1600_ExtractAndAddBytes(
         { std::ptr::copy_nonoverlapping(bytes.as_ptr(), output, len) };
     }
 }
-pub unsafe fn KeccakF1600_FastLoop_Absorb(
-    state: *mut ::core::ffi::c_void,
-    lane_count: ::core::ffi::c_uint,
-    data: *const ::core::ffi::c_uchar,
-    data_len: size_t,
-) -> size_t {
-    let lane_count = lane_count as usize;
-    if !(1..=25).contains(&lane_count) || data_len < lane_count * 8
-        || data_len > isize::MAX as usize || php_zend_type_core::ptr_is_absent(data.is_null())
-    {
-        return 0;
-    }
-    // Keep the complemented state layout and borrow only the caller's input.
-    let lane_state = state.cast::<[u64; 25]>();
-    let mut lanes = { lane_state.read_unaligned() };
-    let input = { ::core::slice::from_raw_parts(data, data_len) };
-    let consumed = php_hash_algorithms::keccak::absorb_complemented(&mut lanes, lane_count, input);
-    { lane_state.write_unaligned(lanes); }
-    consumed
-}
+

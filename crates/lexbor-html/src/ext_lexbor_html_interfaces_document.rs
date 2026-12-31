@@ -665,46 +665,7 @@ pub unsafe extern "C" fn lxb_html_document_destroy(
 ) -> *mut lxb_html_document_t {
     return lxb_html_document_interface_destroy(document);
 }
-pub unsafe fn lxb_html_document_parse(
-    mut document: *mut lxb_html_document_t,
-    mut html: *const lxb_char_t,
-    mut size: size_t,
-) -> lxb_status_t {
-    let mut status: lxb_status_t = 0;
-    let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
-    let mut opt: lxb_html_document_opt_t = 0;
-    if (*document).ready_state as ::core::ffi::c_uint
-        != LXB_HTML_DOCUMENT_READY_STATE_UNDEF as ::core::ffi::c_int
-            as ::core::ffi::c_uint
-        && (*document).ready_state as ::core::ffi::c_uint
-            != LXB_HTML_DOCUMENT_READY_STATE_LOADING as ::core::ffi::c_int
-                as ::core::ffi::c_uint
-    {
-        lxb_html_document_clean(document);
-    }
-    opt = (*document).opt;
-    doc = document as *mut lxb_dom_document_t;
-    status = lxb_html_document_parser_prepare(document);
-    if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
-        status = lxb_html_parse_chunk_prepare(
-            (*doc).parser as *mut lxb_html_parser_t,
-            document,
-        );
-        if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
-            status = lxb_html_parse_chunk_process(
-                (*doc).parser as *mut lxb_html_parser_t,
-                html,
-                size,
-            );
-            if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
-                (*document).opt = opt;
-                return lxb_html_parse_chunk_end((*doc).parser as *mut lxb_html_parser_t);
-            }
-        }
-    }
-    (*document).opt = opt;
-    return status;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_parse_chunk_begin(
     mut document: *mut lxb_html_document_t,
@@ -848,89 +809,9 @@ unsafe fn lxb_html_document_parser_prepare(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_html_document_title(
-    mut document: *mut lxb_html_document_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    let mut title: *mut lxb_html_title_element_t = ::core::ptr::null_mut::<
-        lxb_html_title_element_t,
-    >();
-    lxb_dom_node_simple_walk(
-        document as *mut lxb_dom_node_t,
-        Some(
-            lxb_html_document_title_walker
-               ,
-        ),
-        &raw mut title as *mut ::core::ffi::c_void,
-    );
-    if php_zend_type_core::ptr_is_absent(title.is_null()) {
-        return ::core::ptr::null::<lxb_char_t>();
-    }
-    return lxb_html_title_element_strict_text(title, len);
-}
-pub unsafe fn lxb_html_document_title_set(
-    mut document: *mut lxb_html_document_t,
-    mut title: *const lxb_char_t,
-    mut len: size_t,
-) -> lxb_status_t {
-    let mut status: lxb_status_t = 0;
-    if php_zend_type_core::ptr_is_absent((*document).head.is_null()) {
-        return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-    }
-    let mut el_title: *mut lxb_html_title_element_t = ::core::ptr::null_mut::<
-        lxb_html_title_element_t,
-    >();
-    lxb_dom_node_simple_walk(
-        document as *mut lxb_dom_node_t,
-        Some(
-            lxb_html_document_title_walker
-               ,
-        ),
-        &raw mut el_title as *mut ::core::ffi::c_void,
-    );
-    if php_zend_type_core::ptr_is_absent(el_title.is_null()) {
-        el_title = lxb_html_document_create_element(
-            document,
-            b"title\0" as *const u8 as *const ::core::ffi::c_char as *const lxb_char_t,
-            5 as size_t,
-            NULL,
-        ) as *mut ::core::ffi::c_void as *mut lxb_html_title_element_t;
-        if php_zend_type_core::ptr_is_absent(el_title.is_null()) {
-            return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
-                as lxb_status_t;
-        }
-        lxb_dom_node_insert_child(
-            (*document).head as *mut lxb_dom_node_t,
-            el_title as *mut lxb_dom_node_t,
-        );
-    }
-    status = lxb_dom_node_text_content_set(el_title as *mut lxb_dom_node_t, title, len);
-    if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        lxb_html_document_destroy_element(&raw mut (*el_title).element.element);
-        return status;
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
-pub unsafe fn lxb_html_document_title_raw(
-    mut document: *mut lxb_html_document_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    let mut title: *mut lxb_html_title_element_t = ::core::ptr::null_mut::<
-        lxb_html_title_element_t,
-    >();
-    lxb_dom_node_simple_walk(
-        document as *mut lxb_dom_node_t,
-        Some(
-            lxb_html_document_title_walker
-               ,
-        ),
-        &raw mut title as *mut ::core::ffi::c_void,
-    );
-    if php_zend_type_core::ptr_is_absent(title.is_null()) {
-        return ::core::ptr::null::<lxb_char_t>();
-    }
-    return lxb_html_title_element_text(title, len);
-}
+
+
+
 unsafe fn lxb_html_document_title_walker(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -944,81 +825,16 @@ unsafe fn lxb_html_document_title_walker(
     }
     return LEXBOR_ACTION_OK;
 }
-pub unsafe fn lxb_html_document_import_node(
-    mut doc: *mut lxb_html_document_t,
-    mut node: *mut lxb_dom_node_t,
-    mut deep: bool,
-) -> *mut lxb_dom_node_t {
-    return lxb_dom_document_import_node(&raw mut (*doc).dom_document, node, deep);
-}
-pub unsafe fn lxb_html_document_head_element_noi(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lxb_html_head_element_t {
-    return lxb_html_document_head_element(&*(document));
-}
-pub unsafe fn lxb_html_document_body_element_noi(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lxb_html_body_element_t {
-    return lxb_html_document_body_element(&*(document));
-}
-pub unsafe fn lxb_html_document_original_ref_noi(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lxb_dom_document_t {
-    return lxb_html_document_original_ref(document);
-}
-pub unsafe fn lxb_html_document_is_original_noi(
-    mut document: *mut lxb_html_document_t,
-) -> bool {
-    return lxb_html_document_is_original(document);
-}
-pub unsafe fn lxb_html_document_mraw_noi(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lexbor_mraw_t {
-    return lxb_html_document_mraw(document);
-}
-pub unsafe fn lxb_html_document_mraw_text_noi(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lexbor_mraw_t {
-    return lxb_html_document_mraw_text(document);
-}
-pub unsafe fn lxb_html_document_opt_set_noi(
-    mut document: *mut lxb_html_document_t,
-    mut opt: lxb_html_document_opt_t,
-) {
-    lxb_html_document_opt_set(&mut *(document), opt);
-}
-pub unsafe fn lxb_html_document_opt_noi(
-    mut document: *mut lxb_html_document_t,
-) -> lxb_html_document_opt_t {
-    return lxb_html_document_opt(&*(document));
-}
-pub unsafe fn lxb_html_document_create_struct_noi(
-    mut document: *mut lxb_html_document_t,
-    mut struct_size: size_t,
-) -> *mut ::core::ffi::c_void {
-    return lxb_html_document_create_struct(document, struct_size);
-}
-pub unsafe fn lxb_html_document_destroy_struct_noi(
-    mut document: *mut lxb_html_document_t,
-    mut data: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    return lxb_html_document_destroy_struct(document, data);
-}
-pub unsafe fn lxb_html_document_create_element_noi(
-    mut document: *mut lxb_html_document_t,
-    mut local_name: *const lxb_char_t,
-    mut lname_len: size_t,
-    mut reserved_for_opt: *mut ::core::ffi::c_void,
-) -> *mut lxb_html_element_t {
-    return lxb_html_document_create_element(
-        document,
-        local_name,
-        lname_len,
-        reserved_for_opt,
-    );
-}
-pub unsafe fn lxb_html_document_destroy_element_noi(
-    mut element: *mut lxb_dom_element_t,
-) -> *mut lxb_dom_element_t {
-    return lxb_html_document_destroy_element(element);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+

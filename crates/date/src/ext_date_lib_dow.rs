@@ -206,17 +206,7 @@ pub unsafe fn timelib_isoweek_from_date(
         }
     }
 }
-pub unsafe fn timelib_isodate_from_date(
-    mut y: timelib_sll,
-    mut m: timelib_sll,
-    mut d: timelib_sll,
-    mut iy: *mut timelib_sll,
-    mut iw: *mut timelib_sll,
-    mut id: *mut timelib_sll,
-) {
-    timelib_isoweek_from_date(y, m, d, iw, iy);
-    *id = timelib_day_of_week_ex(y, m, d, 1 as ::core::ffi::c_int);
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn timelib_daynr_from_weeknr(
     mut iy: timelib_sll,

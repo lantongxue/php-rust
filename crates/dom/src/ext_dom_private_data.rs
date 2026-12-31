@@ -747,15 +747,7 @@ pub unsafe fn php_dom_remove_templated_content(
         }
     }
 }
-pub unsafe fn php_dom_get_template_count(
-    mut private_data: *const php_dom_private_data,
-) -> uint32_t {
-    if php_zend_type_core::ptr_is_present((*private_data).template_fragments.is_null()) {
-        return zend_hash_num_elements(&*((*private_data).template_fragments))
-    } else {
-        return 0 as uint32_t
-    };
-}
+
 pub unsafe fn dom_add_element_ns_hook(
     mut private_data: *mut php_dom_private_data,
     mut element: xmlNodePtr,

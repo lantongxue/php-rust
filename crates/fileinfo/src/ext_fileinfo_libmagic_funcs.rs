@@ -391,22 +391,7 @@ pub const COND_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const EVENT_HAD_ERR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 #[used]
 static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: funcs.c,v 1.142 2023/07/30 14:41:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe fn file_copystr(
-    mut buf: *mut ::core::ffi::c_char,
-    mut blen: size_t,
-    mut width: size_t,
-    mut str: *const ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_char {
-    if php_zend_type_core::value_is_zero(blen) {
-        return buf;
-    }
-    if width >= blen {
-        width = blen.wrapping_sub(1 as size_t);
-    }
-    memcpy(buf as *mut ::core::ffi::c_void, str as *const ::core::ffi::c_void, width);
-    *buf.offset(width as isize) = '\0' as i32 as ::core::ffi::c_char;
-    return buf;
-}
+
 unsafe fn file_clearbuf(mut ms: *mut magic_set) {
     _efree((*ms).o.buf as *mut ::core::ffi::c_void);
     (*ms).o.buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -663,13 +648,7 @@ pub unsafe extern "C" fn file_oomem(mut ms: *mut magic_set, mut len: size_t) {
         len,
     );
 }
-pub unsafe fn file_badseek(mut ms: *mut magic_set) {
-    file_error(
-        ms,
-        *__errno_location(),
-        b"error seeking\0" as *const u8 as *const ::core::ffi::c_char,
-    );
-}
+
 pub unsafe fn file_badread(mut ms: *mut magic_set) {
     file_error(
         ms,
@@ -1567,11 +1546,7 @@ pub unsafe fn file_print_guid(
         (*g).data4[7 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
     );
 }
-pub unsafe fn file_clear_closexec(
-    mut fd: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    return fcntl(fd, F_SETFD, 0 as ::core::ffi::c_int);
-}
+
 pub unsafe fn file_strtrim(
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {

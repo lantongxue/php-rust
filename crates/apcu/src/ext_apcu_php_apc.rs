@@ -653,9 +653,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 15] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 15];
-pub unsafe fn apc_is_enabled() -> zend_bool {
-    return apcu_globals.enabled;
-}
+
 unsafe fn zm_info_apcu(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

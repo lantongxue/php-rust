@@ -381,55 +381,11 @@ pub unsafe extern "C" fn magic_load(
     }
     return file_apprentice(ms, magicfile, FILE_LOAD);
 }
-pub unsafe fn magic_compile(
-    mut ms: *mut magic_set,
-    mut magicfile: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(ms.is_null()) {
-        return -(1 as ::core::ffi::c_int);
-    }
-    return file_apprentice(ms, magicfile, FILE_COMPILE);
-}
-pub unsafe fn magic_check(
-    mut ms: *mut magic_set,
-    mut magicfile: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(ms.is_null()) {
-        return -(1 as ::core::ffi::c_int);
-    }
-    return file_apprentice(ms, magicfile, FILE_CHECK);
-}
-pub unsafe fn magic_list(
-    mut ms: *mut magic_set,
-    mut magicfile: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(ms.is_null()) {
-        return -(1 as ::core::ffi::c_int);
-    }
-    return file_apprentice(ms, magicfile, FILE_LIST);
-}
-pub unsafe fn magic_descriptor(
-    mut ms: *mut magic_set,
-    mut fd: ::core::ffi::c_int,
-) -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_absent(ms.is_null()) {
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    }
-    return file_or_stream(
-        ms,
-        ::core::ptr::null::<::core::ffi::c_char>(),
-        ::core::ptr::null_mut::<php_stream>(),
-    );
-}
-pub unsafe fn magic_file(
-    mut ms: *mut magic_set,
-    mut inname: *const ::core::ffi::c_char,
-) -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_absent(ms.is_null()) {
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    }
-    return file_or_stream(ms, inname, ::core::ptr::null_mut::<php_stream>());
-}
+
+
+
+
+
 #[no_mangle]
 pub unsafe extern "C" fn magic_stream(
     mut ms: *mut magic_set,
@@ -975,117 +931,8 @@ pub unsafe extern "C" fn magic_setflags(
 pub fn magic_version() -> ::core::ffi::c_int {
     return MAGIC_VERSION;
 }
-pub unsafe fn magic_setparam(
-    mut ms: *mut magic_set,
-    mut param: ::core::ffi::c_int,
-    mut val: *const ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(ms.is_null()) {
-        return -(1 as ::core::ffi::c_int);
-    }
-    let v: size_t = *(val as *const size_t);
-    match param {
-        MAGIC_PARAM_INDIR_MAX => {
-            (*ms).indir_max = v as uint16_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_NAME_MAX => {
-            (*ms).name_max = v as uint16_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ELF_PHNUM_MAX => {
-            (*ms).elf_phnum_max = v as uint16_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ELF_SHNUM_MAX => {
-            (*ms).elf_shnum_max = v as uint16_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ELF_SHSIZE_MAX => {
-            (*ms).elf_shsize_max = v;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ELF_NOTES_MAX => {
-            (*ms).elf_notes_max = v as uint16_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_REGEX_MAX => {
-            (*ms).regex_max = v as uint16_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_BYTES_MAX => {
-            (*ms).bytes_max = v;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ENCODING_MAX => {
-            (*ms).encoding_max = v;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_MAGWARN_MAX => {
-            (*ms).magwarn_max = v as uint16_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        _ => {
-            *__errno_location() = EINVAL;
-            return -(1 as ::core::ffi::c_int);
-        }
-    };
-}
-pub unsafe fn magic_getparam(
-    mut ms: *mut magic_set,
-    mut param: ::core::ffi::c_int,
-    mut val: *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(ms.is_null()) {
-        return -(1 as ::core::ffi::c_int);
-    }
-    match param {
-        MAGIC_PARAM_INDIR_MAX => {
-            *(val as *mut size_t) = (*ms).indir_max as size_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_NAME_MAX => {
-            *(val as *mut size_t) = (*ms).name_max as size_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ELF_PHNUM_MAX => {
-            *(val as *mut size_t) = (*ms).elf_phnum_max as size_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ELF_SHNUM_MAX => {
-            *(val as *mut size_t) = (*ms).elf_shnum_max as size_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ELF_SHSIZE_MAX => {
-            *(val as *mut size_t) = (*ms).elf_shsize_max;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ELF_NOTES_MAX => {
-            *(val as *mut size_t) = (*ms).elf_notes_max as size_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_REGEX_MAX => {
-            *(val as *mut size_t) = (*ms).regex_max as size_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_BYTES_MAX => {
-            *(val as *mut size_t) = (*ms).bytes_max;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_ENCODING_MAX => {
-            *(val as *mut size_t) = (*ms).encoding_max;
-            return 0 as ::core::ffi::c_int;
-        }
-        MAGIC_PARAM_MAGWARN_MAX => {
-            *(val as *mut size_t) = (*ms).magwarn_max as size_t;
-            return 0 as ::core::ffi::c_int;
-        }
-        _ => {
-            *__errno_location() = EINVAL;
-            return -(1 as ::core::ffi::c_int);
-        }
-    };
-}
+
+
 pub const MAGIC_ERROR: ::core::ffi::c_int = 0x200 as ::core::ffi::c_int;
 pub const MAGIC_VERSION: ::core::ffi::c_int = 546 as ::core::ffi::c_int;
 pub const MAGIC_PARAM_INDIR_MAX: ::core::ffi::c_int = 0;

@@ -458,18 +458,7 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_node(
         break;
     }
 }
-pub unsafe fn lxb_html_tree_open_elements_pop_until(
-    mut tree: *mut lxb_html_tree_t,
-    mut idx: size_t,
-    mut exclude: bool,
-) {
-    (*(*tree).open_elements).length = idx;
-    if exclude as ::core::ffi::c_int == false_0 {
-        (*(*tree).open_elements).length = (*(*tree).open_elements)
-            .length
-            .wrapping_add(1);
-    }
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_open_elements_find_by_node(
     mut tree: *mut lxb_html_tree_t,

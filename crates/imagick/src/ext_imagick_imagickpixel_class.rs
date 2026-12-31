@@ -1300,60 +1300,7 @@ pub unsafe fn zim_ImagickPixel_getColorAsString(
         color_string = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe fn zim_ImagickPixel_clone(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
-        php_imagickpixel_object,
-    >();
-    let mut intern_return: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
-        php_imagickpixel_object,
-    >();
-    let mut pixel_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
-    if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
-        SUCCESS as ::core::ffi::c_int
-    } else {
-        zend_wrong_parameters_none_error();
-        FAILURE as ::core::ffi::c_int
-    }) == FAILURE as ::core::ffi::c_int
-    {
-        return;
-    }
-    zend_error(
-        E_DEPRECATED,
-        b"%s::%s method is deprecated and it's use should be avoided\0" as *const u8
-            as *const ::core::ffi::c_char,
-        b"ImagickPixel\0" as *const u8 as *const ::core::ffi::c_char,
-        b"clone\0" as *const u8 as *const ::core::ffi::c_char,
-    );
-    internp = php_imagickpixel_fetch_object(
-        (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
-            == 8 as ::core::ffi::c_int
-        {
-            &raw mut (*execute_data).This
-        } else {
-            ::core::ptr::null_mut::<zval>()
-        })
-            .value
-            .obj as *mut zend_object,
-    );
-    pixel_wand = php_imagick_clone_pixelwand((*internp).pixel_wand);
-    if php_zend_type_core::ptr_is_absent(pixel_wand.is_null()) {
-        php_imagick_throw_exception(
-            IMAGICKPIXEL_CLASS,
-            b"Failed to allocate\0" as *const u8 as *const ::core::ffi::c_char,
-        );
-        return;
-    }
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
-    intern_return = php_imagickpixel_fetch_object(
-        (*return_value).value.obj as *mut zend_object,
-    );
-    php_imagick_replace_pixelwand(intern_return, pixel_wand);
-}
+
 pub unsafe fn zim_ImagickPixel_getColorCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

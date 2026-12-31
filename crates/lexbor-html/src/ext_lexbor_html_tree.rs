@@ -1341,15 +1341,7 @@ pub unsafe extern "C" fn lxb_html_tree_init(
         ), &mut *(tree as *mut ::core::ffi::c_void));
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_html_tree_ref(
-    mut tree: *mut lxb_html_tree_t,
-) -> *mut lxb_html_tree_t {
-    if php_zend_type_core::ptr_is_absent(tree.is_null()) {
-        return ::core::ptr::null_mut::<lxb_html_tree_t>();
-    }
-    (*tree).ref_count = (*tree).ref_count.wrapping_add(1);
-    return tree;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_unref(
     mut tree: *mut lxb_html_tree_t,

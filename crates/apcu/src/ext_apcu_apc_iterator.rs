@@ -599,9 +599,7 @@ pub static mut apc_iterator_object_handlers: zend_object_handlers = _zend_object
     compare: None,
     get_properties_for: None,
 };
-pub unsafe fn apc_iterator_get_ce() -> *mut zend_class_entry {
-    return apc_iterator_ce;
-}
+
 unsafe fn apc_iterator_item_ctor(
     mut iterator: *mut apc_iterator_t,
     mut entry: *mut apc_cache_entry_t,

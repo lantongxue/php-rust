@@ -143,9 +143,7 @@ pub unsafe extern "C" fn apc_mutex_unlock(mut lock: *mut apc_mutex_t) -> zend_bo
     }
     return true;
 }
-pub unsafe fn apc_mutex_destroy(mut lock: *mut apc_mutex_t) {
-    pthread_mutex_destroy(lock as *mut pthread_mutex_t);
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

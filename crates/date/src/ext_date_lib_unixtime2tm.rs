@@ -272,18 +272,5 @@ pub unsafe extern "C" fn timelib_set_timezone(
     (*t).have_zone = 1 as ::core::ffi::c_uint;
     (*t).zone_type = TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint;
 }
-pub unsafe fn timelib_apply_localtime(
-    mut t: *mut timelib_time,
-    mut localtime: ::core::ffi::c_uint,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(localtime) {
-        if php_zend_type_core::ptr_is_absent((*t).tz_info.is_null()) {
-            return -(1 as ::core::ffi::c_int);
-        }
-        timelib_unixtime2local(t, (*t).sse);
-    } else {
-        timelib_unixtime2gmt(t, (*t).sse);
-    }
-    return 0 as ::core::ffi::c_int;
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

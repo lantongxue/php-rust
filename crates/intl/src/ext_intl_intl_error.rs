@@ -445,14 +445,7 @@ unsafe fn intl_free_custom_error_msg(mut err: *mut intl_error) {
         (*err).custom_error_message = ::core::ptr::null_mut::<zend_string>();
     }
 }
-pub unsafe fn intl_error_create() -> *mut intl_error {
-    let mut err: *mut intl_error = _ecalloc(
-        1 as size_t,
-        ::core::mem::size_of::<intl_error>() as size_t,
-    ) as *mut intl_error;
-    intl_error_init(err);
-    return err;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn intl_error_init(mut err: *mut intl_error) {
     if php_zend_type_core::ptr_is_absent(err.is_null())

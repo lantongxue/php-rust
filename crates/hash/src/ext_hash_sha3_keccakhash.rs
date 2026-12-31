@@ -27,36 +27,6 @@ pub unsafe fn Keccak_HashInitialize(
 ) -> HashReturn {
     (*instance).initialize(rate, capacity, hashbitlen, delimitedSuffix)
 }
-pub unsafe fn Keccak_HashUpdate(
-    mut instance: *mut Keccak_HashInstance,
-    mut data: *const BitSequence,
-    mut databitlen: DataLength,
-) -> HashReturn {
-    let len = databitlen.div_ceil(8);
-    let input = if php_zend_type_core::value_is_zero(len) {
-        &[]
-    } else {
-        ::core::slice::from_raw_parts(data, len)
-    };
-    (*instance).update(input, databitlen)
-}
-pub unsafe fn Keccak_HashFinal(
-    mut instance: *mut Keccak_HashInstance,
-    mut hashval: *mut BitSequence,
-) -> HashReturn {
-    let len = ((*instance).fixed_output_length / 8) as usize;
-    (*instance).finalize(::core::slice::from_raw_parts_mut(hashval, len))
-}
-pub unsafe fn Keccak_HashSqueeze(
-    mut instance: *mut Keccak_HashInstance,
-    mut data: *mut BitSequence,
-    mut databitlen: DataLength,
-) -> HashReturn {
-    let len = databitlen.div_ceil(8);
-    let output = if php_zend_type_core::value_is_zero(len) {
-        &mut []
-    } else {
-        ::core::slice::from_raw_parts_mut(data, len)
-    };
-    (*instance).squeeze(output, databitlen)
-}
+
+
+
