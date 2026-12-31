@@ -1,8 +1,10 @@
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend::zend_throw_error;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_helpers::decl4::{sapi_read_post_block};
 use php_zend_helpers::sys::{close, memset, strcasecmp, strchr, strcmp, strerror, strlen, strncasecmp, strstr, strtoll};
-use php_zend_helpers::core_api::{php_error_docref, zend_argument_value_error, zend_throw_error};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{fstat};
 use php_zend_helpers::sys::{__errno_location, dup, strtok_r};

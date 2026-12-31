@@ -1,3 +1,19 @@
+use php_zend_core::zend_API::add_index_long;
+use php_zend_core::zend_API::add_index_str;
+use php_zend_core::zend_API::add_index_stringl;
+use php_zend_core::zend_API::add_next_index_stringl;
+use php_zend_core::zend_execute_API::get_active_function_name;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_compile::zend_dirname;
+use php_zend_core::zend_API::zend_try_assign_typed_ref_double;
+use php_zend_core::zend_API::zend_try_assign_typed_ref_long;
+use php_zend_core::zend::zend_type_error;
+use php_zend_core::zend_API::zend_wrong_param_count;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameter_type_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_operators::zend_long_to_str;
 use php_zend_core::zend_operators::zend_memnrstr_ex;
 use php_zend_core::zend_operators::zend_string_only_has_ascii_alphanumeric;
@@ -7,9 +23,9 @@ use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_next_index_insert_new;
 use php_zend_core::zend_hash::zend_hash_real_init_packed;
-use php_zend_helpers::core_api2::{add_index_long, add_index_str, add_index_stringl, get_active_function_name, zend_try_assign_typed_ref_double, zend_try_assign_typed_ref_long};
+
 use crate::ext_standard_file::php_bc_fgetcsv_empty_line;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_stringl, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_index_add_new, zend_hash_str_find, zend_hash_str_update, zend_type_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_get_string_func, zval_ptr_dtor, zval_ptr_safe_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zend_argument_type_error, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_index_add_new, zend_hash_str_find, zend_hash_str_update, zval_get_string_func, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{__ctype_b_loc, mblen, setlocale, strcoll};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, strlen};
@@ -102,7 +118,6 @@ extern "C" {
         arg_num: uint32_t,
     ) -> ::core::ffi::c_int;
     static mut basic_globals: php_basic_globals;
-    fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn zend_flf_parse_arg_str_slow(
         arg: *mut zval,
         dest: *mut *mut zend_string,

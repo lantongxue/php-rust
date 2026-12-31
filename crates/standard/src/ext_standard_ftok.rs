@@ -1,8 +1,12 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{strerror};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;

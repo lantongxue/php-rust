@@ -11,6 +11,27 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_API::array_set_zval_key;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_init_with_constructor;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_class_implements;
+use php_zend_core::zend_API::zend_declare_typed_class_constant;
+use php_zend_core::zend_API::zend_declare_typed_property;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_get_callable_zval_from_fcc;
+use php_zend_core::zend_execute_API::zend_lookup_class;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_read_property;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend_API::zend_register_internal_interface;
+use php_zend_core::zend_API::zend_replace_error_handling;
+use php_zend_core::zend_API::zend_restore_error_handling;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_exceptions::zend_clear_exception;
 use php_zend_core::zend_exceptions::zend_is_graceful_exit;
 use php_zend_core::zend_exceptions::zend_is_unwind_exit;
@@ -32,9 +53,9 @@ use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_core::zend_iterators::zend_iterator_dtor;
 use php_zend_core::zend_iterators::zend_iterator_init;
-use php_zend_helpers::core_api2::{zend_lookup_class, zend_read_property, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_release_fcall_info_cache};
+use php_zend_helpers::core_api2::{zend_release_fcall_info_cache};
 use crate::ext_spl_exceptions::spl_ce_BadMethodCallException;
-use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, object_properties_init, zend_argument_value_error, zend_class_implements, zend_error, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
@@ -88,37 +109,6 @@ extern "C" {
     fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
     fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
     static std_object_handlers: zend_object_handlers;
-    fn zend_replace_error_handling(
-        error_handling: zend_error_handling_t,
-        exception_class: *mut zend_class_entry,
-        current: *mut zend_error_handling,
-    );
-    fn zend_restore_error_handling(saved: *mut zend_error_handling);
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
-    fn object_init_with_constructor(
-        arg: *mut zval,
-        class_type: *mut zend_class_entry,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
-    fn array_set_zval_key(ht: *mut HashTable, key: *mut zval, value: *mut zval) -> zend_result;
-    fn zend_get_callable_zval_from_fcc(fcc: *const zend_fcall_info_cache, callable: *mut zval);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;

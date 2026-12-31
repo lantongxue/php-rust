@@ -220,8 +220,11 @@ pub const _ISupper: C2RustUnnamed_15 = 256;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{zend_argument_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+
 use php_zend_helpers::sys::{__ctype_b_loc, __ctype_toupper_loc};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

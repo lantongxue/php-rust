@@ -234,9 +234,11 @@ pub const IS_TYPE_COLLECTABLE: ::core::ffi::c_int =
 pub const IS_ARRAY_EX: ::core::ffi::c_int =
     IS_ARRAY | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::zend_gc_set_refcount;
-use php_zend_helpers::core_api::{_zend_new_array, zend_error, zend_hash_str_add, zend_hash_str_find, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{_zend_new_array, zend_hash_str_add, zend_hash_str_find};
 use php_zend_helpers::sys::{__errno_location, inet_ntop};
 use php_zend_helpers::sys::{strchr, strerror, strlen};
 

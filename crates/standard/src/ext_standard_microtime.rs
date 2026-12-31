@@ -288,9 +288,12 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend::zend_strpprintf;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{_zend_new_array, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+use php_zend_helpers::core_api::{_zend_new_array};
 use php_zend_helpers::sys::{gettimeofday};
 use php_zend_helpers::sys::{memset};
 

@@ -1,9 +1,17 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::add_next_index_long;
+use php_zend_core::zend_API::add_next_index_string;
+use php_zend_core::zend_API::add_next_index_stringl;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_c2rust_main::main_network::php_network_gethostbyname;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_long, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_destroy, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, php_error_docref, zend_array_destroy, zval_ptr_dtor};
 use php_zend_helpers::sys::{__errno_location, gethostname, inet_ntop, inet_pton};
 use php_zend_helpers::sys::{free, memcpy, memset, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;

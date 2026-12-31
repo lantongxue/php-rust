@@ -247,13 +247,21 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend::zend_strpprintf;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameter_type_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::pow_function;
 use php_zend_core::zend_strtod::zend_strtod;
 use php_zend_helpers::core_api3::{zend_parse_arg_long_slow};
 
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, zend_argument_value_error, zend_error, zend_error_noreturn, zend_strpprintf, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, zend_error_noreturn};
 use php_zend_helpers::sys::{__ctype_b_loc, acos, ceil, cos, fabs, floor, fmod, log2, pow, sin, sqrt, strpbrk};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

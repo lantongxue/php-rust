@@ -7,7 +7,8 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
-use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
+
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_helpers::sys::{memset, strlen};
 // Opaque C types (round 14): c2rust emitted these as extern
 // types, which need nightly `extern_types`. They are only ever

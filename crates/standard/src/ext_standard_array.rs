@@ -1,3 +1,29 @@
+use php_zend_core::zend_API::add_next_index_null;
+use php_zend_core::zend_API::array_set_zval_key;
+use php_zend_core::zend_execute_API::get_active_function_arg_name;
+use php_zend_core::zend_execute_API::get_active_function_name;
+use php_zend_core::zend_execute_API::get_active_function_or_method_name;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_execute_API::zend_call_function;
+use php_zend_core::zend_execute::zend_call_stack_size_error;
+use php_zend_core::zend_execute::zend_cannot_add_element;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_execute_API::zend_get_this_object;
+use php_zend_core::zend_API::zend_parse_arg_number_or_str_slow;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_execute_API::zend_rebuild_symbol_table;
+use php_zend_core::zend_execute::zend_ref_add_type_source;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_try_assign_typed_ref_zval_ex;
+use php_zend_core::zend::zend_type_error;
+use php_zend_core::zend_execute::zend_use_resource_as_offset;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameter_type_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_zval_type_name;
+use php_zend_core::zend_API::zend_zval_value_name;
 use php_zend_core::zend_exceptions::zend_clear_exception;
 use php_zend_core::zend_operators::add_function;
 use php_zend_core::zend_operators::convert_to_array;
@@ -83,9 +109,9 @@ use php_zend_core::zend_hash::zend_hash_to_packed;
 use php_zend_core::zend_variables::zval_add_ref;
 use php_zend_core::zend_strtod::zend_strtod;
 
-use php_zend_helpers::core_api2::{get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_call_function, zend_try_assign_typed_ref_zval_ex};
+
 use php_c2rust_main::main_main::php_error_docref_unchecked;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_null, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_error, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_get_current_data_ex, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_next_index_insert, zend_hash_update, zend_parse_parameters, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_zval_type_name, zend_zval_value_name, zval_get_long_func, zval_ptr_dtor, zval_ptr_safe_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_get_current_data_ex, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_next_index_insert, zend_hash_update, zval_get_long_func, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{strcoll};
 use php_zend_helpers::sys::{free, memcpy, memset};
@@ -129,13 +155,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
     static mut basic_globals: php_basic_globals;
     fn imaxabs(__n: intmax_t) -> intmax_t;
-    fn array_set_zval_key(ht: *mut HashTable, key: *mut zval, value: *mut zval) -> zend_result;
-    fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_parse_arg_number_or_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zval,
-        arg_num: uint32_t,
-    ) -> bool;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
@@ -148,14 +167,6 @@ extern "C" {
     );
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_this_object(ex: *mut zend_execute_data) -> *mut zend_object;
-    fn zend_use_resource_as_offset(dim: *const zval);
-    fn zend_call_stack_size_error();
-    fn zend_cannot_add_element();
-    fn zend_ref_add_type_source(
-        source_list: *mut zend_property_info_source_list,
-        prop: *mut zend_property_info,
-    );
     static mut zend_ce_countable: *mut zend_class_entry;
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
     fn php_random_default_algo() -> *const php_random_algo;

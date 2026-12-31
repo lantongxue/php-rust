@@ -1,3 +1,29 @@
+use php_zend_core::zend_API::add_index_double;
+use php_zend_core::zend_API::array_set_zval_key;
+use php_zend_core::zend_language_scanner::highlight_file;
+use php_zend_core::zend_language_scanner::highlight_string;
+use php_zend_core::zend_language_scanner::open_file_for_scanning;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_execute_API::zend_call_function;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_execute_API::zend_get_called_scope;
+use php_zend_core::zend_execute_API::zend_get_executed_scope;
+use php_zend_core::zend_compile::zend_is_auto_global;
+use php_zend_core::zend::zend_make_compiled_string_description;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_print_zval_r;
+use php_zend_core::zend::zend_print_zval_r_to_str;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend_language_scanner::zend_restore_lexical_state;
+use php_zend_core::zend_language_scanner::zend_save_lexical_state;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_try_assign_typed_ref_long;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
+use php_zend_core::zend_execute_API::zval_update_constant_ex;
 use php_zend_core::zend_enum::zend_enum_add_case_cstr;
 use php_zend_core::zend_exceptions::zend_is_graceful_exit;
 use php_zend_core::zend_exceptions::zend_is_unwind_exit;
@@ -72,9 +98,9 @@ use php_zend_core::zend_llist::zend_llist_init;
 use php_zend_helpers::decl8::{zm_startup_base64_intrin};
 use php_zend_helpers::decl7::{__msan_unpoison, __msan_unpoison_string};
 use php_zend_helpers::decl4::{sapi_flush, sapi_getenv};
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, add_index_double, zend_call_function, zend_get_executed_scope, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_try_assign_typed_ref_long};
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, zend_release_fcall_info_cache};
 use crate::ext_standard_file::zif_fclose;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, add_assoc_long_ex, add_assoc_zval_ex, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_error, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_add, zend_hash_str_find, zend_hash_update, zend_parse_parameters, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_ptr_safe_dtor, zval_update_constant_ex};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, add_assoc_long_ex, add_assoc_zval_ex, php_error_docref, zend_argument_type_error, zend_array_destroy, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_add, zend_hash_str_find, zend_hash_update, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{__sigsetjmp, chmod, gettimeofday, umask};
 use crate::ext_standard_info::php_info_print_table_end;
@@ -710,15 +736,7 @@ extern "C" {
         __nelem: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    fn zend_print_zval_r(expr: *mut zval, indent: ::core::ffi::c_int);
-    fn zend_print_zval_r_to_str(expr: *mut zval, indent: ::core::ffi::c_int) -> *mut zend_string;
-    fn open_file_for_scanning(file_handle: *mut zend_file_handle) -> zend_result;
-    fn zend_make_compiled_string_description(
-        name: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn zend_is_auto_global(name: *mut zend_string) -> bool;
     static mut module_registry: HashTable;
-    fn array_set_zval_key(ht: *mut HashTable, key: *mut zval, value: *mut zval) -> zend_result;
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
@@ -726,7 +744,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     static mut core_globals: _php_core_globals;
@@ -734,15 +751,6 @@ extern "C" {
         __requested_time: *const timespec,
         __remaining: *mut timespec,
     ) -> ::core::ffi::c_int;
-    fn highlight_file(
-        filename: *const ::core::ffi::c_char,
-        syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
-    ) -> zend_result;
-    fn highlight_string(
-        str: *mut zend_string,
-        syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
-        str_name: *const ::core::ffi::c_char,
-    );
     fn getservbyname(
         __name: *const ::core::ffi::c_char,
         __proto: *const ::core::ffi::c_char,
@@ -755,8 +763,6 @@ extern "C" {
     fn getprotobynumber(__proto: ::core::ffi::c_int) -> *mut protoent;
     static mut file_globals: php_file_globals;
     static mut zend_ce_error: *mut zend_class_entry;
-    fn zend_save_lexical_state(lex_state: *mut zend_lex_state);
-    fn zend_restore_lexical_state(lex_state: *mut zend_lex_state);
 }
 
 unsafe fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval) { zif_header_register_callback_extern(execute_data, return_value) }

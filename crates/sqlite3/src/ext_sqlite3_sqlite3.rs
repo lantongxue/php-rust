@@ -1,3 +1,17 @@
+use php_zend_core::zend::_zend_bailout;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_declare_typed_class_constant;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_spprintf;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend::zend_vspprintf;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::convert_to_double;
@@ -55,9 +69,9 @@ use php_zend_core::zend_llist::zend_llist_add_element;
 use php_zend_core::zend_llist::zend_llist_clean;
 use php_zend_core::zend_llist::zend_llist_del_element;
 use php_zend_core::zend_llist::zend_llist_init;
-use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_copy_to_mem, expand_filepath, php_file_le_pstream, php_file_le_stream, zend_register_internal_class_with_flags, zend_release_fcall_info_cache};
+use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_copy_to_mem, expand_filepath, php_file_le_pstream, php_file_le_stream, zend_release_fcall_info_cache};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_hash_destroy, zend_parse_parameters, zend_spprintf, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, php_info_print_table_row, zend_hash_destroy, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -67,20 +81,6 @@ use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_vspprintf(
-        pbuf: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
-    ) -> size_t;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;

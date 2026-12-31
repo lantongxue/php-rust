@@ -11,6 +11,18 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::object_properties_load;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_execute_API::zend_call_known_instance_method_with_2_params;
+use php_zend_core::zend_API::zend_class_implements;
+use php_zend_core::zend::zend_illegal_container_offset;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_execute::zend_use_resource_as_offset;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_interfaces::zend_create_internal_iterator_zval;
 use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
@@ -24,10 +36,10 @@ use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_objects::zend_objects_clone_members;
 use php_zend_core::zend_iterators::zend_iterator_init;
-use php_zend_helpers::core_api3::{_safe_femalloc, _safe_ferealloc, object_properties_load, rc_dtor_func, zend_call_known_instance_method_with_2_params, zend_illegal_container_offset, zend_use_resource_as_offset};
-use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
+use php_zend_helpers::core_api3::{_safe_femalloc, _safe_ferealloc, rc_dtor_func};
+
 use php_c2rust_json::ext_json::php_json_serializable_ce;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, object_init_ex, object_properties_init, zend_argument_value_error, zend_class_implements, zend_hash_add, zend_hash_add_new, zend_hash_index_update, zend_hash_next_index_insert, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, zend_hash_add, zend_hash_add_new, zend_hash_index_update, zend_hash_next_index_insert, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;

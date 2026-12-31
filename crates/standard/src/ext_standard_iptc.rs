@@ -1,9 +1,13 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::add_next_index_stringl;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_argument_value_error, zend_hash_str_find, zend_hash_str_update, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, php_error_docref, zend_hash_str_find, zend_hash_str_update};
 use php_zend_helpers::sys::{fclose, fgetc, fileno, fopen, fstat, getc};
 use php_zend_helpers::sys::{memset, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;

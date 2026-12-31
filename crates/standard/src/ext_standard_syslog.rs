@@ -2,9 +2,12 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_alloc::zend_strndup;
 use php_c2rust_main::main_php_syslog::php_syslog_str;
-use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+
 use php_zend_helpers::sys::{free};
 use php_c2rust_main::main_php_syslog::php_openlog;
 use php_c2rust_main::main_php_syslog::php_closelog;

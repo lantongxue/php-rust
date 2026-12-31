@@ -275,12 +275,18 @@ pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_register_module_ex;
+use php_zend_core::zend::zend_spprintf;
+use php_zend_core::zend_API::zend_startup_module_ex;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_core::zend_ini::zend_ini_string_ex;
 use php_zend_core::zend_alloc::_estrdup;
-use php_zend_helpers::core_api3::{zend_register_module_ex, zend_startup_module_ex};
+
 
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_error, zend_spprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{dlclose, dlerror, dlopen, dlsym};
 use php_zend_helpers::sys::{strchr, strcmp, strlen};
