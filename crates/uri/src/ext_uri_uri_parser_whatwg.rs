@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_lexbor::ext_lexbor_unicode_idna::lxb_unicode_idna_clean;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_hash::zend_empty_array;
@@ -136,7 +137,6 @@ extern "C" {
         idna: *mut lxb_unicode_idna_t,
         self_destroy: bool,
     ) -> *mut lxb_unicode_idna_t;
-    fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
     fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;

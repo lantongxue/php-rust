@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_clean_argument_stack;
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
 use php_zend_helpers::sys::{xmlFree, xmlMalloc};
 use php_zend_core::zend_alloc::_efree;
@@ -109,10 +110,6 @@ extern "C" {
         name_validation: php_dom_xpath_callback_name_validation,
         register_func: php_dom_xpath_callbacks_register_func_ctx,
     ) -> zend_result;
-    fn php_dom_xpath_callbacks_clean_argument_stack(
-        ctxt: xmlXPathParserContextPtr,
-        num_args: uint32_t,
-    );
     fn php_dom_xpath_callbacks_call_php_ns(
         xpath_callbacks: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathParserContextPtr,
