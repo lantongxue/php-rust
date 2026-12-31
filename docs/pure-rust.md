@@ -6829,3 +6829,37 @@ standard offset 2880。php-test
   下一轮锚点整簇名义化（mysqlnd/lexbor）、其它全局定义
   下移、dl 集成；standard offset 240 起。可并行分片：锚点
   按 crate、dl 登记表；应用验证推送单线。php-test 不刷新。
+
+- 第 183 轮（2026-12-31）：sys 全局 canonical 与声明转换续。
+  b1 zend-helpers sys 新增 environ/stdin/stdout/stderr/
+  xmlFree/xmlMalloc canonical 声明，TU 声明改 use 净 67
+  文件（opcache jit_ir 五文件 FILE 锚点型不匹配恢复），
+  offset280 双边同 39 过/1 跳。b2 zend-core 全局声明二遍
+  转换候选 46 处逐波恢复锚点文件（zend-core 自引用
+  E0433、opcache jit、spl/xdebug、intl ZendStringV2、phar、
+  reflection、phpdbg）净 sapi_module 1 处，offset320 双边
+  同 39 过/1 跳；conv_static 多行数组型声明 [u8;\n616]
+  部分删除损坏 jit_helpers，手修后恢复该文件。b3 扩展
+  全局声明同 crate 转换（fpm/basic/xdebug/apcu/mysqlnd/
+  phpdbg）逐波恢复 standard/fpm/phpdbg/mysqlnd 锚点净
+  apcu 2 + xdebug 3 文件，offset360 双边同 40 过。b4 剥
+  无引用 static no_mangle 2 处（apc_user_cache/
+  xdebug_global_mode），offset400 双边同 39 过/1 跳。b5
+  lexbor 内存函数声明改 lexbor-helpers decl use 净 12
+  文件（定义文件 ext_lexbor_memory 误伤恢复、parser 内层
+  属性位置手修），offset440 双边同 40 过。各批 Rust 独有
+  失败 0，php -m 79 行差仅 oracle 缺 PECL，zend-type-core
+  测试 239。度量拆分（git grep 口径）：unsafe 本身 27,403
+  持平（声明转换/剥导出不消 unsafe 定义，不冒充消除），
+  extern "C" 5,072 持平，no_mangle 3,106→3,104，static
+  mut 2,691→2,616（extern static 声明文本删除），*mut
+  248,443→248,353，transmute 3,386、transmute_const
+  2,404、export_name 83 持平，forbid 15+64、crate 98。VPS
+  剩 8.3G/target 5.7G。尚未真正纯 Rust。登记：mysqlnd
+  十型 ×21 副本名义别名环经小片段实测 E0391 确认（泛型
+  名义型互指别名环），须 layout 内具体名义簇（字段指向
+  具体名义型）才能整簇收敛；dl 217 登记不变（静态 199/
+  不做 6/评估 12）；下一轮具体名义簇设计（mysqlnd/
+  lexbor）、dl 集成；standard offset 480 起。可并行分片：
+  锚点按 crate、dl 登记表；应用验证推送单线。php-test
+  不刷新。
