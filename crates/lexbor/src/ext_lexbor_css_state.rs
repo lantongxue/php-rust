@@ -970,46 +970,8 @@ unsafe fn lxb_css_state_at_rule_begin(
     *out_rule = at as *mut ::core::ffi::c_void;
     return (*entry).cbs as *const lxb_css_syntax_cb_at_rule_t;
 }
-unsafe fn lxb_css_state_at_rule_prelude(
-    mut parser: *mut lxb_css_parser_t,
-    mut token: *const lxb_css_syntax_token_t,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> bool {
-    let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
-    (*at).prelude_begin = (*token).offset as size_t;
-    while php_zend_type_core::ptr_is_present(token.is_null())
-        && (*token).type_0 as ::core::ffi::c_uint
-            != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        lxb_css_syntax_parser_consume(parser);
-        token = lxb_css_syntax_parser_token(parser);
-    }
-    return lxb_css_parser_success(parser);
-}
-unsafe fn lxb_css_state_at_rule_prelude_end(
-    mut parser: *mut lxb_css_parser_t,
-    mut token: *const lxb_css_syntax_token_t,
-    mut ctx: *mut ::core::ffi::c_void,
-    mut failed: bool,
-) -> lxb_status_t {
-    let mut status: lxb_status_t = 0;
-    let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
-    let mut custom: *mut lxb_css_at_rule__custom_t = ::core::ptr::null_mut::<
-        lxb_css_at_rule__custom_t,
-    >();
-    (*at).prelude_end = (*token).offset as size_t;
-    custom = (*at).u.custom;
-    status = lxb_css_make_data(
-        parser,
-        &raw mut (*custom).prelude,
-        (*at).prelude_begin,
-        (*at).prelude_end,
-    );
-    if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        return lxb_css_parser_memory_fail_status(parser);
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
+
 #[no_mangle]
 pub unsafe fn lxb_css_state_at_rule_block_begin(
     mut parser: *mut lxb_css_parser_t,
@@ -1042,19 +1004,7 @@ unsafe fn lxb_css_state_at_rule_prelude_failed(
     }
     return lxb_css_parser_success(parser);
 }
-unsafe fn lxb_css_state_at_rule_end(
-    mut parser: *mut lxb_css_parser_t,
-    mut token: *const lxb_css_syntax_token_t,
-    mut ctx: *mut ::core::ffi::c_void,
-    mut failed: bool,
-) -> lxb_status_t {
-    let mut at: *mut lxb_css_rule_at_t = ctx as *mut lxb_css_rule_at_t;
-    let mut block: *mut lxb_css_rule_list_t = lxb_css_syntax_returned(parser)
-        as *mut lxb_css_rule_list_t;
-    (*(*at).u.custom).block = block;
-    lxb_css_syntax_set_return(parser, at as *mut ::core::ffi::c_void);
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 unsafe fn lxb_css_state_qualified_rule_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

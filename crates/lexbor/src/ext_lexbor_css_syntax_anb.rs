@@ -284,28 +284,7 @@ unsafe fn lxb_css_parser_buffer_set(
 }
 
 
-unsafe fn lxb_css_syntax_anb_state(
-    mut parser: *mut lxb_css_parser_t,
-    mut token: *const lxb_css_syntax_token_t,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> bool {
-    (*parser).status = lxb_css_syntax_anb_handler(
-        parser,
-        token,
-        ctx as *mut lxb_css_syntax_anb_t,
-    );
-    token = lxb_css_syntax_parser_token(parser);
-    if php_zend_type_core::ptr_is_absent(token.is_null()) {
-        return lxb_css_parser_memory_fail(parser);
-    }
-    if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
-        || (*token).type_0 as ::core::ffi::c_uint
-            != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        lxb_css_syntax_anb_fail(parser, token);
-    }
-    return lxb_css_parser_success(parser);
-}
+
 fn lxb_css_syntax_anb_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

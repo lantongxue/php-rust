@@ -953,26 +953,7 @@ unsafe fn mysqlnd_plugin__get_plugin_pfc_data(
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
 }
-unsafe fn mysqlnd_plugin__get_plugin_vio_data(
-    mut vio: *const MYSQLND_VIO,
-    plugin_id: ::core::ffi::c_uint,
-) -> *mut *mut ::core::ffi::c_void {
-    DBG_ENTER(b"_mysqlnd_plugin__get_plugin_vio_data\0" as *const u8 as *const ::core::ffi::c_char);
-    DBG_INF_FMT(
-        b"plugin_id=%u\0" as *const u8 as *const ::core::ffi::c_char,
-        plugin_id,
-    );
-    if php_zend_type_core::ptr_is_absent(vio.is_null()) || plugin_id >= mysqlnd_plugin_count() {
-        return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
-    }
-    return (vio as *mut ::core::ffi::c_char)
-        .offset(::core::mem::size_of::<MYSQLND_VIO>() as usize as isize)
-        .offset(
-            (plugin_id as usize)
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                as isize,
-        ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
-}
+
 
 fn _mysqlnd_object_factory_get_methods() -> *mut st_mysqlnd_object_factory_methods
 {
