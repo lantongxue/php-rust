@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use crate::ext_dba_dba_cdb::dba_delete_cdb;
 use crate::ext_dba_dba_cdb::dba_exists_cdb;
 use crate::ext_dba_dba_cdb::dba_fetch_cdb;
@@ -147,7 +148,7 @@ use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_list::zend_register_persistent_resource_ex;
 
-use php_zend_helpers::core_api2::{zend_objects_not_comparable};
+
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_hash_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex};
 

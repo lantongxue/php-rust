@@ -6,7 +6,8 @@
     unused_assignments,
     unused_mut
 )]
-use php_lexbor_helpers::decl::{lexbor_hash_insert, lexbor_hash_search, lexbor_mraw_alloc, lexbor_mraw_calloc, lexbor_mraw_free, lexbor_shs_entry_get_lower_static, lexbor_shs_entry_get_static, lexbor_str_data_ncmp, lexbor_str_init, lexbor_str_realloc, lxb_dom_node_interface_copy, lxb_dom_node_interface_destroy, lxb_ns_prefix_append};
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp;
+use php_lexbor_helpers::decl::{lexbor_hash_insert, lexbor_hash_search, lexbor_mraw_alloc, lexbor_mraw_calloc, lexbor_mraw_free, lexbor_shs_entry_get_lower_static, lexbor_shs_entry_get_static, lexbor_str_init, lexbor_str_realloc, lxb_dom_node_interface_copy, lxb_dom_node_interface_destroy, lxb_ns_prefix_append};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_copy;
 use php_zend_helpers::sys::{memchr, memcpy};
 use crate::ext_lexbor_ns::lxb_ns_append;

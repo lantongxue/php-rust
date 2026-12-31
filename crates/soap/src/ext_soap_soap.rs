@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use crate::ext_soap_php_encoding::to_xml_user;
 use crate::ext_soap_php_encoding::to_zval_user;
 // Opaque forward declarations (c2rust emitted these as extern types,
@@ -145,7 +146,7 @@ use php_zend_core::zend_hash::zend_hash_find_ptr_lc;
 use php_zend_core::zend_hash::zend_hash_str_find_ptr_lc;
 use php_zend_core::zend_list::zend_fetch_resource_ex;
 use php_zend_helpers::decl4::{sapi_add_header_ex};
-use php_zend_helpers::core_api2::{zend_objects_not_comparable};
+
 use php_c2rust_session::ext_session_session::php_set_session_var;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_hash_find, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_update, zend_object_std_init};
 use php_zend_helpers::alloc::{_estrdup, _safe_emalloc};

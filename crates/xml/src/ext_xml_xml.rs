@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -69,7 +70,7 @@ use php_zend_core::zend_hash::zend_hash_find_ptr_lc;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_helpers::decl2::{xmlDictSetLimit};
-use php_zend_helpers::core_api2::{zend_objects_not_comparable};
+
 use php_c2rust_standard::ext_standard_html::php_next_utf8_char;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_hash_find, zend_hash_next_index_insert, zend_hash_update};
 

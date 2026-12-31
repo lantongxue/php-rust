@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_helpers::sys::{stderr};
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -90,7 +91,7 @@ use php_zend_core::zend_list::zend_fetch_resource2_ex;
 use php_zend_core::zend_llist::zend_llist_add_element;
 use php_zend_core::zend_llist::zend_llist_clean;
 use php_zend_core::zend_llist::zend_llist_init;
-use php_zend_helpers::core_api2::{php_output_write, zend_objects_not_comparable};
+use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_argument_type_error};
 

@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
@@ -101,7 +102,7 @@ use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_list_close;
 use php_zend_core::zend_list::zend_register_persistent_resource;
 use php_zend_core::zend_extensions::zend_internal_run_time_cache_reserved_size;
-use php_zend_helpers::core_api2::{zend_objects_not_comparable};
+
 use php_c2rust_main::main_php_ini::cfg_get_string;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, zend_argument_type_error, zend_hash_index_find};
 

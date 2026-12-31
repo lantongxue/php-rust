@@ -1,3 +1,5 @@
+use php_zend_core::zend_ini::display_link_numbers;
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -116,7 +118,7 @@ use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_core::zend_iterators::zend_iterator_dtor;
 use php_zend_core::zend_strtod::zend_strtod;
 use php_zend_helpers::decl5::{lo_close, lo_creat, lo_create, lo_export, lo_import, lo_import_with_oid, lo_lseek, lo_lseek64, lo_open, lo_read, lo_tell, lo_truncate, lo_unlink, lo_write};
-use php_zend_helpers::core_api2::{php_output_write, zend_objects_not_comparable};
+use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_error_noreturn, zend_hash_find, zend_hash_next_index_insert, zend_hash_update};
 use php_zend_helpers::alloc::{_safe_emalloc};
@@ -155,7 +157,7 @@ extern "C" {
         _: uint32_t,
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
-    fn display_link_numbers(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
+
     #[link_name = "pcre2_match_8"]
     fn php_pcre2_match(
         _: *const pcre2_code_8,
@@ -34216,7 +34218,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(display_link_numbers as *const ())
+                display_link_numbers
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
@@ -34236,7 +34238,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(display_link_numbers as *const ())
+                display_link_numbers
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)

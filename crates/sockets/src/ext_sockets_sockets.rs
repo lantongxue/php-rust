@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::php_file_le_pstream;
@@ -69,7 +70,7 @@ use php_zend_core::zend_hash::zend_hash_real_init_packed;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_fetch_resource2_ex;
-use php_zend_helpers::core_api2::{zend_objects_not_comparable};
+
 use php_c2rust_main::main_network::php_set_sock_blocking;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_hash_add, zend_hash_index_update};
 

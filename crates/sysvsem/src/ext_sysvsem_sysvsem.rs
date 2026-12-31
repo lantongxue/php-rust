@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -260,7 +261,7 @@ use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_core::zend::zend_throw_error;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
-use php_zend_helpers::core_api2::{zend_objects_not_comparable};
+
 use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start};
 use php_zend_helpers::sys::{__errno_location};

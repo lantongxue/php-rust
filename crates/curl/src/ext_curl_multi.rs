@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_variables::zval_ptr_dtor;
@@ -28,7 +29,7 @@ use php_zend_core::zend_llist::zend_llist_del_element;
 use php_zend_core::zend_llist::zend_llist_get_first_ex;
 use php_zend_core::zend_llist::zend_llist_get_next_ex;
 use php_zend_core::zend_llist::zend_llist_init;
-use php_zend_helpers::core_api2::{zend_objects_not_comparable};
+
 use crate::ext_curl_interface::curl_ce;
 use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error};
 

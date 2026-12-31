@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use php_zend_core::zend_string::zend_one_char_string;
 use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -138,7 +139,7 @@ use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_fetch_resource2_ex;
 use php_zend_core::zend_iterators::zend_iterator_init;
-use php_zend_helpers::core_api2::{zend_objects_not_comparable};
+
 use php_c2rust_main::main_streams::_php_stream_printf;
 use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_hash_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update};
 use php_zend_helpers::alloc::{_safe_emalloc};

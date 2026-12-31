@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp_end;
 use php_zend_helpers::sys::{memchr, memcpy};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp_contain;
@@ -52,11 +53,7 @@ extern "C" {
         hash: *mut lexbor_hash_t,
         attr_id: lxb_dom_attr_id_t,
     ) -> *const lxb_dom_attr_data_t;
-    fn lexbor_str_data_ncmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
+
     fn lexbor_str_data_ncasecmp(
         first: *const lxb_char_t,
         sec: *const lxb_char_t,
