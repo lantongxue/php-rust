@@ -4,6 +4,8 @@
 extern "C" {
     fn fast_registration() -> bool;
 }
+use crate::zend::zend_alloc_ce_cache;
+use crate::zend_ast::zend_ast_destroy;
 use crate::zend_opcode::get_binary_op;
 use crate::zend_opcode::init_op_array;
 use crate::zend_opcode::zend_function_dtor;
@@ -187,7 +189,6 @@ extern "C" {
         ast: *mut zend_ast,
         suffix: *const ::core::ffi::c_char,
     ) -> *mut zend_string;
-    fn zend_ast_destroy(ast: *mut zend_ast);
     static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
@@ -219,7 +220,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_class_redeclaration_error(type_0: ::core::ffi::c_int, old_ce: *mut zend_class_entry);
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
-    fn zend_alloc_ce_cache(type_name: *mut zend_string);
     static zend_empty_array: HashTable;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,

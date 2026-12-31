@@ -1,6 +1,11 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_illegal_container_offset;
+use crate::zend_gc::gc_possible_root;
+use crate::zend_objects_API::zend_objects_store_del;
+use crate::zend_operators::zend_nan_coerced_to_type_warning;
+use crate::zend_variables::rc_dtor_func;
 use crate::zend_opcode::destroy_op_array;
 use crate::zend_closures::zend_closure_from_frame;
 use crate::zend_opcode::zend_destroy_static_vars;
@@ -195,11 +200,6 @@ extern "C" {
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
-    fn zend_illegal_container_offset(
-        container: *const zend_string,
-        offset: *const zval,
-        type_0: ::core::ffi::c_int,
-    );
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
@@ -257,7 +257,6 @@ extern "C" {
         arg_info: *mut zend_internal_arg_info,
     ) -> zend_result;
     fn zend_parse_arg_long_weak(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
-    fn zend_nan_coerced_to_type_warning(type_0: uint8_t);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
@@ -280,11 +279,9 @@ extern "C" {
         lcname: *mut zend_string,
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_objects_store_del(object: *mut zend_object);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     static mut zend_extensions: zend_llist;
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
@@ -296,7 +293,6 @@ extern "C" {
     ) -> *mut zend_class_entry;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut zend_observer_fcall_internal_function_extension: ::core::ffi::c_int;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     static zend_empty_array: HashTable;
 }
 pub type size_t = usize;
@@ -1990,8 +1986,7 @@ pub unsafe fn zend_vm_stack_init_ex(mut page_size: size_t) {
     executor_globals.vm_stack_top = (*executor_globals.vm_stack).top;
     executor_globals.vm_stack_end = (*executor_globals.vm_stack).end;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_vm_stack_destroy() {
+pub unsafe fn zend_vm_stack_destroy() {
     let mut stack: zend_vm_stack = executor_globals.vm_stack;
     while crate::zend_type_core::ptr_is_present(stack.is_null()) {
         let mut p: zend_vm_stack = (*stack).prev;

@@ -17,6 +17,7 @@ extern "C" {
     fn scdf_remove_unreachable_blocks(scdf: *mut scdf_ctx) -> uint32_t;
     fn scdf_solve(scdf: *mut scdf_ctx, name: *const ::core::ffi::c_char);
 }
+use crate::zend_exceptions::zend_clear_exception;
 use crate::zend_operators::decrement_function;
 use crate::zend_operators::increment_function;
 use crate::zend_operators::zend_compare;
@@ -96,7 +97,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_clear_exception();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

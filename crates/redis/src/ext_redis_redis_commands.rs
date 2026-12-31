@@ -33119,8 +33119,7 @@ pub unsafe extern "C" fn redis_gcra_cmd(
     }
     return cmd;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_getoption_handler(
+pub unsafe fn redis_getoption_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
@@ -33317,8 +33316,7 @@ pub unsafe extern "C" fn redis_getoption_handler(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_setoption_handler(
+pub unsafe fn redis_setoption_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
@@ -33626,8 +33624,7 @@ pub unsafe extern "C" fn redis_setoption_handler(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_prefix_handler(
+pub unsafe fn redis_prefix_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
@@ -33714,8 +33711,7 @@ pub unsafe extern "C" fn redis_prefix_handler(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_serialize_handler(
+pub unsafe fn redis_serialize_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
@@ -33803,8 +33799,7 @@ pub unsafe extern "C" fn redis_serialize_handler(
         _efree(val as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_unserialize_handler(
+pub unsafe fn redis_unserialize_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
@@ -33955,8 +33950,7 @@ pub unsafe extern "C" fn redis_unserialize_handler(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_compress_handler(
+pub unsafe fn redis_compress_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
@@ -34054,8 +34048,7 @@ pub unsafe extern "C" fn redis_compress_handler(
         _efree(buf as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_uncompress_handler(
+pub unsafe fn redis_uncompress_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
@@ -34175,8 +34168,7 @@ pub unsafe extern "C" fn redis_uncompress_handler(
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     _efree(buf as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_pack_handler(
+pub unsafe fn redis_pack_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
@@ -34466,8 +34458,7 @@ unsafe fn redis_xxh3_digest(
     zend_string_release(algo as *mut zend_string);
     return hex;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_digest_handler(
+pub unsafe fn redis_digest_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
@@ -34553,8 +34544,7 @@ pub unsafe extern "C" fn redis_digest_handler(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_unpack_handler(
+pub unsafe fn redis_unpack_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,

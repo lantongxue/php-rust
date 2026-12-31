@@ -1,3 +1,5 @@
+use crate::ext_xdebug_lib_hash::xdebug_hash_apply_with_argument;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
 use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{strtol};
@@ -20,7 +22,6 @@ extern "C" {
         length: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_path_mapping_ctor(type_0: ::core::ffi::c_int) -> *mut xdebug_path_mapping;
     fn xdebug_path_mapping_copy(
         mapping: *mut xdebug_path_mapping,
@@ -41,12 +42,6 @@ extern "C" {
         num_key: ::core::ffi::c_ulong,
         p: *mut *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn xdebug_hash_apply_with_argument(
-        h: *mut xdebug_hash,
-        user: *mut ::core::ffi::c_void,
-        cb: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
-        argument: *mut ::core::ffi::c_void,
-    );
     fn xdebug_hash_add_or_update(
         h: *mut xdebug_hash,
         str_key: *const ::core::ffi::c_char,

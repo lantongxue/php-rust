@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_execute::zend_deprecated_function;
+use crate::zend_execute::zend_free_extra_named_params;
+use crate::zend_execute::zend_vm_stack_destroy;
+use crate::zend_variables::rc_dtor_func;
 use crate::zend_opcode::destroy_op_array;
 use crate::zend_opcode::destroy_zend_class;
 use crate::zend_opcode::zend_destroy_static_vars;
@@ -162,14 +166,10 @@ extern "C" {
     pub static mut compiler_globals: _zend_compiler_globals;
     pub static mut executor_globals: zend_executor_globals;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn zend_deprecated_function(fbc: *const zend_function);
-    fn zend_vm_stack_destroy();
     fn zend_vm_stack_extend(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_free_extra_named_params(extra_named_params: *mut zend_array);
     fn zend_handle_undef_args(call: *mut zend_execute_data) -> zend_result;
     static mut zend_extensions: zend_llist;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn setitimer(
         __which: __itimer_which_t,
         __new: *const itimerval,

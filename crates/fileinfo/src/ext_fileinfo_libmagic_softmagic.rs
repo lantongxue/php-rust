@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_fileinfo_libmagic_funcs::file_oomem;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_helpers::decl8::{buffer_fini, buffer_init};
 use crate::ext_fileinfo_libmagic_apprentice::file_magic_strength;
@@ -73,7 +74,6 @@ extern "C" {
         _: *mut magic_set,
         _: *mut file_pushbuf_t,
     ) -> *mut ::core::ffi::c_char;
-    fn file_oomem(_: *mut magic_set, _: size_t);
     fn file_mdump(_: *mut magic);
     fn file_magerror(_: *mut magic_set, _: *const ::core::ffi::c_char, ...);
     fn file_error(

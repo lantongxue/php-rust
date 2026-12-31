@@ -653,8 +653,7 @@ pub unsafe extern "C" fn redis_cmd_create(
     redis_cmd_cat_str(cmd, kw, kwlen);
     return cmd;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_reset(
+pub unsafe fn redis_cmd_reset(
     mut cmd: *mut RedisCmd,
     mut kw: *const ::core::ffi::c_char,
     mut kwlen: size_t,

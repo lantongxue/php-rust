@@ -11430,8 +11430,7 @@ pub unsafe extern "C" fn zend_get_default_from_internal_arg_info(
 use php_zend_helpers::zend_safe_address;
 
 #[inline(always)]
-#[no_mangle]
-pub unsafe extern "C" fn zend_arena_destroy(mut arena: *mut zend_arena) {
+pub unsafe fn zend_arena_destroy(mut arena: *mut zend_arena) {
     loop {
         let mut prev: *mut zend_arena = (*arena).prev;
         _efree(arena as *mut ::core::ffi::c_void);

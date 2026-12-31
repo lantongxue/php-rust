@@ -1091,8 +1091,7 @@ pub unsafe fn zend_throw_exception_internal(mut exception: *mut zend_object) {
     (*executor_globals.current_execute_data).opline =
         &raw mut executor_globals.exception_op as *mut zend_op;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_clear_exception() {
+pub unsafe fn zend_clear_exception() {
     let mut exception: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     if crate::zend_type_core::exception_clear_release_prev(crate::zend_type_core::ptr_is_present(executor_globals.prev_exception.is_null())) {
         zend_object_release(executor_globals.prev_exception);

@@ -1,3 +1,4 @@
+use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_next_index_double;
 use php_zend_core::zend_API::add_next_index_long;
@@ -83,10 +84,6 @@ extern "C" {
         type_0: ImagickOperationType,
         adjoin: zend_bool,
     ) -> php_imagick_rw_result_t;
-    fn php_imagick_throw_exception(
-        type_0: php_imagick_class_type_t,
-        description: *const ::core::ffi::c_char,
-    );
     fn php_imagick_read_file(
         intern: *mut php_imagick_object,
         file: *mut php_imagick_file_t,

@@ -2340,8 +2340,7 @@ unsafe fn cluster_map_slots(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn cluster_free_node(mut node: *mut redisClusterNode) {
+pub unsafe fn cluster_free_node(mut node: *mut redisClusterNode) {
     if php_zend_type_core::ptr_is_present((*node).slaves.is_null()) {
         zend_hash_destroy((*node).slaves);
         _efree((*node).slaves as *mut ::core::ffi::c_void);
@@ -5371,8 +5370,7 @@ pub unsafe fn cluster_sub_resp(
     zval_ptr_dtor_nogc(&raw mut z_tab);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn cluster_unsub_resp(
+pub unsafe fn cluster_unsub_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7013,8 +7011,7 @@ pub unsafe fn cluster_zval_mbulk_resp(
     }
     return z_ret;
 }
-#[no_mangle]
-pub unsafe extern "C" fn cluster_multi_mbulk_resp(
+pub unsafe fn cluster_multi_mbulk_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,

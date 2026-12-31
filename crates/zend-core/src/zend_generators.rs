@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_execute::zend_clean_and_cache_symbol_table;
+use crate::zend_execute::zend_free_extra_named_params;
 use crate::zend_exceptions::zend_exception_set_previous;
 use crate::zend_exceptions::zend_throw_exception;
 use crate::zend_exceptions::zend_throw_exception_internal;
@@ -69,8 +71,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    fn zend_free_extra_named_params(extra_named_params: *mut zend_array);
-    fn zend_clean_and_cache_symbol_table(symbol_table: *mut zend_array);
     fn zend_free_compiled_variables(execute_data: *mut zend_execute_data);
     static mut zend_ce_iterator: *mut zend_class_entry;
     static mut zend_ce_throwable: *mut zend_class_entry;

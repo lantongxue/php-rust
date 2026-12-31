@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_soap_php_xml::parse_namespace;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend::zend_error;
@@ -69,11 +70,6 @@ extern "C" {
         parent: xmlNodePtr,
     ) -> xmlNodePtr;
     fn schema_pass2(ctx: *mut sdlCtx);
-    fn parse_namespace(
-        inval: *const xmlChar,
-        value: *mut *const ::core::ffi::c_char,
-        namespace: *mut *mut ::core::ffi::c_char,
-    );
     fn node_is_equal_ex(
         node: xmlNodePtr,
         name: *const ::core::ffi::c_char,

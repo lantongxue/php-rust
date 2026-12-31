@@ -777,8 +777,7 @@ pub unsafe fn get_node_with_attribute_recursive_ex(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn parse_namespace(
+pub unsafe fn parse_namespace(
     mut inval: *const xmlChar,
     mut value: *mut *const ::core::ffi::c_char,
     mut namespace: *mut *mut ::core::ffi::c_char,

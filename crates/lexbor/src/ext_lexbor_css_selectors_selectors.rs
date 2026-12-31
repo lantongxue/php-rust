@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_list_selectors_remove;
 use crate::ext_lexbor_css_css::lxb_css_memory_create;
 use crate::ext_lexbor_css_css::lxb_css_memory_init;
 use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
@@ -65,10 +66,6 @@ extern "C" {
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
-    fn lxb_css_selector_list_selectors_remove(
-        selectors: *mut lxb_css_selectors_t,
-        list: *mut lxb_css_selector_list_t,
-    );
     fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
     fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
 }

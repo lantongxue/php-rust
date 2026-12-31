@@ -1,3 +1,5 @@
+use crate::zend_alloc::zend_handle_delayed_oom;
+use crate::zend_compile::shutdown_compiler;
 use crate::zend_opcode::destroy_op_array;
 use crate::zend_opcode::destroy_zend_class;
 use crate::zend_opcode::zend_destroy_static_vars;
@@ -172,7 +174,6 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __buflen: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn shutdown_compiler();
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_get_compiled_filename() -> *mut zend_string;
@@ -188,7 +189,6 @@ extern "C" {
     static mut module_registry: HashTable;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_handle_delayed_oom();
     static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
     fn gc_enable(enable: bool) -> bool;
     fn gc_enabled() -> bool;

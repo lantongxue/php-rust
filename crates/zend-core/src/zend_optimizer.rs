@@ -5,10 +5,8 @@ extern "C" {
     fn zend_binary_op_produces_error(opcode: uint32_t, op1: *const zval, op2: *const zval) -> bool;
     fn zend_unary_op_produces_error(opcode: uint32_t, op: *const zval) -> bool;
     fn zend_try_ct_eval_cast(result: *mut zval, type_0: uint32_t, op1: *mut zval) -> bool;
-    fn zend_arena_destroy(arena: *mut zend_arena);
 }
-extern "C" {
-}
+
 extern "C" {
     fn zend_analyze_call_graph(
         arena: *mut *mut zend_arena,
@@ -26,6 +24,7 @@ extern "C" {
         op_array: *const zend_op_array,
     ) -> *mut *mut zend_call_info;
 }
+use crate::zend_API::zend_arena_destroy;
 use crate::zend_opcode::get_binary_op;
 use crate::zend_opcode::get_unary_op;
 use crate::zend_opcode::zend_recalc_live_ranges;

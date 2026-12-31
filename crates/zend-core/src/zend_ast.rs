@@ -3362,8 +3362,7 @@ pub unsafe fn zend_ast_copy(mut ast: *mut zend_ast) -> *mut zend_ast_ref {
     (*ref_0).gc.u.type_info = GC_CONSTANT_AST as uint32_t;
     return ref_0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ast_destroy(mut ast: *mut zend_ast) {
+pub unsafe fn zend_ast_destroy(mut ast: *mut zend_ast) {
     loop {
         if crate::zend_type_core::ptr_is_absent(ast.is_null()) {
             return;
