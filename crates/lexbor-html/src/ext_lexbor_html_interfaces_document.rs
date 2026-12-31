@@ -505,12 +505,7 @@ unsafe fn lxb_html_document_mraw(
 ) -> *mut lexbor_mraw_t {
     return (*(document as *mut lxb_dom_document_t)).mraw;
 }
-#[inline]
-unsafe fn lxb_html_document_mraw_text(
-    mut document: *mut lxb_html_document_t,
-) -> *mut lexbor_mraw_t {
-    return (*(document as *mut lxb_dom_document_t)).text;
-}
+
 #[inline]
 fn lxb_html_document_opt_set(document: &mut lxb_html_document_t, mut opt: lxb_html_document_opt_t) {
     document.opt = opt;
@@ -519,43 +514,10 @@ fn lxb_html_document_opt_set(document: &mut lxb_html_document_t, mut opt: lxb_ht
 fn lxb_html_document_opt(document: &lxb_html_document_t) -> lxb_html_document_opt_t {
     return document.opt;
 }
-#[inline]
-unsafe fn lxb_html_document_create_struct(
-    mut document: *mut lxb_html_document_t,
-    mut struct_size: size_t,
-) -> *mut ::core::ffi::c_void {
-    return lexbor_mraw_calloc(
-        (*(document as *mut lxb_dom_document_t)).mraw,
-        struct_size,
-    );
-}
-#[inline]
-unsafe fn lxb_html_document_destroy_struct(
-    mut document: *mut lxb_html_document_t,
-    mut data: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    return lexbor_mraw_free((*(document as *mut lxb_dom_document_t)).mraw, data);
-}
-#[inline]
-unsafe fn lxb_html_document_create_element(
-    mut document: *mut lxb_html_document_t,
-    mut local_name: *const lxb_char_t,
-    mut lname_len: size_t,
-    mut reserved_for_opt: *mut ::core::ffi::c_void,
-) -> *mut lxb_html_element_t {
-    return lxb_dom_document_create_element(
-        &raw mut (*document).dom_document,
-        local_name,
-        lname_len,
-        reserved_for_opt,
-    ) as *mut lxb_html_element_t;
-}
-#[inline]
-unsafe fn lxb_html_document_destroy_element(
-    mut element: *mut lxb_dom_element_t,
-) -> *mut lxb_dom_element_t {
-    return lxb_dom_document_destroy_element(element);
-}
+
+
+
+
 #[inline]
 fn lxb_html_tokenizer_keep_duplicate_set(
     tkz: &mut lxb_html_tokenizer_t,
@@ -812,19 +774,7 @@ unsafe fn lxb_html_document_parser_prepare(
 
 
 
-unsafe fn lxb_html_document_title_walker(
-    mut node: *mut lxb_dom_node_t,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lexbor_action_t {
-    if (*node).local_name == LXB_TAG_TITLE as ::core::ffi::c_int as uintptr_t
-        && (*node).ns == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t
-    {
-        let ref mut fresh0 = *(ctx as *mut *mut ::core::ffi::c_void);
-        *fresh0 = node as *mut ::core::ffi::c_void;
-        return LEXBOR_ACTION_STOP;
-    }
-    return LEXBOR_ACTION_OK;
-}
+
 
 
 

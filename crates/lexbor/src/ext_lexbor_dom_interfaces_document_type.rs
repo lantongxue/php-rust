@@ -415,33 +415,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_interface_destroy(
     return ::core::ptr::null_mut::<lxb_dom_document_type_t>();
 }
 
-pub unsafe fn lxb_dom_document_type_valid_name(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> bool {
-    let mut c: lxb_char_t = 0;
-    let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(length) {
-        return false_0 != 0;
-    }
-    end = name.offset(length as isize);
-    while name < end {
-        let fresh0 = name;
-        name = name.offset(1);
-        c = *fresh0;
-        if c as ::core::ffi::c_int == 0x9 as ::core::ffi::c_int
-            || c as ::core::ffi::c_int == 0xa as ::core::ffi::c_int
-            || c as ::core::ffi::c_int == 0xc as ::core::ffi::c_int
-            || c as ::core::ffi::c_int == 0xd as ::core::ffi::c_int
-            || c as ::core::ffi::c_int == 0x20 as ::core::ffi::c_int
-            || php_zend_type_core::value_is_zero(c as ::core::ffi::c_int)
-            || c as ::core::ffi::c_int == 0x3e as ::core::ffi::c_int
-        {
-            return false_0 != 0;
-        }
-    }
-    return true_0 != 0;
-}
+
 
 
 

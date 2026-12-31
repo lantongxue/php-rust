@@ -314,17 +314,7 @@ unsafe fn lxb_css_parser_set_ok(mut parser: *mut lxb_css_parser_t) {
     (*(*parser).rules).failed = false_0 != 0;
     (*parser).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[inline]
-unsafe fn lxb_css_parser_buffer(
-    mut parser: *mut lxb_css_parser_t,
-    mut length: *mut size_t,
-) -> *const lxb_char_t {
-    if php_zend_type_core::ptr_is_present(length.is_null()) {
-        *length = (*(*parser).tkz).in_end.offset_from((*(*parser).tkz).in_begin)
-            as ::core::ffi::c_long as size_t;
-    }
-    return (*(*parser).tkz).in_begin;
-}
+
 #[inline]
 unsafe fn lxb_css_parser_buffer_set(
     mut parser: *mut lxb_css_parser_t,
@@ -393,15 +383,7 @@ fn lxb_css_parser_states_clean(parser: &mut lxb_css_parser_t) {
 fn lxb_css_parser_states_current(parser: &lxb_css_parser_t) -> *mut lxb_css_parser_state_t {
     return parser.states;
 }
-#[inline]
-unsafe fn lxb_css_parser_states_set(
-    mut states: *mut lxb_css_parser_state_t,
-    mut state: lxb_css_parser_state_f,
-    mut context: *mut ::core::ffi::c_void,
-) {
-    (*states).state = state;
-    (*states).context = context;
-}
+
 #[inline]
 fn lxb_css_parser_states_up(parser: &mut lxb_css_parser_t) {
     (*parser).states = (*parser).states.wrapping_offset(1);

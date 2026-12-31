@@ -204,14 +204,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp6MmA(
     );
 }
 
-pub unsafe fn uriSetHostIp6MmA(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-    mut memory: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    return uriInternalSetHostMmA(uri, URI_HOST_TYPE_IP6, first, afterLast, memory);
-}
+
 
 pub const URI_MAX_IP6_LEN_0: ::core::ffi::c_int = 8 as ::core::ffi::c_int
     * 4 as ::core::ffi::c_int + 7 as ::core::ffi::c_int * 1 as ::core::ffi::c_int;
@@ -339,14 +332,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp6MmW(
     );
 }
 
-pub unsafe fn uriSetHostIp6MmW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-    mut memory: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    return uriInternalSetHostMmW(uri, URI_HOST_TYPE_IP6, first, afterLast, memory);
-}
+
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

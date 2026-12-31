@@ -30,14 +30,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const SIZE_MAX: size_t = size_t::MAX;
-#[inline]
-unsafe fn lexbor_array_obj_erase(mut array: *mut lexbor_array_obj_t) {
-    memset(
-        array as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<lexbor_array_obj_t>() as size_t,
-    );
-}
+
 use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_malloc, lexbor_realloc};
 use php_lexbor_helpers::lexbor_array_obj_get;
 use php_zend_helpers::sys::{memmove, memset};

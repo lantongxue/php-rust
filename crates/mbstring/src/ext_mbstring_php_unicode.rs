@@ -441,26 +441,7 @@ pub fn php_unicode_is_prop1(
 ) -> bool {
     return prop_lookup(code, prop as ::core::ffi::c_ulong);
 }
-pub unsafe extern "C" fn php_unicode_is_prop(
-    mut code: ::core::ffi::c_ulong,
-    mut args: ...
-) -> bool {
-    let mut result: bool = php_zend_type_core::value_is_nonzero(false_0);
-    let mut va: ::core::ffi::VaList<'_>;
-    va = args.clone();
-    loop {
-        let mut prop: ::core::ffi::c_int = va.next_arg::<::core::ffi::c_int>();
-        if prop < 0 as ::core::ffi::c_int {
-            break;
-        }
-        if !prop_lookup(code, prop as ::core::ffi::c_ulong) {
-            continue;
-        }
-        result = php_zend_type_core::value_is_nonzero(true_0);
-        break;
-    }
-    return result;
-}
+
 #[inline]
 fn mph_hash(
     mut d: ::core::ffi::c_uint,

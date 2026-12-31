@@ -621,76 +621,8 @@ unsafe fn uriMakeOwnerEngineA(
     return URI_TRUE;
 }
 
-pub unsafe fn uriNormalizeSyntaxMaskRequiredExA(
-    mut uri: *const UriUriA,
-    mut outMask: *mut ::core::ffi::c_uint,
-) -> ::core::ffi::c_int {
-    let memory: *mut UriMemoryManager = ::core::ptr::null_mut::<UriMemoryManager>();
-    let mut writeableClone: UriUriA = UriUriStructA {
-        scheme: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        userInfo: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        hostText: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        hostData: UriHostDataStructA {
-            ip4: ::core::ptr::null_mut::<UriIp4>(),
-            ip6: ::core::ptr::null_mut::<UriIp6>(),
-            ipFuture: UriTextRangeStructA {
-                first: ::core::ptr::null::<::core::ffi::c_char>(),
-                afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-            },
-        },
-        portText: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        pathHead: ::core::ptr::null_mut::<UriPathSegmentA>(),
-        pathTail: ::core::ptr::null_mut::<UriPathSegmentA>(),
-        query: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        fragment: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        absolutePath: 0,
-        owner: 0,
-        reserved: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    };
-    if php_zend_type_core::ptr_is_absent(uri.is_null()) || php_zend_type_core::ptr_is_absent(outMask.is_null()) {
-        return URI_ERROR_NULL;
-    }
-    memcpy(
-        &raw mut writeableClone as *mut ::core::ffi::c_void,
-        uri as *const ::core::ffi::c_void,
-        (1 as size_t).wrapping_mul(::core::mem::size_of::<UriUriA>() as size_t),
-    );
-    uriNormalizeSyntaxEngineA(
-        &raw mut writeableClone,
-        0 as ::core::ffi::c_uint,
-        outMask,
-        memory,
-    );
-    return URI_SUCCESS;
-}
-pub unsafe fn uriNormalizeSyntaxExA(
-    mut uri: *mut UriUriA,
-    mut mask: ::core::ffi::c_uint,
-) -> ::core::ffi::c_int {
-    return uriNormalizeSyntaxExMmA(
-        uri,
-        mask,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
+
 #[no_mangle]
 pub unsafe extern "C" fn uriNormalizeSyntaxExMmA(
     mut uri: *mut UriUriA,
@@ -1626,93 +1558,9 @@ unsafe fn uriMakeOwnerEngineW(
     return URI_TRUE;
 }
 
-pub unsafe fn uriNormalizeSyntaxMaskRequiredExW(
-    mut uri: *const UriUriW,
-    mut outMask: *mut ::core::ffi::c_uint,
-) -> ::core::ffi::c_int {
-    let memory: *mut UriMemoryManager = ::core::ptr::null_mut::<UriMemoryManager>();
-    let mut writeableClone: UriUriW = UriUriStructW {
-        scheme: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        userInfo: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        hostText: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        hostData: UriHostDataStructW {
-            ip4: ::core::ptr::null_mut::<UriIp4>(),
-            ip6: ::core::ptr::null_mut::<UriIp6>(),
-            ipFuture: UriTextRangeStructW {
-                first: ::core::ptr::null::<wchar_t>(),
-                afterLast: ::core::ptr::null::<wchar_t>(),
-            },
-        },
-        portText: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        pathHead: ::core::ptr::null_mut::<UriPathSegmentW>(),
-        pathTail: ::core::ptr::null_mut::<UriPathSegmentW>(),
-        query: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        fragment: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        absolutePath: 0,
-        owner: 0,
-        reserved: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    };
-    if php_zend_type_core::ptr_is_absent(uri.is_null()) || php_zend_type_core::ptr_is_absent(outMask.is_null()) {
-        return URI_ERROR_NULL;
-    }
-    memcpy(
-        &raw mut writeableClone as *mut ::core::ffi::c_void,
-        uri as *const ::core::ffi::c_void,
-        (1 as size_t).wrapping_mul(::core::mem::size_of::<UriUriW>() as size_t),
-    );
-    uriNormalizeSyntaxEngineW(
-        &raw mut writeableClone,
-        0 as ::core::ffi::c_uint,
-        outMask,
-        memory,
-    );
-    return URI_SUCCESS;
-}
-pub unsafe fn uriNormalizeSyntaxExW(
-    mut uri: *mut UriUriW,
-    mut mask: ::core::ffi::c_uint,
-) -> ::core::ffi::c_int {
-    return uriNormalizeSyntaxExMmW(
-        uri,
-        mask,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
-pub unsafe fn uriNormalizeSyntaxExMmW(
-    mut uri: *mut UriUriW,
-    mut mask: ::core::ffi::c_uint,
-    mut memory: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
-    } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
-        return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
-    }
-    return uriNormalizeSyntaxEngineW(
-        uri,
-        mask,
-        ::core::ptr::null_mut::<::core::ffi::c_uint>(),
-        memory,
-    );
-}
+
+
+
 
 unsafe fn uriPastLeadingZerosW(
     mut first: *const wchar_t,

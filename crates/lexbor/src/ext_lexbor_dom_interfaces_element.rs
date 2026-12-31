@@ -506,32 +506,8 @@ use php_lexbor_helpers::lxb_dom_document_owner;
 
 use php_lexbor_helpers::lxb_dom_attr_value;
 
-#[inline]
-unsafe fn lxb_dom_element_id(
-    mut element: *mut lxb_dom_element_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    if php_zend_type_core::ptr_is_absent((*element).attr_id.is_null()) {
-        if php_zend_type_core::ptr_is_present(len.is_null()) {
-            *len = 0 as size_t;
-        }
-        return ::core::ptr::null::<lxb_char_t>();
-    }
-    return lxb_dom_attr_value((*element).attr_id, len);
-}
-#[inline]
-unsafe fn lxb_dom_element_class(
-    mut element: *mut lxb_dom_element_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    if php_zend_type_core::ptr_is_absent((*element).attr_class.is_null()) {
-        if php_zend_type_core::ptr_is_present(len.is_null()) {
-            *len = 0 as size_t;
-        }
-        return ::core::ptr::null::<lxb_char_t>();
-    }
-    return lxb_dom_attr_value((*element).attr_class, len);
-}
+
+
 #[inline]
 fn lxb_dom_element_is_custom(
     element: &mut lxb_dom_element_t,
@@ -837,37 +813,7 @@ pub unsafe fn lxb_dom_element_attr_remove(
     lxb_dom_attr_remove(attr);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_dom_element_attr_by_name(
-    mut element: *mut lxb_dom_element_t,
-    mut qualified_name: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_dom_attr_t {
-    let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
-        lxb_dom_attr_data_t,
-    >();
-    let mut attrs: *mut lexbor_hash_t = (*(*element).node.owner_document).attrs;
-    let mut attr: *mut lxb_dom_attr_t = (*element).first_attr;
-    if (*element).node.ns == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t
-        && (*(*element).node.owner_document).type_0 as ::core::ffi::c_uint
-            == LXB_DOM_DOCUMENT_DTYPE_HTML as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        data = lxb_dom_attr_data_by_local_name(attrs, qualified_name, length);
-    } else {
-        data = lxb_dom_attr_data_by_qualified_name(attrs, qualified_name, length);
-    }
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return ::core::ptr::null_mut::<lxb_dom_attr_t>();
-    }
-    while php_zend_type_core::ptr_is_present(attr.is_null()) {
-        if (*attr).node.local_name == (*data).attr_id
-            || (*attr).qualified_name == (*data).attr_id
-        {
-            return attr;
-        }
-        attr = (*attr).next;
-    }
-    return ::core::ptr::null_mut::<lxb_dom_attr_t>();
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_attr_by_local_name_data(
     mut element: *mut lxb_dom_element_t,

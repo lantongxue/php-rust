@@ -628,25 +628,7 @@ unsafe fn lxb_unicode_restore(
     (*uc).tmp_lenght = 0 as uint8_t;
     return data;
 }
-pub unsafe fn lxb_unicode_normalize(
-    mut uc: *mut lxb_unicode_normalizer_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-    mut is_last: bool,
-) -> lxb_status_t {
-    let mut cu: lxb_unicode_callback_u = lxb_unicode_callback_u { cb: cb };
-    return lxb_unicode_normalize_body(
-        uc,
-        data as *const ::core::ffi::c_void,
-        length,
-        &raw mut cu,
-        ctx,
-        is_last,
-        false_0 != 0,
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_normalize_cp(
     mut uc: *mut lxb_unicode_normalizer_t,
@@ -849,100 +831,7 @@ unsafe fn lxb_unicode_normalize_body(
 }
 
 
-pub unsafe fn lxb_unicode_quick_check(
-    mut uc: *mut lxb_unicode_normalizer_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-    mut is_last: bool,
-) -> bool {
-    let mut current_block: u64;
-    let mut cp: lxb_codepoint_t = 0;
-    let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut tp: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut entry: *const lxb_unicode_normalization_entry_t = ::core::ptr::null::<
-        lxb_unicode_normalization_entry_t,
-    >();
-    end = data.offset(length as isize);
-    if (*uc).tmp_lenght as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
-        data = lxb_unicode_restore(uc, data, end, &raw mut cp, is_last);
-        if php_zend_type_core::ptr_is_absent(data.is_null()) {
-            return LXB_STATUS_OK as ::core::ffi::c_int != 0;
-        }
-        current_block = 6734506085548038427;
-    } else {
-        current_block = 6873731126896040597;
-    }
-    loop {
-        match current_block {
-            6873731126896040597 => {
-                if !(data < end) {
-                    current_block = 4495394744059808450;
-                    break;
-                }
-                tp = data;
-                cp = lxb_encoding_decode_valid_utf_8_single(&raw mut data, end);
-                if cp
-                    == LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t
-                {
-                    if data >= end && !is_last {
-                        (*uc).tmp_lenght = end.offset_from(tp) as ::core::ffi::c_long
-                            as uint8_t;
-                        memcpy(
-                            &raw mut (*uc).tmp as *mut lxb_char_t
-                                as *mut ::core::ffi::c_void,
-                            tp as *const ::core::ffi::c_void,
-                            (*uc).tmp_lenght as size_t,
-                        );
-                        return LXB_STATUS_OK as ::core::ffi::c_int != 0;
-                    }
-                    cp = LXB_ENCODING_REPLACEMENT_CODEPOINT as ::core::ffi::c_int
-                        as lxb_codepoint_t;
-                }
-                current_block = 6734506085548038427;
-            }
-            _ => {
-                entry = lxb_unicode_normalization_entry_by_cp(cp);
-                if !lxb_unicode_normalization_is_null(entry) {
-                    if (*entry).quick as ::core::ffi::c_int
-                        & (*uc).quick_type as ::core::ffi::c_int != 0
-                    {
-                        current_block = 14172073318675620279;
-                        break;
-                    }
-                    if ((*entry).ccc as ::core::ffi::c_int)
-                        < (*uc).quick_ccc as ::core::ffi::c_int
-                    {
-                        current_block = 14172073318675620279;
-                        break;
-                    }
-                    (*uc).quick_ccc = (*entry).ccc;
-                    current_block = 6873731126896040597;
-                } else if (*uc).quick_type as ::core::ffi::c_int
-                    & (LXB_UNICODE_QUICK_NFD_NO as ::core::ffi::c_int
-                        | LXB_UNICODE_QUICK_NFKD_NO as ::core::ffi::c_int) != 0
-                    && cp >= lxb_unicode_sb && cp <= lxb_unicode_sl
-                {
-                    current_block = 14172073318675620279;
-                    break;
-                } else {
-                    current_block = 6873731126896040597;
-                }
-            }
-        }
-    }
-    match current_block {
-        14172073318675620279 => {
-            (*uc).quick_ccc = 0 as uint8_t;
-            return true_0 != 0;
-        }
-        _ => {
-            if is_last {
-                (*uc).quick_ccc = 0 as uint8_t;
-            }
-            return false_0 != 0;
-        }
-    };
-}
+
 
 #[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_quick_check_cp(

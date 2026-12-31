@@ -2328,17 +2328,7 @@ pub unsafe fn ap_php_vasprintf(
     }
     return cc;
 }
-pub unsafe extern "C" fn ap_php_asprintf(
-    mut buf: *mut *mut ::core::ffi::c_char,
-    mut format: *const ::core::ffi::c_char,
-    mut args: ...
-) -> ::core::ffi::c_int {
-    let mut cc: ::core::ffi::c_int = 0;
-    let mut ap: VaListImpl;
-    ap = VaListImpl::from_va_list(args.clone());
-    cc = vasprintf(buf, format, ap.as_va_list());
-    return cc;
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

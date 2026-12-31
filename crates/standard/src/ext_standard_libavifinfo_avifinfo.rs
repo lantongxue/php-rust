@@ -1525,56 +1525,9 @@ unsafe fn ParseFile(
         }
     }
 }
-unsafe fn AvifInfoInternalForwardRead(
-    mut stream: *mut ::core::ffi::c_void,
-    mut num_bytes: size_t,
-) -> *const uint8_t {
-    let mut forward: *mut AvifInfoInternalForward = stream as *mut AvifInfoInternalForward;
-    if num_bytes > (*forward).data_size {
-        return ::core::ptr::null::<uint8_t>();
-    }
-    let mut data: *const uint8_t = (*forward).data;
-    (*forward).data = (*forward).data.offset(num_bytes as isize);
-    (*forward).data_size = (*forward).data_size.wrapping_sub(num_bytes);
-    return data;
-}
-unsafe fn AvifInfoInternalForwardSkip(
-    mut stream: *mut ::core::ffi::c_void,
-    mut num_bytes: size_t,
-) {
-    let mut forward: *mut AvifInfoInternalForward = stream as *mut AvifInfoInternalForward;
-    if num_bytes > (*forward).data_size {
-        num_bytes = (*forward).data_size;
-    }
-    (*forward).data = (*forward).data.offset(num_bytes as isize);
-    (*forward).data_size = (*forward).data_size.wrapping_sub(num_bytes);
-}
-pub unsafe fn AvifInfoIdentify(
-    mut data: *const uint8_t,
-    mut data_size: size_t,
-) -> AvifInfoStatus {
-    let mut stream: AvifInfoInternalForward = AvifInfoInternalForward {
-        data: ::core::ptr::null::<uint8_t>(),
-        data_size: 0,
-    };
-    stream.data = data;
-    stream.data_size = data_size;
-    return AvifInfoIdentifyStream(
-        &raw mut stream as *mut ::core::ffi::c_void,
-        if php_zend_type_core::ptr_is_absent(data.is_null()) {
-            None
-        } else {
-            Some(
-                AvifInfoInternalForwardRead
-                   ,
-            )
-        },
-        Some(
-            AvifInfoInternalForwardSkip
-               ,
-        ),
-    );
-}
+
+
+
 
 pub unsafe fn AvifInfoIdentifyStream(
     mut stream: *mut ::core::ffi::c_void,

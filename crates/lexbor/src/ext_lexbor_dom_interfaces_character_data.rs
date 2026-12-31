@@ -122,24 +122,7 @@ use php_lexbor_helpers::lexbor_str_size;
 
 use php_lexbor_helpers::lxb_dom_document_owner;
 
-pub unsafe fn lxb_dom_character_data_interface_create(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_character_data_t {
-    let mut element: *mut lxb_dom_character_data_t = ::core::ptr::null_mut::<
-        lxb_dom_character_data_t,
-    >();
-    element = lexbor_mraw_calloc(
-        (*document).mraw,
-        ::core::mem::size_of::<lxb_dom_character_data_t>() as size_t,
-    ) as *mut lxb_dom_character_data_t;
-    if php_zend_type_core::ptr_is_absent(element.is_null()) {
-        return ::core::ptr::null_mut::<lxb_dom_character_data_t>();
-    }
-    let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
-    (*node).owner_document = lxb_dom_document_owner(document);
-    (*node).type_0 = LXB_DOM_NODE_TYPE_CHARACTER_DATA;
-    return element;
-}
+
 
 pub unsafe fn lxb_dom_character_data_interface_destroy(
     mut character_data: *mut lxb_dom_character_data_t,

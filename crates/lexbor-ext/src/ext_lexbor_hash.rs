@@ -339,49 +339,7 @@ pub unsafe fn lexbor_hash_search(
         (*search).cmp,
     );
 }
-pub unsafe fn lexbor_hash_remove_by_hash_id(
-    mut hash: *mut lexbor_hash_t,
-    mut hash_id: uint32_t,
-    mut key: *const lxb_char_t,
-    mut length: size_t,
-    cmp_func: lexbor_hash_cmp_f,
-) {
-    let mut table_idx: uint32_t = 0;
-    let mut str: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut entry: *mut lexbor_hash_entry_t = ::core::ptr::null_mut::<
-        lexbor_hash_entry_t,
-    >();
-    let mut prev: *mut lexbor_hash_entry_t = ::core::ptr::null_mut::<
-        lexbor_hash_entry_t,
-    >();
-    table_idx = (hash_id as size_t).wrapping_rem((*hash).table_size) as uint32_t;
-    entry = *(*hash).table.offset(table_idx as isize);
-    prev = ::core::ptr::null_mut::<lexbor_hash_entry_t>();
-    while php_zend_type_core::ptr_is_present(entry.is_null()) {
-        str = lexbor_hash_entry_str(entry);
-        if (*entry).length == length
-            && cmp_func.expect("non-null function pointer")(str, key, length)
-                as ::core::ffi::c_int != 0
-        {
-            if php_zend_type_core::ptr_is_absent(prev.is_null()) {
-                let ref mut fresh2 = *(*hash).table.offset(table_idx as isize);
-                *fresh2 = (*entry).next;
-            } else {
-                (*prev).next = (*entry).next;
-            }
-            if length > LEXBOR_HASH_SHORT_SIZE as size_t {
-                lexbor_mraw_free(
-                    (*hash).mraw,
-                    (*entry).u.long_str as *mut ::core::ffi::c_void,
-                );
-            }
-            lexbor_dobject_free((*hash).entries, entry as *mut ::core::ffi::c_void);
-            return;
-        }
-        prev = entry;
-        entry = (*entry).next;
-    }
-}
+
 pub unsafe fn lexbor_hash_search_by_hash_id(
     mut hash: *mut lexbor_hash_t,
     mut hash_id: uint32_t,

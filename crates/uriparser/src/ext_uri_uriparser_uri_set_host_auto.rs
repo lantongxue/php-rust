@@ -130,54 +130,7 @@ pub unsafe extern "C" fn uriSetHostAutoMmA(
     return uriInternalSetHostMmA(uri, hostType, first, afterLast, memory);
 }
 
-pub unsafe fn uriSetHostAutoMmW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-    mut memory: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(uri.is_null())
-        || (first == NULL_0 as *const wchar_t) as ::core::ffi::c_int
-            != (afterLast == NULL_0 as *const wchar_t) as ::core::ffi::c_int
-    {
-        return URI_ERROR_NULL;
-    }
-    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
-    } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
-        return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
-    }
-    if php_zend_type_core::ptr_is_absent(first.is_null()) || first >= afterLast {
-        return uriSetHostRegNameMmW(uri, first, afterLast, memory);
-    }
-    let mut hostType: UriHostType = URI_HOST_TYPE_IP4;
-    if *first.offset(0 as ::core::ffi::c_int as isize) == '[' as i32 {
-        if (afterLast.offset_from(first) as ::core::ffi::c_long)
-            < 2 as ::core::ffi::c_long
-            || *afterLast.offset(-(1 as ::core::ffi::c_int) as isize) != ']' as i32
-        {
-            return URI_ERROR_SYNTAX;
-        }
-        first = first.offset(1);
-        afterLast = afterLast.offset(-1);
-        if first >= afterLast {
-            return URI_ERROR_SYNTAX;
-        }
-        match *first.offset(0 as ::core::ffi::c_int as isize) {
-            118 | 86 => {
-                hostType = URI_HOST_TYPE_IPFUTURE;
-            }
-            _ => {
-                hostType = URI_HOST_TYPE_IP6;
-            }
-        }
-    } else if uriIsWellFormedHostIp4W(first, afterLast) != 0 {
-        hostType = URI_HOST_TYPE_IP4;
-    } else {
-        hostType = URI_HOST_TYPE_REGNAME;
-    }
-    return uriInternalSetHostMmW(uri, hostType, first, afterLast, memory);
-}
+
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

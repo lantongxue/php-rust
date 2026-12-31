@@ -37,13 +37,7 @@ pub type ISC_DATE = c_uint;
 
 
 /// `master->getUtilInterface()` from the C++ TU.
-unsafe fn fb_util_interface() -> *mut c_void {
-    let master = fb_get_master_interface();
-    let vtable = *((master as *const *mut c_void).add(1)) as *const *const c_void;
-    let get_util: unsafe extern "C" fn(*mut c_void) -> *mut c_void =
-        ::core::mem::transmute(*vtable.add(11));
-    get_util(master)
-}
+
 
 /// `util-><method at vtable index>` helper.
 unsafe fn fb_util_method<T>(util: *mut c_void, index: usize) -> T {

@@ -292,20 +292,7 @@ unsafe fn uriAddBaseUriImplA(
     return URI_SUCCESS;
 }
 
-pub unsafe fn uriAddBaseUriExA(
-    mut absDest: *mut UriUriA,
-    mut relSource: *const UriUriA,
-    mut absBase: *const UriUriA,
-    mut options: UriResolutionOptions,
-) -> ::core::ffi::c_int {
-    return uriAddBaseUriExMmA(
-        absDest,
-        relSource,
-        absBase,
-        options,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn uriAddBaseUriExMmA(
     mut absDest: *mut UriUriA,
@@ -526,39 +513,8 @@ unsafe fn uriAddBaseUriImplW(
     return URI_SUCCESS;
 }
 
-pub unsafe fn uriAddBaseUriExW(
-    mut absDest: *mut UriUriW,
-    mut relSource: *const UriUriW,
-    mut absBase: *const UriUriW,
-    mut options: UriResolutionOptions,
-) -> ::core::ffi::c_int {
-    return uriAddBaseUriExMmW(
-        absDest,
-        relSource,
-        absBase,
-        options,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
-pub unsafe fn uriAddBaseUriExMmW(
-    mut absDest: *mut UriUriW,
-    mut relSource: *const UriUriW,
-    mut absBase: *const UriUriW,
-    mut options: UriResolutionOptions,
-    mut memory: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    let mut res: ::core::ffi::c_int = 0;
-    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
-    } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
-        return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
-    }
-    res = uriAddBaseUriImplW(absDest, relSource, absBase, options, memory);
-    if res != URI_SUCCESS && php_zend_type_core::ptr_is_present(absDest.is_null()) {
-        uriFreeUriMembersMmW(absDest, memory);
-    }
-    return res;
-}
+
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

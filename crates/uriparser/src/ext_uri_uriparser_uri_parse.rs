@@ -1920,18 +1920,7 @@ unsafe fn uriPushPathSegmentA(
     }
     return URI_TRUE;
 }
-pub unsafe fn uriParseUriExA(
-    mut state: *mut UriParserStateA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriParseUriExMmA(
-        state,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 unsafe fn uriParseUriExMmA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
@@ -1972,23 +1961,7 @@ unsafe fn uriParseUriExMmA(
 }
 
 
-pub unsafe fn uriParseSingleUriExA(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-    mut errorPos: *mut *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(afterLast.is_null()) && php_zend_type_core::ptr_is_present(first.is_null()) {
-        afterLast = first.offset(strlen(first) as isize);
-    }
-    return uriParseSingleUriExMmA(
-        uri,
-        first,
-        afterLast,
-        errorPos,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn uriParseSingleUriExMmA(
     mut uri: *mut UriUriA,
@@ -3985,18 +3958,7 @@ unsafe fn uriPushPathSegmentW(
     }
     return URI_TRUE;
 }
-pub unsafe fn uriParseUriExW(
-    mut state: *mut UriParserStateW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriParseUriExMmW(
-        state,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 unsafe fn uriParseUriExMmW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
@@ -4035,23 +3997,7 @@ unsafe fn uriParseUriExMmW(
 }
 
 
-pub unsafe fn uriParseSingleUriExW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-    mut errorPos: *mut *const wchar_t,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(afterLast.is_null()) && php_zend_type_core::ptr_is_present(first.is_null()) {
-        afterLast = first.offset(wcslen(first) as isize);
-    }
-    return uriParseSingleUriExMmW(
-        uri,
-        first,
-        afterLast,
-        errorPos,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn uriParseSingleUriExMmW(
     mut uri: *mut UriUriW,

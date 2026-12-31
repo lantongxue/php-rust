@@ -56,20 +56,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 
 
 
-pub unsafe fn lexbor_avl_node_make(
-    mut avl: *mut lexbor_avl_t,
-    mut type_0: size_t,
-    mut value: *mut ::core::ffi::c_void,
-) -> *mut lexbor_avl_node_t {
-    let mut node: *mut lexbor_avl_node_t = lexbor_dobject_calloc((*avl).nodes)
-        as *mut lexbor_avl_node_t;
-    if php_zend_type_core::ptr_is_absent(node.is_null()) {
-        return ::core::ptr::null_mut::<lexbor_avl_node_t>();
-    }
-    (*node).type_0 = type_0;
-    (*node).value = value;
-    return node;
-}
+
 
 
 #[inline]
@@ -193,76 +180,8 @@ unsafe fn lexbor_avl_node_balance(
     return (*node).parent;
 }
 
-#[inline]
-unsafe fn lexbor_avl_find_min(
-    mut node: *mut lexbor_avl_node_t,
-) -> *mut lexbor_avl_node_t {
-    if php_zend_type_core::ptr_is_absent(node.is_null()) {
-        return ::core::ptr::null_mut::<lexbor_avl_node_t>();
-    }
-    while php_zend_type_core::ptr_is_present((*node).right.is_null()) {
-        node = (*node).right;
-    }
-    return node;
-}
-#[inline]
-unsafe fn lexbor_avl_rotate_for_delete(
-    mut delete_node: *mut lexbor_avl_node_t,
-    mut node: *mut lexbor_avl_node_t,
-    mut scope: *mut *mut lexbor_avl_node_t,
-) {
-    let mut balance_node: *mut lexbor_avl_node_t = ::core::ptr::null_mut::<
-        lexbor_avl_node_t,
-    >();
-    if php_zend_type_core::ptr_is_present(node.is_null()) {
-        if (*delete_node).left == node {
-            balance_node = if php_zend_type_core::ptr_is_present((*node).left.is_null()) { (*node).left } else { node };
-            (*node).parent = (*delete_node).parent;
-            (*node).right = (*delete_node).right;
-            if php_zend_type_core::ptr_is_present((*delete_node).right.is_null()) {
-                (*(*delete_node).right).parent = node;
-            }
-        } else {
-            balance_node = node;
-            (*(*node).parent).right = ::core::ptr::null_mut::<lexbor_avl_node_t>();
-            (*node).parent = (*delete_node).parent;
-            (*node).right = (*delete_node).right;
-            (*node).left = (*delete_node).left;
-            if php_zend_type_core::ptr_is_present((*delete_node).left.is_null()) {
-                (*(*delete_node).left).parent = node;
-            }
-            if php_zend_type_core::ptr_is_present((*delete_node).right.is_null()) {
-                (*(*delete_node).right).parent = node;
-            }
-        }
-        if php_zend_type_core::ptr_is_present((*delete_node).parent.is_null()) {
-            if (*(*delete_node).parent).left == delete_node {
-                (*(*delete_node).parent).left = node;
-            } else {
-                (*(*delete_node).parent).right = node;
-            }
-        } else {
-            *scope = node;
-        }
-    } else {
-        balance_node = (*delete_node).parent;
-        if php_zend_type_core::ptr_is_present(balance_node.is_null()) {
-            if (*balance_node).left == delete_node {
-                (*balance_node).left = (*delete_node).right;
-            } else {
-                (*balance_node).right = (*delete_node).right;
-            }
-        } else {
-            *scope = (*delete_node).right;
-        }
-        if php_zend_type_core::ptr_is_present((*delete_node).right.is_null()) {
-            (*(*delete_node).right).parent = balance_node;
-        }
-    }
-    while php_zend_type_core::ptr_is_present(balance_node.is_null()) {
-        balance_node = lexbor_avl_node_balance(balance_node, scope);
-    }
-}
+
+
 
 
 

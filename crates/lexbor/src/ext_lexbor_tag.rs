@@ -275,22 +275,8 @@ unsafe fn lxb_tag_name_by_id(
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
 use self::lxb_tag_name_by_id as lxb_tag_name_upper_by_id;
-#[inline]
-unsafe fn lxb_tag_id_by_name(
-    mut hash: *mut lexbor_hash_t,
-    mut name: *const lxb_char_t,
-    mut len: size_t,
-) -> lxb_tag_id_t {
-    let mut data: *const lxb_tag_data_t = lxb_tag_data_by_name(hash, name, len);
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return LXB_TAG__UNDEF as ::core::ffi::c_int as lxb_tag_id_t;
-    }
-    return (*data).tag_id;
-}
-#[inline]
-unsafe fn lxb_tag_mraw(mut hash: *mut lexbor_hash_t) -> *mut lexbor_mraw_t {
-    return lexbor_hash_mraw(&*(hash));
-}
+
+
 static mut lxb_tag_res_data_default: [lxb_tag_data_t; 198] = unsafe {
     [
         lxb_tag_data_t {

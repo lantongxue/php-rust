@@ -1692,15 +1692,7 @@ pub unsafe extern "C" fn php_info_print_table_row(mut num_cols: ::core::ffi::c_i
         row_elements.as_va_list(),
     );
 }
-pub unsafe extern "C" fn php_info_print_table_row_ex(
-    mut num_cols: ::core::ffi::c_int,
-    mut value_class: *const ::core::ffi::c_char,
-    mut args: ...
-) {
-    let mut row_elements: VaListImpl;
-    row_elements = VaListImpl::from_va_list(args.clone());
-    php_info_print_table_row_internal(num_cols, value_class, row_elements.as_va_list());
-}
+
 pub unsafe fn zif_phpinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

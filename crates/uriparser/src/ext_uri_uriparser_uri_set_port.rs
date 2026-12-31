@@ -136,79 +136,8 @@ pub unsafe extern "C" fn uriSetPortTextMmA(
     return URI_SUCCESS;
 }
 
-pub unsafe fn uriIsWellFormedPortW(
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> UriBool {
-    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
-        return URI_FALSE;
-    }
-    while first < afterLast {
-        match *first.offset(0 as ::core::ffi::c_int as isize) {
-            48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {}
-            _ => return URI_FALSE,
-        }
-        first = first.offset(1);
-    }
-    return URI_TRUE;
-}
-pub unsafe fn uriSetPortTextMmW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-    mut memory: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(uri.is_null())
-        || (first == NULL_0 as *const wchar_t) as ::core::ffi::c_int
-            != (afterLast == NULL_0 as *const wchar_t) as ::core::ffi::c_int
-    {
-        return URI_ERROR_NULL;
-    }
-    if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
-    } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
-        return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
-    }
-    if php_zend_type_core::ptr_is_present(first.is_null()) && uriHasHostW(uri) == URI_FALSE {
-        return URI_ERROR_SETPORT_HOST_NOT_SET;
-    }
-    if php_zend_type_core::ptr_is_present(first.is_null()) && uriIsWellFormedPortW(first, afterLast) == URI_FALSE {
-        return URI_ERROR_SYNTAX;
-    }
-    if (*uri).owner == URI_TRUE && (*uri).portText.first != (*uri).portText.afterLast {
-        (*memory)
-            .free
-            .expect(
-                "non-null function pointer",
-            )(
-            memory as *mut UriMemoryManagerStruct,
-            (*uri).portText.first as *mut wchar_t as *mut ::core::ffi::c_void,
-        );
-    }
-    (*uri).portText.first = ::core::ptr::null::<wchar_t>();
-    (*uri).portText.afterLast = ::core::ptr::null::<wchar_t>();
-    if php_zend_type_core::ptr_is_absent(first.is_null()) {
-        return URI_SUCCESS;
-    }
-    if (*uri).owner == URI_FALSE {
-        let res: ::core::ffi::c_int = uriMakeOwnerMmW(uri, memory) as ::core::ffi::c_int;
-        if res != URI_SUCCESS {
-            return res;
-        }
-    }
-    let mut sourceRange: UriTextRangeW = UriTextRangeStructW {
-        first: ::core::ptr::null::<wchar_t>(),
-        afterLast: ::core::ptr::null::<wchar_t>(),
-    };
-    sourceRange.first = first;
-    sourceRange.afterLast = afterLast;
-    if uriCopyRangeAsNeededW(&raw mut (*uri).portText, &raw mut sourceRange, memory)
-        == URI_FALSE
-    {
-        return URI_ERROR_MALLOC;
-    }
-    return URI_SUCCESS;
-}
+
+
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

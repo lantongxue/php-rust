@@ -237,28 +237,9 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[inline]
-unsafe fn lxb_css_syntax_token_create(
-    mut dobj: *mut lexbor_dobject_t,
-) -> *mut lxb_css_syntax_token_t {
-    return lexbor_dobject_calloc(dobj) as *mut lxb_css_syntax_token_t;
-}
-#[inline]
-unsafe fn lxb_css_syntax_token_clean(mut token: *mut lxb_css_syntax_token_t) {
-    memset(
-        token as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<lxb_css_syntax_token_t>() as size_t,
-    );
-}
-#[inline]
-unsafe fn lxb_css_syntax_token_destroy(
-    mut token: *mut lxb_css_syntax_token_t,
-    mut dobj: *mut lexbor_dobject_t,
-) -> *mut lxb_css_syntax_token_t {
-    return lexbor_dobject_free(dobj, token as *mut ::core::ffi::c_void)
-        as *mut lxb_css_syntax_token_t;
-}
+
+
+
 #[inline]
 fn lxb_css_syntax_token_type_name(
     token: &lxb_css_syntax_token_t,

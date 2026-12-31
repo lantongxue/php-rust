@@ -199,23 +199,7 @@ use php_lexbor_helpers::lexbor_str_size;
 
 use php_lexbor_helpers::lxb_dom_document_owner;
 
-#[inline]
-unsafe fn lxb_dom_attr_local_name(
-    mut attr: *mut lxb_dom_attr_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
-        lxb_dom_attr_data_t,
-    >();
-    data = lxb_dom_attr_data_by_id(
-        (*(*attr).node.owner_document).attrs,
-        (*attr).node.local_name as lxb_dom_attr_id_t,
-    );
-    if php_zend_type_core::ptr_is_present(len.is_null()) {
-        *len = (*data).entry.length;
-    }
-    return lexbor_hash_entry_str(&raw const (*data).entry);
-}
+
 use php_lexbor_helpers::lxb_dom_attr_value;
 
 static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {

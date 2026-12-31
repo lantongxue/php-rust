@@ -66,12 +66,7 @@ use php_lexbor_helpers::lexbor_array_length;
 fn lexbor_dobject_allocated(dobject: &lexbor_dobject_t) -> size_t {
     return dobject.allocated;
 }
-#[inline]
-unsafe fn lexbor_dobject_cache_length(
-    mut dobject: *mut lexbor_dobject_t,
-) -> size_t {
-    return lexbor_array_length((*dobject).cache);
-}
+
 pub unsafe fn lexbor_dobject_create() -> *mut lexbor_dobject_t {
     return lexbor_calloc(
         1 as size_t,

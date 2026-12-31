@@ -1947,17 +1947,7 @@ unsafe fn php_output_stack_apply_op(
         }
     };
 }
-unsafe fn php_output_stack_apply_clean(
-    mut h: *mut ::core::ffi::c_void,
-    mut c: *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    let mut handler: *mut php_output_handler = *(h as *mut *mut php_output_handler);
-    let mut context: *mut php_output_context = c as *mut php_output_context;
-    (*handler).buffer.used = 0 as size_t;
-    php_output_handler_op(handler, context);
-    php_output_context_reset(context);
-    return 0 as ::core::ffi::c_int;
-}
+
 unsafe fn php_output_stack_apply_list(
     mut h: *mut ::core::ffi::c_void,
     mut z: *mut ::core::ffi::c_void,

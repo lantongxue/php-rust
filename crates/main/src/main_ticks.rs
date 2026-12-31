@@ -208,14 +208,7 @@ pub unsafe fn php_deactivate_ticks() {
 pub unsafe fn php_shutdown_ticks(mut core_globals_0: *mut php_core_globals) {
     zend_llist_destroy(&raw mut (*core_globals_0).tick_functions);
 }
-unsafe fn php_compare_tick_functions(
-    mut elem1: *mut ::core::ffi::c_void,
-    mut elem2: *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    let mut e1: *mut st_tick_function = elem1 as *mut st_tick_function;
-    let mut e2: *mut st_tick_function = elem2 as *mut st_tick_function;
-    return ((*e1).func == (*e2).func && (*e1).arg == (*e2).arg) as ::core::ffi::c_int;
-}
+
 pub unsafe fn php_add_tick_function(
     mut func: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,

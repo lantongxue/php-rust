@@ -43,23 +43,7 @@ use php_lexbor_helpers::lexbor_str_size;
 fn lexbor_str_data_set(str: &mut lexbor_str_t, mut data: *mut lxb_char_t) {
     str.data = data;
 }
-#[inline]
-unsafe fn lexbor_str_length_set(
-    mut str: *mut lexbor_str_t,
-    mut mraw: *mut lexbor_mraw_t,
-    mut length: size_t,
-) -> *mut lxb_char_t {
-    if length >= lexbor_str_size(str) {
-        let mut tmp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-        tmp = lexbor_str_realloc(str, mraw, length.wrapping_add(1 as size_t));
-        if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
-            return ::core::ptr::null_mut::<lxb_char_t>();
-        }
-    }
-    (*str).length = length;
-    *(*str).data.offset(length as isize) = 0 as lxb_char_t;
-    return (*str).data;
-}
+
 pub static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4] = { const __S: &[u8; 4] = b"\xEF\xBF\xBD\0"; let mut __a = [0 as lxb_char_t; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
 pub static lexbor_str_res_map_num: [lxb_char_t; 256] = [
     0xff as ::core::ffi::c_int as lxb_char_t,

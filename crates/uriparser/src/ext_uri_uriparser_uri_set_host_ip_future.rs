@@ -209,14 +209,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmA(
     return res;
 }
 
-pub unsafe fn uriSetHostIpFutureMmA(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-    mut memory: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    return uriInternalSetHostMmA(uri, URI_HOST_TYPE_IPFUTURE, first, afterLast, memory);
-}
+
 
 #[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmW(
@@ -343,14 +336,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmW(
     return res;
 }
 
-pub unsafe fn uriSetHostIpFutureMmW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-    mut memory: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    return uriInternalSetHostMmW(uri, URI_HOST_TYPE_IPFUTURE, first, afterLast, memory);
-}
+
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

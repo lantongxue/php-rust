@@ -2505,52 +2505,8 @@ unsafe fn set_default_location_and_comments(
         .comments
         .offset(1 as ::core::ffi::c_int as isize) = '\0' as i32 as ::core::ffi::c_char;
 }
-unsafe fn format_ut_time(
-    mut ts: timelib_sll,
-    mut tz: *mut timelib_tzinfo,
-) -> *mut ::core::ffi::c_char {
-    let mut tmp: *mut ::core::ffi::c_char =
-        _ecalloc(1 as size_t, 64 as size_t) as *mut ::core::ffi::c_char;
-    let mut t: *mut timelib_time = timelib_time_ctor();
-    timelib_unixtime2gmt(t, ts);
-    snprintf(
-        tmp,
-        64 as size_t,
-        b"%04lld-%02lld-%02lld %02lld:%02lld:%02lld UT\0" as *const u8
-            as *const ::core::ffi::c_char,
-        (*t).y,
-        (*t).m,
-        (*t).d,
-        (*t).h,
-        (*t).i,
-        (*t).s,
-    );
-    timelib_time_dtor(t);
-    return tmp;
-}
-unsafe fn format_offset_type(
-    mut tz: *mut timelib_tzinfo,
-    mut i: ::core::ffi::c_int,
-) -> *mut ::core::ffi::c_char {
-    let mut tmp: *mut ::core::ffi::c_char =
-        _ecalloc(1 as size_t, 64 as size_t) as *mut ::core::ffi::c_char;
-    snprintf(
-        tmp,
-        64 as size_t,
-        b"%3d [%6ld %1d %3d '%s' (%d,%d)]\0" as *const u8 as *const ::core::ffi::c_char,
-        i,
-        (*(*tz).type_0.offset(i as isize)).offset as ::core::ffi::c_long,
-        (*(*tz).type_0.offset(i as isize)).isdst,
-        (*(*tz).type_0.offset(i as isize)).abbr_idx,
-        (*tz)
-            .timezone_abbr
-            .offset((*(*tz).type_0.offset(i as isize)).abbr_idx as isize)
-            as *mut ::core::ffi::c_char,
-        (*(*tz).type_0.offset(i as isize)).isstdcnt,
-        (*(*tz).type_0.offset(i as isize)).isgmtcnt,
-    );
-    return tmp;
-}
+
+
 
 unsafe fn seek_to_tz_position(
     mut tzf: *mut *const ::core::ffi::c_uchar,

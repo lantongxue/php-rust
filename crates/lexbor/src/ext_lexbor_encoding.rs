@@ -183,24 +183,7 @@ unsafe fn lxb_encoding_encode_replace_set(
     (*encode).replace_len = length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[inline]
-unsafe fn lxb_encoding_encode_buf_add_to(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut data: *mut lxb_char_t,
-    mut length: size_t,
-) -> lxb_status_t {
-    if (*encode).buffer_used.wrapping_add(length) > (*encode).buffer_length {
-        return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
-    }
-    memcpy(
-        (*encode).buffer_out.offset((*encode).buffer_used as isize) as *mut lxb_char_t
-            as *mut ::core::ffi::c_void,
-        data as *const ::core::ffi::c_void,
-        length,
-    );
-    (*encode).buffer_used = (*encode).buffer_used.wrapping_add(length);
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 #[inline]
 unsafe fn lxb_encoding_decode_buf_add_to(
     mut decode: *mut lxb_encoding_decode_t,
@@ -318,19 +301,7 @@ pub(crate) unsafe fn lxb_encoding_encode_init_single(
     (*encode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[inline]
-unsafe fn lxb_encoding_encode_finish_single(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut data: *mut *mut lxb_char_t,
-    mut end: *const lxb_char_t,
-) -> int8_t {
-    if (*(*encode).encoding_data).encoding as ::core::ffi::c_uint
-        == LXB_ENCODING_ISO_2022_JP as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        return lxb_encoding_encode_iso_2022_jp_eof_single(encode, data, end);
-    }
-    return 0 as int8_t;
-}
+
 #[inline]
 unsafe fn lxb_encoding_decode_init_single(
     mut decode: *mut lxb_encoding_decode_t,
@@ -347,41 +318,9 @@ unsafe fn lxb_encoding_decode_init_single(
     (*decode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[inline]
-unsafe fn lxb_encoding_decode_finish_single(
-    mut decode: *mut lxb_encoding_decode_t,
-) -> lxb_status_t {
-    if (*decode).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        if (*(*decode).encoding_data).encoding as ::core::ffi::c_uint
-            == LXB_ENCODING_ISO_2022_JP as ::core::ffi::c_int as ::core::ffi::c_uint
-            && (*decode).u.iso_2022_jp.state
-                == LXB_ENCODING_DECODE_2022_JP_ASCII as ::core::ffi::c_int
-                    as ::core::ffi::c_uint
-        {
-            return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-        }
-        return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
-#[inline]
-unsafe fn lxb_encoding_data_call_encode(
-    mut encoding_data: *mut lxb_encoding_data_t,
-    mut ctx: *mut lxb_encoding_encode_t,
-    mut cp: *mut *const lxb_codepoint_t,
-    mut end: *const lxb_codepoint_t,
-) -> lxb_status_t {
-    return (*encoding_data).encode.expect("non-null function pointer")(ctx, cp, end);
-}
-#[inline]
-unsafe fn lxb_encoding_data_call_decode(
-    mut encoding_data: *mut lxb_encoding_data_t,
-    mut ctx: *mut lxb_encoding_decode_t,
-    mut data: *mut *const lxb_char_t,
-    mut end: *const lxb_char_t,
-) -> lxb_status_t {
-    return (*encoding_data).decode.expect("non-null function pointer")(ctx, data, end);
-}
+
+
+
 #[inline]
 fn lxb_encoding_data_encoding(data: &lxb_encoding_data_t) -> lxb_encoding_t {
     return data.encoding;
@@ -468,26 +407,8 @@ pub unsafe extern "C" fn lxb_encoding_data(
     return (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
         .offset(encoding as isize) as *const lxb_encoding_data_t;
 }
-pub unsafe fn lxb_encoding_encode_function(
-    mut encoding: lxb_encoding_t,
-) -> lxb_encoding_encode_f {
-    if encoding as ::core::ffi::c_uint
-        >= LXB_ENCODING_LAST_ENTRY as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        return None;
-    }
-    return lxb_encoding_res_map[encoding as usize].encode;
-}
-pub unsafe fn lxb_encoding_decode_function(
-    mut encoding: lxb_encoding_t,
-) -> lxb_encoding_decode_f {
-    if encoding as ::core::ffi::c_uint
-        >= LXB_ENCODING_LAST_ENTRY as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        return None;
-    }
-    return lxb_encoding_res_map[encoding as usize].decode;
-}
+
+
 
 
 

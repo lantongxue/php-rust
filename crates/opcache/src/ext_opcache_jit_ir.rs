@@ -1336,58 +1336,11 @@ pub unsafe fn ir_hashtab_add(
     true
 }
 
-unsafe extern "C" fn ir_hashtab_key_cmp(
-    b1: *const c_void,
-    b2: *const c_void,
-) -> c_int {
-    (*(b1 as *const ir_hashtab_bucket))
-        .key
-        .wrapping_sub((*(b2 as *const ir_hashtab_bucket)).key) as c_int
-}
 
 
 
-unsafe fn ir_addrtab_resize(tab: *mut ir_hashtab) {
-    let old_hash_size = (-((*tab).mask as i32)) as u32;
-    let old_data = (*tab).data as *mut c_char;
-    let size = (*tab).size * 2;
-    let hash_size = ir_hashtab_hash_size(size);
-    let data = ir_mem_malloc(
-        hash_size as usize * ::core::mem::size_of::<u32>()
-            + size as usize * ::core::mem::size_of::<ir_addrtab_bucket>(),
-    ) as *mut c_char;
-    libc::memset(
-        data as *mut c_void,
-        -1,
-        hash_size as usize * ::core::mem::size_of::<u32>(),
-    );
-    (*tab).data =
-        data.add(hash_size as usize * ::core::mem::size_of::<u32>()) as *mut c_void;
-    (*tab).mask = (-(hash_size as i32)) as u32;
-    (*tab).size = size;
-    libc::memcpy(
-        (*tab).data,
-        old_data as *const c_void,
-        (*tab).count as usize * ::core::mem::size_of::<ir_addrtab_bucket>(),
-    );
-    ir_mem_free(
-        old_data.sub(old_hash_size as usize * ::core::mem::size_of::<u32>()) as *mut c_void,
-    );
-    let mut i = (*tab).count;
-    let mut pos: u32 = 0;
-    let mut p = (*tab).data as *mut ir_addrtab_bucket;
-    loop {
-        let key = (*p).key as u32 | (*tab).mask;
-        (*p).next = *hashtab_slot((*tab).data as *mut c_char, key);
-        *hashtab_slot((*tab).data as *mut c_char, key) = pos;
-        pos += ::core::mem::size_of::<ir_addrtab_bucket>() as u32;
-        p = p.add(1);
-        i -= 1;
-        if php_zend_type_core::value_is_zero(i) {
-            break;
-        }
-    }
-}
+
+
 
 
 

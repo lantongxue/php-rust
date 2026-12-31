@@ -588,23 +588,7 @@ pub unsafe extern "C" fn phpdbg_print(
     len = phpdbg_vprint(type_0, fd, strfmt, args_0.as_va_list());
     return len;
 }
-pub unsafe extern "C" fn phpdbg_log_internal(
-    mut fd: ::core::ffi::c_int,
-    mut fmt: *const ::core::ffi::c_char,
-    mut args: ...
-) -> ::core::ffi::c_int {
-    let mut args_0: crate::valist::VaListImpl;
-    let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
-    let mut buflen: ::core::ffi::c_int = 0;
-    let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    args_0 = crate::valist::VaListImpl::from_va_list(args.clone());
-    buflen = vasprintf(&raw mut buffer, fmt, args_0.as_va_list());
-    len = phpdbg_mixed_write(fd, buffer, buflen);
-    free(buffer as *mut ::core::ffi::c_void);
-    return len;
-}
+
 pub unsafe extern "C" fn phpdbg_out_internal(
     mut fd: ::core::ffi::c_int,
     mut fmt: *const ::core::ffi::c_char,

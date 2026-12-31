@@ -934,20 +934,7 @@ pub unsafe fn lxb_dom_node_insert_before(
             .expect("non-null function pointer")(node);
     }
 }
-pub unsafe fn lxb_dom_node_insert_after_wo_events(
-    mut to: *mut lxb_dom_node_t,
-    mut node: *mut lxb_dom_node_t,
-) {
-    if php_zend_type_core::ptr_is_present((*to).next.is_null()) {
-        (*(*to).next).prev = node;
-    } else if php_zend_type_core::ptr_is_present((*to).parent.is_null()) {
-        (*(*to).parent).last_child = node;
-    }
-    (*node).parent = (*to).parent;
-    (*node).next = (*to).next;
-    (*node).prev = to;
-    (*to).next = node;
-}
+
 
 pub unsafe fn lxb_dom_node_pre_insert_validity(
     mut parent: *mut lxb_dom_node_t,
@@ -2009,41 +1996,8 @@ unsafe fn lxb_dom_node_by_attr_cmp_contain_case(
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
 
-unsafe fn lxb_dom_node_text_content_size(
-    mut node: *mut lxb_dom_node_t,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lexbor_action_t {
-    if (*node).type_0 as ::core::ffi::c_uint
-        == LXB_DOM_NODE_TYPE_TEXT as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        let ref mut fresh0 = *(ctx as *mut size_t);
-        *fresh0 = (*fresh0)
-            .wrapping_add((*(node as *mut lxb_dom_text_t)).char_data.data.length);
-    }
-    return LEXBOR_ACTION_OK;
-}
-unsafe fn lxb_dom_node_text_content_concatenate(
-    mut node: *mut lxb_dom_node_t,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lexbor_action_t {
-    if (*node).type_0 as ::core::ffi::c_uint
-        != LXB_DOM_NODE_TYPE_TEXT as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        return LEXBOR_ACTION_OK;
-    }
-    let mut text: *mut *mut lxb_char_t = ctx as *mut *mut lxb_char_t;
-    let mut ch_data: *mut lxb_dom_character_data_t = &raw mut (*(node
-        as *mut lxb_dom_text_t))
-        .char_data;
-    memcpy(
-        *text as *mut ::core::ffi::c_void,
-        (*ch_data).data.data as *const ::core::ffi::c_void,
-        (::core::mem::size_of::<lxb_char_t>() as size_t)
-            .wrapping_mul((*ch_data).data.length),
-    );
-    *text = (*text).offset((*ch_data).data.length as isize);
-    return LEXBOR_ACTION_OK;
-}
+
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_text_content_set(
     mut node: *mut lxb_dom_node_t,

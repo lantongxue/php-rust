@@ -550,19 +550,8 @@ fn lxb_html_parser_state(
 ) -> lxb_status_t {
     return (*parser).state as lxb_status_t;
 }
-#[inline]
-unsafe fn lxb_html_parser_scripting(
-    mut parser: *mut lxb_html_parser_t,
-) -> bool {
-    return lxb_html_tree_scripting(&*((*parser).tree));
-}
-#[inline]
-unsafe fn lxb_html_parser_scripting_set(
-    mut parser: *mut lxb_html_parser_t,
-    mut scripting: bool,
-) {
-    lxb_html_tree_scripting_set(&mut *((*parser).tree), scripting);
-}
+
+
 #[inline]
 unsafe fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
@@ -656,24 +645,7 @@ pub unsafe extern "C" fn lxb_html_parser_unref(
 }
 
 
-pub unsafe fn lxb_html_parse_fragment_by_tag_id(
-    mut parser: *mut lxb_html_parser_t,
-    mut document: *mut lxb_html_document_t,
-    mut tag_id: lxb_tag_id_t,
-    mut ns: lxb_ns_id_t,
-    mut html: *const lxb_char_t,
-    mut size: size_t,
-) -> *mut lxb_dom_node_t {
-    lxb_html_parse_fragment_chunk_begin(parser, document, tag_id, ns);
-    if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        return ::core::ptr::null_mut::<lxb_dom_node_t>();
-    }
-    lxb_html_parse_fragment_chunk_process(parser, html, size);
-    if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        return ::core::ptr::null_mut::<lxb_dom_node_t>();
-    }
-    return lxb_html_parse_fragment_chunk_end(parser);
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_begin(
     mut parser: *mut lxb_html_parser_t,
@@ -906,33 +878,7 @@ pub unsafe extern "C" fn lxb_html_parse_chunk_prepare(
     }
     return (*parser).status;
 }
-pub unsafe fn lxb_html_parse_chunk_begin(
-    mut parser: *mut lxb_html_parser_t,
-) -> *mut lxb_html_document_t {
-    let mut document: *mut lxb_html_document_t = ::core::ptr::null_mut::<
-        lxb_html_document_t,
-    >();
-    if (*parser).state as ::core::ffi::c_uint
-        != LXB_HTML_PARSER_STATE_BEGIN as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        lxb_html_parser_clean(parser);
-    }
-    document = lxb_html_document_interface_create(
-        ::core::ptr::null_mut::<lxb_html_document_t>(),
-    );
-    if php_zend_type_core::ptr_is_absent(document.is_null()) {
-        (*parser).state = LXB_HTML_PARSER_STATE_ERROR;
-        (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
-            as lxb_status_t;
-        return lxb_html_document_destroy(document);
-    }
-    (*document).dom_document.scripting = (*(*parser).tree).scripting;
-    (*parser).status = lxb_html_parse_chunk_prepare(parser, document);
-    if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        return lxb_html_document_destroy(document);
-    }
-    return document;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_parse_chunk_process(
     mut parser: *mut lxb_html_parser_t,

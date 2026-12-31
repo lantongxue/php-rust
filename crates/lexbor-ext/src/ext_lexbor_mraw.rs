@@ -92,46 +92,8 @@ unsafe fn lexbor_mraw_data_size(
             }) as isize),
         ) as *mut size_t);
 }
-#[inline]
-unsafe fn lexbor_mraw_data_size_set(
-    mut data: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) {
-    data = (data as *mut uint8_t)
-        .offset(
-            -((if (::core::mem::size_of::<size_t>() as usize)
-                .wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as usize
-            {
-                (::core::mem::size_of::<size_t>() as usize)
-                    .wrapping_add(
-                        LEXBOR_MEM_ALIGN_STEP
-                            .wrapping_sub(
-                                (::core::mem::size_of::<size_t>() as usize)
-                                    .wrapping_rem(LEXBOR_MEM_ALIGN_STEP),
-                            ),
-                    )
-            } else {
-                ::core::mem::size_of::<size_t>() as usize
-            }) as isize),
-        ) as *mut ::core::ffi::c_void;
-    memcpy(
-        data,
-        &raw mut size as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<size_t>() as size_t,
-    );
-}
-#[inline]
-unsafe fn lexbor_mraw_dup(
-    mut mraw: *mut lexbor_mraw_t,
-    mut src: *const ::core::ffi::c_void,
-    mut size: size_t,
-) -> *mut ::core::ffi::c_void {
-    let mut data: *mut ::core::ffi::c_void = lexbor_mraw_alloc(mraw, size);
-    if php_zend_type_core::ptr_is_present(data.is_null()) {
-        memcpy(data, src, size);
-    }
-    return data;
-}
+
+
 pub unsafe fn lexbor_mraw_create() -> *mut lexbor_mraw_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_mraw_t>() as size_t)
         as *mut lexbor_mraw_t;

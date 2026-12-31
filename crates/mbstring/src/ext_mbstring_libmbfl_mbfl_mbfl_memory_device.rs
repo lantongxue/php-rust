@@ -306,54 +306,7 @@ pub unsafe fn mbfl_memory_device_output(
     return 0 as ::core::ffi::c_int;
 }
 
-pub unsafe fn mbfl_memory_device_strncat(
-    mut device: *mut mbfl_memory_device,
-    mut psrc: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> ::core::ffi::c_int {
-    if len > (*device).length.wrapping_sub((*device).pos) {
-        if len > (SIZE_MAX as size_t).wrapping_sub(MBFL_MEMORY_DEVICE_ALLOC_SIZE as size_t)
-            || (*device).length
-                > (SIZE_MAX as size_t)
-                    .wrapping_sub(len.wrapping_add(MBFL_MEMORY_DEVICE_ALLOC_SIZE as size_t))
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-        let mut newlen: size_t = (*device)
-            .length
-            .wrapping_add(len)
-            .wrapping_add(MBFL_MEMORY_DEVICE_ALLOC_SIZE as size_t);
-        let mut newbuffer: *mut ::core::ffi::c_uchar = (if true {
-            _safe_ferealloc(
-                (*device).buffer as *mut ::core::ffi::c_void,
-                1 as size_t,
-                newlen,
-                0 as size_t,
-            )
-        } else {
-            _safe_erealloc(
-                (*device).buffer as *mut ::core::ffi::c_void,
-                1 as size_t,
-                newlen,
-                0 as size_t,
-            )
-        }) as *mut ::core::ffi::c_uchar;
-        if php_zend_type_core::ptr_is_absent(newbuffer.is_null()) {
-            return -(1 as ::core::ffi::c_int);
-        }
-        (*device).buffer = newbuffer;
-        (*device).length = newlen;
-    }
-    let mut w: *mut ::core::ffi::c_uchar =
-        (*device).buffer.offset((*device).pos as isize) as *mut ::core::ffi::c_uchar;
-    memcpy(
-        w as *mut ::core::ffi::c_void,
-        psrc as *const ::core::ffi::c_void,
-        len,
-    );
-    (*device).pos = (*device).pos.wrapping_add(len);
-    return 0 as ::core::ffi::c_int;
-}
+
 
 
 

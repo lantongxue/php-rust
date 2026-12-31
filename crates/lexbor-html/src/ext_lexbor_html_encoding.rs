@@ -81,18 +81,8 @@ use php_zend_helpers::sys::{memchr};
 
 use php_lexbor_helpers::lexbor_array_obj_length;
 
-#[inline]
-unsafe fn lxb_html_encoding_create() -> *mut lxb_html_encoding_t {
-    return lexbor_calloc(
-        1 as size_t,
-        ::core::mem::size_of::<lxb_html_encoding_t>() as size_t,
-    ) as *mut lxb_html_encoding_t;
-}
-#[inline]
-unsafe fn lxb_html_encoding_clean(mut em: *mut lxb_html_encoding_t) {
-    lexbor_array_obj_clean(&raw mut (*em).cache);
-    lexbor_array_obj_clean(&raw mut (*em).result);
-}
+
+
 #[inline]
 unsafe fn lxb_html_encoding_meta_entry(
     mut em: *mut lxb_html_encoding_t,
@@ -101,12 +91,7 @@ unsafe fn lxb_html_encoding_meta_entry(
     return lexbor_array_obj_get(&raw mut (*em).result, idx)
         as *mut lxb_html_encoding_entry_t;
 }
-#[inline]
-unsafe fn lxb_html_encoding_meta_length(
-    mut em: *mut lxb_html_encoding_t,
-) -> size_t {
-    return lexbor_array_obj_length(&raw mut (*em).result);
-}
+
 #[inline]
 fn lxb_html_encoding_meta_result(
     em: &mut lxb_html_encoding_t,

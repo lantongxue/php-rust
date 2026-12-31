@@ -98,19 +98,7 @@ pub unsafe fn lexbor_bst_destroy(
     }
     return bst;
 }
-pub unsafe fn lexbor_bst_entry_make(
-    mut bst: *mut lexbor_bst_t,
-    mut size: size_t,
-) -> *mut lexbor_bst_entry_t {
-    let mut new_entry: *mut lexbor_bst_entry_t = lexbor_dobject_calloc((*bst).dobject)
-        as *mut lexbor_bst_entry_t;
-    if php_zend_type_core::ptr_is_absent(new_entry.is_null()) {
-        return ::core::ptr::null_mut::<lexbor_bst_entry_t>();
-    }
-    (*new_entry).size = size;
-    (*bst).tree_length = (*bst).tree_length.wrapping_add(1);
-    return new_entry;
-}
+
 pub unsafe fn lexbor_bst_insert(
     mut bst: *mut lexbor_bst_t,
     mut scope: *mut *mut lexbor_bst_entry_t,

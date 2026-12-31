@@ -10,16 +10,7 @@ pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LXB_PRINT_ERROR: size_t = -(1 as ::core::ffi::c_int) as size_t;
-pub unsafe extern "C" fn lexbor_printf_size(
-    mut format: *const ::core::ffi::c_char,
-    mut args: ...
-) -> size_t {
-    let mut ret: size_t = 0;
-    let mut va: ::core::ffi::VaList<'_>;
-    va = args.clone();
-    ret = lexbor_vprintf_size(format, va);
-    return ret;
-}
+
 pub unsafe fn lexbor_vprintf_size(
     mut format: *const ::core::ffi::c_char,
     mut va: ::core::ffi::VaList<'_>,
@@ -81,18 +72,7 @@ pub unsafe fn lexbor_vprintf_size(
         format = format.offset(1);
     };
 }
-pub unsafe extern "C" fn lexbor_sprintf(
-    mut dst: *mut lxb_char_t,
-    mut size: size_t,
-    mut format: *const ::core::ffi::c_char,
-    mut args: ...
-) -> size_t {
-    let mut ret: size_t = 0;
-    let mut va: ::core::ffi::VaList<'_>;
-    va = args.clone();
-    ret = lexbor_vsprintf(dst, size, format, va);
-    return ret;
-}
+
 pub unsafe fn lexbor_vsprintf(
     mut dst: *mut lxb_char_t,
     mut size: size_t,

@@ -589,32 +589,7 @@ pub unsafe fn mbfl_convert_filter_delete(mut filter: *mut mbfl_convert_filter) {
     _efree(filter as *mut ::core::ffi::c_void);
 }
 
-pub unsafe fn mbfl_convert_filter_feed_string(
-    mut filter: *mut mbfl_convert_filter,
-    mut p: *mut ::core::ffi::c_uchar,
-    mut len: size_t,
-) -> *mut ::core::ffi::c_uchar {
-    loop {
-        let fresh2 = len;
-        len = len.wrapping_sub(1);
-        if !(php_zend_type_core::value_is_nonzero(fresh2)) {
-            break;
-        }
-        let fresh3 = p;
-        p = p.offset(1);
-        if Some(
-            (*filter)
-                .filter_function
-                .expect("non-null function pointer"),
-        )
-        .expect("non-null function pointer")(*fresh3 as ::core::ffi::c_int, filter)
-            < 0 as ::core::ffi::c_int
-        {
-            break;
-        }
-    }
-    return p;
-}
+
 
 
 #[no_mangle]
