@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_one_char_string;
 use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
@@ -155,7 +156,6 @@ extern "C" {
         outquery: *mut *mut zend_string,
     ) -> ::core::ffi::c_int;
     fn pdo_hash_methods(dbh: *mut pdo_dbh_object_t, kind: ::core::ffi::c_int) -> bool;
-    static mut zend_one_char_string: [*mut zend_string; 256];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

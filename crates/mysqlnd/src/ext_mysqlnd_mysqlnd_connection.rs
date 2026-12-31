@@ -1,4 +1,7 @@
 
+use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
+use crate::ext_mysqlnd_mysqlnd_ext_plugin::mysqlnd_plugin_methods_xetters;
+use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_variables::zval_ptr_dtor;
@@ -51,7 +54,6 @@ extern "C" {
     fn mysqlnd_protocol_payload_decoder_factory_free(
         payload_decoder_factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
     );
-    static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
     fn mysqlnd_pfc_free(
         pfc: *mut MYSQLND_PFC,
         stats: *mut MYSQLND_STATS,
@@ -59,7 +61,6 @@ extern "C" {
     );
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     fn mysqlnd_local_infile_default(conn: *mut MYSQLND_CONN_DATA);
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
     fn mysqlnd_cset_escape_slashes(
         cset: *const MYSQLND_CHARSET,
         newstr: *mut ::core::ffi::c_char,
@@ -72,7 +73,6 @@ extern "C" {
         escapestr: *const ::core::ffi::c_char,
         escapestr_len: size_t,
     ) -> zend_ulong;
-    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_pgsql_pgsql_statement::pgsql_stmt_methods;
+use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
@@ -93,7 +95,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type pg_conn = php_zend_layout::PgConn;
 pub type pg_result = php_zend_layout::PgResult;
 extern "C" {
-    static pgsql_stmt_methods: pdo_stmt_methods;
     fn pdo_parse_params(
         stmt: *mut pdo_stmt_t,
         inquery: *mut zend_string,
@@ -101,7 +102,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
-    static mut file_globals: php_file_globals;
     fn PQconnectdb(conninfo: *const ::core::ffi::c_char) -> *mut PGconn;
     fn PQfinish(conn: *mut PGconn);
     fn PQreset(conn: *mut PGconn);

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_redis_cluster::redis_cluster_exception_ce;
 use php_c2rust_main::main_streams::_php_stream_write;
 use php_zend_core::zend_API::add_assoc_double_ex;
 use php_zend_core::zend_alloc::__zend_malloc;
@@ -185,7 +186,6 @@ extern "C" {
         elements: ::core::ffi::c_longlong,
         options: uintptr_t,
     ) -> ::core::ffi::c_int;
-    static mut redis_cluster_exception_ce: *mut zend_class_entry;
     fn redis_check_eof(
         redis_sock: *mut RedisSock,
         no_retry: zend_bool,

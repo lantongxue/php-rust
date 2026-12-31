@@ -1,3 +1,4 @@
+use crate::phpdbg::phpdbg_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_helpers::sys::{memchr, memcpy, memmove, read, write};
 
@@ -15,9 +16,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
-extern "C" {
-    static mut phpdbg_globals: zend_phpdbg_globals;
-}
+
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
 pub type __uint32_t = u32;

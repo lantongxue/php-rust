@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend::zend_strpprintf;
 use php_zend_core::zend_operators::_convert_to_string;
@@ -14,9 +15,7 @@ use php_zend_helpers::sys::{pow};
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_field_length;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_store_length;
-extern "C" {
-    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
-}
+
 pub type __int8_t = i8;
 pub type __uint8_t = u8;
 pub type __int16_t = i16;

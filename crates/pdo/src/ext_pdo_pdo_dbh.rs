@@ -1,3 +1,4 @@
+use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
@@ -125,7 +126,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         namelen: ::core::ffi::c_int,
     ) -> *mut pdo_driver_t;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,

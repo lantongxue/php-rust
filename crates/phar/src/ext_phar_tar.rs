@@ -1,3 +1,4 @@
+use crate::ext_phar_phar::phar_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_read;
@@ -89,7 +90,6 @@ extern "C" {
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    static mut phar_globals: zend_phar_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

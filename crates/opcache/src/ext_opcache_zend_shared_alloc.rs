@@ -1,3 +1,4 @@
+use crate::ext_opcache_zend_accelerator::accel_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_hash::_zend_hash_init;
@@ -14,7 +15,6 @@ use crate::ext_opcache_shared_alloc_posix::zend_alloc_posix_handlers;
 use crate::ext_opcache_shared_alloc_shm::zend_alloc_shm_handlers;
 use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
 extern "C" {
-    static mut accel_globals: zend_accel_globals;
     fn memfd_create(
         __name: *const ::core::ffi::c_char,
         __flags: ::core::ffi::c_uint,

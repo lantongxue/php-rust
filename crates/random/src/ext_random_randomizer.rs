@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_random::random_ce_Random_BrokenRandomEngineError;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_hash::zend_array_dup;
 use php_zend_core::zend_compile::executor_globals;
@@ -53,9 +54,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
-extern "C" {
-    static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

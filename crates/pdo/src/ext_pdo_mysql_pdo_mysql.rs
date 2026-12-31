@@ -1,3 +1,4 @@
+use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_string::zend_known_strings;
@@ -27,7 +28,6 @@ extern "C" {
     fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
     fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_mysql_driver: pdo_driver_t;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
     fn zend_declare_class_constant_ex(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_hash::zend_array_dup;
 use php_zend_core::zend_variables::zval_ptr_dtor;
@@ -25,7 +26,6 @@ use crate::ext_readline_readline_cli::zm_info_cli_readline;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut zend_one_char_string: [*mut zend_string; 256];
     fn rl_callback_handler_install(
         _: *const ::core::ffi::c_char,
         _: Option<rl_vcpfunc_t>,

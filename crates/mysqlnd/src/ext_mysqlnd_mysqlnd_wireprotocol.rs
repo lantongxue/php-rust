@@ -1,4 +1,6 @@
 
+use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
+use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -52,13 +54,11 @@ use crate::ext_mysqlnd_mysqlnd_ps_codec::mysqlnd_ps_fetch_functions;
 use crate::ext_mysqlnd_mysqlnd_ps_codec::ps_fetch_from_1_to_8_bytes;
 extern "C" {
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

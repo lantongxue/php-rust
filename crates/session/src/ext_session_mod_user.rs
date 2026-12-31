@@ -1,4 +1,5 @@
 
+use crate::ext_session_session::ps_globals;
 use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
@@ -15,9 +16,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
-extern "C" {
-    static mut ps_globals: zend_ps_globals;
-}
+
 pub type __uint128_t = u128;
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use crate::ext_opcache_zend_accelerator::accel_globals;
 use php_zend_core::zend::_zend_bailout;
 use crate::zend_API::VaListImpl;
 
@@ -6,7 +7,6 @@ use php_zend_helpers::sys::{asctime, fclose, fflush, fopen, localtime};
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{abort, exit, getpid, strcmp};
 extern "C" {
-    static mut accel_globals: zend_accel_globals;
 
 
 

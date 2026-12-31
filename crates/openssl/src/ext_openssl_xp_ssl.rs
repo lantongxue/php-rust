@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
@@ -119,7 +120,6 @@ pub struct ssl_cipher_st {
 }
 extern "C" {
     static php_stream_socket_ops: php_stream_ops;
-    static mut file_globals: php_file_globals;
     fn X509_verify_cert_error_string(
         n: ::core::ffi::c_long,
     ) -> *const ::core::ffi::c_char;

@@ -12,7 +12,6 @@ extern "C" {
     fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
     fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_firebird_driver: pdo_driver_t;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -394,6 +393,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_string::zend_known_strings;

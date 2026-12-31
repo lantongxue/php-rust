@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_odbc_odbc_stmt::odbc_stmt_methods;
+use crate::ext_pdo_odbc_pdo_odbc::pdo_odbc_pool_mode;
+use crate::ext_pdo_odbc_pdo_odbc::pdo_odbc_pool_on;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -62,10 +65,7 @@ extern "C" {
         inquery: *mut zend_string,
         outquery: *mut *mut zend_string,
     ) -> ::core::ffi::c_int;
-    static mut pdo_odbc_pool_on: zend_ulong;
-    static mut pdo_odbc_pool_mode: zend_ulong;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
-    static odbc_stmt_methods: pdo_stmt_methods;
     fn SQLAllocHandle(
         HandleType: SQLSMALLINT,
         InputHandle: SQLHANDLE,

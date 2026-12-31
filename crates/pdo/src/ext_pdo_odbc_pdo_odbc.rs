@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_string::zend_known_strings;
@@ -25,7 +26,6 @@ extern "C" {
     fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
     fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_odbc_driver: pdo_driver_t;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
     fn SQLSetEnvAttr(
         EnvironmentHandle: SQLHENV,
         Attribute: SQLINTEGER,

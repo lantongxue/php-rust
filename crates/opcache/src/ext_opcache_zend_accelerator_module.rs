@@ -1,3 +1,4 @@
+use crate::ext_opcache_zend_accelerator::accel_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend::zend_resolve_path;
@@ -68,7 +69,6 @@ extern "C" {
         file_handle: *mut zend_file_handle,
         type_0: ::core::ffi::c_int,
     ) -> *mut zend_op_array;
-    static mut accel_globals: zend_accel_globals;
     fn display_ini_entries(module: *mut zend_module_entry);
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
@@ -4761,8 +4761,7 @@ pub type _sym_node = php_zend_layout::SymNode;
 // translation of ZEND_FUNCTION(opcache_jit_blacklist) in
 // ext/opcache/zend_accelerator_module.c.
 // ---------------------------------------------------------------------------
-extern "C" {
-}
+
 
 // Head of Zend/Optimizer/zend_func_info.h's _zend_func_info
 // (num: int, flags: uint32_t, ...); only the flags word is read,

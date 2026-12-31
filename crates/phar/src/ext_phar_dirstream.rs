@@ -1,3 +1,5 @@
+use crate::ext_phar_phar::phar_globals;
+use php_zend_core::zend_string::zend_one_char_string;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -97,8 +99,6 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut phar_globals: zend_phar_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

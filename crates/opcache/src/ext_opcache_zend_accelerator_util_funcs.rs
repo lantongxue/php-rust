@@ -1,3 +1,4 @@
+use crate::ext_opcache_zend_accelerator::accel_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -69,9 +70,7 @@ pub use ::core::arch::x86_64::{
 };
 #[cfg(target_arch = "x86_64")]
 pub type __m128i_u = __m128i;
-extern "C" {
-    static mut accel_globals: zend_accel_globals;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

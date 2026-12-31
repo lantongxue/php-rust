@@ -1,3 +1,5 @@
+use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
+use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
 use php_zend_core::zend::zend_error;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 
@@ -6,8 +8,6 @@ use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 use crate::ext_mysqlnd_mysqlnd_read_buffer::mysqlnd_create_read_buffer;
 extern "C" {
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
-    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
     fn compress(
         dest: *mut Bytef,
         destLen: *mut uLongf,

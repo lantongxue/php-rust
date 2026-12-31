@@ -13,7 +13,6 @@ extern "C" {
     fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
     fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_dblib_driver: pdo_driver_t;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
     fn dberrhandle(handler: EHANDLEFUNC) -> EHANDLEFUNC;
     fn dbexit();
     fn dbgetuserdata(dbproc: *mut DBPROCESS) -> *mut BYTE;
@@ -388,6 +387,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;

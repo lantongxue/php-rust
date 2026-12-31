@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_one_char_string;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
@@ -155,7 +156,6 @@ extern "C" {
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
     fn display_link_numbers(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
-    static mut zend_one_char_string: [*mut zend_string; 256];
     #[link_name = "pcre2_match_8"]
     fn php_pcre2_match(
         _: *const pcre2_code_8,

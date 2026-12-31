@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg::phpdbg_globals;
 use php_c2rust_main::main_streams::_php_stream_stat_path;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
@@ -95,7 +96,6 @@ extern "C" {
         param: *const phpdbg_param_t,
         pointer: *mut *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    static mut phpdbg_globals: zend_phpdbg_globals;
     fn phpdbg_copy_param(_: *const phpdbg_param_t, _: *mut phpdbg_param_t);
     fn phpdbg_clear_param(_: *mut phpdbg_param_t);
 }

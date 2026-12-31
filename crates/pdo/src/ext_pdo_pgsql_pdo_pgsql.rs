@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -78,7 +79,6 @@ extern "C" {
     fn pdo_pgsql_cleanup_notice_callback(H: *mut pdo_pgsql_db_handle);
     fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
     fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
     fn _pdo_pgsql_error(
         dbh: *mut pdo_dbh_t,
         stmt: *mut pdo_stmt_t,

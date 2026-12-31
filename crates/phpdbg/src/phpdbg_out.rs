@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 
+use crate::phpdbg::phpdbg_globals;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_alloc::zend_strndup;
 use crate::phpdbg_io::phpdbg_mixed_write;
@@ -19,7 +20,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
-    static mut phpdbg_globals: zend_phpdbg_globals;
     fn vasprintf(
         __ptr: *mut *mut ::core::ffi::c_char,
         __f: *const ::core::ffi::c_char,

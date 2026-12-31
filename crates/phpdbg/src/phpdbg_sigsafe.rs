@@ -1,3 +1,4 @@
+use crate::phpdbg::phpdbg_globals;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_helpers::sys::{siglongjmp, write};
 // Round 550: sapi/phpdbg TU translated mechanically with
@@ -17,7 +18,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut phpdbg_globals: zend_phpdbg_globals;
     fn zend_mm_set_heap(new_heap: *mut zend_mm_heap) -> *mut zend_mm_heap;
     fn zend_mm_startup_ex(
         handlers: *const zend_mm_handlers,

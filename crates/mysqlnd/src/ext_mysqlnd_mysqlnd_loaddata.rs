@@ -1,4 +1,5 @@
 
+use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_read;
@@ -10,7 +11,6 @@ use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
 use php_c2rust_main::main_streams::_php_stream_opendir;
 extern "C" {
     static mut core_globals: _php_core_globals;
-    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

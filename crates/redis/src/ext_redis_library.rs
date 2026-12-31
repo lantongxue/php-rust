@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_redis::redis_exception_ce;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
@@ -150,7 +151,6 @@ extern "C" {
         max: *const ::core::ffi::c_uchar,
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
-    static mut redis_exception_ce: *mut zend_class_entry;
     fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
     fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
     fn redis_cmd_create(

@@ -5,7 +5,6 @@ extern "C" {
         sqlstate: *mut ::core::ffi::c_char,
         supp: *const ::core::ffi::c_char,
     );
-    static mut zend_one_char_string: [*mut zend_string; 256];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -466,6 +465,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend_string::zend_one_char_string;
 use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
 use php_c2rust_main::main_streams::php_file_le_pstream;
 use php_c2rust_main::main_streams::php_file_le_stream;

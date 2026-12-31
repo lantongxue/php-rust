@@ -1,4 +1,17 @@
 
+use php_zend_core::zend::zend_error_cb;
+use php_zend_core::zend::zend_map_ptr_static_last;
+use php_zend_core::zend::zend_map_ptr_static_size;
+use php_zend_core::zend::zend_post_shutdown_cb;
+use php_zend_core::zend::zend_post_startup_cb;
+use php_zend_core::zend_compile::zend_compile_file;
+use php_zend_core::zend_extensions::zend_extensions;
+use php_zend_core::zend_func_info::zend_func_info_rid;
+use php_zend_core::zend_inheritance::zend_inheritance_cache_add;
+use php_zend_core::zend_inheritance::zend_inheritance_cache_get;
+use php_zend_core::zend_observer::zend_observer_fcall_op_array_extension;
+use php_zend_core::zend_string::zend_one_char_string;
+use php_zend_core::zend_system_id::zend_system_id;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -191,13 +204,10 @@ extern "C" {
         __data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zend_get_page_size() -> size_t;
-    static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     static mut zend_stream_open_function:
         php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
-    static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
-    static mut zend_post_shutdown_cb: php_zend_layout::OptRustFn0<()>;
     static mut zend_accel_schedule_restart_hook:
         php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
     fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
@@ -207,29 +217,21 @@ extern "C" {
         name: *const zend_string,
         scope: *mut zend_class_entry,
     ) -> zend_result;
-    static mut zend_map_ptr_static_last: size_t;
-    static mut zend_map_ptr_static_size: size_t;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn php_stream_xport_get_hash() -> *mut HashTable;
-    static mut zend_extensions: zend_llist;
     static mut core_globals: _php_core_globals;
     fn zend_do_link_class(
         ce: *mut zend_class_entry,
         lc_parent_name: *mut zend_string,
         key: *const zend_string,
     ) -> *mut zend_class_entry;
-    static mut zend_inheritance_cache_get: php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut zend_class_entry>;
-    static mut zend_inheritance_cache_add: php_zend_layout::OptRustFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry>;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn php_child_init();
     fn php_request_startup() -> zend_result;
     fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);
-    static mut zend_system_id: [::core::ffi::c_char; 32];
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
@@ -249,8 +251,6 @@ extern "C" {
     static mut jit_globals: zend_jit_globals;
     fn zend_jit_check_support() -> ::core::ffi::c_int;
     fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool);
-    static mut zend_func_info_rid: ::core::ffi::c_int;
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
 }
 pub type size_t = usize;

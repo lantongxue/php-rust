@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_soap_soap::soap_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -96,7 +97,6 @@ extern "C" {
         date_obj: *const php_date_obj,
     ) -> *mut zend_string;
     fn php_date_get_interface_ce() -> *mut zend_class_entry;
-    static mut soap_globals: zend_soap_globals;
     fn get_node_ex(
         node: xmlNodePtr,
         name: *const ::core::ffi::c_char,

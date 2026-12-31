@@ -1,3 +1,5 @@
+use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
+use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_read;
@@ -24,8 +26,6 @@ use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_setup;
 use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_enable;
 extern "C" {
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
-    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

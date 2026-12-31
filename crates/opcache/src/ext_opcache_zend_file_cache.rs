@@ -1,3 +1,5 @@
+use crate::ext_opcache_zend_accelerator::accel_globals;
+use php_zend_core::zend_system_id::zend_system_id;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -74,12 +76,10 @@ extern "C" {
         size: *mut size_t,
     ) -> accel_time_t;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    static mut accel_globals: zend_accel_globals;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
     fn zend_serialize_opcode_handler(op: *mut zend_op);
     fn zend_deserialize_opcode_handler(op: *mut zend_op);
-    static mut zend_system_id: [::core::ffi::c_char; 32];
     static mut jit_globals: zend_jit_globals;
     fn writev(
         __fd: ::core::ffi::c_int,

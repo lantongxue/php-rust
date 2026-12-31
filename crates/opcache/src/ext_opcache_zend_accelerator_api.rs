@@ -1,9 +1,5 @@
-extern "C" {
+use crate::ext_opcache_zend_accelerator::accel_globals;
 
-
-
-    static mut accel_globals: zend_accel_globals;
-}
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

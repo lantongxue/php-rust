@@ -1,3 +1,4 @@
+use crate::ext_pdo_mysql_mysql_statement::mysql_stmt_methods;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::add_next_index_string;
@@ -43,7 +44,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
-    static mysql_stmt_methods: pdo_stmt_methods;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

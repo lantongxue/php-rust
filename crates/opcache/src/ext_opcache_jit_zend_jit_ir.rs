@@ -70,6 +70,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend::zend_dtrace_enabled;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_32;
@@ -68932,8 +68933,6 @@ extern "C" {
     // the module.
     static mut zend_execute_ex:
         php_zend_layout::OptRustFn1<*mut c_void, ()>;
-    // zend.h:413.
-    static mut zend_dtrace_enabled: bool;
     // SAPI.h; sizeof(sapi_module_struct) == 288,
     // name@0 (probed), only name is read.
     static mut sapi_module: [u8; 288];

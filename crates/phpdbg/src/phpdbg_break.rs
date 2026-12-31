@@ -2,10 +2,10 @@
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::phpdbg_prompt::phpdbg_prompt_commands;
 use crate::phpdbg_bp::phpdbg_delete_breakpoint;
 extern "C" {
     fn phpdbg_set_breakpoint_at(param: *const phpdbg_param_t);
-    static phpdbg_prompt_commands: [phpdbg_command_t; 0];
 }
 pub type __int64_t = i64;
 pub type __uint64_t = u64;

@@ -1,6 +1,4 @@
-extern "C" {
-    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
-}
+
 pub type size_t = usize;
 pub type zend_uchar = ::core::ffi::c_uchar;
 pub type MYSQLND_READ_BUFFER = st_mysqlnd_read_buffer;
@@ -8,6 +6,7 @@ pub type st_mysqlnd_read_buffer = php_zend_layout::StMysqlndReadBuffer;
 pub type st_mysqlnd_allocator_methods = php_zend_layout::StMysqlndAllocatorMethods;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use php_zend_helpers::DBG_ENTER;
 use php_zend_helpers::sys::{memcpy};
 
