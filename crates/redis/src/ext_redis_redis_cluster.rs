@@ -1566,7 +1566,6 @@ unsafe extern "C" fn cluster_send_rcmd_ex(
 pub static mut redis_cluster_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut redis_cluster_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
