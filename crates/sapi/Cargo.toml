@@ -1,0 +1,38 @@
+[package]
+name = "php-sapi"
+version = "0.1.0"
+edition = "2021"
+description = "SAPI/harness modules extracted from the root crate (pure-Rust line round 175); FFI quarantine crate"
+license = "PHP-3.01 AND Zend-2.0"
+
+[lib]
+name = "php_sapi"
+path = "src/lib.rs"
+
+[dependencies]
+libc = "0.2"
+php-c2rust-apcu = { path = "../apcu" }
+php-c2rust-ctype = { path = "../ctype" }
+php-c2rust-date = { path = "../date" }
+php-c2rust-event = { path = "../event" }
+php-c2rust-ext = { path = "../ext" }
+php-c2rust-hash = { path = "../hash" }
+php-c2rust-igbinary = { path = "../igbinary" }
+php-c2rust-imagick = { path = "../imagick" }
+php-c2rust-intl = { path = "../intl" }
+php-c2rust-json = { path = "../json" }
+php-c2rust-main = { path = "../main" }
+php-c2rust-msgpack = { path = "../msgpack" }
+php-c2rust-opcache = { path = "../opcache" }
+php-c2rust-pcre = { path = "../pcre" }
+php-c2rust-random = { path = "../random" }
+php-c2rust-redis = { path = "../redis" }
+php-c2rust-reflection = { path = "../reflection" }
+php-c2rust-spl = { path = "../spl" }
+php-c2rust-standard = { path = "../standard" }
+php-c2rust-uri = { path = "../uri" }
+php-c2rust-xdebug = { path = "../xdebug" }
+php-zend-core = { path = "../zend-core" }
+php-zend-helpers = { path = "../zend-helpers" }
+php-zend-layout = { path = "../zend-layout" }
+php-zend-type-core = { path = "../zend-type-core" }

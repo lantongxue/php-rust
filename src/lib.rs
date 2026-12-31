@@ -149,13 +149,13 @@ pub use php_c2rust_json::ext_json_parser; // pure-Rust line: crates/json
 pub use php_c2rust_json::ext_json_scanner; // pure-Rust line: crates/json
 pub use php_c2rust_pcre::ext_pcre; // pure-Rust line: crates/pcre
 pub use php_c2rust_reflection::ext_reflection; // pure-Rust line: crates/reflection
-pub mod zend_alloc_shim;
-pub mod zend_alloc_shim_generated;
+pub use php_sapi::zend_alloc_shim; // pure-Rust line round 175: crates/sapi
+pub use php_sapi::zend_alloc_shim_generated; // pure-Rust line round 175: crates/sapi
 pub use php_zend_core::zend_exceptions; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::zend_execute_API; // pure-Rust line round 174: crates/zend-core
 pub use php_zend_core::zend_float; // pure-Rust line round 170: crates/zend-core
 pub use php_zend_core::zend_gc; // pure-Rust line round 172: crates/zend-core
-pub mod harness;
+pub use php_sapi::harness; // pure-Rust line round 175: crates/sapi
 // Round 501: lexbor encoding/url/unicode/punycode live in their own
 // crates (generated data tables; see Cargo.toml). Nothing in Rust
 // names them — the uri/dom modules call them through extern "C" —
@@ -171,8 +171,8 @@ pub use php_c2rust_xdebug;
 pub use php_c2rust_event;
 pub use php_c2rust_igbinary;
 pub use php_c2rust_msgpack;
-pub mod cli_server;
-pub mod cgi;
+pub use php_sapi::cli_server; // pure-Rust line round 175: crates/sapi
+pub use php_sapi::cgi; // pure-Rust line round 175: crates/sapi
 pub use php_zend_core::ps_title; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_object_handlers; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::zend_objects; // pure-Rust line round 172: crates/zend-core
@@ -183,31 +183,7 @@ pub use php_zend_core::zend_variables; // pure-Rust line round 172: crates/zend-
 pub use php_zend_core::zend_hash; // pure-Rust line round 172: crates/zend-core
 pub use php_zend_core::zend_string; // pure-Rust line round 171: crates/zend-core
 
-/// Test-harness helper: start the real Zend memory manager once per process
-/// and hold a process-wide lock for the duration of the calling test.
-///
-/// The translated code allocates through the MM, so tests must call this
-/// before any allocation. It mirrors the C engine calling
-/// `start_memory_manager()` during startup (Zend/zend_alloc.c). It also
-/// runs `zend_interned_strings_init()` (Zend/zend_string.c), which builds
-/// the interned `zend_empty_string`, the 256 one-char strings and the
-/// known-strings table that `zend_long_to_str` / `zend_double_to_str` /
-/// `zval_get_string_func` read — without it those return null pointers.
-/// The lock is required because Rust runs a test binary's tests on
-/// parallel threads while the NTS Zend MM is single-threaded global state:
-/// without it, tests racing on the shared heap segfault (verified 2026-12-01).
-/// Bind the returned guard (`let _mm = init_mm_for_tests();`) so it lives
-/// until the end of the test.
-pub fn init_mm_for_tests() -> std::sync::MutexGuard<'static, ()> {
-    static MM_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-    let guard = MM_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-    static ONCE: ::std::sync::Once = ::std::sync::Once::new();
-    ONCE.call_once(|| unsafe {
-        zend_alloc::start_memory_manager();
-        zend_string::zend_interned_strings_init();
-    });
-    guard
-}
+pub use php_sapi::init_mm_for_tests; // pure-Rust line round 175: crates/sapi
 pub use php_c2rust_random::ext_random_csprng; // pure-Rust line: crates/random
 pub use php_c2rust_random::ext_random_engine_mt19937; // pure-Rust line: crates/random
 pub use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64; // pure-Rust line: crates/random
