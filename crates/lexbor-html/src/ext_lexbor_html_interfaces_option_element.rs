@@ -409,7 +409,7 @@ use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lxb_dom_element_attr_by_id, l
 use php_lexbor_helpers::lxb_html_document_original_ref;
 #[no_mangle]
 
-pub unsafe extern "C" fn lxb_html_option_element_interface_create(
+pub unsafe fn lxb_html_option_element_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_option_element_t {
     let mut element: *mut lxb_html_option_element_t = ::core::ptr::null_mut::<

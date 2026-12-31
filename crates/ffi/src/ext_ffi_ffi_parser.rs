@@ -12714,7 +12714,7 @@ unsafe fn parse_CHARACTER(
     sym = get_sym();
     return sym;
 }
-unsafe extern "C" fn parse() {
+unsafe fn parse() {
     let mut sym: ::core::ffi::c_int = 0;
     ffi_globals.text = ffi_globals.buf;
     ffi_globals.pos = ffi_globals.text;

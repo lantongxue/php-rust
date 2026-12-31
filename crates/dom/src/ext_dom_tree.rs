@@ -309,7 +309,7 @@ use php_dom_helpers::php_dom_obj_from_obj;
 use php_dom_helpers::php_dom_follow_spec_doc_ref;
 #[no_mangle]
 
-pub unsafe extern "C" fn dom_parent_node_children(
+pub unsafe fn dom_parent_node_children(
     mut obj: *mut dom_object,
 ) -> *mut zval {
     return dom_get_prop_checked_offset(

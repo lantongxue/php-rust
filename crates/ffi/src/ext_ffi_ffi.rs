@@ -1088,7 +1088,7 @@ use php_zend_helpers::zend_hash_add_new_ptr;
 use php_zend_helpers::zend_hash_str_add_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_str_add_new_ptr(
+unsafe fn zend_hash_str_add_new_ptr(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -5975,7 +5975,7 @@ unsafe fn zend_ffi_field_hash_dtor(mut zv: *mut zval) {
     zend_ffi_type_dtor((*field).type_0);
     _efree(field as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn zend_ffi_field_hash_persistent_dtor(mut zv: *mut zval) {
+unsafe fn zend_ffi_field_hash_persistent_dtor(mut zv: *mut zval) {
     let mut field: *mut zend_ffi_field = (*zv).value.ptr as *mut zend_ffi_field;
     zend_ffi_type_dtor((*field).type_0);
     free(field as *mut ::core::ffi::c_void);
@@ -5985,7 +5985,7 @@ unsafe fn zend_ffi_symbol_hash_dtor(mut zv: *mut zval) {
     zend_ffi_type_dtor((*sym).type_0);
     _efree(sym as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn zend_ffi_symbol_hash_persistent_dtor(mut zv: *mut zval) {
+unsafe fn zend_ffi_symbol_hash_persistent_dtor(mut zv: *mut zval) {
     let mut sym: *mut zend_ffi_symbol = (*zv).value.ptr as *mut zend_ffi_symbol;
     zend_ffi_type_dtor((*sym).type_0);
     free(sym as *mut ::core::ffi::c_void);
@@ -5995,7 +5995,7 @@ unsafe fn zend_ffi_tag_hash_dtor(mut zv: *mut zval) {
     zend_ffi_type_dtor((*tag).type_0);
     _efree(tag as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn zend_ffi_tag_hash_persistent_dtor(mut zv: *mut zval) {
+unsafe fn zend_ffi_tag_hash_persistent_dtor(mut zv: *mut zval) {
     let mut tag: *mut zend_ffi_tag = (*zv).value.ptr as *mut zend_ffi_tag;
     zend_ffi_type_dtor((*tag).type_0);
     free(tag as *mut ::core::ffi::c_void);
@@ -10000,7 +10000,7 @@ unsafe fn zend_ffi_remember_type(
     );
     return type_0;
 }
-unsafe extern "C" fn zend_ffi_load(
+unsafe fn zend_ffi_load(
     mut filename: *const ::core::ffi::c_char,
     mut preload: bool,
 ) -> *mut zend_ffi {
@@ -15313,7 +15313,7 @@ unsafe fn zend_fake_get_constructor(
     return ::core::ptr::null_mut::<zend_function>();
 }
 #[inline(never)]
-unsafe extern "C" fn zend_bad_array_access(mut ce: *mut zend_class_entry) {
+unsafe fn zend_bad_array_access(mut ce: *mut zend_class_entry) {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot use object of type %s as array\0" as *const u8
@@ -15352,7 +15352,7 @@ unsafe fn zend_fake_unset_dimension(
     zend_bad_array_access((*obj).ce as *mut zend_class_entry);
 }
 #[inline(never)]
-unsafe extern "C" fn zend_bad_property_access(mut ce: *mut zend_class_entry) {
+unsafe fn zend_bad_property_access(mut ce: *mut zend_class_entry) {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot access property of object of type %s\0" as *const u8

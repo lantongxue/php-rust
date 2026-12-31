@@ -129,7 +129,7 @@ pub(crate) unsafe fn lxb_html_document_original_ref(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn lxb_html_body_element_interface_create(
+pub unsafe fn lxb_html_body_element_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_body_element_t {
     let mut element: *mut lxb_html_body_element_t = ::core::ptr::null_mut::<

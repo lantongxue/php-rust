@@ -1332,7 +1332,7 @@ pub unsafe fn zval_get_double(op: *const zval) -> ::core::ffi::c_double {
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_truncate(
+pub unsafe fn zend_string_truncate(
     s: *mut zend_string,
     len: usize,
     persistent: bool,
@@ -2232,7 +2232,7 @@ extern "C" {
     ) -> ::core::ffi::c_longlong;
 }
 #[inline]
-pub unsafe extern "C" fn atoi(nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
+pub unsafe fn atoi(nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
     strtol(nptr, ::core::ptr::null_mut(), 10 as ::core::ffi::c_int) as ::core::ffi::c_int
 }
 #[inline]
@@ -2748,7 +2748,7 @@ pub fn DBG_ERR(msg: *const ::core::ffi::c_char) {
     let _ = msg;
 }
 #[inline]
-pub unsafe extern "C" fn atol(nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_long {
+pub unsafe fn atol(nptr: *const ::core::ffi::c_char) -> ::core::ffi::c_long {
     strtol(nptr, ::core::ptr::null_mut(), 10 as ::core::ffi::c_int)
 }
 #[inline]
@@ -2760,7 +2760,7 @@ pub unsafe fn tolower(c: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
 }
 #[inline]
-pub unsafe extern "C" fn toupper(c: ::core::ffi::c_int) -> ::core::ffi::c_int {
+pub unsafe fn toupper(c: ::core::ffi::c_int) -> ::core::ffi::c_int {
     if c >= -(128 as ::core::ffi::c_int) && c < 256 as ::core::ffi::c_int {
         *(*__ctype_toupper_loc()).offset(c as isize) as ::core::ffi::c_int
     } else {
