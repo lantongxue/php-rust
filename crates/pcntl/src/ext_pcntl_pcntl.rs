@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_enum::zend_enum_add_case_cstr;
+use php_zend_core::zend_exceptions::zend_exception_set_previous;
+use php_zend_core::zend_enum::zend_register_internal_enum;
 use php_zend_core::zend_operators::zend_long_to_str;
 use php_zend_core::zend_operators::zval_try_get_long;
 use php_zend_core::zend_constants::zend_register_long_constant;
@@ -9,7 +12,7 @@ use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_real_init_packed;
 use php_zend_core::zend_fibers::zend_fiber_switch_block;
 use php_zend_core::zend_fibers::zend_fiber_switch_unblock;
-use php_zend_helpers::core_api3::{zend_enum_add_case_cstr, zend_exception_set_previous, zend_register_internal_enum};
+
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_is_callable_ex, zend_try_assign_typed_ref_long};
 use php_c2rust_main::main_ticks::php_add_tick_function;
 use php_zend_helpers::core_api::{_zend_new_array, add_assoc_double_ex, add_assoc_long_ex, add_next_index_long, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_hash_destroy, zend_hash_index_find, zend_hash_index_update, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor, zval_ptr_safe_dtor};

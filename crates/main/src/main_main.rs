@@ -1,3 +1,7 @@
+use php_zend_core::zend_opcode::destroy_op_array;
+use php_zend_core::zend_exceptions::zend_exception_error;
+use php_zend_core::zend_exceptions::zend_throw_error_exception;
+use php_zend_core::zend_exceptions::zend_trace_to_string;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_operators::zend_binary_strncasecmp;
 use php_zend_core::zend_operators::zend_long_to_str;
@@ -68,7 +72,7 @@ use php_zend_helpers::decl5::{get_zend_version};
 use php_zend_helpers::decl4::{sapi_activate, sapi_add_header_ex, sapi_flush, sapi_get_stat, sapi_getenv, sapi_header_op};
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, zend_register_standard_ini_entries};
 use crate::main_streams::_php_stream_read;
-use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_error, zend_error_zstr, zend_parse_parameters, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_error_exception, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_error, zend_error_zstr, zend_parse_parameters, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{fprintf, open};
 use php_zend_helpers::sys::{__sigsetjmp, fwrite, localtime_r, stat};
@@ -200,7 +204,6 @@ extern "C" {
         retval: *mut zval,
         file_handle: *mut zend_file_handle,
     ) -> zend_result;
-    fn destroy_op_array(op_array: *mut zend_op_array);
     static mut module_registry: HashTable;
     fn zend_register_functions(
         scope: *mut zend_class_entry,
@@ -268,11 +271,6 @@ extern "C" {
         bytes: *mut ::core::ffi::c_void,
         size: size_t,
     );
-    fn zend_exception_error(
-        exception: *mut zend_object,
-        severity: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_trace_to_string(trace: *const HashTable, include_main: bool) -> *mut zend_string;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     fn zend_startup_system_id();
     fn zend_finalize_system_id();

@@ -1,7 +1,8 @@
+use php_zend_core::zend_enum::zend_enum_get_case;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_real_init_mixed;
 use php_zend_core::zend_hash::zend_hash_update_ind;
-use php_zend_helpers::core_api3::{object_init, zend_enum_get_case, zend_mangle_property_name, zend_separate_class_constants_table};
+use php_zend_helpers::core_api3::{object_init, zend_mangle_property_name, zend_separate_class_constants_table};
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_lookup_class, zend_unmangle_property_name_ex};
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_error, zend_hash_index_update, zend_hash_next_index_insert, zval_ptr_dtor};

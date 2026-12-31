@@ -1,3 +1,5 @@
+use php_zend_core::zend_opcode::destroy_op_array;
+use php_zend_core::zend_closures::zend_get_closure_method_def;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateLong;
 use php_zend_core::zend_ini::OnUpdateReal;
@@ -54,12 +56,10 @@ extern "C" {
     static mut accel_globals: zend_accel_globals;
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
-    fn destroy_op_array(op_array: *mut zend_op_array);
     static mut module_registry: HashTable;
     fn display_ini_entries(module: *mut zend_module_entry);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_closure_method_def(obj: *mut zend_object) -> *const zend_function;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn php_format_date(

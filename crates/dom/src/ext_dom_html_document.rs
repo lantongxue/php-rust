@@ -1,7 +1,8 @@
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_helpers::decl2::{xmlAddChild, xmlDocGetRootElement, xmlFreeNode, xmlNewDocNode, xmlNewDocText, xmlPathToURI, xmlReplaceNode, xmlStrcat, xmlUnlinkNode};
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_write};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_get_stream_context;
-use php_zend_helpers::core_api::{zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_parse_parameters, zend_throw_error, zend_throw_exception_ex, zend_value_error};
+use php_zend_helpers::core_api::{zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_parse_parameters, zend_throw_error, zend_value_error};
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp, strstr, xmlStrEqual, xmlStrdup};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_pretend_ctx_error_ex;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;

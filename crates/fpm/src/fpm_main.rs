@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_ini_parser::zend_parse_ini_string;
 use php_zend_core::zend_operators::zend_str_tolower;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateString;
@@ -99,13 +100,6 @@ extern "C" {
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     static mut module_registry: HashTable;
     fn display_ini_entries(module: *mut zend_module_entry);
-    fn zend_parse_ini_string(
-        str: *const ::core::ffi::c_char,
-        unbuffered_errors: bool,
-        scanner_mode: ::core::ffi::c_int,
-        ini_parser_cb: zend_ini_parser_cb_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;

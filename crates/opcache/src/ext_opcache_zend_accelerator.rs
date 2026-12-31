@@ -1,4 +1,8 @@
 
+use php_zend_core::zend_opcode::destroy_op_array;
+use php_zend_core::zend_opcode::init_op_array;
+use php_zend_core::zend_exceptions::zend_exception_error;
+use php_zend_core::zend_exceptions::zend_exception_restore;
 use php_zend_core::zend_optimizer::zend_optimize_script;
 use php_zend_core::zend_ini::zend_alter_ini_entry_chars;
 use php_zend_core::zend_constants::zend_get_constant_str;
@@ -178,11 +182,6 @@ extern "C" {
     static mut zend_inheritance_cache_get: php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut zend_class_entry>;
     static mut zend_inheritance_cache_add: php_zend_layout::OptRustFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry>;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    fn zend_exception_restore();
-    fn zend_exception_error(
-        exception: *mut zend_object,
-        severity: ::core::ffi::c_int,
-    ) -> zend_result;
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut sapi_module: sapi_module_struct;
@@ -212,12 +211,6 @@ extern "C" {
     fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool);
     static mut zend_func_info_rid: ::core::ffi::c_int;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    fn init_op_array(
-        op_array: *mut zend_op_array,
-        type_0: uint8_t,
-        initial_ops_size: ::core::ffi::c_int,
-    );
-    fn destroy_op_array(op_array: *mut zend_op_array);
     fn zend_user_exception_handler();
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
 }

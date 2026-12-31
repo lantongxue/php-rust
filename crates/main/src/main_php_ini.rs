@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_ini_parser::zend_parse_ini_file;
+use php_zend_core::zend_ini_parser::zend_parse_ini_string;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_operators::zend_str_tolower;
 use php_zend_core::zend_ini::zend_alter_ini_entry_ex;
@@ -65,20 +67,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn free_estring(str_p: *mut *mut ::core::ffi::c_char);
-    fn zend_parse_ini_file(
-        fh: *mut zend_file_handle,
-        unbuffered_errors: bool,
-        scanner_mode: ::core::ffi::c_int,
-        ini_parser_cb: zend_ini_parser_cb_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
-    fn zend_parse_ini_string(
-        str: *const ::core::ffi::c_char,
-        unbuffered_errors: bool,
-        scanner_mode: ::core::ffi::c_int,
-        ini_parser_cb: zend_ini_parser_cb_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     fn scandir(

@@ -55,6 +55,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_exceptions::zend_throw_exception_internal;
 use php_zend_core::zend_hash::_zend_handle_numeric_str;
 use php_zend_core::zend_vm_opcodes::zend_get_opcode_flags;
 use php_zend_helpers::core_api2::{zend_objects_store_del};
@@ -136,7 +137,6 @@ pub const EG_VM_STACK_OFFSET: usize = 496;
 extern "C" {
     fn zend_clean_and_cache_symbol_table(symbol_table: *mut HashTable);
     fn zend_free_extra_named_params(extra_named_params: *mut HashTable);
-    fn zend_throw_exception_internal(exception: *mut c_void);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_deprecated_function(fbc: *const zend_function);
     fn zend_nodiscard_function(fbc: *const zend_function);

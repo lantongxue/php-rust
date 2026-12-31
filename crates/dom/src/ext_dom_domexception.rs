@@ -1,5 +1,6 @@
+use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_issue_error;
-use php_zend_helpers::core_api::{zend_throw_exception};
+
 use crate::ext_dom_php_dom::dom_domexception_class_entry;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;

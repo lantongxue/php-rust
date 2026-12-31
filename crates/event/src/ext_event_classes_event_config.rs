@@ -1,6 +1,7 @@
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_helpers::decl4::{event_config_avoid_method, event_config_new, event_config_require_features, event_config_set_flag, event_config_set_max_dispatch_interval};
 use crate::ext_event_php_event::php_event_get_exception;
-use php_zend_helpers::core_api::{zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{zend_parse_parameters, zend_wrong_parameters_none_error};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_config = php_zend_layout::EventConfig;

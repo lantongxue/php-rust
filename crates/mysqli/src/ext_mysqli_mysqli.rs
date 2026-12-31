@@ -1,3 +1,4 @@
+use php_zend_core::zend_interfaces::zend_create_internal_iterator_zval;
 use php_zend_core::zend_object_handlers::zend_get_property_info;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_object_handlers::zend_std_has_property;
@@ -22,7 +23,7 @@ use php_zend_core::zend_hash::zend_symtable_to_proptable;
 use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_clean;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_destroy;
-use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval, zend_register_internal_class_with_flags};
+use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
 use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_class_implements, zend_hash_add, zend_hash_destroy, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};

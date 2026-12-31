@@ -272,7 +272,8 @@ pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V5<zend_string, xmlC
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
-use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval};
+
+use php_zend_core::zend_interfaces::zend_create_internal_iterator_zval;
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use crate::ext_dom_obj_map::php_dom_obj_map_get_ns_named_item_into_zval;

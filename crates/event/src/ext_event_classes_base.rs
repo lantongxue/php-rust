@@ -1,6 +1,7 @@
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_helpers::decl7::{event_base_dispatch, event_base_free, event_base_get_features, event_base_get_method, event_base_gettimeofday_cached, event_base_got_break, event_base_got_exit, event_base_loop, event_base_loopcontinue, event_base_loopexit, event_base_new, event_base_new_with_config, event_base_priority_init, event_base_set, event_base_update_cache_time, event_pending, event_reinit};
 use crate::ext_event_php_event::php_event_ce;
-use php_zend_helpers::core_api::{php_error_docref, zend_parse_parameters, zend_throw_error, zend_throw_exception_ex, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{php_error_docref, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_event_php_event::php_event_config_ce;
 use crate::ext_event_php_event::php_event_get_exception;

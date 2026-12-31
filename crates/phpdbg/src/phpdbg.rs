@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_opcode::destroy_op_array;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_ini::zend_alter_ini_entry_ex;
 use php_zend_core::zend_constants::zend_register_constant;
@@ -114,7 +115,6 @@ extern "C" {
     static mut stdin: *mut FILE;
     static mut stdout: *mut FILE;
     static mut stderr: *mut FILE;
-    fn destroy_op_array(op_array: *mut zend_op_array);
     fn _zend_mm_alloc(heap: *mut zend_mm_heap, size: size_t) -> *mut ::core::ffi::c_void;
     fn _zend_mm_free(heap: *mut zend_mm_heap, p: *mut ::core::ffi::c_void);
     fn _zend_mm_realloc(

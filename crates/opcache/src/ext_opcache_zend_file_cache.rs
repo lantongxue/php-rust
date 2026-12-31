@@ -1,3 +1,5 @@
+use php_zend_core::zend_opcode::destroy_zend_class;
+use php_zend_core::zend_opcode::zend_function_dtor;
 use php_zend_core::zend_property_hooks::zend_hooked_object_get_iterator;
 use php_zend_helpers::decl7::{__msan_unpoison};
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
@@ -33,8 +35,6 @@ extern "C" {
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut accel_globals: zend_accel_globals;
     static std_object_handlers: zend_object_handlers;
-    fn zend_function_dtor(zv: *mut zval);
-    fn destroy_zend_class(zv: *mut zval);
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_extend(last: size_t);
     fn zend_alloc_ce_cache(type_name: *mut zend_string);

@@ -1,5 +1,6 @@
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use crate::ext_event_php_event::php_event_base_ce;
-use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name};
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_parse_parameters, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name};
 use php_zend_helpers::sys::{strlcpy};
 use crate::ext_event_php_event::php_event_get_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;

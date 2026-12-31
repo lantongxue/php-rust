@@ -1,10 +1,13 @@
+use php_zend_core::zend_exceptions::zend_is_unwind_exit;
+use php_zend_core::zend_exceptions::zend_throw_exception;
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_list::zend_fetch_resource2;
 use php_zend_core::zend_list::zend_fetch_resource2_ex;
 use php_zend_helpers::decl4::{event_base_loopbreak};
-use php_zend_helpers::core_api3::{zend_is_unwind_exit};
+
 use php_zend_helpers::core_api2::{php_file_le_pstream, php_file_le_stream, zend_call_function, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_string};
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
-use php_zend_helpers::core_api::{php_error_docref, zend_throw_exception, zend_throw_exception_ex, zval_ptr_dtor, zval_ptr_safe_dtor};
+use php_zend_helpers::core_api::{php_error_docref, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::sys::{fileno};
 use php_zend_helpers::sys::{__errno_location, evutil_inet_ntop};
 use php_zend_helpers::sys::{strlen};

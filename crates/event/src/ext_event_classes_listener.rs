@@ -1,8 +1,9 @@
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::core_api3::{zend_fcall_info_init};
 use php_zend_helpers::core_api2::{zend_is_callable};
 use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_long, add_next_index_string, object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_long, add_next_index_string, object_init_ex, php_error_docref, zend_parse_parameters, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{evutil_closesocket, evutil_inet_ntop, evutil_make_socket_nonblocking, explicit_bzero, strlcpy};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use crate::ext_event_php_event::php_event_base_ce;

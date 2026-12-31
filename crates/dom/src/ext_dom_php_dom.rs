@@ -1,3 +1,5 @@
+use php_zend_core::zend_enum::zend_enum_add_case_cstr;
+use php_zend_core::zend_enum::zend_register_internal_enum;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_object_handlers::zend_get_property_info;
 use php_zend_core::zend_operators::zend_is_true;
@@ -416,16 +418,6 @@ extern "C" {
         property: *mut zval,
         strict: bool,
     ) -> bool;
-    fn zend_register_internal_enum(
-        name: *const ::core::ffi::c_char,
-        type_0: uint8_t,
-        functions: *const zend_function_entry,
-    ) -> *mut zend_class_entry;
-    fn zend_enum_add_case_cstr(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-        value: *mut zval,
-    );
     static mut xmlFree: xmlFreeFunc;
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
     static mut zend_ce_exception: *mut zend_class_entry;
