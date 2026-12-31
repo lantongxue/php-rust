@@ -6368,3 +6368,81 @@ standard offset 2880。php-test
   分片：src 模块 crate:: 引用普查、
   锚点按 crate、dl 登记表；应用验证
   推送单线。php-test 不刷新。
+
+## 第 173 轮（2026-12-31，zend-core 整簇扩 27 模块）
+
+- b1 整簇迁入 zend-core 19 模块
+  （optimizer 簇 block_pass/compact_
+  literals/dce/dfa_pass/escape_analysis/
+  nop_removal/optimize_func_calls/pass1/
+  pass3/sccp/scdf/zend_call_graph/
+  zend_cfg/zend_func_info/zend_inference/
+  zend_optimizer/zend_ssa + zend_
+  operators/zend_object_handlers；外部
+  引用改 extern 声明，src 暂加导出 12
+  处；首验 E0603 zend_get_special_const
+  私有改 pub 保留）`58b1375d` offset2200
+  双边同 39 过/1 跳。
+- b2 调用方转换 165 文件（KEEP helpers
+  内部 17 符号，core 内部引用修复；
+  sccp scdf_*/optimizer call_graph/
+  ini_scanner stream_fixup 锚点恢复
+  extern 声明，jit_ir/jit_helpers/
+  jit_vm_helpers 锚点文件恢复，intl
+  stage common 恢复）3 段推送
+  `92a4f6fd` offset2240 双边 oracle
+  36 过/4 跳、Rust 35 过/1 失败 =
+  已知 proc_open_array 抖动，首跑保留。
+- b3 剥整簇导出 56 处 + extern 转
+  Rust ABI 7 处 `3a62bc94` offset2280
+  双边同 35 过/5 跳。
+- b4 整簇迁入 8 模块（zend_closures/
+  zend_enum/zend_exceptions/zend_ini_
+  parser/zend_opcode/zend_default_
+  classes/zend_interfaces/zend_builtin_
+  functions；VaListImpl 改 core 路径，
+  src 暂加导出 5 处；首验 E0603 两处
+  私有改 pub 保留）`840d7701`
+  offset2320 双边同 40 过。
+- b5 调用方转换 128 文件（jit_ir/intl
+  锚点恢复、helpers zend_throw_error_
+  exception 声明恢复、zend_execute
+  destroy_op_array/closure cast；重启
+  丢锁一次，树完好重取 HELD 续跑，
+  未重复推送）3 段推送 `35726da8`
+  offset2360 双边同 40 过。
+- b6 剥导出 27 处 `80436db2`
+  offset2400 双边同 39 过/1 失败。
+  各批 Rust 独有失败 0（b2 已知抖动
+  除外如实保留）。php -m 79 行差仅
+  oracle 缺 PECL，zend-type-core
+  测试 239。度量拆分（git grep 口径）：
+  unsafe 本身 27,403 持平（迁模块/
+  剥导出不消 unsafe 定义，不冒充
+  消除），extern "C" 5,385→5,324，
+  no_mangle 3,411→3,345（剥 83、
+  暂加导出 +17，净 -66），static mut
+  3,897、transmute 3,777、
+  transmute_const 2,795、export_name
+  83 持平，*mut 252,139→251,689，
+  forbid 15+64、crate 97，zend-core
+  共 81 模块，src 剩 19 文件。VPS 剩
+  11G/target 4.0G。尚未真正纯 Rust。
+  登记：暂加导出待 zend/zend_API/
+  zend_compile/zend_execute/
+  zend_inheritance/harness 迁入回收；
+  scdf/call_graph/stream_fixup 锚点
+  型不匹配保留 extern 声明；
+  mysqlnd/html_tree 名义别名环仍
+  阻断整簇。下一轮：zend-core 继续
+  扩（zend_ast/zend_inheritance/
+  zend_system_id/zend_alloc_shim_
+  generated 评估，src 剩 zend/zend_API/
+  zend_compile/zend_execute/execute_API/
+  scanner/parser/harness/cgi/cli_server
+  大簇）、锚点整簇名义化、剥
+  no_mangle 与解包；standard offset
+  2440 起。可并行分片：src 模块
+  crate:: 引用普查、锚点按 crate、
+  dl 登记表；应用验证推送单线。
+  php-test 不刷新。
