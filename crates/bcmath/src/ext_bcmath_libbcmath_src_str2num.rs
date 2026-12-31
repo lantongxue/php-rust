@@ -23,11 +23,7 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __loadu_si128 = php_zend_layout::SimdLoadu<__m128i_u>;
 pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
 #[inline]

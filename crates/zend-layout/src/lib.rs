@@ -23111,3 +23111,14 @@ pub struct NominalSdlType<Restrictions, Str, Zv, Mapping, Node> {
     pub ref_0: *mut core::ffi::c_char,
     pub form: core::ffi::c_uint,
 }
+
+#[derive(Copy, Clone)]
+#[repr(C, packed)]
+pub struct SimdLoadu<V> {
+    pub __v: V,
+}
+#[derive(Copy, Clone)]
+#[repr(C, packed)]
+pub struct SimdStoreu<V> {
+    pub __v: V,
+}

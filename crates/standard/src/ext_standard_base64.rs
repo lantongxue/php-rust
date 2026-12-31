@@ -75,17 +75,9 @@ pub type uintptr_t = usize;
 pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __loadu_si128 = php_zend_layout::SimdLoadu<__m128i_u>;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __storeu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 pub type ZEND_RESULT_CODE = ::core::ffi::c_int;
 pub const FAILURE: ZEND_RESULT_CODE = -1;
 pub const SUCCESS: ZEND_RESULT_CODE = 0;
@@ -267,29 +259,13 @@ pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si256 {
-    pub __v: __m256i_u,
-}
+pub type __loadu_si256 = php_zend_layout::SimdLoadu<__m256i_u>;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __storeu_si256 {
-    pub __v: __m256i_u,
-}
+pub type __storeu_si256 = php_zend_layout::SimdStoreu<__m256i_u>;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si512 {
-    pub __v: __m512i_u,
-}
+pub type __loadu_si512 = php_zend_layout::SimdLoadu<__m512i_u>;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __storeu_si512 {
-    pub __v: __m512i_u,
-}
+pub type __storeu_si512 = php_zend_layout::SimdStoreu<__m512i_u>;
 pub type __mmask64 = ::core::ffi::c_ulonglong;
 pub const _MM_CMPINT_EQ: C2RustUnnamed_15 = 0;
 pub const _MM_CMPINT_NE: C2RustUnnamed_15 = 4;

@@ -93,11 +93,7 @@ pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
 pub type zend_atomic_bool_s = php_zend_layout::ZendAtomicBool;
 pub type zend_atomic_bool = zend_atomic_bool_s;
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __storeu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 pub type ZEND_RESULT_CODE = ::core::ffi::c_int;
 pub const FAILURE: ZEND_RESULT_CODE = -1;
 pub const SUCCESS: ZEND_RESULT_CODE = 0;

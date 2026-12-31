@@ -113,17 +113,9 @@ pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
 pub type zend_off_t = int64_t;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __loadu_si128 = php_zend_layout::SimdLoadu<__m128i_u>;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __storeu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 pub type ZEND_RESULT_CODE = ::core::ffi::c_int;
 pub const FAILURE: ZEND_RESULT_CODE = -1;
 pub const SUCCESS: ZEND_RESULT_CODE = 0;

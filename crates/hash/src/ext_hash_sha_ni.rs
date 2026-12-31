@@ -17,16 +17,8 @@ pub type __uint32_t = u32;
 pub type int32_t = __int32_t;
 pub type uint8_t = __uint8_t;
 pub type uint32_t = __uint32_t;
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si128 {
-    pub __v: __m128i_u,
-}
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __storeu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __loadu_si128 = php_zend_layout::SimdLoadu<__m128i_u>;
+pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 #[target_feature(enable = "ssse3")]
 unsafe fn be32dec_128(mut src: *const uint8_t) -> __m128i {
     let SHUF: __m128i = _mm_set_epi8(

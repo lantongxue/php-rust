@@ -20,16 +20,8 @@ pub type __uint8_t = u8;
 pub type __uint32_t = u32;
 pub type uint8_t = __uint8_t;
 pub type uint32_t = __uint32_t;
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si128 {
-    pub __v: __m128i_u,
-}
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __storeu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __loadu_si128 = php_zend_layout::SimdLoadu<__m128i_u>;
+pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 #[inline]
 unsafe fn mm_bswap_epi32(mut a: __m128i) -> __m128i {
     a = _mm_or_si128(

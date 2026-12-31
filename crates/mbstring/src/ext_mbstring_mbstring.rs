@@ -272,11 +272,7 @@ pub type zend_off_t = int64_t;
 pub type zend_atomic_bool_s = php_zend_layout::ZendAtomicBool;
 pub type zend_atomic_bool = zend_atomic_bool_s;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __loadu_si128 = php_zend_layout::SimdLoadu<__m128i_u>;
 pub type zend_uchar = ::core::ffi::c_uchar;
 pub type ZEND_RESULT_CODE = ::core::ffi::c_int;
 pub const FAILURE: ZEND_RESULT_CODE = -1;
@@ -713,11 +709,7 @@ pub type _zend_mbstring_globals = php_zend_layout::ZendMbstringGlobals<zend_stri
 pub type zend_mb_regex_globals = _zend_mb_regex_globals;
 pub type pcre2_code_8 = pcre2_real_code_8;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si256 {
-    pub __v: __m256i_u,
-}
+pub type __loadu_si256 = php_zend_layout::SimdLoadu<__m256i_u>;
 pub type php_rfc1867_basename_t = php_zend_layout::PhpRfc1867BasenameT<zend_encoding>;
 pub type php_rfc1867_getword_conf_t = php_zend_layout::PhpRfc1867GetwordConfT<zend_encoding>;
 pub type php_rfc1867_getword_t = php_zend_layout::PhpRfc1867GetwordT<zend_encoding>;

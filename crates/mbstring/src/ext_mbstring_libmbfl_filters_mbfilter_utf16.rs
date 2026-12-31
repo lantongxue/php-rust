@@ -42,11 +42,7 @@ pub type uint64_t = __uint64_t;
 pub type size_t = usize;
 pub type zend_ulong = uint64_t;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __storeu_si128 {
-    pub __v: __m128i_u,
-}
+pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 pub type zend_uchar = ::core::ffi::c_uchar;
 pub type ZEND_RESULT_CODE = ::core::ffi::c_int;
 pub const FAILURE: ZEND_RESULT_CODE = -1;
@@ -155,17 +151,9 @@ pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __loadu_si256 {
-    pub __v: __m256i_u,
-}
+pub type __loadu_si256 = php_zend_layout::SimdLoadu<__m256i_u>;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[derive(Copy, Clone)]
-#[repr(C, packed)]
-pub struct __storeu_si256 {
-    pub __v: __m256i_u,
-}
+pub type __storeu_si256 = php_zend_layout::SimdStoreu<__m256i_u>;
 use php_zend_helpers::zend_ulong_ntz;
 
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
