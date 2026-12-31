@@ -1,3 +1,4 @@
+use crate::ext_opcache_shared_alloc_mmap::jit_globals;
 use crate::ext_opcache_zend_accelerator::accel_globals;
 use php_zend_core::zend_system_id::zend_system_id;
 use php_zend_core::zend_alloc::_efree;
@@ -80,7 +81,6 @@ extern "C" {
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
     fn zend_serialize_opcode_handler(op: *mut zend_op);
     fn zend_deserialize_opcode_handler(op: *mut zend_op);
-    static mut jit_globals: zend_jit_globals;
     fn writev(
         __fd: ::core::ffi::c_int,
         __iovec: *const iovec,

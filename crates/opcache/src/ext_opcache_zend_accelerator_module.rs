@@ -1,3 +1,4 @@
+use crate::ext_opcache_shared_alloc_mmap::jit_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
 use crate::ext_opcache_zend_accelerator::accel_globals;
@@ -78,7 +79,6 @@ extern "C" {
         ts: time_t,
         localtime_0: bool,
     ) -> *mut zend_string;
-    static mut jit_globals: zend_jit_globals;
     fn zend_jit_config(
         jit_options: *mut zend_string,
         stage: ::core::ffi::c_int,

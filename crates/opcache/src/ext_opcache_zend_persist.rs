@@ -1,3 +1,4 @@
+use crate::ext_opcache_shared_alloc_mmap::jit_globals;
 use crate::ext_opcache_zend_accelerator::accel_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -72,7 +73,6 @@ pub type __m128i_u = __m128i;
 extern "C" {
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void;
-    static mut jit_globals: zend_jit_globals;
     fn zend_jit_op_array(
         op_array: *mut zend_op_array,
         script: *mut zend_script,

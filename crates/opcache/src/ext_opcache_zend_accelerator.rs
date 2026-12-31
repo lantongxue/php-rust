@@ -1,4 +1,5 @@
 
+use crate::ext_opcache_shared_alloc_mmap::jit_globals;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
@@ -248,7 +249,6 @@ extern "C" {
     fn php_call_shutdown_functions();
     fn php_free_shutdown_functions();
     static mut zend_jit_startup_ok: bool;
-    static mut jit_globals: zend_jit_globals;
     fn zend_jit_check_support() -> ::core::ffi::c_int;
     fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool);
     fn zend_is_auto_global(name: *mut zend_string) -> bool;

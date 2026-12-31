@@ -5,7 +5,6 @@ use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{mmap, munmap};
 extern "C" {
-    static mut jit_globals: zend_jit_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -173,6 +172,8 @@ pub type detach_segment_t = php_zend_layout::DetachSegmentT<zend_shared_segment>
 pub type zend_shared_memory_handlers = php_zend_layout::ZendSharedMemoryHandlers<create_segments_t, detach_segment_t>;
 pub type zend_jit_globals = _zend_jit_globals;
 pub type _zend_jit_globals = php_zend_layout::ZendJitGlobals<zend_sym_node, zend_jit_trace_rec, zend_jit_trace_stack_frame, zend_op>;
+#[no_mangle]
+pub static mut jit_globals: zend_jit_globals = unsafe { ::core::mem::zeroed() };
 pub type zend_jit_trace_stack_frame = _zend_jit_trace_stack_frame;
 pub type zend_jit_trace_rec = _zend_jit_trace_rec;
 pub type zend_sym_node = _sym_node;
