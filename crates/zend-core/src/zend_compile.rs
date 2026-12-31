@@ -11129,8 +11129,7 @@ unsafe fn zend_compile_break_continue(mut ast: *mut zend_ast) {
     (*opline).op1.num = compiler_globals.context.current_brk_cont as uint32_t;
     (*opline).op2.num = depth as uint32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_resolve_goto_label(
+pub unsafe fn zend_resolve_goto_label(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
 ) {

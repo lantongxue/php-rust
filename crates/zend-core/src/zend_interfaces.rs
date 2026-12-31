@@ -1,8 +1,9 @@
+use crate::zend_execute_API::zend_call_known_function;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 extern "C" {
-    fn zend_call_known_function(fn_0: *mut zend_function, object: *mut zend_object, called_scope: *mut zend_class_entry, retval_ptr: *mut zval, param_count: uint32_t, params: *mut zval, named_params: *mut HashTable);
+
 }
 use crate::zend_compile::compiler_globals;
 use crate::zend_compile::executor_globals;

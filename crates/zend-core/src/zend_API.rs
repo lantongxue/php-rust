@@ -1,3 +1,6 @@
+use crate::zend_inheritance::zend_visibility_string;
+use crate::zend_lazy_objects::zend_lazy_object_get_properties;
+use crate::zend_operators::zend_incompatible_double_to_long_error;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -172,9 +175,9 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
-    fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
-    fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
-    fn zend_incompatible_double_to_long_error(d: ::core::ffi::c_double);
+
+
+
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

@@ -1,5 +1,6 @@
+use crate::zend_compile::zend_resolve_goto_label;
 extern "C" {
-    fn zend_resolve_goto_label(op_array: *mut zend_op_array, opline: *mut zend_op);
+
 }
 use crate::zend_compile::compiler_globals;
 use crate::zend_extensions::zend_extensions;

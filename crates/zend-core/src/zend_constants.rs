@@ -1,3 +1,5 @@
+use crate::zend_inheritance::zend_visibility_string;
+use crate::zend_object_handlers::zend_check_protected;
 extern "C" {
     fn fast_registration() -> bool;
 }
@@ -69,8 +71,8 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
-    fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
