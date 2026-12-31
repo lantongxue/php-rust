@@ -1,21 +1,21 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_operators::zend_binary_strcasecmp;
-use php_zend_core::zend_operators::zend_class_implements_interface;
-use php_zend_core::zend_operators::zend_is_identical;
-use php_zend_core::zend_attributes::zend_get_attribute_str;
-use php_zend_core::zend_alloc::__zend_realloc;
-use php_zend_core::zend_alloc::_ecalloc;
-use php_zend_core::zend_alloc::_efree_huge;
-use php_zend_core::zend_alloc::_efree_large;
-use php_zend_core::zend_alloc::_erealloc;
-use php_zend_core::zend_hash::zend_hash_add_empty_element;
-use php_zend_core::zend_hash::zend_hash_del;
-use php_zend_core::zend_hash::zend_hash_extend;
-use php_zend_core::zend_hash::zend_hash_get_current_key_ex;
-use php_zend_core::zend_hash::zend_hash_index_del;
-use php_zend_core::zend_hash::zend_hash_set_bucket_key;
+use crate::zend_operators::zend_binary_strcasecmp;
+use crate::zend_operators::zend_class_implements_interface;
+use crate::zend_operators::zend_is_identical;
+use crate::zend_attributes::zend_get_attribute_str;
+use crate::zend_alloc::__zend_realloc;
+use crate::zend_alloc::_ecalloc;
+use crate::zend_alloc::_efree_huge;
+use crate::zend_alloc::_efree_large;
+use crate::zend_alloc::_erealloc;
+use crate::zend_hash::zend_hash_add_empty_element;
+use crate::zend_hash::zend_hash_del;
+use crate::zend_hash::zend_hash_extend;
+use crate::zend_hash::zend_hash_get_current_key_ex;
+use crate::zend_hash::zend_hash_index_del;
+use crate::zend_hash::zend_hash_set_bucket_key;
 use php_zend_helpers::core_api2::{zend_lookup_class, zend_lookup_class_ex};
 use crate::zend::zend_error_at_noreturn;
 use php_zend_helpers::core_api::{_zend_bailout, zend_error, zend_error_at, zend_error_noreturn, zend_hash_add_new, zend_hash_find, zend_hash_find_known_hash, zend_throw_error, zval_update_constant_ex};

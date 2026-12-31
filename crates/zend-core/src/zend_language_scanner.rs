@@ -2,29 +2,29 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
-use php_zend_core::zend_opcode::init_op_array;
-use php_zend_core::zend_exceptions::zend_clear_exception;
-use php_zend_core::zend_exceptions::zend_exception_restore;
-use php_zend_core::zend_exceptions::zend_throw_exception;
-use php_zend_core::zend_exceptions::zend_throw_exception_ex;
-use php_zend_core::zend_alloc::_estrndup;
-use php_zend_core::zend_hash::zend_hash_add_empty_element;
-use php_zend_core::zend_stream::zend_destroy_file_handle;
-use php_zend_core::zend_stream::zend_stream_fixup;
-use php_zend_core::zend_stream::zend_stream_init_filename;
-use php_zend_core::zend_stream::zend_stream_init_filename_ex;
-use php_zend_core::zend_strtod::zend_strtod;
-use php_zend_core::zend_multibyte::zend_multibyte_encoding_converter;
-use php_zend_core::zend_multibyte::zend_multibyte_encoding_detector;
-use php_zend_core::zend_multibyte::zend_multibyte_get_internal_encoding;
-use php_zend_core::zend_llist::zend_llist_add_element;
-use php_zend_core::zend_ptr_stack::zend_ptr_stack_clean;
-use php_zend_core::zend_ptr_stack::zend_ptr_stack_destroy;
-use php_zend_core::zend_stack::zend_stack_del_top;
-use php_zend_core::zend_stack::zend_stack_destroy;
-use php_zend_core::zend_stack::zend_stack_init;
-use php_zend_core::zend_stack::zend_stack_push;
-use php_zend_core::zend_stack::zend_stack_top;
+use crate::zend_opcode::init_op_array;
+use crate::zend_exceptions::zend_clear_exception;
+use crate::zend_exceptions::zend_exception_restore;
+use crate::zend_exceptions::zend_throw_exception;
+use crate::zend_exceptions::zend_throw_exception_ex;
+use crate::zend_alloc::_estrndup;
+use crate::zend_hash::zend_hash_add_empty_element;
+use crate::zend_stream::zend_destroy_file_handle;
+use crate::zend_stream::zend_stream_fixup;
+use crate::zend_stream::zend_stream_init_filename;
+use crate::zend_stream::zend_stream_init_filename_ex;
+use crate::zend_strtod::zend_strtod;
+use crate::zend_multibyte::zend_multibyte_encoding_converter;
+use crate::zend_multibyte::zend_multibyte_encoding_detector;
+use crate::zend_multibyte::zend_multibyte_get_internal_encoding;
+use crate::zend_llist::zend_llist_add_element;
+use crate::zend_ptr_stack::zend_ptr_stack_clean;
+use crate::zend_ptr_stack::zend_ptr_stack_destroy;
+use crate::zend_stack::zend_stack_del_top;
+use crate::zend_stack::zend_stack_destroy;
+use crate::zend_stack::zend_stack_init;
+use crate::zend_stack::zend_stack_push;
+use crate::zend_stack::zend_stack_top;
 
 use crate::zend_ast::zend_ast_process;
 use php_zend_helpers::core_api::{_safe_erealloc, zend_error, zend_error_noreturn, zval_ptr_dtor};

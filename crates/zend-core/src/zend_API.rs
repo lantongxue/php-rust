@@ -1,37 +1,40 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_closures::zend_get_closure_method_def;
-use php_zend_core::zend_operators::is_numeric_str_function;
-use php_zend_core::zend_operators::zend_binary_strcasecmp;
-use php_zend_core::zend_operators::zend_class_implements_interface;
-use php_zend_core::zend_object_handlers::zend_get_property_info;
-use php_zend_core::zend_operators::zend_is_true;
-use php_zend_core::zend_operators::zend_long_to_str;
-use php_zend_core::zend_object_handlers::zend_std_get_static_method;
-use php_zend_core::zend_object_handlers::zend_std_get_static_property;
-use php_zend_core::zend_object_handlers::zend_std_get_static_property_with_info;
-use php_zend_core::zend_operators::zend_str_tolower_copy;
-use php_zend_core::zend_alloc::__zend_realloc;
-use php_zend_core::zend_alloc::_efree_huge;
-use php_zend_core::zend_alloc::_efree_large;
-use php_zend_core::zend_alloc::_erealloc;
-use php_zend_core::zend_alloc::_estrdup;
-use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_core::zend_hash::zend_hash_del;
-use php_zend_core::zend_hash::zend_hash_extend;
-use php_zend_core::zend_hash::zend_hash_next_index_insert_new;
-use php_zend_core::zend_hash::zend_hash_str_del;
-use php_zend_core::zend_objects::zend_objects_new;
-use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
-use php_zend_core::zend_string::zend_string_concat2;
-use php_zend_core::zend_string::zend_string_concat3;
-use php_zend_core::zend_observer::_zend_observer_class_linked_notify;
-use php_zend_core::zend_extensions::zend_get_extension;
-use php_zend_core::zend_extensions::zend_internal_run_time_cache_reserved_size;
+extern "C" {
+    fn fast_registration() -> bool;
+}
+use crate::zend_closures::zend_get_closure_method_def;
+use crate::zend_operators::is_numeric_str_function;
+use crate::zend_operators::zend_binary_strcasecmp;
+use crate::zend_operators::zend_class_implements_interface;
+use crate::zend_object_handlers::zend_get_property_info;
+use crate::zend_operators::zend_is_true;
+use crate::zend_operators::zend_long_to_str;
+use crate::zend_object_handlers::zend_std_get_static_method;
+use crate::zend_object_handlers::zend_std_get_static_property;
+use crate::zend_object_handlers::zend_std_get_static_property_with_info;
+use crate::zend_operators::zend_str_tolower_copy;
+use crate::zend_alloc::__zend_realloc;
+use crate::zend_alloc::_efree_huge;
+use crate::zend_alloc::_efree_large;
+use crate::zend_alloc::_erealloc;
+use crate::zend_alloc::_estrdup;
+use crate::zend_hash::_zend_new_array_0;
+use crate::zend_hash::zend_hash_del;
+use crate::zend_hash::zend_hash_extend;
+use crate::zend_hash::zend_hash_next_index_insert_new;
+use crate::zend_hash::zend_hash_str_del;
+use crate::zend_objects::zend_objects_new;
+use crate::zend_list::zend_rsrc_list_get_rsrc_type;
+use crate::zend_string::zend_string_concat2;
+use crate::zend_string::zend_string_concat3;
+use crate::zend_observer::_zend_observer_class_linked_notify;
+use crate::zend_extensions::zend_get_extension;
+use crate::zend_extensions::zend_internal_run_time_cache_reserved_size;
 use php_zend_helpers::decl7::{_exit, zend_assign_to_typed_ref};
 use php_zend_helpers::core_api2::{get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_call_function, zend_lookup_class, zend_string_tolower_ex, zend_unmangle_property_name_ex};
-use crate::zend_alloc_shim_generated::zend_flf_capacity;
+use crate::zend::zend_flf_capacity;
 use php_zend_helpers::core_api::{_zend_new_array, zend_argument_count_error, zend_array_dup, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_find, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_update, zend_hash_update, zend_spprintf, zend_throw_error, zval_get_string_func, zval_update_constant_ex};
 use php_zend_helpers::alloc::{__zend_malloc, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use crate::zend::zend_alloc_ce_cache;
@@ -85,7 +88,7 @@ use crate::zend_variables::rc_dtor_func;
 use crate::zend_variables::zval_add_ref;
 use crate::zend_variables::zval_ptr_dtor;
 use php_zend_helpers::sys::{__sigsetjmp, dlclose, exit, free, getenv, malloc, memcmp, memcpy, memset, realloc, strcasecmp, strchr, strcmp, strlen};
-use crate::zend_alloc_shim_generated::zend_flf_count;
+use crate::zend::zend_flf_count;
 use crate::zend_compile::zend_assert_valid_class_name;
 use crate::zend_compile::zend_file_context_begin;
 use crate::zend_compile::zend_file_context_end;
@@ -5970,7 +5973,7 @@ pub unsafe extern "C" fn zend_register_functions(
     mut function_table: *mut HashTable,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return SUCCESS;
     }
     let mut ptr: *const zend_function_entry = functions;
@@ -7029,7 +7032,7 @@ pub unsafe extern "C" fn zend_register_internal_class_with_flags(
     mut parent_ce: *mut zend_class_entry,
     mut ce_flags: uint32_t,
 ) -> *mut zend_class_entry {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         let existing = fast_existing_class((*class_entry).name);
         if !existing.is_null() {
             return existing;
@@ -7049,7 +7052,7 @@ pub unsafe extern "C" fn zend_class_implements(
     mut num_interfaces: ::core::ffi::c_int,
     mut args: ...
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut interface_entry: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -7076,7 +7079,7 @@ pub unsafe extern "C" fn zend_class_implements(
 pub unsafe extern "C" fn zend_register_internal_class(
     mut orig_class_entry: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         let existing = fast_existing_class((*orig_class_entry).name);
         if !existing.is_null() {
             return existing;
@@ -7088,7 +7091,7 @@ pub unsafe extern "C" fn zend_register_internal_class(
 pub unsafe extern "C" fn zend_register_internal_interface(
     mut orig_class_entry: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         let existing = fast_existing_class((*orig_class_entry).name);
         if !existing.is_null() {
             return existing;
@@ -7103,7 +7106,7 @@ pub unsafe extern "C" fn zend_register_class_alias_ex(
     mut ce: *mut zend_class_entry,
     mut persistent: bool,
 ) -> zend_result {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         // Round 620: alias already in the restored class table.
         if name_len > 255 {
             return SUCCESS;
@@ -9655,7 +9658,7 @@ pub unsafe extern "C" fn zend_declare_typed_property(
     mut doc_comment: *mut zend_string,
     mut type_0: zend_type,
 ) -> *mut zend_property_info {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         let existing = zend_hash_find_ptr(
             &raw mut (*ce).properties_info,
             name,
@@ -10281,7 +10284,7 @@ pub unsafe fn zend_declare_property_ex(
     mut access_type: ::core::ffi::c_int,
     mut doc_comment: *mut zend_string,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     zend_declare_typed_property(
@@ -10303,7 +10306,7 @@ pub unsafe fn zend_declare_property(
     mut property: *mut zval,
     mut access_type: ::core::ffi::c_int,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut key: *mut zend_string =
@@ -10324,7 +10327,7 @@ pub unsafe extern "C" fn zend_declare_property_null(
     mut name_length: size_t,
     mut access_type: ::core::ffi::c_int,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut property: zval = _zval_struct {
@@ -10342,7 +10345,7 @@ pub unsafe fn zend_declare_property_bool(
     mut value: zend_long,
     mut access_type: ::core::ffi::c_int,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut property: zval = _zval_struct {
@@ -10360,7 +10363,7 @@ pub unsafe fn zend_declare_property_long(
     mut value: zend_long,
     mut access_type: ::core::ffi::c_int,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut property: zval = _zval_struct {
@@ -10380,7 +10383,7 @@ pub unsafe fn zend_declare_property_double(
     mut value: ::core::ffi::c_double,
     mut access_type: ::core::ffi::c_int,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut property: zval = _zval_struct {
@@ -10400,7 +10403,7 @@ pub unsafe fn zend_declare_property_string(
     mut value: *const ::core::ffi::c_char,
     mut access_type: ::core::ffi::c_int,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut property: zval = _zval_struct {
@@ -10426,7 +10429,7 @@ pub unsafe fn zend_declare_property_stringl(
     mut value_len: size_t,
     mut access_type: ::core::ffi::c_int,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut property: zval = _zval_struct {
@@ -10453,7 +10456,7 @@ pub unsafe extern "C" fn zend_declare_typed_class_constant(
     mut doc_comment: *mut zend_string,
     mut type_0: zend_type,
 ) -> *mut zend_class_constant {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         let existing = zend_hash_find_ptr(
             &raw mut (*ce).constants_table,
             name,
@@ -10628,7 +10631,7 @@ pub unsafe extern "C" fn zend_declare_class_constant_ex(
     mut flags: ::core::ffi::c_int,
     mut doc_comment: *mut zend_string,
 ) -> *mut zend_class_constant {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return zend_hash_find_ptr(&raw mut (*ce).constants_table, name)
             as *mut zend_class_constant;
     }
@@ -10650,7 +10653,7 @@ pub unsafe fn zend_declare_class_constant(
     mut name_length: size_t,
     mut value: *mut zval,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -10677,7 +10680,7 @@ pub unsafe fn zend_declare_class_constant_null(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut constant: zval = _zval_struct {
@@ -10695,7 +10698,7 @@ pub unsafe extern "C" fn zend_declare_class_constant_long(
     mut name_length: size_t,
     mut value: zend_long,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut constant: zval = _zval_struct {
@@ -10714,7 +10717,7 @@ pub unsafe fn zend_declare_class_constant_bool(
     mut name_length: size_t,
     mut value: bool,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut constant: zval = _zval_struct {
@@ -10735,7 +10738,7 @@ pub unsafe fn zend_declare_class_constant_double(
     mut name_length: size_t,
     mut value: ::core::ffi::c_double,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut constant: zval = _zval_struct {
@@ -10756,7 +10759,7 @@ pub unsafe extern "C" fn zend_declare_class_constant_stringl(
     mut value: *const ::core::ffi::c_char,
     mut value_length: size_t,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     let mut constant: zval = _zval_struct {
@@ -10781,7 +10784,7 @@ pub unsafe extern "C" fn zend_declare_class_constant_string(
     mut name_length: size_t,
     mut value: *const ::core::ffi::c_char,
 ) {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return;
     }
     zend_declare_class_constant_stringl(ce, name, name_length, value, strlen(value));
@@ -11833,7 +11836,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // Fixups (hand-written, round 4).
 // ---------------------------------------------------------------------------
 
-pub use php_zend_core::zend_va_list::VaListImpl; // pure-Rust line round 171: crates/zend-core
+pub use crate::zend_va_list::VaListImpl; // pure-Rust line round 171: crates/zend-core
 
 // zend_ce_closure is defined in Zend/zend_closures.c (not translated
 // yet); gen-shim.py provides a zeroed static for it. The closure branch

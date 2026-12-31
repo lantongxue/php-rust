@@ -26,14 +26,14 @@
     clippy::all
 )]
 
-pub mod zend;
-pub mod zend_API;
-pub mod zend_ast;
+pub use php_zend_core::zend; // pure-Rust line round 174: crates/zend-core
+pub use php_zend_core::zend_API; // pure-Rust line round 174: crates/zend-core
+pub use php_zend_core::zend_ast; // pure-Rust line round 174: crates/zend-core
 pub use php_zend_core::zend_alloc; // pure-Rust line round 172: crates/zend-core
-pub mod zend_compile;
-pub mod zend_execute;
-pub mod zend_language_parser;
-pub mod zend_language_scanner;
+pub use php_zend_core::zend_compile; // pure-Rust line round 174: crates/zend-core
+pub use php_zend_core::zend_execute; // pure-Rust line round 174: crates/zend-core
+pub use php_zend_core::zend_language_parser; // pure-Rust line round 174: crates/zend-core
+pub use php_zend_core::zend_language_scanner; // pure-Rust line round 174: crates/zend-core
 pub use php_zend_core::zend_ini_parser; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::zend_ini_scanner; // pure-Rust line round 170: crates/zend-core
 pub use php_zend_core::zend_list; // pure-Rust line round 171: crates/zend-core
@@ -49,7 +49,7 @@ pub use php_zend_core::zend_attributes; // pure-Rust line round 172: crates/zend
 pub use php_zend_core::zend_opcode; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::zend_observer; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_interfaces; // pure-Rust line round 173: crates/zend-core
-pub mod zend_inheritance;
+pub use php_zend_core::zend_inheritance; // pure-Rust line round 174: crates/zend-core
 pub use php_zend_core::zend_extensions; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_builtin_functions; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::zend_closures; // pure-Rust line round 173: crates/zend-core
@@ -136,7 +136,7 @@ pub use php_c2rust_main::main_php_syslog; // pure-Rust line: crates/main
 pub use php_c2rust_main::main_getopt; // pure-Rust line: crates/main
 pub use php_c2rust_main::main_sapi; // pure-Rust line: crates/main
 pub use php_c2rust_standard::ext_standard_head; // pure-Rust line: crates/standard
-pub mod zend_system_id;
+pub use php_zend_core::zend_system_id; // pure-Rust line round 174: crates/zend-core
 pub use php_c2rust_uri::ext_uri_php_uri; // pure-Rust line: crates/uri
 pub use php_c2rust_uri::ext_uri_php_uri_common; // pure-Rust line: crates/uri
 pub use php_c2rust_uri::ext_uri_uri_parser_php_parse_url; // pure-Rust line: crates/uri
@@ -152,7 +152,7 @@ pub use php_c2rust_reflection::ext_reflection; // pure-Rust line: crates/reflect
 pub mod zend_alloc_shim;
 pub mod zend_alloc_shim_generated;
 pub use php_zend_core::zend_exceptions; // pure-Rust line round 173: crates/zend-core
-pub mod zend_execute_API;
+pub use php_zend_core::zend_execute_API; // pure-Rust line round 174: crates/zend-core
 pub use php_zend_core::zend_float; // pure-Rust line round 170: crates/zend-core
 pub use php_zend_core::zend_gc; // pure-Rust line round 172: crates/zend-core
 pub mod harness;

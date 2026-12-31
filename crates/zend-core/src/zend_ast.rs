@@ -1,20 +1,20 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_opcode::get_binary_op;
-use php_zend_core::zend_operators::add_function;
-use php_zend_core::zend_operators::concat_function;
-use php_zend_core::zend_operators::mul_function;
-use php_zend_core::zend_operators::zend_binary_strcasecmp;
-use php_zend_core::zend_object_handlers::zend_get_properties_for;
-use php_zend_core::zend_operators::zend_is_true;
-use php_zend_core::zend_object_handlers::zend_std_get_properties;
-use php_zend_core::zend_constants::zend_get_constant_ex;
-use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_core::zend_hash::zend_hash_find_ptr_lc;
-use php_zend_core::zend_objects::zend_objects_new;
-use php_zend_core::zend_hash::zend_proptable_to_symtable;
-use php_zend_core::zend_hash::zend_symtable_to_proptable;
+use crate::zend_opcode::get_binary_op;
+use crate::zend_operators::add_function;
+use crate::zend_operators::concat_function;
+use crate::zend_operators::mul_function;
+use crate::zend_operators::zend_binary_strcasecmp;
+use crate::zend_object_handlers::zend_get_properties_for;
+use crate::zend_operators::zend_is_true;
+use crate::zend_object_handlers::zend_std_get_properties;
+use crate::zend_constants::zend_get_constant_ex;
+use crate::zend_hash::_zend_new_array_0;
+use crate::zend_hash::zend_hash_find_ptr_lc;
+use crate::zend_objects::zend_objects_new;
+use crate::zend_hash::zend_proptable_to_symtable;
+use crate::zend_hash::zend_symtable_to_proptable;
 
 use php_zend_helpers::core_api2::{zend_lookup_class, zend_read_property_ex};
 use crate::zend_API::zend_wrong_property_read;
