@@ -296,7 +296,7 @@ pub const RLIMIT_FSIZE: __rlimit_resource = 1;
 pub const RLIMIT_CPU: __rlimit_resource = 0;
 pub const UINTPTR_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 pub const ZEND_MAX_ALLOWED_STACK_SIZE_UNCHECKED: zend_long = -1 as zend_long;
-pub const ZEND_MAX_ALLOWED_STACK_SIZE_DETECT: zend_long = 0 as zend_long;
+
 #[inline]
 fn zend_call_stack_limit(
     mut base: *mut ::core::ffi::c_void,

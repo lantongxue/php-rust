@@ -562,110 +562,110 @@ pub type Bool = ::core::ffi::c_uint;
 pub const yes: Bool = 1;
 pub const no: Bool = 0;
 pub type TidyOptionId = ::core::ffi::c_uint;
-pub const N_TIDY_OPTIONS: TidyOptionId = 103;
-pub const TidyXmlTags: TidyOptionId = 102;
-pub const TidyXmlSpace: TidyOptionId = 101;
-pub const TidyXmlPIs: TidyOptionId = 100;
-pub const TidyXmlOut: TidyOptionId = 99;
-pub const TidyXmlDecl: TidyOptionId = 98;
-pub const TidyXhtmlOut: TidyOptionId = 97;
-pub const TidyWriteBack: TidyOptionId = 96;
-pub const TidyWrapSection: TidyOptionId = 95;
-pub const TidyWrapScriptlets: TidyOptionId = 94;
-pub const TidyWrapPhp: TidyOptionId = 93;
-pub const TidyWrapLen: TidyOptionId = 92;
-pub const TidyWrapJste: TidyOptionId = 91;
-pub const TidyWrapAttVals: TidyOptionId = 90;
-pub const TidyWrapAsp: TidyOptionId = 89;
-pub const TidyWord2000: TidyOptionId = 88;
-pub const TidyWarnPropAttrs: TidyOptionId = 87;
-pub const TidyVertSpace: TidyOptionId = 86;
-pub const TidyUseCustomTags: TidyOptionId = 85;
-pub const TidyUpperCaseTags: TidyOptionId = 84;
-pub const TidyUpperCaseAttrs: TidyOptionId = 83;
-pub const TidyTabSize: TidyOptionId = 82;
-pub const TidyStyleTags: TidyOptionId = 81;
-pub const TidyStrictTagsAttr: TidyOptionId = 80;
-pub const TidySortAttributes: TidyOptionId = 79;
-pub const TidySkipNested: TidyOptionId = 78;
-pub const TidyShowWarnings: TidyOptionId = 77;
-pub const TidyShowMetaChange: TidyOptionId = 76;
-pub const TidyShowMarkup: TidyOptionId = 75;
-pub const TidyShowInfo: TidyOptionId = 74;
-pub const TidyShowErrors: TidyOptionId = 73;
-pub const TidyReplaceColor: TidyOptionId = 72;
-pub const TidyQuoteNbsp: TidyOptionId = 71;
-pub const TidyQuoteMarks: TidyOptionId = 70;
-pub const TidyQuoteAmpersand: TidyOptionId = 69;
-pub const TidyQuiet: TidyOptionId = 68;
-pub const TidyPunctWrap: TidyOptionId = 67;
-pub const TidyPriorityAttributes: TidyOptionId = 66;
-pub const TidyPreTags: TidyOptionId = 65;
-pub const TidyPreserveEntities: TidyOptionId = 64;
-pub const TidyPPrintTabs: TidyOptionId = 63;
-pub const TidyOutputBOM: TidyOptionId = 62;
-pub const TidyOutFile: TidyOptionId = 61;
-pub const TidyOutCharEncoding: TidyOptionId = 60;
-pub const TidyOmitOptionalTags: TidyOptionId = 59;
-pub const TidyNumEntities: TidyOptionId = 58;
-pub const TidyNewline: TidyOptionId = 57;
-pub const TidyNCR: TidyOptionId = 56;
-pub const TidyMuteShow: TidyOptionId = 55;
-pub const TidyMuteReports: TidyOptionId = 54;
-pub const TidyMetaCharset: TidyOptionId = 53;
-pub const TidyMergeSpans: TidyOptionId = 52;
-pub const TidyMergeEmphasis: TidyOptionId = 51;
-pub const TidyMergeDivs: TidyOptionId = 50;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const TidyMark: TidyOptionId = 49;
-pub const TidyMakeClean: TidyOptionId = 48;
-pub const TidyMakeBare: TidyOptionId = 47;
-pub const TidyLowerLiterals: TidyOptionId = 46;
-pub const TidyLogicalEmphasis: TidyOptionId = 45;
-pub const TidyLiteralAttribs: TidyOptionId = 44;
-pub const TidyKeepTabs: TidyOptionId = 43;
-pub const TidyKeepFileTimes: TidyOptionId = 42;
-pub const TidyJoinStyles: TidyOptionId = 41;
-pub const TidyJoinClasses: TidyOptionId = 40;
-pub const TidyInlineTags: TidyOptionId = 39;
-pub const TidyIndentSpaces: TidyOptionId = 38;
-pub const TidyIndentContent: TidyOptionId = 37;
-pub const TidyIndentCdata: TidyOptionId = 36;
-pub const TidyIndentAttributes: TidyOptionId = 35;
-pub const TidyInCharEncoding: TidyOptionId = 34;
-pub const TidyHtmlOut: TidyOptionId = 33;
-pub const TidyHideComments: TidyOptionId = 32;
-pub const TidyGDocClean: TidyOptionId = 31;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const TidyForceOutput: TidyOptionId = 30;
-pub const TidyFixUri: TidyOptionId = 29;
-pub const TidyFixComments: TidyOptionId = 28;
-pub const TidyFixBackslash: TidyOptionId = 27;
-pub const TidyEscapeScripts: TidyOptionId = 26;
-pub const TidyEscapeCdata: TidyOptionId = 25;
-pub const TidyErrFile: TidyOptionId = 24;
-pub const TidyEncloseBodyText: TidyOptionId = 23;
-pub const TidyEncloseBlockText: TidyOptionId = 22;
-pub const TidyEmptyTags: TidyOptionId = 21;
-pub const TidyEmacsFile: TidyOptionId = 20;
-pub const TidyEmacs: TidyOptionId = 19;
-pub const TidyDuplicateAttrs: TidyOptionId = 18;
-pub const TidyDropPropAttrs: TidyOptionId = 17;
-pub const TidyDropEmptyParas: TidyOptionId = 16;
-pub const TidyDropEmptyElems: TidyOptionId = 15;
-pub const TidyDoctypeMode: TidyOptionId = 14;
-pub const TidyDoctype: TidyOptionId = 13;
-pub const TidyDecorateInferredUL: TidyOptionId = 12;
-pub const TidyCustomTags: TidyOptionId = 11;
-pub const TidyCSSPrefix: TidyOptionId = 10;
-pub const TidyCoerceEndTags: TidyOptionId = 9;
-pub const TidyCharEncoding: TidyOptionId = 8;
-pub const TidyBreakBeforeBR: TidyOptionId = 7;
-pub const TidyBodyOnly: TidyOptionId = 6;
-pub const TidyBlockTags: TidyOptionId = 5;
-pub const TidyAsciiChars: TidyOptionId = 4;
-pub const TidyAnchorAsName: TidyOptionId = 3;
-pub const TidyAltText: TidyOptionId = 2;
-pub const TidyAccessibilityCheckLevel: TidyOptionId = 1;
-pub const TidyUnknownOption: TidyOptionId = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const TidyTag_VIDEO: TidyTagId = 150;
 pub const TidyTag_TRACK: TidyTagId = 149;
 pub const TidyTag_TIME: TidyTagId = 148;
@@ -863,11 +863,11 @@ pub struct _TidyAttr {
     pub _opaque: ::core::ffi::c_int,
 }
 pub type TidyTagId = ::core::ffi::c_uint;
-pub const N_TIDY_TAGS: TidyTagId = 151;
-pub const TidyTag_NEXTID: TidyTagId = 122;
-pub const TidyTag_SVG: TidyTagId = 106;
-pub const TidyTag_PICTURE: TidyTagId = 82;
-pub const TidyTag_MATHML: TidyTagId = 65;
+
+
+
+
+
 pub type TidyNodeType = ::core::ffi::c_uint;
 pub type tidy_base_nodetypes = ::core::ffi::c_uint;
 pub const is_body_node: tidy_base_nodetypes = 3;
@@ -880,7 +880,7 @@ pub type TidyOption = *const _TidyOption;
 pub struct _TidyOption {
     pub _opaque: ::core::ffi::c_int,
 }
-pub const TidyBoolean: TidyOptionType = 2;
+
 pub const TidyInteger: TidyOptionType = 1;
 pub const TidyString: TidyOptionType = 0;
 pub type TidyOptionType = ::core::ffi::c_uint;
@@ -892,18 +892,18 @@ pub struct _TidyIterator {
 }
 pub const TidyInternalCategory: TidyConfigCategory = 312;
 pub type TidyConfigCategory = ::core::ffi::c_uint;
-pub const TidyPrettyPrint: TidyConfigCategory = 311;
-pub const TidyMarkupXForm: TidyConfigCategory = 310;
-pub const TidyMarkupTeach: TidyConfigCategory = 309;
-pub const TidyMarkupRepair: TidyConfigCategory = 308;
-pub const TidyMarkupEntities: TidyConfigCategory = 307;
-pub const TidyMarkupCleanup: TidyConfigCategory = 306;
-pub const TidyFileIO: TidyConfigCategory = 305;
-pub const TidyEncoding: TidyConfigCategory = 304;
-pub const TidyDocumentIO: TidyConfigCategory = 303;
-pub const TidyDisplay: TidyConfigCategory = 302;
-pub const TidyDiagnostics: TidyConfigCategory = 301;
-pub const TidyUnknownCategory: TidyConfigCategory = 300;
+
+
+
+
+
+
+
+
+
+
+
+
 pub type TidyPanic = php_zend_layout::OptRustFn1<ctmbstr, ()>;
 pub type TidyFree = php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>;
 pub type TidyRealloc = php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>;

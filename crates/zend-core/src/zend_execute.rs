@@ -626,7 +626,7 @@ pub type zend_frameless_function_3 =
 pub type zend_jmp_fl_result = ::core::ffi::c_uint;
 pub const ZEND_JMP_FL_HIT: zend_jmp_fl_result = 2;
 pub const ZEND_JMP_FL_MISS: zend_jmp_fl_result = 1;
-pub const ZEND_JMP_FL_UNPRIMED: zend_jmp_fl_result = 0;
+
 pub type _zend_declarables = php_zend_layout::ZendDeclarables;
 pub type zend_declarables = _zend_declarables;
 pub type _zend_file_context = php_zend_layout::ZendFileContext<zend_string, HashTable>;

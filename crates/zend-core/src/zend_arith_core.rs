@@ -360,6 +360,18 @@ mod tests {
 
 
     #[test]
+    fn inc_dec_vectors() {
+        assert_eq!(inc_long(0), ArithResult::Long(1));
+        assert_eq!(inc_long(-1), ArithResult::Long(0));
+        assert_eq!(inc_long(i64::MAX - 1), ArithResult::Long(i64::MAX));
+        assert_eq!(inc_long(i64::MAX), ArithResult::Double(9223372036854775808.0));
+        assert_eq!(dec_long(0), ArithResult::Long(-1));
+        assert_eq!(dec_long(1), ArithResult::Long(0));
+        assert_eq!(dec_long(i64::MIN + 1), ArithResult::Long(i64::MIN));
+        assert_eq!(dec_long(i64::MIN), ArithResult::Double(-9223372036854775808.0));
+    }
+
+    #[test]
     fn shift_vectors() {
         assert_eq!(shift_left_long(1, 0), Some(1));
         assert_eq!(shift_left_long(1, 63), Some(i64::MIN));

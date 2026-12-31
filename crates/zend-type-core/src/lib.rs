@@ -6709,6 +6709,35 @@ mod tests {
     }
 
     #[test]
+    fn inc_dec_vectors() {
+        use IncDecDecision::*;
+        assert_eq!(increment_decision(4), Long);
+        assert_eq!(increment_decision(5), Double);
+        assert_eq!(increment_decision(1), NullIncrement);
+        assert_eq!(increment_decision(6), String);
+        assert_eq!(increment_decision(2), BoolWarn);
+        assert_eq!(increment_decision(3), BoolWarn);
+        assert_eq!(increment_decision(10), DerefReference);
+        assert_eq!(increment_decision(8), Object);
+        for t in [0, 7, 9] {
+            assert_eq!(increment_decision(t), TypeError);
+            assert_eq!(decrement_decision(t, false), TypeError);
+        }
+        assert_eq!(decrement_decision(4, false), Long);
+        assert_eq!(decrement_decision(5, false), Double);
+        assert_eq!(decrement_decision(6, false), String);
+        assert_eq!(decrement_decision(6, true), EmptyStringDecrement);
+        assert_eq!(decrement_decision(1, false), NullWarn);
+        assert_eq!(decrement_decision(2, false), BoolWarn);
+        assert_eq!(decrement_decision(10, false), DerefReference);
+        assert_eq!(decrement_decision(8, false), Object);
+        assert_eq!(inc_dec_string_decision(4), IncDecStringDecision::Long);
+        assert_eq!(inc_dec_string_decision(5), IncDecStringDecision::Double);
+        assert_eq!(inc_dec_string_decision(0), IncDecStringDecision::NonNumeric);
+        assert_eq!(inc_dec_string_decision(6), IncDecStringDecision::NonNumeric);
+    }
+
+    #[test]
     fn scalar_to_number_vectors() {
         use ScalarToNumberDecision::*;
         for mode in [0, 1, 2] {

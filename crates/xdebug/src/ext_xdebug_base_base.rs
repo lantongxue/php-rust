@@ -716,7 +716,7 @@ pub static mut xdebug_old_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_i
 pub static mut xdebug_new_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 pub static mut old_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
 static mut xdebug_old_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
-static mut xdebug_old_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()> = None;
+
 pub unsafe fn xdebug_compile_file(
     mut file_handle: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,

@@ -64,16 +64,8 @@ pub const ZEND_CPU_FEATURE_DTES64: _zend_cpu_feature = 4;
 pub const ZEND_CPU_FEATURE_PCLMULQDQ: _zend_cpu_feature = 2;
 pub const ZEND_CPU_FEATURE_SSE3: _zend_cpu_feature = 1;
 pub type zend_cpu_feature = _zend_cpu_feature;
-pub type zend_cpu_info = _zend_cpu_info;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_cpu_info {
-    pub eax: uint32_t,
-    pub ebx: uint32_t,
-    pub ecx: uint32_t,
-    pub edx: uint32_t,
-    pub initialized: uint32_t,
-}
+
+
 pub const ZEND_CPU_EBX_MASK: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 30 as ::core::ffi::c_int;
 pub const ZEND_CPU_EDX_MASK: ::core::ffi::c_uint =

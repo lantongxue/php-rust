@@ -932,7 +932,7 @@ use php_zend_helpers::gc_check_possible_root;
 
 use php_zend_helpers::gc_check_possible_root_no_ref;
 
-pub const BLOCKCONV_STRIDE: usize = ::core::mem::size_of::<__m128i>();
+
 #[no_mangle]
 pub static zend_tolower_map: [::core::ffi::c_uchar; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -5747,9 +5747,9 @@ pub unsafe extern "C" fn instanceof_function_slow(
     };
 }
 
-pub const LOWER_CASE: ::core::ffi::c_int = 1;
-pub const UPPER_CASE: ::core::ffi::c_int = 2;
-pub const NUMERIC: ::core::ffi::c_int = 3;
+
+
+
 pub unsafe fn zend_string_only_has_ascii_alphanumeric(
     mut str: *const zend_string,
 ) -> bool {

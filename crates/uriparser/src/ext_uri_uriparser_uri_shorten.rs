@@ -78,8 +78,8 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-pub const URI_ERROR_REMOVEBASE_REL_BASE: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-pub const URI_ERROR_REMOVEBASE_REL_SOURCE: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+
+
 
 
 

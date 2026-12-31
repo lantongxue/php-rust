@@ -2189,18 +2189,7 @@ pub unsafe fn xdebug_var_export_options_from_ini() -> *mut xdebug_var_export_opt
     (*options).no_decoration = 0 as ::core::ffi::c_int;
     return options;
 }
-pub static mut xdebug_var_nolimit_options: xdebug_var_export_options = xdebug_var_export_options {
-    max_children: XDEBUG_MAX_INT,
-    max_data: XDEBUG_MAX_INT,
-    max_depth: 1023 as ::core::ffi::c_int,
-    show_hidden: 1 as ::core::ffi::c_int,
-    extended_properties: 0 as ::core::ffi::c_int,
-    encode_as_extended_property: 0 as ::core::ffi::c_int,
-    show_location: 0 as ::core::ffi::c_int,
-    runtime: ::core::ptr::null::<xdebug_var_runtime_page>()
-        as *mut xdebug_var_runtime_page,
-    no_decoration: 0 as ::core::ffi::c_int,
-};
+
 
 pub unsafe fn xdebug_add_variable_attributes(
     mut str: *mut xdebug_str,

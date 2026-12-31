@@ -346,8 +346,8 @@ pub const COLOR_NULL: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"#3465
 pub const COLOR_DOUBLE: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"#f57900\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const COLOR_STRING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"#cc0000\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const COLOR_EMPTY: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"#888a85\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const COLOR_ARRAY: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"#ce5c00\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const COLOR_OBJECT: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"#8f5902\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+
+
 pub const COLOR_RESOURCE: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"#2e3436\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn xdebug_array_element_export_html(
     mut zv_nptr: *mut zval,

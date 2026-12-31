@@ -34,7 +34,7 @@ pub struct UriQueryListStructA {
     pub value: *const ::core::ffi::c_char,
     pub next: *mut UriQueryListStructA,
 }
-pub type UriQueryListA = UriQueryListStructA;
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct UriQueryListStructW {
@@ -42,7 +42,7 @@ pub struct UriQueryListStructW {
     pub value: *const wchar_t,
     pub next: *mut UriQueryListStructW,
 }
-pub type UriQueryListW = UriQueryListStructW;
+
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -50,7 +50,7 @@ pub const URI_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_OUTPUT_TOO_LARGE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-pub const URI_ERROR_RANGE_INVALID: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
+
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;

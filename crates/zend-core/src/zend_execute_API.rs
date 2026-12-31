@@ -587,8 +587,8 @@ pub struct itimerval {
 pub type __itimer_which_t = __itimer_which;
 pub type __itimer_which = ::core::ffi::c_uint;
 pub const ITIMER_PROF: __itimer_which = 2;
-pub const ITIMER_VIRTUAL: __itimer_which = 1;
-pub const ITIMER_REAL: __itimer_which = 0;
+
+
 #[inline(always)]
 unsafe fn zend_atomic_bool_exchange_ex(
     mut obj: *mut zend_atomic_bool,

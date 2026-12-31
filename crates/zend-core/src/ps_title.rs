@@ -59,8 +59,7 @@ static PS_READY: AtomicBool = AtomicBool::new(false);
 /// for the `%s` in the zif warning.
 pub const ERR_NOT_INITIALIZED: *const c_char =
     b"Not initialized correctly\0".as_ptr() as *const c_char;
-pub const ERR_BUFFER_NOT_AVAILABLE: *const c_char =
-    b"Buffer not contiguous\0".as_ptr() as *const c_char;
+
 pub const ERR_TOO_LONG: *const c_char = b"Too long\0".as_ptr() as *const c_char;
 
 /// `save_ps_args(argc, argv)` (ps_title.c:157). Must be the first thing

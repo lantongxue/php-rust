@@ -254,7 +254,7 @@ pub const HASH_KEY_IS_LONG: zend_hash_key_type = 2;
 pub const HASH_KEY_IS_STRING: zend_hash_key_type = 1;
 pub type _zend_hash_key = php_zend_layout::ZendHashKey<zend_string>;
 pub type zend_hash_key = _zend_hash_key;
-pub type merge_checker_func_t = php_zend_layout::OptRustFn4<*mut HashTable, *mut zval, *mut zend_hash_key, *mut ::core::ffi::c_void, bool>;
+
 pub type zend_executor_globals = _zend_executor_globals;
 pub type _zend_executor_globals = php_zend_layout::ZendExecutorGlobals<zval, zend_array, HashTable, _zend_execute_data, zend_class_entry, zend_object, zend_op, _zend_module_entry, zend_ini_entry, zend_string, zend_error_info, zend_fiber_context, zend_fiber, zend_function, zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;

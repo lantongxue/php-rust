@@ -1035,7 +1035,7 @@ pub static mut module_registry: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-pub static mut zend_dl_use_deepbind: bool = false_0 != 0;
+
 static mut module_request_startup_handlers: *mut *mut zend_module_entry =
     ::core::ptr::null::<*mut zend_module_entry>() as *mut *mut zend_module_entry;
 static mut module_request_shutdown_handlers: *mut *mut zend_module_entry =

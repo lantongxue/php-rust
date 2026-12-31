@@ -19,7 +19,7 @@ pub type pid_t = __pid_t;
 pub type ssize_t = isize;
 pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
-pub const ZEND_GDBJIT_REGISTER: C2RustUnnamed = 1;
+
 pub type zend_gdbjit_descriptor = _zend_gdbjit_descriptor;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -38,8 +38,8 @@ pub struct _zend_gdbjit_code_entry {
     pub symfile_size: uint64_t,
 }
 pub const ZEND_GDBJIT_NOACTION: C2RustUnnamed = 0;
-pub type zend_gdbjit_code_entry = _zend_gdbjit_code_entry;
-pub const ZEND_GDBJIT_UNREGISTER: C2RustUnnamed = 2;
+
+
 pub type C2RustUnnamed = ::core::ffi::c_uint;
 use php_zend_helpers::atoi;
 

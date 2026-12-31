@@ -58,127 +58,99 @@ pub type in_port_t = uint16_t;
 pub type sockaddr_in = php_zend_layout::SockaddrIn<sa_family_t, in_port_t, in_addr>;
 pub type in_addr = php_zend_layout::InAddr<in_addr_t>;
 pub type in_addr_t = uint32_t;
-pub type __kernel_sa_family_t = ::core::ffi::c_ushort;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct sockaddr_nl {
-    pub nl_family: __kernel_sa_family_t,
-    pub nl_pad: ::core::ffi::c_ushort,
-    pub nl_pid: __u32,
-    pub nl_groups: __u32,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct nlmsghdr {
-    pub nlmsg_len: __u32,
-    pub nlmsg_type: __u16,
-    pub nlmsg_flags: __u16,
-    pub nlmsg_seq: __u32,
-    pub nlmsg_pid: __u32,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct ifaddrmsg {
-    pub ifa_family: __u8,
-    pub ifa_prefixlen: __u8,
-    pub ifa_flags: __u8,
-    pub ifa_scope: __u8,
-    pub ifa_index: __u32,
-}
+
+
+
+
 pub type C2RustUnnamed_0 = ::core::ffi::c_uint;
-pub const __IFA_MAX: C2RustUnnamed_0 = 12;
-pub const IFA_PROTO: C2RustUnnamed_0 = 11;
-pub const IFA_TARGET_NETNSID: C2RustUnnamed_0 = 10;
-pub const IFA_RT_PRIORITY: C2RustUnnamed_0 = 9;
-pub const IFA_FLAGS: C2RustUnnamed_0 = 8;
-pub const IFA_MULTICAST: C2RustUnnamed_0 = 7;
-pub const IFA_CACHEINFO: C2RustUnnamed_0 = 6;
-pub const IFA_ANYCAST: C2RustUnnamed_0 = 5;
-pub const IFA_BROADCAST: C2RustUnnamed_0 = 4;
-pub const IFA_LABEL: C2RustUnnamed_0 = 3;
-pub const IFA_LOCAL: C2RustUnnamed_0 = 2;
-pub const IFA_ADDRESS: C2RustUnnamed_0 = 1;
-pub const IFA_UNSPEC: C2RustUnnamed_0 = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_1 = ::core::ffi::c_uint;
-pub const __RTM_MAX: C2RustUnnamed_1 = 123;
-pub const RTM_GETTUNNEL: C2RustUnnamed_1 = 122;
-pub const RTM_DELTUNNEL: C2RustUnnamed_1 = 121;
-pub const RTM_NEWTUNNEL: C2RustUnnamed_1 = 120;
-pub const RTM_GETNEXTHOPBUCKET: C2RustUnnamed_1 = 118;
-pub const RTM_DELNEXTHOPBUCKET: C2RustUnnamed_1 = 117;
-pub const RTM_NEWNEXTHOPBUCKET: C2RustUnnamed_1 = 116;
-pub const RTM_GETVLAN: C2RustUnnamed_1 = 114;
-pub const RTM_DELVLAN: C2RustUnnamed_1 = 113;
-pub const RTM_NEWVLAN: C2RustUnnamed_1 = 112;
-pub const RTM_GETLINKPROP: C2RustUnnamed_1 = 110;
-pub const RTM_DELLINKPROP: C2RustUnnamed_1 = 109;
-pub const RTM_NEWLINKPROP: C2RustUnnamed_1 = 108;
-pub const RTM_GETNEXTHOP: C2RustUnnamed_1 = 106;
-pub const RTM_DELNEXTHOP: C2RustUnnamed_1 = 105;
-pub const RTM_NEWNEXTHOP: C2RustUnnamed_1 = 104;
-pub const RTM_GETCHAIN: C2RustUnnamed_1 = 102;
-pub const RTM_DELCHAIN: C2RustUnnamed_1 = 101;
-pub const RTM_NEWCHAIN: C2RustUnnamed_1 = 100;
-pub const RTM_NEWCACHEREPORT: C2RustUnnamed_1 = 96;
-pub const RTM_SETSTATS: C2RustUnnamed_1 = 95;
-pub const RTM_GETSTATS: C2RustUnnamed_1 = 94;
-pub const RTM_NEWSTATS: C2RustUnnamed_1 = 92;
-pub const RTM_GETNSID: C2RustUnnamed_1 = 90;
-pub const RTM_DELNSID: C2RustUnnamed_1 = 89;
-pub const RTM_NEWNSID: C2RustUnnamed_1 = 88;
-pub const RTM_GETMDB: C2RustUnnamed_1 = 86;
-pub const RTM_DELMDB: C2RustUnnamed_1 = 85;
-pub const RTM_NEWMDB: C2RustUnnamed_1 = 84;
-pub const RTM_GETNETCONF: C2RustUnnamed_1 = 82;
-pub const RTM_DELNETCONF: C2RustUnnamed_1 = 81;
-pub const RTM_NEWNETCONF: C2RustUnnamed_1 = 80;
-pub const RTM_SETDCB: C2RustUnnamed_1 = 79;
-pub const RTM_GETDCB: C2RustUnnamed_1 = 78;
-pub const RTM_GETADDRLABEL: C2RustUnnamed_1 = 74;
-pub const RTM_DELADDRLABEL: C2RustUnnamed_1 = 73;
-pub const RTM_NEWADDRLABEL: C2RustUnnamed_1 = 72;
-pub const RTM_NEWNDUSEROPT: C2RustUnnamed_1 = 68;
-pub const RTM_SETNEIGHTBL: C2RustUnnamed_1 = 67;
-pub const RTM_GETNEIGHTBL: C2RustUnnamed_1 = 66;
-pub const RTM_NEWNEIGHTBL: C2RustUnnamed_1 = 64;
-pub const RTM_GETANYCAST: C2RustUnnamed_1 = 62;
-pub const RTM_GETMULTICAST: C2RustUnnamed_1 = 58;
-pub const RTM_NEWPREFIX: C2RustUnnamed_1 = 52;
-pub const RTM_GETACTION: C2RustUnnamed_1 = 50;
-pub const RTM_DELACTION: C2RustUnnamed_1 = 49;
-pub const RTM_NEWACTION: C2RustUnnamed_1 = 48;
-pub const RTM_GETTFILTER: C2RustUnnamed_1 = 46;
-pub const RTM_DELTFILTER: C2RustUnnamed_1 = 45;
-pub const RTM_NEWTFILTER: C2RustUnnamed_1 = 44;
-pub const RTM_GETTCLASS: C2RustUnnamed_1 = 42;
-pub const RTM_DELTCLASS: C2RustUnnamed_1 = 41;
-pub const RTM_NEWTCLASS: C2RustUnnamed_1 = 40;
-pub const RTM_GETQDISC: C2RustUnnamed_1 = 38;
-pub const RTM_DELQDISC: C2RustUnnamed_1 = 37;
-pub const RTM_NEWQDISC: C2RustUnnamed_1 = 36;
-pub const RTM_GETRULE: C2RustUnnamed_1 = 34;
-pub const RTM_DELRULE: C2RustUnnamed_1 = 33;
-pub const RTM_NEWRULE: C2RustUnnamed_1 = 32;
-pub const RTM_GETNEIGH: C2RustUnnamed_1 = 30;
-pub const RTM_DELNEIGH: C2RustUnnamed_1 = 29;
-pub const RTM_NEWNEIGH: C2RustUnnamed_1 = 28;
-pub const RTM_GETROUTE: C2RustUnnamed_1 = 26;
-pub const RTM_DELROUTE: C2RustUnnamed_1 = 25;
-pub const RTM_NEWROUTE: C2RustUnnamed_1 = 24;
-pub const RTM_GETADDR: C2RustUnnamed_1 = 22;
-pub const RTM_DELADDR: C2RustUnnamed_1 = 21;
-pub const RTM_NEWADDR: C2RustUnnamed_1 = 20;
-pub const RTM_SETLINK: C2RustUnnamed_1 = 19;
-pub const RTM_GETLINK: C2RustUnnamed_1 = 18;
-pub const RTM_DELLINK: C2RustUnnamed_1 = 17;
-pub const RTM_NEWLINK: C2RustUnnamed_1 = 16;
-pub const RTM_BASE: C2RustUnnamed_1 = 16;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct rtattr {
-    pub rta_len: ::core::ffi::c_ushort,
-    pub rta_type: ::core::ffi::c_ushort,
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct __res_state {
@@ -205,24 +177,19 @@ pub type C2RustUnnamed_3 = php_zend_layout::C2rustunnamed3V27<sockaddr_in6>;
 pub type C2RustUnnamed_4 = php_zend_layout::C2rustunnamed4V7<in_addr>;
 pub type res_state = *mut __res_state;
 pub const PF_INET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const PF_NETLINK: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
+
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
-pub const AF_NETLINK: ::core::ffi::c_int = PF_NETLINK;
+
 pub const INET6_ADDRSTRLEN: ::core::ffi::c_int = 46 as ::core::ffi::c_int;
-pub const NETLINK_ROUTE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const NLM_F_REQUEST: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
-pub const NLM_F_ROOT: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
-pub const NLMSG_ALIGNTO: ::core::ffi::c_uint = 4 as ::core::ffi::c_uint;
-pub const NLMSG_HDRLEN: ::core::ffi::c_int = ((::core::mem::size_of::<nlmsghdr>()
-    as usize)
-    .wrapping_add(NLMSG_ALIGNTO as usize)
-    .wrapping_sub(1 as usize)
-    & !NLMSG_ALIGNTO.wrapping_sub(1 as ::core::ffi::c_uint) as usize)
-    as ::core::ffi::c_int;
-pub const NLMSG_ERROR: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-pub const NLMSG_DONE: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;
-pub const RTA_ALIGNTO: ::core::ffi::c_uint = 4 as ::core::ffi::c_uint;
-pub const BUFFER_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
+
+
+
+
+
+
+
+
+
 
 
 

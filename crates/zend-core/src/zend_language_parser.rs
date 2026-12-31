@@ -516,377 +516,377 @@ pub type ZENDSTYPE = zend_parser_stack_elem;
 pub type zend_parser_stack_elem = _zend_parser_stack_elem;
 pub type _zend_parser_stack_elem = php_zend_layout::ZendParserStackElem<zend_string, zend_ast>;
 pub type yysymbol_kind_t = ::core::ffi::c_int;
-pub const YYSYMBOL_isset_variable: yysymbol_kind_t = 373;
-pub const YYSYMBOL_isset_variables: yysymbol_kind_t = 372;
-pub const YYSYMBOL_internal_functions_in_yacc: yysymbol_kind_t = 371;
-pub const YYSYMBOL_encaps_var_offset: yysymbol_kind_t = 370;
-pub const YYSYMBOL_encaps_var: yysymbol_kind_t = 369;
-pub const YYSYMBOL_encaps_list: yysymbol_kind_t = 368;
-pub const YYSYMBOL_array_pair: yysymbol_kind_t = 367;
-pub const YYSYMBOL_non_empty_array_pair_list: yysymbol_kind_t = 366;
-pub const YYSYMBOL_possible_array_pair: yysymbol_kind_t = 365;
-pub const YYSYMBOL_array_pair_list: yysymbol_kind_t = 364;
-pub const YYSYMBOL_property_name: yysymbol_kind_t = 363;
-pub const YYSYMBOL_member_name: yysymbol_kind_t = 362;
-pub const YYSYMBOL_new_variable: yysymbol_kind_t = 361;
-pub const YYSYMBOL_static_member: yysymbol_kind_t = 360;
-pub const YYSYMBOL_simple_variable: yysymbol_kind_t = 359;
-pub const YYSYMBOL_variable: yysymbol_kind_t = 358;
-pub const YYSYMBOL_callable_variable: yysymbol_kind_t = 357;
-pub const YYSYMBOL_callable_expr: yysymbol_kind_t = 356;
-pub const YYSYMBOL_array_object_dereferenceable: yysymbol_kind_t = 355;
-pub const YYSYMBOL_fully_dereferenceable: yysymbol_kind_t = 354;
-pub const YYSYMBOL_variable_class_name: yysymbol_kind_t = 353;
-pub const YYSYMBOL_optional_expr: yysymbol_kind_t = 352;
-pub const YYSYMBOL_class_constant: yysymbol_kind_t = 351;
-pub const YYSYMBOL_constant: yysymbol_kind_t = 350;
-pub const YYSYMBOL_scalar: yysymbol_kind_t = 349;
-pub const YYSYMBOL_dereferenceable_scalar: yysymbol_kind_t = 348;
-pub const YYSYMBOL_ctor_arguments: yysymbol_kind_t = 347;
-pub const YYSYMBOL_backticks_expr: yysymbol_kind_t = 346;
-pub const YYSYMBOL_class_name_reference: yysymbol_kind_t = 345;
-pub const YYSYMBOL_class_name: yysymbol_kind_t = 344;
-pub const YYSYMBOL_343_11: yysymbol_kind_t = 343;
-pub const YYSYMBOL_function_call: yysymbol_kind_t = 342;
-pub const YYSYMBOL_lexical_var: yysymbol_kind_t = 341;
-pub const YYSYMBOL_lexical_var_list: yysymbol_kind_t = 340;
-pub const YYSYMBOL_lexical_vars: yysymbol_kind_t = 339;
-pub const YYSYMBOL_returns_ref: yysymbol_kind_t = 338;
-pub const YYSYMBOL_backup_lex_pos: yysymbol_kind_t = 337;
-pub const YYSYMBOL_backup_fn_flags: yysymbol_kind_t = 336;
-pub const YYSYMBOL_backup_doc_comment: yysymbol_kind_t = 335;
-pub const YYSYMBOL_function: yysymbol_kind_t = 334;
-pub const YYSYMBOL_fn: yysymbol_kind_t = 333;
-pub const YYSYMBOL_inline_function: yysymbol_kind_t = 332;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_expr: yysymbol_kind_t = 331;
-pub const YYSYMBOL_new_non_dereferenceable: yysymbol_kind_t = 330;
-pub const YYSYMBOL_new_dereferenceable: yysymbol_kind_t = 329;
-pub const YYSYMBOL_328_10: yysymbol_kind_t = 328;
-pub const YYSYMBOL_anonymous_class: yysymbol_kind_t = 327;
-pub const YYSYMBOL_non_empty_for_exprs: yysymbol_kind_t = 326;
-pub const YYSYMBOL_for_exprs: yysymbol_kind_t = 325;
-pub const YYSYMBOL_for_cond_exprs: yysymbol_kind_t = 324;
-pub const YYSYMBOL_echo_expr: yysymbol_kind_t = 323;
-pub const YYSYMBOL_echo_expr_list: yysymbol_kind_t = 322;
-pub const YYSYMBOL_const_decl: yysymbol_kind_t = 321;
-pub const YYSYMBOL_class_const_decl: yysymbol_kind_t = 320;
-pub const YYSYMBOL_class_const_list: yysymbol_kind_t = 319;
-pub const YYSYMBOL_optional_parameter_list: yysymbol_kind_t = 318;
-pub const YYSYMBOL_property_hook_body: yysymbol_kind_t = 317;
-pub const YYSYMBOL_316_9: yysymbol_kind_t = 316;
-pub const YYSYMBOL_property_hook: yysymbol_kind_t = 315;
-pub const YYSYMBOL_property_hook_modifiers: yysymbol_kind_t = 314;
-pub const YYSYMBOL_optional_property_hook_list: yysymbol_kind_t = 313;
-pub const YYSYMBOL_property_hook_list: yysymbol_kind_t = 312;
-pub const YYSYMBOL_hooked_property: yysymbol_kind_t = 311;
-pub const YYSYMBOL_property: yysymbol_kind_t = 310;
-pub const YYSYMBOL_property_list: yysymbol_kind_t = 309;
-pub const YYSYMBOL_member_modifier: yysymbol_kind_t = 308;
-pub const YYSYMBOL_non_empty_member_modifiers: yysymbol_kind_t = 307;
-pub const YYSYMBOL_class_const_modifiers: yysymbol_kind_t = 306;
-pub const YYSYMBOL_method_modifiers: yysymbol_kind_t = 305;
-pub const YYSYMBOL_property_modifiers: yysymbol_kind_t = 304;
-pub const YYSYMBOL_method_body: yysymbol_kind_t = 303;
-pub const YYSYMBOL_absolute_trait_method_reference: yysymbol_kind_t = 302;
-pub const YYSYMBOL_trait_method_reference: yysymbol_kind_t = 301;
-pub const YYSYMBOL_trait_alias: yysymbol_kind_t = 300;
-pub const YYSYMBOL_trait_precedence: yysymbol_kind_t = 299;
-pub const YYSYMBOL_trait_adaptation: yysymbol_kind_t = 298;
-pub const YYSYMBOL_trait_adaptation_list: yysymbol_kind_t = 297;
-pub const YYSYMBOL_trait_adaptations: yysymbol_kind_t = 296;
-pub const YYSYMBOL_class_name_list: yysymbol_kind_t = 295;
-pub const YYSYMBOL_class_statement: yysymbol_kind_t = 294;
-pub const YYSYMBOL_attributed_class_statement: yysymbol_kind_t = 293;
-pub const YYSYMBOL_class_statement_list: yysymbol_kind_t = 292;
-pub const YYSYMBOL_static_var: yysymbol_kind_t = 291;
-pub const YYSYMBOL_static_var_list: yysymbol_kind_t = 290;
-pub const YYSYMBOL_global_var: yysymbol_kind_t = 289;
-pub const YYSYMBOL_global_var_list: yysymbol_kind_t = 288;
-pub const YYSYMBOL_argument: yysymbol_kind_t = 287;
-pub const YYSYMBOL_argument_no_expr: yysymbol_kind_t = 286;
-pub const YYSYMBOL_non_empty_clone_argument_list: yysymbol_kind_t = 285;
-pub const YYSYMBOL_clone_argument_list: yysymbol_kind_t = 284;
-pub const YYSYMBOL_non_empty_argument_list: yysymbol_kind_t = 283;
-pub const YYSYMBOL_argument_list: yysymbol_kind_t = 282;
-pub const YYSYMBOL_return_type: yysymbol_kind_t = 281;
-pub const YYSYMBOL_intersection_type_without_static: yysymbol_kind_t = 280;
-pub const YYSYMBOL_union_type_without_static: yysymbol_kind_t = 279;
-pub const YYSYMBOL_union_type_without_static_element: yysymbol_kind_t = 278;
-pub const YYSYMBOL_type_without_static: yysymbol_kind_t = 277;
-pub const YYSYMBOL_type_expr_without_static: yysymbol_kind_t = 276;
-pub const YYSYMBOL_intersection_type: yysymbol_kind_t = 275;
-pub const YYSYMBOL_union_type: yysymbol_kind_t = 274;
-pub const YYSYMBOL_union_type_element: yysymbol_kind_t = 273;
-pub const YYSYMBOL_type: yysymbol_kind_t = 272;
-pub const YYSYMBOL_type_expr: yysymbol_kind_t = 271;
-pub const YYSYMBOL_optional_type_without_static: yysymbol_kind_t = 270;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_parameter: yysymbol_kind_t = 269;
-pub const YYSYMBOL_optional_cpp_modifiers: yysymbol_kind_t = 268;
-pub const YYSYMBOL_attributed_parameter: yysymbol_kind_t = 267;
-pub const YYSYMBOL_non_empty_parameter_list: yysymbol_kind_t = 266;
-pub const YYSYMBOL_parameter_list: yysymbol_kind_t = 265;
-pub const YYSYMBOL_alt_if_stmt: yysymbol_kind_t = 264;
-pub const YYSYMBOL_alt_if_stmt_without_else: yysymbol_kind_t = 263;
-pub const YYSYMBOL_if_stmt: yysymbol_kind_t = 262;
-pub const YYSYMBOL_if_stmt_without_else: yysymbol_kind_t = 261;
-pub const YYSYMBOL_while_statement: yysymbol_kind_t = 260;
-pub const YYSYMBOL_match_arm_cond_list: yysymbol_kind_t = 259;
-pub const YYSYMBOL_match_arm: yysymbol_kind_t = 258;
-pub const YYSYMBOL_non_empty_match_arm_list: yysymbol_kind_t = 257;
-pub const YYSYMBOL_match_arm_list: yysymbol_kind_t = 256;
-pub const YYSYMBOL_match: yysymbol_kind_t = 255;
-pub const YYSYMBOL_case_list: yysymbol_kind_t = 254;
-pub const YYSYMBOL_switch_case_list: yysymbol_kind_t = 253;
-pub const YYSYMBOL_declare_statement: yysymbol_kind_t = 252;
-pub const YYSYMBOL_foreach_statement: yysymbol_kind_t = 251;
-pub const YYSYMBOL_for_statement: yysymbol_kind_t = 250;
-pub const YYSYMBOL_foreach_variable: yysymbol_kind_t = 249;
-pub const YYSYMBOL_implements_list: yysymbol_kind_t = 248;
-pub const YYSYMBOL_interface_extends_list: yysymbol_kind_t = 247;
-pub const YYSYMBOL_extends_from: yysymbol_kind_t = 246;
-pub const YYSYMBOL_enum_case_expr: yysymbol_kind_t = 245;
-pub const YYSYMBOL_enum_case: yysymbol_kind_t = 244;
-pub const YYSYMBOL_enum_backing_type: yysymbol_kind_t = 243;
-pub const YYSYMBOL_242_8: yysymbol_kind_t = 242;
-pub const YYSYMBOL_enum_declaration_statement: yysymbol_kind_t = 241;
-pub const YYSYMBOL_240_7: yysymbol_kind_t = 240;
-pub const YYSYMBOL_interface_declaration_statement: yysymbol_kind_t = 239;
-pub const YYSYMBOL_238_6: yysymbol_kind_t = 238;
-pub const YYSYMBOL_trait_declaration_statement: yysymbol_kind_t = 237;
-pub const YYSYMBOL_class_modifier: yysymbol_kind_t = 236;
-pub const YYSYMBOL_anonymous_class_modifiers_optional: yysymbol_kind_t = 235;
-pub const YYSYMBOL_anonymous_class_modifiers: yysymbol_kind_t = 234;
-pub const YYSYMBOL_class_modifiers: yysymbol_kind_t = 233;
-pub const YYSYMBOL_232_5: yysymbol_kind_t = 232;
-pub const YYSYMBOL_231_4: yysymbol_kind_t = 231;
-pub const YYSYMBOL_class_declaration_statement: yysymbol_kind_t = 230;
-pub const YYSYMBOL_is_variadic: yysymbol_kind_t = 229;
-pub const YYSYMBOL_is_reference: yysymbol_kind_t = 228;
-pub const YYSYMBOL_function_declaration_statement: yysymbol_kind_t = 227;
-pub const YYSYMBOL_function_name: yysymbol_kind_t = 226;
-pub const YYSYMBOL_unset_variable: yysymbol_kind_t = 225;
-pub const YYSYMBOL_unset_variables: yysymbol_kind_t = 224;
-pub const YYSYMBOL_finally_statement: yysymbol_kind_t = 223;
-pub const YYSYMBOL_optional_variable: yysymbol_kind_t = 222;
-pub const YYSYMBOL_catch_name_list: yysymbol_kind_t = 221;
-pub const YYSYMBOL_catch_list: yysymbol_kind_t = 220;
-pub const YYSYMBOL_219_3: yysymbol_kind_t = 219;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_statement: yysymbol_kind_t = 218;
-pub const YYSYMBOL_inner_statement: yysymbol_kind_t = 217;
-pub const YYSYMBOL_inner_statement_list: yysymbol_kind_t = 216;
-pub const YYSYMBOL_const_list: yysymbol_kind_t = 215;
-pub const YYSYMBOL_use_declaration: yysymbol_kind_t = 214;
-pub const YYSYMBOL_unprefixed_use_declaration: yysymbol_kind_t = 213;
-pub const YYSYMBOL_inline_use_declaration: yysymbol_kind_t = 212;
-pub const YYSYMBOL_use_declarations: yysymbol_kind_t = 211;
-pub const YYSYMBOL_unprefixed_use_declarations: yysymbol_kind_t = 210;
-pub const YYSYMBOL_inline_use_declarations: yysymbol_kind_t = 209;
-pub const YYSYMBOL_possible_comma: yysymbol_kind_t = 208;
-pub const YYSYMBOL_mixed_group_use_declaration: yysymbol_kind_t = 207;
-pub const YYSYMBOL_group_use_declaration: yysymbol_kind_t = 206;
-pub const YYSYMBOL_use_type: yysymbol_kind_t = 205;
-pub const YYSYMBOL_204_2: yysymbol_kind_t = 204;
-pub const YYSYMBOL_203_1: yysymbol_kind_t = 203;
-pub const YYSYMBOL_top_statement: yysymbol_kind_t = 202;
-pub const YYSYMBOL_attributed_top_statement: yysymbol_kind_t = 201;
-pub const YYSYMBOL_attributed_statement: yysymbol_kind_t = 200;
-pub const YYSYMBOL_attributes: yysymbol_kind_t = 199;
-pub const YYSYMBOL_attribute: yysymbol_kind_t = 198;
-pub const YYSYMBOL_attribute_group: yysymbol_kind_t = 197;
-pub const YYSYMBOL_attribute_decl: yysymbol_kind_t = 196;
-pub const YYSYMBOL_name: yysymbol_kind_t = 195;
-pub const YYSYMBOL_legacy_namespace_name: yysymbol_kind_t = 194;
-pub const YYSYMBOL_namespace_name: yysymbol_kind_t = 193;
-pub const YYSYMBOL_namespace_declaration_name: yysymbol_kind_t = 192;
-pub const YYSYMBOL_top_statement_list: yysymbol_kind_t = 191;
-pub const YYSYMBOL_identifier: yysymbol_kind_t = 190;
-pub const YYSYMBOL_ampersand: yysymbol_kind_t = 189;
-pub const YYSYMBOL_semi_reserved: yysymbol_kind_t = 188;
-pub const YYSYMBOL_reserved_non_modifiers: yysymbol_kind_t = 187;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_start: yysymbol_kind_t = 186;
 pub const YYSYMBOL_YYACCEPT: yysymbol_kind_t = 185;
-pub const YYSYMBOL_184_: yysymbol_kind_t = 184;
-pub const YYSYMBOL_183_: yysymbol_kind_t = 183;
-pub const YYSYMBOL_182_: yysymbol_kind_t = 182;
-pub const YYSYMBOL_181_: yysymbol_kind_t = 181;
-pub const YYSYMBOL_180_: yysymbol_kind_t = 180;
-pub const YYSYMBOL_179_: yysymbol_kind_t = 179;
-pub const YYSYMBOL_178_: yysymbol_kind_t = 178;
-pub const YYSYMBOL_177_: yysymbol_kind_t = 177;
-pub const YYSYMBOL_176_: yysymbol_kind_t = 176;
-pub const YYSYMBOL_175_: yysymbol_kind_t = 175;
-pub const YYSYMBOL_174_: yysymbol_kind_t = 174;
-pub const YYSYMBOL_T_ERROR: yysymbol_kind_t = 173;
-pub const YYSYMBOL_T_BAD_CHARACTER: yysymbol_kind_t = 172;
-pub const YYSYMBOL_T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG: yysymbol_kind_t = 171;
-pub const YYSYMBOL_T_AMPERSAND_FOLLOWED_BY_VAR_OR_VARARG: yysymbol_kind_t = 170;
-pub const YYSYMBOL_T_PIPE: yysymbol_kind_t = 169;
-pub const YYSYMBOL_T_POW_EQUAL: yysymbol_kind_t = 168;
-pub const YYSYMBOL_T_POW: yysymbol_kind_t = 167;
-pub const YYSYMBOL_T_COALESCE: yysymbol_kind_t = 166;
-pub const YYSYMBOL_T_ELLIPSIS: yysymbol_kind_t = 165;
-pub const YYSYMBOL_T_NS_SEPARATOR: yysymbol_kind_t = 164;
-pub const YYSYMBOL_T_PAAMAYIM_NEKUDOTAYIM: yysymbol_kind_t = 163;
-pub const YYSYMBOL_T_CURLY_OPEN: yysymbol_kind_t = 162;
-pub const YYSYMBOL_T_DOLLAR_OPEN_CURLY_BRACES: yysymbol_kind_t = 161;
-pub const YYSYMBOL_T_END_HEREDOC: yysymbol_kind_t = 160;
-pub const YYSYMBOL_T_START_HEREDOC: yysymbol_kind_t = 159;
-pub const YYSYMBOL_T_WHITESPACE: yysymbol_kind_t = 158;
-pub const YYSYMBOL_T_CLOSE_TAG: yysymbol_kind_t = 157;
-pub const YYSYMBOL_T_OPEN_TAG_WITH_ECHO: yysymbol_kind_t = 156;
-pub const YYSYMBOL_T_OPEN_TAG: yysymbol_kind_t = 155;
-pub const YYSYMBOL_T_DOC_COMMENT: yysymbol_kind_t = 154;
-pub const YYSYMBOL_T_COMMENT: yysymbol_kind_t = 153;
-pub const YYSYMBOL_T_DOUBLE_ARROW: yysymbol_kind_t = 152;
-pub const YYSYMBOL_T_NULLSAFE_OBJECT_OPERATOR: yysymbol_kind_t = 151;
-pub const YYSYMBOL_T_OBJECT_OPERATOR: yysymbol_kind_t = 150;
-pub const YYSYMBOL_T_VOID_CAST: yysymbol_kind_t = 149;
-pub const YYSYMBOL_T_UNSET_CAST: yysymbol_kind_t = 148;
-pub const YYSYMBOL_T_BOOL_CAST: yysymbol_kind_t = 147;
-pub const YYSYMBOL_T_OBJECT_CAST: yysymbol_kind_t = 146;
-pub const YYSYMBOL_T_ARRAY_CAST: yysymbol_kind_t = 145;
-pub const YYSYMBOL_T_STRING_CAST: yysymbol_kind_t = 144;
-pub const YYSYMBOL_T_DOUBLE_CAST: yysymbol_kind_t = 143;
-pub const YYSYMBOL_T_INT_CAST: yysymbol_kind_t = 142;
-pub const YYSYMBOL_T_DEC: yysymbol_kind_t = 141;
-pub const YYSYMBOL_T_INC: yysymbol_kind_t = 140;
-pub const YYSYMBOL_T_SR: yysymbol_kind_t = 139;
-pub const YYSYMBOL_T_SL: yysymbol_kind_t = 138;
-pub const YYSYMBOL_T_SPACESHIP: yysymbol_kind_t = 137;
-pub const YYSYMBOL_T_IS_GREATER_OR_EQUAL: yysymbol_kind_t = 136;
-pub const YYSYMBOL_T_IS_SMALLER_OR_EQUAL: yysymbol_kind_t = 135;
-pub const YYSYMBOL_T_IS_NOT_IDENTICAL: yysymbol_kind_t = 134;
-pub const YYSYMBOL_T_IS_IDENTICAL: yysymbol_kind_t = 133;
-pub const YYSYMBOL_T_IS_NOT_EQUAL: yysymbol_kind_t = 132;
-pub const YYSYMBOL_T_IS_EQUAL: yysymbol_kind_t = 131;
-pub const YYSYMBOL_T_BOOLEAN_AND: yysymbol_kind_t = 130;
-pub const YYSYMBOL_T_BOOLEAN_OR: yysymbol_kind_t = 129;
-pub const YYSYMBOL_T_COALESCE_EQUAL: yysymbol_kind_t = 128;
-pub const YYSYMBOL_T_SR_EQUAL: yysymbol_kind_t = 127;
-pub const YYSYMBOL_T_SL_EQUAL: yysymbol_kind_t = 126;
-pub const YYSYMBOL_T_XOR_EQUAL: yysymbol_kind_t = 125;
-pub const YYSYMBOL_T_OR_EQUAL: yysymbol_kind_t = 124;
-pub const YYSYMBOL_T_AND_EQUAL: yysymbol_kind_t = 123;
-pub const YYSYMBOL_T_MOD_EQUAL: yysymbol_kind_t = 122;
-pub const YYSYMBOL_T_CONCAT_EQUAL: yysymbol_kind_t = 121;
-pub const YYSYMBOL_T_DIV_EQUAL: yysymbol_kind_t = 120;
-pub const YYSYMBOL_T_MUL_EQUAL: yysymbol_kind_t = 119;
-pub const YYSYMBOL_T_MINUS_EQUAL: yysymbol_kind_t = 118;
-pub const YYSYMBOL_T_PLUS_EQUAL: yysymbol_kind_t = 117;
-pub const YYSYMBOL_T_ATTRIBUTE: yysymbol_kind_t = 116;
-pub const YYSYMBOL_T_NS_C: yysymbol_kind_t = 115;
-pub const YYSYMBOL_T_PROPERTY_C: yysymbol_kind_t = 114;
-pub const YYSYMBOL_T_FUNC_C: yysymbol_kind_t = 113;
-pub const YYSYMBOL_T_METHOD_C: yysymbol_kind_t = 112;
-pub const YYSYMBOL_T_TRAIT_C: yysymbol_kind_t = 111;
-pub const YYSYMBOL_T_CLASS_C: yysymbol_kind_t = 110;
-pub const YYSYMBOL_T_DIR: yysymbol_kind_t = 109;
-pub const YYSYMBOL_T_FILE: yysymbol_kind_t = 108;
-pub const YYSYMBOL_T_LINE: yysymbol_kind_t = 107;
-pub const YYSYMBOL_T_CALLABLE: yysymbol_kind_t = 106;
-pub const YYSYMBOL_T_ARRAY: yysymbol_kind_t = 105;
-pub const YYSYMBOL_T_LIST: yysymbol_kind_t = 104;
-pub const YYSYMBOL_T_NAMESPACE: yysymbol_kind_t = 103;
-pub const YYSYMBOL_T_IMPLEMENTS: yysymbol_kind_t = 102;
-pub const YYSYMBOL_T_EXTENDS: yysymbol_kind_t = 101;
-pub const YYSYMBOL_T_ENUM: yysymbol_kind_t = 100;
-pub const YYSYMBOL_T_INTERFACE: yysymbol_kind_t = 99;
-pub const YYSYMBOL_T_TRAIT: yysymbol_kind_t = 98;
-pub const YYSYMBOL_T_CLASS: yysymbol_kind_t = 97;
-pub const YYSYMBOL_T_HALT_COMPILER: yysymbol_kind_t = 96;
-pub const YYSYMBOL_T_EMPTY: yysymbol_kind_t = 95;
-pub const YYSYMBOL_T_ISSET: yysymbol_kind_t = 94;
-pub const YYSYMBOL_T_UNSET: yysymbol_kind_t = 93;
-pub const YYSYMBOL_T_VAR: yysymbol_kind_t = 92;
-pub const YYSYMBOL_T_READONLY: yysymbol_kind_t = 91;
-pub const YYSYMBOL_T_PUBLIC_SET: yysymbol_kind_t = 90;
-pub const YYSYMBOL_T_PROTECTED_SET: yysymbol_kind_t = 89;
-pub const YYSYMBOL_T_PRIVATE_SET: yysymbol_kind_t = 88;
-pub const YYSYMBOL_T_PUBLIC: yysymbol_kind_t = 87;
-pub const YYSYMBOL_T_PROTECTED: yysymbol_kind_t = 86;
-pub const YYSYMBOL_T_PRIVATE: yysymbol_kind_t = 85;
-pub const YYSYMBOL_T_FINAL: yysymbol_kind_t = 84;
-pub const YYSYMBOL_T_ABSTRACT: yysymbol_kind_t = 83;
-pub const YYSYMBOL_T_STATIC: yysymbol_kind_t = 82;
-pub const YYSYMBOL_T_GLOBAL: yysymbol_kind_t = 81;
-pub const YYSYMBOL_T_INSTEADOF: yysymbol_kind_t = 80;
-pub const YYSYMBOL_T_USE: yysymbol_kind_t = 79;
-pub const YYSYMBOL_T_THROW: yysymbol_kind_t = 78;
-pub const YYSYMBOL_T_FINALLY: yysymbol_kind_t = 77;
-pub const YYSYMBOL_T_CATCH: yysymbol_kind_t = 76;
-pub const YYSYMBOL_T_TRY: yysymbol_kind_t = 75;
-pub const YYSYMBOL_T_RETURN: yysymbol_kind_t = 74;
-pub const YYSYMBOL_T_CONST: yysymbol_kind_t = 73;
-pub const YYSYMBOL_T_FN: yysymbol_kind_t = 72;
-pub const YYSYMBOL_T_FUNCTION: yysymbol_kind_t = 71;
-pub const YYSYMBOL_T_GOTO: yysymbol_kind_t = 70;
-pub const YYSYMBOL_T_CONTINUE: yysymbol_kind_t = 69;
-pub const YYSYMBOL_T_BREAK: yysymbol_kind_t = 68;
-pub const YYSYMBOL_T_MATCH: yysymbol_kind_t = 67;
-pub const YYSYMBOL_T_DEFAULT: yysymbol_kind_t = 66;
-pub const YYSYMBOL_T_CASE: yysymbol_kind_t = 65;
-pub const YYSYMBOL_T_ENDSWITCH: yysymbol_kind_t = 64;
-pub const YYSYMBOL_T_SWITCH: yysymbol_kind_t = 63;
-pub const YYSYMBOL_T_AS: yysymbol_kind_t = 62;
-pub const YYSYMBOL_T_ENDDECLARE: yysymbol_kind_t = 61;
-pub const YYSYMBOL_T_DECLARE: yysymbol_kind_t = 60;
-pub const YYSYMBOL_T_ENDFOREACH: yysymbol_kind_t = 59;
-pub const YYSYMBOL_T_FOREACH: yysymbol_kind_t = 58;
-pub const YYSYMBOL_T_ENDFOR: yysymbol_kind_t = 57;
-pub const YYSYMBOL_T_FOR: yysymbol_kind_t = 56;
-pub const YYSYMBOL_T_ENDWHILE: yysymbol_kind_t = 55;
-pub const YYSYMBOL_T_WHILE: yysymbol_kind_t = 54;
-pub const YYSYMBOL_T_DO: yysymbol_kind_t = 53;
-pub const YYSYMBOL_T_ECHO: yysymbol_kind_t = 52;
-pub const YYSYMBOL_T_ENDIF: yysymbol_kind_t = 51;
-pub const YYSYMBOL_T_ELSE: yysymbol_kind_t = 50;
-pub const YYSYMBOL_T_ELSEIF: yysymbol_kind_t = 49;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_T_IF: yysymbol_kind_t = 48;
-pub const YYSYMBOL_T_EXIT: yysymbol_kind_t = 47;
-pub const YYSYMBOL_T_CLONE: yysymbol_kind_t = 46;
-pub const YYSYMBOL_T_NEW: yysymbol_kind_t = 45;
-pub const YYSYMBOL_T_INSTANCEOF: yysymbol_kind_t = 44;
-pub const YYSYMBOL_T_YIELD_FROM: yysymbol_kind_t = 43;
-pub const YYSYMBOL_T_YIELD: yysymbol_kind_t = 42;
-pub const YYSYMBOL_T_PRINT: yysymbol_kind_t = 41;
-pub const YYSYMBOL_T_LOGICAL_AND: yysymbol_kind_t = 40;
-pub const YYSYMBOL_T_LOGICAL_XOR: yysymbol_kind_t = 39;
-pub const YYSYMBOL_T_LOGICAL_OR: yysymbol_kind_t = 38;
-pub const YYSYMBOL_T_REQUIRE_ONCE: yysymbol_kind_t = 37;
-pub const YYSYMBOL_T_REQUIRE: yysymbol_kind_t = 36;
+
+
+
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_T_EVAL: yysymbol_kind_t = 35;
-pub const YYSYMBOL_T_INCLUDE_ONCE: yysymbol_kind_t = 34;
-pub const YYSYMBOL_T_INCLUDE: yysymbol_kind_t = 33;
-pub const YYSYMBOL_T_NUM_STRING: yysymbol_kind_t = 32;
-pub const YYSYMBOL_T_STRING_VARNAME: yysymbol_kind_t = 31;
-pub const YYSYMBOL_T_CONSTANT_ENCAPSED_STRING: yysymbol_kind_t = 30;
-pub const YYSYMBOL_T_ENCAPSED_AND_WHITESPACE: yysymbol_kind_t = 29;
-pub const YYSYMBOL_T_INLINE_HTML: yysymbol_kind_t = 28;
-pub const YYSYMBOL_T_VARIABLE: yysymbol_kind_t = 27;
-pub const YYSYMBOL_T_NAME_QUALIFIED: yysymbol_kind_t = 26;
-pub const YYSYMBOL_T_NAME_RELATIVE: yysymbol_kind_t = 25;
-pub const YYSYMBOL_T_NAME_FULLY_QUALIFIED: yysymbol_kind_t = 24;
+
+
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_T_STRING: yysymbol_kind_t = 23;
-pub const YYSYMBOL_T_DNUMBER: yysymbol_kind_t = 22;
-pub const YYSYMBOL_T_LNUMBER: yysymbol_kind_t = 21;
-pub const YYSYMBOL_T_NOELSE: yysymbol_kind_t = 20;
+
+
+
 pub const YYSYMBOL_19_: yysymbol_kind_t = 19;
-pub const YYSYMBOL_18_: yysymbol_kind_t = 18;
+
 pub const YYSYMBOL_17_: yysymbol_kind_t = 17;
 pub const YYSYMBOL_16_: yysymbol_kind_t = 16;
 pub const YYSYMBOL_15_: yysymbol_kind_t = 15;
 pub const YYSYMBOL_14_: yysymbol_kind_t = 14;
 pub const YYSYMBOL_13_: yysymbol_kind_t = 13;
 pub const YYSYMBOL_12_: yysymbol_kind_t = 12;
-pub const YYSYMBOL_11_: yysymbol_kind_t = 11;
-pub const YYSYMBOL_10_: yysymbol_kind_t = 10;
-pub const YYSYMBOL_9_: yysymbol_kind_t = 9;
-pub const YYSYMBOL_8_: yysymbol_kind_t = 8;
-pub const YYSYMBOL_7_: yysymbol_kind_t = 7;
-pub const YYSYMBOL_6_: yysymbol_kind_t = 6;
-pub const YYSYMBOL_5_: yysymbol_kind_t = 5;
-pub const YYSYMBOL_4_: yysymbol_kind_t = 4;
-pub const YYSYMBOL_PREC_ARROW_FUNCTION: yysymbol_kind_t = 3;
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_YYUNDEF: yysymbol_kind_t = 2;
 pub const YYSYMBOL_YYerror: yysymbol_kind_t = 1;
 pub const YYSYMBOL_YYEOF: yysymbol_kind_t = 0;

@@ -747,21 +747,21 @@ pub const PHP_OUTPUT_HANDLER_DEFAULT_SIZE: ::core::ffi::c_int = 0x4000
 pub const PHP_INI_STAGE_RUNTIME: ::core::ffi::c_int = ZEND_INI_STAGE_RUNTIME;
 pub const ZLIB_VERSION: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"1.3\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const Z_NO_FLUSH: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const Z_PARTIAL_FLUSH: zend_long = 1 as zend_long;
+
 pub const Z_SYNC_FLUSH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const Z_FULL_FLUSH: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const Z_FINISH: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-pub const Z_BLOCK: zend_long = 5 as zend_long;
+
 pub const Z_OK: ::core::ffi::c_int = 0;
 pub const Z_STREAM_END: ::core::ffi::c_int = 1;
 pub const Z_NEED_DICT: ::core::ffi::c_int = 2;
 pub const Z_DATA_ERROR: ::core::ffi::c_int = -3;
 pub const Z_MEM_ERROR: ::core::ffi::c_int = -(4 as ::core::ffi::c_int);
 pub const Z_BUF_ERROR: ::core::ffi::c_int = -5;
-pub const Z_FILTERED: zend_long = 1 as zend_long;
-pub const Z_HUFFMAN_ONLY: zend_long = 2 as zend_long;
-pub const Z_RLE: zend_long = 3 as zend_long;
-pub const Z_FIXED: zend_long = 4 as zend_long;
+
+
+
+
 pub const Z_DEFAULT_STRATEGY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_ZLIB_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_ZLIB_ENCODING_RAW: ::core::ffi::c_int = -(0xf as ::core::ffi::c_int);

@@ -21,7 +21,7 @@ pub const URI_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-pub const URI_ERROR_MEMORY_MANAGER_FAULTY: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
+
 unsafe fn uriDefaultMalloc(
     mut unused_memory: *mut UriMemoryManager,
     mut size: size_t,

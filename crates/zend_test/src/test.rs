@@ -748,25 +748,12 @@ pub struct bug79096 {
     pub a: uint64_t,
     pub b: uint64_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct bug80847_01 {
-    pub b: uint64_t,
-    pub c: ::core::ffi::c_double,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct bug80847_02 {
-    pub a: bug80847_01,
-}
-pub type bug_gh16013_enum = ::core::ffi::c_uint;
-pub const BUG_GH16013_B: bug_gh16013_enum = 2;
-pub const BUG_GH16013_A: bug_gh16013_enum = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct bug_gh16013_int_struct {
-    pub field: ::core::ffi::c_int,
-}
+
+
+
+
+
+
 use php_zend_helpers::atoll;
 
 pub const UINTPTR_MAX: ::core::ffi::c_ulong = 18446744073709551615
@@ -8467,16 +8454,14 @@ pub fn bug79096() -> bug79096 {
     return b;
 }
 
-pub static bug79177_cb: php_zend_layout::OptRustFn0<*mut ::core::ffi::c_int> = None;
 
 
-pub static bug_gh9090_void_none_ptr: php_zend_layout::OptRustFn0<()> = None;
-pub static bug_gh9090_void_int_char_ptr: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ()> = None;
-pub static mut bug_gh9090_void_int_char_var_ptr: Option<
-    unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, ...) -> (),
-> = None;
-pub static bug_gh9090_void_char_int_ptr: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_char, ::core::ffi::c_int, ()> = None;
-pub static bug_gh9090_int_int_char_ptr: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
+
+
+
+
+
+
 
 
 pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
@@ -8497,7 +8482,7 @@ pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
     );
     _efree(buffer as *mut ::core::ffi::c_void);
 }
-pub static gh11934b_ffi_var_test_cdata: ::core::ffi::c_int = 0;
+
 
 
 

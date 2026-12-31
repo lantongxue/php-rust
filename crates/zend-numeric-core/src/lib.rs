@@ -123,6 +123,28 @@ mod tests {
 
 
     #[test]
+    fn print_to_buf_vectors() {
+        let check_u = |n: u64, want: &[u8]| {
+            let (buf, start) = print_ulong_to_buf(n);
+            assert_eq!(&buf[start..20], want);
+            assert_eq!(buf[20], 0);
+        };
+        let check_i = |n: i64, want: &[u8]| {
+            let (buf, start) = print_long_to_buf(n);
+            assert_eq!(&buf[start..20], want);
+            assert_eq!(buf[20], 0);
+        };
+        check_u(0, b"0");
+        check_u(9, b"9");
+        check_u(10, b"10");
+        check_u(u64::MAX, b"18446744073709551615");
+        check_i(0, b"0");
+        check_i(-1, b"-1");
+        check_i(i64::MAX, b"9223372036854775807");
+        check_i(i64::MIN, b"-9223372036854775808");
+    }
+
+    #[test]
     fn dval_to_lval_vectors() {
         assert_eq!(dval_to_lval_classify(1.9), DvalClass::InRange(1));
         assert_eq!(dval_to_lval_classify(-1.9), DvalClass::InRange(-1));

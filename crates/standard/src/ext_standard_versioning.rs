@@ -216,13 +216,7 @@ pub const Z_EXPECTED_BOOL: _zend_expected_type = 2;
 pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct special_forms_t {
-    pub name: *const ::core::ffi::c_char,
-    pub name_len: uint8_t,
-    pub order: ::core::ffi::c_int,
-}
+
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;

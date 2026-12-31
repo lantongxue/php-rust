@@ -9,8 +9,8 @@ pub type xdebug_llist = _xdebug_llist;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub const LIST_HEAD: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const LIST_TAIL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+
+
 pub unsafe fn xdebug_llist_alloc(
     mut dtor: xdebug_llist_dtor,
 ) -> *mut xdebug_llist {

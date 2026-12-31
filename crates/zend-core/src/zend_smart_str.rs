@@ -446,7 +446,7 @@ pub unsafe extern "C" fn smart_str_frealloc(
 ) -> bool {
     return i_smart_str_realloc(str, len, fallible);
 }
-pub const VK_ESCAPE: ::core::ffi::c_int = 27;
+
 unsafe fn zend_compute_escaped_string_len(
     s: *const ::core::ffi::c_char,
     l: size_t,
