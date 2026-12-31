@@ -1,3 +1,6 @@
+use crate::ext_redis_library::redis_sock_create;
+use crate::ext_redis_library::redis_sock_server_open;
+use php_c2rust_hash::ext_hash_hash::php_hash_fetch_ops;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -33,19 +36,9 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
-    fn redis_sock_server_open(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
-    fn redis_sock_create(
-        type_0: RedisSockType,
-        host: *const ::core::ffi::c_char,
-        host_len: ::core::ffi::c_int,
-        port: ::core::ffi::c_int,
-        timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        persistent: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        retry_interval: ::core::ffi::c_long,
-    ) -> *mut RedisSock;
+
+
+
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

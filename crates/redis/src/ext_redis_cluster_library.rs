@@ -1,3 +1,29 @@
+use crate::ext_redis_library::redis_check_eof;
+use crate::ext_redis_library::redis_key_prefix_zstr;
+use crate::ext_redis_library::redis_read_geosearch_response;
+use crate::ext_redis_library::redis_read_lpos_response;
+use crate::ext_redis_library::redis_read_mpop_response;
+use crate::ext_redis_library::redis_read_reply_type;
+use crate::ext_redis_library::redis_read_stream_messages;
+use crate::ext_redis_library::redis_read_stream_messages_multi;
+use crate::ext_redis_library::redis_read_vemb_response;
+use crate::ext_redis_library::redis_read_vinfo_response;
+use crate::ext_redis_library::redis_read_vlinks_response;
+use crate::ext_redis_library::redis_read_xclaim_reply;
+use crate::ext_redis_library::redis_read_xinfo_response;
+use crate::ext_redis_library::redis_sock_create;
+use crate::ext_redis_library::redis_sock_disconnect;
+use crate::ext_redis_library::redis_sock_gets;
+use crate::ext_redis_library::redis_sock_gets_silent;
+use crate::ext_redis_library::redis_sock_read;
+use crate::ext_redis_library::redis_sock_read_bulk_reply;
+use crate::ext_redis_library::redis_sock_reconnect;
+use crate::ext_redis_library::redis_sock_server_open;
+use crate::ext_redis_library::redis_sock_set_context;
+use crate::ext_redis_library::redis_sock_write;
+use crate::ext_redis_library::redis_unpack;
+use crate::ext_redis_redis_cmd::redis_cmd_create;
+use crate::ext_redis_redis_cmd::redis_cmd_free_ex;
 use crate::ext_redis_library::redis_read_acl_log_reply;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
@@ -131,138 +157,38 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn redis_sock_read_bulk_reply(
-        redis_sock: *mut RedisSock,
-        bytes: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn redis_sock_gets_silent(
-        redis_sock: *mut RedisSock,
-        buf: *mut ::core::ffi::c_char,
-        buf_size: ::core::ffi::c_int,
-        line_size: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_sock_gets(
-        redis_sock: *mut RedisSock,
-        buf: *mut ::core::ffi::c_char,
-        buf_size: ::core::ffi::c_int,
-        line_len: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_xinfo_response(
-        redis_sock: *mut RedisSock,
-        z_ret: *mut zval,
-        elements: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_xclaim_reply(
-        redis_sock: *mut RedisSock,
-        count: ::core::ffi::c_int,
-        is_xautoclaim: ::core::ffi::c_int,
-        rv: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_stream_messages_multi(
-        redis_sock: *mut RedisSock,
-        count: ::core::ffi::c_int,
-        z_ret: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_stream_messages(
-        redis_sock: *mut RedisSock,
-        count: ::core::ffi::c_int,
-        z_ret: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_mpop_response(
-        redis_sock: *mut RedisSock,
-        zdst: *mut zval,
-        elements: ::core::ffi::c_int,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_lpos_response(
-        zdst: *mut zval,
-        redis_sock: *mut RedisSock,
-        reply_type: ::core::ffi::c_char,
-        elements: ::core::ffi::c_longlong,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_geosearch_response(
-        zdst: *mut zval,
-        redis_sock: *mut RedisSock,
-        elements: ::core::ffi::c_longlong,
-        options: uintptr_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_check_eof(
-        redis_sock: *mut RedisSock,
-        no_retry: zend_bool,
-        no_throw: zend_bool,
-    ) -> ::core::ffi::c_int;
 
-    fn redis_unpack(
-        redis_sock: *const RedisSock,
-        val: *const ::core::ffi::c_char,
-        val_len: ::core::ffi::c_int,
-        z_ret: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn redis_sock_write(
-        redis_sock: *mut RedisSock,
-        cmd: *const ::core::ffi::c_char,
-        sz: size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_sock_set_context(redis_sock: *mut RedisSock, ht: *mut HashTable);
-    fn redis_sock_server_open(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
-    fn redis_sock_reconnect(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
-    fn redis_sock_read(
-        redis_sock: *mut RedisSock,
-        buf_len: *mut ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn redis_sock_disconnect(
-        redis_sock: *mut RedisSock,
-        force: ::core::ffi::c_int,
-        is_reset_mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn redis_sock_create(
-        type_0: RedisSockType,
-        host: *const ::core::ffi::c_char,
-        host_len: ::core::ffi::c_int,
-        port: ::core::ffi::c_int,
-        timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        persistent: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        retry_interval: ::core::ffi::c_long,
-    ) -> *mut RedisSock;
-    fn redis_read_vlinks_response(
-        redis_sock: *mut RedisSock,
-        z_ret: *mut zval,
-        elements: ::core::ffi::c_longlong,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_vinfo_response(
-        redis_sock: *mut RedisSock,
-        z_ret: *mut zval,
-        count: ::core::ffi::c_longlong,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_vemb_response(
-        redis_sock: *mut RedisSock,
-        z_ret: *mut zval,
-        count: ::core::ffi::c_longlong,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_reply_type(
-        redis_sock: *mut RedisSock,
-        reply_type: *mut REDIS_REPLY_TYPE,
-        reply_info: *mut ::core::ffi::c_longlong,
-    ) -> ::core::ffi::c_int;
-    fn redis_key_prefix_zstr(
-        redis_sock: *const RedisSock,
-        key: *mut zend_string,
-    ) -> *mut zend_string;
-    fn redis_cmd_create(
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kwlen: size_t,
-    ) -> *mut RedisCmd;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

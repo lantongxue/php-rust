@@ -1,3 +1,5 @@
+use crate::ext_redis_library::redis_sock_disconnect;
+use crate::ext_redis_library::redis_sock_gets;
 use crate::ext_redis_library::redis_mbulk_reply_zipped_raw;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
@@ -8,17 +10,8 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn redis_sock_gets(
-        redis_sock: *mut RedisSock,
-        buf: *mut ::core::ffi::c_char,
-        buf_size: ::core::ffi::c_int,
-        line_len: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_sock_disconnect(
-        redis_sock: *mut RedisSock,
-        force: ::core::ffi::c_int,
-        is_reset_mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
+
+
 
 }
 pub type size_t = usize;

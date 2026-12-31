@@ -1222,8 +1222,7 @@ unsafe fn read_mbulk_header(
     *nelem = n as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_check_eof(
+pub unsafe fn redis_check_eof(
     mut redis_sock: *mut RedisSock,
     mut no_retry: zend_bool,
     mut no_throw: zend_bool,
@@ -1992,8 +1991,7 @@ pub unsafe fn redis_sock_read_multibulk_reply_zval(
     }
     return z_tab;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_sock_read_bulk_reply(
+pub unsafe fn redis_sock_read_bulk_reply(
     mut redis_sock: *mut RedisSock,
     mut bytes: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
@@ -3382,8 +3380,7 @@ pub unsafe fn redis_himport_response(
         )
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_lpos_response(
+pub unsafe fn redis_read_lpos_response(
     mut zdst: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut reply_type: ::core::ffi::c_char,
@@ -5218,8 +5215,7 @@ unsafe fn geosearch_cast(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_mpop_response(
+pub unsafe fn redis_read_mpop_response(
     mut redis_sock: *mut RedisSock,
     mut zdst: *mut zval,
     mut elements: ::core::ffi::c_int,
@@ -5372,8 +5368,7 @@ pub unsafe fn redis_mpop_response(
     }
     return res;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_geosearch_response(
+pub unsafe fn redis_read_geosearch_response(
     mut zdst: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut elements: ::core::ffi::c_longlong,
@@ -6006,8 +6001,7 @@ pub unsafe fn redis_command_response(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_stream_messages(
+pub unsafe fn redis_read_stream_messages(
     mut redis_sock: *mut RedisSock,
     mut count: ::core::ffi::c_int,
     mut z_ret: *mut zval,
@@ -6120,8 +6114,7 @@ pub unsafe fn redis_xrange_reply(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_stream_messages_multi(
+pub unsafe fn redis_read_stream_messages_multi(
     mut redis_sock: *mut RedisSock,
     mut count: ::core::ffi::c_int,
     mut z_streams: *mut zval,
@@ -6312,8 +6305,7 @@ unsafe fn redis_read_xclaim_ids(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_xclaim_reply(
+pub unsafe fn redis_read_xclaim_reply(
     mut redis_sock: *mut RedisSock,
     mut count: ::core::ffi::c_int,
     mut is_xautoclaim: ::core::ffi::c_int,
@@ -6585,8 +6577,7 @@ unsafe fn redis_read_xinfo_response_depth(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_xinfo_response(
+pub unsafe fn redis_read_xinfo_response(
     mut redis_sock: *mut RedisSock,
     mut z_ret: *mut zval,
     mut elements: ::core::ffi::c_int,
@@ -6598,8 +6589,7 @@ pub unsafe extern "C" fn redis_read_xinfo_response(
         1 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_vinfo_response(
+pub unsafe fn redis_read_vinfo_response(
     mut redis_sock: *mut RedisSock,
     mut z_ret: *mut zval,
     mut count: ::core::ffi::c_longlong,
@@ -6736,8 +6726,7 @@ pub unsafe fn redis_vinfo_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_vemb_response(
+pub unsafe fn redis_read_vemb_response(
     mut redis_sock: *mut RedisSock,
     mut z_ret: *mut zval,
     mut count: ::core::ffi::c_longlong,
@@ -6859,8 +6848,7 @@ pub unsafe fn redis_vemb_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_vlinks_response(
+pub unsafe fn redis_read_vlinks_response(
     mut redis_sock: *mut RedisSock,
     mut z_ret: *mut zval,
     mut elements: ::core::ffi::c_longlong,
@@ -8060,8 +8048,7 @@ unsafe fn redis_stream_detect_dirty(
         FAILURE as ::core::ffi::c_int
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_sock_gets_silent(
+pub unsafe fn redis_sock_gets_silent(
     mut redis_sock: *mut RedisSock,
     mut buf: *mut ::core::ffi::c_char,
     mut buf_size: ::core::ffi::c_int,
@@ -9268,8 +9255,7 @@ pub unsafe extern "C" fn redis_sock_clear_err(mut redis_sock: *mut RedisSock) {
 unsafe fn redis_gc_try_addref(mut ht: *mut HashTable) {
     zend_gc_try_addref(&raw mut (*ht).gc);
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_sock_set_context(
+pub unsafe fn redis_sock_set_context(
     mut redis_sock: *mut RedisSock,
     mut ht: *mut HashTable,
 ) {
@@ -11206,8 +11192,7 @@ unsafe fn redis_unserialize_or_copy(
         (*zdst).u1.type_info = IS_FALSE as uint32_t;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_unpack(
+pub unsafe fn redis_unpack(
     mut redis_sock: *const RedisSock,
     mut src: *const ::core::ffi::c_char,
     mut srclen: ::core::ffi::c_int,
@@ -11270,8 +11255,7 @@ pub unsafe extern "C" fn redis_unpack(
     redis_unserialize_or_copy(redis_sock, src, srclen as size_t, zdst);
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_serialize(
+pub unsafe fn redis_serialize(
     mut redis_sock: *const RedisSock,
     mut z: *mut zval,
     mut val: *mut *mut ::core::ffi::c_char,
@@ -11356,8 +11340,7 @@ pub unsafe extern "C" fn redis_serialize(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_unserialize(
+pub unsafe fn redis_unserialize(
     mut redis_sock: *const RedisSock,
     mut val: *const ::core::ffi::c_char,
     mut val_len: ::core::ffi::c_int,
@@ -11597,8 +11580,7 @@ pub unsafe fn redis_reply_depth_exceeded(mut redis_sock: *mut RedisSock) {
         0 as zend_long,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_read_reply_type(
+pub unsafe fn redis_read_reply_type(
     mut redis_sock: *mut RedisSock,
     mut reply_type: *mut REDIS_REPLY_TYPE,
     mut reply_info: *mut ::core::ffi::c_longlong,

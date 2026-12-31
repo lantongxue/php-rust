@@ -1,3 +1,6 @@
+use crate::ext_redis_library::redis_key_prefix;
+use crate::ext_redis_library::redis_key_prefix_zstr;
+use crate::ext_redis_library::redis_pack;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -18,21 +21,9 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn redis_pack(
-        redis_sock: *const RedisSock,
-        z: *mut zval,
-        val: *mut *mut ::core::ffi::c_char,
-        val_len: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn redis_key_prefix_zstr(
-        redis_sock: *const RedisSock,
-        key: *mut zend_string,
-    ) -> *mut zend_string;
-    fn redis_key_prefix(
-        redis_sock: *const RedisSock,
-        key: *mut *mut ::core::ffi::c_char,
-        key_len: *mut size_t,
-    ) -> ::core::ffi::c_int;
+
+
+
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -780,8 +771,7 @@ pub unsafe extern "C" fn redis_cmd_cat_str(
     );
     (*cmd).argc = (*cmd).argc.wrapping_add(1);
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_cat_arrkey(
+pub unsafe fn redis_cmd_cat_arrkey(
     mut cmd: *mut RedisCmd,
     mut str: *mut zend_string,
     mut idx: zend_ulong,
@@ -816,8 +806,7 @@ unsafe fn update_slot(
         0 as ::core::ffi::c_int
     } != 0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_cat_key_str(
+pub unsafe fn redis_cmd_cat_key_str(
     mut cmd: *mut RedisCmd,
     mut key: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -841,8 +830,7 @@ pub unsafe extern "C" fn redis_cmd_cat_key_str(
     }
     return true;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_cat_key_zval(
+pub unsafe fn redis_cmd_cat_key_zval(
     mut cmd: *mut RedisCmd,
     mut zv: *mut zval,
 ) -> zend_bool {
@@ -872,8 +860,7 @@ pub unsafe extern "C" fn redis_cmd_cat_key_zstr(
     zend_string_release(key as *mut zend_string);
     return true;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_cat_key_long(
+pub unsafe fn redis_cmd_cat_key_long(
     mut cmd: *mut RedisCmd,
     mut lval: zend_long,
 ) -> zend_bool {
@@ -912,8 +899,7 @@ pub unsafe extern "C" fn redis_cmd_cat_key_long(
     }
     return true;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_cat_key_arrkey(
+pub unsafe fn redis_cmd_cat_key_arrkey(
     mut cmd: *mut RedisCmd,
     mut str: *mut zend_string,
     mut idx: zend_ulong,
@@ -1031,8 +1017,7 @@ pub unsafe fn redis_cmd_cat_u64(mut cmd: *mut RedisCmd, mut u64: uint64_t) {
         .offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
     redis_cmd_cat_str(cmd, res, len as size_t);
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_cat_double(
+pub unsafe fn redis_cmd_cat_double(
     mut cmd: *mut RedisCmd,
     mut dval: ::core::ffi::c_double,
 ) {
