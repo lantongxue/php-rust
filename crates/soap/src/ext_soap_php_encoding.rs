@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_standard_class_def;
+use php_zend_core::zend_interfaces::zend_ce_traversable;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
@@ -75,7 +77,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    static mut zend_standard_class_def: *mut zend_class_entry;
     fn instanceof_function_slow(
         instance_ce: *const zend_class_entry,
         ce: *const zend_class_entry,
@@ -160,7 +161,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn xmlEncodeSpecialChars(doc: *const xmlDoc, input: *const xmlChar) -> *mut xmlChar;
     static mut xmlFree: xmlFreeFunc;
-    static mut zend_ce_traversable: *mut zend_class_entry;
     static xmlStringTextNoenc: [xmlChar; 0];
 }
 pub type size_t = usize;

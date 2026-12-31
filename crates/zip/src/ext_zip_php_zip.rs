@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -95,7 +96,6 @@ extern "C" {
         flags: zip_flags_t,
     ) -> *mut php_stream;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static zend_empty_array: HashTable;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,

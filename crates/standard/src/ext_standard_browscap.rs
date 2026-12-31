@@ -24,14 +24,12 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    static mut zend_standard_class_def: *mut zend_class_entry;
     fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    static mut zend_new_interned_string: zend_new_interned_string_func_t;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static mut core_globals: _php_core_globals;
@@ -393,6 +391,8 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend::zend_standard_class_def;
+use php_zend_core::zend_string::zend_new_interned_string;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::object_and_properties_init;

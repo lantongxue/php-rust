@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -131,7 +132,6 @@ extern "C" {
         dest: *mut zend_long,
         arg_num: uint32_t,
     ) -> bool;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;

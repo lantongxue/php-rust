@@ -1,3 +1,5 @@
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -742,7 +744,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     static mut environ: *mut *mut ::core::ffi::c_char;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
@@ -762,7 +763,6 @@ extern "C" {
     fn getprotobyname(__name: *const ::core::ffi::c_char) -> *mut protoent;
     fn getprotobynumber(__proto: ::core::ffi::c_int) -> *mut protoent;
     static mut file_globals: php_file_globals;
-    static mut zend_ce_error: *mut zend_class_entry;
 }
 
 unsafe fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval) { zif_header_register_callback_extern(execute_data, return_value) }

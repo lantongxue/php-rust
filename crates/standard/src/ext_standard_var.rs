@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_write;
+use php_zend_core::zend::zend_standard_class_def;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_execute::zend_call_stack_size_error;
@@ -119,8 +121,6 @@ extern "C" {
     fn php_var_unserialize_get_max_depth(d: php_unserialize_data_t) -> zend_long;
     fn php_var_unserialize_get_cur_depth(d: php_unserialize_data_t) -> zend_long;
     fn php_var_unserialize_get_allowed_classes(d: php_unserialize_data_t) -> *mut HashTable;
-    static mut zend_write: zend_write_func_t;
-    static mut zend_standard_class_def: *mut zend_class_entry;
     fn rc_dtor_func(p: *mut zend_refcounted);
     static mut core_globals: _php_core_globals;
 }

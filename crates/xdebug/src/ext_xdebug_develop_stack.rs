@@ -1,4 +1,6 @@
 
+use php_zend_core::zend_exceptions::zend_ce_throwable;
+use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_API::add_index_null;
@@ -89,8 +91,6 @@ extern "C" {
     static mut stderr: *mut FILE;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
-    static mut zend_ce_throwable: *mut zend_class_entry;
-    static mut zend_ce_error: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

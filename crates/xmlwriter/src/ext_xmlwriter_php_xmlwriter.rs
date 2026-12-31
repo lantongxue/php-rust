@@ -11,7 +11,6 @@ pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn xmlOutputBufferCreateIO(
         iowrite: xmlOutputWriteCallback,
         ioclose: xmlOutputCloseCallback,
@@ -469,6 +468,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::object_init_with_constructor;
 use php_zend_core::zend_API::object_properties_init;

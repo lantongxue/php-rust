@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_exceptions::zend_ce_exception;
@@ -84,7 +85,6 @@ use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static zend_empty_array: HashTable;
     static mut core_globals: _php_core_globals;
     fn sqlite3_libversion_number() -> ::core::ffi::c_int;

@@ -1,3 +1,5 @@
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_closures::zend_ce_closure;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_execute_API::zend_fetch_class;
 use php_zend_core::zend_object_handlers::zend_class_init_statics;
@@ -40,9 +42,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut core_globals: _php_core_globals;
-    static mut zend_ce_closure: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

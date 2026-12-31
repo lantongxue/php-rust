@@ -1,3 +1,5 @@
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_interfaces::zend_ce_stringable;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_string::zend_known_strings;
@@ -58,7 +60,6 @@ pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static zend_empty_array: HashTable;
     fn xmlSplitQName2(name: *const xmlChar, prefix: *mut *mut xmlChar) -> *mut xmlChar;
     fn xmlNewNs(
@@ -134,7 +135,6 @@ extern "C" {
         prefix: *const xmlChar,
         ns_uri: *const xmlChar,
     ) -> ::core::ffi::c_int;
-    static mut zend_ce_stringable: *mut zend_class_entry;
     fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);
     fn xmlXPathNewContext(doc: xmlDocPtr) -> xmlXPathContextPtr;
     fn xmlXPathFreeContext(ctxt: xmlXPathContextPtr);

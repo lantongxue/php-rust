@@ -1,3 +1,5 @@
+use php_zend_core::zend::zend_write;
+use php_zend_core::zend::zend_post_startup_cb;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend::_zend_bailout;
@@ -139,8 +141,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn xdebug_init_library_globals(xg: *mut xdebug_library_globals_t);
     fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
-    static mut zend_write: zend_write_func_t;
-    static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

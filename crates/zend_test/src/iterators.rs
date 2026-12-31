@@ -10,8 +10,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_ce_aggregate: *mut zend_class_entry;
 }
 pub type zval = php_zend_layout::NominalZval;
 pub type _zval_struct = php_zend_layout::NominalZval;
@@ -189,6 +187,8 @@ pub const IS_TYPE_COLLECTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const IS_OBJECT_EX: ::core::ffi::c_int = IS_OBJECT
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_interfaces::zend_ce_aggregate;
 use php_zend_core::zend_API::zend_class_implements;
 use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_core::zend::zend_throw_error;

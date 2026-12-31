@@ -1,3 +1,4 @@
+use php_zend_core::zend_extensions::zend_extensions;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::zend_set_timeout;
 use php_zend_core::zend_execute_API::zend_unset_timeout;
@@ -72,7 +73,6 @@ extern "C" {
         __cmd: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    static mut zend_extensions: zend_llist;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

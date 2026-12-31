@@ -1,3 +1,4 @@
+use php_zend_core::zend_closures::zend_ce_closure;
 use php_zend_core::zend_execute_API::zend_get_executed_filename;
 use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
 use php_zend_core::zend_execute_API::zend_get_executed_lineno;
@@ -33,7 +34,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut core_globals: _php_core_globals;
-    static mut zend_ce_closure: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_next_index_bool;
 use php_zend_core::zend_API::add_next_index_long;
@@ -1156,7 +1157,6 @@ extern "C" {
     );
     fn cluster_abort_exec(c: *mut redisCluster) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     static mut sapi_module: sapi_module_struct;
 }

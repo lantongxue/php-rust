@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_resolve_path;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_next_index_resource;
@@ -107,8 +108,6 @@ extern "C" {
         socket: php_socket_t,
         persistent_id: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
-    static mut zend_resolve_path:
-        php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     static zend_empty_array: HashTable;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     fn php_stream_locate_url_wrapper(

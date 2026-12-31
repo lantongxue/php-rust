@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_error_cb;
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -185,13 +188,11 @@ extern "C" {
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     fn _safe_femalloc(
         nmemb: size_t,
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static zend_empty_array: HashTable;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
@@ -258,7 +259,6 @@ extern "C" {
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    static mut zend_ce_error: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

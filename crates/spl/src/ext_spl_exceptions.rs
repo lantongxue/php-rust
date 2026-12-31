@@ -8,6 +8,7 @@
 )]
 #![feature(extern_types, raw_ref_op)]
 
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_helpers::sys::{memset, strlen};
@@ -20,7 +21,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

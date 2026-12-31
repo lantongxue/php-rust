@@ -25,8 +25,6 @@ extern "C" {
     fn expm1(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn log1p(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn hypot(__x: ::core::ffi::c_double, __y: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    static mut zend_ce_arithmetic_error: *mut zend_class_entry;
-    static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -246,6 +244,8 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_exceptions::zend_ce_arithmetic_error;
+use php_zend_core::zend_exceptions::zend_ce_division_by_zero_error;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend::zend_error;
