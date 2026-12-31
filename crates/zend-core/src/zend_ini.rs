@@ -3,8 +3,8 @@
 // for the pointer-only uses in this translation).
 
 extern "C" {
-    static mut zend_printf: Option<unsafe extern "C" fn(*const ::core::ffi::c_char, ...) -> usize>;
 }
+use crate::zend::zend_printf;
 use crate::zend::zend_uv;
 use crate::zend::zend_write;
 use crate::zend_API::module_registry;

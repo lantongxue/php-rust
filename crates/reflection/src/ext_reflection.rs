@@ -10,6 +10,8 @@
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
+use php_zend_core::zend_exceptions::zend_ce_type_error;
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend_lazy_objects::zend_lazy_object_realize;
@@ -116,7 +118,6 @@ extern "C" {
     ) -> *mut zend_object_iterator;
     static zend_empty_array: HashTable;
     fn zend_get_constant_ptr(name: *mut zend_string) -> *mut zend_constant;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_class_can_be_lazy(ce: *const zend_class_entry) -> bool;
@@ -162,7 +163,6 @@ extern "C" {
     // Round 19: TypeError ce — ZPP type failures (and
     // zend_argument_type_error) throw it, not ReflectionException;
     // the hand-written ctors below passed reflection_exception_ptr.
-    static mut zend_ce_type_error: *mut zend_class_entry;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;
 }

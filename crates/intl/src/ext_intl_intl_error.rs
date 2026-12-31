@@ -3,7 +3,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type UBreakIterator = php_zend_layout::Ubreakiterator;
 pub type UCollator = php_zend_layout::Ucollator;
 extern "C" {
-    static mut intl_globals: zend_intl_globals;
     fn intl_convert_utf16_to_utf8(
         src: *const UChar,
         src_len: int32_t,
@@ -360,6 +359,7 @@ pub struct _zend_intl_globals {
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use crate::ext_intl_php_intl::intl_globals;
 use php_zend_core::zend_exceptions::zend_throw_error_exception;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_execute_API::get_active_function_or_method_name;
