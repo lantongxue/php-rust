@@ -1,4 +1,12 @@
 
+use php_zend_core::zend::zend_begin_record_errors;
+use php_zend_core::zend::zend_call_destructors;
+use php_zend_core::zend::zend_emit_recorded_errors;
+use php_zend_core::zend::zend_free_recorded_errors;
+use php_zend_core::zend::zend_map_ptr_extend;
+use php_zend_core::zend::zend_map_ptr_reset;
+use php_zend_core::zend::zend_user_exception_handler;
+use php_zend_core::zend_execute_API::zend_shutdown_executor_values;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -144,7 +152,6 @@ extern "C" {
         __data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zend_get_page_size() -> size_t;
-    fn zend_call_destructors();
     static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     static mut zend_stream_open_function:
         php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
@@ -155,21 +162,15 @@ extern "C" {
     static mut zend_accel_schedule_restart_hook:
         php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
     fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
-    fn zend_begin_record_errors();
-    fn zend_emit_recorded_errors();
     fn zend_emit_recorded_errors_ex(num_errors: uint32_t, errors: *mut *mut zend_error_info);
-    fn zend_free_recorded_errors();
     fn zend_update_class_constant(
         c: *mut zend_class_constant,
         name: *const zend_string,
         scope: *mut zend_class_entry,
     ) -> zend_result;
-    fn zend_map_ptr_reset();
-    fn zend_map_ptr_extend(last: size_t);
     static mut zend_map_ptr_static_last: size_t;
     static mut zend_map_ptr_static_size: size_t;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn zend_shutdown_executor_values(fast_shutdown: bool);
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut zend_extensions: zend_llist;
@@ -211,7 +212,6 @@ extern "C" {
     fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool);
     static mut zend_func_info_rid: ::core::ffi::c_int;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    fn zend_user_exception_handler();
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
 }
 pub type size_t = usize;

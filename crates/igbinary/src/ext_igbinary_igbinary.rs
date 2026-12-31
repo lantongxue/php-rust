@@ -1,3 +1,4 @@
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_string::zend_string_init_existing_interned;
 use php_zend_core::zend_compile::executor_globals;
@@ -112,7 +113,6 @@ extern "C" {
         obj: *mut zend_object,
         slot: *mut zval,
     ) -> *mut zend_property_info;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_separate_class_constants_table(
         class_type: *mut zend_class_entry,
     ) -> *mut HashTable;

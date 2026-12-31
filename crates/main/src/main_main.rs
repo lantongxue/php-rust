@@ -1,3 +1,20 @@
+use php_zend_core::zend::zend_activate;
+use php_zend_core::zend::zend_call_destructors;
+use php_zend_core::zend::zend_deactivate;
+use php_zend_core::zend::zend_set_utility_values;
+use php_zend_core::zend::zend_shutdown;
+use php_zend_core::zend_API::zend_activate_modules;
+use php_zend_core::zend_API::zend_collect_module_handlers;
+use php_zend_core::zend_API::zend_deactivate_modules;
+use php_zend_core::zend_API::zend_disable_functions;
+use php_zend_core::zend_API::zend_post_deactivate_modules;
+use php_zend_core::zend_API::zend_startup_modules;
+use php_zend_core::zend_compile::shutdown_compiler;
+use php_zend_core::zend_compile::zend_init_compiler_data_structures;
+use php_zend_core::zend_execute_API::zend_set_timeout;
+use php_zend_core::zend_execute_API::zend_unset_timeout;
+use php_zend_core::zend_system_id::zend_finalize_system_id;
+use php_zend_core::zend_system_id::zend_startup_system_id;
 use php_zend_core::zend::zend_post_shutdown_cb;
 use php_zend_core::zend_compile::zend_compile_file;
 use php_zend_core::zend_list::le_index_ptr;
@@ -178,9 +195,7 @@ use crate::zend_API::VaListImpl;
 extern "C" {
     static mut stderr: *mut FILE;
     fn zend_startup(utility_functions: *mut zend_utility_functions);
-    fn zend_shutdown();
     fn zend_post_startup() -> zend_result;
-    fn zend_set_utility_values(utility_values: *mut zend_utility_values);
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -192,14 +207,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> *mut zend_string;
-    fn zend_activate();
-    fn zend_deactivate();
-    fn zend_call_destructors();
-    fn zend_activate_modules();
-    fn zend_deactivate_modules();
-    fn zend_post_deactivate_modules();
-    fn shutdown_compiler();
-    fn zend_init_compiler_data_structures();
     fn zend_execute_scripts(
         type_0: ::core::ffi::c_int,
         retval: *mut zval,
@@ -220,12 +227,7 @@ extern "C" {
     fn zend_register_internal_module(
         module_entry: *mut zend_module_entry,
     ) -> *mut zend_module_entry;
-    fn zend_startup_modules();
-    fn zend_collect_module_handlers();
-    fn zend_disable_functions(function_list: *const ::core::ffi::c_char);
     fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
-    fn zend_set_timeout(seconds: zend_long, reset_signals: bool);
-    fn zend_unset_timeout();
     fn getpwuid(__uid: __uid_t) -> *mut passwd;
     fn OnChangeBrowscap(
         entry: *mut zend_ini_entry,
@@ -272,8 +274,6 @@ extern "C" {
         bytes: *mut ::core::ffi::c_void,
         size: size_t,
     );
-    fn zend_startup_system_id();
-    fn zend_finalize_system_id();
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

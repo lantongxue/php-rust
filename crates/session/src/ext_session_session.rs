@@ -1,3 +1,4 @@
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
@@ -126,7 +127,6 @@ extern "C" {
         max: *const ::core::ffi::c_uchar,
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_parse_arg_long_slow(
         arg: *const zval,
         dest: *mut zend_long,

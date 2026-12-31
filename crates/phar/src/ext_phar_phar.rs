@@ -1,3 +1,5 @@
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_append;
 use php_zend_core::zend::zend_stream_open_function;
 use php_zend_core::zend::zend_resolve_path;
 use php_zend_core::zend_compile::zend_compile_file;
@@ -133,11 +135,6 @@ extern "C" {
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn _php_stream_filter_append(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,

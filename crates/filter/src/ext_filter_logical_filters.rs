@@ -1,4 +1,5 @@
 
+use php_c2rust_uri::ext_uri_php_uri::php_uri_struct_free;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::get_active_function_name;
 use php_zend_core::zend::zend_value_error;
@@ -26,7 +27,6 @@ extern "C" {
         _: uint32_t,
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
-    fn php_uri_struct_free(uri: *mut php_uri);
     fn php_uri_parse_to_struct(
         uri_parser: *const php_uri_parser,
         uri_str: *const ::core::ffi::c_char,

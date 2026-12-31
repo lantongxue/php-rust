@@ -5725,8 +5725,7 @@ pub unsafe extern "C" fn zend_mm_startup_ex(
     (*heap).storage = storage;
     return heap;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_handle_delayed_oom() {
+pub unsafe fn zend_handle_delayed_oom() {
     let mut info: *mut zend_oom_info = &raw mut executor_globals.delayed_oom;
     let mut execute_data: *mut zend_execute_data = executor_globals.current_execute_data
         as *mut zend_execute_data;

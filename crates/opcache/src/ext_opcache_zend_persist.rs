@@ -1,3 +1,4 @@
+use php_zend_core::zend::zend_map_ptr_extend;
 use php_zend_core::zend::zend_map_ptr_static_last;
 use php_zend_core::zend_interfaces::zend_ce_aggregate;
 use php_zend_core::zend_interfaces::zend_ce_iterator;
@@ -36,7 +37,6 @@ extern "C" {
     static mut accel_globals: zend_accel_globals;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void;
-    fn zend_map_ptr_extend(last: size_t);
     static mut jit_globals: zend_jit_globals;
     fn zend_jit_op_array(
         op_array: *mut zend_op_array,

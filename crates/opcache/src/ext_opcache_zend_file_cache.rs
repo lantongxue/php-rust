@@ -1,3 +1,5 @@
+use php_zend_core::zend::zend_alloc_ce_cache;
+use php_zend_core::zend::zend_map_ptr_extend;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_enum::zend_enum_object_handlers;
 use php_zend_core::zend_compile::executor_globals;
@@ -39,8 +41,6 @@ extern "C" {
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut accel_globals: zend_accel_globals;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
-    fn zend_map_ptr_extend(last: size_t);
-    fn zend_alloc_ce_cache(type_name: *mut zend_string);
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
     fn zend_serialize_opcode_handler(op: *mut zend_op);
     fn zend_deserialize_opcode_handler(op: *mut zend_op);

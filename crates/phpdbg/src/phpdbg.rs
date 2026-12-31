@@ -5,6 +5,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_main::php_request_shutdown;
+use php_c2rust_main::main_sapi::sapi_startup;
+use php_c2rust_standard::ext_standard_basic_functions::php_free_shutdown_functions;
+use php_zend_core::zend_objects_API::zend_objects_store_mark_destructed;
 use php_zend_core::zend_execute_API::zend_execute_ex;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -94,7 +98,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn sapi_startup(sf: *mut sapi_module_struct);
     fn php_ini_builder_unquoted(
         b: *mut php_ini_builder,
         name: *const ::core::ffi::c_char,
@@ -148,14 +151,11 @@ extern "C" {
         _realloc: *mut php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
-    fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn php_request_startup() -> zend_result;
-    fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);
     fn zend_vm_kind() -> ::core::ffi::c_int;
-    fn php_free_shutdown_functions();
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

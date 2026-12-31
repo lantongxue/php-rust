@@ -1191,8 +1191,7 @@ pub unsafe fn shutdown_destructors() {
     }
     executor_globals.bailout = __orig_bailout;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) {
+pub unsafe fn zend_shutdown_executor_values(mut fast_shutdown: bool) {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     executor_globals.flags =
@@ -4084,14 +4083,12 @@ unsafe fn zend_set_timeout_ex(mut seconds: zend_long, mut reset_signals: bool) {
         );
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_set_timeout(mut seconds: zend_long, mut reset_signals: bool) {
+pub unsafe fn zend_set_timeout(mut seconds: zend_long, mut reset_signals: bool) {
     executor_globals.timeout_seconds = seconds;
     zend_set_timeout_ex(seconds, reset_signals);
     zend_atomic_bool_store_ex(&raw mut executor_globals.timed_out, false_0 != 0);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_unset_timeout() {
+pub unsafe fn zend_unset_timeout() {
     if crate::zend_type_core::value_is_nonzero(executor_globals.timeout_seconds) {
         let mut no_timeout: itimerval = itimerval {
             it_interval: timeval {

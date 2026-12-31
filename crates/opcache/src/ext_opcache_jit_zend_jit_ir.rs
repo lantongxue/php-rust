@@ -70,6 +70,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_alloc::zend_handle_delayed_oom;
 use php_zend_core::zend_extensions::zend_get_op_array_extension_handle;
 use php_zend_core::zend_observer::zend_observer_fcall_begin_prechecked;
 use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
@@ -3220,7 +3221,6 @@ pub struct zend_op_trace_info {
 extern "C" {
     fn zend_get_opcode_handler_func(opline: *const zend_op) -> *const c_void;
     fn zend_timeout();
-    fn zend_handle_delayed_oom();
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut c_void, ()>;
     fn zend_throw_error();
     static mut zend_ce_arithmetic_error: *mut c_void;

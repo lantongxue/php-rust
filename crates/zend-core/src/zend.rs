@@ -2090,8 +2090,7 @@ pub unsafe fn php_harness_post_startup_map_ptr(base: size_t) {
 pub unsafe fn php_harness_set_startup_done() {
     startup_done = true;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_shutdown() {
+pub unsafe fn zend_shutdown() {
     zend_vm_dtor();
     zend_destroy_rsrc_list(&raw mut executor_globals.persistent_list);
     zend_destroy_modules();
@@ -2149,8 +2148,7 @@ pub unsafe extern "C" fn zend_shutdown() {
     zend_optimizer_shutdown();
     startup_done = false_0 != 0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_set_utility_values(mut utility_values: *mut zend_utility_values) {
+pub unsafe fn zend_set_utility_values(mut utility_values: *mut zend_utility_values) {
     zend_uv = *utility_values;
 }
 pub unsafe extern "C" fn zenderror(mut error: *const ::core::ffi::c_char) {
@@ -2230,8 +2228,7 @@ pub unsafe extern "C" fn zend_append_version_info(mut extension: *const zend_ext
 pub unsafe extern "C" fn get_zend_version() -> *const ::core::ffi::c_char {
     return zend_version_info;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_activate() {
+pub unsafe fn zend_activate() {
     gc_reset();
     init_compiler();
     init_executor();
@@ -2251,8 +2248,7 @@ pub unsafe extern "C" fn zend_activate() {
     zend_reset_internal_run_time_cache();
     zend_observer_activate();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_call_destructors() {
+pub unsafe fn zend_call_destructors() {
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
@@ -2269,8 +2265,7 @@ pub unsafe extern "C" fn zend_call_destructors() {
     }
     executor_globals.bailout = __orig_bailout;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_deactivate() {
+pub unsafe fn zend_deactivate() {
     executor_globals.current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -2942,8 +2937,7 @@ pub unsafe extern "C" fn zend_error_zstr(
     get_filename_lineno(type_0, &raw mut filename, &raw mut lineno);
     zend_error_zstr_at(type_0, filename, lineno, message);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_begin_record_errors() {
+pub unsafe fn zend_begin_record_errors() {
     executor_globals.record_errors = true_0 != 0;
     executor_globals.num_errors = 0 as uint32_t;
     executor_globals.errors = ::core::ptr::null_mut::<*mut zend_error_info>();
@@ -2970,8 +2964,7 @@ pub unsafe fn zend_emit_recorded_errors() {
     executor_globals.record_errors = false_0 != 0;
     zend_emit_recorded_errors_ex(executor_globals.num_errors, executor_globals.errors);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_free_recorded_errors() {
+pub unsafe fn zend_free_recorded_errors() {
     if crate::zend_type_core::value_is_zero(executor_globals.num_errors) {
         return;
     }
@@ -3132,8 +3125,7 @@ pub unsafe extern "C" fn zend_output_debug_string(
     mut args: ...
 ) {
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_user_exception_handler() {
+pub unsafe fn zend_user_exception_handler() {
     let mut orig_user_exception_handler: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3389,8 +3381,7 @@ pub unsafe fn free_estring(mut str_p: *mut *mut ::core::ffi::c_char) {
 pub static mut zend_map_ptr_static_size: size_t = 0;
 #[no_mangle]
 pub static mut zend_map_ptr_static_last: size_t = 0;
-#[no_mangle]
-pub unsafe extern "C" fn zend_map_ptr_reset() {
+pub unsafe fn zend_map_ptr_reset() {
     compiler_globals.map_ptr_last = global_map_ptr_last;
 }
 #[no_mangle]
@@ -3687,8 +3678,7 @@ pub unsafe extern "C" fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void {
         .offset_from(compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_map_ptr_extend(mut last: size_t) {
+pub unsafe fn zend_map_ptr_extend(mut last: size_t) {
     if last > compiler_globals.map_ptr_last {
         let mut ptr: *mut *mut ::core::ffi::c_void =
             ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
@@ -4206,8 +4196,7 @@ unsafe extern "C" fn zend_string_equals_ci(
 // std::sync::atomic::fence(Release) for ZEND_ATOMIC_FENCE_RELEASE().
 // ZEND_MAP_PTR_NEW_OFFSET() is (uint32_t)(uintptr_t)zend_map_ptr_new()
 // (Zend/zend_map_ptr.h).
-#[no_mangle]
-pub unsafe extern "C" fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
+pub unsafe fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
     if zstr_has_ce_cache(type_name as *const zend_string)
         || zval_gc_flags((*type_name).gc.u.type_info) & (IS_STR_INTERNED as u32) == 0
     {

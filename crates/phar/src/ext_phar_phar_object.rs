@@ -1,3 +1,4 @@
+use php_c2rust_main::main_streams_filter::_php_stream_filter_append;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_exceptions::zend_ce_exception;
@@ -124,10 +125,6 @@ extern "C" {
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn _php_stream_filter_append(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
     static mut basic_globals: php_basic_globals;
     static std_object_handlers: zend_object_handlers;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;

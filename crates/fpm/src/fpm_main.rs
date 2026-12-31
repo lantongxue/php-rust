@@ -5,6 +5,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_main::php_handle_aborted_connection;
+use php_c2rust_main::main_main::php_request_shutdown;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_main::main_variables::php_register_variable_safe;
 use php_zend_core::zend_extensions::zend_extensions;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -94,24 +98,15 @@ pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
     fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
     fn php_execute_script(primary_file: *mut zend_file_handle) -> bool;
-    fn php_register_variable_safe(
-        var: *const ::core::ffi::c_char,
-        val: *const ::core::ffi::c_char,
-        val_len: size_t,
-        track_vars_array: *mut zval,
-    );
     fn php_ini_has_per_host_config() -> bool;
     fn php_ini_activate_per_dir_config(path: *mut ::core::ffi::c_char, path_len: size_t);
-    fn php_handle_aborted_connection();
     static mut fpm_globals: fpm_globals_s;
     static mut stdout: *mut FILE;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     static mut core_globals: _php_core_globals;
     fn php_request_startup() -> zend_result;
-    fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);
     fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_header() -> bool;
 }

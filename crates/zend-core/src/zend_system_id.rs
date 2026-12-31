@@ -311,8 +311,7 @@ pub unsafe extern "C" fn zend_add_system_entropy(
     }
     return FAILURE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_startup_system_id() {
+pub unsafe fn zend_startup_system_id() {
     finalized = 0 as ::core::ffi::c_int;
     PHP_MD5InitArgs(&raw mut context, ::core::ptr::null_mut::<HashTable>());
     PHP_MD5Update(
@@ -378,8 +377,7 @@ pub const ZEND_HOOK_EXECUTE_INTERNAL: ::core::ffi::c_int = (1 as ::core::ffi::c_
     << 3 as ::core::ffi::c_int;
 pub const ZEND_HOOK_INTERRUPT_FUNCTION: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn zend_finalize_system_id() {
+pub unsafe fn zend_finalize_system_id() {
     let mut digest: [::core::ffi::c_uchar; 16] = [0; 16];
     let mut hooks: uint8_t = 0 as uint8_t;
     let mut current_block_1: u64;

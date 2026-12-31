@@ -492,8 +492,7 @@ pub unsafe fn zend_objects_store_call_destructors(mut objects: *mut zend_objects
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_objects_store_mark_destructed(mut objects: *mut zend_objects_store) {
+pub unsafe fn zend_objects_store_mark_destructed(mut objects: *mut zend_objects_store) {
     if !(*objects).object_buckets.is_null() && (*objects).top > 1 as uint32_t {
         let mut obj_ptr: *mut *mut zend_object = (*objects)
             .object_buckets

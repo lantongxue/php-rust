@@ -4974,8 +4974,7 @@ unsafe fn zend_sort_modules(
         b1 = b1.offset(1);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_collect_module_handlers() {
+pub unsafe fn zend_collect_module_handlers() {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut startup_count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut shutdown_count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5155,8 +5154,7 @@ pub unsafe extern "C" fn zend_collect_module_handlers() {
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_startup_modules() {
+pub unsafe fn zend_startup_modules() {
     zend_hash_sort_ex(
         &raw mut module_registry,
         Some(
@@ -6596,8 +6594,7 @@ pub unsafe fn module_registry_unload(mut module: *const zend_module_entry) {
         dlclose((*module).handle);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_activate_modules() {
+pub unsafe fn zend_activate_modules() {
     let mut p: *mut *mut zend_module_entry = module_request_startup_handlers;
     while crate::zend_type_core::ptr_is_present((*p).is_null()) {
         let mut module: *mut zend_module_entry = *p;
@@ -6620,8 +6617,7 @@ pub unsafe extern "C" fn zend_activate_modules() {
         p = p.offset(1);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_deactivate_modules() {
+pub unsafe fn zend_deactivate_modules() {
     executor_globals.current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
     if executor_globals.full_tables_cleanup {
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
@@ -6790,8 +6786,7 @@ pub unsafe fn zend_unload_modules() {
     free(modules_dl_loaded as *mut ::core::ffi::c_void);
     modules_dl_loaded = ::core::ptr::null_mut::<*mut zend_module_entry>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_post_deactivate_modules() {
+pub unsafe fn zend_post_deactivate_modules() {
     if executor_globals.full_tables_cleanup {
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
         let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -7280,8 +7275,7 @@ unsafe fn zend_disable_function(
         function_name_length,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_disable_functions(mut function_list: *const ::core::ffi::c_char) {
+pub unsafe fn zend_disable_functions(mut function_list: *const ::core::ffi::c_char) {
     if crate::zend_type_core::ptr_is_absent(function_list.is_null()) || *function_list == 0 {
         return;
     }

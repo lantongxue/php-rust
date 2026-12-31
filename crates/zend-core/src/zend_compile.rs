@@ -2302,8 +2302,7 @@ pub unsafe fn zend_file_context_end(mut prev_context: *mut zend_file_context) {
     zend_hash_destroy(&raw mut compiler_globals.file_context.seen_symbols);
     compiler_globals.file_context = *prev_context;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_init_compiler_data_structures() {
+pub unsafe fn zend_init_compiler_data_structures() {
     zend_stack_init(
         &raw mut compiler_globals.loop_var_stack,
         ::core::mem::size_of::<zend_loop_var>() as ::core::ffi::c_int,
@@ -2372,8 +2371,7 @@ pub unsafe extern "C" fn init_compiler() {
     compiler_globals.current_linking_class = ::core::ptr::null_mut::<zend_class_entry>();
     compiler_globals.interned_strings_fallible = false_0 != 0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn shutdown_compiler() {
+pub unsafe fn shutdown_compiler() {
     zend_restore_compiled_filename(::core::ptr::null_mut::<zend_string>());
     zend_stack_destroy(&raw mut compiler_globals.loop_var_stack);
     zend_stack_destroy(&raw mut compiler_globals.delayed_oplines_stack);
