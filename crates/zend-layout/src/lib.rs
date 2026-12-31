@@ -22903,9 +22903,14 @@ pub struct NominalMysqlndProtocolFrameCodec<CmdBuffer, Data> {
 /// Nominal st_mysqlnd_authentication_plugin (round 164).
 #[derive(Copy, Clone)]
 #[repr(C)]
-pub struct NominalMysqlndAuthenticationPlugin<Header, Methods> {
+pub struct NominalMysqlndAuthenticationPlugin<Header, Conn, Options, PfcData> {
     pub plugin_header: Header,
-    pub methods: Methods,
+    pub methods: C2rustunnamed15V3<FuncAuthPluginGetAuthData<Self, Conn, Options, PfcData>, FuncAuthPluginHandleServerResponse<Self, Conn, core::ffi::c_uint>>,
+}
+/// Nominal st_mysqlnd_plugin_core (round 184).
+#[derive(Copy, Clone)] #[repr(C)]
+pub struct NominalMysqlndPluginCore<Header> {
+    pub plugin_header: Header,
 }
 
 /// Nominal mysqlnd st_* anchors (round 165): embedded types
@@ -23015,14 +23020,39 @@ pub struct NominalMysqlndBufferedResult<RowBuffer, Pool, ErrorInfo, Zval, Field,
     pub unused2: *mut core::ffi::c_void, pub unused3: *mut core::ffi::c_void,
 }
 #[derive(Copy, Clone)] #[repr(C)]
-pub struct NominalMysqlndObjectFactoryMethods<F1, F2, F3, F4, F5, F6> {
-    pub get_connection: F1, pub clone_connection_object: F2,
-    pub get_prepared_statement: F3, pub get_protocol_frame_codec: F4,
-    pub get_vio: F5, pub get_protocol_payload_decoder_factory: F6,
+pub struct NominalMysqlndObjectFactoryMethods<Conn, ConnData, Stmt, Pfc, Vio, Factory, ErrorInfo> {
+    pub get_connection: FuncMysqlndObjectFactoryGetConnection<Self, Conn>,
+    pub clone_connection_object: FuncMysqlndObjectFactoryCloneConnectionObject<Conn>,
+    pub get_prepared_statement: FuncMysqlndObjectFactoryGetPreparedStatement<ConnData, Stmt>,
+    pub get_protocol_frame_codec: FuncMysqlndObjectFactoryGetPfc<StMysqlndStats, ErrorInfo, Pfc>,
+    pub get_vio: FuncMysqlndObjectFactoryGetVio<StMysqlndStats, ErrorInfo, Vio>,
+    pub get_protocol_payload_decoder_factory: FuncMysqlndObjectFactoryGetProtocolPayloadDecoderFactory<ConnData, Factory>,
 }
 #[derive(Copy, Clone)] #[repr(C)]
-pub struct NominalMysqlndProtocolPayloadDecoderFactory<Conn, Methods> {
-    pub conn: *mut Conn, pub persistent: bool, pub m: Methods,
+pub struct NominalMysqlndProtocolPayloadDecoderFactory<Conn, ErrorInfo, Upsert, Str, State, P0, P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15> {
+    pub conn: *mut Conn, pub persistent: bool,
+    pub m: StMysqlndProtocolPayloadDecoderFactoryMethods<
+        FuncMysqlndProtocolPayloadDecoderFactoryInitGreetPacket<P0>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitAuthPacket<P1>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitAuthResponsePacket<P2>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitChangeAuthResponsePacket<P3>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitOkPacket<P4>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitCommandPacket<P5>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitEofPacket<P6>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitRsetHeaderPacket<P7>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitResultFieldPacket<P8>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitRowPacket<P9>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitStatsPacket<P10>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitPrepareResponsePacket<P11>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitChangeUserResponsePacket<P12>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestPacket<P13>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitSha256PkRequestResponsePacket<P14>,
+        FuncMysqlndProtocolPayloadDecoderFactoryInitCachedSha2ResultPacket<P15>,
+        FuncMysqlndProtocolPayloadDecoderFactorySendCommand<Self, core::ffi::c_uint, State, ErrorInfo, Upsert, StMysqlndStats, FuncMysqlndConnDataSendClose<Conn, core::ffi::c_uint>, core::ffi::c_uint>,
+        FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse<Self, core::ffi::c_uint, core::ffi::c_uint, ErrorInfo, Upsert, Str, core::ffi::c_uint>,
+        FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleOK<Self, ErrorInfo, Upsert, Str, core::ffi::c_uint>,
+        FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleEOF<Self, ErrorInfo, Upsert, core::ffi::c_uint>,
+    >,
 }
 #[derive(Copy, Clone)] #[repr(C)]
 pub struct NominalMysqlndConnectionData<Pfc, Vio, Factory, Str, Charset, Infile, Upsert, ErrorInfo, State, QueryType, Res, Options, Stats, Zval, ObjFactory, Command, Methods> {
