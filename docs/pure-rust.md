@@ -7239,3 +7239,46 @@ standard offset 2880。php-test
   offset 2720 起。可并行分片：dl 登记表、
   handler 按扩展、声明改 use 按 crate；
   应用验证推送单线。php-test 不刷新。
+- 第 193 轮（2027-01-01）：非导出 extern 定义
+  剥 extern + 声明改 use fixpoint +
+  transmute_const 解包，3 批 + docs。b1 非
+  导出定义剥 extern "C" 297/123 文件逐名
+  恢复值使用回调（tokenizer state 型锚点
+  不一致整批回退登记、dom dump/dtor、stream
+  cookie/factory、printf VaList、signal
+  handler 等保留 extern），净 86 文件，
+  offset2720 双边同 37 过/1 失败/2 跳，
+  c88573de8。b2 全树声明改 use 2,391/209
+  逐波恢复净 3 文件（redis/soap），strip
+  38 后 redis 值使用型不一致恢复、净剥 0
+  （首验保留），offset2760 双边同 35 过/
+  4 失败/1 跳，a4321230e。b3 dead 定义
+  fixpoint 0、clean unsafe 剥离 9 逐波恢复
+  净 0（SIMD target_feature/zlib/eg_exception
+  别名，已登记）、transmute_const 解包
+  542/63 逐名回包两波净 17/7 文件，
+  offset2800 双边同 40 过，6d6ba5dc9。b4
+  tc 声明改 use 56/18 逐波恢复净 0、
+  helpers tc 直引 3 首验 E0308 恢复净 0。
+  各批 Rust 独有失败 0，php -m 79 行差仅
+  oracle 缺 PECL，zend-type-core 测试 239。
+  度量拆分（git grep 口径）：unsafe 本身
+  26,321 持平（剥 extern/声明改 use/解包
+  不消 unsafe 定义，不冒充消除）；extern
+  "C" 3,079→2,964；no_mangle 2,665、
+  static mut 2,602、export_name 83 持平；
+  transmute 1,925→1,908、transmute_const
+  986→969；*mut 242,177→241,587；forbid
+  15+64、crate 98。VPS 剩 12G/target
+  912M。尚未真正纯 Rust。登记：tokenizer
+  state 型须先名义化 tokenizer/tree 实例化
+  才可 Rust 化、勿盲重试；dl 217 登记不变
+  （静态 199/不做 6/评估 12），get_module
+  导出仅 dl_test/skeleton；handler 表型
+  OptRustFn 2,475/NominalZifHandler 525；
+  下一轮 dl 集成、handler 表型/引用化、
+  剩余 extern 值使用回调型 Rust 化、声明
+  改 use 剩余锚点；standard offset 2840
+  起。可并行分片：dl 登记表、handler 按
+  扩展、声明改 use 按 crate；应用验证推送
+  单线。php-test 不刷新。
