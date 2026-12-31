@@ -1374,18 +1374,1649 @@ pub unsafe fn display_start_upon_error(
         );
     };
 }
-pub static mut ini_entries: [zend_ini_entry_def; 78] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 78];
+pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> = php_zend_helpers::SyncStatic([
+        _zend_ini_entry_def {
+            name: b"xdebug.mode\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5640 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"develop\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.start_with_request\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateStartWithRequest
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"default\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_start_with_request
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.start_upon_error\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateStartUponError
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"default\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_start_upon_error
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.output_dir\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5648 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"/tmp\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.use_compression\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5681 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.trigger_value\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5656 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.file_link_format\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5664 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.filename_format\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5672 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.control_socket\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateCtrlSocket
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"default\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_control_socket
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.path_mapping\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5680 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.log\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5712 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.log_level\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5720 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"7\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.var_display_max_children\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5688 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"128\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.var_display_max_data\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5696 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"512\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.var_display_max_depth\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5704 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"3\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.max_nesting_level\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5504 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"512\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.cli_color\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5616 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.force_display_errors\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5595 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.force_error_reporting\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5600 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.halt_level\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5608 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.max_stack_frames\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5584 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.show_error_trace\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5593 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.show_exception_trace\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5592 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.show_local_vars\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5594 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump.COOKIE\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateCookie
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump.ENV\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateEnv
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump.FILES\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateFiles
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump.GET\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateGet
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump.POST\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdatePost
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump.REQUEST\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateRequest
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump.SERVER\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateServer
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump.SESSION\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateSession
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump_globals\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5624 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump_once\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5625 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.dump_undefined\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5626 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.profiler_output_name\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5728 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"cachegrind.out.%p\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.profiler_append\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5736 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.cloud_id\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5520 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.client_host\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5544 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"localhost\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.client_port\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5536 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"9003\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.discover_client_host\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5552 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.client_discovery_header\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5560 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"HTTP_X_FORWARDED_FOR,REMOTE_ADDR\0" as *const u8
+                as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.idekey\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5576 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.connect_timeout_ms\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5568 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"200\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.scream\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5627 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.gc_stats_output_name\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5632 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"gcstats.%p\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.trace_output_name\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateString
+                   ,
+            ),
+            mh_arg1: 5744 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"trace.%c\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.trace_format\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5760 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.trace_options\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 5752 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.collect_assignments\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5768 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.collect_params\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5769 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.collect_return\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 5770 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.auto_trace\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.auto_trace\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 122]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.collect_includes\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateRemovedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been removed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#removed-xdebug.collect_includes\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_removed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.collect_vars\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateRemovedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been removed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#removed-xdebug.collect_vars\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_removed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 124]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.coverage_enable\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.coverage_enable\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 127]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.default_enable\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.default_enable\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 126]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.gc_stats_enable\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.gc_stats_enable\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 127]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.gc_stats_output_dir\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.gc_stats_output_dir\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 131]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.overload_var_dump\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateRemovedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been removed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#removed-xdebug.overload_var_dump\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_removed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 129]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.profiler_enable\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.profiler_enable\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 127]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.profiler_enable_trigger\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.profiler_enable_trigger\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 135]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.profiler_enable_trigger_value\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.profiler_enable_trigger_value\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 141]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 37]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.profiler_output_dir\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.profiler_output_dir\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 131]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.remote_autostart\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_autostart\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.remote_connect_back\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_connect_back\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 131]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.remote_enable\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_enable\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 125]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.remote_host\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_host\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 123]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.remote_log\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_log\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 122]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.remote_log_level\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_log_level\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.remote_mode\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_mode\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 123]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.remote_port\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_port\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 123]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.remote_timeout\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_timeout\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 126]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.show_mem_delta\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateRemovedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been removed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#removed-xdebug.show_mem_delta\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_removed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 126]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.trace_output_dir\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.trace_output_dir\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.trace_enable_trigger\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.trace_enable_trigger\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 132]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"xdebug.trace_enable_trigger_value\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateChangedSetting
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.trace_enable_trigger_value\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_changed_setting
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 138]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            on_modify: None,
+            mh_arg1: NULL,
+            mh_arg2: NULL,
+            mh_arg3: NULL,
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: 0 as uint32_t,
+            name_length: 0 as uint16_t,
+            modifiable: 0 as uint8_t,
+        },
+    ]);
 unsafe fn xdebug_init_base_globals(mut xg: *mut xdebug_base_globals_t) {
     (*xg).stack = ::core::ptr::null_mut::<xdebug_vector>();
     (*xg).in_debug_info = false;
@@ -3620,1680 +5251,7 @@ static arginfo_xdebug_var_dump: php_zend_helpers::SyncStatic<[zend_internal_arg_
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub static mut ext_functions: [zend_function_entry; 42] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 42];
-pub const XDEBUG_FILTER_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const XLOG_CRIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const XLOG_CHAN_CONFIG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 1 as ::core::ffi::c_long;
-pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 13 as ::core::ffi::c_long;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn run_static_initializers() {
-    ini_entries = [
-        _zend_ini_entry_def {
-            name: b"xdebug.mode\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5640 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"develop\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.start_with_request\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateStartWithRequest
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"default\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_start_with_request
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.start_upon_error\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateStartUponError
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"default\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_start_upon_error
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.output_dir\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5648 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"/tmp\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.use_compression\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5681 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.trigger_value\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5656 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.file_link_format\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5664 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.filename_format\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5672 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.control_socket\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateCtrlSocket
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"default\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_control_socket
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.path_mapping\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5680 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.log\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5712 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.log_level\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5720 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"7\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.var_display_max_children\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5688 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"128\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.var_display_max_data\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5696 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"512\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.var_display_max_depth\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5704 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"3\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.max_nesting_level\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5504 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"512\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.cli_color\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5616 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.force_display_errors\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5595 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.force_error_reporting\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5600 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.halt_level\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5608 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.max_stack_frames\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5584 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.show_error_trace\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5593 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.show_exception_trace\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5592 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.show_local_vars\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5594 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump.COOKIE\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateCookie
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump.ENV\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateEnv
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump.FILES\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateFiles
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump.GET\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateGet
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump.POST\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdatePost
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump.REQUEST\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateRequest
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump.SERVER\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateServer
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump.SESSION\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateSession
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump_globals\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5624 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump_once\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5625 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.dump_undefined\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5626 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.profiler_output_name\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5728 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"cachegrind.out.%p\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.profiler_append\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5736 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.cloud_id\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5520 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.client_host\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5544 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"localhost\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.client_port\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5536 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"9003\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.discover_client_host\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5552 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.client_discovery_header\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5560 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"HTTP_X_FORWARDED_FOR,REMOTE_ADDR\0" as *const u8
-                as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.idekey\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5576 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.connect_timeout_ms\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5568 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"200\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.scream\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5627 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.gc_stats_output_name\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5632 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"gcstats.%p\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.trace_output_name\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateString
-                   ,
-            ),
-            mh_arg1: 5744 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"trace.%c\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.trace_format\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5760 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.trace_options\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 5752 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.collect_assignments\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5768 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.collect_params\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5769 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.collect_return\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 5770 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.auto_trace\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.auto_trace\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 122]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.collect_includes\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateRemovedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been removed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#removed-xdebug.collect_includes\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_removed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.collect_vars\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateRemovedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been removed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#removed-xdebug.collect_vars\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_removed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 124]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.coverage_enable\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.coverage_enable\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 127]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.default_enable\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.default_enable\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 126]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.gc_stats_enable\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.gc_stats_enable\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 127]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.gc_stats_output_dir\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.gc_stats_output_dir\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 131]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.overload_var_dump\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateRemovedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been removed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#removed-xdebug.overload_var_dump\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_removed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 129]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.profiler_enable\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.profiler_enable\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 127]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.profiler_enable_trigger\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.profiler_enable_trigger\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 135]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.profiler_enable_trigger_value\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.profiler_enable_trigger_value\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 141]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 37]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.profiler_output_dir\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.profiler_output_dir\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 131]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.remote_autostart\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_autostart\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.remote_connect_back\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_connect_back\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 131]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.remote_enable\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_enable\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 125]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.remote_host\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_host\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 123]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.remote_log\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_log\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 122]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.remote_log_level\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_log_level\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.remote_mode\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_mode\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 123]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.remote_port\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_port\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 123]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.remote_timeout\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.remote_timeout\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 126]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.show_mem_delta\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateRemovedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been removed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#removed-xdebug.show_mem_delta\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_removed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 126]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.trace_output_dir\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.trace_output_dir\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 128]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.trace_enable_trigger\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.trace_enable_trigger\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 132]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"xdebug.trace_enable_trigger_value\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateChangedSetting
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"This setting has been changed, see the upgrading guide at https://xdebug.org/docs/upgrade_guide#changed-xdebug.trace_enable_trigger_value\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_changed_setting
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 138]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            on_modify: None,
-            mh_arg1: NULL,
-            mh_arg2: NULL,
-            mh_arg3: NULL,
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: 0 as uint32_t,
-            name_length: 0 as uint16_t,
-            modifiable: 0 as uint8_t,
-        },
-    ];
-    ext_functions = [
+pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 42]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"xdebug_break\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -6020,7 +5978,28 @@ unsafe fn run_static_initializers() {
             >(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
+pub const XDEBUG_FILTER_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const XLOG_CRIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const XLOG_CHAN_CONFIG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 1 as ::core::ffi::c_long;
+pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 13 as ::core::ffi::c_long;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -386,36 +386,7 @@ unsafe fn OnUpdateZendTestMMCustomHandlersEnabled(
     }
     return OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
 }
-static mut ini_entries: [zend_ini_entry_def; 2] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 2];
-pub unsafe fn zend_test_mm_custom_handlers_minit(
-    mut type_0: ::core::ffi::c_int,
-    mut module_number: ::core::ffi::c_int,
-) {
-    if type_0 != MODULE_TEMPORARY {
-        zend_register_ini_entries_ex(
-            &raw const ini_entries as *const zend_ini_entry_def,
-            module_number,
-            type_0,
-        );
-    }
-}
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
-    ini_entries = [
+static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"zend_test.zend_mm_custom_handlers.enabled\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -449,7 +420,24 @@ unsafe fn run_static_initializers() {
             name_length: 0 as uint16_t,
             modifiable: 0 as uint8_t,
         },
-    ];
+    ]);
+pub unsafe fn zend_test_mm_custom_handlers_minit(
+    mut type_0: ::core::ffi::c_int,
+    mut module_number: ::core::ffi::c_int,
+) {
+    if type_0 != MODULE_TEMPORARY {
+        zend_register_ini_entries_ex(
+            &raw const ini_entries as *const zend_ini_entry_def,
+            module_number,
+            type_0,
+        );
+    }
+}
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
