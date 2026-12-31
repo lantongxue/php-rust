@@ -6727,3 +6727,33 @@ standard offset 2880。php-test
   下一轮须整簇名义化或 sapi 全局定义下移 zend-core 评估；
   standard offset 3560 起。可并行分片：锚点按 crate、dl 登记表；
   应用验证推送单线。php-test 不刷新。
+
+- 第 180 轮（2026-12-31）：sapi 全局定义下移。b1 新建 zend-core
+  sapi_globals 模块承接 sapi_globals/sapi_module 定义（型为同一
+  layout 实例化），声明改 use 54 处/41 文件，f297fe66d offset3600
+  双边同 38 过/2 跳；首验 main_sapi 型导入指 opcache 变体不匹配、
+  main shim 私有 use，改指 zend-core/pub use 修正保留。b2
+  core_globals 定义 main→zend-core（初始化全零改 zeroed），声明
+  改 use 62 处/62 文件首验全过，ad05008c8 offset3640 双边同
+  39 过/1 跳。b3 optimizer core_globals 声明改 use + 剥
+  core_globals no_mangle 1 处，c8f1ebea7 offset3680 双边同 40 过；
+  sapi_globals 剥 no_mangle 首验链接 undefined（fopen_wrapper
+  wave 恢复文件仍 extern 声明）恢复保留，sapi_module 因 jit_ir
+  [u8;288] 锚点声明保留导出。b4 compiler/executor_globals 声明
+  改 use zend_compile 净 32 文件，5717956be offset3720 双边同
+  40 过；zend-helpers 加 zend-core 依赖成环恢复登记。b5 static
+  声明锚点过滤候选 136 逐波恢复净 0 登记。各批 Rust 独有失败
+  0，php -m 79 行差仅 oracle 缺 PECL，zend-type-core 测试 239。
+  度量拆分（git grep 口径）：unsafe 本身 27,402→27,403（+1
+  zeroed 字面量，定义下移/声明转换不消 unsafe 定义，不冒充
+  消除），extern "C" 5,073 持平，no_mangle 3,109→3,108，
+  static mut 2,885→2,738（extern static 声明文本删除），*mut
+  248,524→248,489，transmute 3,386、transmute_const 2,404、
+  export_name 83 持平，forbid 15+64、crate 98。VPS 剩 8.5G/target
+  5.7G。尚未真正纯 Rust。登记：sapi_globals/sapi_module 保留
+  no_mangle（fopen_wrapper/jit_ir 锚点声明）；dl 217 登记不变
+  （静态 199/不做 6/评估 12）；mysqlnd/html_tree 名义别名环仍
+  阻断整簇；下一轮锚点整簇名义化（mysqlnd/lexbor）、其它顶层
+  全局定义下移评估（jit_globals/file_globals/phpdbg_globals）、
+  dl 集成；standard offset 3800 起。可并行分片：锚点按 crate、
+  dl 登记表；应用验证推送单线。php-test 不刷新。
