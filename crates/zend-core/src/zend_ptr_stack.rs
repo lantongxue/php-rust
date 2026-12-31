@@ -24,64 +24,8 @@ pub unsafe fn zend_ptr_stack_init_ex(
 pub unsafe fn zend_ptr_stack_init(mut stack: *mut zend_ptr_stack) {
     zend_ptr_stack_init_ex(stack, false);
 }
-pub unsafe extern "C" fn zend_ptr_stack_n_push(
-    mut stack: *mut zend_ptr_stack,
-    mut count: ::core::ffi::c_int,
-    mut args: ...
-) {
-    let mut ptr: ::core::ffi::VaList<'_>;
-    let mut elem: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    if (*stack).top + count > (*stack).max {
-        loop {
-            (*stack).max += PTR_STACK_BLOCK_SIZE;
-            if !((*stack).top + count > (*stack).max) {
-                break;
-            }
-        }
-        (*stack).elements = (if crate::zend_type_core::value_is_nonzero((*stack).persistent as ::core::ffi::c_int) {
-            _safe_realloc(
-                (*stack).elements as *mut ::core::ffi::c_void,
-                ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
-                (*stack).max as size_t,
-                0 as size_t,
-            )
-        } else {
-            _safe_erealloc(
-                (*stack).elements as *mut ::core::ffi::c_void,
-                ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
-                (*stack).max as size_t,
-                0 as size_t,
-            )
-        }) as *mut *mut ::core::ffi::c_void;
-        (*stack).top_element = (*stack).elements.offset((*stack).top as isize);
-    }
-    ptr = args.clone();
-    while count > 0 as ::core::ffi::c_int {
-        elem = ptr.next_arg::<*mut ::core::ffi::c_void>();
-        (*stack).top += 1;
-        let fresh0 = (*stack).top_element;
-        (*stack).top_element = (*stack).top_element.offset(1);
-        *fresh0 = elem;
-        count -= 1;
-    }
-}
-pub unsafe extern "C" fn zend_ptr_stack_n_pop(
-    mut stack: *mut zend_ptr_stack,
-    mut count: ::core::ffi::c_int,
-    mut args: ...
-) {
-    let mut ptr: ::core::ffi::VaList<'_>;
-    let mut elem: *mut *mut ::core::ffi::c_void =
-        ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
-    ptr = args.clone();
-    while count > 0 as ::core::ffi::c_int {
-        elem = ptr.next_arg::<*mut *mut ::core::ffi::c_void>();
-        (*stack).top_element = (*stack).top_element.offset(-1);
-        *elem = *(*stack).top_element;
-        (*stack).top -= 1;
-        count -= 1;
-    }
-}
+
+
 pub unsafe fn zend_ptr_stack_destroy(mut stack: *mut zend_ptr_stack) {
     if !(*stack).elements.is_null() {
         if crate::zend_type_core::value_is_nonzero((*stack).persistent as ::core::ffi::c_int) {

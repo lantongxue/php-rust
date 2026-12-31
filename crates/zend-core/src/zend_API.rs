@@ -2500,19 +2500,7 @@ unsafe fn zend_parse_arg(
         }
     }
 }
-pub unsafe extern "C" fn zend_parse_parameter(
-    mut flags: ::core::ffi::c_int,
-    mut arg_num: uint32_t,
-    mut arg: *mut zval,
-    mut spec: *const ::core::ffi::c_char,
-    mut args: ...
-) -> zend_result {
-    let mut va: VaListImpl;
-    let mut ret: zend_result = SUCCESS;
-    va = VaListImpl::from_va_list(args.clone());
-    ret = zend_parse_arg(arg_num, arg, &raw mut va, &raw mut spec, flags);
-    return ret;
-}
+
 unsafe fn zend_parse_parameters_debug_error(mut msg: *const ::core::ffi::c_char) {
     let mut active_function: *mut zend_function = (*executor_globals.current_execute_data).func;
     let mut class_name: *const ::core::ffi::c_char = if crate::zend_type_core::ptr_is_present((*active_function).common.scope.is_null()) {
@@ -2773,50 +2761,7 @@ pub unsafe extern "C" fn zend_parse_method_parameters(
     }
     return retval;
 }
-pub unsafe extern "C" fn zend_parse_method_parameters_ex(
-    mut flags: ::core::ffi::c_int,
-    mut num_args: uint32_t,
-    mut this_ptr: *mut zval,
-    mut type_spec: *const ::core::ffi::c_char,
-    mut args: ...
-) -> zend_result {
-    let mut va: VaListImpl;
-    let mut retval: zend_result = SUCCESS;
-    let mut p: *const ::core::ffi::c_char = type_spec;
-    let mut object: *mut *mut zval = ::core::ptr::null_mut::<*mut zval>();
-    let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if crate::zend_type_core::parse_method_params_ex_decision(crate::zend_type_core::ptr_is_absent(this_ptr.is_null()))
-        == crate::zend_type_core::MethodParamsDecision::Plain
-    {
-        va = VaListImpl::from_va_list(args.clone());
-        retval = zend_parse_va_args(num_args, type_spec, &raw mut va, flags);
-    } else {
-        p = p.offset(1);
-        va = VaListImpl::from_va_list(args.clone());
-        object = va.arg::<*mut *mut zval>();
-        ce = va.arg::<*mut zend_class_entry>();
-        *object = this_ptr;
-        if crate::zend_type_core::parse_method_ce_error(
-            crate::zend_type_core::ptr_is_absent(ce.is_null()),
-            crate::zend_type_core::ptr_is_absent(ce.is_null()) || instanceof_function((*(*this_ptr).value.obj).ce, ce),
-        ) {
-            if crate::zend_type_core::parse_method_ex_error_report(crate::zend_type_core::flags_any_set(flags, ZEND_PARSE_PARAMS_QUIET)) {
-                zend_error_noreturn(
-                    E_CORE_ERROR,
-                    crate::zend_type_core::parse_method_derived_format().as_ptr()
-                        as *const ::core::ffi::c_char,
-                    &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
-                    get_active_function_name(),
-                    &raw mut (*(*(*(*this_ptr).value.obj).ce).name).val as *mut ::core::ffi::c_char,
-                    get_active_function_name(),
-                );
-            }
-            return FAILURE;
-        }
-        retval = zend_parse_va_args(num_args, p, &raw mut va, flags);
-    }
-    return retval;
-}
+
 pub unsafe fn zend_merge_properties(mut obj: *mut zval, mut properties: *mut HashTable) {
     let mut zobj: *mut zend_object = (*obj).value.obj as *mut zend_object;
     let mut write_property: zend_object_write_property_t = (*(*zobj).handlers).write_property;
@@ -6877,122 +6822,7 @@ pub unsafe extern "C" fn zend_register_class_alias_ex(
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn zend_set_hash_symbol(
-    mut symbol: *mut zval,
-    mut name: *const ::core::ffi::c_char,
-    mut name_length: size_t,
-    mut is_ref: bool,
-    mut num_symbol_tables: ::core::ffi::c_int,
-    mut args: ...
-) -> zend_result {
-    let mut symbol_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    let mut symbol_table_list: VaListImpl;
-    if num_symbol_tables <= 0 as ::core::ffi::c_int {
-        return FAILURE;
-    }
-    if is_ref {
-        let mut __zv: *mut zval = symbol;
-        if !(zval_get_type(__zv) as ::core::ffi::c_int == IS_REFERENCE) {
-            let mut _ref: *mut zend_reference = (if false {
-                if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
-                    _emalloc_8()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
-                    _emalloc_16()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 24 as usize {
-                    _emalloc_24()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 32 as usize {
-                    _emalloc_32()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 40 as usize {
-                    _emalloc_40()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 48 as usize {
-                    _emalloc_48()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 56 as usize {
-                    _emalloc_56()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 64 as usize {
-                    _emalloc_64()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 80 as usize {
-                    _emalloc_80()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 96 as usize {
-                    _emalloc_96()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 112 as usize {
-                    _emalloc_112()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 128 as usize {
-                    _emalloc_128()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 160 as usize {
-                    _emalloc_160()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 192 as usize {
-                    _emalloc_192()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 224 as usize {
-                    _emalloc_224()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 256 as usize {
-                    _emalloc_256()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 320 as usize {
-                    _emalloc_320()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 384 as usize {
-                    _emalloc_384()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 448 as usize {
-                    _emalloc_448()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 512 as usize {
-                    _emalloc_512()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 640 as usize {
-                    _emalloc_640()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 768 as usize {
-                    _emalloc_768()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 896 as usize {
-                    _emalloc_896()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 1024 as usize {
-                    _emalloc_1024()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 1280 as usize {
-                    _emalloc_1280()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 1536 as usize {
-                    _emalloc_1536()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 1792 as usize {
-                    _emalloc_1792()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 2048 as usize {
-                    _emalloc_2048()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 2560 as usize {
-                    _emalloc_2560()
-                } else if ::core::mem::size_of::<zend_reference>() as usize <= 3072 as usize {
-                    _emalloc_3072()
-                } else if ::core::mem::size_of::<zend_reference>() as usize
-                    <= ZEND_MM_MAX_LARGE_SIZE
-                {
-                    _emalloc_large(::core::mem::size_of::<zend_reference>() as size_t)
-                } else {
-                    _emalloc_huge(::core::mem::size_of::<zend_reference>() as size_t)
-                }
-            } else {
-                _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
-            }) as *mut zend_reference;
-            zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
-            (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
-            let mut _z1: *mut zval = &raw mut (*_ref).val;
-            let mut _z2: *const zval = __zv;
-            let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-            let mut _t: uint32_t = (*_z2).u1.type_info;
-            (*_z1).value.counted = _gc;
-            (*_z1).u1.type_info = _t;
-            (*_ref).sources.ptr = ::core::ptr::null_mut::<_zend_property_info>();
-            (*__zv).value.ref_0 = _ref;
-            (*__zv).u1.type_info = IS_REFERENCE_EX as uint32_t;
-        }
-    }
-    symbol_table_list = VaListImpl::from_va_list(args.clone());
-    loop {
-        let fresh39 = num_symbol_tables;
-        num_symbol_tables = num_symbol_tables - 1;
-        if !(fresh39 > 0 as ::core::ffi::c_int) {
-            break;
-        }
-        symbol_table = symbol_table_list.arg::<*mut HashTable>();
-        zend_hash_str_update(symbol_table, name, name_length, symbol as *mut zval);
-        let mut _pz: *mut zval = symbol;
-        if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
-            zval_addref_p(_pz as *mut zval);
-        }
-    }
-    return SUCCESS;
-}
+
 unsafe fn zend_disable_function(
     mut function_name: *const ::core::ffi::c_char,
     mut function_name_length: size_t,
@@ -8952,176 +8782,10 @@ pub unsafe fn zend_fcall_info_args_clear(
     }
     (*fci).param_count = 0 as uint32_t;
 }
-pub unsafe fn zend_fcall_info_args_save(
-    mut fci: *mut zend_fcall_info,
-    mut param_count: *mut uint32_t,
-    mut params: *mut *mut zval,
-) {
-    *param_count = (*fci).param_count;
-    *params = (*fci).params;
-    (*fci).param_count = 0 as uint32_t;
-    (*fci).params = ::core::ptr::null_mut::<zval>();
-}
-pub unsafe fn zend_fcall_info_args_restore(
-    mut fci: *mut zend_fcall_info,
-    mut param_count: uint32_t,
-    mut params: *mut zval,
-) {
-    zend_fcall_info_args_clear(fci, true);
-    (*fci).param_count = param_count;
-    (*fci).params = params;
-}
-pub unsafe fn zend_fcall_info_args_ex(
-    mut fci: *mut zend_fcall_info,
-    mut func: *mut zend_function,
-    mut args: *mut zval,
-) -> zend_result {
-    let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut params: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut n: uint32_t = 1 as uint32_t;
-    zend_fcall_info_args_clear(fci, crate::zend_type_core::ptr_is_absent(args.is_null()));
-    if crate::zend_type_core::ptr_is_absent(args.is_null()) {
-        return SUCCESS;
-    }
-    if zval_get_type(args) as ::core::ffi::c_int != IS_ARRAY {
-        return FAILURE;
-    }
-    (*fci).param_count = zend_hash_num_elements(&*((*args).value.arr));
-    params = _erealloc(
-        (*fci).params as *mut ::core::ffi::c_void,
-        ((*fci).param_count as size_t).wrapping_mul(::core::mem::size_of::<zval>() as size_t),
-    ) as *mut zval;
-    (*fci).params = params;
-    let mut __ht: *const HashTable = (*args).value.arr;
-    let mut _count: uint32_t = (*__ht).nNumUsed;
-    let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(
-        ((!(*__ht).u.flags & HASH_FLAG_PACKED as uint32_t) as size_t).wrapping_mul(
-            (::core::mem::size_of::<Bucket>() as size_t)
-                .wrapping_sub(::core::mem::size_of::<zval>() as size_t)
-                .wrapping_div(HASH_FLAG_PACKED as size_t),
-        ),
-    );
-    let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-    while crate::zend_type_core::value_is_positive(_count) {
-        if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
-        {
-            arg = _z;
-            if crate::zend_type_core::ptr_is_present(func.is_null())
-                && !(zval_get_type(arg) as ::core::ffi::c_int == IS_REFERENCE)
-                && zend_check_arg_send_type(func, n, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) as ::core::ffi::c_int
-                    != 0
-            {
-                let mut _ref: *mut zend_reference = (if false {
-                    if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
-                        _emalloc_8()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 16 as usize {
-                        _emalloc_16()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 24 as usize {
-                        _emalloc_24()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 32 as usize {
-                        _emalloc_32()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 40 as usize {
-                        _emalloc_40()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 48 as usize {
-                        _emalloc_48()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 56 as usize {
-                        _emalloc_56()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 64 as usize {
-                        _emalloc_64()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 80 as usize {
-                        _emalloc_80()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 96 as usize {
-                        _emalloc_96()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 112 as usize {
-                        _emalloc_112()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 128 as usize {
-                        _emalloc_128()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 160 as usize {
-                        _emalloc_160()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 192 as usize {
-                        _emalloc_192()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 224 as usize {
-                        _emalloc_224()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 256 as usize {
-                        _emalloc_256()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 320 as usize {
-                        _emalloc_320()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 384 as usize {
-                        _emalloc_384()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 448 as usize {
-                        _emalloc_448()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 512 as usize {
-                        _emalloc_512()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 640 as usize {
-                        _emalloc_640()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 768 as usize {
-                        _emalloc_768()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 896 as usize {
-                        _emalloc_896()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 1024 as usize {
-                        _emalloc_1024()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 1280 as usize {
-                        _emalloc_1280()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 1536 as usize {
-                        _emalloc_1536()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 1792 as usize {
-                        _emalloc_1792()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 2048 as usize {
-                        _emalloc_2048()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 2560 as usize {
-                        _emalloc_2560()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize <= 3072 as usize {
-                        _emalloc_3072()
-                    } else if ::core::mem::size_of::<zend_reference>() as usize
-                        <= ZEND_MM_MAX_LARGE_SIZE
-                    {
-                        _emalloc_large(::core::mem::size_of::<zend_reference>() as size_t)
-                    } else {
-                        _emalloc_huge(::core::mem::size_of::<zend_reference>() as size_t)
-                    }
-                } else {
-                    _emalloc(::core::mem::size_of::<zend_reference>() as size_t)
-                }) as *mut zend_reference;
-                zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
-                (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
-                let mut _z1: *mut zval = &raw mut (*_ref).val;
-                let mut _z2: *const zval = arg;
-                let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-                let mut _t: uint32_t = (*_z2).u1.type_info;
-                (*_z1).value.counted = _gc;
-                (*_z1).u1.type_info = _t;
-                (*_ref).sources.ptr = ::core::ptr::null_mut::<_zend_property_info>();
-                (*params).value.ref_0 = _ref;
-                (*params).u1.type_info = IS_REFERENCE_EX as uint32_t;
-                let mut _pz: *mut zval = arg;
-                if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
-                    zval_addref_p(_pz as *mut zval);
-                }
-            } else {
-                let mut _z1_0: *mut zval = params;
-                let mut _z2_0: *const zval = arg;
-                let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
-                let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
-                (*_z1_0).value.counted = _gc_0;
-                (*_z1_0).u1.type_info = _t_0;
-                if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
-                    zend_gc_addref(&mut (*_gc_0).gc);
-                }
-            }
-            params = params.offset(1);
-            n = n.wrapping_add(1);
-        }
-        _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
-        _count = _count.wrapping_sub(1);
-    }
-    return SUCCESS;
-}
-pub unsafe fn zend_fcall_info_args(
-    mut fci: *mut zend_fcall_info,
-    mut args: *mut zval,
-) -> zend_result {
-    return zend_fcall_info_args_ex(fci, ::core::ptr::null_mut::<zend_function>(), args);
-}
+
+
+
+
 
 pub unsafe fn zend_fcall_info_argv(
     mut fci: *mut zend_fcall_info,
@@ -9152,15 +8816,7 @@ pub unsafe fn zend_fcall_info_argv(
         }
     }
 }
-pub unsafe extern "C" fn zend_fcall_info_argn(
-    mut fci: *mut zend_fcall_info,
-    mut argc: uint32_t,
-    mut args: ...
-) {
-    let mut argv: VaListImpl;
-    argv = VaListImpl::from_va_list(args.clone());
-    zend_fcall_info_argv(fci, argc, &raw mut argv);
-}
+
 
 pub unsafe fn zend_get_callable_zval_from_fcc(
     mut fcc: *const zend_fcall_info_cache,
@@ -10415,18 +10071,7 @@ pub unsafe fn zend_update_static_property_ex(
     );
     return SUCCESS;
 }
-pub unsafe fn zend_update_static_property(
-    mut scope: *mut zend_class_entry,
-    mut name: *const ::core::ffi::c_char,
-    mut name_length: size_t,
-    mut value: *mut zval,
-) -> zend_result {
-    let mut key: *mut zend_string =
-        zend_string_init(name, name_length, false) as *mut zend_string;
-    let mut retval: zend_result = zend_update_static_property_ex(scope, key, value);
-    zend_string_efree(key as *mut zend_string);
-    return retval;
-}
+
 
 
 

@@ -10612,27 +10612,7 @@ pub unsafe extern "C" fn zend_hash_merge(
         }
     };
 }
-pub unsafe fn zend_hash_replace_checker_wrapper(
-    mut target: *mut HashTable,
-    mut source_data: *mut zval,
-    mut h: zend_ulong,
-    mut key: *mut zend_string,
-    mut pParam: *mut ::core::ffi::c_void,
-    mut merge_checker_func: merge_checker_func_t,
-) -> bool {
-    let mut hash_key: zend_hash_key = _zend_hash_key {
-        h: 0,
-        key: ::core::ptr::null_mut::<zend_string>(),
-    };
-    hash_key.h = h;
-    hash_key.key = key as *mut zend_string;
-    return merge_checker_func.expect("non-null function pointer")(
-        target,
-        source_data as *mut zval,
-        &raw mut hash_key,
-        pParam,
-    );
-}
+
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_hash_find(

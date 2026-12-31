@@ -9865,15 +9865,7 @@ pub unsafe extern "C" fn zend_init_func_execute_data(
         execute_data,
     );
 }
-pub unsafe fn zend_init_code_execute_data(
-    mut execute_data: *mut zend_execute_data,
-    mut op_array: *mut zend_op_array,
-    mut return_value: *mut zval,
-) {
-    (*execute_data).prev_execute_data =
-        executor_globals.current_execute_data as *mut zend_execute_data;
-    i_init_code_execute_data(execute_data, op_array, return_value);
-}
+
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_vm_stack_copy_call_frame(

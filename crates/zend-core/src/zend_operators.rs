@@ -6388,15 +6388,7 @@ pub unsafe fn zend_str_tolower_copy(
     *dest.offset(length as isize) = '\0' as i32 as ::core::ffi::c_char;
     return dest;
 }
-pub unsafe fn zend_str_toupper_copy(
-    mut dest: *mut ::core::ffi::c_char,
-    mut source: *const ::core::ffi::c_char,
-    mut length: size_t,
-) -> *mut ::core::ffi::c_char {
-    zend_str_toupper_impl(dest, source, length);
-    *dest.offset(length as isize) = '\0' as i32 as ::core::ffi::c_char;
-    return dest;
-}
+
 pub unsafe fn zend_str_tolower_dup(
     mut source: *const ::core::ffi::c_char,
     mut length: size_t,
