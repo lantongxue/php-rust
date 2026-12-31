@@ -15,14 +15,6 @@ extern "C" {
     static pdo_dblib_driver: pdo_driver_t;
     static mut pdo_dbh_ce: *mut zend_class_entry;
     static std_object_handlers: zend_object_handlers;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     fn dberrhandle(handler: EHANDLEFUNC) -> EHANDLEFUNC;
@@ -399,9 +391,11 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend_API::zend_declare_typed_class_constant;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_helpers::decl7::{pdo_dbh_new};
-use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
+
 use php_zend_helpers::zval_gc_flags;
 use php_zend_helpers::core_api::{php_info_print_table_row};
 use php_zend_helpers::alloc::{_efree};

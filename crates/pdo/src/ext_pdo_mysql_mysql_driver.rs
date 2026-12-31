@@ -1,3 +1,5 @@
+use php_zend_core::zend_API::add_next_index_long;
+use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_operators::zend_u64_to_str;
 use php_zend_core::zend_alloc::__zend_calloc;
 use php_zend_core::zend_alloc::__zend_strdup;
@@ -5,7 +7,7 @@ use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
 
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
-use php_zend_helpers::core_api::{add_next_index_long, add_next_index_string, zend_hash_index_find};
+use php_zend_helpers::core_api::{zend_hash_index_find};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{strcpy};
 use php_zend_helpers::sys::{free, memcpy, strcmp, strlen};

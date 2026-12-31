@@ -1,9 +1,10 @@
+use php_zend_core::zend_API::add_next_index_str;
 use php_zend_core::zend_operators::string_compare_function;
 use php_zend_core::zend_operators::zend_str_tolower_copy;
 use php_zend_core::zend_hash::_zend_new_array_0;
 
 use crate::ext_openssl_openssl::openssl_globals;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_str, php_error_docref, zend_hash_str_find};
+use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zend_hash_str_find};
 use crate::ext_openssl_openssl::php_openssl_pkey_object_init;
 use crate::ext_openssl_openssl::php_openssl_store_errors;
 use php_zend_helpers::sys::{CRYPTO_free, EVP_PKEY_type, OBJ_sn2nid, OBJ_txt2nid};

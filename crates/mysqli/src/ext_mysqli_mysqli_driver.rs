@@ -1,5 +1,6 @@
+use php_zend_core::zend::zend_error;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
-use php_zend_helpers::core_api::{zend_error};
+
 use php_zend_helpers::sys::{strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
 extern "C" {

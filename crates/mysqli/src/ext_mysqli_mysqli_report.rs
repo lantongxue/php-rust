@@ -1,5 +1,6 @@
+use php_zend_core::zend_API::zend_parse_parameters;
 use crate::ext_mysqli_mysqli_exception::php_mysqli_throw_sql_exception;
-use php_zend_helpers::core_api::{zend_parse_parameters};
+
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
 }

@@ -1,3 +1,15 @@
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_class_implements;
+use php_zend_core::zend_API::zend_declare_typed_property;
+use php_zend_core::zend_API::zend_merge_properties;
+use php_zend_core::zend_API::zend_parse_method_parameters;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_execute::zend_verify_property_type;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_interfaces::zend_create_internal_iterator_zval;
 use php_zend_core::zend_object_handlers::zend_get_property_info;
 use php_zend_core::zend_operators::zend_is_true;
@@ -23,9 +35,9 @@ use php_zend_core::zend_hash::zend_symtable_to_proptable;
 use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_clean;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_destroy;
-use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
+
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
-use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_class_implements, zend_hash_add, zend_hash_destroy, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_hash_add, zend_hash_destroy, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -159,21 +171,6 @@ extern "C" {
     );
     static std_object_handlers: zend_object_handlers;
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn zend_parse_method_parameters(
-        num_args: uint32_t,
-        this_ptr: *mut zval,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_merge_properties(obj: *mut zval, properties: *mut HashTable);
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -185,11 +182,6 @@ extern "C" {
     );
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_verify_property_type(
-        info: *const zend_property_info,
-        property: *mut zval,
-        strict: bool,
-    ) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut zend_ce_aggregate: *mut zend_class_entry;

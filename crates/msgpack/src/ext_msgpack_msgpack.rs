@@ -1,3 +1,5 @@
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_constants::zend_get_constant;
 use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
@@ -39,7 +41,7 @@ use php_zend_core::zend_alloc::_estrndup;
 
 
 use php_c2rust_session::ext_session_session::php_add_session_var;
-use php_zend_helpers::core_api::{php_info_print_table_row, zend_error, zend_parse_parameters, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_info_print_table_row, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;

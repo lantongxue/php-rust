@@ -1,10 +1,17 @@
+use php_zend_core::zend_execute_API::_call_user_function_impl;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_declare_class_constant_long;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_register_internal_class;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_helpers::core_api3::{zend_nan_coerced_to_type_warning};
-use php_zend_helpers::core_api2::{_call_user_function_impl, zend_declare_class_constant_long, zend_register_internal_class, zend_std_cast_object_tostring};
+use php_zend_helpers::core_api2::{zend_std_cast_object_tostring};
 use crate::ext_msgpack_msgpack::php_msgpack_serialize;
-use php_zend_helpers::core_api::{object_init_ex, object_properties_init, zend_error, zend_object_is_true, zend_parse_parameters, zval_ptr_dtor};
+use php_zend_helpers::core_api::{zend_object_is_true, zval_ptr_dtor};
 
 use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{memcpy, memset, strlen};

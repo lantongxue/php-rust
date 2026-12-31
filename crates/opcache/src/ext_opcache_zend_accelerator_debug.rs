@@ -1,5 +1,6 @@
+use php_zend_core::zend::_zend_bailout;
 use crate::zend_API::VaListImpl;
-use php_zend_helpers::core_api::{_zend_bailout};
+
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{asctime, fclose, fflush, fopen, localtime};
 use php_zend_helpers::sys::{time};

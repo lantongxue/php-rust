@@ -1,3 +1,13 @@
+use php_zend_core::zend_API::object_init;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_method_parameters;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_strpprintf;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
+use php_zend_core::zend_API::zend_zval_value_name;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_core::zend_hash::_zend_new_array_0;
@@ -10,7 +20,7 @@ use php_zend_core::zend_ptr_stack::zend_ptr_stack_init_ex;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_num_elements;
 
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_long_ex, add_assoc_string_ex, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_index_find, zend_hash_next_index_insert, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_value_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_long_ex, add_assoc_string_ex, php_error_docref, zend_argument_type_error, zend_hash_index_find, zend_hash_next_index_insert, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{calloc, strlen, strncasecmp};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
@@ -66,13 +76,6 @@ extern "C" {
     );
     fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
     static mut mysqli_globals: zend_mysqli_globals;
-    fn zend_parse_method_parameters(
-        num_args: uint32_t,
-        this_ptr: *mut zval,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn object_init(arg: *mut zval);
     static mut executor_globals: zend_executor_globals;
     static zend_empty_array: HashTable;
 }

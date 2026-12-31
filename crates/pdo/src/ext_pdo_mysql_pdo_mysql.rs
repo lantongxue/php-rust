@@ -1,10 +1,14 @@
+use php_zend_core::zend_API::zend_declare_typed_class_constant;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_ini::OnUpdateStringUnempty;
 use php_zend_core::zend_ini::zend_register_ini_entries_ex;
 use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_helpers::decl7::{pdo_dbh_new};
-use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
+
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
-use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_throw_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -22,14 +26,6 @@ extern "C" {
     static pdo_mysql_driver: pdo_driver_t;
     static mut pdo_dbh_ce: *mut zend_class_entry;
     static std_object_handlers: zend_object_handlers;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
     fn zend_declare_class_constant_ex(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

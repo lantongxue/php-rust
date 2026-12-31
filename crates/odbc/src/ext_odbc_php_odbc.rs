@@ -1,6 +1,17 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::object_and_properties_init;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_spprintf;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateLong;
 use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
@@ -24,9 +35,9 @@ use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_list::zend_register_persistent_resource;
-use php_zend_helpers::core_api2::{php_output_write, zend_objects_not_comparable, zend_register_internal_class_with_flags, zend_std_cast_object_tostring};
+use php_zend_helpers::core_api2::{php_output_write, zend_objects_not_comparable, zend_std_cast_object_tostring};
 use crate::main_php_odbc_utils::php_odbc_connstr_is_quoted;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_string_ex, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_hash_destroy, zend_hash_index_add_new, zend_hash_index_update, zend_hash_str_find, zend_hash_str_update, zend_hash_update, zend_parse_parameters, zend_spprintf, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_string_ex, ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_hash_destroy, zend_hash_index_add_new, zend_hash_index_update, zend_hash_str_find, zend_hash_str_update, zend_hash_update, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{open};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -51,11 +62,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn object_and_properties_init(
-        arg: *mut zval,
-        ce: *mut zend_class_entry,
-        properties: *mut HashTable,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;

@@ -1,8 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use crate::main_php_odbc_utils::php_odbc_connstr_is_quoted;
-use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+
 use php_zend_helpers::sys::{strlen};
 use crate::main_php_odbc_utils::php_odbc_connstr_should_quote;
 use crate::main_php_odbc_utils::php_odbc_connstr_estimate_quote_length;

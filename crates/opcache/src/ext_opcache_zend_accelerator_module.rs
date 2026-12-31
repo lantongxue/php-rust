@@ -1,3 +1,10 @@
+use php_zend_core::zend_API::add_next_index_str;
+use php_zend_core::zend_API::add_next_index_stringl;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_opcode::destroy_op_array;
 use php_zend_core::zend_closures::zend_get_closure_method_def;
 use php_zend_core::zend_ini::OnUpdateBool;
@@ -17,7 +24,7 @@ use php_zend_core::zend_stream::zend_destroy_file_handle;
 use php_zend_core::zend_stream::zend_stream_init_filename_ex;
 
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_str, add_next_index_stringl, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_error, zend_hash_update, zend_parse_parameters, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_hash_update};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__sigsetjmp, asctime, localtime};
 use php_zend_helpers::sys::{memcmp, strcmp, strlen};

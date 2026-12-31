@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::zend_dirname;
 use php_zend_core::zend_alloc::zend_strndup;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_helpers::decl7::{php_glob};
@@ -12,7 +13,6 @@ extern "C" {
     fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
     fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     #[link_name = "pcre2_code_free_8"]
     fn php_pcre2_code_free(_: *mut pcre2_code_8);
     #[link_name = "pcre2_get_error_message_8"]

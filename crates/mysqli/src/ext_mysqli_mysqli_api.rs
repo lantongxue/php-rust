@@ -1,11 +1,24 @@
+use php_zend_core::zend_API::add_index_long;
+use php_zend_core::zend_API::add_property_str_ex;
+use php_zend_core::zend_API::add_property_stringl_ex;
+use php_zend_core::zend_API::object_init;
+use php_zend_core::zend::zend_argument_count_error;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_parse_method_parameters;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_strpprintf;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_operators::convert_to_long;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_llist::zend_llist_clean;
-use php_zend_helpers::core_api2::{add_index_long};
+
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, php_error_docref, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, php_error_docref};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
@@ -28,26 +41,6 @@ extern "C" {
     fn php_clear_stmt_bind(stmt: *mut MY_STMT);
     fn php_clear_mysql(_: *mut MY_MYSQL);
     static mut mysqli_globals: zend_mysqli_globals;
-    fn zend_parse_method_parameters(
-        num_args: uint32_t,
-        this_ptr: *mut zval,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn object_init(arg: *mut zval);
-    fn add_property_str_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *mut zend_string,
-    );
-    fn add_property_stringl_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
     fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,

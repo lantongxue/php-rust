@@ -1,18 +1,16 @@
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::zend_read_property;
+use php_zend_core::zend_API::zend_update_property_long;
+use php_zend_core::zend_API::zend_update_property_string;
+use php_zend_core::zend::zend_vspprintf;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_exceptions::zend_throw_exception_object;
-use php_zend_helpers::core_api2::{zend_read_property, zend_update_property_long, zend_update_property_string};
+
 use crate::ext_mysqli_mysqli::mysqli_exception_class_entry;
-use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::alloc::{_efree};
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
-
-
-    fn zend_vspprintf(
-        pbuf: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
-    ) -> size_t;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
