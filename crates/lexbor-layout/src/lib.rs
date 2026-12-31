@@ -3299,3 +3299,22 @@ impl<Un, Char, Codepoint, Status> Copy for NominalLxbEncodingData2<Un, Char, Cod
 impl<Un, Char, Codepoint, Status> Clone for NominalLxbEncodingData2<Un, Char, Codepoint, Status> {
     fn clone(&self) -> Self { *self }
 }
+
+/// Nominal lxb_dom_document_type concrete cluster (round 186).
+/// node field Self-constructs the document type to break the
+/// node -> document -> doctype -> node alias cycle E0391.
+#[repr(C)]
+pub struct NominalLxbDomDocumentType2<Mraw, Hash, Css> {
+    pub node: LxbDomNode<LxbDomDocument<Self, LexborStr, LexborAvlNode, Mraw, Hash, Css>>,
+    pub name: usize,
+    pub public_id: LexborStr,
+    pub system_id: LexborStr,
+}
+impl<Mraw, Hash, Css> Copy for NominalLxbDomDocumentType2<Mraw, Hash, Css> {}
+impl<Mraw, Hash, Css> Clone for NominalLxbDomDocumentType2<Mraw, Hash, Css> {
+    fn clone(&self) -> Self { *self }
+}
+const _: () = {
+    assert!(core::mem::size_of::<NominalLxbDomDocumentType2<u8, u8, u8>>() == 144);
+    assert!(core::mem::offset_of!(NominalLxbDomDocumentType2<u8, u8, u8>, name) == 104);
+};

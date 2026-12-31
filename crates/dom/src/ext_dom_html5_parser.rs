@@ -426,14 +426,7 @@ pub type lxb_dom_interface_clone_f = php_zend_layout::LxbDomInterfaceCloneF<lxb_
 pub type lxb_dom_interface_create_f = php_zend_layout::LxbDomInterfaceCreateF<lxb_dom_document_t, lxb_tag_id_t, lxb_ns_id_t>;
 pub type lxb_ns_id_t = uintptr_t;
 pub type lxb_dom_document_type_t = lxb_dom_document_type;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_dom_document_type {
-    pub node: lxb_dom_node_t,
-    pub name: lxb_dom_attr_id_t,
-    pub public_id: lexbor_str_t,
-    pub system_id: lexbor_str_t,
-}
+pub type lxb_dom_document_type = php_lexbor_layout::NominalLxbDomDocumentType2<lexbor_mraw_t, lexbor_hash_t, lxb_dom_document_css_t>;
 pub type lxb_dom_document_dtype_t = ::core::ffi::c_uint;
 pub const LXB_DOM_DOCUMENT_DTYPE_XML: lxb_dom_document_dtype_t = 2;
 pub const LXB_DOM_DOCUMENT_DTYPE_HTML: lxb_dom_document_dtype_t = 1;
