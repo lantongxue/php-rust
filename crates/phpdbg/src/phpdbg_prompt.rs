@@ -903,7 +903,7 @@ pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
 pub const S_IFLNK: ::core::ffi::c_int = __S_IFLNK;
 pub const PHPDBG_MAX_CMD: ::core::ffi::c_int = 500 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn phpdbg_user_execute_data(
+unsafe fn phpdbg_user_execute_data(
     mut ex: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
     while php_zend_type_core::ptr_is_absent((*ex).func.is_null())

@@ -798,7 +798,7 @@ unsafe fn update_property(
     }
     return new_val;
 }
-unsafe extern "C" fn msgpack_unserialize_class(
+unsafe fn msgpack_unserialize_class(
     mut container: *mut *mut zval,
     mut class_name: *mut zend_string,
     mut init_class: zend_bool,

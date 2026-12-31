@@ -391,7 +391,7 @@ unsafe fn ps_files_write(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn ps_files_cleanup_dir(
+unsafe fn ps_files_cleanup_dir(
     mut dirname: *const zend_string,
     mut maxlifetime: zend_long,
 ) -> ::core::ffi::c_int {

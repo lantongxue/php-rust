@@ -1077,7 +1077,7 @@ pub unsafe extern "C" fn mysqlnd_run_authentication(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_switch_to_ssl_if_needed(
+unsafe fn mysqlnd_switch_to_ssl_if_needed(
     conn: *mut MYSQLND_CONN_DATA,
     mut charset_no: ::core::ffi::c_uint,
     server_capabilities: size_t,
@@ -2153,7 +2153,7 @@ pub unsafe fn mysqlnd_register_builtin_authentication_plugins() {
 use php_zend_helpers::mysqlnd_set_string;
 
 #[inline]
-pub(crate) unsafe extern "C" fn mysqlnd_set_persistent_string(
+pub(crate) unsafe fn mysqlnd_set_persistent_string(
     mut buf: *mut MYSQLND_STRING,
     mut string: *const ::core::ffi::c_char,
     mut len: size_t,

@@ -359,7 +359,7 @@ use php_zend_helpers::smart_str_appendl;
 use php_zend_helpers::smart_str_appendc;
 
 #[inline(always)]
-unsafe extern "C" fn smart_string_alloc(
+unsafe fn smart_string_alloc(
     mut str: *mut smart_string,
     mut len: size_t,
     mut persistent: bool,
@@ -423,7 +423,7 @@ fn smart_string_reset(str: &mut smart_string) {
     (*str).len = 0 as size_t;
 }
 #[inline(always)]
-unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
+unsafe fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
     if ctx.dtor.is_some() {
         ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
     }

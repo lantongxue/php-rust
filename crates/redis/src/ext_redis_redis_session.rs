@@ -562,14 +562,14 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 use php_zend_helpers::php_hash_bin2hex;
 
 #[inline]
-unsafe extern "C" fn php_random_bytes_silent(
+unsafe fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
-unsafe extern "C" fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> size_t {
+unsafe fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> size_t {
     if len1 > ZSTR_MAX_LEN || len2 > ZSTR_MAX_LEN.wrapping_sub(len1) {
         zend_error_noreturn(
             E_ERROR,
@@ -580,7 +580,7 @@ unsafe extern "C" fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> 
     return len1.wrapping_add(len2);
 }
 #[inline(always)]
-unsafe extern "C" fn redis_string_concat2(
+unsafe fn redis_string_concat2(
     mut str1: *const ::core::ffi::c_char,
     mut len1: size_t,
     mut str2: *const ::core::ffi::c_char,
@@ -599,7 +599,7 @@ pub const REDIS_COMPRESSION_LZ4: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 use php_zend_helpers::redis_strncmp;
 
 #[inline(always)]
-unsafe extern "C" fn redis_strncasecmp(
+unsafe fn redis_strncasecmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
     mut n: size_t,
@@ -607,7 +607,7 @@ unsafe extern "C" fn redis_strncasecmp(
     return strncasecmp(s1, s2, n);
 }
 #[inline]
-unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+unsafe fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
 
@@ -1451,7 +1451,7 @@ unsafe fn lock_release_lua(
         );
     }
 }
-unsafe extern "C" fn lock_release_cmd() -> lockDelCmd {
+unsafe fn lock_release_cmd() -> lockDelCmd {
     let mut cmd: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     cmd = zend_ini_string(
         b"redis.session.lock_release_cmd\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3199,14 +3199,14 @@ pub fn ps_gc_rediscluster(
     return SUCCESS as ::core::ffi::c_int as zend_long;
 }
 #[inline(always)]
-unsafe extern "C" fn redis_sock_write_cmd(
+unsafe fn redis_sock_write_cmd(
     mut redis_sock: *mut RedisSock,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_int {
     return redis_sock_write(redis_sock, redis_cmd_str(cmd), redis_cmd_len(cmd));
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_caching_enabled() -> zend_bool {
+unsafe fn cluster_caching_enabled() -> zend_bool {
     return zend_ini_long(
         b"redis.clusters.cache_slots\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
@@ -3215,7 +3215,7 @@ unsafe extern "C" fn cluster_caching_enabled() -> zend_bool {
     ) == 1 as zend_long;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_send_rcmd(
+unsafe fn cluster_send_rcmd(
     mut c: *mut redisCluster,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
@@ -3227,7 +3227,7 @@ unsafe extern "C" fn cluster_send_rcmd(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_send_rcmd_ex(
+unsafe fn cluster_send_rcmd_ex(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
     mut cmd: *mut RedisCmd,

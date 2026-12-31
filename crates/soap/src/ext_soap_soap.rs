@@ -1150,7 +1150,7 @@ use php_zend_helpers::zend_hash_str_add_ptr;
 use php_zend_helpers::zend_hash_update_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_index_add_ptr(
+unsafe fn zend_hash_index_add_ptr(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,
@@ -1173,7 +1173,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
+unsafe fn zend_hash_get_current_data_ptr_ex(
     mut ht: *const HashTable,
     mut pos: *const HashPosition,
 ) -> *mut ::core::ffi::c_void {
@@ -1250,7 +1250,7 @@ pub const SOAP_AUTHENTICATION_DIGEST: ::core::ffi::c_int = 1 as ::core::ffi::c_i
 pub const SOAP_WAIT_ONE_WAY_CALLS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
+unsafe fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
     if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
     {
         return &raw mut (*(*zv).value.ref_0).val;
@@ -1258,7 +1258,7 @@ unsafe extern "C" fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
     return zv;
 }
 #[inline]
-extern "C" fn soap_url_object_fetch(
+fn soap_url_object_fetch(
     mut obj: *mut zend_object,
 ) -> *mut soap_url_object {
     return (obj as *mut ::core::ffi::c_char)

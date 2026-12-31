@@ -435,7 +435,7 @@ pub const ZEND_ACCEL_HASH_INDIRECT: uintptr_t = 1;
 use php_zend_helpers::zend_atomic_load_acquire_uintptr;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_accel_hash_load_entry(
+pub(crate) unsafe fn zend_accel_hash_load_entry(
     mut ptr: *const uintptr_t,
 ) -> *mut zend_accel_hash_entry {
     return zend_atomic_load_acquire_uintptr(ptr) as *mut zend_accel_hash_entry;
@@ -444,7 +444,7 @@ use php_zend_helpers::zend_accel_hash_load_data;
 
 /* Enumerators need the kind and data from the same snapshot. */
 #[inline(always)]
-unsafe extern "C" fn zend_accel_hash_direct_data(
+unsafe fn zend_accel_hash_direct_data(
     mut entry: *const zend_accel_hash_entry,
 ) -> *mut ::core::ffi::c_void {
     let data: uintptr_t = zend_accel_hash_load_data(entry);

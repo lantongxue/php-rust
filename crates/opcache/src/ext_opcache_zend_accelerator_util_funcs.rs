@@ -397,7 +397,7 @@ use php_zend_helpers::zend_hash_exists;
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_find_ex_ptr(
+unsafe fn zend_hash_find_ex_ptr(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
     mut known_hash: bool,
@@ -411,7 +411,7 @@ unsafe extern "C" fn zend_hash_find_ex_ptr(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn _zend_hash_append_ptr_ex(
+unsafe fn _zend_hash_append_ptr_ex(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut ptr: *mut ::core::ffi::c_void,

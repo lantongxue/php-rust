@@ -589,7 +589,7 @@ use php_zend_helpers::php_random_bytes_throw;
 use php_zend_helpers::php_random_bytes_silent;
 
 #[inline]
-unsafe extern "C" fn php_random_int_throw(
+unsafe fn php_random_int_throw(
     mut min: zend_long,
     mut max: zend_long,
     mut result: *mut zend_long,
@@ -2180,7 +2180,7 @@ pub const PHP_RANDOM_RANGE_ATTEMPTS: ::core::ffi::c_int = 50 as ::core::ffi::c_i
 use php_zend_helpers::php_random_engine_from_obj;
 
 #[inline]
-extern "C" fn php_random_randomizer_from_obj(
+fn php_random_randomizer_from_obj(
     mut object: *mut zend_object,
 ) -> *mut php_random_randomizer {
     return (object as *mut ::core::ffi::c_char).wrapping_offset(-(24 as ::core::ffi::c_ulong as isize))

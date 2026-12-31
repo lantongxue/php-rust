@@ -284,7 +284,7 @@ fn php_random_uint128_lo(mut num: php_random_uint128_t) -> uint64_t {
     return num as uint64_t;
 }
 #[inline]
-extern "C" fn php_random_uint128_constant(
+fn php_random_uint128_constant(
     mut hi: uint64_t,
     mut lo: uint64_t,
 ) -> php_random_uint128_t {

@@ -530,7 +530,7 @@ pub const SOAP_SSL_METHOD_SSLv2: zend_long = 1 as zend_long;
 pub const SOAP_SSL_METHOD_SSLv3: zend_long = 2 as zend_long;
 pub const SOAP_SSL_METHOD_SSLv23: zend_long = 3 as zend_long;
 #[inline]
-pub(crate) extern "C" fn soap_url_object_fetch(
+pub(crate) fn soap_url_object_fetch(
     mut obj: *mut zend_object,
 ) -> *mut soap_url_object {
     return (obj as *mut ::core::ffi::c_char)

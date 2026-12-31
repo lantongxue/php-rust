@@ -317,7 +317,7 @@ use php_zend_helpers::zend_symtable_update;
 use php_zend_helpers::zval_get_string;
 
 #[inline]
-unsafe extern "C" fn msgpack_convert_long_to_properties(
+unsafe fn msgpack_convert_long_to_properties(
     mut ht: *mut HashTable,
     mut object: *mut zval,
     mut properties: *mut *mut HashTable,

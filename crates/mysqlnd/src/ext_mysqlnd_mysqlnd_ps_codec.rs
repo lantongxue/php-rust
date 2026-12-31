@@ -2167,7 +2167,7 @@ unsafe fn mysqlnd_stmt_execute_check_n_enlarge_buffer(
     }
     return PASS;
 }
-unsafe extern "C" fn mysqlnd_stmt_execute_prepare_param_types(
+unsafe fn mysqlnd_stmt_execute_prepare_param_types(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies_param: *mut *mut zval,
     mut resend_types_next_time: *mut ::core::ffi::c_int,
@@ -2293,7 +2293,7 @@ unsafe fn mysqlnd_stmt_execute_store_types(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn mysqlnd_stmt_execute_calculate_param_values_size(
+unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
     mut stmt: *mut MYSQLND_STMT_DATA,
     mut copies_param: *mut *mut zval,
     mut data_size: *mut size_t,
@@ -3267,7 +3267,7 @@ unsafe fn mysqlnd_stmt_execute_store_param_values(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn mysqlnd_stmt_execute_store_params(
+unsafe fn mysqlnd_stmt_execute_store_params(
     mut s: *mut MYSQLND_STMT,
     mut buf: *mut *mut zend_uchar,
     mut p: *mut *mut zend_uchar,

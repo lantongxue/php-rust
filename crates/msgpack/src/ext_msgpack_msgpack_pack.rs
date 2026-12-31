@@ -747,7 +747,7 @@ unsafe fn msgpack_serialize_string(
     };
 }
 #[inline]
-unsafe extern "C" fn msgpack_serialize_class(
+unsafe fn msgpack_serialize_class(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut retval_ptr: *mut zval,
@@ -1007,7 +1007,7 @@ unsafe extern "C" fn msgpack_serialize_class(
     }
 }
 #[inline]
-unsafe extern "C" fn msgpack_serialize_array(
+unsafe fn msgpack_serialize_array(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut var_hash: *mut HashTable,
@@ -1272,7 +1272,7 @@ unsafe extern "C" fn msgpack_serialize_array(
     }
 }
 #[inline]
-unsafe extern "C" fn msgpack_serialize_object(
+unsafe fn msgpack_serialize_object(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut var_hash: *mut HashTable,

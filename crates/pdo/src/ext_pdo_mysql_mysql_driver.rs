@@ -1054,11 +1054,11 @@ pub const CLIENT_SSL_DONT_VERIFY_SERVER_CERT: ::core::ffi::c_int = CLIENT_ODBC;
 pub const CLIENT_SSL_VERIFY_SERVER_CERT: ::core::ffi::c_ulong =
     (1 as ::core::ffi::c_ulong) << 30 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
+fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
 #[inline]
 unsafe extern "C" fn PDO_DBG_INF_FMT(mut format: *mut ::core::ffi::c_char, mut args: ...) {}
 #[inline]
-extern "C" fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
+fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
 #[no_mangle]
 pub unsafe extern "C" fn _pdo_mysql_error(
     mut dbh: *mut pdo_dbh_t,
@@ -1691,7 +1691,7 @@ unsafe fn mysql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
     return true;
 }
 #[inline]
-unsafe extern "C" fn mysql_handle_autocommit(mut dbh: *mut pdo_dbh_t) -> ::core::ffi::c_int {
+unsafe fn mysql_handle_autocommit(mut dbh: *mut pdo_dbh_t) -> ::core::ffi::c_int {
     PDO_DBG_ENTER(
         b"mysql_handle_autocommit\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,

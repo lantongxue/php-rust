@@ -341,7 +341,7 @@ pub extern "C" fn php_cli_get_shell_callbacks() -> *mut CliShellCallbacks {
     &raw mut CLI_SHELL_CALLBACKS
 }
 
-unsafe extern "C" fn capture_write(s: *const c_char, len: usize) -> usize {
+unsafe fn capture_write(s: *const c_char, len: usize) -> usize {
     // Round 542: C's sapi_cli_ub_write / sapi_cli_single_write
     // (php_cli.c:246-290): the ub_write callback runs first
     // (readline's records php_last_char and returns -1, so the
@@ -2303,7 +2303,7 @@ pub unsafe fn request_startup() {
     // layout-identical `zend_string` / `zval` types. Must run before
     // PHP_INIT_CONFIG below (C wires it in zend_startup, before
     // php_module_startup runs php_init_config).
-    unsafe extern "C" fn get_configuration_directive_for_zend(
+    unsafe fn get_configuration_directive_for_zend(
         name: *mut z::zend_string,
     ) -> *mut z::zval {
         std::mem::transmute(ini::cfg_get_entry_ex(std::mem::transmute(name)))

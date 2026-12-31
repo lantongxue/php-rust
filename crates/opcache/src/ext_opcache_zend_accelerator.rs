@@ -764,7 +764,7 @@ use php_zend_helpers::zend_atomic_load_acquire_uintptr;
 use php_zend_helpers::zend_accel_hash_load_data;
 
 #[inline(always)]
-extern "C" fn zend_accel_hash_indirect_target(
+fn zend_accel_hash_indirect_target(
     mut data: uintptr_t,
 ) -> *mut zend_accel_hash_entry {
     debug_assert!(php_zend_type_core::flags_any_set(data, ZEND_ACCEL_HASH_INDIRECT));
@@ -774,7 +774,7 @@ extern "C" fn zend_accel_hash_indirect_target(
  * the caller uses it. Resolve each atomically loaded value,
  * including newly formed chains. */
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_accel_hash_entry_data(
+pub(crate) unsafe fn zend_accel_hash_entry_data(
     mut entry: *const zend_accel_hash_entry,
 ) -> *mut ::core::ffi::c_void {
     loop {
@@ -1086,7 +1086,7 @@ use php_zend_helpers::zend_hash_find_ptr;
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn _zend_hash_append_ex(
+unsafe fn _zend_hash_append_ex(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut zv: *mut zval,
@@ -1127,7 +1127,7 @@ unsafe extern "C" fn _zend_hash_append_ex(
 use php_zend_helpers::_zend_hash_append;
 
 #[inline(always)]
-unsafe extern "C" fn _zend_hash_append_ptr_ex(
+unsafe fn _zend_hash_append_ptr_ex(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut ptr: *mut ::core::ffi::c_void,
@@ -1176,7 +1176,7 @@ use php_zend_helpers::zend_arena_checkpoint;
 use php_zend_helpers::zend_arena_release;
 
 #[inline]
-pub(crate) extern "C" fn zend_accel_hash_is_full(accel_hash: &mut zend_accel_hash) -> bool {
+pub(crate) fn zend_accel_hash_is_full(accel_hash: &mut zend_accel_hash) -> bool {
     if (*accel_hash).num_entries == (*accel_hash).max_num_entries {
         return true;
     } else {
@@ -1379,7 +1379,7 @@ pub unsafe fn zend_accel_schedule_restart_if_necessary(
         zend_accel_schedule_restart(reason);
     }
 }
-unsafe extern "C" fn accel_include_path_on_modify(
+unsafe fn accel_include_path_on_modify(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -3470,7 +3470,7 @@ unsafe fn zend_accel_set_auto_globals(mut mask: ::core::ffi::c_int) {
     }
     accel_globals.auto_globals_mask |= mask;
 }
-unsafe extern "C" fn opcache_compile_file(
+unsafe fn opcache_compile_file(
     mut file_handle: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
     mut op_array_p: *mut *mut zend_op_array,
@@ -5039,7 +5039,7 @@ unsafe fn accelerator_remove_cb(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn zps_startup_failure(
+unsafe fn zps_startup_failure(
     mut reason: *const ::core::ffi::c_char,
     mut api_reason: *const ::core::ffi::c_char,
     mut cb: php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_extension, ::core::ffi::c_int>,
@@ -5189,7 +5189,7 @@ unsafe fn zend_accel_init_shm() -> zend_result {
     zend_shared_alloc_unlock();
     return SUCCESS;
 }
-unsafe extern "C" fn accel_globals_ctor(mut accel_globals_0: *mut zend_accel_globals) {
+unsafe fn accel_globals_ctor(mut accel_globals_0: *mut zend_accel_globals) {
     memset(
         accel_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -5497,7 +5497,7 @@ unsafe fn accel_move_code_to_huge_pages() {
 pub unsafe fn start_accel_extension() {
     zend_register_extension(&raw mut opcache_extension_entry as *mut _, NULL_0);
 }
-unsafe extern "C" fn accel_startup(mut extension: *mut zend_extension) -> ::core::ffi::c_int {
+unsafe fn accel_startup(mut extension: *mut zend_extension) -> ::core::ffi::c_int {
     accel_globals_ctor(&raw mut accel_globals);
     zend_jit_init();
     zend_accel_register_ini_entries();
@@ -6496,7 +6496,7 @@ unsafe fn preload_try_resolve_constants(mut ce: *mut zend_class_entry) -> bool {
     return ok as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(was_changed as ::core::ffi::c_int);
 }
 static mut orig_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
-unsafe extern "C" fn preload_error_cb(
+unsafe fn preload_error_cb(
     mut type_0: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     error_lineno: uint32_t,
@@ -7841,7 +7841,7 @@ unsafe fn preload_script_in_shared_memory(
         .wrapping_sub(1 as size_t)) as ::core::ffi::c_uint;
     return new_persistent_script;
 }
-unsafe extern "C" fn preload_load(mut orig_map_ptr_static_last: size_t) {
+unsafe fn preload_load(mut orig_map_ptr_static_last: size_t) {
     let mut script: *mut zend_script = &raw mut (*(*accel_shared_globals).preload_script).script;
     if zend_hash_num_elements(&(*script).function_table) != 0 {
         let mut p: *mut Bucket = (*script).function_table.c2rust_unnamed.arData;
@@ -8347,7 +8347,7 @@ unsafe fn accel_reset_arena_info(mut script: *mut zend_persistent_script) {
         _p_0 = _p_0.offset(1);
     }
 }
-unsafe extern "C" fn accel_preload(
+unsafe fn accel_preload(
     mut config: *const ::core::ffi::c_char,
     mut in_child: bool,
 ) -> zend_result {
@@ -8916,7 +8916,7 @@ unsafe fn preload_ub_write(
         stdout,
     ) as size_t;
 }
-unsafe extern "C" fn preload_flush(mut server_context: *mut ::core::ffi::c_void) {
+unsafe fn preload_flush(mut server_context: *mut ::core::ffi::c_void) {
     fflush(stdout);
 }
 fn preload_header_handler(
@@ -8931,12 +8931,12 @@ fn preload_send_headers(
 ) -> ::core::ffi::c_int {
     return SAPI_HEADER_SENT_SUCCESSFULLY;
 }
-extern "C" fn preload_send_header(
+fn preload_send_header(
     mut sapi_header: *mut sapi_header_struct,
     mut server_context: *mut ::core::ffi::c_void,
 ) {
 }
-unsafe extern "C" fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
+unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
     let mut ret: zend_result = SUCCESS;
     let mut orig_error_reporting: ::core::ffi::c_int = 0;
     let mut orig_activate: php_zend_layout::OptRustFn0<::core::ffi::c_int> =
@@ -9120,7 +9120,7 @@ unsafe fn accel_finish_startup_preload_subprocess(mut pid: *mut pid_t) -> zend_r
     }
     return SUCCESS;
 }
-unsafe extern "C" fn accel_finish_startup() -> zend_result {
+unsafe fn accel_finish_startup() -> zend_result {
     if !accel_globals.enabled || !accel_startup_ok {
         return SUCCESS;
     }
@@ -9187,7 +9187,7 @@ unsafe extern "C" fn accel_finish_startup() -> zend_result {
         }
     };
 }
-unsafe extern "C" fn accel_activate() {
+unsafe fn accel_activate() {
     if php_zend_type_core::ptr_is_present(accel_globals.preloaded_internal_run_time_cache.is_null()) {
         memset(
             accel_globals.preloaded_internal_run_time_cache,
@@ -9333,7 +9333,7 @@ pub const FAILED_REATTACHED: ::core::ffi::c_int = 2;
 pub const SUCCESSFULLY_REATTACHED: ::core::ffi::c_int = 4;
 pub const NO_SHM_BACKEND: ::core::ffi::c_int = 10;
 #[inline]
-pub(crate) unsafe extern "C" fn zend_shared_alloc_aligned(mut size: size_t) -> *mut ::core::ffi::c_void {
+pub(crate) unsafe fn zend_shared_alloc_aligned(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut p: *mut ::core::ffi::c_void = zend_shared_alloc(size.wrapping_add(64 as size_t));
     return ((p as uintptr_t).wrapping_add(63 as ::core::ffi::c_long as uintptr_t)
         & !(63 as ::core::ffi::c_long) as uintptr_t) as *mut ::core::ffi::c_void;
@@ -9341,7 +9341,7 @@ pub(crate) unsafe extern "C" fn zend_shared_alloc_aligned(mut size: size_t) -> *
 pub const PR_SET_VMA: ::core::ffi::c_int = 0x53564d41 as ::core::ffi::c_int;
 pub const PR_SET_VMA_ANON_NAME: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_mmap_set_name(
+unsafe fn zend_mmap_set_name(
     mut start: *const ::core::ffi::c_void,
     mut len: size_t,
     mut name: *const ::core::ffi::c_char,
@@ -9358,7 +9358,7 @@ pub const SAPI_HEADER_SENT_SUCCESSFULLY: ::core::ffi::c_int = 1 as ::core::ffi::
 pub const PHP_STREAM_URL_STAT_QUIET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const STREAM_LOCATE_WRAPPERS_ONLY: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn php_is_stream_path(mut filename: *const ::core::ffi::c_char) -> bool {
+unsafe fn php_is_stream_path(mut filename: *const ::core::ffi::c_char) -> bool {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     p = filename;
     while *p as ::core::ffi::c_int >= 'a' as i32 && *p as ::core::ffi::c_int <= 'z' as i32

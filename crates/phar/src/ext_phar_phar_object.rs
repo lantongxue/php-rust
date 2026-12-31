@@ -816,7 +816,7 @@ pub const PHAR_MUNG_SCRIPT_NAME: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const PHAR_MUNG_SCRIPT_FILENAME: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe extern "C" fn phar_get_fp_type(
+pub(crate) unsafe fn phar_get_fp_type(
     mut entry: *const phar_entry_info,
 ) -> phar_fp_type {
     if (*entry).is_persistent() == 0 {

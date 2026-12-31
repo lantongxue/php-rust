@@ -1827,7 +1827,7 @@ use php_zend_helpers::zend_object_alloc;
 use php_zend_helpers::php_hash_bin2hex;
 
 #[inline]
-unsafe extern "C" fn php_random_bytes_silent(
+unsafe fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
@@ -1850,7 +1850,7 @@ use php_zend_helpers::smart_str_appendl_ex;
 use php_zend_helpers::smart_str_appends;
 
 #[inline(always)]
-unsafe extern "C" fn smart_string_alloc(
+unsafe fn smart_string_alloc(
     mut str: *mut smart_string,
     mut len: size_t,
     mut persistent: bool,
@@ -1890,7 +1890,7 @@ unsafe fn redis_str_eq(
     return len == cmp_len && redis_strncmp(s, cmp, len) == 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-extern "C" fn redis_sock_is_atomic(
+fn redis_sock_is_atomic(
     redis_sock: &RedisSock,
 ) -> zend_bool {
     return (*redis_sock).mode as ::core::ffi::c_int == ATOMIC;
@@ -1906,7 +1906,7 @@ fn redis_sock_is_pipeline(
     return php_zend_type_core::flags_any_set((*redis_sock).mode as ::core::ffi::c_int, PIPELINE);
 }
 #[inline(always)]
-unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
+unsafe fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
     if ctx.dtor.is_some() {
         ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
     }
@@ -2066,7 +2066,7 @@ unsafe fn redis_send_discard(
     }
     return result;
 }
-unsafe extern "C" fn cluster_cache_dtor(mut rsrc: *mut zend_resource) {
+unsafe fn cluster_cache_dtor(mut rsrc: *mut zend_resource) {
     if php_zend_type_core::ptr_is_present((*rsrc).ptr.is_null()) {
         cluster_cache_free((*rsrc).ptr as *mut redisCachedCluster);
     }
@@ -2224,7 +2224,7 @@ pub unsafe fn redis_sock_get_connected(
     }
     return redis_sock;
 }
-unsafe extern "C" fn redis_connections_pool_dtor(mut res: *mut zend_resource) {
+unsafe fn redis_connections_pool_dtor(mut res: *mut zend_resource) {
     if php_zend_type_core::ptr_is_present((*res).ptr.is_null()) {
         let mut p: *mut ConnectionPool = (*res).ptr as *mut ConnectionPool;
         zend_llist_destroy(&raw mut (*p).list);
@@ -11610,7 +11610,7 @@ pub unsafe fn zim_Redis_zunionstore(
     );
 }
 #[inline]
-unsafe extern "C" fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
+unsafe fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
     let mut ctx: RedisCmdCtx = (*cmd).ctx;
     memset(
         &raw mut (*cmd).ctx as *mut ::core::ffi::c_void,
@@ -11620,16 +11620,16 @@ unsafe extern "C" fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
     return ctx;
 }
 #[inline]
-unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+unsafe fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
 
 #[inline(always)]
-unsafe extern "C" fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
+unsafe fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
     return (*(*c).flags).mode as ::core::ffi::c_int != MULTI;
 }
 #[inline(always)]
-unsafe extern "C" fn redis_sock_write_cmd(
+unsafe fn redis_sock_write_cmd(
     mut redis_sock: *mut RedisSock,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_int {

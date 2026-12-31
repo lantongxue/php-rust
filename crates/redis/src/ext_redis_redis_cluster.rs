@@ -1469,14 +1469,14 @@ pub const REDIS_SCAN_PREFIX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ATOMIC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
+unsafe fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
     if ctx.dtor.is_some() {
         ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
     }
 }
 
 #[inline]
-unsafe extern "C" fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
+unsafe fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
     let mut ctx: RedisCmdCtx = (*cmd).ctx;
     memset(
         &raw mut (*cmd).ctx as *mut ::core::ffi::c_void,
@@ -1486,13 +1486,13 @@ unsafe extern "C" fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
     return ctx;
 }
 #[inline]
-unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+unsafe fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
 
 pub const REDIS_CLUSTER_SLOTS: ::core::ffi::c_int = 16384 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn cluster_caching_enabled() -> zend_bool {
+unsafe fn cluster_caching_enabled() -> zend_bool {
     return zend_ini_long(
         b"redis.clusters.cache_slots\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
@@ -1501,21 +1501,21 @@ unsafe extern "C" fn cluster_caching_enabled() -> zend_bool {
     ) == 1 as zend_long;
 }
 #[inline(always)]
-extern "C" fn cluster_slot(
+fn cluster_slot(
     c: &redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut redisClusterNode {
     return (*c).master[slot as usize];
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_slot_master_sock(
+unsafe fn cluster_slot_master_sock(
     mut c: *const redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut RedisSock {
     return (*cluster_slot(&*(c), slot)).sock;
 }
 #[inline(always)]
-extern "C" fn cluster_node_is_master(
+fn cluster_node_is_master(
     c: &redisCluster,
     node: &redisClusterNode,
 ) -> zend_bool {
@@ -1523,7 +1523,7 @@ extern "C" fn cluster_node_is_master(
         || (*c).master[(*node).slot as usize] == (node as *const redisClusterNode) as *mut redisClusterNode;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
+unsafe fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
     return (*(*c).flags).mode as ::core::ffi::c_int != MULTI;
 }
 #[inline(always)]
@@ -1543,7 +1543,7 @@ unsafe fn cluster_multi_clear(mut mc: *mut clusterMultiCmd) {
     (*mc).argc = 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_send_rcmd(
+unsafe fn cluster_send_rcmd(
     mut c: *mut redisCluster,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
@@ -1555,7 +1555,7 @@ unsafe extern "C" fn cluster_send_rcmd(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_send_rcmd_ex(
+unsafe fn cluster_send_rcmd_ex(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
     mut cmd: *mut RedisCmd,

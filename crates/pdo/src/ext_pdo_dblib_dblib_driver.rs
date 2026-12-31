@@ -612,13 +612,13 @@ unsafe fn dblib_handle_closer(mut dbh: *mut pdo_dbh_t) {
         (*dbh).driver_data = NULL;
     }
 }
-unsafe extern "C" fn dblib_handle_request_shutdown(mut dbh: *mut pdo_dbh_t) {
+unsafe fn dblib_handle_request_shutdown(mut dbh: *mut pdo_dbh_t) {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     if php_zend_type_core::ptr_is_present(H.is_null()) && (*dbh).refcount <= 2 as uint32_t {
         pdo_dblib_err_dtor(&raw mut (*H).err);
     }
 }
-unsafe extern "C" fn dblib_handle_preparer(
+unsafe fn dblib_handle_preparer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *mut zend_string,
     mut stmt: *mut pdo_stmt_t,
@@ -640,7 +640,7 @@ unsafe extern "C" fn dblib_handle_preparer(
     (*S).err.sqlstate = &raw mut (*stmt).error_code as *mut ::core::ffi::c_char;
     return true_0 != 0;
 }
-unsafe extern "C" fn dblib_handle_doer(
+unsafe fn dblib_handle_doer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,
 ) -> zend_long {
@@ -668,7 +668,7 @@ unsafe extern "C" fn dblib_handle_doer(
     dbcanquery((*H).link);
     return dbcount((*H).link) as zend_long;
 }
-unsafe extern "C" fn dblib_handle_quoter(
+unsafe fn dblib_handle_quoter(
     mut dbh: *mut pdo_dbh_t,
     mut unquoted: *const zend_string,
     mut paramtype: pdo_param_type,
@@ -773,13 +773,13 @@ unsafe fn pdo_dblib_transaction_cmd(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn dblib_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+unsafe fn dblib_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     return pdo_dblib_transaction_cmd(
         b"BEGIN TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
     );
 }
-unsafe extern "C" fn dblib_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+unsafe fn dblib_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
     return pdo_dblib_transaction_cmd(
         b"COMMIT TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
@@ -1060,7 +1060,7 @@ unsafe fn dblib_get_tds_version(
         }
     };
 }
-unsafe extern "C" fn dblib_get_attribute(
+unsafe fn dblib_get_attribute(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut return_value: *mut zval,

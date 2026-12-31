@@ -636,7 +636,7 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
 use php_zend_helpers::zend_add_class_constant_attribute;
 
 #[inline]
-unsafe extern "C" fn pdo_declare_deprecated_class_constant_long(
+unsafe fn pdo_declare_deprecated_class_constant_long(
     mut ce: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,
     mut value: zend_long,
@@ -713,7 +713,7 @@ unsafe extern "C" fn pdo_declare_deprecated_class_constant_long(
 }
 pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-pub(crate) unsafe extern "C" fn php_pdo_dbh_fetch_inner(
+pub(crate) unsafe fn php_pdo_dbh_fetch_inner(
     mut obj: *mut zend_object,
 ) -> *mut pdo_dbh_t {
     return (*((obj as *mut ::core::ffi::c_char)

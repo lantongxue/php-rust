@@ -883,7 +883,7 @@ pub const OPENSSL_DEFAULT_STREAM_VERIFY_DEPTH: ::core::ffi::c_int = 9
     as ::core::ffi::c_int;
 pub const OPENSSL_DEFAULT_STREAM_CIPHERS: [::core::ffi::c_char; 595] = { const __S: &[u8; 595] = b"ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-DSS-AES128-GCM-SHA256:kEDH+AESGCM:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES128-SHA:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA:ECDHE-ECDSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA:DHE-DSS-AES128-SHA256:DHE-RSA-AES256-SHA256:DHE-DSS-AES256-SHA:DHE-RSA-AES256-SHA:AES128-GCM-SHA256:AES256-GCM-SHA384:AES128:AES256:HIGH:!SSLv2:!aNULL:!eNULL:!EXPORT:!DES:!MD5:!RC4:!ADH\0"; let mut __a = [0 as ::core::ffi::c_char; 595]; let mut __i = 0usize; while __i < 595 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe extern "C" fn php_openssl_check_path_str_ex(
+unsafe fn php_openssl_check_path_str_ex(
     mut file_path: *mut zend_string,
     mut real_path: *mut ::core::ffi::c_char,
     mut arg_num: uint32_t,
@@ -902,7 +902,7 @@ unsafe extern "C" fn php_openssl_check_path_str_ex(
     );
 }
 #[inline]
-extern "C" fn php_openssl_certificate_from_obj(
+fn php_openssl_certificate_from_obj(
     obj: &mut zend_object,
 ) -> *mut php_openssl_certificate_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
@@ -951,7 +951,7 @@ pub const ERR_SYSTEM_FLAG: ::core::ffi::c_uint = (INT_MAX as ::core::ffi::c_uint
 pub const ERR_SYSTEM_MASK: ::core::ffi::c_uint = INT_MAX as ::core::ffi::c_uint;
 pub const ERR_REASON_MASK: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 #[inline]
-extern "C" fn ERR_GET_REASON(
+fn ERR_GET_REASON(
     mut errcode: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
     return crate::openssl_core::err_get_reason(errcode, ERR_SYSTEM_FLAG as ::core::ffi::c_ulong, ERR_SYSTEM_MASK as ::core::ffi::c_ulong);

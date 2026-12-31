@@ -980,7 +980,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_reset_pub(
     (*(*pfc).data).compressed_envelope_packet_no = 0 as zend_uchar;
     (*(*pfc).data).packet_no = (*(*pfc).data).compressed_envelope_packet_no;
 }
-unsafe extern "C" fn write_compressed_packet(
+unsafe fn write_compressed_packet(
     mut pfc: *const MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
     mut conn_stats: *mut MYSQLND_STATS,

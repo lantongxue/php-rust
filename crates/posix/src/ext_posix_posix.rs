@@ -746,7 +746,7 @@ use php_zend_helpers::zval_get_long;
 pub const PHP_POSIX_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const RLIM_INFINITY: __rlim_t = -(1 as ::core::ffi::c_int) as __rlim_t;
 #[inline]
-extern "C" fn gnu_dev_makedev(
+fn gnu_dev_makedev(
     mut __major: ::core::ffi::c_uint,
     mut __minor: ::core::ffi::c_uint,
 ) -> __dev_t {

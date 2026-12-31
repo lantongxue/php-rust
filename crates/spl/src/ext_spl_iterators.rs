@@ -3007,7 +3007,7 @@ unsafe fn spl_dual_it_get_method(
     return function_handler;
 }
 #[inline]
-extern "C" fn spl_cit_check_flags(mut flags: zend_long) -> zend_result {
+fn spl_cit_check_flags(mut flags: zend_long) -> zend_result {
     return (if crate::spl_core::cit_flags_valid(flags) {
         SUCCESS as ::core::ffi::c_int
     } else {

@@ -946,7 +946,7 @@ use php_zend_helpers::php_random_bytes_throw;
 use php_zend_helpers::php_random_bytes_silent;
 
 #[inline]
-extern "C" fn php_random_uint128_constant(
+fn php_random_uint128_constant(
     mut hi: uint64_t,
     mut lo: uint64_t,
 ) -> php_random_uint128_t {

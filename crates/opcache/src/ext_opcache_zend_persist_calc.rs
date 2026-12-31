@@ -390,7 +390,7 @@ use php_zend_helpers::zend_ast_is_list;
 use php_zend_helpers::zend_ast_get_list;
 
 #[inline(always)]
-extern "C" fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
+fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
     return ast as *mut zend_ast_op_array;
 }
 use php_zend_helpers::zend_ast_get_num_children;

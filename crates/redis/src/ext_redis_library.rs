@@ -600,7 +600,7 @@ use php_zend_helpers::atol;
 use php_zend_helpers::atoll;
 
 #[inline]
-unsafe extern "C" fn atof(
+unsafe fn atof(
     mut __nptr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
     return strtod(__nptr, NULL as *mut *mut ::core::ffi::c_char);
@@ -754,7 +754,7 @@ pub const PHP_STREAM_CAST_INTERNAL: ::core::ffi::c_int = 0x20000000
 use php_zend_helpers::php_hash_bin2hex;
 
 #[inline(always)]
-unsafe extern "C" fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> size_t {
+unsafe fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> size_t {
     if len1 > ZSTR_MAX_LEN || len2 > ZSTR_MAX_LEN.wrapping_sub(len1) {
         zend_error_noreturn(
             E_ERROR,
@@ -765,7 +765,7 @@ unsafe extern "C" fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> 
     return len1.wrapping_add(len2);
 }
 #[inline(always)]
-unsafe extern "C" fn redis_string_concat2(
+unsafe fn redis_string_concat2(
     mut str1: *const ::core::ffi::c_char,
     mut len1: size_t,
     mut str2: *const ::core::ffi::c_char,
@@ -775,7 +775,7 @@ unsafe extern "C" fn redis_string_concat2(
     return zend_string_concat2(str1, len1, str2, len2) as *mut zend_string;
 }
 #[inline(always)]
-unsafe extern "C" fn redis_hash_fetch_ops(
+unsafe fn redis_hash_fetch_ops(
     mut zstr: *mut zend_string,
 ) -> *const php_hash_ops {
     return php_hash_fetch_ops(zstr);
@@ -831,13 +831,13 @@ pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::redis_strncmp;
 
 #[inline(always)]
-extern "C" fn redis_sock_is_atomic(
+fn redis_sock_is_atomic(
     redis_sock: &RedisSock,
 ) -> zend_bool {
     return (*redis_sock).mode as ::core::ffi::c_int == ATOMIC;
 }
 #[inline(always)]
-unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
+unsafe fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
     if ctx.dtor.is_some() {
         ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
     }
@@ -12460,7 +12460,7 @@ pub const ZSTD_CONTENTSIZE_ERROR: ::core::ffi::c_ulonglong = (0
     .wrapping_sub(2 as ::core::ffi::c_ulonglong);
 pub const LZ4HC_CLEVEL_MAX: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn redis_zval_long_long(
+unsafe fn redis_zval_long_long(
     mut zv: *mut zval,
     mut value: ::core::ffi::c_longlong,
 ) {
@@ -12478,7 +12478,7 @@ unsafe fn redis_sock_read_failed(
 }
 pub const REDIS_REPLY_MAX_DEPTH: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn redis_array_init_reply(
+unsafe fn redis_array_init_reply(
     mut z: *mut zval,
     mut count: ::core::ffi::c_longlong,
 ) {
@@ -12543,7 +12543,7 @@ unsafe fn redis_sock_get_line(
     return res;
 }
 #[inline]
-unsafe extern "C" fn redis_sock_getc(
+unsafe fn redis_sock_getc(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
     let res: ::core::ffi::c_int = _php_stream_getc((*redis_sock).stream)
@@ -12567,7 +12567,7 @@ unsafe fn redis_sock_read_raw(
     return nread;
 }
 #[inline]
-unsafe extern "C" fn redis_sock_write_raw(
+unsafe fn redis_sock_write_raw(
     mut redis_sock: *mut RedisSock,
     mut buf: *const ::core::ffi::c_char,
     mut buf_size: size_t,
@@ -12580,7 +12580,7 @@ unsafe extern "C" fn redis_sock_write_raw(
     return nwritten;
 }
 #[inline]
-unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+unsafe fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
 

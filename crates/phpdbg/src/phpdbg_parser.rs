@@ -1340,7 +1340,7 @@ unsafe fn yysyntax_error(
     }
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn yydestruct(
+fn yydestruct(
     mut yymsg: *const ::core::ffi::c_char,
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut PHPDBG_STYPE,

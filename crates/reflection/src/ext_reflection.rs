@@ -1019,7 +1019,7 @@ unsafe fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut Hash
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_class_default_properties_table(
+unsafe fn zend_class_default_properties_table(
     mut ce: *mut zend_class_entry,
 ) -> *mut zval {
     if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_PROPERTIES as uint32_t)
@@ -9599,7 +9599,7 @@ unsafe fn zend_copy_to_variable(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn zend_assign_to_variable(
+unsafe fn zend_assign_to_variable(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
     mut value_type: uint8_t,

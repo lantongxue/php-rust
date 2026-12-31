@@ -414,7 +414,7 @@ pub const TAR_DIR: ::core::ffi::c_int = '5' as i32;
 use php_zend_helpers::phar_path_is_magic_phar_ex;
 
 #[inline]
-pub(crate) unsafe extern "C" fn phar_is_magic_phar(mut path: *const zend_string) -> bool {
+pub(crate) unsafe fn phar_is_magic_phar(mut path: *const zend_string) -> bool {
     return phar_path_is_magic_phar_ex(
         &raw const (*path).val as *const ::core::ffi::c_char,
         (*path).len,

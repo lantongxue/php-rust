@@ -942,13 +942,13 @@ pub const UNIQUE_KEY_FLAG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const MULTIPLE_KEY_FLAG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const BLOB_FLAG: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
+fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
 #[inline]
 fn PDO_DBG_ERR(mut msg: *mut ::core::ffi::c_char) {}
 #[inline]
 unsafe extern "C" fn PDO_DBG_INF_FMT(mut format: *mut ::core::ffi::c_char, mut args: ...) {}
 #[inline]
-extern "C" fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
+fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
 unsafe fn pdo_mysql_free_result(mut S: *mut pdo_mysql_stmt) {
     if php_zend_type_core::ptr_is_present((*S).result.is_null()) {
         if php_zend_type_core::ptr_is_present((*S).current_row.is_null()) {
@@ -1033,7 +1033,7 @@ unsafe fn pdo_mysql_stmt_set_row_count(mut stmt: *mut pdo_stmt_t) {
         (*stmt).row_count = row_count;
     }
 }
-unsafe extern "C" fn pdo_mysql_fill_stmt_from_result(
+unsafe fn pdo_mysql_fill_stmt_from_result(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
@@ -1142,7 +1142,7 @@ unsafe fn pdo_mysql_stmt_after_execute_prepared(mut stmt: *mut pdo_stmt_t) -> bo
     pdo_mysql_stmt_set_row_count(stmt);
     return true_0 != 0;
 }
-unsafe extern "C" fn pdo_mysql_stmt_execute_prepared_mysqlnd(
+unsafe fn pdo_mysql_stmt_execute_prepared_mysqlnd(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;

@@ -1257,7 +1257,7 @@ pub unsafe fn mysqlnd_error_info_free_contents(info: *mut MYSQLND_ERROR_INFO) {
     DBG_ENTER(b"mysqlnd_error_info_free_contents\0" as *const u8 as *const ::core::ffi::c_char);
     (*(*info).m).reset.expect("non-null function pointer")(info);
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_connection_state_get_pub(
+unsafe fn mysqlnd_mysqlnd_connection_state_get_pub(
     state_struct: *const st_mysqlnd_connection_state,
 ) -> mysqlnd_connection_state {
     DBG_ENTER(b"mysqlnd_connection_state::get\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1267,7 +1267,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_connection_state_get_pub(
     );
     return (*state_struct).state;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_connection_state_set_pub(
+unsafe fn mysqlnd_mysqlnd_connection_state_set_pub(
     state_struct: *mut st_mysqlnd_connection_state,
     state: mysqlnd_connection_state,
 ) {
@@ -3699,7 +3699,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_tx_cor_options_to_string_pub(
     }
     smart_str_0(str);
 }
-unsafe extern "C" fn mysqlnd_escape_string_for_tx_name_in_comment(
+unsafe fn mysqlnd_escape_string_for_tx_name_in_comment(
     name: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4509,7 +4509,7 @@ pub unsafe fn mysqlnd_stream_array_check_for_readiness(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_stream_array_to_fd_set(
+unsafe fn mysqlnd_stream_array_to_fd_set(
     mut conn_array: *mut *mut MYSQLND,
     mut fds: *mut fd_set,
     mut max_fd: *mut php_socket_t,
@@ -4557,7 +4557,7 @@ unsafe extern "C" fn mysqlnd_stream_array_to_fd_set(
         0 as ::core::ffi::c_int
     }) as ::core::ffi::c_uint;
 }
-unsafe extern "C" fn mysqlnd_stream_array_from_fd_set(
+unsafe fn mysqlnd_stream_array_from_fd_set(
     mut conn_array: *mut *mut MYSQLND,
     mut fds: *mut fd_set,
 ) -> ::core::ffi::c_uint {

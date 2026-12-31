@@ -689,7 +689,7 @@ use php_zend_helpers::zend_call_method_with_0_params;
 use php_zend_helpers::zend_call_method_with_1_params;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_call_method_with_2_params(
+pub(crate) unsafe fn zend_call_method_with_2_params(
     mut object: *mut zend_object,
     mut obj_ce: *mut zend_class_entry,
     mut fn_proxy: *mut *mut zend_function,

@@ -708,7 +708,7 @@ fn mysqlnd_mbcharlen_null(c: ::core::ffi::c_uint) -> ::core::ffi::c_uint {
     unreachable!();
 }
 #[inline(always)]
-extern "C" fn check_null(
+fn check_null(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {

@@ -977,7 +977,7 @@ pub const BITOP_MAX_OFFSET: ::core::ffi::c_uint = 4294967295 as ::core::ffi::c_u
 use php_zend_helpers::redis_strncmp;
 
 #[inline(always)]
-unsafe extern "C" fn redis_strncasecmp(
+unsafe fn redis_strncasecmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
     mut n: size_t,
@@ -994,7 +994,7 @@ unsafe fn redis_str_ieq(
     return len == cmp_len && redis_strncasecmp(s, cmp, len) == 0 as ::core::ffi::c_int;
 }
 #[inline]
-unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+unsafe fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
 

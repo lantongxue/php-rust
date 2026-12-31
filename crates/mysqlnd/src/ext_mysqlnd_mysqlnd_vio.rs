@@ -1088,7 +1088,7 @@ use php_zend_helpers::DBG_ERR_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-unsafe extern "C" fn mysqlnd_set_sock_no_delay(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+unsafe fn mysqlnd_set_sock_no_delay(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     let mut socketd: ::core::ffi::c_int =
         (*((*stream).abstract_0 as *mut php_netstream_data_t)).socket as ::core::ffi::c_int;
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
@@ -1106,7 +1106,7 @@ unsafe extern "C" fn mysqlnd_set_sock_no_delay(mut stream: *mut php_stream) -> :
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_set_sock_keepalive(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+unsafe fn mysqlnd_set_sock_keepalive(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     let mut socketd: ::core::ffi::c_int =
         (*((*stream).abstract_0 as *mut php_netstream_data_t)).socket as ::core::ffi::c_int;
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;

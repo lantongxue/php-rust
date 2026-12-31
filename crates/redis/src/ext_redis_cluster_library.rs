@@ -638,7 +638,7 @@ pub const RAND_MAX: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 use php_zend_helpers::atoi;
 
 #[inline]
-pub(crate) unsafe extern "C" fn atof(
+pub(crate) unsafe fn atof(
     mut __nptr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
     return strtod(__nptr, NULL as *mut *mut ::core::ffi::c_char);
@@ -779,12 +779,12 @@ use php_zend_helpers::redis_strncmp;
 
 pub const RESP_MULTI_CMD: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"*1\r\n$5\r\nMULTI\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-pub(crate) unsafe extern "C" fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+pub(crate) unsafe fn redis_cmd_free(mut cmd: *mut RedisCmd) {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
 }
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn redis_zval_long_long(
+pub(crate) unsafe fn redis_zval_long_long(
     mut zv: *mut zval,
     mut value: ::core::ffi::c_longlong,
 ) {
@@ -794,7 +794,7 @@ pub(crate) unsafe extern "C" fn redis_zval_long_long(
 }
 pub const REDIS_REPLY_MAX_DEPTH: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe extern "C" fn redis_array_init_reply(
+pub(crate) unsafe fn redis_array_init_reply(
     mut z: *mut zval,
     mut count: ::core::ffi::c_longlong,
 ) {
@@ -841,7 +841,7 @@ pub(crate) unsafe extern "C" fn redis_array_init_reply(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn redis_sock_getc(
+pub(crate) unsafe fn redis_sock_getc(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
     let res: ::core::ffi::c_int = _php_stream_getc((*redis_sock).stream)
@@ -852,7 +852,7 @@ pub(crate) unsafe extern "C" fn redis_sock_getc(
     return res;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn redis_sock_write_raw(
+pub(crate) unsafe fn redis_sock_write_raw(
     mut redis_sock: *mut RedisSock,
     mut buf: *const ::core::ffi::c_char,
     mut buf_size: size_t,
@@ -936,14 +936,14 @@ unsafe fn cluster_clear_reply(mut c: *mut redisCluster) {
     (*c).reply_len = 0 as ::core::ffi::c_longlong;
 }
 #[inline(always)]
-pub(crate) extern "C" fn cluster_slot(
+pub(crate) fn cluster_slot(
     c: &redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut redisClusterNode {
     return (*c).master[slot as usize];
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn cluster_slot_master_sock(
+pub(crate) unsafe fn cluster_slot_master_sock(
     mut c: *const redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut RedisSock {
@@ -957,7 +957,7 @@ unsafe fn cluster_slot_slaves(
     return (*cluster_slot(&*(c), slot)).slaves;
 }
 #[inline(always)]
-pub(crate) extern "C" fn cluster_node_is_master(
+pub(crate) fn cluster_node_is_master(
     c: &redisCluster,
     node: &redisClusterNode,
 ) -> zend_bool {
@@ -965,7 +965,7 @@ pub(crate) extern "C" fn cluster_node_is_master(
         || (*c).master[(*node).slot as usize] == (node as *const redisClusterNode) as *mut redisClusterNode;
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
+pub(crate) unsafe fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
     return (*(*c).flags).mode as ::core::ffi::c_int != MULTI;
 }
 pub static mut le_cluster_slot_cache: ::core::ffi::c_int = 0;

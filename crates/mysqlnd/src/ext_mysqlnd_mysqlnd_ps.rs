@@ -1466,7 +1466,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_next_result_pub(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_stmt_skip_metadata(mut s: *mut MYSQLND_STMT) -> enum_func_status {
+unsafe fn mysqlnd_stmt_skip_metadata(mut s: *mut MYSQLND_STMT) -> enum_func_status {
     let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
@@ -1554,7 +1554,7 @@ unsafe extern "C" fn mysqlnd_stmt_skip_metadata(mut s: *mut MYSQLND_STMT) -> enu
     mysqlnd_mempool_destroy(pool);
     return ret;
 }
-unsafe extern "C" fn mysqlnd_stmt_read_prepare_response(
+unsafe fn mysqlnd_stmt_read_prepare_response(
     mut s: *mut MYSQLND_STMT,
 ) -> enum_func_status {
     let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
@@ -1668,7 +1668,7 @@ unsafe extern "C" fn mysqlnd_stmt_read_prepare_response(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_stmt_prepare_read_eof(mut s: *mut MYSQLND_STMT) -> enum_func_status {
+unsafe fn mysqlnd_stmt_prepare_read_eof(mut s: *mut MYSQLND_STMT) -> enum_func_status {
     let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
@@ -2563,7 +2563,7 @@ pub unsafe fn mysqlnd_fetch_stmt_row_cursor(
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_stmt_fetch_pub(
+unsafe fn mysqlnd_mysqlnd_stmt_fetch_pub(
     s: *mut MYSQLND_STMT,
     fetched_anything: *mut bool,
 ) -> enum_func_status {
@@ -2785,7 +2785,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_reset_pub(s: *mut MYSQLND_STMT) -> enum_func_stat
     );
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_stmt_flush_pub(s: *mut MYSQLND_STMT) -> enum_func_status {
+unsafe fn mysqlnd_mysqlnd_stmt_flush_pub(s: *mut MYSQLND_STMT) -> enum_func_status {
     let mut ret: enum_func_status = PASS;
     let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
@@ -3912,7 +3912,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_free_result_pub(
     }
     return PASS;
 }
-unsafe extern "C" fn mysqlnd_stmt_separate_result_bind(s: *mut MYSQLND_STMT) {
+unsafe fn mysqlnd_stmt_separate_result_bind(s: *mut MYSQLND_STMT) {
     let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {

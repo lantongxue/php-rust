@@ -292,7 +292,7 @@ unsafe fn find_preferred_mmap_base(
     fclose(f);
     return last_candidate as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn create_segments(
+unsafe fn create_segments(
     mut requested_size: size_t,
     mut shared_segments_p: *mut *mut *mut zend_shared_segment,
     mut shared_segments_count: *mut ::core::ffi::c_int,
@@ -470,13 +470,13 @@ unsafe extern "C" fn create_segments(
     (*shared_segment).size = requested_size;
     return ALLOC_SUCCESS;
 }
-unsafe extern "C" fn detach_segment(
+unsafe fn detach_segment(
     mut shared_segment: *mut zend_shared_segment,
 ) -> ::core::ffi::c_int {
     munmap((*shared_segment).p, (*shared_segment).size);
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn segment_type_size() -> size_t {
+fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment>() as size_t;
 }
 pub static zend_alloc_mmap_handlers: php_zend_helpers::SyncStatic<zend_shared_memory_handlers> = php_zend_helpers::SyncStatic({

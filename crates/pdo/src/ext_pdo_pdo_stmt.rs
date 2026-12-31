@@ -851,12 +851,12 @@ pub const PDO_FIRST_INVALID_FLAG: ::core::ffi::c_uint =
 pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
     { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-extern "C" fn php_pdo_dbh_fetch_object(obj: &mut zend_object) -> *mut pdo_dbh_object_t {
+fn php_pdo_dbh_fetch_object(obj: &mut zend_object) -> *mut pdo_dbh_object_t {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_dbh_object_t;
 }
 #[inline]
-extern "C" fn php_pdo_stmt_fetch_object(obj: &mut zend_object) -> *mut pdo_stmt_t {
+fn php_pdo_stmt_fetch_object(obj: &mut zend_object) -> *mut pdo_stmt_t {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(160 as ::core::ffi::c_ulong as isize))
         as *mut pdo_stmt_t;
 }

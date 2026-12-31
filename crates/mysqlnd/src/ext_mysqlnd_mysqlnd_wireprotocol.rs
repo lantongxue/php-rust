@@ -1455,7 +1455,7 @@ pub fn php_mysqlnd_net_store_length_size(mut length: uint64_t) -> size_t {
     }
     return 9 as size_t;
 }
-unsafe extern "C" fn php_mysqlnd_read_error_from_line(
+unsafe fn php_mysqlnd_read_error_from_line(
     buf: *const zend_uchar,
     buf_len: size_t,
     mut error: *mut ::core::ffi::c_char,
@@ -1525,7 +1525,7 @@ unsafe extern "C" fn php_mysqlnd_read_error_from_line(
     *error.offset(error_msg_len as isize) = '\0' as i32 as ::core::ffi::c_char;
     return FAIL;
 }
-unsafe extern "C" fn mysqlnd_read_header(
+unsafe fn mysqlnd_read_header(
     mut pfc: *mut MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
     mut header: *mut MYSQLND_PACKET_HEADER,
@@ -1654,7 +1654,7 @@ unsafe extern "C" fn mysqlnd_read_header(
     );
     return FAIL;
 }
-unsafe extern "C" fn mysqlnd_read_packet_header_and_body(
+unsafe fn mysqlnd_read_packet_header_and_body(
     mut packet_header: *mut MYSQLND_PACKET_HEADER,
     mut pfc: *mut MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
@@ -4338,7 +4338,7 @@ unsafe fn set_packet_error(
         ::core::mem::size_of::<[::core::ffi::c_char; 513]>() as size_t,
     );
 }
-unsafe extern "C" fn php_mysqlnd_read_row_ex(
+unsafe fn php_mysqlnd_read_row_ex(
     mut pfc: *mut MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
     mut stats: *mut MYSQLND_STATS,

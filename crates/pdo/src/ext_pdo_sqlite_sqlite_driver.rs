@@ -706,7 +706,7 @@ pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
 use php_zend_helpers::pdo_attr_lval;
 
 #[inline]
-unsafe extern "C" fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+unsafe fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
     return (*((obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_dbh_object_t))
         .inner;

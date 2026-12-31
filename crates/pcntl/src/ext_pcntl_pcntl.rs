@@ -5289,7 +5289,7 @@ unsafe extern "C" fn pcntl_signal_handler(
         zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
     }
 }
-unsafe extern "C" fn pcntl_signal_dispatch() {
+unsafe fn pcntl_signal_dispatch() {
     let mut params: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

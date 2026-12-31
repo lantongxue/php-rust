@@ -437,7 +437,7 @@ use php_zend_helpers::zend_hash_update_ptr;
 use php_zend_helpers::zend_hash_str_update_ptr;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_hash_index_add_ptr(
+pub(crate) unsafe fn zend_hash_index_add_ptr(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,
@@ -462,7 +462,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
+pub(crate) unsafe fn zend_hash_get_current_data_ptr_ex(
     mut ht: *const HashTable,
     mut pos: *const HashPosition,
 ) -> *mut ::core::ffi::c_void {
