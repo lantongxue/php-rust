@@ -241,6 +241,9 @@ pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use crate::zend_execute_API::get_active_class_name;
+use crate::zend_execute_API::get_active_function_name;
+use crate::zend::zend_type_error;
 use crate::zend_alloc::_efree_1024;
 use crate::zend_alloc::_efree_112;
 use crate::zend_alloc::_efree_128;
@@ -277,10 +280,10 @@ use crate::zend_hash::_zend_hash_init;
 use crate::zend_hash::zend_hash_apply_with_argument;
 use crate::zend_hash::zend_hash_graceful_reverse_destroy;
 use crate::zend_hash::zend_hash_index_del;
-use php_zend_helpers::core_api3::{get_active_class_name};
-use php_zend_helpers::core_api2::{get_active_function_name};
+
+
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{zend_error_noreturn, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_update, zend_type_error};
+use php_zend_helpers::core_api::{zend_error_noreturn, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_update};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{__sigsetjmp, free, malloc, strcmp};
 use php_zend_helpers::alloc::_efree;

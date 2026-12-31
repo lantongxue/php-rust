@@ -6,6 +6,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_execute::zend_set_user_opcode_handler;
+use php_zend_core::zend_API::zend_zval_type_name;
 use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateString;
@@ -30,10 +33,10 @@ use php_zend_core::zend_observer::zend_observer_remove_begin_handler;
 use php_zend_core::zend_observer::zend_observer_remove_end_handler;
 use php_zend_core::zend_vm_opcodes::zend_get_opcode_id;
 use php_zend_core::zend_vm_opcodes::zend_get_opcode_name;
-use php_zend_helpers::core_api3::{zend_set_user_opcode_handler};
+
 
 use php_c2rust_standard::ext_standard_var::php_var_export_ex;
-use php_zend_helpers::core_api::{zend_error, zend_hash_destroy, zend_zval_type_name, zval_ptr_dtor};
+use php_zend_helpers::core_api::{zend_hash_destroy, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{free, malloc, strchr};
 use php_c2rust_main::main_printf::php_printf;

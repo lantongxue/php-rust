@@ -1,5 +1,6 @@
+use crate::zend::zend_error;
 use php_zend_helpers::sys::{__errno_location, getpid, kill, memcpy, memset, sigemptyset};
-use php_zend_helpers::core_api::{zend_error, zend_error_noreturn};
+use php_zend_helpers::core_api::{zend_error_noreturn};
 extern "C" {
     fn sigfillset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigaddset(__set: *mut sigset_t, __signo: ::core::ffi::c_int) -> ::core::ffi::c_int;

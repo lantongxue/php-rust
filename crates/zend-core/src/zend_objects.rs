@@ -1,6 +1,11 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_error;
+use crate::zend_execute_API::zend_get_executed_scope;
+use crate::zend_execute::zend_ref_add_type_source;
+use crate::zend_execute::zend_ref_del_type_source;
+use crate::zend::zend_throw_error;
 use crate::zend_exceptions::zend_exception_set_previous;
 use crate::zend_operators::zend_long_to_str;
 use crate::zend_lazy_objects::zend_lazy_object_clone;
@@ -10,9 +15,9 @@ use crate::zend_alloc::_efree_large;
 use crate::zend_hash::_zend_new_array_0;
 use crate::zend_hash::zend_hash_extend;
 use php_zend_helpers::core_api3::{_femalloc, zend_get_property_info_for_slot_slow, zend_visibility_string};
-use php_zend_helpers::core_api2::{zend_get_executed_scope};
+
 extern "C" { }
-use php_zend_helpers::core_api::{_zend_new_array, zend_error, zend_error_noreturn, zend_hash_index_add_new, zend_throw_error};
+use php_zend_helpers::core_api::{_zend_new_array, zend_error_noreturn, zend_hash_index_add_new};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use crate::zend_alloc::_efree;
 use crate::zend_alloc::_efree_1024;
@@ -45,8 +50,8 @@ use crate::zend_alloc::_efree_80;
 use crate::zend_alloc::_efree_896;
 use crate::zend_alloc::_efree_8;
 use crate::zend_alloc::_efree_96;
-extern "C" { fn zend_ref_add_type_source(source_list: *mut zend_property_info_source_list, prop: *mut zend_property_info); }
-extern "C" { fn zend_ref_del_type_source(source_list: *mut zend_property_info_source_list, prop: *const zend_property_info); }
+extern "C" { }
+extern "C" { }
 use crate::zend_hash::zend_array_destroy;
 use crate::zend_hash::zend_hash_destroy;
 use crate::zend_hash::zend_hash_real_init_mixed;

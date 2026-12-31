@@ -1,9 +1,11 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::decl8::{compile_file};
+
+use crate::zend_language_scanner::compile_file;
+use crate::zend_execute::zend_get_user_opcode_handler;
 use php_zend_helpers::decl5::{PHP_MD5Final, PHP_MD5InitArgs, PHP_MD5Update};
-use php_zend_helpers::core_api3::{zend_get_user_opcode_handler};
+
 use crate::zend_ast::zend_ast_process;
 use php_zend_helpers::sys::{strlen, strstr};
 use crate::zend_execute::execute_ex;
