@@ -6594,3 +6594,61 @@ standard offset 2880。php-test
   3080 起。可并行分片：锚点按 crate、
   dl 登记表；应用验证推送单线。
   php-test 不刷新。
+- 第 177 轮（2026-12-31）：锚点过滤
+  extern 转 use 新杠杆（签名文本一致
+  且签名型在声明/定义文件均非本地
+  struct 锚点、别名不指向本地 struct；
+  此前整文件 wave 恢复净≈0 的主因是
+  _zend_ffi_dcl 类同名 distinct 型）。
+  b1 同 crate 候选 165 逐波恢复净
+  90 处/15 文件 + 剥 no_mangle 19
+  `b7be0eeb6` offset3120 双边同
+  36 过/4 跳（冒烟 bool 一行 oracle
+  缺 PECL 在场差异）；服务重启丢锁
+  一次，树完好重取 HELD 只续 b1。
+  b2 跨 crate（依赖环检查）候选 77
+  净 44 处/14 文件 + 剥 26
+  `44849abd7` offset3160 双边同
+  39 过/1 跳。b3 zend-helpers
+  canonical 声明（alloc/core_api/decl
+  族）改直引定义 132 名/358 文件，
+  修剪无用声明 522 处（首验修剪误伤
+  sys 声明 210 处致构建失败，恢复后
+  只修剪 alloc 起区，如实保留）+
+  剥 16 `f136ee73d` offset3200
+  双边同 39 过/1 跳。b4
+  lexbor-helpers decl 改直引定义
+  净 205 处/88 文件，修剪无用声明
+  591 处 + 剥 1 `de0d9949e`
+  offset3240 双边同 38 过/2 跳。
+  b5 二遍同/跨 crate 转换候选
+  108 逐波恢复净 0 登记（wave 恢复
+  文件为锚点型不匹配，勿盲目重跑）。
+  docs offset3280 双边同 38 过/2 跳
+  （重启丢锁一次，重取 HELD 续跑）。
+  各批 Rust 独有失败 0，php -m 79
+  行差仅 oracle 缺 PECL，
+  zend-type-core 测试 239。度量拆分
+  （git grep 口径）：unsafe 本身
+  27,403 持平（声明转换/剥导出不消
+  unsafe 定义，不冒充消除），
+  extern "C" 5,216→5,158，
+  no_mangle 3,237→3,180，
+  *mut 250,432→248,681（声明文本
+  删除），static mut 3,265、
+  transmute 3,386、transmute_const
+  2,404、export_name 83 持平，
+  forbid 15+64、crate 98。VPS 剩
+  8.9G/target 5.5G。尚未真正纯
+  Rust。登记：helpers 声明大头余
+  锚点型不匹配与 helpers 内部引用；
+  dl get_module 导出仅 dl_test/
+  skeleton cdylib，dl 217 登记不变
+  （静态 199/不做 6/评估 12）；
+  mysqlnd/html_tree 名义别名环仍
+  阻断整簇。下一轮：锚点整簇名义化
+  （mysqlnd/lexbor）、dom-helpers
+  声明直引、dl 集成；standard
+  offset 3320 起。可并行分片：锚点
+  按 crate、dl 登记表；应用验证
+  推送单线。php-test 不刷新。
