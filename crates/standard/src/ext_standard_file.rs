@@ -813,31 +813,7 @@ use php_zend_helpers::zval_get_tmp_string;
 use php_zend_helpers::zend_tmp_string_release;
 
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
-#[no_mangle]
-pub static mut file_globals: php_file_globals = php_file_globals {
-    pclose_ret: 0,
-    def_chunk_size: 0,
-    auto_detect_line_endings: false,
-    default_socket_timeout: 0,
-    user_agent: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
-    from_address: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
-    user_stream_current_filename: ::core::ptr::null::<::core::ffi::c_char>(),
-    default_context: ::core::ptr::null::<php_stream_context>() as *mut php_stream_context,
-    stream_wrappers: ::core::ptr::null::<HashTable>() as *mut HashTable,
-    stream_filters: ::core::ptr::null::<HashTable>() as *mut HashTable,
-    wrapper_errors: ::core::ptr::null::<HashTable>() as *mut HashTable,
-    pclose_wait: 0,
-    tmp_host_info: hostent {
-        h_name: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
-        h_aliases: ::core::ptr::null::<*mut ::core::ffi::c_char>() as *mut *mut ::core::ffi::c_char,
-        h_addrtype: 0,
-        h_length: 0,
-        h_addr_list: ::core::ptr::null::<*mut ::core::ffi::c_char>()
-            as *mut *mut ::core::ffi::c_char,
-    },
-    tmp_host_buf: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
-    tmp_host_buf_len: 0,
-};
+pub use php_zend_core::sapi_globals::file_globals;
 static mut le_stream_context: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn php_le_stream_context() -> ::core::ffi::c_int {
