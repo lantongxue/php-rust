@@ -1,3 +1,13 @@
+use php_zend_core::zend_opcode::destroy_op_array;
+use php_zend_core::zend_opcode::destroy_zend_class;
+use php_zend_core::zend_opcode::zend_destroy_static_vars;
+use php_zend_core::zend_exceptions::zend_exception_error;
+use php_zend_core::zend_exceptions::zend_exception_restore;
+use php_zend_core::zend_builtin_functions::zend_fetch_debug_backtrace;
+use php_zend_core::zend_opcode::zend_function_dtor;
+use php_zend_core::zend_exceptions::zend_is_unwind_exit;
+use php_zend_core::zend_exceptions::zend_throw_exception;
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_object_handlers::zend_get_properties_for;
 use php_zend_core::zend_object_handlers::zend_get_recursion_guard;
@@ -57,7 +67,7 @@ use php_zend_helpers::decl8::{compile_file, compile_string};
 
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_unmangle_property_name_ex};
 use crate::zend_constants::free_zend_constant;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, ap_php_snprintf, zend_hash_destroy, zend_throw_exception, zend_throw_exception_ex, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, ap_php_snprintf, zend_hash_destroy, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrndup};
 use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{__sigsetjmp, abort, exit, fopen, free, malloc, memcpy, memset, realloc, siglongjmp, strdup, strlen};
@@ -167,10 +177,6 @@ extern "C" {
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
-    fn destroy_op_array(op_array: *mut zend_op_array);
-    fn zend_destroy_static_vars(op_array: *mut zend_op_array);
-    fn zend_function_dtor(zv: *mut zval);
-    fn destroy_zend_class(zv: *mut zval);
     fn zend_is_compiling() -> bool;
     fn zend_register_auto_global(
         name: *mut zend_string,
@@ -199,19 +205,7 @@ extern "C" {
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_ce_type_error: *mut zend_class_entry;
     static mut zend_ce_value_error: *mut zend_class_entry;
-    fn zend_exception_restore();
     static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
-    fn zend_exception_error(
-        exception: *mut zend_object,
-        severity: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
-    fn zend_fetch_debug_backtrace(
-        return_value: *mut zval,
-        skip_last: ::core::ffi::c_int,
-        options: ::core::ffi::c_int,
-        limit: ::core::ffi::c_int,
-    );
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;

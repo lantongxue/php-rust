@@ -1,6 +1,15 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_opcode::destroy_op_array;
+use php_zend_core::zend_closures::zend_closure_from_frame;
+use php_zend_core::zend_opcode::zend_destroy_static_vars;
+use php_zend_core::zend_exceptions::zend_exception_restore;
+use php_zend_core::zend_exceptions::zend_exception_set_previous;
+use php_zend_core::zend_exceptions::zend_is_graceful_exit;
+use php_zend_core::zend_exceptions::zend_is_unwind_exit;
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
+use php_zend_core::zend_exceptions::zend_throw_exception_object;
 use php_zend_core::zend_operators::add_function;
 use php_zend_core::zend_operators::bitwise_and_function;
 use php_zend_core::zend_operators::bitwise_or_function;
@@ -109,7 +118,7 @@ use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
 use php_zend_core::zend_llist::zend_llist_apply_with_argument;
 use php_zend_helpers::decl5::{get_function_or_method_name};
 use crate::zend_API::zend_wrong_property_read;
-use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_argument_error, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception_ex, zend_throw_exception_object, zend_type_error, zend_zval_get_legacy_type, zend_zval_type_name, zend_zval_value_name, zval_get_long_func, zval_get_string_func, zval_ptr_dtor, zval_try_get_string_func, zval_update_constant_ex};
+use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_argument_error, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_strpprintf_unchecked, zend_throw_error, zend_type_error, zend_zval_get_legacy_type, zend_zval_type_name, zend_zval_value_name, zval_get_long_func, zval_get_string_func, zval_ptr_dtor, zval_try_get_string_func, zval_update_constant_ex};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, memset, strlen};
 use crate::zend_API::zend_parse_arg_bool_weak;
@@ -178,7 +187,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     static mut zend_ticks_function: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
     fn zend_detach_symbol_table(execute_data: *mut zend_execute_data);
-    fn zend_closure_from_frame(closure_zv: *mut zval, frame: *mut zend_execute_data);
     fn zend_attach_symbol_table(execute_data: *mut zend_execute_data);
     static std_object_handlers: zend_object_handlers;
     fn rebuild_object_properties_internal(zobj: *mut zend_object) -> *mut HashTable;
@@ -202,8 +210,6 @@ extern "C" {
         lcname: *mut zval,
         lc_parent_name: *mut zend_string,
     ) -> *mut zend_class_entry;
-    fn destroy_op_array(op_array: *mut zend_op_array);
-    fn zend_destroy_static_vars(op_array: *mut zend_op_array);
     fn zend_unmangle_property_name_ex(
         name: *const zend_string,
         class_name: *mut *const ::core::ffi::c_char,
@@ -282,10 +288,6 @@ extern "C" {
     static mut zend_extensions: zend_llist;
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
-    fn zend_exception_set_previous(exception: *mut zend_object, add_previous: *mut zend_object);
-    fn zend_exception_restore();
-    fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
-    fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
     static mut zend_ce_countable: *mut zend_class_entry;
     fn zend_do_link_class(
         ce: *mut zend_class_entry,
@@ -13862,8 +13864,8 @@ unsafe fn zend_leave_helper_SPEC(
             zend_detach_symbol_table(execute_data as *mut zend_execute_data);
             call_info |= ZEND_CALL_NEEDS_REATTACH as uint32_t;
         }
-        zend_destroy_static_vars(&raw mut (*(*execute_data).func).op_array);
-        destroy_op_array(&raw mut (*(*execute_data).func).op_array);
+        zend_destroy_static_vars(&raw mut (*(*execute_data).func).op_array as *mut _);
+        destroy_op_array(&raw mut (*(*execute_data).func).op_array as *mut _);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8((*execute_data).func as *mut ::core::ffi::c_void);
@@ -23189,7 +23191,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
         zend_include_or_eval(inc_filename, (*opline).extended_value as ::core::ffi::c_int);
     if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
         if new_op_array != ZEND_FAKE_OP_ARRAY && crate::zend_type_core::ptr_is_present(new_op_array.is_null()) {
-            destroy_op_array(new_op_array);
+            destroy_op_array(new_op_array as *mut _);
             if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -23322,8 +23324,8 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
                 zend_gc_addref(&mut (*_gc).gc);
             }
         }
-        zend_destroy_static_vars(new_op_array);
-        destroy_op_array(new_op_array);
+        zend_destroy_static_vars(new_op_array as *mut _);
+        destroy_op_array(new_op_array as *mut _);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -23435,8 +23437,8 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
             zend_execute_ex.expect("non-null function pointer")(call as *mut zend_execute_data);
             zend_vm_stack_free_call_frame(call as *mut zend_execute_data);
         }
-        zend_destroy_static_vars(new_op_array);
-        destroy_op_array(new_op_array);
+        zend_destroy_static_vars(new_op_array as *mut _);
+        destroy_op_array(new_op_array as *mut _);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -23560,7 +23562,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
             );
         }
         if new_op_array != ZEND_FAKE_OP_ARRAY && crate::zend_type_core::ptr_is_present(new_op_array.is_null()) {
-            destroy_op_array(new_op_array);
+            destroy_op_array(new_op_array as *mut _);
             if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -23693,8 +23695,8 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
                 zend_gc_addref(&mut (*_gc).gc);
             }
         }
-        zend_destroy_static_vars(new_op_array);
-        destroy_op_array(new_op_array);
+        zend_destroy_static_vars(new_op_array as *mut _);
+        destroy_op_array(new_op_array as *mut _);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -23814,8 +23816,8 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
             zend_execute_ex.expect("non-null function pointer")(call as *mut zend_execute_data);
             zend_vm_stack_free_call_frame(call as *mut zend_execute_data);
         }
-        zend_destroy_static_vars(new_op_array);
-        destroy_op_array(new_op_array);
+        zend_destroy_static_vars(new_op_array as *mut _);
+        destroy_op_array(new_op_array as *mut _);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -48208,7 +48210,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
         if new_op_array != ZEND_FAKE_OP_ARRAY && crate::zend_type_core::ptr_is_present(new_op_array.is_null()) {
-            destroy_op_array(new_op_array);
+            destroy_op_array(new_op_array as *mut _);
             if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -48341,8 +48343,8 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
                 zend_gc_addref(&mut (*_gc).gc);
             }
         }
-        zend_destroy_static_vars(new_op_array);
-        destroy_op_array(new_op_array);
+        zend_destroy_static_vars(new_op_array as *mut _);
+        destroy_op_array(new_op_array as *mut _);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -48459,8 +48461,8 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
             zend_execute_ex.expect("non-null function pointer")(call as *mut zend_execute_data);
             zend_vm_stack_free_call_frame(call as *mut zend_execute_data);
         }
-        zend_destroy_static_vars(new_op_array);
-        destroy_op_array(new_op_array);
+        zend_destroy_static_vars(new_op_array as *mut _);
+        destroy_op_array(new_op_array as *mut _);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -114736,7 +114738,7 @@ unsafe fn ZEND_CALLABLE_CONVERT_SPEC_UNUSED_UNUSED_HANDLER(
     zend_closure_from_frame(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
-        call as *mut zend_execute_data,
+        call as *mut _,
     );
     if crate::zend_type_core::flags_any_set((*call).This.u1.type_info, ZEND_CALL_RELEASE_THIS as uint32_t) {
         zend_object_release((*call).This.value.obj as *mut zend_object);
@@ -122406,7 +122408,7 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
         zend_include_or_eval(inc_filename, (*opline).extended_value as ::core::ffi::c_int);
     if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
         if new_op_array != ZEND_FAKE_OP_ARRAY && crate::zend_type_core::ptr_is_present(new_op_array.is_null()) {
-            destroy_op_array(new_op_array);
+            destroy_op_array(new_op_array as *mut _);
             if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                     _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -122539,8 +122541,8 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
                 zend_gc_addref(&mut (*_gc).gc);
             }
         }
-        zend_destroy_static_vars(new_op_array);
-        destroy_op_array(new_op_array);
+        zend_destroy_static_vars(new_op_array as *mut _);
+        destroy_op_array(new_op_array as *mut _);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);
@@ -122652,8 +122654,8 @@ unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
             zend_execute_ex.expect("non-null function pointer")(call as *mut zend_execute_data);
             zend_vm_stack_free_call_frame(call as *mut zend_execute_data);
         }
-        zend_destroy_static_vars(new_op_array);
-        destroy_op_array(new_op_array);
+        zend_destroy_static_vars(new_op_array as *mut _);
+        destroy_op_array(new_op_array as *mut _);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
                 _efree_8(new_op_array as *mut ::core::ffi::c_void);

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_opcode::get_binary_op;
 use php_zend_core::zend_operators::add_function;
 use php_zend_core::zend_operators::concat_function;
 use php_zend_core::zend_operators::mul_function;
@@ -14,7 +15,7 @@ use php_zend_core::zend_hash::zend_hash_find_ptr_lc;
 use php_zend_core::zend_objects::zend_objects_new;
 use php_zend_core::zend_hash::zend_proptable_to_symtable;
 use php_zend_core::zend_hash::zend_symtable_to_proptable;
-use php_zend_helpers::decl5::{get_binary_op};
+
 use php_zend_helpers::core_api2::{zend_lookup_class, zend_read_property_ex};
 use crate::zend_API::zend_wrong_property_read;
 use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_array_dup, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_new, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_update, zend_throw_error, zval_get_double_func, zval_get_long_func, zval_get_string_func};

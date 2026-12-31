@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_closures::zend_get_closure_method_def;
 use php_zend_core::zend_operators::is_numeric_str_function;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_operators::zend_class_implements_interface;
@@ -184,7 +185,6 @@ extern "C" {
     static mut zend_ce_stringable: *mut zend_class_entry;
     static mut zend_ce_type_error: *mut zend_class_entry;
     static mut zend_ce_value_error: *mut zend_class_entry;
-    fn zend_get_closure_method_def(obj: *mut zend_object) -> *const zend_function;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut zend_observer_class_linked_observed: bool;
 }

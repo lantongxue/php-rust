@@ -2,6 +2,11 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_opcode::init_op_array;
+use php_zend_core::zend_exceptions::zend_clear_exception;
+use php_zend_core::zend_exceptions::zend_exception_restore;
+use php_zend_core::zend_exceptions::zend_throw_exception;
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_hash::zend_hash_add_empty_element;
 use php_zend_core::zend_stream::zend_destroy_file_handle;
@@ -22,7 +27,7 @@ use php_zend_core::zend_stack::zend_stack_push;
 use php_zend_core::zend_stack::zend_stack_top;
 
 use crate::zend_ast::zend_ast_process;
-use php_zend_helpers::core_api::{_safe_erealloc, zend_error, zend_error_noreturn, zend_throw_exception, zend_throw_exception_ex, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_safe_erealloc, zend_error, zend_error_noreturn, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{__errno_location, memchr, memcmp, memmove, memset, strcmp, strlen, strncasecmp, strtoll, strtoul};
@@ -110,11 +115,6 @@ extern "C" {
     fn zend_free_recorded_errors();
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn zend_set_compiled_filename(new_compiled_filename: *mut zend_string) -> *mut zend_string;
-    fn init_op_array(
-        op_array: *mut zend_op_array,
-        type_0: uint8_t,
-        initial_ops_size: ::core::ffi::c_int,
-    );
     fn zend_ast_destroy(ast: *mut zend_ast);
     fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
@@ -127,8 +127,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     fn zendparse() -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn zend_exception_restore();
-    fn zend_clear_exception();
 }
 pub type YYCONDTYPE = ::core::ffi::c_uint;
 pub const yycST_NOWDOC: YYCONDTYPE = 10;
