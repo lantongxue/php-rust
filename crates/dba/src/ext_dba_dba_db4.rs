@@ -605,7 +605,7 @@ pub type DBC_INTERNAL = __dbc_internal;
 pub type DBTYPE = ::core::ffi::c_uint;
 pub const DB_UNKNOWN: DBTYPE = 5;
 
-pub const DB_RECNO: DBTYPE = 3;
+
 
 pub const DB_HASH: DBTYPE = 2;
 pub const DB_BTREE: DBTYPE = 1;

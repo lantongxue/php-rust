@@ -293,19 +293,7 @@ fn lxb_css_syntax_anb_end(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe fn lxb_css_syntax_anb_fail(
-    mut parser: *mut lxb_css_parser_t,
-    mut token: *const lxb_css_syntax_token_t,
-) -> *mut lxb_css_log_message_t {
-    (*parser).status = LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
-        as lxb_status_t;
-    static mut anb: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"An+B\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    return lxb_css_syntax_token_error(
-        parser,
-        token,
-        &raw const anb as *const ::core::ffi::c_char,
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_anb_handler(
     mut parser: *mut lxb_css_parser_t,

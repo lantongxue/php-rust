@@ -59,7 +59,7 @@ pub type zend_signal_globals_t = _zend_signal_globals_t;
 pub type zend_bool = bool;
 pub type C2RustUnnamed_10 = ::core::ffi::c_uint;
 pub const PTHREAD_PROCESS_SHARED: C2RustUnnamed_10 = 1;
-pub const PTHREAD_PROCESS_PRIVATE: C2RustUnnamed_10 = 0;
+
 pub type apc_lock_t = pthread_rwlock_t;
 static mut apc_lock_ready: zend_bool = false;
 static mut apc_lock_attr: pthread_rwlockattr_t = pthread_rwlockattr_t {
