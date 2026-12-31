@@ -1,3 +1,4 @@
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_next_index_str;
@@ -150,7 +151,6 @@ extern "C" {
         arg: *mut zval,
         res: *mut ::core::ffi::c_char,
     ) -> *const mbfl_encoding;
-    fn display_ini_entries(module: *mut zend_module_entry);
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
     static mut core_globals: _php_core_globals;

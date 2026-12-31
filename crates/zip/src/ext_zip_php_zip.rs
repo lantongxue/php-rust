@@ -1,3 +1,5 @@
+use php_c2rust_standard::ext_standard_filestat::php_clear_stat_cache;
+use php_c2rust_main::main_php_glob::php_globfree;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -116,11 +118,6 @@ extern "C" {
         _: *mut pcre2_match_data_8,
         _: *mut pcre2_match_context_8,
     ) -> ::core::ffi::c_int;
-    fn php_clear_stat_cache(
-        clear_realpath_cache: bool,
-        filename: *const ::core::ffi::c_char,
-        filename_len: size_t,
-    );
     fn zip_close(_: *mut zip_t) -> ::core::ffi::c_int;
     fn zip_delete(_: *mut zip_t, _: zip_uint64_t) -> ::core::ffi::c_int;
     fn zip_dir_add(
@@ -320,7 +317,6 @@ extern "C" {
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
-    fn php_globfree(_: *mut php_glob_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

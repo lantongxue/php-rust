@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend::zend_standard_class_def;
 use php_zend_core::zend_string::zend_string_init_interned;
@@ -135,7 +136,6 @@ extern "C" {
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
     static std_object_handlers: zend_object_handlers;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn display_link_numbers(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
