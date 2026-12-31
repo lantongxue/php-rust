@@ -2272,7 +2272,7 @@ unsafe fn spl_array_set_array(
                 (*(*(*array).value.obj).handlers).get_properties;
             if handler
                 != Some(
-                    php_zend_helpers::transmute_const(zend_std_get_properties as *const ())
+                    zend_std_get_properties
                        ,
                 )
                 || (*(*(*array).value.obj).handlers)

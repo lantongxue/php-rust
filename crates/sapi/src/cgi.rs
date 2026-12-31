@@ -100,12 +100,12 @@ pub static mut CGI_INI_ENTRIES: [crate::zend_ini::zend_ini_entry_def; 9] = {
     ) -> E {
         E {
             name: name.as_ptr() as *const c_char,
-            on_modify: Some(php_zend_helpers::transmute_const(crate::zend_ini::OnUpdateBool as *const ())),
+            on_modify: Some(crate::zend_ini::OnUpdateBool),
             mh_arg1: offset as *mut c_void,
             mh_arg2: &raw mut CGI_GLOBALS as *mut c_void,
             mh_arg3: std::ptr::null_mut(),
             value: value.as_ptr() as *const c_char,
-            displayer: Some(php_zend_helpers::transmute_const(crate::zend_ini::zend_ini_boolean_displayer_cb as *const ())),
+            displayer: Some(crate::zend_ini::zend_ini_boolean_displayer_cb),
             value_length: (value.len() - 1) as u32,
             name_length: (name.len() - 1) as u16,
             modifiable: modifiable as u8,
@@ -138,7 +138,7 @@ pub static mut CGI_INI_ENTRIES: [crate::zend_ini::zend_ini_entry_def; 9] = {
         ),
         E {
             name: b"cgi.redirect_status_env\0" as *const u8 as *const c_char,
-            on_modify: Some(php_zend_helpers::transmute_const(crate::zend_ini::OnUpdateString as *const ())),
+            on_modify: Some(crate::zend_ini::OnUpdateString),
             mh_arg1: std::mem::offset_of!(CgiGlobals, redirect_status_env)
                 as *mut c_void,
             mh_arg2: &raw mut CGI_GLOBALS as *mut c_void,

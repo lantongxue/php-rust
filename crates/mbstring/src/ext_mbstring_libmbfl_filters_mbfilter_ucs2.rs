@@ -248,7 +248,7 @@ pub static vtbl_ucs2be_wchar: mbfl_convert_vtbl = {
         ),
         filter_dtor: None,
         filter_function: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_ucs2be_wchar as *const ())
+            mbfl_filt_conv_ucs2be_wchar
                ,
         ),
         filter_flush: Some(
@@ -286,7 +286,7 @@ pub static vtbl_ucs2le_wchar: mbfl_convert_vtbl = {
         ),
         filter_dtor: None,
         filter_function: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_ucs2le_wchar as *const ())
+            mbfl_filt_conv_ucs2le_wchar
                ,
         ),
         filter_flush: Some(
@@ -328,13 +328,13 @@ pub unsafe fn mbfl_filt_conv_ucs2_wchar(
             (*filter).cache << 8 as ::core::ffi::c_int | c & 0xff as ::core::ffi::c_int;
         if n == 0xfffe as ::core::ffi::c_int {
             (*filter).filter_function = Some(
-                php_zend_helpers::transmute_const(mbfl_filt_conv_ucs2le_wchar as *const ())
+                mbfl_filt_conv_ucs2le_wchar
                    ,
             )
                ;
         } else {
             (*filter).filter_function = Some(
-                php_zend_helpers::transmute_const(mbfl_filt_conv_ucs2be_wchar as *const ())
+                mbfl_filt_conv_ucs2be_wchar
                    ,
             )
                ;

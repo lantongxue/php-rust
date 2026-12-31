@@ -1046,11 +1046,11 @@ static mut xml_encodings: [xml_encoding; 4] = {
             name: b"ISO-8859-1\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut XML_Char,
             decoding_function: Some(
-                php_zend_helpers::transmute_const(xml_decode_iso_8859_1 as *const ())
+                xml_decode_iso_8859_1
                    ,
             ),
             encoding_function: Some(
-                php_zend_helpers::transmute_const(xml_encode_iso_8859_1 as *const ())
+                xml_encode_iso_8859_1
                    ,
             ),
         },
@@ -1058,11 +1058,11 @@ static mut xml_encodings: [xml_encoding; 4] = {
             name: b"US-ASCII\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut XML_Char,
             decoding_function: Some(
-                php_zend_helpers::transmute_const(xml_decode_us_ascii as *const ())
+                xml_decode_us_ascii
                    ,
             ),
             encoding_function: Some(
-                php_zend_helpers::transmute_const(xml_encode_us_ascii as *const ())
+                xml_encode_us_ascii
                    ,
             ),
         },
@@ -1204,16 +1204,16 @@ pub unsafe fn zm_startup_xml(
     );
     register_xml_symbols(module_number);
     php_xml_mem_hdlrs.malloc_fcn = Some(
-        php_zend_helpers::transmute_const(php_xml_malloc_wrapper as *const ())
+        php_xml_malloc_wrapper
            ,
     );
     php_xml_mem_hdlrs.realloc_fcn = Some(
-        php_zend_helpers::transmute_const(php_xml_realloc_wrapper as *const ())
+        php_xml_realloc_wrapper
            ,
     )
        ;
     php_xml_mem_hdlrs.free_fcn = Some(
-        php_zend_helpers::transmute_const(php_xml_free_wrapper as *const ()),
+        php_xml_free_wrapper,
     );
     return SUCCESS;
 }

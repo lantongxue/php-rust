@@ -482,13 +482,13 @@ fn segment_type_size() -> size_t {
 pub static zend_alloc_mmap_handlers: php_zend_helpers::SyncStatic<zend_shared_memory_handlers> = php_zend_helpers::SyncStatic({
     zend_shared_memory_handlers {
         create_segments: Some(
-            php_zend_helpers::transmute_const(create_segments as *const ())
+            create_segments
                ,
         ),
         detach_segment: Some(
-            php_zend_helpers::transmute_const(detach_segment as *const ()),
+            detach_segment,
         ),
-        segment_type_size: Some(php_zend_helpers::transmute_const(segment_type_size as *const ())),
+        segment_type_size: Some(segment_type_size),
     }
 });
 pub const MAP_HUGETLB: ::core::ffi::c_int = 0x40000 as ::core::ffi::c_int;

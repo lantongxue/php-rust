@@ -7993,13 +7993,13 @@ pub unsafe fn zm_startup_phar(
     }
     phar_orig_compile_file = zend_compile_file;
     zend_compile_file = Some(
-        php_zend_helpers::transmute_const(phar_compile_file as *const ())
+        phar_compile_file
            ,
     )
        ;
     phar_save_resolve_path = zend_resolve_path;
     zend_resolve_path = Some(
-        php_zend_helpers::transmute_const(phar_resolve_path as *const ()),
+        phar_resolve_path,
     );
     phar_object_init();
     phar_intercept_functions_init();
@@ -8019,7 +8019,7 @@ pub unsafe fn zm_shutdown_phar(
     phar_intercept_functions_shutdown();
     if zend_compile_file
         == Some(
-            php_zend_helpers::transmute_const(phar_compile_file as *const ())
+            phar_compile_file
                ,
         )
     {

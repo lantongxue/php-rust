@@ -239,7 +239,7 @@ pub static vtbl_utf32be_wchar: mbfl_convert_vtbl = {
         ),
         filter_dtor: None,
         filter_function: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_utf32be_wchar as *const ())
+            mbfl_filt_conv_utf32be_wchar
                ,
         ),
         filter_flush: Some(
@@ -277,7 +277,7 @@ pub static vtbl_utf32le_wchar: mbfl_convert_vtbl = {
         ),
         filter_dtor: None,
         filter_function: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_utf32le_wchar as *const ())
+            mbfl_filt_conv_utf32le_wchar
                ,
         ),
         filter_flush: Some(
@@ -353,13 +353,13 @@ pub unsafe fn mbfl_filt_conv_utf32_wchar(
         (*filter).cache = (*filter).status;
         if n as ::core::ffi::c_uint == 0xfffe0000 as ::core::ffi::c_uint {
             (*filter).filter_function = Some(
-                php_zend_helpers::transmute_const(mbfl_filt_conv_utf32le_wchar as *const ())
+                mbfl_filt_conv_utf32le_wchar
                    ,
             )
                ;
         } else {
             (*filter).filter_function = Some(
-                php_zend_helpers::transmute_const(mbfl_filt_conv_utf32be_wchar as *const ())
+                mbfl_filt_conv_utf32be_wchar
                    ,
             )
                ;

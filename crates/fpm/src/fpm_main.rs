@@ -2501,7 +2501,7 @@ static mut cgi_sapi_module: sapi_module_struct = {
                ,
         ),
         flush: Some(
-            php_zend_helpers::transmute_const(sapi_cgibin_flush as *const ()),
+            sapi_cgibin_flush,
         ),
         get_stat: None,
         getenv: Some(

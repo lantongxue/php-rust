@@ -871,7 +871,7 @@ unsafe fn zend_array_sort(
     zend_array_sort_ex(
         ht,
         Some(
-            php_zend_helpers::transmute_const(zend_sort as *const ())
+            zend_sort
                ,
         ),
         compare_func,
@@ -2222,12 +2222,12 @@ fn php_get_data_compare_func_unstable(
                 }
             } else if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
-                    php_zend_helpers::transmute_const(php_array_reverse_data_compare_string_unstable as *const ())
+                    php_array_reverse_data_compare_string_unstable
                        ,
                 );
             } else {
                 return Some(
-                    php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
+                    php_array_data_compare_string_unstable
                        ,
                 );
             }
@@ -19092,7 +19092,7 @@ unsafe fn php_array_intersect(
             param_spec =
                 b"+\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             intersect_data_compare_func = Some(
-                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
+                php_array_data_compare_string_unstable
                    ,
             );
         } else if data_compare_type == INTERSECT_COMP_DATA_USER {
@@ -19130,7 +19130,7 @@ unsafe fn php_array_intersect(
                    ,
             );
             intersect_data_compare_func = Some(
-                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
+                php_array_data_compare_string_unstable
                    ,
             );
         } else if data_compare_type == INTERSECT_COMP_DATA_USER
@@ -19158,7 +19158,7 @@ unsafe fn php_array_intersect(
                    ,
             );
             intersect_data_compare_func = Some(
-                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
+                php_array_data_compare_string_unstable
                    ,
             );
             fci_key = &raw mut fci1;
@@ -19466,7 +19466,7 @@ unsafe fn php_array_intersect(
                             php_zend_layout::OptRustFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
-                            php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
+                            zend_hash_bucket_swap
                                ,
                         )),
                     );
@@ -19482,7 +19482,7 @@ unsafe fn php_array_intersect(
                             php_zend_layout::OptRustFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
-                            php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
+                            zend_hash_bucket_swap
                                ,
                         )),
                     );
@@ -20062,7 +20062,7 @@ unsafe fn php_array_diff(
             param_spec =
                 b"+\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             diff_data_compare_func = Some(
-                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
+                php_array_data_compare_string_unstable
                    ,
             );
         } else if data_compare_type == DIFF_COMP_DATA_USER {
@@ -20100,7 +20100,7 @@ unsafe fn php_array_diff(
                    ,
             );
             diff_data_compare_func = Some(
-                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
+                php_array_data_compare_string_unstable
                    ,
             );
         } else if data_compare_type == DIFF_COMP_DATA_USER
@@ -20128,7 +20128,7 @@ unsafe fn php_array_diff(
                    ,
             );
             diff_data_compare_func = Some(
-                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
+                php_array_data_compare_string_unstable
                    ,
             );
             fci_key = &raw mut fci1;
@@ -20435,7 +20435,7 @@ unsafe fn php_array_diff(
                             php_zend_layout::OptRustFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
-                            php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
+                            zend_hash_bucket_swap
                                ,
                         )),
                     );
@@ -20451,7 +20451,7 @@ unsafe fn php_array_diff(
                             php_zend_layout::OptRustFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
-                            php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
+                            zend_hash_bucket_swap
                                ,
                         )),
                     );
@@ -22041,7 +22041,7 @@ pub unsafe fn zif_array_sum(
         execute_data,
         return_value,
         b"Addition\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(php_zend_helpers::transmute_const(add_function as *const ())),
+        Some(add_function),
         0 as zend_long,
     );
 }
@@ -22053,7 +22053,7 @@ pub unsafe fn zif_array_product(
         execute_data,
         return_value,
         b"Multiplication\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(php_zend_helpers::transmute_const(mul_function as *const ())),
+        Some(mul_function),
         1 as zend_long,
     );
 }

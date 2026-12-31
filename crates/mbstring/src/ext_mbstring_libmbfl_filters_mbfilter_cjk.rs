@@ -6102,13 +6102,13 @@ unsafe fn mbfl_filt_conv_wchar_cp50220(
             c
         };
         (*filter).filter_function = Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_wchar_cp50221 as *const ())
+            mbfl_filt_conv_wchar_cp50221
                ,
         )
            ;
         mbfl_filt_conv_wchar_cp50221(s, filter);
         (*filter).filter_function = Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_wchar_cp50220 as *const ())
+            mbfl_filt_conv_wchar_cp50220
                ,
         )
            ;
@@ -6189,13 +6189,13 @@ unsafe fn mbfl_filt_conv_wchar_cp50220_flush(
             mode as ::core::ffi::c_uint,
         ) as ::core::ffi::c_int;
         (*filter).filter_function = Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_wchar_cp50221 as *const ())
+            mbfl_filt_conv_wchar_cp50221
                ,
         )
            ;
         mbfl_filt_conv_wchar_cp50221(s, filter);
         (*filter).filter_function = Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_wchar_cp50220 as *const ())
+            mbfl_filt_conv_wchar_cp50220
                ,
         )
            ;
@@ -9884,7 +9884,7 @@ static vtbl_wchar_cp50220: mbfl_convert_vtbl = {
         ),
         filter_dtor: None,
         filter_function: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_wchar_cp50220 as *const ())
+            mbfl_filt_conv_wchar_cp50220
                ,
         ),
         filter_flush: Some(
@@ -9922,7 +9922,7 @@ static vtbl_wchar_cp50221: mbfl_convert_vtbl = {
         ),
         filter_dtor: None,
         filter_function: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_wchar_cp50221 as *const ())
+            mbfl_filt_conv_wchar_cp50221
                ,
         ),
         filter_flush: Some(

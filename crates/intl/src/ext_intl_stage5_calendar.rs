@@ -350,15 +350,15 @@ pub unsafe fn calendar_register_IntlCalendar_class() {
     ] {
         declare_long_const(ce, name, value);
     }
-    (*ce).create_object = Some(php_zend_helpers::transmute_const(calendar_create_object as *const ()));
+    (*ce).create_object = Some(calendar_create_object);
     (*ce).default_object_handlers =
         &raw const CALENDAR_HANDLERS as *const ::core::ffi::c_void;
     init_handlers(
         &raw mut CALENDAR_HANDLERS,
         INTL_OBJECT_ZO_OFFSET as i32,
-        Some(php_zend_helpers::transmute_const(calendar_free_obj as *const ())),
+        Some(calendar_free_obj),
         None,
-        Some(php_zend_helpers::transmute_const(calendar_clone_obj as *const ())),
+        Some(calendar_clone_obj),
     );
     handler_set_debug(&mut CALENDAR_HANDLERS, calendar_get_debug_info);
 
@@ -374,7 +374,7 @@ pub unsafe fn calendar_register_IntlCalendar_class() {
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     GregorianCalendar_ce_ptr = greg;
-    (*greg).create_object = Some(php_zend_helpers::transmute_const(calendar_create_object as *const ()));
+    (*greg).create_object = Some(calendar_create_object);
     (*greg).default_object_handlers =
         &raw const CALENDAR_HANDLERS as *const ::core::ffi::c_void;
 }

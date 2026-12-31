@@ -2327,7 +2327,7 @@ pub unsafe fn convert_to_array(mut op: *mut zval) {
                 } else if crate::zend_type_core::ptr_is_absent((*obj).properties.is_null())
                     && (*(*obj).handlers).get_properties_for.is_none()
                     && (*(*obj).handlers).get_properties
-                        == Some(php_zend_helpers::transmute_const(zend_std_get_properties as *const ()))
+                        == Some(zend_std_get_properties)
                     && (!zend_object_is_lazy_proxy(&*(obj))
                         || !zend_lazy_object_initialized(&*(obj)))
                 {

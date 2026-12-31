@@ -1667,7 +1667,7 @@ unsafe fn zend_cast_zval_to_array(
             .is_some(),
         (*(*(*expr).value.obj).handlers).get_properties
             == Some(
-                php_zend_helpers::transmute_const(zend_std_get_properties as *const ()),
+                zend_std_get_properties,
             ),
         zend_object_is_lazy_proxy(&*((*expr).value.obj)),
         zend_lazy_object_initialized(&*((*expr).value.obj)),
@@ -4074,51 +4074,51 @@ unsafe fn zend_binary_op(
     static mut zend_binary_ops: [binary_op_type; 12] = {
         [
             Some(
-                php_zend_helpers::transmute_const(add_function as *const ())
+                add_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(sub_function as *const ())
+                sub_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(mul_function as *const ())
+                mul_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(div_function as *const ())
+                div_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(mod_function as *const ())
+                mod_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(shift_left_function as *const ())
+                shift_left_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(shift_right_function as *const ())
+                shift_right_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(concat_function as *const ())
+                concat_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(bitwise_or_function as *const ())
+                bitwise_or_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(bitwise_and_function as *const ())
+                bitwise_and_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(bitwise_xor_function as *const ())
+                bitwise_xor_function
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(pow_function as *const ())
+                pow_function
                    ,
             ),
         ]

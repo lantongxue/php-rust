@@ -5757,13 +5757,13 @@ unsafe fn accel_post_startup() -> zend_result {
        ;
     accelerator_orig_zend_stream_open_function = zend_stream_open_function;
     zend_stream_open_function = Some(
-        php_zend_helpers::transmute_const(persistent_stream_open_function as *const ())
+        persistent_stream_open_function
            ,
     )
        ;
     accelerator_orig_zend_resolve_path = zend_resolve_path;
     zend_resolve_path = Some(
-        php_zend_helpers::transmute_const(persistent_zend_resolve_path as *const ()),
+        persistent_zend_resolve_path,
     );
     func = zend_hash_str_find_ptr(
         compiler_globals.function_table,
@@ -5786,7 +5786,7 @@ unsafe fn accel_post_startup() -> zend_result {
         accel_globals.include_path = (*ini_entry).value;
         orig_include_path_on_modify = (*ini_entry).on_modify;
         (*ini_entry).on_modify = Some(
-            php_zend_helpers::transmute_const(accel_include_path_on_modify as *const ())
+            accel_include_path_on_modify
                ,
         )
            ;
@@ -6888,7 +6888,7 @@ unsafe fn preload_link() {
                                     }
                                     orig_error_cb = zend_error_cb;
                                     zend_error_cb = Some(
-                                        php_zend_helpers::transmute_const(preload_error_cb as *const ())
+                                        preload_error_cb
                                            ,
                                     )
                                        ;
@@ -8968,7 +8968,7 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
     )
        ;
     sapi_module.send_header = Some(
-        php_zend_helpers::transmute_const(preload_send_header as *const ())
+        preload_send_header
            ,
     )
        ;
@@ -8977,7 +8977,7 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
         preload_ub_write,
     )
        ;
-    sapi_module.flush = Some(php_zend_helpers::transmute_const(preload_flush as *const ()))
+    sapi_module.flush = Some(preload_flush)
        ;
     zend_interned_strings_switch_storage(true);
     zend_signal_globals.reset = false_0 != 0;
@@ -9303,11 +9303,11 @@ static mut opcache_extension_entry: zend_extension = {
         URL: b"http://www.zend.com/\0" as *const u8 as *const ::core::ffi::c_char,
         copyright: b"Copyright (c)\0" as *const u8 as *const ::core::ffi::c_char,
         startup: Some(
-            php_zend_helpers::transmute_const(accel_startup as *const ()),
+            accel_startup,
         ),
         shutdown: None,
-        activate: Some(php_zend_helpers::transmute_const(accel_activate as *const ())),
-        deactivate: Some(php_zend_helpers::transmute_const(accel_deactivate as *const ())),
+        activate: Some(accel_activate),
+        deactivate: Some(accel_deactivate),
         message_handler: None,
         op_array_handler: None,
         statement_handler: None,

@@ -855,12 +855,12 @@ pub unsafe fn cli_server_color() -> bool {
 static CLI_SERVER_INI_ENTRIES: php_zend_helpers::SyncStatic<[zi::zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
     zi::zend_ini_entry_def {
         name: b"cli_server.color\0" as *const u8 as *const c_char,
-        on_modify: Some(php_zend_helpers::transmute_const(zi::OnUpdateBool as *const ())),
+        on_modify: Some(zi::OnUpdateBool),
         mh_arg1: 0 as *mut ::core::ffi::c_void,
         mh_arg2: &raw mut CLI_SERVER_GLOBALS as *mut ::core::ffi::c_void,
         mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
         value: b"0\0" as *const u8 as *const c_char,
-        displayer: Some(php_zend_helpers::transmute_const(zi::zend_ini_boolean_displayer_cb as *const ())),
+        displayer: Some(zi::zend_ini_boolean_displayer_cb),
         value_length: 1,
         name_length: 16,
         modifiable: 7,
@@ -2308,7 +2308,7 @@ pub unsafe fn request_startup() {
     ) -> *mut z::zval {
         std::mem::transmute(ini::cfg_get_entry_ex(std::mem::transmute(name)))
     }
-    z::zend_get_configuration_directive_p = Some(php_zend_helpers::transmute_const(get_configuration_directive_for_zend as *const ()));
+    z::zend_get_configuration_directive_p = Some(get_configuration_directive_for_zend);
     // Round 27 (moved up from below, where round 25 put it):
     // `zend_startup` (Zend/zend.c:974) sets `zend_getenv` from the
     // utility table (`zuf.getenv_function = sapi_getenv`,
@@ -2458,8 +2458,8 @@ pub unsafe fn request_startup() {
     static OUTPUT_INIT: Once = Once::new();
     OUTPUT_INIT.call_once(|| {
         mo::php_output_startup();
-        shim::sapi_module.ub_write = Some(php_zend_helpers::transmute_const(capture_write as *const ()));
-        mo::php_output_direct = Some(php_zend_helpers::transmute_const(capture_write as *const ()));
+        shim::sapi_module.ub_write = Some(capture_write);
+        mo::php_output_direct = Some(capture_write);
     });
     static INI_INIT: std::sync::Once = std::sync::Once::new();
     INI_INIT.call_once(|| {

@@ -2071,11 +2071,11 @@ pub static mut zend_extension_entry: zend_extension = {
         URL: XDEBUG_URL_FAQ.as_ptr() as *mut ::core::ffi::c_char,
         copyright: XDEBUG_COPYRIGHT_SHORT.as_ptr() as *mut ::core::ffi::c_char,
         startup: Some(
-            php_zend_helpers::transmute_const(xdebug_zend_startup as *const ())
+            xdebug_zend_startup
                ,
         ),
         shutdown: Some(
-            php_zend_helpers::transmute_const(xdebug_zend_shutdown as *const ()),
+            xdebug_zend_shutdown,
         ),
         activate: None,
         deactivate: None,
