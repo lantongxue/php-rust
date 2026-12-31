@@ -6543,3 +6543,54 @@ standard offset 2880。php-test
   offset 2880 起。可并行分片：锚点按
   crate、dl 登记表；应用验证推送单线。
   php-test 不刷新。
+- 第 176 轮（2026-12-31）：extern fn/static
+  声明转 use 尾巴。b1 zend-core 定义
+  extern fn 声明转 use php_zend_core
+  （候选 85、逐波恢复 opcache-jit/main/
+  phpdbg 锚点文件净 18 文件）
+  `88be792c6` offset2920 双边同 40 过。
+  b2 同 crate extern 改 use 候选 287
+  逐波恢复后净 2 处、剥 no_mangle 3 处、
+  transmute_const 解包净 0
+  `3d207725a` offset2960 双边同
+  39 过/1 跳。b3 跨 crate（main/standard/
+  lexbor 定义）转换候选 75 逐波恢复后
+  净 3 文件（opcache→standard 成环恢复，
+  Cargo 依赖名修正去重）`7337698a8`
+  offset3000 双边同 37 过/2 失败/1 跳。
+  b4 剩余 extern static 声明转
+  use php_zend_core 205 处/113 文件
+  逐波恢复锚点文件净 96 文件
+  `8ae0b845b` offset3040 双边同
+  37 过/1 失败/2 跳。b5 strip
+  no_mangle 0、transmute_const 解包
+  79 候选逐波恢复净 0 登记。各批
+  Rust 独有失败 0，php -m 79 行差仅
+  oracle 缺 PECL，zend-type-core
+  测试 239。服务重启丢锁一次，树完好
+  重取 HELD 续跑。度量拆分
+  （git grep 口径）：unsafe 本身
+  27,403 持平（声明转换/剥导出不消
+  unsafe 定义，不冒充消除），
+  extern "C" 5,220→5,216，no_mangle
+  3,240→3,237，static mut
+  3,270→3,265，*mut 250,499→250,432，
+  transmute 3,386、transmute_const
+  2,404、export_name 83 持平，
+  forbid 15+64、crate 98。VPS 剩
+  9.3G/target 5.1G。尚未真正纯 Rust。
+  登记：extern fn 声明大头为同 crate
+  锚点型不匹配（redis 516、lexbor-html
+  455、lexbor 335）与 helpers canonical
+  声明（zend-core 342、dba 100、main 68
+  等，helpers 在定义 crate 之下不能
+  反依赖）；dl 集成评估：get_module
+  导出仅 dl_test/redis，dl 217 登记
+  不变（静态 199/不做 6/评估 12）；
+  mysqlnd/html_tree 名义别名环仍阻断
+  整簇。下一轮：锚点整簇名义化
+  （mysqlnd/lexbor）、helpers 声明模块
+  上移评估、dl 集成；standard offset
+  3080 起。可并行分片：锚点按 crate、
+  dl 登记表；应用验证推送单线。
+  php-test 不刷新。
