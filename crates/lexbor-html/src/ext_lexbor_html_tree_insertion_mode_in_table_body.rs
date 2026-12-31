@@ -449,7 +449,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tree_current_node(
+unsafe fn lxb_html_tree_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     if (*(*tree).open_elements).length == 0 as size_t {

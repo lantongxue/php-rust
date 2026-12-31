@@ -1283,7 +1283,7 @@ unsafe fn msgpack_apc_unserializer(
 pub const PHP_MSGPACK_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"3.0.1\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MSGPACK_EMBED_STACK_SIZE: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe extern "C" fn msgpack_unserialize_root(
+pub(crate) unsafe fn msgpack_unserialize_root(
     mut unpack: *mut msgpack_unpack_data,
 ) -> *mut zval {
     (*unpack).deps = 0 as ::core::ffi::c_long;
@@ -1291,7 +1291,7 @@ pub(crate) unsafe extern "C" fn msgpack_unserialize_root(
     msgpack_unserialize_var_init(&raw mut (*unpack).var_hash);
     return ::core::ptr::null_mut::<zval>();
 }
-pub(crate) unsafe extern "C" fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_context) {
+pub(crate) unsafe fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_context) {
     (*ctx).cs = MSGPACK_CS_HEADER as ::core::ffi::c_int as ::core::ffi::c_uint;
     (*ctx).trail = 0 as ::core::ffi::c_uint;
     (*ctx).top = 0 as ::core::ffi::c_uint;
@@ -1299,7 +1299,7 @@ pub(crate) unsafe extern "C" fn msgpack_unserialize_init(mut ctx: *mut msgpack_u
         &raw mut (*ctx).user,
     );
 }
-unsafe extern "C" fn msgpack_unserialize_execute(
+unsafe fn msgpack_unserialize_execute(
     mut ctx: *mut msgpack_unpack_context,
     mut data: *const ::core::ffi::c_char,
     mut len: size_t,

@@ -117,7 +117,7 @@ pub type mbfl_convert_filter = _mbfl_convert_filter;
 use php_zend_helpers::mb_convert_buf_ensure;
 
 #[inline]
-pub(crate) unsafe extern "C" fn mb_convert_buf_add4(
+pub(crate) unsafe fn mb_convert_buf_add4(
     mut out: *mut ::core::ffi::c_uchar,
     mut c1: ::core::ffi::c_char,
     mut c2: ::core::ffi::c_char,

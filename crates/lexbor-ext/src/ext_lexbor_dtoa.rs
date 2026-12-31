@@ -26,7 +26,7 @@ pub const LEXBOR_DIYFP_SIGNIFICAND_SIZE: ::core::ffi::c_int = 64 as ::core::ffi:
 pub const LEXBOR_SIGNIFICAND_SHIFT: ::core::ffi::c_int = LEXBOR_DIYFP_SIGNIFICAND_SIZE
     - LEXBOR_DBL_SIGNIFICAND_SIZE;
 #[inline]
-extern "C" fn lexbor_diyfp_leading_zeros64(mut x: uint64_t) -> uint64_t {
+fn lexbor_diyfp_leading_zeros64(mut x: uint64_t) -> uint64_t {
     let mut n: uint64_t = 0;
     if php_zend_type_core::value_is_zero(x) {
         return 64 as uint64_t;
@@ -63,7 +63,7 @@ unsafe fn lexbor_diyfp_from_d2(
     return r;
 }
 #[inline]
-extern "C" fn lexbor_diyfp_shift_left(
+fn lexbor_diyfp_shift_left(
     mut v: lexbor_diyfp_t,
     mut shift: ::core::ffi::c_uint,
 ) -> lexbor_diyfp_t {
@@ -83,7 +83,7 @@ fn lexbor_diyfp_sub(
     };
 }
 #[inline]
-extern "C" fn lexbor_diyfp_mul(
+fn lexbor_diyfp_mul(
     mut lhs: lexbor_diyfp_t,
     mut rhs: lexbor_diyfp_t,
 ) -> lexbor_diyfp_t {
@@ -120,7 +120,7 @@ extern "C" fn lexbor_diyfp_mul(
     };
 }
 #[inline]
-extern "C" fn lexbor_diyfp_normalize(mut v: lexbor_diyfp_t) -> lexbor_diyfp_t {
+fn lexbor_diyfp_normalize(mut v: lexbor_diyfp_t) -> lexbor_diyfp_t {
     return lexbor_diyfp_shift_left(
         v,
         lexbor_diyfp_leading_zeros64(v.significand) as ::core::ffi::c_uint,

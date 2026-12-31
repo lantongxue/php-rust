@@ -627,7 +627,7 @@ unsafe fn lxb_css_rule_insert_next(
     (*rule).prev = root;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_create(
+unsafe fn lxb_css_rule_create(
     mut memory: *mut lxb_css_memory_t,
     mut size: size_t,
     mut type_0: lxb_css_rule_type_t,
@@ -642,7 +642,7 @@ unsafe extern "C" fn lxb_css_rule_create(
     return rule;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_list_create(
+unsafe fn lxb_css_rule_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_list_t {
     return lxb_css_rule_create(
@@ -696,7 +696,7 @@ unsafe fn lxb_css_rule_bad_style_create(
     ) as *mut lxb_css_rule_bad_style_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_declaration_list_create(
+unsafe fn lxb_css_rule_declaration_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_declaration_list_t {
     return lxb_css_rule_create(
@@ -721,7 +721,7 @@ unsafe fn lxb_css_rule_declaration_list_append(
     (*list).count = (*list).count.wrapping_add(1);
 }
 #[inline]
-unsafe extern "C" fn lxb_css_rule_declaration_create(
+unsafe fn lxb_css_rule_declaration_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_declaration_t {
     return lxb_css_rule_create(
@@ -742,14 +742,14 @@ fn lxb_css_parser_current_rule(parser: &lxb_css_parser_t) -> *mut lxb_css_syntax
     return parser.rules;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_set_context(
+unsafe fn lxb_css_parser_set_context(
     mut parser: *mut lxb_css_parser_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
     (*(*parser).rules).context = ctx;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_set_return(
+unsafe fn lxb_css_syntax_set_return(
     mut parser: *mut lxb_css_parser_t,
     mut value: *mut ::core::ffi::c_void,
 ) {
@@ -758,7 +758,7 @@ unsafe extern "C" fn lxb_css_syntax_set_return(
     *fresh0 = value;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_returned(
+unsafe fn lxb_css_syntax_returned(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut ::core::ffi::c_void {
     return (*(*parser).rules).returned;

@@ -121,7 +121,7 @@ use php_zend_helpers::mb_convert_buf_ensure;
 use php_zend_helpers::mb_convert_buf_add2;
 
 #[inline]
-unsafe extern "C" fn mb_convert_buf_add4(
+unsafe fn mb_convert_buf_add4(
     mut out: *mut ::core::ffi::c_uchar,
     mut c1: ::core::ffi::c_char,
     mut c2: ::core::ffi::c_char,
@@ -624,7 +624,7 @@ pub unsafe fn mbfl_filt_conv_base64dec_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn decode_base64(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
+fn decode_base64(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
     if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
         return c as ::core::ffi::c_int - 'A' as i32;
     } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {

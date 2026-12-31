@@ -6082,7 +6082,7 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
     }
     return c;
 }
-unsafe extern "C" fn mbfl_filt_conv_wchar_cp50220(
+unsafe fn mbfl_filt_conv_wchar_cp50220(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -6203,7 +6203,7 @@ unsafe fn mbfl_filt_conv_wchar_cp50220_flush(
     }
     return mbfl_filt_conv_any_jis_flush(filter);
 }
-unsafe extern "C" fn mbfl_filt_conv_wchar_cp50221(
+unsafe fn mbfl_filt_conv_wchar_cp50221(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {

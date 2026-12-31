@@ -326,7 +326,7 @@ pub unsafe extern "C" fn php_syslog(
 use php_zend_helpers::smart_string_alloc;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn smart_string_free_ex(mut str: *mut smart_string, mut persistent: bool) {
+pub(crate) unsafe fn smart_string_free_ex(mut str: *mut smart_string, mut persistent: bool) {
     if php_zend_type_core::ptr_is_present((*str).c.is_null()) {
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             free((*str).c as *mut ::core::ffi::c_void);
@@ -339,7 +339,7 @@ pub(crate) unsafe extern "C" fn smart_string_free_ex(mut str: *mut smart_string,
     (*str).a = (*str).len;
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn smart_string_appendc_ex(
+pub(crate) unsafe fn smart_string_appendc_ex(
     mut dest: *mut smart_string,
     mut ch: ::core::ffi::c_char,
     mut persistent: bool,

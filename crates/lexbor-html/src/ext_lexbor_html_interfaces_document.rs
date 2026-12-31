@@ -481,7 +481,7 @@ fn lxb_html_document_body_element(document: &lxb_html_document_t) -> *mut lxb_ht
     return document.body;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_document_original_ref(
+unsafe fn lxb_html_document_original_ref(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_document_t {
     if (*(document as *mut lxb_dom_node_t)).owner_document
@@ -493,7 +493,7 @@ unsafe extern "C" fn lxb_html_document_original_ref(
 }
 
 #[inline]
-unsafe extern "C" fn lxb_html_document_is_original(
+unsafe fn lxb_html_document_is_original(
     mut document: *mut lxb_html_document_t,
 ) -> bool {
     return (*(document as *mut lxb_dom_node_t)).owner_document
@@ -557,7 +557,7 @@ unsafe fn lxb_html_document_destroy_element(
     return lxb_dom_document_destroy_element(element);
 }
 #[inline]
-extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
+fn lxb_html_tokenizer_keep_duplicate_set(
     tkz: &mut lxb_html_tokenizer_t,
     mut keep: bool,
 ) {
@@ -572,7 +572,7 @@ extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
     };
 }
 #[inline]
-extern "C" fn lxb_html_parser_state(
+fn lxb_html_parser_state(
     parser: &mut lxb_html_parser_t,
 ) -> lxb_status_t {
     return (*parser).state as lxb_status_t;

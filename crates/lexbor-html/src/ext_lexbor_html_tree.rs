@@ -720,7 +720,7 @@ unsafe fn lexbor_array_obj_last(
         ) as *mut ::core::ffi::c_void;
 }
 #[inline]
-extern "C" fn lxb_html_tokenizer_callback_token_done_set(
+fn lxb_html_tokenizer_callback_token_done_set(
     tkz: &mut lxb_html_tokenizer_t,
     mut call_func: lxb_html_tokenizer_token_f,
     ctx: &mut ::core::ffi::c_void,
@@ -737,7 +737,7 @@ fn lxb_html_tokenizer_tmp_tag_id_set(tkz: &mut lxb_html_tokenizer_t, mut tag_id:
     tkz.tmp_tag_id = tag_id;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_create_node(
+unsafe fn lxb_html_tree_create_node(
     mut tree: *mut lxb_html_tree_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
@@ -754,7 +754,7 @@ fn lxb_html_tree_node_is(
         && (*node).ns == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_current_node(
+unsafe fn lxb_html_tree_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     if (*(*tree).open_elements).length == 0 as size_t {
@@ -787,7 +787,7 @@ unsafe fn lxb_html_tree_insert_html_element(
     );
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insert_node(
+unsafe fn lxb_html_tree_insert_node(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut ipos: lxb_html_tree_insertion_position_t,
@@ -802,7 +802,7 @@ unsafe extern "C" fn lxb_html_tree_insert_node(
     lxb_dom_node_insert_child_wo_events(to, node);
 }
 #[inline]
-extern "C" fn lxb_html_tree_mathml_text_integration_point(
+fn lxb_html_tree_mathml_text_integration_point(
     node: &mut lxb_dom_node_t,
 ) -> bool {
     if (*node).ns == LXB_NS_MATH as ::core::ffi::c_int as uintptr_t {
@@ -1196,20 +1196,20 @@ static mut lxb_html_tree_res_attr_adjust_foreign_map: [lxb_html_tree_res_attr_ad
     },
 ];
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_first(
+unsafe fn lxb_html_tree_open_elements_first(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     return lexbor_array_get((*tree).open_elements, 0 as size_t) as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_get(
+unsafe fn lxb_html_tree_open_elements_get(
     mut tree: *mut lxb_html_tree_t,
     mut idx: size_t,
 ) -> *mut lxb_dom_node_t {
     return lexbor_array_get((*tree).open_elements, idx) as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_push(
+unsafe fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
@@ -1246,7 +1246,7 @@ unsafe fn lxb_html_tree_active_formatting_insert(
     );
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_active_formatting_remove(
+unsafe fn lxb_html_tree_active_formatting_remove(
     mut tree: *mut lxb_html_tree_t,
     mut idx: size_t,
 ) {

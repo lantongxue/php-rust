@@ -317,7 +317,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-pub(crate) extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
+pub(crate) fn lxb_css_syntax_tokenizer_buffer_set(
     tkz: &mut lxb_css_syntax_tokenizer_t,
     data: &lxb_char_t,
     mut size: size_t,
@@ -328,7 +328,7 @@ pub(crate) extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
 }
 use crate::ext_lexbor_css_declaration::lxb_css_rule_create as lxb_css_rule_create;
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_rule_list_create(
+pub(crate) unsafe fn lxb_css_rule_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_list_t {
     return lxb_css_rule_create(
@@ -338,7 +338,7 @@ pub(crate) unsafe extern "C" fn lxb_css_rule_list_create(
     ) as *mut lxb_css_rule_list_t;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_rule_declaration_list_create(
+pub(crate) unsafe fn lxb_css_rule_declaration_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_declaration_list_t {
     return lxb_css_rule_create(
@@ -348,14 +348,14 @@ pub(crate) unsafe extern "C" fn lxb_css_rule_declaration_list_create(
     ) as *mut lxb_css_rule_declaration_list_t;
 }
 #[inline]
-pub(crate) extern "C" fn lxb_css_parser_is_running(
+pub(crate) fn lxb_css_parser_is_running(
     parser: &mut lxb_css_parser_t,
 ) -> bool {
     return (*parser).stage as ::core::ffi::c_uint
         == LXB_CSS_PARSER_RUN as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_parser_buffer_set(
+pub(crate) unsafe fn lxb_css_parser_buffer_set(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,

@@ -558,7 +558,7 @@ fn lxb_html_tree_node_is(
         && (*node).ns == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_current_node(
+unsafe fn lxb_html_tree_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     if (*(*tree).open_elements).length == 0 as size_t {
@@ -582,7 +582,7 @@ unsafe fn lxb_html_tree_insert_html_element(
     );
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insert_node(
+unsafe fn lxb_html_tree_insert_node(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut ipos: lxb_html_tree_insertion_position_t,
@@ -597,7 +597,7 @@ unsafe extern "C" fn lxb_html_tree_insert_node(
     lxb_dom_node_insert_child_wo_events(to, node);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_acknowledge_token_self_closing(
+unsafe fn lxb_html_tree_acknowledge_token_self_closing(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) {
@@ -611,7 +611,7 @@ unsafe extern "C" fn lxb_html_tree_acknowledge_token_self_closing(
     }
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_push(
+unsafe fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
@@ -649,7 +649,7 @@ unsafe fn lxb_html_tree_template_insertion_push(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_template_insertion_pop(
+unsafe fn lxb_html_tree_template_insertion_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> lxb_html_tree_insertion_mode_f {
     let mut tmp_ins: *mut lxb_html_tree_template_insertion_t = ::core::ptr::null_mut::<

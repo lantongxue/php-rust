@@ -264,13 +264,13 @@ fn is_not_semicolon_or_equals(mut c: ::core::ffi::c_char) -> bool {
 fn is_not_quote_or_backslash(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_not_quote_or_backslash(c);
 }
-extern "C" fn is_http_tab_or_space(mut c: ::core::ffi::c_char) -> bool {
+fn is_http_tab_or_space(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_http_tab_or_space(c);
 }
 fn is_http_whitespace(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_http_whitespace(c);
 }
-extern "C" fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) -> bool {
+fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) -> bool {
     return crate::libxml_core::is_http_quoted_string_token(c);
 }
 #[inline(always)]
@@ -341,10 +341,10 @@ unsafe fn collect_an_http_quoted_string_with_extract_value(
     *position_out = position;
     return value;
 }
-extern "C" fn is_ascii_alpha_numeric(mut c: ::core::ffi::c_char) -> bool {
+fn is_ascii_alpha_numeric(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_ascii_alpha_numeric(c);
 }
-extern "C" fn is_http_token(mut c: ::core::ffi::c_char) -> bool {
+fn is_http_token(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_http_token(c);
 }
 unsafe fn is_empty_string_or_does_not_solely_contain_http_token_code_points(

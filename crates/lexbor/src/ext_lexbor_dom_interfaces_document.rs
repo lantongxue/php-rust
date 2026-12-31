@@ -360,7 +360,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_dom_document_create_interface(
+pub(crate) unsafe fn lxb_dom_document_create_interface(
     mut document: *mut lxb_dom_document_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
@@ -388,7 +388,7 @@ unsafe fn lxb_dom_document_destroy_struct(
 use php_lexbor_helpers::lxb_dom_document_create_text;
 
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_dom_document_destroy_text(
+pub(crate) unsafe fn lxb_dom_document_destroy_text(
     mut document: *mut lxb_dom_document_t,
     mut text: *mut lxb_char_t,
 ) -> *mut ::core::ffi::c_void {

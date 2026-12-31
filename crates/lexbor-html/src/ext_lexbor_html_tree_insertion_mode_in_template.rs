@@ -471,7 +471,7 @@ unsafe fn lxb_html_tree_template_insertion_push(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_template_insertion_pop(
+unsafe fn lxb_html_tree_template_insertion_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> lxb_html_tree_insertion_mode_f {
     let mut tmp_ins: *mut lxb_html_tree_template_insertion_t = ::core::ptr::null_mut::<

@@ -531,7 +531,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LEXBOR_STR_RES_MAP_CHAR_WHITESPACE: ::core::ffi::c_int = 0x2
     as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tree_current_node(
+unsafe fn lxb_html_tree_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     if (*(*tree).open_elements).length == 0 as size_t {
@@ -552,7 +552,7 @@ unsafe fn lxb_html_tree_adjusted_current_node(
     return lxb_html_tree_current_node(tree);
 }
 #[inline]
-extern "C" fn lxb_html_tree_mathml_text_integration_point(
+fn lxb_html_tree_mathml_text_integration_point(
     node: &mut lxb_dom_node_t,
 ) -> bool {
     if (*node).ns == LXB_NS_MATH as ::core::ffi::c_int as uintptr_t {

@@ -588,7 +588,7 @@ fn lxb_dom_node_type(node: &lxb_dom_node_t) -> lxb_dom_node_type_t {
 }
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lexbor_hash_entry_str(
+unsafe fn lexbor_hash_entry_str(
     mut entry: *const lexbor_hash_entry_t,
 ) -> *mut lxb_char_t {
     if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
@@ -598,7 +598,7 @@ unsafe extern "C" fn lexbor_hash_entry_str(
 }
 
 #[inline]
-unsafe extern "C" fn lxb_dom_document_destroy_interface(
+unsafe fn lxb_dom_document_destroy_interface(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     return (*(*(intrfc as *mut lxb_dom_node_t)).owner_document)
@@ -607,7 +607,7 @@ unsafe extern "C" fn lxb_dom_document_destroy_interface(
 }
 
 #[inline]
-unsafe extern "C" fn lxb_dom_document_create_text(
+unsafe fn lxb_dom_document_create_text(
     mut document: *mut lxb_dom_document_t,
     mut len: size_t,
 ) -> *mut lxb_char_t {
@@ -618,14 +618,14 @@ unsafe extern "C" fn lxb_dom_document_create_text(
 }
 
 #[inline]
-unsafe extern "C" fn lxb_dom_document_owner(
+unsafe fn lxb_dom_document_owner(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
     return (*(document as *mut lxb_dom_node_t)).owner_document;
 }
 
 #[inline]
-unsafe extern "C" fn lxb_dom_attr_value(
+unsafe fn lxb_dom_attr_value(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -642,7 +642,7 @@ unsafe extern "C" fn lxb_dom_attr_value(
 }
 
 #[inline]
-unsafe extern "C" fn lxb_dom_document_type_name(
+unsafe fn lxb_dom_document_type_name(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -669,7 +669,7 @@ unsafe extern "C" fn lxb_dom_document_type_name(
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_processing_instruction_target(
+unsafe fn lxb_dom_processing_instruction_target(
     mut pi: *mut lxb_dom_processing_instruction_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

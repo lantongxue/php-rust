@@ -113,7 +113,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[inline]
-unsafe extern "C" fn lxb_html_document_original_ref(
+unsafe fn lxb_html_document_original_ref(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_document_t {
     if (*(document as *mut lxb_dom_node_t)).owner_document

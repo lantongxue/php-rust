@@ -209,7 +209,7 @@ unsafe fn lxb_html_tree_active_formatting_push(
     );
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_active_formatting_remove(
+unsafe fn lxb_html_tree_active_formatting_remove(
     mut tree: *mut lxb_html_tree_t,
     mut idx: size_t,
 ) {

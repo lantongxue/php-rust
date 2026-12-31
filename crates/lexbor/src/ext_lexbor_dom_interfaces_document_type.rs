@@ -228,7 +228,7 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lexbor_hash_entry_str(
+unsafe fn lexbor_hash_entry_str(
     mut entry: *const lexbor_hash_entry_t,
 ) -> *mut lxb_char_t {
     if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
@@ -238,7 +238,7 @@ unsafe extern "C" fn lexbor_hash_entry_str(
 }
 
 #[inline]
-unsafe extern "C" fn lxb_dom_document_create_text(
+unsafe fn lxb_dom_document_create_text(
     mut document: *mut lxb_dom_document_t,
     mut len: size_t,
 ) -> *mut lxb_char_t {
@@ -249,21 +249,21 @@ unsafe extern "C" fn lxb_dom_document_create_text(
 }
 
 #[inline]
-unsafe extern "C" fn lxb_dom_document_destroy_text(
+unsafe fn lxb_dom_document_destroy_text(
     mut document: *mut lxb_dom_document_t,
     mut text: *mut lxb_char_t,
 ) -> *mut ::core::ffi::c_void {
     return lexbor_mraw_free((*document).text, text as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe extern "C" fn lxb_dom_document_owner(
+unsafe fn lxb_dom_document_owner(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
     return (*(document as *mut lxb_dom_node_t)).owner_document;
 }
 
 #[inline]
-unsafe extern "C" fn lxb_dom_document_type_name(
+unsafe fn lxb_dom_document_type_name(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

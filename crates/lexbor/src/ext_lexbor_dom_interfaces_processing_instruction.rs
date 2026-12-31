@@ -117,7 +117,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_dom_document_owner;
 
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_dom_processing_instruction_target(
+pub(crate) unsafe fn lxb_dom_processing_instruction_target(
     mut pi: *mut lxb_dom_processing_instruction_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

@@ -465,7 +465,7 @@ use php_zend_helpers::smart_str_appendl;
 
 pub const MSGPACK_EMBED_STACK_SIZE: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn msgpack_unserialize_root(
+unsafe fn msgpack_unserialize_root(
     mut unpack: *mut msgpack_unpack_data,
 ) -> *mut zval {
     (*unpack).deps = 0 as ::core::ffi::c_long;
@@ -473,7 +473,7 @@ unsafe extern "C" fn msgpack_unserialize_root(
     msgpack_unserialize_var_init(&raw mut (*unpack).var_hash);
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_context) {
+unsafe fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_context) {
     (*ctx).cs = MSGPACK_CS_HEADER as ::core::ffi::c_int as ::core::ffi::c_uint;
     (*ctx).trail = 0 as ::core::ffi::c_uint;
     (*ctx).top = 0 as ::core::ffi::c_uint;
@@ -481,7 +481,7 @@ unsafe extern "C" fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_conte
         &raw mut (*ctx).user,
     );
 }
-unsafe extern "C" fn msgpack_unserialize_execute(
+unsafe fn msgpack_unserialize_execute(
     mut ctx: *mut msgpack_unpack_context,
     mut data: *const ::core::ffi::c_char,
     mut len: size_t,

@@ -501,7 +501,7 @@ pub static mut php_ini_scanned_path: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
 pub static mut php_ini_scanned_files: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
-unsafe extern "C" fn php_ini_displayer_cb(
+unsafe fn php_ini_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {

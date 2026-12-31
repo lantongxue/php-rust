@@ -532,7 +532,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_rule_create(
+pub(crate) unsafe fn lxb_css_rule_create(
     mut memory: *mut lxb_css_memory_t,
     mut size: size_t,
     mut type_0: lxb_css_rule_type_t,
@@ -547,7 +547,7 @@ pub(crate) unsafe extern "C" fn lxb_css_rule_create(
     return rule;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_rule_declaration_create(
+pub(crate) unsafe fn lxb_css_rule_declaration_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_declaration_t {
     return lxb_css_rule_create(

@@ -350,7 +350,7 @@ struct enum_data {
     fci: zend_fcall_info,
     fcc: zend_fcall_info_cache,
 }
-unsafe extern "C" fn enum_char_type_callback(
+unsafe fn enum_char_type_callback(
     context: *mut enum_data,
     start: i32,
     limit: i32,
@@ -409,7 +409,7 @@ pub unsafe fn zim_IntlChar_enumCharTypes(
     zend_release_fcall_info_cache(&raw mut context.fcc);
 }
 
-unsafe extern "C" fn enum_char_names_callback(
+unsafe fn enum_char_names_callback(
     context: *mut enum_data,
     code: i32,
     name_choice: i32,

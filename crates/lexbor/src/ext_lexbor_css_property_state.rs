@@ -1439,7 +1439,7 @@ pub const LONG_MIN: ::core::ffi::c_long = -__LONG_MAX__ - 1 as ::core::ffi::c_lo
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn lexbor_conv_double_to_long(
+fn lexbor_conv_double_to_long(
     mut number: ::core::ffi::c_double,
 ) -> ::core::ffi::c_long {
     if number > LONG_MAX as ::core::ffi::c_double {

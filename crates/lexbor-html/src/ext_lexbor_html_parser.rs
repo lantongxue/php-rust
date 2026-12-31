@@ -476,7 +476,7 @@ fn lxb_html_tokenizer_tree_set(tkz: &mut lxb_html_tokenizer_t, mut tree: *mut lx
     tkz.tree = tree;
 }
 #[inline]
-extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
+fn lxb_html_tokenizer_keep_duplicate_set(
     tkz: &mut lxb_html_tokenizer_t,
     mut keep: bool,
 ) {
@@ -491,7 +491,7 @@ extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
     };
 }
 #[inline]
-unsafe extern "C" fn lxb_html_document_is_original(
+unsafe fn lxb_html_document_is_original(
     mut document: *mut lxb_html_document_t,
 ) -> bool {
     return (*(document as *mut lxb_dom_node_t)).owner_document
@@ -545,7 +545,7 @@ fn lxb_html_parser_status(parser: &lxb_html_parser_t) -> lxb_status_t {
     return parser.status;
 }
 #[inline]
-extern "C" fn lxb_html_parser_state(
+fn lxb_html_parser_state(
     parser: &mut lxb_html_parser_t,
 ) -> lxb_status_t {
     return (*parser).state as lxb_status_t;
@@ -564,7 +564,7 @@ unsafe fn lxb_html_parser_scripting_set(
     lxb_html_tree_scripting_set(&mut *((*parser).tree), scripting);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_push(
+unsafe fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {

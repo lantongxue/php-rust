@@ -253,7 +253,7 @@ pub const LONG_MAX: ::core::ffi::c_long = __LONG_MAX__;
 pub const LONG_MIN: ::core::ffi::c_long = -__LONG_MAX__ - 1 as ::core::ffi::c_long;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn lexbor_conv_double_to_long(
+fn lexbor_conv_double_to_long(
     mut number: ::core::ffi::c_double,
 ) -> ::core::ffi::c_long {
     if number > LONG_MAX as ::core::ffi::c_double {
@@ -265,7 +265,7 @@ extern "C" fn lexbor_conv_double_to_long(
     return number as ::core::ffi::c_long;
 }
 #[inline]
-extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
+fn lxb_css_syntax_tokenizer_buffer_set(
     tkz: &mut lxb_css_syntax_tokenizer_t,
     data: &lxb_char_t,
     mut size: size_t,
@@ -275,7 +275,7 @@ extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
     (*tkz).in_end = (data as *const lxb_char_t).wrapping_offset(size as isize);
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_buffer_set(
+unsafe fn lxb_css_parser_buffer_set(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,

@@ -428,7 +428,7 @@ pub(crate) fn lxb_html_tree_node_is(
         && (*node).ns == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_html_tree_current_node(
+pub(crate) unsafe fn lxb_html_tree_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     if (*(*tree).open_elements).length == 0 as size_t {

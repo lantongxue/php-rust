@@ -1057,7 +1057,7 @@ pub const SAPI_DEFAULT_MIMETYPE: [::core::ffi::c_char; 10] =
 pub const PARSE_STRING: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const MBSTRING_MIN_WCHAR_BUFSIZE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn mb_convert_buf_init(
+unsafe fn mb_convert_buf_init(
     mut buf: *mut mb_convert_buf,
     mut initsize: size_t,
     mut repl_char: uint32_t,
@@ -1284,7 +1284,7 @@ use php_zend_helpers::mb_convert_buf_add;
 use php_zend_helpers::mb_convert_buf_add2;
 
 #[inline]
-unsafe extern "C" fn mb_convert_buf_add3(
+unsafe fn mb_convert_buf_add3(
     mut out: *mut ::core::ffi::c_uchar,
     mut c1: ::core::ffi::c_char,
     mut c2: ::core::ffi::c_char,
@@ -1302,7 +1302,7 @@ unsafe extern "C" fn mb_convert_buf_add3(
     return out;
 }
 #[inline]
-unsafe extern "C" fn mb_convert_buf_add4(
+unsafe fn mb_convert_buf_add4(
     mut out: *mut ::core::ffi::c_uchar,
     mut c1: ::core::ffi::c_char,
     mut c2: ::core::ffi::c_char,
@@ -1358,7 +1358,7 @@ unsafe fn mb_convert_buf_appendn(
     return out;
 }
 #[inline]
-unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
+unsafe fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
     let mut ret: *mut zend_string = (*buf).str_0;
     zend_gc_set_refcount(&mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = GC_STRING as uint32_t;
@@ -1372,7 +1372,7 @@ unsafe extern "C" fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> 
 }
 
 #[inline]
-unsafe extern "C" fn mb_convert_buf_result(
+unsafe fn mb_convert_buf_result(
     mut buf: *mut mb_convert_buf,
     mut enc: *const mbfl_encoding,
 ) -> *mut zend_string {
@@ -14789,7 +14789,7 @@ unsafe fn php_mb_populate_current_detect_order_list() {
     mbstring_globals.current_detect_order_list = entry;
     mbstring_globals.current_detect_order_list_size = nentries;
 }
-unsafe extern "C" fn php_mb_encoding_translation() -> ::core::ffi::c_int {
+unsafe fn php_mb_encoding_translation() -> ::core::ffi::c_int {
     return mbstring_globals.encoding_translation as ::core::ffi::c_int;
 }
 #[no_mangle]
@@ -15998,7 +15998,7 @@ pub unsafe fn zif_mb_encode_mimeheader(
             IS_STRING_EX
         }) as uint32_t;
 }
-extern "C" fn decode_base64(mut c: ::core::ffi::c_uchar) -> int8_t {
+fn decode_base64(mut c: ::core::ffi::c_uchar) -> int8_t {
     if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
         return (c as ::core::ffi::c_int - 'A' as i32) as int8_t;
     } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {

@@ -2670,7 +2670,7 @@ unsafe fn clear_last_error() {
         core_globals.last_error_file = ::core::ptr::null_mut::<zend_string>();
     }
 }
-unsafe extern "C" fn php_error_cb(
+unsafe fn php_error_cb(
     mut orig_type: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     error_lineno: uint32_t,

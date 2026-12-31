@@ -463,7 +463,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tree_create_node(
+unsafe fn lxb_html_tree_create_node(
     mut tree: *mut lxb_html_tree_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
@@ -472,7 +472,7 @@ unsafe extern "C" fn lxb_html_tree_create_node(
         as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insert_node(
+unsafe fn lxb_html_tree_insert_node(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut ipos: lxb_html_tree_insertion_position_t,
@@ -487,7 +487,7 @@ unsafe extern "C" fn lxb_html_tree_insert_node(
     lxb_dom_node_insert_child_wo_events(to, node);
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_push(
+unsafe fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {

@@ -400,7 +400,7 @@ unsafe fn lxb_css_selectors_list_append_next(
     (*selectors).list_last = list;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_failed_set_by_id(
+unsafe fn lxb_css_parser_failed_set_by_id(
     mut parser: *mut lxb_css_parser_t,
     mut idx: ::core::ffi::c_int,
     mut is: bool,
@@ -411,13 +411,13 @@ unsafe extern "C" fn lxb_css_parser_failed_set_by_id(
     }
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_is_failed(
+unsafe fn lxb_css_parser_is_failed(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     return (*(*parser).rules).failed;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_set_ok(mut parser: *mut lxb_css_parser_t) {
+unsafe fn lxb_css_parser_set_ok(mut parser: *mut lxb_css_parser_t) {
     (*(*parser).rules).failed = false_0 != 0;
     (*parser).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
@@ -429,13 +429,13 @@ unsafe fn lxb_css_parser_state_set(
     (*(*parser).rules).state = state;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_rule_deep(
+unsafe fn lxb_css_parser_rule_deep(
     mut parser: *mut lxb_css_parser_t,
 ) -> size_t {
     return (*(*parser).rules).deep;
 }
 #[inline]
-extern "C" fn lxb_css_parser_states_pop(
+fn lxb_css_parser_states_pop(
     parser: &mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
     let fresh0 = (*parser).states;
@@ -443,7 +443,7 @@ extern "C" fn lxb_css_parser_states_pop(
     return fresh0;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_states_to_root(
+unsafe fn lxb_css_parser_states_to_root(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
     let mut entry: *mut lxb_css_parser_state_t = (*parser).states;
@@ -454,7 +454,7 @@ unsafe extern "C" fn lxb_css_parser_states_to_root(
     return entry;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_states_set_back(
+unsafe fn lxb_css_parser_states_set_back(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     let mut entry: *const lxb_css_parser_state_t = (*parser).states;

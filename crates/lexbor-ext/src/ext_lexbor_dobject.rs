@@ -50,7 +50,7 @@ pub const LEXBOR_MEM_ALIGN_STEP: ::core::ffi::c_ulong = ::core::mem::size_of::<
 >() as ::core::ffi::c_ulong;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
+fn lexbor_mem_align(mut size: size_t) -> size_t {
     return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP as size_t) != 0 as size_t {
         size.wrapping_add(
             (LEXBOR_MEM_ALIGN_STEP as size_t)

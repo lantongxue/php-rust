@@ -498,7 +498,7 @@ unsafe fn lexbor_plog_push(
     return entry as *mut ::core::ffi::c_void;
 }
 #[inline]
-unsafe extern "C" fn lxb_encoding_encode_init_single(
+unsafe fn lxb_encoding_encode_init_single(
     mut encode: *mut lxb_encoding_encode_t,
     mut encoding_data: *const lxb_encoding_data_t,
 ) -> lxb_status_t {

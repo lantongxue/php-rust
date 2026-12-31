@@ -63,7 +63,7 @@ pub const SIZE_MAX: size_t = size_t::MAX;
 use php_lexbor_helpers::lexbor_mem_align;
 
 #[inline]
-extern "C" fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
+fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
     return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as size_t {
         size.wrapping_sub(size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP))
     } else {
@@ -71,7 +71,7 @@ extern "C" fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
     };
 }
 #[inline]
-unsafe extern "C" fn lexbor_mraw_data_size(
+unsafe fn lexbor_mraw_data_size(
     mut data: *mut ::core::ffi::c_void,
 ) -> size_t {
     return *((data as *mut uint8_t)

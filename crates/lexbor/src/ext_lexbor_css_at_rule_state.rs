@@ -252,14 +252,14 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_parser_failed_set(
+pub(crate) unsafe fn lxb_css_parser_failed_set(
     mut parser: *mut lxb_css_parser_t,
     mut is: bool,
 ) {
     (*(*parser).rules).failed = is;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_syntax_set_return(
+pub(crate) unsafe fn lxb_css_syntax_set_return(
     mut parser: *mut lxb_css_parser_t,
     mut value: *mut ::core::ffi::c_void,
 ) {
@@ -268,7 +268,7 @@ pub(crate) unsafe extern "C" fn lxb_css_syntax_set_return(
     *fresh0 = value;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_css_syntax_returned(
+pub(crate) unsafe fn lxb_css_syntax_returned(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut ::core::ffi::c_void {
     return (*(*parser).rules).returned;

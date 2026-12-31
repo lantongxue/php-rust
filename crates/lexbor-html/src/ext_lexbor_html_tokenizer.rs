@@ -491,7 +491,7 @@ fn lxb_html_tokenizer_tags(tkz: &lxb_html_tokenizer_t) -> *mut lexbor_hash_t {
     return tkz.tags;
 }
 #[inline]
-extern "C" fn lxb_html_tokenizer_callback_token_done_set(
+fn lxb_html_tokenizer_callback_token_done_set(
     tkz: &mut lxb_html_tokenizer_t,
     mut call_func: lxb_html_tokenizer_token_f,
     ctx: &mut ::core::ffi::c_void,
@@ -539,7 +539,7 @@ fn lxb_html_tokenizer_input_validation_set(
     };
 }
 #[inline]
-extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
+fn lxb_html_tokenizer_keep_duplicate_set(
     tkz: &mut lxb_html_tokenizer_t,
     mut keep: bool,
 ) {
@@ -554,7 +554,7 @@ extern "C" fn lxb_html_tokenizer_keep_duplicate_set(
     };
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_current_node(
+unsafe fn lxb_html_tree_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     if (*(*tree).open_elements).length == 0 as size_t {

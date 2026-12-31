@@ -1139,19 +1139,19 @@ pub unsafe fn mbfl_filt_conv_wchar_utf7_flush(
     return 0 as ::core::ffi::c_int;
 }
 #[inline]
-extern "C" fn is_base64_end(mut c: ::core::ffi::c_uchar) -> bool {
+fn is_base64_end(mut c: ::core::ffi::c_uchar) -> bool {
     return crate::mbstring_core::is_base64_end(c);
 }
-extern "C" fn is_optional_direct(mut c: ::core::ffi::c_uchar) -> bool {
+fn is_optional_direct(mut c: ::core::ffi::c_uchar) -> bool {
     return crate::mbstring_core::is_optional_direct(c);
 }
-extern "C" fn can_end_base64(mut c: uint32_t) -> bool {
+fn can_end_base64(mut c: uint32_t) -> bool {
     return crate::mbstring_core::can_end_base64(c);
 }
-extern "C" fn decode_base64(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
+fn decode_base64(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
     return crate::mbstring_core::decode_base64(c);
 }
-unsafe extern "C" fn handle_utf16_cp(
+unsafe fn handle_utf16_cp(
     mut cp: uint16_t,
     mut out: *mut uint32_t,
     mut surrogate1: *mut uint16_t,
@@ -1196,7 +1196,7 @@ unsafe extern "C" fn handle_utf16_cp(
     }
     return out;
 }
-unsafe extern "C" fn handle_base64_end(
+unsafe fn handle_base64_end(
     mut n: ::core::ffi::c_uchar,
     mut p: *mut *mut ::core::ffi::c_uchar,
     mut out: *mut uint32_t,
@@ -1398,7 +1398,7 @@ unsafe fn mb_utf7_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-extern "C" fn should_direct_encode(mut c: uint32_t) -> bool {
+fn should_direct_encode(mut c: uint32_t) -> bool {
     return crate::mbstring_core::should_direct_encode(c);
 }
 unsafe fn mb_wchar_to_utf7(
@@ -1593,10 +1593,10 @@ unsafe fn mb_wchar_to_utf7(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-extern "C" fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
+fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
     return crate::mbstring_core::is_utf16_cp_valid(cp, is_surrogate);
 }
-extern "C" fn can_encode_directly(mut c: ::core::ffi::c_uchar) -> bool {
+fn can_encode_directly(mut c: ::core::ffi::c_uchar) -> bool {
     return crate::mbstring_core::can_encode_directly(c);
 }
 unsafe fn mb_check_utf7(
@@ -1753,7 +1753,7 @@ pub const DIRECT: ::core::ffi::c_int = 0xfd as ::core::ffi::c_int;
 pub const ASCII: ::core::ffi::c_int = 0xfe as ::core::ffi::c_int;
 pub const ILLEGAL: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 #[inline]
-extern "C" fn is_base64_end_valid(
+fn is_base64_end_valid(
     mut n: ::core::ffi::c_uchar,
     mut gap: bool,
     mut is_surrogate: bool,
@@ -1764,7 +1764,7 @@ extern "C" fn is_base64_end_valid(
         || n as ::core::ffi::c_int == ILLEGAL);
 }
 #[inline]
-extern "C" fn has_surrogate(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
+fn has_surrogate(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
     return crate::mbstring_core::has_surrogate(cp, is_surrogate);
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
