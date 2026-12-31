@@ -45,8 +45,7 @@ pub static mut uriSafeToPointToA: *const ::core::ffi::c_char = b"X\0" as *const 
     as *const ::core::ffi::c_char;
 pub static mut uriConstPwdA: *const ::core::ffi::c_char = b".\0" as *const u8
     as *const ::core::ffi::c_char;
-pub static mut uriConstParentA: *const ::core::ffi::c_char = b"..\0" as *const u8
-    as *const ::core::ffi::c_char;
+
 pub unsafe fn uriResetUriA(mut uri: *mut UriUriA) {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return;

@@ -290,11 +290,11 @@ pub struct XML_Memory_Handling_Suite {
     pub free_fcn: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
 }
 pub type XML_Error = ::core::ffi::c_uint;
-pub const XML_ERROR_CANT_CHANGE_FEATURE_ONCE_PARSING: XML_Error = 26;
-pub const XML_ERROR_FEATURE_REQUIRES_XML_DTD: XML_Error = 25;
-pub const XML_ERROR_ENTITY_DECLARED_IN_PE: XML_Error = 24;
-pub const XML_ERROR_UNEXPECTED_STATE: XML_Error = 23;
-pub const XML_ERROR_NOT_STANDALONE: XML_Error = 22;
+
+
+
+
+
 pub const XML_ERROR_EXTERNAL_ENTITY_HANDLING: XML_Error = 21;
 pub const XML_ERROR_UNCLOSED_CDATA_SECTION: XML_Error = 20;
 pub const XML_ERROR_INCORRECT_ENCODING: XML_Error = 19;

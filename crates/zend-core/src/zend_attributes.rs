@@ -2465,8 +2465,7 @@ pub const ZEND_ATTRIBUTE_TARGET_CLASS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_TARGET_ALL: ::core::ffi::c_int =
     ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int;
-pub const ZEND_ATTRIBUTE_FLAGS: ::core::ffi::c_int =
-    ((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int;
+
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_STRICT_TYPES: ::core::ffi::c_int =

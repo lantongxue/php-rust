@@ -273,14 +273,14 @@ pub type yysymbol_kind_t = ::core::ffi::c_int;
 
 
 
-pub const YYSYMBOL_expr: yysymbol_kind_t = 54;
 
 
 
 
 
 
-pub const YYSYMBOL_statement: yysymbol_kind_t = 47;
+
+
 
 pub const YYSYMBOL_YYACCEPT: yysymbol_kind_t = 45;
 
@@ -308,7 +308,7 @@ pub const YYSYMBOL_YYACCEPT: yysymbol_kind_t = 45;
 
 
 
-pub const YYSYMBOL_19_: yysymbol_kind_t = 19;
+
 
 
 

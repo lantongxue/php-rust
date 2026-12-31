@@ -826,37 +826,37 @@ pub struct _xsltStylePreComp {
     pub nsNr: ::core::ffi::c_int,
 }
 pub type xsltStyleType = ::core::ffi::c_uint;
-pub const XSLT_FUNC_EXTENSION: xsltStyleType = 22;
-pub const XSLT_FUNC_WHEN: xsltStyleType = 21;
-pub const XSLT_FUNC_VARIABLE: xsltStyleType = 20;
-pub const XSLT_FUNC_PARAM: xsltStyleType = 19;
-pub const XSLT_FUNC_WITHPARAM: xsltStyleType = 18;
-pub const XSLT_FUNC_DOCUMENT: xsltStyleType = 17;
-pub const XSLT_FUNC_FOREACH: xsltStyleType = 16;
-pub const XSLT_FUNC_IF: xsltStyleType = 15;
-pub const XSLT_FUNC_CHOOSE: xsltStyleType = 14;
-pub const XSLT_FUNC_APPLYTEMPLATES: xsltStyleType = 13;
-pub const XSLT_FUNC_CALLTEMPLATE: xsltStyleType = 12;
-pub const XSLT_FUNC_APPLYIMPORTS: xsltStyleType = 11;
-pub const XSLT_FUNC_NUMBER: xsltStyleType = 10;
-pub const XSLT_FUNC_VALUEOF: xsltStyleType = 9;
-pub const XSLT_FUNC_COPYOF: xsltStyleType = 8;
-pub const XSLT_FUNC_PI: xsltStyleType = 7;
-pub const XSLT_FUNC_COMMENT: xsltStyleType = 6;
-pub const XSLT_FUNC_ATTRIBUTE: xsltStyleType = 5;
-pub const XSLT_FUNC_ELEMENT: xsltStyleType = 4;
-pub const XSLT_FUNC_TEXT: xsltStyleType = 3;
-pub const XSLT_FUNC_SORT: xsltStyleType = 2;
-pub const XSLT_FUNC_COPY: xsltStyleType = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub type xsltSortFunc = php_zend_layout::XsltSortFunc<xsltTransformContextPtr, xmlNodePtr>;
 pub type xsltTransformState = ::core::ffi::c_uint;
-pub const XSLT_STATE_STOPPED: xsltTransformState = 2;
-pub const XSLT_STATE_ERROR: xsltTransformState = 1;
-pub const XSLT_STATE_OK: xsltTransformState = 0;
+
+
+
 pub type xsltOutputType = ::core::ffi::c_uint;
-pub const XSLT_OUTPUT_TEXT: xsltOutputType = 2;
-pub const XSLT_OUTPUT_HTML: xsltOutputType = 1;
-pub const XSLT_OUTPUT_XML: xsltOutputType = 0;
+
+
+
 pub type xsltDecimalFormatPtr = *mut xsltDecimalFormat;
 pub type xsltDecimalFormat = _xsltDecimalFormat;
 #[derive(Copy, Clone)]

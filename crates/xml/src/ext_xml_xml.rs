@@ -782,11 +782,11 @@ pub const XML_PARSE_DTDLOAD: C2RustUnnamed_15 = 4;
 pub const XML_PARSE_NOENT: C2RustUnnamed_15 = 2;
 pub const XML_PARSE_RECOVER: C2RustUnnamed_15 = 1;
 pub type XML_Error = ::core::ffi::c_uint;
-pub const XML_ERROR_CANT_CHANGE_FEATURE_ONCE_PARSING: XML_Error = 26;
-pub const XML_ERROR_FEATURE_REQUIRES_XML_DTD: XML_Error = 25;
-pub const XML_ERROR_ENTITY_DECLARED_IN_PE: XML_Error = 24;
-pub const XML_ERROR_UNEXPECTED_STATE: XML_Error = 23;
-pub const XML_ERROR_NOT_STANDALONE: XML_Error = 22;
+
+
+
+
+
 pub type php_xml_option = ::core::ffi::c_uint;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
 pub const HT_MIN_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

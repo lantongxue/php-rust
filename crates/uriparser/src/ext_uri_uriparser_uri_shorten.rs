@@ -3,7 +3,6 @@ use crate::ext_uri_uriparser_uri_common::uriConstPwdA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriW;
 use php_zend_helpers::sys::{memcmp};
-use crate::ext_uri_uriparser_uri_common::uriConstParentA;
 extern "C" {
     fn uriFreeUriMembersMmA(
         uri: *mut UriUriA,
