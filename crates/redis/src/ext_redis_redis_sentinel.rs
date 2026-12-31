@@ -1,3 +1,8 @@
+use crate::ext_redis_library::redis_sock_configure;
+use crate::ext_redis_library::redis_sock_create;
+use crate::ext_redis_redis_commands::redis_empty_cmd;
+use crate::ext_redis_redis_commands::redis_sentinel_cmd;
+use crate::ext_redis_redis_commands::redis_sentinel_str_cmd;
 use crate::ext_redis_library::redis_boolean_response;
 use crate::ext_redis_library::redis_long_response;
 use crate::ext_redis_library::redis_mbulk_reply_raw;
@@ -26,45 +31,14 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
 
 
-    fn redis_sentinel_str_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
-    fn redis_sentinel_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
 
 
-    fn redis_empty_cmd(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        kw: *const ::core::ffi::c_char,
-        kw_len: size_t,
-    ) -> *mut RedisCmd;
 
-    fn redis_sock_create(
-        type_0: RedisSockType,
-        host: *const ::core::ffi::c_char,
-        host_len: ::core::ffi::c_int,
-        port: ::core::ffi::c_int,
-        timeout: ::core::ffi::c_double,
-        read_timeout: ::core::ffi::c_double,
-        persistent: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        retry_interval: ::core::ffi::c_long,
-    ) -> *mut RedisSock;
-    fn redis_sock_configure(
-        redis_sock: *mut RedisSock,
-        opts: *mut HashTable,
-    ) -> ::core::ffi::c_int;
+
+
+
+
+
 
 }
 pub type size_t = usize;

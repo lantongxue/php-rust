@@ -1,3 +1,15 @@
+use crate::ext_soap_php_encoding::get_conversion;
+use crate::ext_soap_php_encoding::master_to_xml;
+use crate::ext_soap_php_encoding::master_to_zval;
+use crate::ext_soap_php_sdl::get_encoder;
+use crate::ext_soap_php_sdl::get_encoder_ex;
+use crate::ext_soap_php_xml::get_attribute_ex;
+use crate::ext_soap_php_xml::get_node_ex;
+use crate::ext_soap_php_xml::node_is_equal_ex;
+use crate::ext_soap_php_xml::soap_xmlParseFile;
+use php_c2rust_main::main_streams_filter::php_stream_filter_create;
+use php_c2rust_standard::ext_standard_file::php_le_stream_context;
+use php_zend_core::zend_alloc::_safe_femalloc;
 use php_zend_core::zend_object_handlers::zend_objects_not_comparable;
 use crate::ext_soap_php_encoding::to_xml_user;
 use crate::ext_soap_php_encoding::to_zval_user;
@@ -197,53 +209,20 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn php_stream_filter_create(
-        filtername: *const ::core::ffi::c_char,
-        filterparams: *mut zval,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
 
 
-    fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
-    fn node_is_equal_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn master_to_zval(ret: *mut zval, encode: encodePtr, data: xmlNodePtr) -> *mut zval;
-    fn master_to_xml(
-        encode: encodePtr,
-        data: *mut zval,
-        style: ::core::ffi::c_int,
-        parent: xmlNodePtr,
-    ) -> xmlNodePtr;
-    fn get_node_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn get_encoder_ex(
-        sdl: sdlPtr,
-        nscat: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> encodePtr;
-    fn get_encoder(
-        sdl: sdlPtr,
-        ns: *const ::core::ffi::c_char,
-        type_0: *const ::core::ffi::c_char,
-    ) -> encodePtr;
-    fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
-    fn get_attribute_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlAttrPtr;
-    fn _safe_femalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
+
+
+
+
+
+
+
+
+
+
+
+
     fn xmlCharStrdup(cur: *const ::core::ffi::c_char) -> *mut xmlChar;
     fn xmlBuildQName(
         ncname: *const xmlChar,
