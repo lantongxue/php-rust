@@ -849,8 +849,7 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::zend_hash_add_ptr;
 
 #[inline(always)]
-#[no_mangle]
-pub unsafe extern "C" fn zend_hash_add_new_ptr(
+pub unsafe fn zend_hash_add_new_ptr(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut ::core::ffi::c_void,

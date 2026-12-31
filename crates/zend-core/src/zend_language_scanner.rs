@@ -882,8 +882,7 @@ pub unsafe fn shutdown_scanner() {
     language_scanner_globals.on_event = None;
     language_scanner_globals.on_event_context = NULL_0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_save_lexical_state(mut lex_state: *mut zend_lex_state) {
+pub unsafe fn zend_save_lexical_state(mut lex_state: *mut zend_lex_state) {
     (*lex_state).yy_leng = language_scanner_globals.yy_leng;
     (*lex_state).yy_start = language_scanner_globals.yy_start;
     (*lex_state).yy_text = language_scanner_globals.yy_text;
@@ -919,8 +918,7 @@ pub unsafe extern "C" fn zend_save_lexical_state(mut lex_state: *mut zend_lex_st
     (*lex_state).ast = compiler_globals.ast;
     (*lex_state).ast_arena = compiler_globals.ast_arena;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_restore_lexical_state(mut lex_state: *mut zend_lex_state) {
+pub unsafe fn zend_restore_lexical_state(mut lex_state: *mut zend_lex_state) {
     language_scanner_globals.yy_leng = (*lex_state).yy_leng;
     language_scanner_globals.yy_start = (*lex_state).yy_start;
     language_scanner_globals.yy_text = (*lex_state).yy_text;
@@ -1306,8 +1304,7 @@ pub unsafe fn zend_multibyte_set_filter(
     }
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn open_file_for_scanning(
+pub unsafe fn open_file_for_scanning(
     mut file_handle: *mut zend_file_handle,
 ) -> zend_result {
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1631,8 +1628,7 @@ pub unsafe fn compile_file(
     zend_restore_lexical_state(&raw mut original_lex_state);
     return op_array;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_compile_string_to_ast(
+pub unsafe fn zend_compile_string_to_ast(
     mut code: *mut zend_string,
     mut ast_arena: *mut *mut zend_arena,
     mut filename: *mut zend_string,
@@ -1756,8 +1752,7 @@ pub unsafe extern "C" fn compile_filename(
     zend_destroy_file_handle((&raw mut file_handle) as *mut _);
     return retval;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_prepare_string_for_scanning(
+pub unsafe fn zend_prepare_string_for_scanning(
     mut str: *mut zval,
     mut filename: *mut zend_string,
 ) {
@@ -1950,8 +1945,7 @@ pub unsafe fn compile_string(
     zval_ptr_dtor(&raw mut tmp);
     return op_array;
 }
-#[no_mangle]
-pub unsafe extern "C" fn highlight_file(
+pub unsafe fn highlight_file(
     mut filename: *const ::core::ffi::c_char,
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
 ) -> zend_result {
@@ -2033,8 +2027,7 @@ pub unsafe extern "C" fn highlight_file(
     zend_restore_lexical_state(&raw mut original_lex_state);
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn highlight_string(
+pub unsafe fn highlight_string(
     mut str: *mut zend_string,
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
     mut filename: *const ::core::ffi::c_char,

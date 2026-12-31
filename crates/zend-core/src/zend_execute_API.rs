@@ -2115,8 +2115,7 @@ pub unsafe extern "C" fn get_function_or_method_name(
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn get_active_function_arg_name(
+pub unsafe fn get_active_function_arg_name(
     mut arg_num: uint32_t,
 ) -> *const ::core::ffi::c_char {
     if !zend_is_executing() {
@@ -3218,8 +3217,7 @@ pub unsafe extern "C" fn zend_call_known_function(
         zval_ptr_dtor(&raw mut retval);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_call_known_instance_method_with_2_params(
+pub unsafe fn zend_call_known_instance_method_with_2_params(
     mut fn_0: *mut zend_function,
     mut object: *mut zend_object,
     mut retval_ptr: *mut zval,
@@ -3253,8 +3251,7 @@ pub unsafe extern "C" fn zend_call_known_instance_method_with_2_params(
         &raw mut params as *mut zval,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_call_method_if_exists(
+pub unsafe fn zend_call_method_if_exists(
     mut object: *mut zend_object,
     mut method_name: *mut zend_string,
     mut retval: *mut zval,
@@ -3302,8 +3299,7 @@ pub unsafe extern "C" fn zend_call_method_if_exists(
     zend_release_fcall_info_cache(&raw mut fcc);
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_is_valid_class_name(mut name: *mut zend_string) -> bool {
+pub unsafe fn zend_is_valid_class_name(mut name: *mut zend_string) -> bool {
     let mut i: size_t = 0 as size_t;
     while i < (*name).len {
         let mut c: ::core::ffi::c_uchar = *(&raw mut (*name).val as *mut ::core::ffi::c_char)
@@ -4302,8 +4298,7 @@ pub unsafe extern "C" fn zend_fetch_class_by_name(
     }
     return ce;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_delete_global_variable(mut name: *mut zend_string) -> zend_result {
+pub unsafe fn zend_delete_global_variable(mut name: *mut zend_string) -> zend_result {
     return zend_hash_del_ind(
         &raw mut executor_globals.symbol_table,
         name as *mut zend_string,
@@ -4463,8 +4458,7 @@ pub unsafe extern "C" fn zend_detach_symbol_table(mut execute_data: *mut zend_ex
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_set_local_var(
+pub unsafe fn zend_set_local_var(
     mut name: *mut zend_string,
     mut value: *mut zval,
     mut force: bool,
@@ -4557,8 +4551,7 @@ pub unsafe extern "C" fn zend_set_local_var(
     }
     return FAILURE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_set_local_var_str(
+pub unsafe fn zend_set_local_var_str(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,
     mut value: *mut zval,

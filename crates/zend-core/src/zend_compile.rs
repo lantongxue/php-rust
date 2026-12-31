@@ -2675,8 +2675,7 @@ pub unsafe extern "C" fn shutdown_compiler() {
     }
     compiler_globals.current_linking_class = ::core::ptr::null_mut::<zend_class_entry>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_set_compiled_filename(
+pub unsafe fn zend_set_compiled_filename(
     mut new_compiled_filename: *mut zend_string,
 ) -> *mut zend_string {
     compiler_globals.compiled_filename =
@@ -2741,8 +2740,7 @@ unsafe fn lookup_cv(mut name: *mut zend_string) -> ::core::ffi::c_int {
         .wrapping_mul(::core::mem::size_of::<zval>() as usize) as uint32_t
         as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zval_make_interned_string(mut zv: *mut zval) -> *mut zend_string {
+pub unsafe fn zval_make_interned_string(mut zv: *mut zval) -> *mut zend_string {
     (*zv).value.str_0 = zend_new_interned_string.expect("non-null function pointer")(
         (*zv).value.str_0 as *mut zend_string,
     ) as *mut zend_string;
@@ -4276,8 +4274,7 @@ unsafe fn zend_mark_function_as_generator() {
     }
     (*compiler_globals.active_op_array).fn_flags |= ZEND_ACC_GENERATOR as uint32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_mangle_property_name(
+pub unsafe fn zend_mangle_property_name(
     mut src1: *const ::core::ffi::c_char,
     mut src1_length: size_t,
     mut src2: *const ::core::ffi::c_char,
@@ -4893,8 +4890,7 @@ unsafe fn zend_do_extended_fcall_end() {
     opline = get_next_op();
     (*opline).opcode = ZEND_EXT_FCALL_END as uint8_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_is_auto_global_str(
+pub unsafe fn zend_is_auto_global_str(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
@@ -4962,8 +4958,7 @@ pub unsafe fn zend_register_auto_global(
     }) as zend_result;
     return retval;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_activate_auto_globals() {
+pub unsafe fn zend_activate_auto_globals() {
     let mut auto_global: *mut zend_auto_global = ::core::ptr::null_mut::<zend_auto_global>();
     let mut __ht: *const HashTable = compiler_globals.auto_globals;
     let mut _p: *mut Bucket = (*__ht)
@@ -5107,8 +5102,7 @@ pub unsafe fn zend_initialize_class_data(
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_compiled_variable_name(
+pub unsafe fn zend_get_compiled_variable_name(
     mut op_array: *const zend_op_array,
     mut var: uint32_t,
 ) -> *mut zend_string {
@@ -7718,8 +7712,7 @@ unsafe fn zend_compile_args(
     }
     return arg_count;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_call_op(
+pub unsafe fn zend_get_call_op(
     mut init_op_0: *const zend_op,
     mut fbc: *mut zend_function,
     mut result_used: bool,
@@ -13169,8 +13162,7 @@ unsafe fn zend_compile_stmt_list(mut ast: *mut zend_ast) {
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_set_function_arg_flags(mut func: *mut zend_function) {
+pub unsafe fn zend_set_function_arg_flags(mut func: *mut zend_function) {
     let mut i: uint32_t = 0;
     let mut n: uint32_t = 0;
     (*func).common.arg_flags[0 as ::core::ffi::c_int as usize] = 0 as uint8_t;

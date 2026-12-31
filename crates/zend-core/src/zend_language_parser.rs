@@ -30914,8 +30914,7 @@ unsafe extern "C" fn yydestruct(
         _ => {}
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zendparse() -> ::core::ffi::c_int {
+pub unsafe fn zendparse() -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
     static mut yyval_default: ZENDSTYPE = _zend_parser_stack_elem {

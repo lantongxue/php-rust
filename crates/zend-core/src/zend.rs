@@ -1572,8 +1572,7 @@ pub unsafe extern "C" fn zend_make_printable_zval(
         return true;
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_print_zval(
+pub unsafe fn zend_print_zval(
     mut expr: *mut zval,
     mut indent: ::core::ffi::c_int,
 ) -> size_t {
@@ -1665,8 +1664,7 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_print_flat_zval_r(mut expr: *mut zval) {
+pub unsafe fn zend_print_flat_zval_r(mut expr: *mut zval) {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -1813,8 +1811,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_print_zval_r_to_str(
+pub unsafe fn zend_print_zval_r_to_str(
     mut expr: *mut zval,
     mut indent: ::core::ffi::c_int,
 ) -> *mut zend_string {
@@ -2337,8 +2334,7 @@ pub unsafe extern "C" fn zend_message_dispatcher(
         zend_message_dispatcher_p.expect("non-null function pointer")(message, data);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_configuration_directive(mut name: *mut zend_string) -> *mut zval {
+pub unsafe fn zend_get_configuration_directive(mut name: *mut zend_string) -> *mut zval {
     if zend_get_configuration_directive_p.is_some() {
         return zend_get_configuration_directive_p.expect("non-null function pointer")(name)
             as *mut zval;
