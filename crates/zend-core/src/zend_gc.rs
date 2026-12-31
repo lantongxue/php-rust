@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_exceptions::zend_exception_set_previous;
 use crate::zend_alloc::__zend_realloc;
 use crate::zend_alloc::_erealloc;
 use crate::zend_fibers::zend_ce_fiber;
@@ -44,7 +45,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
-    fn zend_exception_set_previous(exception: *mut zend_object, add_previous: *mut zend_object);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

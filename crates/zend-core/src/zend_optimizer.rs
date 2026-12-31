@@ -5,9 +5,9 @@ extern "C" {
     fn zend_binary_op_produces_error(opcode: uint32_t, op1: *const zval, op2: *const zval) -> bool;
     fn zend_unary_op_produces_error(opcode: uint32_t, op: *const zval) -> bool;
     fn zend_try_ct_eval_cast(result: *mut zval, type_0: uint32_t, op1: *mut zval) -> bool;
-    fn zend_recalc_live_ranges(op_array: *mut zend_op_array, needs_live_range: zend_needs_live_range_cb);
-    fn get_unary_op(opcode: ::core::ffi::c_int) -> unary_op_type;
     fn zend_arena_destroy(arena: *mut zend_arena);
+}
+extern "C" {
 }
 extern "C" {
     fn zend_analyze_call_graph(
@@ -26,6 +26,9 @@ extern "C" {
         op_array: *const zend_op_array,
     ) -> *mut *mut zend_call_info;
 }
+use crate::zend_opcode::get_binary_op;
+use crate::zend_opcode::get_unary_op;
+use crate::zend_opcode::zend_recalc_live_ranges;
 use crate::zend_operators::_convert_to_string;
 use crate::zend_operators::zend_binary_strcasecmp;
 use crate::zend_object_handlers::zend_get_property_info;
@@ -35,7 +38,7 @@ use crate::zend_operators::zend_str_tolower;
 use crate::zend_alloc::_erealloc;
 use crate::zend_hash::_zend_hash_init;
 use crate::zend_dump::zend_dump_op_array;
-use php_zend_helpers::decl5::{get_binary_op};
+
 
 use crate::block_pass::zend_optimizer_get_persistent_constant;
 use php_zend_helpers::core_api::{zend_hash_add, zend_hash_destroy, zend_hash_find, zval_ptr_dtor};

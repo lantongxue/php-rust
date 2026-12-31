@@ -10,6 +10,16 @@
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
+use php_zend_core::zend_exceptions::zend_clear_exception;
+use php_zend_core::zend_closures::zend_create_fake_closure;
+use php_zend_core::zend_enum::zend_enum_add_case_cstr;
+use php_zend_core::zend_builtin_functions::zend_fetch_debug_backtrace;
+use php_zend_core::zend_closures::zend_get_closure_invoke_method;
+use php_zend_core::zend_closures::zend_get_closure_method_def;
+use php_zend_core::zend_closures::zend_get_closure_this_ptr;
+use php_zend_core::zend_enum::zend_register_internal_enum;
+use php_zend_core::zend_exceptions::zend_throw_exception;
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_object_handlers::zend_class_init_statics;
 use php_zend_core::zend_object_handlers::zend_get_properties_no_lazy_init;
@@ -42,7 +52,7 @@ use php_zend_helpers::decl7::{zend_assign_to_typed_ref};
 use php_zend_helpers::decl5::{PHP_SHA1Final, PHP_SHA1InitArgs, PHP_SHA1Update};
 use php_zend_helpers::core_api2::{get_active_function_or_method_name, zend_is_callable_ex, zend_lookup_class, zend_lookup_class_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_release_fcall_info_cache, zend_unmangle_property_name_ex};
 use php_c2rust_standard::ext_standard_info::php_info_print_module;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_str_ex, add_next_index_str, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_class_implements, zend_error, zend_hash_add_new, zend_hash_find, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_update, zend_parse_parameters, zend_parse_parameters_ex, zend_strpprintf, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_get_string_func, zval_ptr_dtor, zval_update_constant_ex};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_str_ex, add_next_index_str, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_class_implements, zend_error, zend_hash_add_new, zend_hash_find, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_update, zend_parse_parameters, zend_parse_parameters_ex, zend_strpprintf, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_get_string_func, zval_ptr_dtor, zval_update_constant_ex};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strcasecmp, strcmp, strlen};
 pub const ZEND_ACC_STRICT_TYPES: ::core::ffi::c_uint =
@@ -181,35 +191,8 @@ extern "C" {
     // zend_argument_type_error) throw it, not ReflectionException;
     // the hand-written ctors below passed reflection_exception_ptr.
     static mut zend_ce_type_error: *mut zend_class_entry;
-    fn zend_clear_exception();
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;
-    fn zend_create_fake_closure(
-        res: *mut zval,
-        op_array: *mut zend_function,
-        scope: *mut zend_class_entry,
-        called_scope: *mut zend_class_entry,
-        this_ptr: *mut zval,
-    );
-    fn zend_get_closure_invoke_method(obj: *mut zend_object) -> *mut zend_function;
-    fn zend_get_closure_method_def(obj: *mut zend_object) -> *const zend_function;
-    fn zend_get_closure_this_ptr(obj: *mut zval) -> *mut zval;
-    fn zend_fetch_debug_backtrace(
-        return_value: *mut zval,
-        skip_last: ::core::ffi::c_int,
-        options: ::core::ffi::c_int,
-        limit: ::core::ffi::c_int,
-    );
-    fn zend_register_internal_enum(
-        name: *const ::core::ffi::c_char,
-        type_0: uint8_t,
-        functions: *const zend_function_entry,
-    ) -> *mut zend_class_entry;
-    fn zend_enum_add_case_cstr(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-        value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

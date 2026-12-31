@@ -1,4 +1,6 @@
-use php_zend_helpers::core_api3::{zend_clear_exception, zend_eval_string, zend_get_exception_base};
+use php_zend_core::zend_exceptions::zend_clear_exception;
+use php_zend_core::zend_exceptions::zend_get_exception_base;
+use php_zend_helpers::core_api3::{zend_eval_string};
 use php_zend_helpers::core_api2::{zend_get_executed_filename_ex, zend_get_executed_lineno, zend_read_property_ex};
 use php_c2rust_main::main_printf::php_printf;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_header, php_info_print_table_row, zend_hash_find, zend_parse_parameters, zend_strpprintf};

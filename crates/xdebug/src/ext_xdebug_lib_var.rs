@@ -1,3 +1,4 @@
+use php_zend_core::zend_exceptions::zend_clear_exception;
 use php_zend_core::zend_object_handlers::zend_class_init_statics;
 use php_zend_core::zend_object_handlers::zend_get_properties_for;
 use php_zend_core::zend_alloc::_estrdup;
@@ -52,7 +53,6 @@ extern "C" {
         execute_data: *const zend_execute_data,
     ) -> *mut zval;
     static mut core_globals: _php_core_globals;
-    fn zend_clear_exception();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

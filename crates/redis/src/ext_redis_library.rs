@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_exceptions::zend_throw_exception;
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::convert_to_double;
 use php_zend_core::zend_operators::convert_to_long;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
@@ -28,7 +30,7 @@ use php_zend_core::zend_llist::zend_llist_remove_tail;
 use php_zend_helpers::decl8::{LZ4_compressBound, LZ4_compress_HC, LZ4_compress_default, LZ4_decompress_safe};
 use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_read, _php_stream_seek, _php_stream_write, zend_call_function};
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_serialize;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, add_assoc_bool_ex, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_string_ex, add_assoc_stringl_ex, add_assoc_zval_ex, add_next_index_bool, add_next_index_double, add_next_index_long, add_next_index_null, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_error_noreturn, zend_hash_destroy, zend_hash_index_find, zend_hash_str_find, zend_spprintf, zend_strpprintf, zend_throw_exception, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, add_assoc_bool_ex, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_string_ex, add_assoc_stringl_ex, add_assoc_zval_ex, add_next_index_bool, add_next_index_double, add_next_index_long, add_next_index_null, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_error_noreturn, zend_hash_destroy, zend_hash_index_find, zend_hash_str_find, zend_spprintf, zend_strpprintf, zend_type_error, zend_value_error, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{gettimeofday, poll, strtoll};
 use php_zend_helpers::sys::{ZSTD_maxCLevel, __errno_location, setsockopt, strcpy, strtod, strtok_r};

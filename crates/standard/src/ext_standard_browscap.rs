@@ -26,13 +26,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
-    fn zend_parse_ini_file(
-        fh: *mut zend_file_handle,
-        unbuffered_errors: bool,
-        scanner_mode: ::core::ffi::c_int,
-        ini_parser_cb: zend_ini_parser_cb_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
     fn object_and_properties_init(
         arg: *mut zval,
         ce: *mut zend_class_entry,
@@ -408,6 +401,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend_ini_parser::zend_parse_ini_file;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_operators::zend_str_tolower_copy;
 use php_zend_core::zend_ini::zend_ini_string_ex;

@@ -1,3 +1,6 @@
+use php_zend_core::zend_exceptions::zend_is_graceful_exit;
+use php_zend_core::zend_exceptions::zend_is_unwind_exit;
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_operators::convert_to_long;
 use php_zend_core::zend_attributes::zend_get_parameter_attribute_str;
@@ -6,7 +9,7 @@ use php_zend_core::zend_observer::zend_observer_fcall_register;
 use php_zend_core::zend_observer::zend_observer_fiber_switch_register;
 use php_zend_helpers::core_api2::{zend_get_executed_filename_ex, zend_get_executed_lineno, zend_read_property};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_setup;
-use php_zend_helpers::core_api::{zend_array_dup, zend_hash_str_find, zend_strpprintf, zend_throw_exception_ex, zval_ptr_dtor};
+use php_zend_helpers::core_api::{zend_array_dup, zend_hash_str_find, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::sys::{free, malloc, memset, realloc, strcmp, strdup, strlen, strncmp, strstr};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_teardown;
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_compile_file;
@@ -119,8 +122,6 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
-    fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
-    fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

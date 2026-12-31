@@ -1,3 +1,4 @@
+use php_zend_core::zend_exceptions::zend_clear_exception;
 use php_zend_core::zend_operators::add_function;
 use php_zend_core::zend_operators::convert_to_array;
 use php_zend_core::zend_operators::is_numeric_str_function;
@@ -159,7 +160,6 @@ extern "C" {
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
     fn php_random_default_algo() -> *const php_random_algo;
     fn php_random_default_status() -> *mut ::core::ffi::c_void;
-    fn zend_clear_exception();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

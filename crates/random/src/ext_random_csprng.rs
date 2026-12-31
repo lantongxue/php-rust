@@ -1,8 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_exceptions::zend_throw_exception;
 use crate::ext_random_random::random_ce_Random_RandomException;
-use php_zend_helpers::core_api::{ap_php_snprintf, zend_throw_exception};
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{fstat};
 use php_zend_helpers::sys::{__errno_location};

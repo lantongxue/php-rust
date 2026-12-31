@@ -1,3 +1,9 @@
+use php_zend_core::zend_enum::zend_enum_add_case_cstr;
+use php_zend_core::zend_exceptions::zend_is_graceful_exit;
+use php_zend_core::zend_exceptions::zend_is_unwind_exit;
+use php_zend_core::zend_ini_parser::zend_parse_ini_file;
+use php_zend_core::zend_ini_parser::zend_parse_ini_string;
+use php_zend_core::zend_enum::zend_register_internal_enum;
 use php_zend_core::zend_operators::convert_to_array;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_operators::zend_reset_lc_ctype_locale;
@@ -706,30 +712,12 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     fn zend_print_zval_r(expr: *mut zval, indent: ::core::ffi::c_int);
     fn zend_print_zval_r_to_str(expr: *mut zval, indent: ::core::ffi::c_int) -> *mut zend_string;
-    // Round 19: used by php_call_shutdown_functions to recognise a
-    // pending control-flow exception (see there).
-    fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
-    fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
     fn open_file_for_scanning(file_handle: *mut zend_file_handle) -> zend_result;
     fn zend_make_compiled_string_description(
         name: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
     static mut module_registry: HashTable;
-    fn zend_parse_ini_file(
-        fh: *mut zend_file_handle,
-        unbuffered_errors: bool,
-        scanner_mode: ::core::ffi::c_int,
-        ini_parser_cb: zend_ini_parser_cb_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
-    fn zend_parse_ini_string(
-        str: *const ::core::ffi::c_char,
-        unbuffered_errors: bool,
-        scanner_mode: ::core::ffi::c_int,
-        ini_parser_cb: zend_ini_parser_cb_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
     fn array_set_zval_key(ht: *mut HashTable, key: *mut zval, value: *mut zval) -> zend_result;
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
@@ -767,16 +755,6 @@ extern "C" {
     fn getprotobynumber(__proto: ::core::ffi::c_int) -> *mut protoent;
     static mut file_globals: php_file_globals;
     static mut zend_ce_error: *mut zend_class_entry;
-    fn zend_register_internal_enum(
-        name: *const ::core::ffi::c_char,
-        type_0: uint8_t,
-        functions: *const zend_function_entry,
-    ) -> *mut zend_class_entry;
-    fn zend_enum_add_case_cstr(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-        value: *mut zval,
-    );
     fn zend_save_lexical_state(lex_state: *mut zend_lex_state);
     fn zend_restore_lexical_state(lex_state: *mut zend_lex_state);
 }

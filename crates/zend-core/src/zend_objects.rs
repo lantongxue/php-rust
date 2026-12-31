@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_exceptions::zend_exception_set_previous;
 use crate::zend_operators::zend_long_to_str;
 use crate::zend_lazy_objects::zend_lazy_object_clone;
 use crate::zend_lazy_objects::zend_lazy_object_del_info;
@@ -8,7 +9,7 @@ use crate::zend_alloc::_efree_huge;
 use crate::zend_alloc::_efree_large;
 use crate::zend_hash::_zend_new_array_0;
 use crate::zend_hash::zend_hash_extend;
-use php_zend_helpers::core_api3::{_femalloc, zend_exception_set_previous, zend_get_property_info_for_slot_slow, zend_visibility_string};
+use php_zend_helpers::core_api3::{_femalloc, zend_get_property_info_for_slot_slow, zend_visibility_string};
 use php_zend_helpers::core_api2::{zend_get_executed_scope};
 extern "C" { }
 use php_zend_helpers::core_api::{_zend_new_array, zend_error, zend_error_noreturn, zend_hash_index_add_new, zend_throw_error};

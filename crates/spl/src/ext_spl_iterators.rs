@@ -11,6 +11,11 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_exceptions::zend_clear_exception;
+use php_zend_core::zend_exceptions::zend_is_graceful_exit;
+use php_zend_core::zend_exceptions::zend_is_unwind_exit;
+use php_zend_core::zend_exceptions::zend_throw_exception;
+use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_object_handlers::zend_std_get_method;
@@ -29,7 +34,7 @@ use php_zend_core::zend_iterators::zend_iterator_dtor;
 use php_zend_core::zend_iterators::zend_iterator_init;
 use php_zend_helpers::core_api2::{zend_lookup_class, zend_read_property, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_release_fcall_info_cache};
 use crate::ext_spl_exceptions::spl_ce_BadMethodCallException;
-use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, object_properties_init, zend_argument_value_error, zend_class_implements, zend_error, zend_parse_parameters, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, object_properties_init, zend_argument_value_error, zend_class_implements, zend_error, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
@@ -118,9 +123,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_clear_exception();
-    fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
-    fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_aggregate: *mut zend_class_entry;
     static mut zend_ce_iterator: *mut zend_class_entry;

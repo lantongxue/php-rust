@@ -11,6 +11,8 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_opcode::destroy_op_array;
+use php_zend_core::zend_opcode::zend_destroy_static_vars;
 use php_zend_core::zend_operators::zend_str_tolower_copy;
 use php_zend_core::zend_alloc::_efree_1024;
 use php_zend_core::zend_alloc::_efree_112;
@@ -145,8 +147,6 @@ extern "C" {
         mode: ::core::ffi::c_int,
     ) -> zend_result;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    fn destroy_op_array(op_array: *mut zend_op_array);
-    fn zend_destroy_static_vars(op_array: *mut zend_op_array);
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,

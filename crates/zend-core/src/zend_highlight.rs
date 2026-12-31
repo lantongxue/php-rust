@@ -1,9 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_exceptions::zend_clear_exception;
 use php_zend_helpers::core_api3::zend_printf;
 use php_zend_helpers::alloc::_efree;
-use php_zend_helpers::core_api3::zend_clear_exception;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,

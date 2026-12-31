@@ -1,3 +1,4 @@
+use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_operators::convert_scalar_to_number;
 use php_zend_core::zend_operators::convert_to_double;
@@ -15,7 +16,7 @@ use php_zend_core::zend_iterators::zend_iterator_init;
 use php_zend_helpers::core_api3::{zend_update_class_constants};
 use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags, zend_std_cast_object_tostring};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_register_export;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_zval_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_class_implements, zend_hash_add_new, zend_hash_next_index_insert, zend_parse_parameters, zend_throw_error, zend_throw_exception, zend_type_error, zend_value_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor, zval_try_get_string_func};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_zval_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_class_implements, zend_hash_add_new, zend_hash_next_index_insert, zend_parse_parameters, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor, zval_try_get_string_func};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;

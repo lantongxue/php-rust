@@ -10,6 +10,7 @@ extern "C" {
     fn zend_wrong_parameters_none_error();
     fn zend_class_redeclaration_error_ex(type_0: ::core::ffi::c_int, new_name: *mut zend_string, old_ce: *mut zend_class_entry);
 }
+use crate::zend_exceptions::zend_trace_to_string;
 use crate::zend_operators::zend_binary_strcasecmp;
 use crate::zend_operators::zend_binary_strcmp;
 use crate::zend_operators::zend_binary_strncasecmp;
@@ -122,7 +123,6 @@ extern "C" {
         node: *const znode_op,
         execute_data: *const zend_execute_data,
     ) -> *mut zval;
-    fn zend_trace_to_string(trace: *const HashTable, include_main: bool) -> *mut zend_string;
     static mut zend_extensions: zend_llist;
 }
 pub type size_t = usize;

@@ -1,3 +1,4 @@
+use php_zend_core::zend_exceptions::zend_clear_exception;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_hash::_zend_new_array_0;
@@ -39,7 +40,6 @@ extern "C" {
     fn zendparse() -> ::core::ffi::c_int;
     static mut language_scanner_globals: zend_php_scanner_globals;
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
-    fn zend_clear_exception();
     fn zend_save_lexical_state(lex_state: *mut zend_lex_state);
     fn zend_restore_lexical_state(lex_state: *mut zend_lex_state);
     fn zend_prepare_string_for_scanning(str: *mut zval, filename: *mut zend_string);
