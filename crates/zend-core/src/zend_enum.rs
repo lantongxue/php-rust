@@ -1241,7 +1241,6 @@ pub static mut zend_ce_unit_enum: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut zend_ce_backed_enum: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut zend_enum_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,

@@ -3245,7 +3245,6 @@ unsafe fn odbc_stmt_close_cursor(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub static odbc_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(

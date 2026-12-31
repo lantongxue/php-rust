@@ -255,7 +255,6 @@ pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
 
-#[no_mangle]
 pub static mut zend_system_id: [::core::ffi::c_char; 32] = [0; 32];
 static mut context: PHP_MD5_CTX = PHP_MD5_CTX {
     lo: 0,

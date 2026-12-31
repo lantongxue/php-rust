@@ -962,9 +962,7 @@ pub const ZEND_INI_STAGE_SHUTDOWN: ::core::ffi::c_int =
 pub const ZEND_MAX_ALLOWED_STACK_SIZE_UNCHECKED: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut global_map_ptr_last: size_t = 0 as size_t;
 static mut startup_done: bool = false_0 != 0;
-#[no_mangle]
 pub static mut zend_uv: zend_utility_values = _zend_utility_values { html_errors: false };
-#[no_mangle]
 pub static zend_dtrace_enabled: bool = false;
 pub static mut zend_version_info: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
@@ -995,24 +993,19 @@ pub static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *m
 pub static mut zend_printf_to_smart_string: Option<
     unsafe extern "C" fn(*mut smart_string, *const ::core::ffi::c_char, ::core::ffi::VaList) -> (),
 > = None;
-#[no_mangle]
 pub static mut zend_printf_to_smart_str: Option<
     unsafe extern "C" fn(*mut smart_str, *const ::core::ffi::c_char, ::core::ffi::VaList) -> (),
 > = None;
-#[no_mangle]
 pub static mut zend_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char> = None;
 #[no_mangle]
 pub static mut zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> = None;
-#[no_mangle]
 pub static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
-#[no_mangle]
 pub static mut zend_post_shutdown_cb: php_zend_layout::OptRustFn0<()> = None;
 #[no_mangle]
 pub static zend_accel_schedule_restart_hook: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
 pub static mut zend_random_bytes: php_zend_layout::OptRustFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result> = None;
 #[no_mangle]
 pub static mut zend_random_bytes_insecure: php_zend_layout::OptRustFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()> = Some(zend_random_bytes_insecure_impl);
-#[no_mangle]
 pub static mut zend_on_timeout: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
 // Round 18: made pub — the harness wires this to
 // php_message_handler_for_zend (the zend_startup equivalent,
@@ -3375,9 +3368,7 @@ pub unsafe extern "C" fn zend_make_compiled_string_description(
 pub unsafe fn free_estring(mut str_p: *mut *mut ::core::ffi::c_char) {
     _efree(*str_p as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub static mut zend_map_ptr_static_size: size_t = 0;
-#[no_mangle]
 pub static mut zend_map_ptr_static_last: size_t = 0;
 pub unsafe fn zend_map_ptr_reset() {
     compiler_globals.map_ptr_last = global_map_ptr_last;

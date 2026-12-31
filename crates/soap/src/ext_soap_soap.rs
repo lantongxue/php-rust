@@ -1494,7 +1494,6 @@ unsafe fn soap_sdl_object_get_constructor(
     return ::core::ptr::null_mut::<zend_function>();
 }
 use self::soap_url_cast_object as soap_sdl_cast_object;
-#[no_mangle]
 pub static mut soap_globals: zend_soap_globals = _zend_soap_globals {
     typemap: ::core::ptr::null::<HashTable>() as *mut HashTable,
     cur_uniq_ns: 0,

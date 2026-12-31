@@ -60,9 +60,7 @@ unsafe fn lexbor_str_length_set(
     *(*str).data.offset(length as isize) = 0 as lxb_char_t;
     return (*str).data;
 }
-#[no_mangle]
 pub static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4] = { const __S: &[u8; 4] = b"\xEF\xBF\xBD\0"; let mut __a = [0 as lxb_char_t; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-#[no_mangle]
 pub static lexbor_str_res_map_num: [lxb_char_t; 256] = [
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
@@ -321,7 +319,6 @@ pub static lexbor_str_res_map_num: [lxb_char_t; 256] = [
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
 ];
-#[no_mangle]
 pub static lexbor_str_res_map_hex: [lxb_char_t; 256] = [
     0xff as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
@@ -1096,7 +1093,6 @@ pub static lexbor_str_res_map_uppercase: [lxb_char_t; 256] = [
     0xfe as ::core::ffi::c_int as lxb_char_t,
     0xff as ::core::ffi::c_int as lxb_char_t,
 ];
-#[no_mangle]
 pub static lexbor_str_res_replacement_character: [size_t; 160] = [
     65533 as ::core::ffi::c_int as size_t,
     1 as ::core::ffi::c_int as size_t,
@@ -1259,7 +1255,6 @@ pub static lexbor_str_res_replacement_character: [size_t; 160] = [
     382 as ::core::ffi::c_int as size_t,
     376 as ::core::ffi::c_int as size_t,
 ];
-#[no_mangle]
 pub static lexbor_str_res_alphanumeric_character: [size_t; 256] = [
     0xff as ::core::ffi::c_int as size_t,
     0xff as ::core::ffi::c_int as size_t,
@@ -1518,7 +1513,6 @@ pub static lexbor_str_res_alphanumeric_character: [size_t; 256] = [
     0xff as ::core::ffi::c_int as size_t,
     0xff as ::core::ffi::c_int as size_t,
 ];
-#[no_mangle]
 pub static lexbor_str_res_alpha_character: [size_t; 256] = [
     0xff as ::core::ffi::c_int as size_t,
     0xff as ::core::ffi::c_int as size_t,
@@ -1777,7 +1771,6 @@ pub static lexbor_str_res_alpha_character: [size_t; 256] = [
     0xff as ::core::ffi::c_int as size_t,
     0xff as ::core::ffi::c_int as size_t,
 ];
-#[no_mangle]
 pub static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,

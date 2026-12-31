@@ -580,7 +580,6 @@ pub const ALLOC_INCR: size_t = 200 as ::core::ffi::c_int as size_t;
 pub const MAP_TYPE_MALLOC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 static mut file_formats: [::core::ffi::c_int; 60] = [0; 60];
 static file_nformats: size_t = FILE_NAMES_SIZE as size_t;
-#[no_mangle]
 pub static mut file_names: [*const ::core::ffi::c_char; 60] = [::core::ptr::null::<
     ::core::ffi::c_char,
 >(); 60];

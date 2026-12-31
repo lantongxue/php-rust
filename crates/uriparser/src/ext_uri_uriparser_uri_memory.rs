@@ -690,7 +690,6 @@ pub unsafe fn uriTestMemoryManager(
 ) -> ::core::ffi::c_int {
     return uriTestMemoryManagerEx(memory, URI_FALSE);
 }
-#[no_mangle]
 pub static mut defaultMemoryManager: UriMemoryManager = {
     UriMemoryManagerStruct {
         malloc: Some(

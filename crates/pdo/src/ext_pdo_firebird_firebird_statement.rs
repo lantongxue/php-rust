@@ -2784,7 +2784,6 @@ unsafe fn pdo_firebird_stmt_cursor_closer(
     (*S).set_cursor_open(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub static firebird_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(

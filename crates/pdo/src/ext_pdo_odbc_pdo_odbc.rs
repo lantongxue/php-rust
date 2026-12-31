@@ -475,9 +475,7 @@ pub static mut pdo_odbc_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub static mut pdo_odbc_pool_on: zend_ulong = SQL_CP_OFF as zend_ulong;
-#[no_mangle]
 pub static mut pdo_odbc_pool_mode: zend_ulong = SQL_CP_ONE_PER_HENV as zend_ulong;
 pub unsafe fn zm_startup_pdo_odbc(
     mut type_0: ::core::ffi::c_int,

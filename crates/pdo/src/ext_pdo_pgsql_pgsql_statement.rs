@@ -2047,7 +2047,6 @@ unsafe fn pgsql_stmt_get_attr(
         _ => return 0 as ::core::ffi::c_int,
     };
 }
-#[no_mangle]
 pub static pgsql_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(

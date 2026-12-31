@@ -106,7 +106,6 @@ pub type flush_function_t = php_zend_layout::FlushFunctionT;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
-#[no_mangle]
 pub static mut mbfl_encoding_wchar: mbfl_encoding = mbfl_encoding {
     no_encoding: mbfl_no_encoding_wchar,
     name: b"wchar\0" as *const u8 as *const ::core::ffi::c_char,

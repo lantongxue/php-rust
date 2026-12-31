@@ -130,7 +130,6 @@ pub static mbfl_encoding_pass: php_zend_helpers::SyncStatic<mbfl_encoding> = php
         cut: None,
     }
 });
-#[no_mangle]
 pub static vtbl_pass: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_pass,

@@ -158,7 +158,6 @@ pub static mbfl_encoding_uuencode: php_zend_helpers::SyncStatic<mbfl_encoding> =
         cut: None,
     }
 });
-#[no_mangle]
 pub static vtbl_uuencode_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_uuencode,

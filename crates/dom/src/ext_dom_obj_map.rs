@@ -1116,7 +1116,6 @@ fn dom_map_has_ns_named_item_null(
 ) -> bool {
     return false_0 != 0;
 }
-#[no_mangle]
 pub static php_dom_obj_map_attributes: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
@@ -1140,7 +1139,6 @@ pub static php_dom_obj_map_attributes: php_dom_obj_map_handler = {
         nameless: false_0 != 0,
     }
 };
-#[no_mangle]
 pub static php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
@@ -1167,7 +1165,6 @@ pub static php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = {
         nameless: true_0 != 0,
     }
 };
-#[no_mangle]
 pub static php_dom_obj_map_by_class_name: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
@@ -1194,7 +1191,6 @@ pub static php_dom_obj_map_by_class_name: php_dom_obj_map_handler = {
         nameless: true_0 != 0,
     }
 };
-#[no_mangle]
 pub static php_dom_obj_map_child_nodes: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
@@ -1242,7 +1238,6 @@ pub static php_dom_obj_map_nodeset: php_dom_obj_map_handler = {
         nameless: true_0 != 0,
     }
 };
-#[no_mangle]
 pub static php_dom_obj_map_entities: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
@@ -1266,7 +1261,6 @@ pub static php_dom_obj_map_entities: php_dom_obj_map_handler = {
         nameless: false_0 != 0,
     }
 };
-#[no_mangle]
 pub static php_dom_obj_map_notations: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
@@ -1290,7 +1284,6 @@ pub static php_dom_obj_map_notations: php_dom_obj_map_handler = {
         nameless: false_0 != 0,
     }
 };
-#[no_mangle]
 pub static php_dom_obj_map_child_elements: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
@@ -1317,7 +1310,6 @@ pub static php_dom_obj_map_child_elements: php_dom_obj_map_handler = {
         nameless: true_0 != 0,
     }
 };
-#[no_mangle]
 pub static php_dom_obj_map_noop: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(

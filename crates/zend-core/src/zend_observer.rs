@@ -375,9 +375,7 @@ pub static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int = 0;
 #[no_mangle]
 pub static mut zend_observer_fcall_internal_function_extension: ::core::ffi::c_int = 0;
 pub static mut zend_observer_errors_observed: bool = false;
-#[no_mangle]
 pub static mut zend_observer_function_declared_observed: bool = false;
-#[no_mangle]
 pub static mut zend_observer_class_linked_observed: bool = false;
 pub unsafe fn zend_observer_fcall_register(mut init: zend_observer_fcall_init) {
     zend_llist_add_element(

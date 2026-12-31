@@ -1915,7 +1915,6 @@ unsafe extern "C" fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
 pub const PHP_REDIS_VERSION: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"6.3.0RC1\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub static mut redis_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
-#[no_mangle]
 pub static mut redis_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;

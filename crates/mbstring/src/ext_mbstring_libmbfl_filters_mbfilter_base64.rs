@@ -166,7 +166,6 @@ pub static mbfl_encoding_base64: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-#[no_mangle]
 pub static vtbl_8bit_b64: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8bit,
@@ -186,7 +185,6 @@ pub static vtbl_8bit_b64: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_b64_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_base64,

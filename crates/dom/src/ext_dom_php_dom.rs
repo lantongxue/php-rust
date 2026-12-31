@@ -1089,7 +1089,6 @@ pub static mut dom_modern_namednodemap_class_entry: *mut zend_class_entry = ::co
 pub static mut dom_modern_dtd_namednodemap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_html_collection_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;

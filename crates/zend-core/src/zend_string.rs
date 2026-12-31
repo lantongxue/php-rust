@@ -376,11 +376,9 @@ pub unsafe extern "C" fn zend_inline_hash_func(
     };
     crate::zend_hash_core::inline_hash_func(bytes)
 }
-#[no_mangle]
 pub static mut zend_new_interned_string: zend_new_interned_string_func_t = None;
 #[no_mangle]
 pub static mut zend_string_init_interned: zend_string_init_interned_func_t = None;
-#[no_mangle]
 pub static mut zend_string_init_existing_interned: zend_string_init_existing_interned_func_t = None;
 static mut interned_strings_permanent: HashTable = _zend_array {
     gc: _zend_refcounted_h {

@@ -1258,7 +1258,6 @@ unsafe fn pdo_sqlite_stmt_set_attribute(
         _ => return 0 as ::core::ffi::c_int,
     };
 }
-#[no_mangle]
 pub static sqlite_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(

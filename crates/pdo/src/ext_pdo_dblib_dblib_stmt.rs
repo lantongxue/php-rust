@@ -1354,7 +1354,6 @@ unsafe fn pdo_dblib_stmt_get_column_meta(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub static dblib_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(

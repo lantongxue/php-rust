@@ -956,7 +956,6 @@ extern "C" fn php_random_uint128_constant(
     return r;
 }
 pub const PHP_SESSION_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
-#[no_mangle]
 pub static mut ps_globals: zend_ps_globals = _php_ps_globals {
     save_path: ::core::ptr::null::<zend_string>() as *mut zend_string,
     session_name: ::core::ptr::null::<zend_string>() as *mut zend_string,

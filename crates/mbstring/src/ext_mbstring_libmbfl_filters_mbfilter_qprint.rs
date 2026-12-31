@@ -147,7 +147,6 @@ pub static mbfl_encoding_qprint: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-#[no_mangle]
 pub static vtbl_8bit_qprint: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_8bit,
@@ -167,7 +166,6 @@ pub static vtbl_8bit_qprint: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-#[no_mangle]
 pub static vtbl_qprint_8bit: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
         from: mbfl_no_encoding_qprint,
