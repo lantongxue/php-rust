@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::sapi_globals::core_globals;
 use php_sapi::zend_alloc_shim_generated::sapi_globals;
 use php_sapi::zend_alloc_shim_generated::sapi_module;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -249,7 +250,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     static mut stderr: *mut FILE;
-    static mut core_globals: _php_core_globals;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
