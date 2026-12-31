@@ -6863,3 +6863,41 @@ standard offset 2880。php-test
   lexbor）、dl 集成；standard offset 480 起。可并行分片：
   锚点按 crate、dl 登记表；应用验证推送单线。php-test
   不刷新。
+- 第 184 轮（2026-12-31）：mysqlnd 具体名义簇整簇收敛。
+  设计：layout 名义型 methods 字段内用 Self 构造（丢弃
+  Methods/簇内泛型参，只留外部参），TU 结构体定义改别名
+  指向名义型；簇内互指（res↔buffered/unbuffered、meta、
+  stmt_data、conn_data 的 res/stmt/factory/packet）全部在
+  layout 内以 Self 构造，TU 别名只传叶子参，断别名环
+  E0391。b1 vio_data 24 副本，offset520 双边同 40 过。
+  b2 protocol_frame_codec_data 24 副本，offset560 双边同
+  39 过/1 跳。b3 res/unbuffered/buffered 各 24 副本（首验
+  E0391 两次：res↔buffered 环、meta/stmt_data 别名参环，
+  改 Self 构造后过），offset600 双边同 40 过。b4 stmt
+  24 副本（res 簇 Stmt 参改 NominalStmt Self 构造），
+  offset640 双边同 38 过/2 跳。b5 authentication_plugin/
+  object_factory_methods/payload_decoder_factory 各 24
+  副本 + plugin_core 1 处，offset680 双边同 40 过。b6
+  connection_data 24 副本（packet 型 layout 内 Self 构造，
+  pdo/mysqli packet 别名改 Full 形 + 补 header/methods
+  别名；首验 E0391/E0308 多次如实保留，重启丢锁一次
+  树完整重获 HELD 只续 b6），offset720 双边同 40 过。
+  mysqlnd st_* 多副本结构体清零（余 7 型各 1 副本）。
+  b7 锚点清除后 extern 声明改 use 候选 79 处逐波恢复
+  净 5 文件（smoke7 缺失首跑重试如实保留），offset760
+  双边同 37 过/3 跳。各批 Rust 独有失败 0，php -m 79 行
+  差仅 oracle 缺 PECL，zend-type-core 测试 239。度量拆分
+  （git grep 口径）：unsafe 本身 27,403 持平（名义化/
+  声明转换不消 unsafe 定义，不冒充消除），extern "C"
+  5,072→5,070，no_mangle 3,104、static mut 2,616、
+  transmute 3,386、transmute_const 2,404、export_name
+  83 持平，*mut 248,353→247,472（结构体副本删除），
+  forbid 15+64、crate 98。VPS 剩 8.1G/target 5.7G（低于
+  10G 阈值，待无构建时持锁清理）。尚未真正纯 Rust。
+  登记：mysqlnd 簇已收敛，剩余锚点 lxb_html_tree 31、
+  lxb_css_parser/cb_block 21、lxb_encoding_data/
+  dom_document_type 10，同法具体名义簇可攻；dl 217 登记
+  不变（静态 199/不做 6/评估 12）；下一轮 lexbor 具体
+  名义簇、dl 集成、锚点清除后声明转换/剥导出续；
+  standard offset 800 起。可并行分片：lexbor 锚点按
+  crate、dl 登记表；应用验证推送单线。php-test 不刷新。
