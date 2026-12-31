@@ -1371,9 +1371,7 @@ pub unsafe extern "C" fn php_XML_GetCurrentByteIndex(
         ) as ::core::ffi::c_long;
 }
 
-pub fn php_XML_ExpatVersion() -> *const XML_Char {
-    return b"1.0\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn php_XML_ParserFree(mut parser: XML_Parser) {
     if php_zend_type_core::value_is_nonzero((*parser).use_namespace) {

@@ -436,9 +436,5 @@ pub unsafe extern "C" fn lxb_encoding_data(
 
 
 
-pub fn lxb_encoding_encode_t_sizeof() -> size_t {
-    return ::core::mem::size_of::<lxb_encoding_encode_t>() as size_t;
-}
-pub fn lxb_encoding_decode_t_sizeof() -> size_t {
-    return ::core::mem::size_of::<lxb_encoding_decode_t>() as size_t;
-}
+
+

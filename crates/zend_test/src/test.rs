@@ -8469,11 +8469,7 @@ pub fn bug79096() -> bug79096 {
 
 pub static bug79177_cb: php_zend_layout::OptRustFn0<*mut ::core::ffi::c_int> = None;
 
-pub fn ffi_bug80847(mut s: bug80847_02) -> bug80847_02 {
-    s.a.b = s.a.b.wrapping_add(10 as uint64_t);
-    s.a.c -= 10.0f64;
-    return s;
-}
+
 pub static bug_gh9090_void_none_ptr: php_zend_layout::OptRustFn0<()> = None;
 pub static bug_gh9090_void_int_char_ptr: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ()> = None;
 pub static mut bug_gh9090_void_int_char_var_ptr: Option<
@@ -8502,26 +8498,12 @@ pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
     _efree(buffer as *mut ::core::ffi::c_void);
 }
 pub static gh11934b_ffi_var_test_cdata: ::core::ffi::c_int = 0;
-pub fn bug_gh16013_return_char() -> ::core::ffi::c_char {
-    return 'A' as i32 as ::core::ffi::c_char;
-}
-pub fn bug_gh16013_return_bool() -> bool {
-    return true_0 != 0;
-}
-pub fn bug_gh16013_return_short() -> ::core::ffi::c_short {
-    return 12345 as ::core::ffi::c_short;
-}
-pub fn bug_gh16013_return_int() -> ::core::ffi::c_int {
-    return 123456789 as ::core::ffi::c_int;
-}
-pub fn bug_gh16013_return_enum() -> bug_gh16013_enum {
-    return BUG_GH16013_B;
-}
-pub fn bug_gh16013_return_struct() -> bug_gh16013_int_struct {
-    let mut ret: bug_gh16013_int_struct = bug_gh16013_int_struct { field: 0 };
-    ret.field = 123456789 as ::core::ffi::c_int;
-    return ret;
-}
+
+
+
+
+
+
 #[no_mangle]
 pub unsafe extern "C" fn copy_file_range(
     mut fd_in: ::core::ffi::c_int,

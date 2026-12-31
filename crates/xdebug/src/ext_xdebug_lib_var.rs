@@ -2201,9 +2201,7 @@ pub static mut xdebug_var_nolimit_options: xdebug_var_export_options = xdebug_va
         as *mut xdebug_var_runtime_page,
     no_decoration: 0 as ::core::ffi::c_int,
 };
-pub fn xdebug_var_get_nolimit_options() -> *mut xdebug_var_export_options {
-    return &raw mut xdebug_var_nolimit_options;
-}
+
 pub unsafe fn xdebug_add_variable_attributes(
     mut str: *mut xdebug_str,
     mut struc: *mut zval,

@@ -142,14 +142,7 @@ pub unsafe fn cdf_timestamp_to_timespec(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub fn cdf_timespec_to_timestamp(
-    mut t: *mut cdf_timestamp_t,
-    mut ts: *const timespec,
-) -> ::core::ffi::c_int {
-    &raw mut t;
-    &raw mut ts;
-    return 0 as ::core::ffi::c_int;
-}
+
 pub unsafe fn cdf_ctime(
     mut sec: *const time_t,
     mut buf: *mut ::core::ffi::c_char,

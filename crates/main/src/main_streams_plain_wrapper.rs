@@ -2560,9 +2560,7 @@ impl php_stdio_stream_data {
         bits = (bits & !(1 << 0)) | ((value & 1) << 0);
         self.is_process_pipe_is_pipe_cached_fstat_is_pipe_blocking_no_forced_fstat_is_seekable__reserved = bits.to_le_bytes();
     }
-    pub fn is_pipe(&self) -> ::core::ffi::c_uint {
-        (u32::from_le_bytes(self.is_process_pipe_is_pipe_cached_fstat_is_pipe_blocking_no_forced_fstat_is_seekable__reserved) >> 1) & 1
-    }
+
     pub fn set_is_pipe(&mut self, value: ::core::ffi::c_uint) {
         let mut bits = u32::from_le_bytes(self.is_process_pipe_is_pipe_cached_fstat_is_pipe_blocking_no_forced_fstat_is_seekable__reserved);
         bits = (bits & !(1 << 1)) | ((value & 1) << 1);
@@ -2576,9 +2574,7 @@ impl php_stdio_stream_data {
         bits = (bits & !(1 << 2)) | ((value & 1) << 2);
         self.is_process_pipe_is_pipe_cached_fstat_is_pipe_blocking_no_forced_fstat_is_seekable__reserved = bits.to_le_bytes();
     }
-    pub fn is_pipe_blocking(&self) -> ::core::ffi::c_uint {
-        (u32::from_le_bytes(self.is_process_pipe_is_pipe_cached_fstat_is_pipe_blocking_no_forced_fstat_is_seekable__reserved) >> 3) & 1
-    }
+
     pub fn set_is_pipe_blocking(&mut self, value: ::core::ffi::c_uint) {
         let mut bits = u32::from_le_bytes(self.is_process_pipe_is_pipe_cached_fstat_is_pipe_blocking_no_forced_fstat_is_seekable__reserved);
         bits = (bits & !(1 << 3)) | ((value & 1) << 3);

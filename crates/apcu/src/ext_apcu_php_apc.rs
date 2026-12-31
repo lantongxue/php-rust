@@ -3159,9 +3159,7 @@ pub static mut apcu_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub fn get_module_apcu() -> *mut zend_module_entry {
-    return &raw mut apcu_module_entry;
-}
+
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_free_ex;

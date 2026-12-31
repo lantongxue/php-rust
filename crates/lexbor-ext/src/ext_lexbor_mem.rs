@@ -212,9 +212,5 @@ pub unsafe fn lexbor_mem_alloc(
 
 
 
-pub fn lexbor_mem_align_noi(mut size: size_t) -> size_t {
-    return lexbor_mem_align(size);
-}
-pub fn lexbor_mem_align_floor_noi(mut size: size_t) -> size_t {
-    return lexbor_mem_align_floor(size);
-}
+
+

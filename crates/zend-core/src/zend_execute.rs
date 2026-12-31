@@ -2013,9 +2013,7 @@ pub unsafe extern "C" fn zend_vm_stack_extend(mut size: size_t) -> *mut ::core::
     return ptr;
 }
 
-pub fn zend_gcc_global_regs() -> bool {
-    return crate::zend_type_core::c_bool_is_true(1);
-}
+
 #[inline(always)]
 fn _get_zval_ptr_tmp(
     mut var: uint32_t,

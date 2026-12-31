@@ -220,24 +220,10 @@ pub struct tcp_info {
 }
 // Hand-written bitfield accessors (round 549, after round 514): c2rust-bitfields derive dropped, layout mirrors C.
 impl tcp_info {
-    pub fn tcpi_snd_wscale(&self) -> u8 {
-        ((u8::from_le_bytes(self.tcpi_snd_wscale_tcpi_rcv_wscale) >> 0) & 15) as u8
-    }
-    pub fn set_tcpi_snd_wscale(&mut self, value: u8) {
-        let value = value as u8;
-        let mut bits = u8::from_le_bytes(self.tcpi_snd_wscale_tcpi_rcv_wscale);
-        bits = (bits & !(15 << 0)) | ((value & 15) << 0);
-        self.tcpi_snd_wscale_tcpi_rcv_wscale = bits.to_le_bytes();
-    }
-    pub fn tcpi_rcv_wscale(&self) -> u8 {
-        ((u8::from_le_bytes(self.tcpi_snd_wscale_tcpi_rcv_wscale) >> 4) & 15) as u8
-    }
-    pub fn set_tcpi_rcv_wscale(&mut self, value: u8) {
-        let value = value as u8;
-        let mut bits = u8::from_le_bytes(self.tcpi_snd_wscale_tcpi_rcv_wscale);
-        bits = (bits & !(15 << 4)) | ((value & 15) << 4);
-        self.tcpi_snd_wscale_tcpi_rcv_wscale = bits.to_le_bytes();
-    }
+
+
+
+
 }
 pub const FPM_STORE_USE_SOCKET: C2RustUnnamed_5 = 3;
 pub const FPM_STORE_SOCKET: C2RustUnnamed_5 = 2;

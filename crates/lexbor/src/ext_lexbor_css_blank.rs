@@ -345,21 +345,11 @@ static lxb_css_blank_declaration: php_zend_helpers::SyncStatic<lxb_css_syntax_cb
         ),
     }
 });
-pub fn lxb_css_blank_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t {
-    return &raw const lxb_css_blank_list_rules as *const _;
-}
-pub fn lxb_css_blank_cb_at_rule() -> *const lxb_css_syntax_cb_at_rule_t {
-    return &raw const lxb_css_blank_at_rule as *const _;
-}
-pub fn lxb_css_blank_cb_qualified_rule() -> *const lxb_css_syntax_cb_qualified_rule_t {
-    return &raw const lxb_css_blank_qualified_rule as *const _;
-}
-pub fn lxb_css_blank_cb_block() -> *const lxb_css_syntax_cb_block_t {
-    return &raw const lxb_css_blank_block as *const _;
-}
-pub fn lxb_css_blank_cb_declarations() -> *const lxb_css_syntax_cb_declarations_t {
-    return &raw const lxb_css_blank_declaration as *const _;
-}
+
+
+
+
+
 unsafe fn lxb_css_blank_list_rules_next(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

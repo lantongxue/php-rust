@@ -837,9 +837,7 @@ pub unsafe fn phpdbg_set_color_ex(
             as *const phpdbg_color_t;
     };
 }
-pub fn phpdbg_get_colors() -> *const phpdbg_color_t {
-    return &raw const colors as *const phpdbg_color_t;
-}
+
 pub unsafe fn phpdbg_get_element(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,

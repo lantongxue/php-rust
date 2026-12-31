@@ -1784,9 +1784,7 @@ pub unsafe fn cfg_get_string(
     *result = &raw mut (*(*tmp).value.str_0).val as *mut ::core::ffi::c_char;
     return SUCCESS;
 }
-pub fn php_ini_get_configuration_hash() -> *mut HashTable {
-    return &raw mut configuration_hash;
-}
+
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_CORE_WARNING: ::core::ffi::c_int =

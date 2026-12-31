@@ -98,10 +98,7 @@ pub const DASM_S_UNDEF_PC: c_int = 0x22000000;
 
 // Macros to convert positions (8 bit section + 24
 // bit index).
-#[inline]
-pub fn dasm_pos2idx(pos: c_int) -> c_int {
-    pos & 0x00ffffff
-}
+
 #[inline]
 pub fn dasm_pos2bias(pos: c_int) -> c_int {
     pos & !0x00ffffff

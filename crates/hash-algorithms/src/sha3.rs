@@ -132,12 +132,7 @@ impl KeccakHashContext {
         self.squeeze_bytes(&mut output[..len])
     }
 
-    pub fn squeeze(&mut self, output: &mut [u8], databitlen: usize) -> u32 {
-        if databitlen % 8 != 0 {
-            return FAIL;
-        }
-        self.squeeze_bytes(&mut output[..databitlen / 8])
-    }
+
 }
 
 /// One-shot SHA-3 digest for the four PHP variants.

@@ -22635,11 +22635,7 @@ impl<Hash, Column, Fetch, Object, Dbh, Str, Zval> NominalPdoStmt<Hash, Column, F
     pub fn reserved(&self) -> u16 {
         ((u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved) >> 6) & 1023) as u16
     }
-    pub fn set_reserved(&mut self, value: u16) {
-        let mut bits = u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved);
-        bits = (bits & !(1023 << 6)) | ((value as u16 & 1023) << 6);
-        self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved = bits.to_le_bytes();
-    }
+
 }
 
 /// Nominal st_mysqlnd_conn_methods (round 162).

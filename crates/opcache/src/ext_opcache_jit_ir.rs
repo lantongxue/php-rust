@@ -826,9 +826,9 @@ pub struct ir_live_interval {
 impl ir_live_interval {
     pub fn tmp_ref(&self) -> i32 { self.vreg }
     pub fn set_tmp_ref(&mut self, v: i32) { self.vreg = v; }
-    pub fn set_vreg(&mut self, v: i32) { self.vreg = v; }
+
     pub fn stack_spill_pos(&self) -> i32 { self.stack_spill_pos }
-    pub fn set_stack_spill_pos(&mut self, v: i32) { self.stack_spill_pos = v; }
+
     pub fn tmp_op_num(&self) -> ir_ref { self.stack_spill_pos }
     pub fn set_tmp_op_num(&mut self, v: ir_ref) { self.stack_spill_pos = v; }
 }
@@ -2099,10 +2099,7 @@ ir_const_typed!(ir_const_u64, u64, IR_U64, |c: u64| c);
 ir_const_typed!(ir_const_char, c_char, IR_CHAR, |c: c_char| c as i64 as u64);
 ir_const_typed!(ir_const_double, f64, IR_DOUBLE, |c: f64| c.to_bits());
 
-pub fn ir_const_bool(ctx: *mut ir_ctx, c: bool) -> ir_ref {
-    let _ = ctx;
-    if c { IR_TRUE } else { IR_FALSE }
-}
+
 
 pub unsafe fn ir_const_float(ctx: *mut ir_ctx, c: f32) -> ir_ref {
     // C: val.u32_hi = 0; val.f = c;
@@ -2693,9 +2690,7 @@ pub fn ir_sparse_set_clear(set: &mut ir_sparse_set) {
 pub unsafe fn ir_sparse_set_free(set: *mut ir_sparse_set) {
     ir_mem_free((*set).data.sub((*set).size as usize) as *mut c_void);
 }
-pub fn ir_sparse_set_empty(set: &ir_sparse_set) -> bool {
-    php_zend_type_core::value_is_zero((*set).len)
-}
+
 pub unsafe fn ir_sparse_set_in(set: *const ir_sparse_set, n: u32) -> bool {
     // IR_SPARSE_SET_SPARSE(set, n) = data[-1 - (int32_t)n]
     let idx = *(*set).data.offset(-1 - n as i32 as isize);

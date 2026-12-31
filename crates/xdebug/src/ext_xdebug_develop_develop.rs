@@ -439,7 +439,7 @@ pub unsafe fn xdebug_develop_minit(
     );
     xdebug_develop_overloaded_functions_setup();
 }
-pub fn xdebug_develop_mshutdown() {}
+
 pub unsafe fn xdebug_develop_rinit() {
     let mut i: ::core::ffi::c_int = 0;
     xdebug_globals.globals.develop.collected_errors = xdebug_llist_alloc(

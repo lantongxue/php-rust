@@ -201,9 +201,7 @@ pub fn save_ps_args() -> Vec<String> {
 }
 
 /// `is_ps_title_available` (ps_title.c:289): SUCCESS iff save ran.
-pub fn is_available() -> bool {
-    PS_READY.load(Ordering::SeqCst)
-}
+
 
 /// `set_ps_title` (ps_title.c:345). C checks the length FIRST, then
 /// availability — and `ps_buffer_size` is 0 until save runs, so an
