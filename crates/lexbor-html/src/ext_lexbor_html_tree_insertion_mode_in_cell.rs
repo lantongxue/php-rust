@@ -75,30 +75,7 @@ pub type lxb_html_tokenizer_opt_t = ::core::ffi::c_uint;
 pub type lexbor_sbst_entry_static_t = php_lexbor_layout::LexborSbstEntryStatic;
 pub type lxb_tag_id_t = uintptr_t;
 pub type lxb_html_tree_t = lxb_html_tree;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_tree {
-    pub tkz_ref: *mut lxb_html_tokenizer_t,
-    pub document: *mut lxb_html_document_t,
-    pub fragment: *mut lxb_dom_node_t,
-    pub form: *mut lxb_html_form_element_t,
-    pub open_elements: *mut lexbor_array_t,
-    pub active_formatting: *mut lexbor_array_t,
-    pub template_insertion_modes: *mut lexbor_array_obj_t,
-    pub pending_table: lxb_html_tree_pending_table_t,
-    pub parse_errors: *mut lexbor_array_obj_t,
-    pub foster_parenting: bool,
-    pub frameset_ok: bool,
-    pub scripting: bool,
-    pub has_explicit_html_tag: bool,
-    pub has_explicit_head_tag: bool,
-    pub has_explicit_body_tag: bool,
-    pub mode: lxb_html_tree_insertion_mode_f,
-    pub original_mode: lxb_html_tree_insertion_mode_f,
-    pub before_append_attr: lxb_html_tree_append_attr_f,
-    pub status: lxb_status_t,
-    pub ref_count: size_t,
-}
+pub type lxb_html_tree = php_lexbor_layout::NominalLxbHtmlTree<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_dom_node_t, lxb_html_form_element_t, lxb_html_token_t, lxb_dom_attr_t>;
 pub type lxb_html_tree_append_attr_f = php_zend_layout::LxbHtmlTreeAppendAttrF<lxb_html_tree_t, lxb_dom_attr_t, lxb_status_t>;
 pub type lxb_dom_attr_t = lxb_dom_attr;
 pub type lxb_dom_attr = php_lexbor_layout::LxbDomAttr<lxb_dom_document_t, php_lexbor_layout::LexborStr, lxb_dom_element_t>;
@@ -163,7 +140,7 @@ pub type lexbor_array_obj_t = php_lexbor_layout::LexborArrayObj;
 pub type lxb_html_tree_pending_table_t = php_lexbor_layout::LxbHtmlTreePendingTable;
 pub type lxb_html_form_element_t = lxb_html_form_element;
 pub type lxb_html_document_t = lxb_html_document;
-pub type lxb_html_document = php_lexbor_layout::LxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_document_parse_cb_t>;
+pub type lxb_html_document = php_lexbor_layout::NominalLxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_tree_t, lxb_dom_node_t>;
 pub type lxb_html_document_opt_t = ::core::ffi::c_uint;
 pub type lxb_html_document_ready_state_t = ::core::ffi::c_uint;
 pub const LXB_HTML_DOCUMENT_READY_STATE_COMPLETE: lxb_html_document_ready_state_t = 3;
