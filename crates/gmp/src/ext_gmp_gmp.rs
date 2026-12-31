@@ -10636,325 +10636,7 @@ static arginfo_class_GMP___unserialize: php_zend_helpers::SyncStatic<[zend_inter
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub static mut ext_functions: [zend_function_entry; 52] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 52];
-static mut class_GMP_methods: [zend_function_entry; 4] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 4];
-unsafe fn register_gmp_symbols(mut module_number: ::core::ffi::c_int) {
-    zend_register_long_constant(
-        b"GMP_ROUND_ZERO\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        0 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GMP_ROUND_PLUSINF\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        1 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GMP_ROUND_MINUSINF\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        2 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_string_constant(
-        b"GMP_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        __gmp_version as *mut ::core::ffi::c_char,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GMP_MSW_FIRST\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GMP_LSW_FIRST\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GMP_LITTLE_ENDIAN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GMP_BIG_ENDIAN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GMP_NATIVE_ENDIAN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-}
-unsafe fn register_class_GMP() -> *mut zend_class_entry {
-    let mut ce: zend_class_entry = _zend_class_entry {
-        type_0: 0,
-        name: ::core::ptr::null_mut::<zend_string>(),
-        c2rust_unnamed: C2RustUnnamed_13 {
-            parent: ::core::ptr::null_mut::<zend_class_entry>(),
-        },
-        refcount: 0,
-        ce_flags: 0,
-        default_properties_count: 0,
-        default_static_members_count: 0,
-        default_properties_table: ::core::ptr::null_mut::<zval>(),
-        default_static_members_table: ::core::ptr::null_mut::<zval>(),
-        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
-        function_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        properties_info: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        constants_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
-        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
-        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
-        constructor: ::core::ptr::null_mut::<zend_function>(),
-        destructor: ::core::ptr::null_mut::<zend_function>(),
-        clone: ::core::ptr::null_mut::<zend_function>(),
-        __get: ::core::ptr::null_mut::<zend_function>(),
-        __set: ::core::ptr::null_mut::<zend_function>(),
-        __unset: ::core::ptr::null_mut::<zend_function>(),
-        __isset: ::core::ptr::null_mut::<zend_function>(),
-        __call: ::core::ptr::null_mut::<zend_function>(),
-        __callstatic: ::core::ptr::null_mut::<zend_function>(),
-        __tostring: ::core::ptr::null_mut::<zend_function>(),
-        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
-        __serialize: ::core::ptr::null_mut::<zend_function>(),
-        __unserialize: ::core::ptr::null_mut::<zend_function>(),
-        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
-        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
-        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
-        c2rust_unnamed_0: C2RustUnnamed_12 {
-            create_object: None,
-        },
-        get_iterator: None,
-        get_static_method: None,
-        serialize: None,
-        unserialize: None,
-        num_interfaces: 0,
-        num_traits: 0,
-        num_hooked_props: 0,
-        num_hooked_prop_variance_checks: 0,
-        c2rust_unnamed_1: C2RustUnnamed_11 {
-            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
-        },
-        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
-        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
-        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
-        attributes: ::core::ptr::null_mut::<HashTable>(),
-        enum_backing_type: 0,
-        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
-        doc_comment: ::core::ptr::null_mut::<zend_string>(),
-        info: C2RustUnnamed_8 {
-            user: C2RustUnnamed_10 {
-                filename: ::core::ptr::null_mut::<zend_string>(),
-                line_start: 0,
-                line_end: 0,
-            },
-        },
-    };
-    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
-        zend_class_entry,
-    >();
-    memset(
-        &raw mut ce as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<zend_class_entry>() as size_t,
-    );
-    ce.name = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"GMP\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"GMP\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_GMP_methods
-        as *const zend_function_entry as *const _zend_function_entry;
-    class_entry = zend_register_internal_class_with_flags(
-        &raw mut ce,
-        ::core::ptr::null_mut::<zend_class_entry>(),
-        ZEND_ACC_FINAL as uint32_t,
-    );
-    return class_entry;
-}
-pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
-    class_GMP_methods = [
-        _zend_function_entry {
-            fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_GMP___construct
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_GMP___construct.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_GMP___serialize
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_GMP___serialize.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_GMP___unserialize
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_GMP___unserialize.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    ext_functions = [
+pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 52]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"gmp_init\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -11772,6 +11454,315 @@ unsafe fn run_static_initializers() {
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+static mut class_GMP_methods: [zend_function_entry; 4] = [_zend_function_entry {
+    fname: ::core::ptr::null::<::core::ffi::c_char>(),
+    handler: None,
+    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+    num_args: 0,
+    flags: 0,
+    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+}; 4];
+unsafe fn register_gmp_symbols(mut module_number: ::core::ffi::c_int) {
+    zend_register_long_constant(
+        b"GMP_ROUND_ZERO\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        0 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GMP_ROUND_PLUSINF\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        1 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GMP_ROUND_MINUSINF\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        2 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_string_constant(
+        b"GMP_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        __gmp_version as *mut ::core::ffi::c_char,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GMP_MSW_FIRST\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GMP_LSW_FIRST\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GMP_LITTLE_ENDIAN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GMP_BIG_ENDIAN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GMP_NATIVE_ENDIAN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+}
+unsafe fn register_class_GMP() -> *mut zend_class_entry {
+    let mut ce: zend_class_entry = _zend_class_entry {
+        type_0: 0,
+        name: ::core::ptr::null_mut::<zend_string>(),
+        c2rust_unnamed: C2RustUnnamed_13 {
+            parent: ::core::ptr::null_mut::<zend_class_entry>(),
+        },
+        refcount: 0,
+        ce_flags: 0,
+        default_properties_count: 0,
+        default_static_members_count: 0,
+        default_properties_table: ::core::ptr::null_mut::<zval>(),
+        default_static_members_table: ::core::ptr::null_mut::<zval>(),
+        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
+        function_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        properties_info: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        constants_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
+        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
+        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
+        constructor: ::core::ptr::null_mut::<zend_function>(),
+        destructor: ::core::ptr::null_mut::<zend_function>(),
+        clone: ::core::ptr::null_mut::<zend_function>(),
+        __get: ::core::ptr::null_mut::<zend_function>(),
+        __set: ::core::ptr::null_mut::<zend_function>(),
+        __unset: ::core::ptr::null_mut::<zend_function>(),
+        __isset: ::core::ptr::null_mut::<zend_function>(),
+        __call: ::core::ptr::null_mut::<zend_function>(),
+        __callstatic: ::core::ptr::null_mut::<zend_function>(),
+        __tostring: ::core::ptr::null_mut::<zend_function>(),
+        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
+        __serialize: ::core::ptr::null_mut::<zend_function>(),
+        __unserialize: ::core::ptr::null_mut::<zend_function>(),
+        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
+        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
+        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
+        c2rust_unnamed_0: C2RustUnnamed_12 {
+            create_object: None,
+        },
+        get_iterator: None,
+        get_static_method: None,
+        serialize: None,
+        unserialize: None,
+        num_interfaces: 0,
+        num_traits: 0,
+        num_hooked_props: 0,
+        num_hooked_prop_variance_checks: 0,
+        c2rust_unnamed_1: C2RustUnnamed_11 {
+            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
+        },
+        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
+        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
+        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
+        attributes: ::core::ptr::null_mut::<HashTable>(),
+        enum_backing_type: 0,
+        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
+        doc_comment: ::core::ptr::null_mut::<zend_string>(),
+        info: C2RustUnnamed_8 {
+            user: C2RustUnnamed_10 {
+                filename: ::core::ptr::null_mut::<zend_string>(),
+                line_start: 0,
+                line_end: 0,
+            },
+        },
+    };
+    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
+        zend_class_entry,
+    >();
+    memset(
+        &raw mut ce as *mut ::core::ffi::c_void,
+        0 as ::core::ffi::c_int,
+        ::core::mem::size_of::<zend_class_entry>() as size_t,
+    );
+    ce.name = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"GMP\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"GMP\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = &raw const class_GMP_methods
+        as *const zend_function_entry as *const _zend_function_entry;
+    class_entry = zend_register_internal_class_with_flags(
+        &raw mut ce,
+        ::core::ptr::null_mut::<zend_class_entry>(),
+        ZEND_ACC_FINAL as uint32_t,
+    );
+    return class_entry;
+}
+pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
+unsafe fn run_static_initializers() {
+    class_GMP_methods = [
+        _zend_function_entry {
+            fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_GMP___construct
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_GMP___construct.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_GMP___serialize
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_GMP___serialize.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_GMP___unserialize
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_GMP___unserialize.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
             frameless_function_infos: ::core::ptr::null::<
                 zend_frameless_function_info,
             >(),

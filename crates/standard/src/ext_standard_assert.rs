@@ -774,18 +774,132 @@ unsafe fn OnUpdateWarningBool(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-static mut ini_entries: [zend_ini_entry_def; 6] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 6];
+static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = php_zend_helpers::SyncStatic([
+        _zend_ini_entry_def {
+            name: b"assert.active\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateActiveBool
+                   ,
+            ),
+            mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut assert_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
+                as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"assert.bail\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBailBool
+                   ,
+            ),
+            mh_arg1: 25 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut assert_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
+                as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"assert.warning\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateWarningBool
+                   ,
+            ),
+            mh_arg1: 26 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut assert_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
+                as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"assert.callback\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnChangeCallback
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
+                as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"assert.exception\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateExceptionBool
+                   ,
+            ),
+            mh_arg1: 27 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut assert_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
+                as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            on_modify: None,
+            mh_arg1: NULL_0,
+            mh_arg2: NULL_0,
+            mh_arg3: NULL_0,
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: 0 as uint32_t,
+            name_length: 0 as uint16_t,
+            modifiable: 0 as uint8_t,
+        },
+    ]);
 unsafe fn php_assert_init_globals(mut assert_globals_p: *mut zend_assert_globals) {
     (*assert_globals_p).callback.u1.type_info = IS_UNDEF as uint32_t;
     (*assert_globals_p).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1332,132 +1446,6 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe fn run_static_initializers() {
-    ini_entries = [
-        _zend_ini_entry_def {
-            name: b"assert.active\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateActiveBool
-                   ,
-            ),
-            mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut assert_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-                as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"assert.bail\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBailBool
-                   ,
-            ),
-            mh_arg1: 25 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut assert_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-                as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"assert.warning\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateWarningBool
-                   ,
-            ),
-            mh_arg1: 26 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut assert_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-                as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"assert.callback\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnChangeCallback
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-                as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"assert.exception\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateExceptionBool
-                   ,
-            ),
-            mh_arg1: 27 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut assert_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-                as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            on_modify: None,
-            mh_arg1: NULL_0,
-            mh_arg2: NULL_0,
-            mh_arg3: NULL_0,
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: 0 as uint32_t,
-            name_length: 0 as uint16_t,
-            modifiable: 0 as uint8_t,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -1357,18 +1357,135 @@ unsafe fn php_imagickkernel_object_new(
         ::core::ptr::null_mut::<*mut php_imagickkernel_object>(),
     );
 }
-pub static mut ini_entries: [zend_ini_entry_def; 7] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 7];
+pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = php_zend_helpers::SyncStatic([
+        _zend_ini_entry_def {
+            name: b"imagick.locale_fix\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"imagick.skip_version_check\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 2 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"imagick.progress_monitor\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"imagick.set_single_thread\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 3 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"imagick.shutdown_sleep_count\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"10\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"imagick.allow_zero_dimension_images\0" as *const u8
+                as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 4 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 36]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            on_modify: None,
+            mh_arg1: NULL,
+            mh_arg2: NULL,
+            mh_arg3: NULL,
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: 0 as uint32_t,
+            name_length: 0 as uint16_t,
+            modifiable: 0 as uint8_t,
+        },
+    ]);
 pub extern "C" fn php_imagick_init_globals(
     imagick_globals_0: &mut zend_imagick_globals,
 ) {
@@ -46917,135 +47034,6 @@ pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_long;
 unsafe fn run_static_initializers() {
-    ini_entries = [
-        _zend_ini_entry_def {
-            name: b"imagick.locale_fix\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"imagick.skip_version_check\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 2 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"imagick.progress_monitor\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"imagick.set_single_thread\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 3 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"imagick.shutdown_sleep_count\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"10\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"imagick.allow_zero_dimension_images\0" as *const u8
-                as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 4 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 36]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            on_modify: None,
-            mh_arg1: NULL,
-            mh_arg2: NULL,
-            mh_arg3: NULL,
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: 0 as uint32_t,
-            name_length: 0 as uint16_t,
-            modifiable: 0 as uint8_t,
-        },
-    ];
     class_ImagickKernel_methods = [
         _zend_function_entry {
             fname: b"addKernel\0" as *const u8 as *const ::core::ffi::c_char,

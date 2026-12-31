@@ -1498,18 +1498,39 @@ unsafe fn OnUpdateDefaultHandler(
     dba_globals.default_hptr = hptr;
     return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
 }
-pub static mut ini_entries: [zend_ini_entry_def; 2] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 2];
+pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
+        _zend_ini_entry_def {
+            name: b"dba.default_handler\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateDefaultHandler
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: &raw mut dba_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"flatfile\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            on_modify: None,
+            mh_arg1: NULL_0,
+            mh_arg2: NULL_0,
+            mh_arg3: NULL_0,
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: 0 as uint32_t,
+            name_length: 0 as uint16_t,
+            modifiable: 0 as uint8_t,
+        },
+    ]);
 pub unsafe fn zm_globals_ctor_dba(mut dba_globals_0: *mut zend_dba_globals) {
     (*dba_globals_0).default_handler = b"\0" as *const u8 as *const ::core::ffi::c_char;
     (*dba_globals_0).default_hptr = ::core::ptr::null::<dba_handler>();
@@ -4822,274 +4843,7 @@ static arginfo_dba_list: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub static mut ext_functions: [zend_function_entry; 16] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 16];
-unsafe fn register_dba_symbols(mut module_number: ::core::ffi::c_int) {
-    zend_register_long_constant(
-        b"DBA_LMDB_USE_SUB_DIR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        0 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"DBA_LMDB_NO_SUB_DIR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        0x4000 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-}
-unsafe fn register_class_Dba_Connection() -> *mut zend_class_entry {
-    let mut ce: zend_class_entry = _zend_class_entry {
-        type_0: 0,
-        name: ::core::ptr::null_mut::<zend_string>(),
-        c2rust_unnamed: C2RustUnnamed_13 {
-            parent: ::core::ptr::null_mut::<zend_class_entry>(),
-        },
-        refcount: 0,
-        ce_flags: 0,
-        default_properties_count: 0,
-        default_static_members_count: 0,
-        default_properties_table: ::core::ptr::null_mut::<zval>(),
-        default_static_members_table: ::core::ptr::null_mut::<zval>(),
-        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
-        function_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        properties_info: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        constants_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
-        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
-        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
-        constructor: ::core::ptr::null_mut::<zend_function>(),
-        destructor: ::core::ptr::null_mut::<zend_function>(),
-        clone: ::core::ptr::null_mut::<zend_function>(),
-        __get: ::core::ptr::null_mut::<zend_function>(),
-        __set: ::core::ptr::null_mut::<zend_function>(),
-        __unset: ::core::ptr::null_mut::<zend_function>(),
-        __isset: ::core::ptr::null_mut::<zend_function>(),
-        __call: ::core::ptr::null_mut::<zend_function>(),
-        __callstatic: ::core::ptr::null_mut::<zend_function>(),
-        __tostring: ::core::ptr::null_mut::<zend_function>(),
-        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
-        __serialize: ::core::ptr::null_mut::<zend_function>(),
-        __unserialize: ::core::ptr::null_mut::<zend_function>(),
-        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
-        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
-        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
-        c2rust_unnamed_0: C2RustUnnamed_12 {
-            create_object: None,
-        },
-        get_iterator: None,
-        get_static_method: None,
-        serialize: None,
-        unserialize: None,
-        num_interfaces: 0,
-        num_traits: 0,
-        num_hooked_props: 0,
-        num_hooked_prop_variance_checks: 0,
-        c2rust_unnamed_1: C2RustUnnamed_11 {
-            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
-        },
-        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
-        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
-        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
-        attributes: ::core::ptr::null_mut::<HashTable>(),
-        enum_backing_type: 0,
-        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
-        doc_comment: ::core::ptr::null_mut::<zend_string>(),
-        info: C2RustUnnamed_8 {
-            user: C2RustUnnamed_10 {
-                filename: ::core::ptr::null_mut::<zend_string>(),
-                line_start: 0,
-                line_end: 0,
-            },
-        },
-    };
-    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
-        zend_class_entry,
-    >();
-    memset(
-        &raw mut ce as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<zend_class_entry>() as size_t,
-    );
-    ce.name = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"Dba\\Connection\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"Dba\\Connection\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
-    class_entry = zend_register_internal_class_with_flags(
-        &raw mut ce,
-        ::core::ptr::null_mut::<zend_class_entry>(),
-        (ZEND_ACC_FINAL | ZEND_ACC_NO_DYNAMIC_PROPERTIES | ZEND_ACC_NOT_SERIALIZABLE)
-            as uint32_t,
-    );
-    return class_entry;
-}
-use php_zend_helpers::smart_str_falloc;
-
-use php_zend_helpers::smart_str_alloc;
-
-use php_zend_helpers::smart_str_free_ex;
-
-use php_zend_helpers::smart_str_free;
-
-use php_zend_helpers::smart_str_0;
-
-use php_zend_helpers::smart_str_appendc_ex;
-
-use php_zend_helpers::smart_str_fappendl_ex;
-
-use php_zend_helpers::smart_str_appendl_ex;
-
-use php_zend_helpers::smart_str_appends;
-
-use php_zend_helpers::smart_str_appendc;
-
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
-pub const INT_MIN: ::core::ffi::c_int = -__INT_MAX__ - 1 as ::core::ffi::c_int;
-pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 1 as ::core::ffi::c_long;
-pub const E_NOTICE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 3 as ::core::ffi::c_long;
-pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 13 as ::core::ffi::c_long;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
-    ini_entries = [
-        _zend_ini_entry_def {
-            name: b"dba.default_handler\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateDefaultHandler
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut dba_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"flatfile\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            on_modify: None,
-            mh_arg1: NULL_0,
-            mh_arg2: NULL_0,
-            mh_arg3: NULL_0,
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: 0 as uint32_t,
-            name_length: 0 as uint16_t,
-            modifiable: 0 as uint8_t,
-        },
-    ];
-    ext_functions = [
+pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 16]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"dba_popen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -5341,7 +5095,232 @@ unsafe fn run_static_initializers() {
             >(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
+unsafe fn register_dba_symbols(mut module_number: ::core::ffi::c_int) {
+    zend_register_long_constant(
+        b"DBA_LMDB_USE_SUB_DIR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        0 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"DBA_LMDB_NO_SUB_DIR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        0x4000 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+}
+unsafe fn register_class_Dba_Connection() -> *mut zend_class_entry {
+    let mut ce: zend_class_entry = _zend_class_entry {
+        type_0: 0,
+        name: ::core::ptr::null_mut::<zend_string>(),
+        c2rust_unnamed: C2RustUnnamed_13 {
+            parent: ::core::ptr::null_mut::<zend_class_entry>(),
+        },
+        refcount: 0,
+        ce_flags: 0,
+        default_properties_count: 0,
+        default_static_members_count: 0,
+        default_properties_table: ::core::ptr::null_mut::<zval>(),
+        default_static_members_table: ::core::ptr::null_mut::<zval>(),
+        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
+        function_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        properties_info: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        constants_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
+        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
+        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
+        constructor: ::core::ptr::null_mut::<zend_function>(),
+        destructor: ::core::ptr::null_mut::<zend_function>(),
+        clone: ::core::ptr::null_mut::<zend_function>(),
+        __get: ::core::ptr::null_mut::<zend_function>(),
+        __set: ::core::ptr::null_mut::<zend_function>(),
+        __unset: ::core::ptr::null_mut::<zend_function>(),
+        __isset: ::core::ptr::null_mut::<zend_function>(),
+        __call: ::core::ptr::null_mut::<zend_function>(),
+        __callstatic: ::core::ptr::null_mut::<zend_function>(),
+        __tostring: ::core::ptr::null_mut::<zend_function>(),
+        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
+        __serialize: ::core::ptr::null_mut::<zend_function>(),
+        __unserialize: ::core::ptr::null_mut::<zend_function>(),
+        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
+        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
+        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
+        c2rust_unnamed_0: C2RustUnnamed_12 {
+            create_object: None,
+        },
+        get_iterator: None,
+        get_static_method: None,
+        serialize: None,
+        unserialize: None,
+        num_interfaces: 0,
+        num_traits: 0,
+        num_hooked_props: 0,
+        num_hooked_prop_variance_checks: 0,
+        c2rust_unnamed_1: C2RustUnnamed_11 {
+            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
+        },
+        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
+        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
+        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
+        attributes: ::core::ptr::null_mut::<HashTable>(),
+        enum_backing_type: 0,
+        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
+        doc_comment: ::core::ptr::null_mut::<zend_string>(),
+        info: C2RustUnnamed_8 {
+            user: C2RustUnnamed_10 {
+                filename: ::core::ptr::null_mut::<zend_string>(),
+                line_start: 0,
+                line_end: 0,
+            },
+        },
+    };
+    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
+        zend_class_entry,
+    >();
+    memset(
+        &raw mut ce as *mut ::core::ffi::c_void,
+        0 as ::core::ffi::c_int,
+        ::core::mem::size_of::<zend_class_entry>() as size_t,
+    );
+    ce.name = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"Dba\\Connection\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"Dba\\Connection\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
+    class_entry = zend_register_internal_class_with_flags(
+        &raw mut ce,
+        ::core::ptr::null_mut::<zend_class_entry>(),
+        (ZEND_ACC_FINAL | ZEND_ACC_NO_DYNAMIC_PROPERTIES | ZEND_ACC_NOT_SERIALIZABLE)
+            as uint32_t,
+    );
+    return class_entry;
+}
+use php_zend_helpers::smart_str_falloc;
+
+use php_zend_helpers::smart_str_alloc;
+
+use php_zend_helpers::smart_str_free_ex;
+
+use php_zend_helpers::smart_str_free;
+
+use php_zend_helpers::smart_str_0;
+
+use php_zend_helpers::smart_str_appendc_ex;
+
+use php_zend_helpers::smart_str_fappendl_ex;
+
+use php_zend_helpers::smart_str_appendl_ex;
+
+use php_zend_helpers::smart_str_appends;
+
+use php_zend_helpers::smart_str_appendc;
+
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
+pub const INT_MIN: ::core::ffi::c_int = -__INT_MAX__ - 1 as ::core::ffi::c_int;
+pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 1 as ::core::ffi::c_long;
+pub const E_NOTICE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 3 as ::core::ffi::c_long;
+pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 13 as ::core::ffi::c_long;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

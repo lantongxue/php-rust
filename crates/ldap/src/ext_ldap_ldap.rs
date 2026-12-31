@@ -2912,18 +2912,40 @@ unsafe fn _php_ldap_controls_free(mut ctrls: *mut *mut *mut LDAPControl) {
         *ctrls = ::core::ptr::null_mut::<*mut LDAPControl>();
     }
 }
-pub static mut ini_entries: [zend_ini_entry_def; 2] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 2];
+pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
+        _zend_ini_entry_def {
+            name: b"ldap.max_links\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateLong
+                   ,
+            ),
+            mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut ldap_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                display_link_numbers
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            on_modify: None,
+            mh_arg1: NULL_0,
+            mh_arg2: NULL_0,
+            mh_arg3: NULL_0,
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: 0 as uint32_t,
+            name_length: 0 as uint16_t,
+            modifiable: 0 as uint8_t,
+        },
+    ]);
 pub unsafe fn zm_globals_ctor_ldap(mut ldap_globals_0: *mut zend_ldap_globals) {
     (*ldap_globals_0).num_links = 0 as zend_long;
 }
@@ -16804,15 +16826,945 @@ static arginfo_ldap_parse_exop: php_zend_helpers::SyncStatic<[zend_internal_arg_
             default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ]);
-pub static mut ext_functions: [zend_function_entry; 57] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 57];
+pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 57]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"ldap_connect\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_connect
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_connect.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_unbind\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_unbind
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_unbind.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_close\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_unbind
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_unbind.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_bind\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_bind
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_bind.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_bind_ext\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_bind_ext
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_bind_ext.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_sasl_bind\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_sasl_bind
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_sasl_bind.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 9]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_read\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_read
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_read.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_list\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_list
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_read.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_search\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_search
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_read.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_free_result\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_free_result
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_free_result.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_count_entries\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_count_entries
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_count_entries.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_first_entry\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_first_entry
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_first_entry.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_next_entry\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_next_entry
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_next_entry.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_get_entries\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_get_entries
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_get_entries.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_first_attribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_first_attribute
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_first_attribute.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_next_attribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_next_attribute
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_first_attribute.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_get_attributes\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_get_attributes
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_get_attributes.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_get_values_len\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_get_values_len
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_get_values_len.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_get_values\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_get_values_len
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_get_values_len.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_get_dn\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_get_dn
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_first_attribute.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_explode_dn\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_explode_dn
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_explode_dn.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_dn2ufn\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_dn2ufn
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_dn2ufn.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_add\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_add
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_add_ext\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_add_ext
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_add_ext.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_delete\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_delete
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_delete.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_delete_ext\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_delete_ext
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_delete_ext.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_modify_batch\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_modify_batch
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_modify_batch.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_mod_add\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_mod_add
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_mod_add_ext\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_mod_add_ext
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_add_ext.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_mod_replace\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_mod_replace
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_modify\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_mod_replace
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_mod_replace_ext\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_mod_replace_ext
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_add_ext.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_mod_del\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_mod_del
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_mod_del_ext\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_mod_del_ext
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_add_ext.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_errno\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_errno
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_errno.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_error\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_error
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_error.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_err2str\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_err2str
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_err2str.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_compare\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_compare
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_compare.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_rename\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_rename
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_rename.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_rename_ext\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_rename_ext
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_rename_ext.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_get_option\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_get_option
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_get_option.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_set_option\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_set_option
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_set_option.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_count_references\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_count_references
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_count_references.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_first_reference\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_first_reference
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_first_reference.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_next_reference\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_next_reference
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_next_reference.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_parse_reference\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_parse_reference
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_parse_reference.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_parse_result\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_parse_result
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_parse_result.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 8]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_set_rebind_proc\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_set_rebind_proc
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_set_rebind_proc.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_start_tls\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_start_tls
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_start_tls.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_escape\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_escape
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_escape.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_exop\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_exop
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_exop.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_exop_sync\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_exop_sync
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_exop_sync.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_exop_passwd\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_exop_passwd
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_exop_passwd.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_exop_whoami\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_exop_whoami
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_exop_whoami.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_exop_refresh\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_exop_refresh
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_exop_refresh.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"ldap_parse_exop\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_ldap_parse_exop
+                   ,
+            ),
+            arg_info: &raw const arginfo_ldap_parse_exop.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"LDAP_DEREF_NEVER\0" as *const u8 as *const ::core::ffi::c_char,
@@ -18159,979 +19111,6 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe fn run_static_initializers() {
-    ini_entries = [
-        _zend_ini_entry_def {
-            name: b"ldap.max_links\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateLong
-                   ,
-            ),
-            mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ldap_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                display_link_numbers
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            on_modify: None,
-            mh_arg1: NULL_0,
-            mh_arg2: NULL_0,
-            mh_arg3: NULL_0,
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: 0 as uint32_t,
-            name_length: 0 as uint16_t,
-            modifiable: 0 as uint8_t,
-        },
-    ];
-    ext_functions = [
-        _zend_function_entry {
-            fname: b"ldap_connect\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_connect
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_connect.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_unbind\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_unbind
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_unbind.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_close\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_unbind
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_unbind.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_bind\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_bind
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_bind.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_bind_ext\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_bind_ext
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_bind_ext.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_sasl_bind\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_sasl_bind
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_sasl_bind.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 9]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_read\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_read
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_read.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_list\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_list
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_read.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_search\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_search
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_read.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 10]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_free_result\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_free_result
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_free_result.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_count_entries\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_count_entries
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_count_entries.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_first_entry\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_first_entry
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_first_entry.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_next_entry\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_next_entry
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_next_entry.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_get_entries\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_get_entries
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_get_entries.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_first_attribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_first_attribute
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_first_attribute.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_next_attribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_next_attribute
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_first_attribute.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_get_attributes\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_get_attributes
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_get_attributes.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_get_values_len\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_get_values_len
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_get_values_len.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_get_values\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_get_values_len
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_get_values_len.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_get_dn\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_get_dn
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_first_attribute.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_explode_dn\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_explode_dn
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_explode_dn.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_dn2ufn\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_dn2ufn
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_dn2ufn.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_add\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_add
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_add_ext\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_add_ext
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_add_ext.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_delete\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_delete
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_delete.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_delete_ext\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_delete_ext
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_delete_ext.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_modify_batch\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_modify_batch
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_modify_batch.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_mod_add\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_mod_add
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_mod_add_ext\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_mod_add_ext
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_add_ext.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_mod_replace\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_mod_replace
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_modify\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_mod_replace
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_mod_replace_ext\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_mod_replace_ext
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_add_ext.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_mod_del\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_mod_del
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_add.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_mod_del_ext\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_mod_del_ext
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_add_ext.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_errno\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_errno
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_errno.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_error\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_error
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_error.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_err2str\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_err2str
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_err2str.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_compare\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_compare
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_compare.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_rename\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_rename
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_rename.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_rename_ext\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_rename_ext
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_rename_ext.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_get_option\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_get_option
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_get_option.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_set_option\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_set_option
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_set_option.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_count_references\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_count_references
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_count_references.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_first_reference\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_first_reference
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_first_reference.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_next_reference\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_next_reference
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_next_reference.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_parse_reference\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_parse_reference
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_parse_reference.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_parse_result\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_parse_result
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_parse_result.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 8]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_set_rebind_proc\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_set_rebind_proc
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_set_rebind_proc.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_start_tls\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_start_tls
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_start_tls.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_escape\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_escape
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_escape.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_exop\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_exop
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_exop.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_exop_sync\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_exop_sync
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_exop_sync.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_exop_passwd\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_exop_passwd
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_exop_passwd.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_exop_whoami\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_exop_whoami
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_exop_whoami.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_exop_refresh\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_exop_refresh
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_exop_refresh.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"ldap_parse_exop\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_ldap_parse_exop
-                   ,
-            ),
-            arg_info: &raw const arginfo_ldap_parse_exop.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

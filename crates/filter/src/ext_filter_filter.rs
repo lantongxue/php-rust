@@ -923,18 +923,56 @@ unsafe fn OnUpdateFlags(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub static mut ini_entries: [zend_ini_entry_def; 3] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 3];
+pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = php_zend_helpers::SyncStatic([
+        _zend_ini_entry_def {
+            name: b"filter.default\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                UpdateDefaultFilter
+                   ,
+            ),
+            mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut filter_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"unsafe_raw\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"filter.default_flags\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateFlags
+                   ,
+            ),
+            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            on_modify: None,
+            mh_arg1: NULL_1,
+            mh_arg2: NULL_1,
+            mh_arg3: NULL_1,
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: 0 as uint32_t,
+            name_length: 0 as uint16_t,
+            modifiable: 0 as uint8_t,
+        },
+    ]);
 pub fn php_filter_init_globals(
     filter_globals_0: &mut zend_filter_globals,
 ) {
@@ -3787,15 +3825,134 @@ static arginfo_filter_id: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub static mut ext_functions: [zend_function_entry; 8] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 8];
+pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 8]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"filter_has_var\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_filter_has_var
+                   ,
+            ),
+            arg_info: &raw const arginfo_filter_has_var.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"filter_input\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_filter_input
+                   ,
+            ),
+            arg_info: &raw const arginfo_filter_input.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"filter_var\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_filter_var
+                   ,
+            ),
+            arg_info: &raw const arginfo_filter_var.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"filter_input_array\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_filter_input_array
+                   ,
+            ),
+            arg_info: &raw const arginfo_filter_input_array.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"filter_var_array\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_filter_var_array
+                   ,
+            ),
+            arg_info: &raw const arginfo_filter_var_array.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"filter_list\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_filter_list
+                   ,
+            ),
+            arg_info: &raw const arginfo_filter_list.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"filter_id\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_filter_id
+                   ,
+            ),
+            arg_info: &raw const arginfo_filter_id.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 unsafe fn register_filter_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"INPUT_POST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4727,184 +4884,6 @@ pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 13 as ::core::ffi::c_long;
 unsafe fn run_static_initializers() {
-    ini_entries = [
-        _zend_ini_entry_def {
-            name: b"filter.default\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                UpdateDefaultFilter
-                   ,
-            ),
-            mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut filter_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"unsafe_raw\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"filter.default_flags\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateFlags
-                   ,
-            ),
-            mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            on_modify: None,
-            mh_arg1: NULL_1,
-            mh_arg2: NULL_1,
-            mh_arg3: NULL_1,
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: 0 as uint32_t,
-            name_length: 0 as uint16_t,
-            modifiable: 0 as uint8_t,
-        },
-    ];
-    ext_functions = [
-        _zend_function_entry {
-            fname: b"filter_has_var\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_filter_has_var
-                   ,
-            ),
-            arg_info: &raw const arginfo_filter_has_var.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"filter_input\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_filter_input
-                   ,
-            ),
-            arg_info: &raw const arginfo_filter_input.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"filter_var\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_filter_var
-                   ,
-            ),
-            arg_info: &raw const arginfo_filter_var.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"filter_input_array\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_filter_input_array
-                   ,
-            ),
-            arg_info: &raw const arginfo_filter_input_array.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"filter_var_array\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_filter_var_array
-                   ,
-            ),
-            arg_info: &raw const arginfo_filter_var_array.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"filter_list\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_filter_list
-                   ,
-            ),
-            arg_info: &raw const arginfo_filter_list.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"filter_id\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_filter_id
-                   ,
-            ),
-            arg_info: &raw const arginfo_filter_id.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

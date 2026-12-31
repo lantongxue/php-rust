@@ -1315,18 +1315,83 @@ unsafe fn OnUpdateJit(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-static mut ini_entries: [zend_ini_entry_def; 4] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 4];
+static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = php_zend_helpers::SyncStatic([
+        _zend_ini_entry_def {
+            name: b"pcre.backtrack_limit\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBacktrackLimit
+                   ,
+            ),
+            mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1000000\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
+                as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"pcre.recursion_limit\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateRecursionLimit
+                   ,
+            ),
+            mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"100000\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
+                as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"pcre.jit\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateJit
+                   ,
+            ),
+            mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
+                as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            on_modify: None,
+            mh_arg1: NULL_0,
+            mh_arg2: NULL_0,
+            mh_arg3: NULL_0,
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: 0 as uint32_t,
+            name_length: 0 as uint16_t,
+            modifiable: 0 as uint8_t,
+        },
+    ]);
 unsafe fn _pcre2_config_str(mut what: uint32_t) -> *mut ::core::ffi::c_char {
     let mut len: ::core::ffi::c_int = php_pcre2_config(what, NULL_0);
     let mut ret: *mut ::core::ffi::c_char =
@@ -8661,252 +8726,7 @@ static mut frameless_function_infos_preg_replace: [zend_frameless_function_info;
         },
     ]
 };
-pub static mut ext_functions: [zend_function_entry; 12] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 12];
-pub unsafe fn register_php_pcre_symbols(mut module_number: ::core::ffi::c_int) {
-    zend_register_long_constant(
-        b"PREG_PATTERN_ORDER\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
-        1 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_SET_ORDER\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
-        2 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_OFFSET_CAPTURE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_UNMATCHED_AS_NULL\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_SPLIT_NO_EMPTY\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_SPLIT_DELIM_CAPTURE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t).wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_SPLIT_OFFSET_CAPTURE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t).wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_GREP_INVERT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
-        ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_NO_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
-        PHP_PCRE_NO_ERROR as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_INTERNAL_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
-        PHP_PCRE_INTERNAL_ERROR as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_BACKTRACK_LIMIT_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t).wrapping_sub(1 as size_t),
-        PHP_PCRE_BACKTRACK_LIMIT_ERROR as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_RECURSION_LIMIT_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t).wrapping_sub(1 as size_t),
-        PHP_PCRE_RECURSION_LIMIT_ERROR as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_BAD_UTF8_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
-        PHP_PCRE_BAD_UTF8_ERROR as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_BAD_UTF8_OFFSET_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t).wrapping_sub(1 as size_t),
-        PHP_PCRE_BAD_UTF8_OFFSET_ERROR as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PREG_JIT_STACKLIMIT_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t).wrapping_sub(1 as size_t),
-        PHP_PCRE_JIT_STACKLIMIT_ERROR as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_string_constant(
-        b"PCRE_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
-        php_pcre_version,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PCRE_VERSION_MAJOR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
-        10 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"PCRE_VERSION_MINOR\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
-        // Round 22: restored to 44 — the binary now links PCRE2
-        // 10.44 from ~/.local/pcre2 (see build.rs), the same version
-        // as the oracle's bundled pcre2lib, so PCRE_VERSION reports
-        // "10.44" and version-gated tests (e.g. the caseless-restrict
-        // test, which needs >= 10.43) run instead of skipping.
-        44 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_bool_constant(
-        b"PCRE_JIT_SUPPORT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
-        true,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-}
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
-pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;
-pub const E_NOTICE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_long;
-pub const ZEND_MM_CHUNK_SIZE: size_t =
-    (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
-    4 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
-    ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const PHP_VERSION: [::core::ffi::c_char; 11] =
-    { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn run_static_initializers() {
-    ini_entries = [
-        _zend_ini_entry_def {
-            name: b"pcre.backtrack_limit\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBacktrackLimit
-                   ,
-            ),
-            mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1000000\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-                as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"pcre.recursion_limit\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateRecursionLimit
-                   ,
-            ),
-            mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"100000\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-                as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"pcre.jit\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateJit
-                   ,
-            ),
-            mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
-                as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            on_modify: None,
-            mh_arg1: NULL_0,
-            mh_arg2: NULL_0,
-            mh_arg3: NULL_0,
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: 0 as uint32_t,
-            name_length: 0 as uint16_t,
-            modifiable: 0 as uint8_t,
-        },
-    ];
-    ext_functions = [
+pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 12]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"preg_match\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -9066,7 +8886,166 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
+pub unsafe fn register_php_pcre_symbols(mut module_number: ::core::ffi::c_int) {
+    zend_register_long_constant(
+        b"PREG_PATTERN_ORDER\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
+        1 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_SET_ORDER\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
+        2 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_OFFSET_CAPTURE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_UNMATCHED_AS_NULL\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_SPLIT_NO_EMPTY\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_SPLIT_DELIM_CAPTURE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t).wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_SPLIT_OFFSET_CAPTURE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t).wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_GREP_INVERT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
+        ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_NO_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
+        PHP_PCRE_NO_ERROR as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_INTERNAL_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
+        PHP_PCRE_INTERNAL_ERROR as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_BACKTRACK_LIMIT_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t).wrapping_sub(1 as size_t),
+        PHP_PCRE_BACKTRACK_LIMIT_ERROR as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_RECURSION_LIMIT_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t).wrapping_sub(1 as size_t),
+        PHP_PCRE_RECURSION_LIMIT_ERROR as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_BAD_UTF8_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
+        PHP_PCRE_BAD_UTF8_ERROR as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_BAD_UTF8_OFFSET_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t).wrapping_sub(1 as size_t),
+        PHP_PCRE_BAD_UTF8_OFFSET_ERROR as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PREG_JIT_STACKLIMIT_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t).wrapping_sub(1 as size_t),
+        PHP_PCRE_JIT_STACKLIMIT_ERROR as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_string_constant(
+        b"PCRE_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
+        php_pcre_version,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PCRE_VERSION_MAJOR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
+        10 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"PCRE_VERSION_MINOR\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
+        // Round 22: restored to 44 — the binary now links PCRE2
+        // 10.44 from ~/.local/pcre2 (see build.rs), the same version
+        // as the oracle's bundled pcre2lib, so PCRE_VERSION reports
+        // "10.44" and version-gated tests (e.g. the caseless-restrict
+        // test, which needs >= 10.43) run instead of skipping.
+        44 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_bool_constant(
+        b"PCRE_JIT_SUPPORT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
+        true,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+}
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
+pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;
+pub const E_NOTICE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_long;
+pub const ZEND_MM_CHUNK_SIZE: size_t =
+    (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
+    4 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
+    ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+pub const PHP_VERSION: [::core::ffi::c_char; 11] =
+    { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

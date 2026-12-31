@@ -2977,203 +2977,7 @@ static arginfo_unixtojd: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2
             default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ]);
-pub static mut ext_functions: [zend_function_entry; 19] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 19];
-unsafe fn register_calendar_symbols(mut module_number: ::core::ffi::c_int) {
-    zend_register_long_constant(
-        b"CAL_GREGORIAN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_GREGORIAN as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_JULIAN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_JULIAN as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_JEWISH\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_JEWISH as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_FRENCH\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_FRENCH as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_NUM_CALS\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_NUM_CALS as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_DOW_DAYNO\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_DOW_DAYNO as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_DOW_SHORT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_DOW_SHORT as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_DOW_LONG\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_DOW_LONG as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_MONTH_GREGORIAN_SHORT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_MONTH_GREGORIAN_SHORT as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_MONTH_GREGORIAN_LONG\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_MONTH_GREGORIAN_LONG as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_MONTH_JULIAN_SHORT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_MONTH_JULIAN_SHORT as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_MONTH_JULIAN_LONG\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_MONTH_JULIAN_LONG as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_MONTH_JEWISH\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_MONTH_JEWISH as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_MONTH_FRENCH\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        CAL_MONTH_FRENCH as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_EASTER_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        0 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_EASTER_ROMAN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        1 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_EASTER_ALWAYS_GREGORIAN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        2 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_EASTER_ALWAYS_JULIAN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        3 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_JEWISH_ADD_ALAFIM_GERESH\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        0x2 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_JEWISH_ADD_ALAFIM\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        0x4 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"CAL_JEWISH_ADD_GERESHAYIM\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        0x8 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-}
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
-pub const INT_MIN: ::core::ffi::c_int = -__INT_MAX__ - 1 as ::core::ffi::c_int;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
-    ext_functions = [
+pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 19]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"cal_days_in_month\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -3474,7 +3278,194 @@ unsafe fn run_static_initializers() {
             >(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
+unsafe fn register_calendar_symbols(mut module_number: ::core::ffi::c_int) {
+    zend_register_long_constant(
+        b"CAL_GREGORIAN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_GREGORIAN as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_JULIAN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_JULIAN as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_JEWISH\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_JEWISH as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_FRENCH\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_FRENCH as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_NUM_CALS\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_NUM_CALS as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_DOW_DAYNO\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_DOW_DAYNO as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_DOW_SHORT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_DOW_SHORT as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_DOW_LONG\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_DOW_LONG as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_MONTH_GREGORIAN_SHORT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_MONTH_GREGORIAN_SHORT as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_MONTH_GREGORIAN_LONG\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_MONTH_GREGORIAN_LONG as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_MONTH_JULIAN_SHORT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_MONTH_JULIAN_SHORT as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_MONTH_JULIAN_LONG\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_MONTH_JULIAN_LONG as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_MONTH_JEWISH\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_MONTH_JEWISH as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_MONTH_FRENCH\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        CAL_MONTH_FRENCH as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_EASTER_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        0 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_EASTER_ROMAN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        1 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_EASTER_ALWAYS_GREGORIAN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        2 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_EASTER_ALWAYS_JULIAN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        3 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_JEWISH_ADD_ALAFIM_GERESH\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        0x2 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_JEWISH_ADD_ALAFIM\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        0x4 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"CAL_JEWISH_ADD_GERESHAYIM\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        0x8 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+}
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
+pub const INT_MIN: ::core::ffi::c_int = -__INT_MAX__ - 1 as ::core::ffi::c_int;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -18608,15 +18608,1872 @@ static arginfo_sodium_base642bin: php_zend_helpers::SyncStatic<[zend_internal_ar
             default_value: b"\"\"\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ]);
-pub static mut ext_functions: [zend_function_entry; 105] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 105];
+pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 105]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_aes256gcm_is_available\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_aes256gcm_is_available
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_is_available.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_aes256gcm_decrypt\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_aes256gcm_decrypt
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_decrypt.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_aes256gcm_encrypt\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_aes256gcm_encrypt
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_encrypt.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_aes256gcm_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_aes256gcm_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_chacha20poly1305_decrypt\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_chacha20poly1305_decrypt
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_decrypt.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_chacha20poly1305_encrypt\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_chacha20poly1305_encrypt
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_encrypt.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_chacha20poly1305_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_chacha20poly1305_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_chacha20poly1305_ietf_decrypt\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_decrypt.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_chacha20poly1305_ietf_encrypt\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_encrypt.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_chacha20poly1305_ietf_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_chacha20poly1305_ietf_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_xchacha20poly1305_ietf_decrypt\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_xchacha20poly1305_ietf_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_xchacha20poly1305_ietf_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_xchacha20poly1305_ietf_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_aead_xchacha20poly1305_ietf_encrypt\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_auth\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_auth
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_auth.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_auth_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_auth_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_auth_verify\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_auth_verify
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_auth_verify.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box_keypair\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_keypair
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box_seed_keypair\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_seed_keypair
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_seed_keypair.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box_keypair_from_secretkey_and_publickey\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_keypair_from_secretkey_and_publickey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_keypair_from_secretkey_and_publickey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box_open\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_open
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_open.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box_publickey\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_publickey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box_publickey_from_secretkey\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_publickey_from_secretkey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box_seal\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_seal
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_seal.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box_seal_open\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_seal_open
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_seal_open.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_box_secretkey\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_secretkey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_add\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_add
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_add.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_from_hash\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_from_hash
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_is_valid_point\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_is_valid_point
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_is_valid_point.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_random\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_random
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_random.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_scalar_add\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_scalar_add
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_scalar_add.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_scalar_complement\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_scalar_complement
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_scalar_invert\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_scalar_invert
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_scalar_mul\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_scalar_mul
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_scalar_add.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_scalar_negate\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_scalar_negate
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_scalar_random\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_scalar_random
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_random.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_scalar_reduce\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_scalar_reduce
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_scalar_sub\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_scalar_sub
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_scalar_add.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_core_ristretto255_sub\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_core_ristretto255_sub
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_add.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_kx_keypair\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_kx_keypair
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_kx_publickey\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_kx_publickey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_kx_secretkey\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_kx_secretkey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_kx_seed_keypair\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_kx_seed_keypair
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_seed_keypair.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_kx_client_session_keys\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_kx_client_session_keys
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_kx_client_session_keys.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_kx_server_session_keys\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_kx_server_session_keys
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_kx_server_session_keys.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_generichash\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_generichash
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_generichash.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_generichash_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_generichash_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_generichash_init\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_generichash_init
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_generichash_init.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_generichash_update\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_generichash_update
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_generichash_update.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_generichash_final\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_generichash_final
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_generichash_final.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_kdf_derive_from_key\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_kdf_derive_from_key
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_kdf_derive_from_key.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_kdf_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_kdf_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_pwhash\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_pwhash
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_pwhash.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_pwhash_str\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_pwhash_str
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_pwhash_str.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_pwhash_str_verify\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_pwhash_str_verify
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_pwhash_str_verify.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_pwhash_str_needs_rehash\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_pwhash_str_needs_rehash
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_pwhash_str_needs_rehash.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_pwhash_scryptsalsa208sha256\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_pwhash_scryptsalsa208sha256
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_pwhash_scryptsalsa208sha256.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_pwhash_scryptsalsa208sha256_str\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_pwhash_scryptsalsa208sha256_str
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_pwhash_scryptsalsa208sha256_str.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_pwhash_scryptsalsa208sha256_str_verify\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_scalarmult\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_scalarmult
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_scalarmult.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_scalarmult_ristretto255\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_scalarmult_ristretto255
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_scalarmult_ristretto255.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_scalarmult_ristretto255_base\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_scalarmult_ristretto255_base
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_scalarmult_ristretto255_base.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_secretbox\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_secretbox
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_secretbox.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_secretbox_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_secretbox_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_secretbox_open\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_secretbox_open
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_secretbox_open.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_secretstream_xchacha20poly1305_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_secretstream_xchacha20poly1305_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_secretstream_xchacha20poly1305_init_push\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_secretstream_xchacha20poly1305_init_push
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_init_push.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_secretstream_xchacha20poly1305_push\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_secretstream_xchacha20poly1305_push
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_push.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_secretstream_xchacha20poly1305_init_pull\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_init_pull.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_secretstream_xchacha20poly1305_pull\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_secretstream_xchacha20poly1305_pull
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_pull.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_secretstream_xchacha20poly1305_rekey\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_secretstream_xchacha20poly1305_rekey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_rekey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_shorthash\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_shorthash
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_auth.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_shorthash_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_shorthash_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_sign.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_detached\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_detached
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_sign.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_ed25519_pk_to_curve25519\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_ed25519_pk_to_curve25519
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_sign_ed25519_pk_to_curve25519.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_ed25519_sk_to_curve25519\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_ed25519_sk_to_curve25519
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_keypair\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_keypair
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_keypair_from_secretkey_and_publickey\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_keypair_from_secretkey_and_publickey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_open\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_open
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_sign_open.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_publickey\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_publickey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_secretkey\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_secretkey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_publickey_from_secretkey\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_publickey_from_secretkey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_seed_keypair\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_seed_keypair
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_seed_keypair.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_sign_verify_detached\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_sign_verify_detached
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_sign_verify_detached.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_stream\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_stream
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_stream.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_stream_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_stream_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_stream_xor\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_stream_xor
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_secretbox.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_stream_xchacha20\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_stream_xchacha20
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_stream_xchacha20_keygen\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_stream_xchacha20_keygen
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20_keygen.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_stream_xchacha20_xor\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_stream_xchacha20_xor
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20_xor.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_stream_xchacha20_xor_ic\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_stream_xchacha20_xor_ic
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20_xor_ic.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_add\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_add
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_add.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_compare\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_compare
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_compare.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_increment\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_increment
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_increment.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_memcmp\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_memcmp
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_compare.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_memzero\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_memzero
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_increment.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_pad\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_pad
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_pad.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_unpad\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_unpad
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_pad.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_bin2hex\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_bin2hex
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_bin2hex.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_hex2bin\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_hex2bin
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_hex2bin.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_bin2base64\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_bin2base64
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_bin2base64.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_base642bin\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_base642bin
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_base642bin.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"sodium_crypto_scalarmult_base\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_sodium_crypto_box_publickey_from_secretkey
+                   ,
+            ),
+            arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"SODIUM_LIBRARY_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
@@ -20635,1872 +22492,6 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const __LONG_MAX__: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
 unsafe fn run_static_initializers() {
-    ext_functions = [
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_aes256gcm_is_available\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_aes256gcm_is_available
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_is_available.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_aes256gcm_decrypt\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_aes256gcm_decrypt
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_decrypt.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_aes256gcm_encrypt\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_aes256gcm_encrypt
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_encrypt.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_aes256gcm_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_aes256gcm_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_aes256gcm_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_chacha20poly1305_decrypt\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_chacha20poly1305_decrypt
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_decrypt.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_chacha20poly1305_encrypt\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_chacha20poly1305_encrypt
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_encrypt.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_chacha20poly1305_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_chacha20poly1305_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_chacha20poly1305_ietf_decrypt\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_decrypt.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_chacha20poly1305_ietf_encrypt\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_encrypt.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_chacha20poly1305_ietf_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_chacha20poly1305_ietf_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_xchacha20poly1305_ietf_decrypt\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_xchacha20poly1305_ietf_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_xchacha20poly1305_ietf_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_xchacha20poly1305_ietf_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_aead_xchacha20poly1305_ietf_encrypt\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_auth\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_auth
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_auth.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_auth_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_auth_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_auth_verify\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_auth_verify
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_auth_verify.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box_keypair\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_keypair
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box_seed_keypair\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_seed_keypair
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_seed_keypair.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box_keypair_from_secretkey_and_publickey\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_keypair_from_secretkey_and_publickey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_keypair_from_secretkey_and_publickey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box_open\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_open
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_open.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box_publickey\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_publickey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box_publickey_from_secretkey\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_publickey_from_secretkey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box_seal\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_seal
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_seal.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box_seal_open\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_seal_open
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_seal_open.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_box_secretkey\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_secretkey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_add\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_add
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_add.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_from_hash\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_from_hash
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_is_valid_point\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_is_valid_point
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_is_valid_point.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_random\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_random
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_random.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_scalar_add\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_scalar_add
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_scalar_add.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_scalar_complement\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_scalar_complement
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_scalar_invert\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_scalar_invert
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_scalar_mul\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_scalar_mul
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_scalar_add.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_scalar_negate\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_scalar_negate
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_scalar_random\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_scalar_random
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_random.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_scalar_reduce\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_scalar_reduce
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_from_hash.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_scalar_sub\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_scalar_sub
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_scalar_add.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_core_ristretto255_sub\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_core_ristretto255_sub
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_core_ristretto255_add.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_kx_keypair\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_kx_keypair
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_kx_publickey\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_kx_publickey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_kx_secretkey\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_kx_secretkey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_kx_seed_keypair\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_kx_seed_keypair
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_seed_keypair.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_kx_client_session_keys\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_kx_client_session_keys
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_kx_client_session_keys.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_kx_server_session_keys\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_kx_server_session_keys
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_kx_server_session_keys.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_generichash\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_generichash
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_generichash.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_generichash_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_generichash_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_generichash_init\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_generichash_init
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_generichash_init.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_generichash_update\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_generichash_update
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_generichash_update.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_generichash_final\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_generichash_final
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_generichash_final.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_kdf_derive_from_key\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_kdf_derive_from_key
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_kdf_derive_from_key.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_kdf_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_kdf_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_pwhash\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_pwhash
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_pwhash.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 7]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_pwhash_str\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_pwhash_str
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_pwhash_str.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_pwhash_str_verify\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_pwhash_str_verify
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_pwhash_str_verify.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_pwhash_str_needs_rehash\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_pwhash_str_needs_rehash
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_pwhash_str_needs_rehash.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_pwhash_scryptsalsa208sha256\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_pwhash_scryptsalsa208sha256
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_pwhash_scryptsalsa208sha256.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_pwhash_scryptsalsa208sha256_str\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_pwhash_scryptsalsa208sha256_str
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_pwhash_scryptsalsa208sha256_str.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_pwhash_scryptsalsa208sha256_str_verify\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_scalarmult\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_scalarmult
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_scalarmult.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_scalarmult_ristretto255\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_scalarmult_ristretto255
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_scalarmult_ristretto255.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_scalarmult_ristretto255_base\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_scalarmult_ristretto255_base
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_scalarmult_ristretto255_base.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_secretbox\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_secretbox
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_secretbox.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_secretbox_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_secretbox_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_secretbox_open\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_secretbox_open
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_secretbox_open.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_secretstream_xchacha20poly1305_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_secretstream_xchacha20poly1305_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_secretstream_xchacha20poly1305_init_push\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_secretstream_xchacha20poly1305_init_push
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_init_push.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_secretstream_xchacha20poly1305_push\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_secretstream_xchacha20poly1305_push
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_push.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_secretstream_xchacha20poly1305_init_pull\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_init_pull.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_secretstream_xchacha20poly1305_pull\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_secretstream_xchacha20poly1305_pull
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_pull.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_secretstream_xchacha20poly1305_rekey\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_secretstream_xchacha20poly1305_rekey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_secretstream_xchacha20poly1305_rekey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_shorthash\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_shorthash
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_auth.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_shorthash_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_shorthash_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_sign.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_detached\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_detached
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_sign.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_ed25519_pk_to_curve25519\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_ed25519_pk_to_curve25519
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_sign_ed25519_pk_to_curve25519.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_ed25519_sk_to_curve25519\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_ed25519_sk_to_curve25519
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_keypair\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_keypair
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_keypair_from_secretkey_and_publickey\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_keypair_from_secretkey_and_publickey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_open\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_open
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_sign_open.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_publickey\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_publickey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_secretkey\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_secretkey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_publickey_from_secretkey\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_publickey_from_secretkey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_seed_keypair\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_seed_keypair
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_seed_keypair.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_sign_verify_detached\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_sign_verify_detached
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_sign_verify_detached.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_stream\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_stream
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_stream.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_stream_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_stream_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_aead_chacha20poly1305_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_stream_xor\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_stream_xor
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_secretbox.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_stream_xchacha20\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_stream_xchacha20
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_stream_xchacha20_keygen\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_stream_xchacha20_keygen
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20_keygen.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_stream_xchacha20_xor\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_stream_xchacha20_xor
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20_xor.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_stream_xchacha20_xor_ic\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_stream_xchacha20_xor_ic
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_stream_xchacha20_xor_ic.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_add\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_add
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_add.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_compare\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_compare
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_compare.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_increment\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_increment
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_increment.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_memcmp\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_memcmp
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_compare.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_memzero\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_memzero
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_increment.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_pad\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_pad
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_pad.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_unpad\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_unpad
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_pad.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_bin2hex\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_bin2hex
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_bin2hex.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_hex2bin\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_hex2bin
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_hex2bin.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_bin2base64\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_bin2base64
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_bin2base64.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_base642bin\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_base642bin
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_base642bin.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"sodium_crypto_scalarmult_base\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zif_sodium_crypto_box_publickey_from_secretkey
-                   ,
-            ),
-            arg_info: &raw const arginfo_sodium_crypto_box_publickey_from_secretkey.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

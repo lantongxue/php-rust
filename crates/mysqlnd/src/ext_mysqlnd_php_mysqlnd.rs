@@ -1004,128 +1004,7 @@ unsafe fn OnUpdateNetCmdBufferSize(
     mysqlnd_globals.net_cmd_buffer_size = long_value;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub static mut ini_entries: [zend_ini_entry_def; 11] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 11];
-pub unsafe fn zm_startup_mysqlnd(
-    mut type_0: ::core::ffi::c_int,
-    mut module_number: ::core::ffi::c_int,
-) -> zend_result {
-    // Round 551: real startup (php-fpm/phpdbg) restores the
-    // GINIT + REGISTER_INI_ENTRIES stripped for the harness
-    // (harness INI_INIT registers this table Once instead);
-    // without it the ini surface was 174 vs oracle 292.
-    
-    if PHP_C2RUST_REAL_STARTUP {
-        zm_globals_ctor_mysqlnd(&raw mut mysqlnd_globals);
-        zend_register_ini_entries_ex(
-            &raw const ini_entries as *const zend_ini_entry_def,
-            module_number,
-            type_0,
-        );
-    }
-    mysqlnd_library_init();
-    return SUCCESS;
-}
-unsafe fn zm_shutdown_mysqlnd(
-    mut type_0: ::core::ffi::c_int,
-    mut module_number: ::core::ffi::c_int,
-) -> zend_result {
-    mysqlnd_library_end();
-    zend_unregister_ini_entries_ex(module_number, type_0);
-    return SUCCESS;
-}
-static mut mysqlnd_deps: [zend_module_dep; 2] = [
-    _zend_module_dep {
-        name: b"standard\0" as *const u8 as *const ::core::ffi::c_char,
-        rel: ::core::ptr::null::<::core::ffi::c_char>(),
-        version: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: MODULE_DEP_REQUIRED as ::core::ffi::c_uchar,
-    },
-    _zend_module_dep {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        rel: ::core::ptr::null::<::core::ffi::c_char>(),
-        version: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: 0 as ::core::ffi::c_uchar,
-    },
-];
-#[no_mangle]
-pub static mut mysqlnd_module_entry: zend_module_entry = unsafe {
-    _zend_module_entry {
-        size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
-        zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
-        zend_debug: ZEND_DEBUG as ::core::ffi::c_uchar,
-        zts: USING_ZTS as ::core::ffi::c_uchar,
-        ini_entry: ::core::ptr::null::<_zend_ini_entry>(),
-        deps: &raw const mysqlnd_deps as *const _zend_module_dep,
-        name: b"mysqlnd\0" as *const u8 as *const ::core::ffi::c_char,
-        functions: ::core::ptr::null::<_zend_function_entry>(),
-        module_startup_func: Some(
-            zm_startup_mysqlnd
-               ,
-        ),
-        module_shutdown_func: Some(
-            zm_shutdown_mysqlnd
-               ,
-        ),
-        request_startup_func: None,
-        request_shutdown_func: None,
-        info_func: Some(zm_info_mysqlnd),
-        version: b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char,
-        globals_size: ::core::mem::size_of::<zend_mysqlnd_globals>() as size_t,
-        globals_ptr: &raw const mysqlnd_globals as *mut zend_mysqlnd_globals
-            as *mut ::core::ffi::c_void,
-        globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptRustFn1<*mut zend_mysqlnd_globals, ()>,
-            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-        >(Some(
-            zm_globals_ctor_mysqlnd,
-        )),
-        globals_dtor: None,
-        post_deactivate_func: None,
-        module_started: 0 as ::core::ffi::c_int,
-        type_0: 0 as ::core::ffi::c_uchar,
-        handle: NULL_0,
-        module_number: 0 as ::core::ffi::c_int,
-        build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
-    }
-};
-use php_zend_helpers::smart_str_falloc;
-
-use php_zend_helpers::smart_str_alloc;
-
-use php_zend_helpers::smart_str_free_ex;
-
-use php_zend_helpers::smart_str_free;
-
-use php_zend_helpers::smart_str_0;
-
-use php_zend_helpers::smart_str_appendc_ex;
-
-use php_zend_helpers::smart_str_fappendl_ex;
-
-use php_zend_helpers::smart_str_appendl_ex;
-
-use php_zend_helpers::smart_str_appends;
-
-use php_zend_helpers::smart_str_appendc;
-
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
-    ini_entries = [
+pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"mysqlnd.collect_statistics\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
@@ -1332,7 +1211,116 @@ unsafe fn run_static_initializers() {
             name_length: 0 as uint16_t,
             modifiable: 0 as uint8_t,
         },
-    ];
+    ]);
+pub unsafe fn zm_startup_mysqlnd(
+    mut type_0: ::core::ffi::c_int,
+    mut module_number: ::core::ffi::c_int,
+) -> zend_result {
+    // Round 551: real startup (php-fpm/phpdbg) restores the
+    // GINIT + REGISTER_INI_ENTRIES stripped for the harness
+    // (harness INI_INIT registers this table Once instead);
+    // without it the ini surface was 174 vs oracle 292.
+    
+    if PHP_C2RUST_REAL_STARTUP {
+        zm_globals_ctor_mysqlnd(&raw mut mysqlnd_globals);
+        zend_register_ini_entries_ex(
+            &raw const ini_entries as *const zend_ini_entry_def,
+            module_number,
+            type_0,
+        );
+    }
+    mysqlnd_library_init();
+    return SUCCESS;
+}
+unsafe fn zm_shutdown_mysqlnd(
+    mut type_0: ::core::ffi::c_int,
+    mut module_number: ::core::ffi::c_int,
+) -> zend_result {
+    mysqlnd_library_end();
+    zend_unregister_ini_entries_ex(module_number, type_0);
+    return SUCCESS;
+}
+static mut mysqlnd_deps: [zend_module_dep; 2] = [
+    _zend_module_dep {
+        name: b"standard\0" as *const u8 as *const ::core::ffi::c_char,
+        rel: ::core::ptr::null::<::core::ffi::c_char>(),
+        version: ::core::ptr::null::<::core::ffi::c_char>(),
+        type_0: MODULE_DEP_REQUIRED as ::core::ffi::c_uchar,
+    },
+    _zend_module_dep {
+        name: ::core::ptr::null::<::core::ffi::c_char>(),
+        rel: ::core::ptr::null::<::core::ffi::c_char>(),
+        version: ::core::ptr::null::<::core::ffi::c_char>(),
+        type_0: 0 as ::core::ffi::c_uchar,
+    },
+];
+#[no_mangle]
+pub static mut mysqlnd_module_entry: zend_module_entry = unsafe {
+    _zend_module_entry {
+        size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
+        zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
+        zend_debug: ZEND_DEBUG as ::core::ffi::c_uchar,
+        zts: USING_ZTS as ::core::ffi::c_uchar,
+        ini_entry: ::core::ptr::null::<_zend_ini_entry>(),
+        deps: &raw const mysqlnd_deps as *const _zend_module_dep,
+        name: b"mysqlnd\0" as *const u8 as *const ::core::ffi::c_char,
+        functions: ::core::ptr::null::<_zend_function_entry>(),
+        module_startup_func: Some(
+            zm_startup_mysqlnd
+               ,
+        ),
+        module_shutdown_func: Some(
+            zm_shutdown_mysqlnd
+               ,
+        ),
+        request_startup_func: None,
+        request_shutdown_func: None,
+        info_func: Some(zm_info_mysqlnd),
+        version: b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char,
+        globals_size: ::core::mem::size_of::<zend_mysqlnd_globals>() as size_t,
+        globals_ptr: &raw const mysqlnd_globals as *mut zend_mysqlnd_globals
+            as *mut ::core::ffi::c_void,
+        globals_ctor: ::core::mem::transmute::<
+            php_zend_layout::OptRustFn1<*mut zend_mysqlnd_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
+        >(Some(
+            zm_globals_ctor_mysqlnd,
+        )),
+        globals_dtor: None,
+        post_deactivate_func: None,
+        module_started: 0 as ::core::ffi::c_int,
+        type_0: 0 as ::core::ffi::c_uchar,
+        handle: NULL_0,
+        module_number: 0 as ::core::ffi::c_int,
+        build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
+    }
+};
+use php_zend_helpers::smart_str_falloc;
+
+use php_zend_helpers::smart_str_alloc;
+
+use php_zend_helpers::smart_str_free_ex;
+
+use php_zend_helpers::smart_str_free;
+
+use php_zend_helpers::smart_str_0;
+
+use php_zend_helpers::smart_str_appendc_ex;
+
+use php_zend_helpers::smart_str_fappendl_ex;
+
+use php_zend_helpers::smart_str_appendl_ex;
+
+use php_zend_helpers::smart_str_appends;
+
+use php_zend_helpers::smart_str_appendc;
+
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
