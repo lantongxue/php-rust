@@ -71,7 +71,10 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-use php_lexbor_helpers::decl::{lexbor_array_obj_destroy, lexbor_array_obj_init, lexbor_array_obj_pop, lexbor_array_obj_push, lexbor_calloc, lexbor_free, lexbor_str_data_ncasecmp};
+use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_init;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp;
+use php_lexbor_helpers::decl::{lexbor_array_obj_pop, lexbor_array_obj_push, lexbor_calloc, lexbor_free};
 use php_lexbor_helpers::lexbor_array_obj_get;
 use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_clean;
 use php_zend_helpers::sys::{memchr};

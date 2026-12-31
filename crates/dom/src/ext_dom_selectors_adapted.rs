@@ -1,6 +1,8 @@
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_helpers::decl2::{xmlHasProp};
-use php_lexbor_helpers::decl::{lexbor_dobject_calloc, lexbor_str_data_ncasecmp, lexbor_str_data_ncmp};
+use php_lexbor_helpers::decl::{lexbor_dobject_calloc};
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
 use php_zend_helpers::sys::{trunc, xmlStrEqual};
 use php_zend_helpers::sys::{strcmp, strlen};
