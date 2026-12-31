@@ -1,6 +1,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_execute_API::zend_eval_stringl;
+use php_zend_core::zend::zend_execute_scripts;
+use php_zend_core::zend_execute_API::zend_lookup_class;
+use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_exceptions::zend_exception_error;
 use php_zend_core::zend_operators::zend_str_tolower_copy;
 use php_zend_core::zend_operators::zend_str_tolower_dup;
@@ -13,9 +18,9 @@ use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_hash::zend_hash_get_current_key_ex;
 use php_zend_core::zend_stream::zend_destroy_file_handle;
 use php_zend_core::zend_stream::zend_stream_init_filename;
-use php_zend_helpers::core_api2::{zend_lookup_class};
+
 use php_c2rust_main::main_main::php_write;
-use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_row, zend_error, zend_spprintf};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_row};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{__sigsetjmp, fwrite, pclose, popen};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -35,20 +40,8 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn zend_execute_scripts(
-        type_0: ::core::ffi::c_int,
-        retval: *mut zval,
-        file_count: ::core::ffi::c_int,
-        ...
-    ) -> zend_result;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_eval_stringl(
-        str: *const ::core::ffi::c_char,
-        str_len: size_t,
-        retval_ptr: *mut zval,
-        string_name: *const ::core::ffi::c_char,
-    ) -> zend_result;
     static mut core_globals: _php_core_globals;
     fn rl_completion_matches(
         _: *const ::core::ffi::c_char,

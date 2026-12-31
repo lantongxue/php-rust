@@ -1,14 +1,24 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_execute_API::_call_user_function_impl;
+use php_zend_core::zend::_zend_bailout;
+use php_zend_core::zend_API::array_set_zval_key;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_execute_API::zend_fetch_class;
+use php_zend_core::zend_API::zend_read_property;
+use php_zend_core::zend_API::zend_unset_property;
+use php_zend_core::zend_API::zend_update_property;
+use php_zend_core::zend::zend_value_error;
 use php_zend_core::zend_operators::concat_function;
 use php_zend_core::zend_operators::zend_binary_strncasecmp;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_operators::zend_long_to_str;
 use php_zend_core::zend_strtod::zend_gcvt;
-use php_zend_helpers::core_api2::{_call_user_function_impl, zend_read_property, zend_unmangle_property_name_ex, zend_update_property};
+use php_zend_helpers::core_api2::{zend_unmangle_property_name_ex};
 use php_c2rust_standard::ext_standard_basic_functions::php_get_nan;
-use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, zend_array_dup, zend_error, zend_hash_destroy, zend_hash_index_find, zend_hash_index_update, zend_hash_str_del, zend_hash_str_find, zend_value_error, zval_get_string_func, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, zend_array_dup, zend_hash_destroy, zend_hash_index_find, zend_hash_index_update, zend_hash_str_del, zend_hash_str_find, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup, _estrndup, _safe_emalloc};
 use php_zend_helpers::sys::{__sigsetjmp, localtime_r, strftime, xmlStrEqual, xmlStrlen};
 use crate::ext_soap_php_xml::parse_namespace;
@@ -64,26 +74,11 @@ extern "C" {
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn zend_unset_property(
-        scope: *const zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-    );
-    fn array_set_zval_key(
-        ht: *mut HashTable,
-        key: *mut zval,
-        value: *mut zval,
-    ) -> zend_result;
     fn instanceof_function_slow(
         instance_ce: *const zend_class_entry,
         ce: *const zend_class_entry,
     ) -> bool;
     static mut executor_globals: zend_executor_globals;
-    fn zend_fetch_class(
-        class_name: *mut zend_string,
-        fetch_type: uint32_t,
-    ) -> *mut zend_class_entry;
     static mut zend_empty_string: *mut zend_string;
     fn xmlCheckUTF8(utf: *const ::core::ffi::c_uchar) -> ::core::ffi::c_int;
     fn xmlBufferCreate() -> xmlBufferPtr;

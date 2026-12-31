@@ -11,8 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend::zend_throw_error;
 use crate::ext_random_random::php_random_range;
-use php_zend_helpers::core_api::{zend_throw_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{zval_ptr_dtor};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;

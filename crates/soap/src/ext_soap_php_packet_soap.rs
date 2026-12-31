@@ -1,11 +1,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_helpers::decl2::{xmlFreeDoc, xmlGetIntSubset};
 use php_zend_helpers::core_api3::{rc_dtor_func};
 use crate::ext_soap_php_xml::soap_xmlParseMemory;
-use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, zend_array_destroy, zend_hash_str_find, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_array_destroy, zend_hash_str_find, zval_ptr_dtor};
 use php_zend_helpers::sys::{__sigsetjmp, strcmp, strlen};
 use crate::ext_soap_php_xml::attr_is_equal_ex;
 use crate::ext_soap_soap::soap_lang_en;

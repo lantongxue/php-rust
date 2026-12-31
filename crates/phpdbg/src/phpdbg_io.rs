@@ -1,5 +1,6 @@
+use php_zend_core::zend::_zend_bailout;
 use php_zend_helpers::sys::{memchr, memcpy, memmove, read, write};
-use php_zend_helpers::core_api::{_zend_bailout};
+
 use php_zend_helpers::sys::{__errno_location};
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,

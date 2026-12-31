@@ -297,12 +297,13 @@ pub const REDIS_CTX_DEFAULT: RedisCtxMode = 0;
 pub type FailableResultCallback = php_zend_layout::FailableResultCallback<zend_execute_data, zval, RedisSock, RedisCmdCtx>;
 pub type redis_object = php_zend_layout::RedisObject<RedisSock, zend_object>;
 pub type redis_sentinel_object = redis_object;
+use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_helpers::atoi;
-use php_zend_helpers::core_api::{_zend_new_array, object_properties_init, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, zval_ptr_dtor};
 
 use crate::ext_redis_library::redis_free_socket;
 use crate::ext_redis_library::redis_sock_set_err;

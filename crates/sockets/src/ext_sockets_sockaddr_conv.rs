@@ -1,6 +1,7 @@
+use php_zend_core::zend::zend_value_error;
 use php_zend_helpers::decl7::{__h_errno_location};
 use php_c2rust_main::main_network::php_network_gethostbyname;
-use php_zend_helpers::core_api::{php_error_docref, zend_value_error};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{freeaddrinfo, getaddrinfo, inet_pton};
 use php_zend_helpers::sys::{memcpy, memset, strchr, strlen};
 use crate::ext_sockets_multicast::php_string_to_if_index;

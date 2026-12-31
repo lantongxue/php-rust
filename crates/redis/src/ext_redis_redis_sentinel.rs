@@ -1,9 +1,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
+
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use crate::ext_redis_sentinel_library::redis_sentinel_init_object_handlers;
-use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+
 use crate::ext_redis_redis::redis_process_kw_cmd;
 use php_zend_helpers::sys::{memset, strlen};
 use crate::ext_redis_sentinel_library::create_sentinel_object;

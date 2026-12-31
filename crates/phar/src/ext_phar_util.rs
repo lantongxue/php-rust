@@ -1,3 +1,7 @@
+use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
+use php_zend_core::zend_execute_API::zend_is_executing;
+use php_zend_core::zend::zend_spprintf;
+use php_zend_core::zend::zend_strpprintf;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_core::zend_alloc::_estrndup;
@@ -6,9 +10,9 @@ use php_zend_core::zend_hash::zend_hash_add_empty_element;
 use php_zend_core::zend_hash::zend_hash_apply_with_argument;
 use php_zend_core::zend_hash::zend_hash_copy;
 use php_zend_core::zend_hash::zend_hash_str_del;
-use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, expand_filepath, zend_get_executed_filename_ex};
+use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, expand_filepath};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{zend_hash_str_add, zend_spprintf, zend_strpprintf};
+use php_zend_helpers::core_api::{zend_hash_str_add};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp, strrchr};
@@ -81,7 +85,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_is_executing() -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,

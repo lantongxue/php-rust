@@ -1,6 +1,7 @@
+use php_zend_core::zend::zend_error;
 use php_zend_core::zend_alloc::_ecalloc;
 use crate::ext_session_session::php_session_create_id;
-use php_zend_helpers::core_api::{php_error_docref, zend_error};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{fcntl, open};
 use php_zend_helpers::sys::{fstat, stat, strtoll};

@@ -5,13 +5,14 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_execute_API::zend_get_executed_scope;
 use php_zend_core::zend_operators::zend_str_tolower_copy;
 use php_zend_core::zend_operators::zend_str_tolower_dup;
 use php_zend_core::zend_dump::zend_dump_op_array;
 use php_zend_core::zend_dump::zend_dump_op_line;
 use php_zend_helpers::decl4::{phpdbg_print};
 
-use php_zend_helpers::core_api2::{zend_get_executed_scope};
+
 use crate::phpdbg_out::phpdbg_out_internal;
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__sigsetjmp, strtok};

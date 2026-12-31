@@ -11,13 +11,24 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_load;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_read_property;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_update_property;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_zend_core::zend_object_handlers::zend_std_get_properties;
 use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_helpers::core_api3::{object_properties_load};
-use php_zend_helpers::core_api2::{zend_read_property, zend_update_property};
+
+
 use php_c2rust_standard::ext_standard_array::php_array_data_shuffle;
-use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{_zend_new_array, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert};
 use php_zend_helpers::sys::{memcpy, strlen};
 use php_c2rust_standard::ext_standard_array::php_array_pick_keys;
 use php_c2rust_standard::ext_standard_string::php_binary_string_shuffle;

@@ -1,14 +1,18 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_execute_API::_call_user_function_impl;
+use php_zend_core::zend_API::add_next_index_string;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_constants::zend_register_string_constant;
 use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_helpers::core_api2::{_call_user_function_impl};
+
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_string, zend_array_dup, zend_parse_parameters, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, zend_array_dup, zval_ptr_dtor};
 use php_zend_helpers::sys::{add_history, read_history, readline};
 use php_zend_helpers::sys::{calloc, free, memcpy, strdup, strlen, strncmp};
 use crate::ext_readline_readline_cli::zm_startup_cli_readline;

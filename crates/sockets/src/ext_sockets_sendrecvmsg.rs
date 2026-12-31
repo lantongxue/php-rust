@@ -1,7 +1,11 @@
+use php_zend_core::zend_API::zend_argument_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_value_error;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_hash::_zend_hash_init;
 use crate::ext_sockets_sockets::socket_ce;
-use php_zend_helpers::core_api::{php_error_docref, zend_argument_error, zend_argument_value_error, zend_hash_destroy, zend_parse_parameters, zend_value_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_error_docref, zend_hash_destroy, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__errno_location, getsockopt, setsockopt};
 use php_zend_helpers::sys::{free};

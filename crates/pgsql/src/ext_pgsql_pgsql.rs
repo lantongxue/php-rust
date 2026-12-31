@@ -1,6 +1,32 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::add_index_long;
+use php_zend_core::zend_API::add_index_null;
+use php_zend_core::zend_API::add_index_string;
+use php_zend_core::zend_API::add_index_stringl;
+use php_zend_core::zend_API::add_next_index_null;
+use php_zend_core::zend_API::add_next_index_string;
+use php_zend_core::zend_API::add_next_index_stringl;
+use php_zend_core::zend_execute_API::get_active_function_name;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend::zend_argument_count_error;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_merge_properties;
+use php_zend_core::zend_API::zend_parse_arg_class;
+use php_zend_core::zend_API::zend_parse_parameters_ex;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_spprintf;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend::zend_type_error;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_API::zend_wrong_param_count;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_zval_value_name;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_operators::convert_to_long;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
@@ -62,9 +88,9 @@ use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_core::zend_iterators::zend_iterator_dtor;
 use php_zend_core::zend_strtod::zend_strtod;
 use php_zend_helpers::decl5::{lo_close, lo_creat, lo_create, lo_export, lo_import, lo_import_with_oid, lo_lseek, lo_lseek64, lo_open, lo_read, lo_tell, lo_truncate, lo_unlink, lo_write};
-use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_free, _php_stream_open_wrapper_ex, add_index_long, add_index_null, add_index_string, add_index_stringl, get_active_function_name, php_file_le_pstream, php_file_le_stream, php_output_write, zend_objects_not_comparable, zend_register_internal_class_with_flags};
+use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_free, _php_stream_open_wrapper_ex, php_file_le_pstream, php_file_le_stream, php_output_write, zend_objects_not_comparable};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_bool_ex, add_assoc_long_ex, add_assoc_string_ex, add_next_index_null, add_next_index_string, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_error, zend_error_noreturn, zend_hash_destroy, zend_hash_find, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_parse_parameters_ex, zend_spprintf, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_bool_ex, add_assoc_long_ex, add_assoc_string_ex, ap_php_snprintf, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_error_noreturn, zend_hash_destroy, zend_hash_find, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{poll};
 use php_zend_helpers::sys::{PQfreemem, PQlibVersion, strtok_r, strtoul, time};
@@ -105,7 +131,6 @@ extern "C" {
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn display_ini_entries(module: *mut zend_module_entry);
     fn display_link_numbers(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
-    fn zend_merge_properties(obj: *mut zval, properties: *mut HashTable);
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -115,12 +140,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    fn zend_parse_arg_class(
-        arg: *mut zval,
-        pce: *mut *mut zend_class_entry,
-        num: uint32_t,
-        check_null: bool,
-    ) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];

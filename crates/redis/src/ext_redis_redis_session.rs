@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_spprintf;
+use php_zend_core::zend::zend_strpprintf;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_ini::zend_ini_long;
 use php_zend_core::zend_ini::zend_ini_string;
@@ -12,7 +14,7 @@ use php_zend_core::zend_string::zend_string_concat2;
 use php_zend_helpers::core_api3::{php_random_bytes};
 
 use php_c2rust_session::ext_session_session::php_session_create_id;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zend_error_noreturn, zend_spprintf, zend_strpprintf, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zend_error_noreturn, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__ctype_b_loc, gethostname};
 use php_zend_helpers::sys::{getpid, memcmp, memcpy, strcasecmp, strlen, strncasecmp, usleep};

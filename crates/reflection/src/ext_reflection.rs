@@ -10,6 +10,44 @@
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
+use php_zend_core::zend_API::add_next_index_str;
+use php_zend_core::zend_API::add_next_index_stringl;
+use php_zend_core::zend_execute_API::get_active_function_or_method_name;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_argument_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_execute::zend_assign_to_typed_ref;
+use php_zend_core::zend_ast::zend_ast_export;
+use php_zend_core::zend_API::zend_class_implements;
+use php_zend_core::zend_API::zend_declare_typed_class_constant;
+use php_zend_core::zend_API::zend_declare_typed_property;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_execute_API::zend_fetch_class_by_name;
+use php_zend_core::zend_execute::zend_fetch_function;
+use php_zend_core::zend_API::zend_get_default_from_internal_arg_info;
+use php_zend_core::zend_API::zend_is_callable_ex;
+use php_zend_core::zend_execute_API::zend_lookup_class;
+use php_zend_core::zend_execute_API::zend_lookup_class_ex;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_parse_parameters_ex;
+use php_zend_core::zend_API::zend_read_static_property_ex;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend_API::zend_register_internal_interface;
+use php_zend_core::zend::zend_strpprintf;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_compile::zend_type_to_string;
+use php_zend_core::zend_API::zend_update_class_constant;
+use php_zend_core::zend_API::zend_update_class_constants;
+use php_zend_core::zend_API::zend_update_static_property_ex;
+use php_zend_core::zend_execute::zend_verify_property_type;
+use php_zend_core::zend_execute::zend_verify_ref_assignable_zval;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
+use php_zend_core::zend_API::zend_zval_type_name;
+use php_zend_core::zend_API::zend_zval_value_name;
+use php_zend_core::zend_execute_API::zval_update_constant_ex;
 use php_zend_core::zend_exceptions::zend_clear_exception;
 use php_zend_core::zend_closures::zend_create_fake_closure;
 use php_zend_core::zend_enum::zend_enum_add_case_cstr;
@@ -48,11 +86,11 @@ use php_zend_core::zend_generators::zend_ce_generator;
 use php_zend_core::zend_generators::zend_generator_update_current;
 use php_zend_core::zend_generators::zend_generator_update_root;
 use php_zend_core::zend_extensions::zend_get_extension;
-use php_zend_helpers::decl7::{zend_assign_to_typed_ref};
+
 use php_zend_helpers::decl5::{PHP_SHA1Final, PHP_SHA1InitArgs, PHP_SHA1Update};
-use php_zend_helpers::core_api2::{get_active_function_or_method_name, zend_is_callable_ex, zend_lookup_class, zend_lookup_class_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_release_fcall_info_cache, zend_unmangle_property_name_ex};
+use php_zend_helpers::core_api2::{zend_release_fcall_info_cache, zend_unmangle_property_name_ex};
 use php_c2rust_standard::ext_standard_info::php_info_print_module;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_str_ex, add_next_index_str, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_class_implements, zend_error, zend_hash_add_new, zend_hash_find, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_update, zend_parse_parameters, zend_parse_parameters_ex, zend_strpprintf, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_get_string_func, zval_ptr_dtor, zval_update_constant_ex};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_str_ex, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_type_error, zend_array_dup, zend_hash_add_new, zend_hash_find, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_update, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strcasecmp, strcmp, strlen};
 pub const ZEND_ACC_STRICT_TYPES: ::core::ffi::c_uint =
@@ -65,46 +103,8 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
-    fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
-    fn zend_ast_export(
-        prefix: *const ::core::ffi::c_char,
-        ast: *mut zend_ast,
-        suffix: *const ::core::ffi::c_char,
-    ) -> *mut zend_string;
     static mut module_registry: HashTable;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
-    fn zend_update_class_constant(
-        c: *mut zend_class_constant,
-        name: *const zend_string,
-        scope: *mut zend_class_entry,
-    ) -> zend_result;
-    fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     fn zend_separate_class_constants_table(class_type: *mut zend_class_entry) -> *mut HashTable;
-    fn zend_update_static_property_ex(
-        scope: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-    ) -> zend_result;
-    fn zend_read_static_property_ex(
-        scope: *mut zend_class_entry,
-        name: *mut zend_string,
-        silent: bool,
-    ) -> *mut zval;
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -114,10 +114,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    fn zend_get_default_from_internal_arg_info(
-        default_value_zval: *mut zval,
-        arg_info: *mut zend_internal_arg_info,
-    ) -> zend_result;
     fn zend_hooked_object_get_iterator(
         ce: *mut zend_class_entry,
         object: *mut zval,
@@ -126,22 +122,6 @@ extern "C" {
     fn rc_dtor_func(p: *mut zend_refcounted);
     static zend_empty_array: HashTable;
     fn zend_get_constant_ptr(name: *mut zend_string) -> *mut zend_constant;
-    fn zend_verify_ref_assignable_zval(
-        ref_0: *mut zend_reference,
-        zv: *mut zval,
-        strict: bool,
-    ) -> bool;
-    fn zend_fetch_class_by_name(
-        class_name: *mut zend_string,
-        lcname: *mut zend_string,
-        fetch_type: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_fetch_function(name: *mut zend_string) -> *mut zend_function;
-    fn zend_verify_property_type(
-        info: *const zend_property_info,
-        property: *mut zval,
-        strict: bool,
-    ) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;

@@ -5,12 +5,15 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::zend_is_auto_global;
+use php_zend_core::zend::zend_print_zval;
+use php_zend_core::zend_execute_API::zend_rebuild_symbol_table;
 use php_zend_core::zend_hash::zend_hash_apply;
 use php_zend_core::zend_alloc::zend_memory_peak_usage;
 use php_zend_core::zend_alloc::zend_memory_usage;
 use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
 use php_zend_helpers::decl4::{phpdbg_print};
-use php_zend_helpers::core_api3::{zend_get_type_by_const, zend_is_auto_global, zend_mm_set_heap, zend_print_zval, zend_rebuild_symbol_table};
+use php_zend_helpers::core_api3::{zend_get_type_by_const, zend_mm_set_heap};
 use crate::phpdbg_bp::phpdbg_print_breakpoints;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy, zend_hash_update};
 use php_zend_helpers::sys::{__sigsetjmp};
