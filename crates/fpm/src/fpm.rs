@@ -97,7 +97,6 @@ pub const FPM_PCTL_ACTION_TIMEOUT: C2RustUnnamed_4 = 1;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-#[no_mangle]
 pub static mut fpm_globals: fpm_globals_s = fpm_globals_s {
     parent_pid: 0 as pid_t,
     argc: 0 as ::core::ffi::c_int,
