@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_zend_core::sapi_globals::core_globals;
+use php_zend_helpers::sys::{stdin, stdout, stderr};
 use php_sapi::zend_alloc_shim_generated::sapi_globals;
 use php_sapi::zend_alloc_shim_generated::sapi_module;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -172,9 +173,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn phpdbg_do_stdin(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    static mut stdin: *mut FILE;
-    static mut stdout: *mut FILE;
-    static mut stderr: *mut FILE;
     fn _zend_mm_alloc(heap: *mut zend_mm_heap, size: size_t) -> *mut ::core::ffi::c_void;
     fn _zend_mm_free(heap: *mut zend_mm_heap, p: *mut ::core::ffi::c_void);
     fn _zend_mm_realloc(

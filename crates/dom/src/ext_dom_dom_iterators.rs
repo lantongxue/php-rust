@@ -1,4 +1,5 @@
 use crate::ext_dom_obj_map::php_dom_obj_map_attributes;
+use php_zend_helpers::sys::{xmlMalloc};
 use crate::ext_dom_obj_map::php_dom_obj_map_child_nodes;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -48,7 +49,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
-    static mut xmlMalloc: xmlMallocFunc;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

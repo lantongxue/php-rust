@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_soap_soap::soap_globals;
+use php_zend_helpers::sys::{xmlFree};
 use php_c2rust_standard::ext_standard_file::file_globals;
 use crate::ext_soap_php_xml::parse_namespace;
 use php_zend_core::zend_compile::executor_globals;
@@ -78,7 +79,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn load_schema(ctx: *mut sdlCtx, schema: xmlNodePtr) -> ::core::ffi::c_int;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

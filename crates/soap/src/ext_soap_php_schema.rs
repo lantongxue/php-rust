@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_zend_core::zend_alloc::_efree;
+use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
 use php_zend_core::zend_alloc::_emalloc_112;
@@ -87,7 +88,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

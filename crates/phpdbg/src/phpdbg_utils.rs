@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg::phpdbg_globals;
+use php_zend_helpers::sys::{stdout};
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -72,7 +73,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut stdout: *mut FILE;
     fn asprintf(
         __ptr: *mut *mut ::core::ffi::c_char,
         __fmt: *const ::core::ffi::c_char,

@@ -1,4 +1,5 @@
 use php_zend_core::zend_alloc::__zend_malloc;
+use php_zend_helpers::sys::{stderr};
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -47,7 +48,6 @@ pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
-    static mut stderr: *mut FILE;
 }
 pub type size_t = usize;
 pub type __uint64_t = u64;

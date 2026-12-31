@@ -1,5 +1,6 @@
 
 use php_zend_core::sapi_globals::core_globals;
+use php_zend_helpers::sys::{stderr};
 use php_zend_core::sapi_globals::sapi_globals;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use crate::ext_xdebug_xdebug::xdebug_globals;
@@ -100,7 +101,6 @@ extern "C" {
         argument: *mut ::core::ffi::c_void,
     );
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
-    static mut stderr: *mut FILE;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_zend_core::zend_alloc::_efree;
+use php_zend_helpers::sys::{stderr};
 use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_hash::_zend_hash_init;
@@ -30,7 +31,6 @@ pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
-    static mut stderr: *mut FILE;
     fn vfprintf(
         __s: *mut FILE,
         __format: *const ::core::ffi::c_char,

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_compile::compiler_globals;
+use php_zend_helpers::sys::{stderr};
 use crate::zend_compile::executor_globals;
 use crate::zend_string::zend_new_interned_string;
 use crate::zend_operators::zend_is_true;
@@ -76,7 +77,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut stderr: *mut FILE;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

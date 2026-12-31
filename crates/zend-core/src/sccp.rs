@@ -18,6 +18,7 @@ extern "C" {
     fn scdf_solve(scdf: *mut scdf_ctx, name: *const ::core::ffi::c_char);
 }
 use crate::zend::zend_flf_functions;
+use php_zend_helpers::sys::{stderr};
 use crate::zend_compile::compiler_globals;
 use crate::zend_compile::executor_globals;
 use crate::zend_string::zend_empty_string;
@@ -96,7 +97,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut stderr: *mut FILE;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

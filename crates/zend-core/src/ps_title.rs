@@ -27,11 +27,11 @@
 // Mutex is ample.
 
 use std::ffi::{c_char, CStr, CString};
+use php_zend_helpers::sys::{environ};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 
 extern "C" {
-    static mut environ: *mut *mut c_char;
     // glibc: points at argv[0]. `__libc_argv`/`__libc_argc` are NOT
     // linkable (undefined reference), so the argv array is located by
     // scanning pointer words down from `environ`: the initial stack

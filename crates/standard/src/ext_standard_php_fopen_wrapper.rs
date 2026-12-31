@@ -1,4 +1,5 @@
 use php_zend_core::sapi_globals::core_globals;
+use php_zend_helpers::sys::{stdin, stdout, stderr};
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -122,9 +123,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    static mut stdin: *mut FILE;
-    static mut stdout: *mut FILE;
-    static mut stderr: *mut FILE;
     fn getdtablesize() -> ::core::ffi::c_int;
     fn _php_stream_free(
         stream: *mut php_stream,

@@ -1,4 +1,5 @@
 use php_zend_core::sapi_globals::sapi_module;
+use php_zend_helpers::sys::{environ};
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_hash::zend_hash_str_find;
@@ -80,7 +81,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut environ: *mut *mut ::core::ffi::c_char;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     fn uname(__name: *mut utsname) -> ::core::ffi::c_int;
 }

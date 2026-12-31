@@ -1,4 +1,5 @@
 use php_zend_core::zend_string::zend_empty_string;
+use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_parse_parameters;
@@ -37,7 +38,6 @@ extern "C" {
     fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
-    static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

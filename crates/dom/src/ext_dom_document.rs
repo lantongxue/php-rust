@@ -1,4 +1,5 @@
 use php_dom_helpers::dom_node_class_entry;
+use php_zend_helpers::sys::{xmlFree};
 use php_dom_helpers::dom_modern_node_class_entry;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_zend_core::zend_alloc::_efree;
@@ -201,7 +202,6 @@ extern "C" {
     fn xmlNewValidCtxt() -> xmlValidCtxtPtr;
     fn xmlFreeValidCtxt(_: xmlValidCtxtPtr);
     fn xmlValidateDocument(ctxt: xmlValidCtxtPtr, doc: xmlDocPtr) -> ::core::ffi::c_int;
-    static mut xmlFree: xmlFreeFunc;
     fn xmlCreateURI() -> xmlURIPtr;
     fn xmlParseURIReference(
         uri: xmlURIPtr,

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_zend_core::zend_alloc::_efree;
+use php_zend_helpers::sys::{stderr};
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
 use php_zend_core::zend_alloc::_emalloc_112;
@@ -99,7 +100,6 @@ extern "C" {
         _: *const buffer,
         _: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut stderr: *mut FILE;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

@@ -1,4 +1,5 @@
 use php_zend_core::sapi_globals::core_globals;
+use php_zend_helpers::sys::{stderr};
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_read;
@@ -148,7 +149,6 @@ pub struct curl_mimepart {
     _private: [u8; 0],
 }
 extern "C" {
-    static mut stderr: *mut FILE;
     fn curl_mime_init(easy: *mut ::core::ffi::c_void) -> *mut curl_mime;
     fn curl_mime_free(mime: *mut curl_mime);
     fn curl_mime_addpart(mime: *mut curl_mime) -> *mut curl_mimepart;

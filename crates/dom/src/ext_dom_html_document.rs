@@ -1,4 +1,5 @@
 use php_dom_helpers::dom_modern_node_class_entry;
+use php_zend_helpers::sys::{xmlFree};
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_read;
@@ -154,7 +155,6 @@ extern "C" {
         tree: *mut lxb_html_tree_t,
         observations: *mut lexbor_libxml2_bridge_extracted_observations,
     );
-    static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

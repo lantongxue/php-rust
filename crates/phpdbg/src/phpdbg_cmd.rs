@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg::phpdbg_globals;
+use php_zend_helpers::sys::{stderr};
 use crate::phpdbg_prompt::phpdbg_prompt_commands;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -71,7 +72,6 @@ extern "C" {
     fn phpdbg_do_sh(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     fn phpdbg_do_ev(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    static mut stderr: *mut FILE;
     fn asprintf(
         __ptr: *mut *mut ::core::ffi::c_char,
         __fmt: *const ::core::ffi::c_char,

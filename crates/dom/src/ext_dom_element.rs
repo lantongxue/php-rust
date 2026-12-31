@@ -1,4 +1,5 @@
 use crate::ext_dom_obj_map::php_dom_obj_map_by_class_name;
+use php_zend_helpers::sys::{xmlFree};
 use crate::ext_dom_obj_map::php_dom_obj_map_by_tag_name;
 use crate::ext_dom_obj_map::php_dom_obj_map_noop;
 use crate::ext_dom_php_dom::dom_html_collection_class_entry;
@@ -260,7 +261,6 @@ extern "C" {
     ) -> *const xmlChar;
     fn xmlDictOwns(dict: xmlDictPtr, str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlRemoveID(doc: xmlDocPtr, attr: xmlAttrPtr) -> ::core::ffi::c_int;
-    static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

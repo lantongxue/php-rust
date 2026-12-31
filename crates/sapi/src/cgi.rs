@@ -17,6 +17,7 @@
 // runs through here too.
 
 use std::ffi::{c_char, c_int, c_void, CString};
+use php_zend_helpers::sys::{environ};
 
 use crate::ext_opcache_zend_accelerator::{
     sapi_header_struct, sapi_headers_struct,
@@ -1543,7 +1544,6 @@ pub unsafe fn zif_apache_request_headers_cgi(
         return;
     }
     extern "C" {
-        static mut environ: *mut *mut c_char;
     }
     let mut env = environ;
     while crate::zend_type_core::ptr_is_present(env.is_null()) && crate::zend_type_core::ptr_is_present((*env).is_null()) {

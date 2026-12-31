@@ -2,6 +2,7 @@
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
 use crate::ext_dom_obj_map::php_dom_obj_map_attributes;
+use php_zend_helpers::sys::{xmlFree};
 use crate::ext_dom_obj_map::php_dom_obj_map_child_nodes;
 use php_dom_helpers::dom_node_class_entry;
 use php_dom_helpers::dom_modern_node_class_entry;
@@ -139,7 +140,6 @@ extern "C" {
     );
     fn xmlNodeGetContent(cur: *const xmlNode) -> *mut xmlChar;
     fn xmlNodeGetBase(doc: *const xmlDoc, cur: *const xmlNode) -> *mut xmlChar;
-    static mut xmlFree: xmlFreeFunc;
     fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);
     fn xmlXPathNewContext(doc: xmlDocPtr) -> xmlXPathContextPtr;
     fn xmlXPathFreeContext(ctxt: xmlXPathContextPtr);

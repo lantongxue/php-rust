@@ -6594,9 +6594,15 @@ pub type OutputFunctionT = OptRustFn2<core::ffi::c_int, *mut core::ffi::c_void, 
 /// extern declarations are replaced by `use` of this module;
 /// unsafe remains only at the call sites and here.
 pub mod sys {
-    use php_zend_layout::{Addrinfo, ComparFnT, ConstSockaddrArg, FdSet, In6Addr, InAddr, IoFile, JmpBufTag, Passwd, Pollfd, Sigset, Sockaddr, SockaddrArg, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25, Stat, Timespec, Timeval, Tm};
+    use php_zend_layout::{Addrinfo, XmlFreeFunc, XmlMallocFunc, ComparFnT, ConstSockaddrArg, FdSet, In6Addr, InAddr, IoFile, JmpBufTag, Passwd, Pollfd, Sigset, Sockaddr, SockaddrArg, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25, Stat, Timespec, Timeval, Tm};
     use ::core::ffi::{c_char, c_double, c_float, c_int, c_long, c_longlong, c_short, c_uint, c_ulong, c_ulonglong, c_uchar, c_ushort, c_void};
     extern "C" {
+        pub static mut environ: *mut *mut c_char;
+        pub static mut stdin: *mut IoFile;
+        pub static mut stdout: *mut IoFile;
+        pub static mut stderr: *mut IoFile;
+        pub static mut xmlFree: XmlFreeFunc;
+        pub static mut xmlMalloc: XmlMallocFunc;
         pub fn memcpy(__dest: *mut c_void, __src: *const c_void, __n: usize) -> *mut c_void;
         pub fn memmove(__dest: *mut c_void, __src: *const c_void, __n: usize) -> *mut c_void;
         pub fn memset(__s: *mut c_void, __c: c_int, __n: usize) -> *mut c_void;

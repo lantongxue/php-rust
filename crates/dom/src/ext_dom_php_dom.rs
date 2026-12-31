@@ -1,4 +1,5 @@
 use crate::ext_dom_obj_map::php_dom_obj_map_noop;
+use php_zend_helpers::sys::{xmlFree};
 use php_dom_helpers::dom_modern_node_class_entry;
 use php_dom_helpers::dom_node_class_entry;
 use php_zend_core::zend_alloc::_efree;
@@ -444,7 +445,6 @@ extern "C" {
     fn dom_parent_node_children(obj: *mut dom_object) -> *mut zval;
     fn php_dom_private_data_create() -> *mut php_dom_private_data;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    static mut xmlFree: xmlFreeFunc;
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
 }
 pub type size_t = usize;

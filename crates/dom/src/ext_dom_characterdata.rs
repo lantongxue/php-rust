@@ -1,4 +1,5 @@
 use php_zend_core::zend_string::zend_empty_string;
+use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend::zend_throw_error;
 use php_zend_helpers::decl2::{xmlNodeAddContent, xmlNodeSetContent, xmlNodeSetContentLen, xmlStrcat, xmlTextConcat, xmlUTF8Strlen, xmlUTF8Strndup, xmlUTF8Strsub};
@@ -12,7 +13,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

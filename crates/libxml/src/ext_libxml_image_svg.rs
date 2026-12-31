@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_read;
+use php_zend_helpers::sys::{xmlFree};
 use php_c2rust_main::main_streams::_php_stream_seek;
 use php_zend_core::zend_alloc::_ecalloc;
 
@@ -34,7 +35,6 @@ extern "C" {
         encoding: *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> xmlTextReaderPtr;
-    static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_zend_core::sapi_globals::core_globals;
+use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::sapi_globals::sapi_globals;
 use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -309,7 +310,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
-    static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

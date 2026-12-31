@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_standard_file::file_globals;
+use php_zend_helpers::sys::{environ};
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::php_file_le_stream;
 use php_c2rust_main::main_streams_plain_wrapper::_php_stream_fopen_from_fd;
@@ -132,7 +133,6 @@ extern "C" {
         socket: php_socket_t,
         persistent_id: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
-    static mut environ: *mut *mut ::core::ffi::c_char;
     fn posix_spawn(
         __pid: *mut pid_t,
         __path: *const ::core::ffi::c_char,

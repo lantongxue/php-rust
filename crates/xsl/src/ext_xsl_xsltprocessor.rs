@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
+use php_zend_helpers::sys::{xmlFree, xmlMalloc};
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -136,8 +137,6 @@ extern "C" {
     fn xsl_free_sheet(intern: *mut xsl_object);
     fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
     fn xsltParseStylesheetDoc(doc: xmlDocPtr) -> xsltStylesheetPtr;
-    static mut xmlMalloc: xmlMallocFunc;
-    static mut xmlFree: xmlFreeFunc;
     fn xsltNewSecurityPrefs() -> xsltSecurityPrefsPtr;
     fn xsltFreeSecurityPrefs(sec: xsltSecurityPrefsPtr);
     fn xsltSetSecurityPrefs(

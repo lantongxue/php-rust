@@ -1,4 +1,5 @@
 use php_zend_core::zend_alloc::_efree;
+use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
 use php_zend_core::zend_alloc::_emalloc_112;
@@ -99,7 +100,6 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 extern "C" {
-    static mut xmlFree: xmlFreeFunc;
     fn valuePop(ctxt: xmlXPathParserContextPtr) -> xmlXPathObjectPtr;
     fn valuePush(
         ctxt: xmlXPathParserContextPtr,

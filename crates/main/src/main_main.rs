@@ -1,4 +1,5 @@
 use php_zend_core::sapi_globals::sapi_globals;
+use php_zend_helpers::sys::{stderr};
 use php_zend_core::sapi_globals::sapi_module;
 use php_zend_core::zend::get_zend_version;
 use php_zend_core::zend::zend_register_standard_ini_entries;
@@ -234,7 +235,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 use crate::zend_API::VaListImpl;
 
 extern "C" {
-    static mut stderr: *mut FILE;
     fn zend_startup(utility_functions: *mut zend_utility_functions);
     fn zend_post_startup() -> zend_result;
     fn zend_vspprintf(

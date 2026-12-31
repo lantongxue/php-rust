@@ -1,4 +1,5 @@
 use php_zend_core::zend_compile::executor_globals;
+use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
@@ -55,7 +56,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
-    static mut xmlFree: xmlFreeFunc;
     fn xmlSaveToIO(
         iowrite: xmlOutputWriteCallback,
         ioclose: xmlOutputCloseCallback,

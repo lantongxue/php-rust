@@ -1,4 +1,5 @@
 use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_push_wo_cls;
+use php_zend_helpers::sys::{xmlMalloc};
 use php_zend_helpers::sys::{memcpy, memset, strchr, strcmp};
 use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns;
 use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_get_ns;
@@ -89,7 +90,6 @@ extern "C" {
         value: *const xmlChar,
         attr: xmlAttrPtr,
     ) -> xmlIDPtr;
-    static mut xmlMalloc: xmlMallocFunc;
     static xmlStringText: [xmlChar; 0];
 }
 pub type size_t = usize;

@@ -1,5 +1,6 @@
 
 use crate::ext_opcache_shared_alloc_mmap::jit_globals;
+use php_zend_helpers::sys::{stdout};
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
@@ -202,7 +203,6 @@ extern "C" {
         file_handle: *mut zend_file_handle,
     ) -> *mut zend_persistent_script;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    static mut stdout: *mut FILE;
     fn dl_iterate_phdr(
         __callback: php_zend_layout::OptRustFn3<*mut dl_phdr_info, size_t, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
         __data: *mut ::core::ffi::c_void,

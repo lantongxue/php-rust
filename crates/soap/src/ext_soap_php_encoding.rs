@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_soap_soap::soap_globals;
+use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -205,7 +206,6 @@ extern "C" {
         in_0: xmlBufferPtr,
     ) -> ::core::ffi::c_int;
     fn xmlEncodeSpecialChars(doc: *const xmlDoc, input: *const xmlChar) -> *mut xmlChar;
-    static mut xmlFree: xmlFreeFunc;
     static xmlStringTextNoenc: [xmlChar; 0];
 }
 pub type size_t = usize;

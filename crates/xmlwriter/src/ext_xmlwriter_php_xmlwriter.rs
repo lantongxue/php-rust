@@ -21,7 +21,6 @@ extern "C" {
         value: *const xmlChar,
         space: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut xmlFree: xmlFreeFunc;
     fn xmlCreateURI() -> xmlURIPtr;
     fn xmlParseURIReference(
         uri: xmlURIPtr,
@@ -468,6 +467,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
+use php_zend_helpers::sys::{xmlFree};
 use php_c2rust_main::main_streams::_php_stream_write;
 use php_c2rust_main::main_streams::php_file_le_pstream;
 use php_c2rust_main::main_streams::php_file_le_stream;

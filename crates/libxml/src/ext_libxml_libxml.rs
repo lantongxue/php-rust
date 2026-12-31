@@ -1,4 +1,5 @@
 use php_zend_core::sapi_globals::core_globals;
+use php_zend_helpers::sys::{xmlFree, xmlMalloc};
 use php_zend_core::sapi_globals::sapi_module;
 use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -237,8 +238,6 @@ extern "C" {
     fn xmlOutputBufferCreateFilenameDefault(
         func: xmlOutputBufferCreateFilenameFunc,
     ) -> xmlOutputBufferCreateFilenameFunc;
-    static mut xmlMalloc: xmlMallocFunc;
-    static mut xmlFree: xmlFreeFunc;
     fn __xmlGenericError() -> *mut xmlGenericErrorFunc;
     fn __xmlStructuredError() -> *mut xmlStructuredErrorFunc;
     fn __xmlParserVersion() -> *mut *const ::core::ffi::c_char;

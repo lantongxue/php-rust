@@ -1,4 +1,5 @@
 use php_zend_core::zend_API::add_assoc_zval_ex;
+use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
 use php_zend_core::zend_alloc::_emalloc_112;
@@ -167,7 +168,6 @@ extern "C" {
         options: ::core::ffi::c_int,
     ) -> xmlDocPtr;
     fn xmlEncodeEntitiesReentrant(doc: xmlDocPtr, input: *const xmlChar) -> *mut xmlChar;
-    static mut xmlFree: xmlFreeFunc;
     fn xmlXPathRegisterNs(
         ctxt: xmlXPathContextPtr,
         prefix: *const xmlChar,

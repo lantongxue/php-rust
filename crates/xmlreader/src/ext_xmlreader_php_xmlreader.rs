@@ -2,6 +2,7 @@
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
 use php_dom_helpers::dom_node_class_entry;
+use php_zend_helpers::sys::{xmlFree};
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_c2rust_main::main_streams::_php_stream_read;
 use php_c2rust_main::main_streams::php_file_le_pstream;
@@ -185,7 +186,6 @@ extern "C" {
         encoding: *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> xmlTextReaderPtr;
-    static mut xmlFree: xmlFreeFunc;
     fn xmlCreateURI() -> xmlURIPtr;
     fn xmlParseURIReference(
         uri: xmlURIPtr,

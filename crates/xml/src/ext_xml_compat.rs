@@ -36,8 +36,6 @@ extern "C" {
     fn xmlGetPredefinedEntity(name: *const xmlChar) -> xmlEntityPtr;
     fn xmlGetDocEntity(doc: *const xmlDoc, name: *const xmlChar) -> xmlEntityPtr;
     fn xmlCtxtGetLastError(ctx: *mut ::core::ffi::c_void) -> xmlErrorPtr;
-    static mut xmlMalloc: xmlMallocFunc;
-    static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
 pub type __uint16_t = u16;
@@ -1423,6 +1421,7 @@ pub unsafe extern "C" fn php_XML_ParserFree(mut parser: XML_Parser) {
     _efree(parser as *mut ::core::ffi::c_void);
 }
 use php_zend_core::zend_alloc::_efree;
+use php_zend_helpers::sys::{xmlFree, xmlMalloc};
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
 use php_zend_core::zend_alloc::_emalloc_112;

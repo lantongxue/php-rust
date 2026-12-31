@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_accelerator::accel_globals;
+use php_zend_helpers::sys::{stderr};
 use php_zend_core::zend::_zend_bailout;
 use crate::zend_API::VaListImpl;
 
@@ -13,7 +14,6 @@ extern "C" {
 
 
 
-    static mut stderr: *mut FILE;
     fn vfprintf(
         __s: *mut FILE,
         __format: *const ::core::ffi::c_char,
