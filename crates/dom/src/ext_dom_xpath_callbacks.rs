@@ -670,8 +670,7 @@ pub unsafe fn php_dom_xpath_callbacks_clean_node_list(
         (*registry).node_list = ::core::ptr::null_mut::<HashTable>();
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_dom_xpath_callbacks_clean_argument_stack(
+pub unsafe fn php_dom_xpath_callbacks_clean_argument_stack(
     mut ctxt: xmlXPathParserContextPtr,
     mut num_args: uint32_t,
 ) {

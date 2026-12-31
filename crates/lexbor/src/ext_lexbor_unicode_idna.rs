@@ -226,8 +226,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_init(
     }
     return lxb_unicode_normalizer_init(&raw mut (*idna).normalizer, LXB_UNICODE_NFC);
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_unicode_idna_clean(mut idna: *mut lxb_unicode_idna_t) {
+pub unsafe fn lxb_unicode_idna_clean(mut idna: *mut lxb_unicode_idna_t) {
     lxb_unicode_normalizer_clean(&raw mut (*idna).normalizer);
 }
 #[no_mangle]
