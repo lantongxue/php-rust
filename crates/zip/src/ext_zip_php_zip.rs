@@ -7421,7 +7421,7 @@ fn php_zip_fetch_object(
         .wrapping_offset(-(48 as ::core::ffi::c_ulong as isize)) as *mut ze_zip_object;
 }
 #[inline(always)]
-unsafe extern "C" fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {
+unsafe fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {
     return if php_zend_type_core::ptr_is_present((*obj).archive.is_null()) {
         (*(*obj).archive).za
     } else {

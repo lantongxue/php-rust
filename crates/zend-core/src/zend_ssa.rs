@@ -362,7 +362,7 @@ unsafe fn zend_ssa_remove_op2_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_
 }
 use crate::dfa_pass::zend_ssa_next_use as zend_ssa_next_use;
 use crate::sccp::zend_ssa_next_use_phi as zend_ssa_next_use_phi;
-unsafe extern "C" fn dominates(
+unsafe fn dominates(
     mut blocks: *const zend_basic_block,
     mut a: ::core::ffi::c_int,
     mut b: ::core::ffi::c_int,
@@ -6677,17 +6677,17 @@ pub unsafe fn zend_ssa_rename_var_uses(
 use php_zend_helpers::_const_op_type;
 
 #[inline(always)]
-extern "C" fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a > ZEND_LONG_MAX as zend_long - b
         || crate::zend_type_core::value_is_negative(b) && a < ZEND_LONG_MIN as zend_long - b;
 }
 #[inline(always)]
-extern "C" fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a < ZEND_LONG_MIN as zend_long + b
         || crate::zend_type_core::value_is_negative(b) && a > ZEND_LONG_MAX as zend_long + b;
 }
 #[inline]
-unsafe extern "C" fn zend_worklist_stack_push(
+unsafe fn zend_worklist_stack_push(
     mut stack: *mut zend_worklist_stack,
     mut i: ::core::ffi::c_int,
 ) {

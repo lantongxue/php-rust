@@ -428,7 +428,7 @@ use php_zend_helpers::zval_get_tmp_string;
 use php_zend_helpers::zend_tmp_string_release;
 
 pub const INI_ZVAL_IS_NUMBER: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe extern "C" fn get_int_val(mut op: *mut zval) -> ::core::ffi::c_int {
+unsafe fn get_int_val(mut op: *mut zval) -> ::core::ffi::c_int {
     match zval_get_type(op) as ::core::ffi::c_int {
         IS_LONG => return (*op).value.lval as ::core::ffi::c_int,
         IS_DOUBLE => return (*op).value.dval as ::core::ffi::c_int,
@@ -443,7 +443,7 @@ unsafe extern "C" fn get_int_val(mut op: *mut zval) -> ::core::ffi::c_int {
         }
     };
 }
-unsafe extern "C" fn zend_ini_do_op(
+unsafe fn zend_ini_do_op(
     mut type_0: ::core::ffi::c_char,
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -573,7 +573,7 @@ unsafe fn zend_ini_add_string(
         (*(*op2).value.str_0).len.wrapping_add(1 as size_t),
     );
 }
-unsafe extern "C" fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut zval) {
+unsafe fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut zval) {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -637,7 +637,7 @@ unsafe extern "C" fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut
         *result = *name;
     };
 }
-unsafe extern "C" fn zend_ini_get_var(
+unsafe fn zend_ini_get_var(
     mut result: *mut zval,
     mut name: *mut zval,
     mut fallback: *mut zval,
@@ -1945,7 +1945,7 @@ static yyr2: php_zend_helpers::SyncStatic<[yytype_int8; 54]> = php_zend_helpers:
 ]);
 pub const YYINITDEPTH: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const YYMAXDEPTH: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
-unsafe extern "C" fn yypcontext_expected_tokens(
+unsafe fn yypcontext_expected_tokens(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
@@ -2030,7 +2030,7 @@ unsafe fn yytnamerr(
         return strlen(yystr) as ::core::ffi::c_long;
     };
 }
-pub(crate) unsafe extern "C" fn yy_syntax_error_arguments(
+pub(crate) unsafe fn yy_syntax_error_arguments(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
@@ -2059,7 +2059,7 @@ pub(crate) unsafe extern "C" fn yy_syntax_error_arguments(
     }
     return yycount;
 }
-unsafe extern "C" fn yysyntax_error(
+unsafe fn yysyntax_error(
     mut yymsg_alloc: *mut ::core::ffi::c_long,
     mut yymsg: *mut *mut ::core::ffi::c_char,
     mut yyctx: *const yypcontext_t,
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn yysyntax_error(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn yydestruct(
+unsafe fn yydestruct(
     mut yymsg: *const ::core::ffi::c_char,
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut INI_STYPE,

@@ -388,7 +388,7 @@ pub const Z_BUF_ERROR: ::core::ffi::c_int = -(5 as ::core::ffi::c_int);
 pub const Z_DEFAULT_COMPRESSION: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const Z_TEXT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const Z_ASCII: ::core::ffi::c_int = Z_TEXT;
-unsafe extern "C" fn php_zlib_alloc(
+unsafe fn php_zlib_alloc(
     mut opaque: voidpf,
     mut items: uInt,
     mut size: uInt,
@@ -399,7 +399,7 @@ unsafe extern "C" fn php_zlib_alloc(
         _safe_emalloc(items as size_t, size as size_t, 0 as size_t)
     };
 }
-unsafe extern "C" fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
+unsafe fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
     if (*(opaque as *mut php_zlib_filter_data)).persistent != 0 {
         free(address);
     } else {

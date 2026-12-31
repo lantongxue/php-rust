@@ -1580,7 +1580,7 @@ use php_zend_helpers::instanceof_function;
 use php_zend_helpers::zend_object_release;
 
 #[inline]
-unsafe extern "C" fn zend_get_property_info_for_slot(
+unsafe fn zend_get_property_info_for_slot(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {

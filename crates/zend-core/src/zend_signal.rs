@@ -188,7 +188,7 @@ pub unsafe fn zend_signal_handler_unblock() {
         );
     }
 }
-unsafe extern "C" fn zend_signal_handler(
+unsafe fn zend_signal_handler(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,

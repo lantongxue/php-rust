@@ -972,7 +972,7 @@ static mut FCGI_OLD_QUIT: Option<libc::sigaction> = None;
 /// fastcgi_cleanup (cgi_main.c:1458-1474): kill the process
 /// group; the waiting parent records the exit signal and
 /// returns from wait(), everyone else _exit(0)s.
-unsafe extern "C" fn fastcgi_cleanup(_signal: c_int) {
+unsafe fn fastcgi_cleanup(_signal: c_int) {
     if let Some(old) = FCGI_OLD_TERM {
         libc::sigaction(libc::SIGTERM, &old, std::ptr::null_mut());
     }

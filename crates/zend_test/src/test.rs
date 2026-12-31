@@ -1242,13 +1242,13 @@ unsafe fn zif_zend_test_nullable_array_return(
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
 use self::zif_zend_test_array_return as zif_zend_test_void_return;
-unsafe extern "C" fn pass1(
+unsafe fn pass1(
     mut script: *mut zend_script,
     mut context: *mut ::core::ffi::c_void,
 ) {
     php_printf(b"pass1\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn pass2(
+unsafe fn pass2(
     mut script: *mut zend_script,
     mut context: *mut ::core::ffi::c_void,
 ) {
@@ -4700,7 +4700,7 @@ unsafe fn zif_zend_test_zend_call_stack_get(
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
 pub static zend_call_stack_use_all_fun: php_zend_helpers::SyncStatic<php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, zend_long>> = php_zend_helpers::SyncStatic(None);
-unsafe extern "C" fn zend_call_stack_use_all(
+unsafe fn zend_call_stack_use_all(
     mut limit: *mut ::core::ffi::c_void,
 ) -> zend_long {
     if zend_call_stack_overflowed(limit) {
@@ -7615,7 +7615,7 @@ unsafe fn zim__ZendTestMagicCallForward___call(
     zval_ptr_dtor(&raw mut rv);
 }
 static mut zend_test_prev_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
-unsafe extern "C" fn zend_test_rearm_interrupt_function(
+unsafe fn zend_test_rearm_interrupt_function(
     mut execute_data: *mut zend_execute_data,
 ) {
     zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
@@ -7637,10 +7637,10 @@ static mut ini_entries: [zend_ini_entry_def; 12] = [_zend_ini_entry_def {
     modifiable: 0,
 }; 12];
 pub static mut old_zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
-unsafe extern "C" fn custom_zend_execute_ex(mut execute_data: *mut zend_execute_data) {
+unsafe fn custom_zend_execute_ex(mut execute_data: *mut zend_execute_data) {
     old_zend_execute_ex.expect("non-null function pointer")(execute_data);
 }
-unsafe extern "C" fn le_throwing_resource_dtor(mut rsrc: *mut zend_resource) {
+unsafe fn le_throwing_resource_dtor(mut rsrc: *mut zend_resource) {
     zend_throw_exception(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Throwing resource destructor called\0" as *const u8
@@ -7868,7 +7868,7 @@ static arginfo_zend_test_internal_dnf_arguments: php_zend_helpers::SyncStatic<[z
         },
     ]
 });
-unsafe extern "C" fn zend_test_internal_dnf_arguments(
+unsafe fn zend_test_internal_dnf_arguments(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

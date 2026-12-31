@@ -4087,14 +4087,14 @@ unsafe fn deflate_context_free_obj(mut object: *mut zend_object) {
     deflateEnd(&raw mut (*intern).Z);
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-unsafe extern "C" fn php_zlib_alloc(
+unsafe fn php_zlib_alloc(
     mut opaque: voidpf,
     mut items: uInt,
     mut size: uInt,
 ) -> voidpf {
     return _safe_emalloc(items as size_t, size as size_t, 0 as size_t);
 }
-unsafe extern "C" fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
+unsafe fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
     _efree(address);
 }
 unsafe fn php_zlib_output_conflict_check(
@@ -4496,7 +4496,7 @@ unsafe fn php_zlib_output_handler_context_dtor(
         _efree(ctx as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn php_zlib_output_handler_init(
+unsafe fn php_zlib_output_handler_init(
     mut handler_name: *const ::core::ffi::c_char,
     mut handler_name_len: size_t,
     mut chunk_size: size_t,

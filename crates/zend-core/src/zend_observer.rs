@@ -818,7 +818,7 @@ pub unsafe fn zend_observer_remove_end_handler(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn prev_observed_frame(
+unsafe fn prev_observed_frame(
     mut execute_data: *mut zend_execute_data,
 ) -> *mut *mut zend_execute_data {
     let mut func: *mut zend_function = (*execute_data).func;
@@ -1104,7 +1104,7 @@ pub unsafe fn zend_observer_fiber_destroy_notify(
 pub const ZEND_OBSERVER_NONE_OBSERVED: *mut ::core::ffi::c_void =
     3 as ::core::ffi::c_int as *mut ::core::ffi::c_void;
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_observer_handler_is_unobserved(
+pub(crate) unsafe fn zend_observer_handler_is_unobserved(
     mut handler: *mut zend_observer_fcall_begin_handler,
 ) -> bool {
     return *handler
@@ -1113,7 +1113,7 @@ pub(crate) unsafe extern "C" fn zend_observer_handler_is_unobserved(
         );
 }
 #[inline(always)]
-unsafe extern "C" fn zend_observer_fcall_has_no_observers(
+unsafe fn zend_observer_fcall_has_no_observers(
     mut execute_data: *mut zend_execute_data,
     mut allow_generator: bool,
     mut handler: *mut *mut zend_observer_fcall_begin_handler,
@@ -1152,7 +1152,7 @@ unsafe extern "C" fn zend_observer_fcall_has_no_observers(
     return zend_observer_handler_is_unobserved(*handler);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_observer_fcall_begin_specialized(
+unsafe fn zend_observer_fcall_begin_specialized(
     mut execute_data: *mut zend_execute_data,
     mut allow_generator: bool,
 ) {

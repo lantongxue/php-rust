@@ -368,20 +368,20 @@ unsafe fn zend_ini_copy_typed_value(
         }
     };
 }
-unsafe extern "C" fn _yy_push_state(mut new_state: ::core::ffi::c_int) {
+unsafe fn _yy_push_state(mut new_state: ::core::ffi::c_int) {
     zend_stack_push(
         &raw mut ini_scanner_globals.state_stack,
         &raw mut ini_scanner_globals.yy_state as *mut ::core::ffi::c_void,
     );
     ini_scanner_globals.yy_state = new_state;
 }
-unsafe extern "C" fn yy_pop_state() {
+unsafe fn yy_pop_state() {
     let mut stack_state: *mut ::core::ffi::c_int =
         zend_stack_top(&raw mut ini_scanner_globals.state_stack) as *mut ::core::ffi::c_int;
     ini_scanner_globals.yy_state = *stack_state;
     zend_stack_del_top(&raw mut ini_scanner_globals.state_stack);
 }
-unsafe extern "C" fn yy_scan_buffer(
+unsafe fn yy_scan_buffer(
     mut str: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
 ) {

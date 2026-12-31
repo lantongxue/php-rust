@@ -1451,7 +1451,7 @@ pub static zend_toupper_map: [::core::ffi::c_uchar; 256] = [
     0xfe as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe extern "C" fn zend_atol_internal(
+unsafe fn zend_atol_internal(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> zend_long {
@@ -2301,7 +2301,7 @@ pub unsafe extern "C" fn _try_convert_to_string(mut op: *mut zval) -> bool {
     }) as uint32_t;
     return true;
 }
-unsafe extern "C" fn convert_scalar_to_array(mut op: *mut zval) {
+unsafe fn convert_scalar_to_array(mut op: *mut zval) {
     if crate::zend_type_core::scalar_to_array_nan_warning(
         zval_get_type(op) as i32,
         &|| (*op).value.dval.is_nan(),
@@ -3143,7 +3143,7 @@ pub unsafe fn sub_function(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn mul_function_fast(
+unsafe fn mul_function_fast(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3298,7 +3298,7 @@ unsafe fn zend_power_base_0_exponent_lt_0_error() {
             as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn safe_pow(
+unsafe fn safe_pow(
     mut base: ::core::ffi::c_double,
     mut exponent: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
@@ -3308,7 +3308,7 @@ unsafe extern "C" fn safe_pow(
     }
     return pow(base, exponent);
 }
-unsafe extern "C" fn pow_function_base(
+unsafe fn pow_function_base(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -3452,7 +3452,7 @@ pub unsafe fn pow_function(
     }
     return FAILURE;
 }
-unsafe extern "C" fn div_function_base(
+unsafe fn div_function_base(
     mut result: *mut zval,
     mut op1: *const zval,
     mut op2: *const zval,
@@ -5353,7 +5353,7 @@ pub unsafe fn compare_function(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn compare_long_to_string(
+unsafe fn compare_long_to_string(
     mut lval: zend_long,
     mut str: *mut zend_string,
 ) -> ::core::ffi::c_int {
@@ -5382,7 +5382,7 @@ unsafe extern "C" fn compare_long_to_string(
     zend_string_release(lval_as_str as *mut zend_string);
     return crate::zend_numeric_string_core::cmp_sign(cmp_result);
 }
-unsafe extern "C" fn compare_double_to_string(
+unsafe fn compare_double_to_string(
     mut dval: ::core::ffi::c_double,
     mut str: *mut zend_string,
 ) -> ::core::ffi::c_int {
@@ -5831,7 +5831,7 @@ pub unsafe fn zend_string_only_has_ascii_alphanumeric(
         ),
     );
 }
-unsafe extern "C" fn increment_string(mut str: *mut zval) -> bool {
+unsafe fn increment_string(mut str: *mut zval) -> bool {
     let mut carry: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut pos: size_t = (*(*str).value.str_0).len.wrapping_sub(1 as size_t);
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -6386,7 +6386,7 @@ pub unsafe fn zend_reset_lc_ctype_locale() {
     }
 }
 #[inline(always)]
-unsafe extern "C" fn zend_str_tolower_impl(
+unsafe fn zend_str_tolower_impl(
     mut dest: *mut ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -6408,7 +6408,7 @@ unsafe extern "C" fn zend_str_tolower_impl(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn zend_str_toupper_impl(
+unsafe fn zend_str_toupper_impl(
     mut dest: *mut ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -6831,7 +6831,7 @@ pub unsafe fn zend_str_toupper_dup_ex(
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
 #[inline(always)]
-unsafe extern "C" fn _zend_string_ftolower_ex(
+unsafe fn _zend_string_ftolower_ex(
     mut str: *mut zend_string,
     mut persistent: bool,
     mut fallible: bool,
@@ -7474,7 +7474,7 @@ pub extern "C" fn zend_dval_to_lval_slow(
 use php_zend_helpers::zend_dval_to_lval;
 
 #[inline(always)]
-extern "C" fn zend_dval_to_lval_cap(
+fn zend_dval_to_lval_cap(
     mut d: ::core::ffi::c_double,
     mut s: *const zend_string,
 ) -> zend_long {
@@ -7501,7 +7501,7 @@ use php_zend_helpers::zend_tmp_string_release;
 use php_zend_helpers::i_zend_is_true;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn fast_long_increment_function(mut op1: *mut zval) {
+pub(crate) unsafe fn fast_long_increment_function(mut op1: *mut zval) {
     // pure-Rust line: overflow logic in forbid zend_arith_core.
     match crate::zend_arith_core::inc_long((*op1).value.lval) {
         crate::zend_arith_core::ArithResult::Long(v) => {
@@ -7515,7 +7515,7 @@ pub(crate) unsafe extern "C" fn fast_long_increment_function(mut op1: *mut zval)
     };
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn fast_long_decrement_function(mut op1: *mut zval) {
+pub(crate) unsafe fn fast_long_decrement_function(mut op1: *mut zval) {
     // pure-Rust line: overflow logic in forbid zend_arith_core.
     match crate::zend_arith_core::dec_long((*op1).value.lval) {
         crate::zend_arith_core::ArithResult::Long(v) => {
@@ -7529,7 +7529,7 @@ pub(crate) unsafe extern "C" fn fast_long_decrement_function(mut op1: *mut zval)
     };
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn fast_long_add_function(
+pub(crate) unsafe fn fast_long_add_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -7549,7 +7549,7 @@ pub(crate) unsafe extern "C" fn fast_long_add_function(
     }
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn fast_long_sub_function(
+pub(crate) unsafe fn fast_long_sub_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -7569,7 +7569,7 @@ pub(crate) unsafe extern "C" fn fast_long_sub_function(
     }
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn fast_is_not_identical_function(
+pub(crate) unsafe fn fast_is_not_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> bool {

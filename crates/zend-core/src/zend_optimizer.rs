@@ -2478,7 +2478,7 @@ pub unsafe fn zend_optimizer_get_loop_var_def(
     }
     return ::core::ptr::null_mut::<zend_op>();
 }
-unsafe extern "C" fn zend_optimize(
+unsafe fn zend_optimize(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {

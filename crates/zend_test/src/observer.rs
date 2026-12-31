@@ -366,7 +366,7 @@ unsafe fn zend_fiber_from_context(
     return (context as *mut ::core::ffi::c_char)
         .offset(-(64 as ::core::ffi::c_ulong as isize)) as *mut zend_fiber;
 }
-unsafe extern "C" fn observer_show_opcode_in_user_handler(
+unsafe fn observer_show_opcode_in_user_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_show_output) {
@@ -418,7 +418,7 @@ unsafe fn observer_set_user_opcode_handler(
         e = e.offset(1);
     };
 }
-unsafe extern "C" fn observer_show_opcode(mut execute_data: *mut zend_execute_data) {
+unsafe fn observer_show_opcode(mut execute_data: *mut zend_execute_data) {
     if php_zend_type_core::value_is_zero(zend_test_globals.observer_show_opcode)
         || !((*(*execute_data).func).type_0 as ::core::ffi::c_int
             != ZEND_INTERNAL_FUNCTION)
@@ -434,7 +434,7 @@ unsafe extern "C" fn observer_show_opcode(mut execute_data: *mut zend_execute_da
 }
 #[inline]
 fn assert_observer_opline(mut execute_data: *mut zend_execute_data) {}
-unsafe extern "C" fn observer_begin(mut execute_data: *mut zend_execute_data) {
+unsafe fn observer_begin(mut execute_data: *mut zend_execute_data) {
     assert_observer_opline(execute_data);
     if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_begin)
         || php_zend_type_core::value_is_nonzero(zend_test_globals.observer_set_vm_interrupt_on_begin_without_callback)
@@ -518,7 +518,7 @@ unsafe fn get_retval_info(mut retval: *mut zval, mut buf: *mut smart_str) {
     }
     smart_str_0(buf);
 }
-unsafe extern "C" fn observer_end(
+unsafe fn observer_end(
     mut execute_data: *mut zend_execute_data,
     mut retval: *mut zval,
 ) {
@@ -594,7 +594,7 @@ unsafe extern "C" fn observer_end(
     };
 }
 static mut zend_test_prev_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
-unsafe extern "C" fn zend_test_interrupt_function(
+unsafe fn zend_test_interrupt_function(
     mut execute_data: *mut zend_execute_data,
 ) {
     if zend_test_prev_interrupt_function.is_some() {
@@ -643,7 +643,7 @@ unsafe fn observer_show_init(mut fbc: *mut zend_function) {
         );
     };
 }
-unsafe extern "C" fn observer_show_init_backtrace(
+unsafe fn observer_show_init_backtrace(
     mut execute_data: *mut zend_execute_data,
 ) {
     let mut ex: *mut zend_execute_data = execute_data;
@@ -703,7 +703,7 @@ unsafe extern "C" fn observer_show_init_backtrace(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn observer_fcall_init(
+unsafe fn observer_fcall_init(
     mut execute_data: *mut zend_execute_data,
 ) -> zend_observer_fcall_handlers {
     let mut fbc: *mut zend_function = (*execute_data).func;
@@ -765,7 +765,7 @@ unsafe extern "C" fn observer_fcall_init(
         end: None,
     };
 }
-unsafe extern "C" fn fiber_init_observer(mut initializing: *mut zend_fiber_context) {
+unsafe fn fiber_init_observer(mut initializing: *mut zend_fiber_context) {
     if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_fiber_init) {
         php_printf(
             b"<!-- alloc: %p -->\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -773,7 +773,7 @@ unsafe extern "C" fn fiber_init_observer(mut initializing: *mut zend_fiber_conte
         );
     }
 }
-unsafe extern "C" fn fiber_destroy_observer(mut destroying: *mut zend_fiber_context) {
+unsafe fn fiber_destroy_observer(mut destroying: *mut zend_fiber_context) {
     if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_fiber_destroy) {
         php_printf(
             b"<!-- destroy: %p -->\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -781,7 +781,7 @@ unsafe extern "C" fn fiber_destroy_observer(mut destroying: *mut zend_fiber_cont
         );
     }
 }
-unsafe extern "C" fn fiber_address_observer(
+unsafe fn fiber_address_observer(
     mut from: *mut zend_fiber_context,
     mut to: *mut zend_fiber_context,
 ) {
@@ -794,7 +794,7 @@ unsafe extern "C" fn fiber_address_observer(
         );
     }
 }
-unsafe extern "C" fn fiber_enter_observer(
+unsafe fn fiber_enter_observer(
     mut from: *mut zend_fiber_context,
     mut to: *mut zend_fiber_context,
 ) {
@@ -828,7 +828,7 @@ unsafe extern "C" fn fiber_enter_observer(
         }
     }
 }
-unsafe extern "C" fn fiber_suspend_observer(
+unsafe fn fiber_suspend_observer(
     mut from: *mut zend_fiber_context,
     mut to: *mut zend_fiber_context,
 ) {
@@ -903,7 +903,7 @@ pub unsafe fn declared_class_observer(
     }
 }
 static mut zend_test_prev_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()> = None;
-unsafe extern "C" fn zend_test_execute_internal(
+unsafe fn zend_test_execute_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

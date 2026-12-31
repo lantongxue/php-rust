@@ -1145,7 +1145,7 @@ unsafe fn zend_ast_create_ex_0(
     return ast;
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_ast_create_ex_1(
+pub(crate) unsafe fn zend_ast_create_ex_1(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
     mut child: *mut zend_ast,
@@ -1155,7 +1155,7 @@ pub(crate) unsafe extern "C" fn zend_ast_create_ex_1(
     return ast;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ast_create_ex_2(
+unsafe fn zend_ast_create_ex_2(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
     mut child1: *mut zend_ast,
@@ -1172,7 +1172,7 @@ use php_zend_helpers::zend_ast_get_zval;
 use php_zend_helpers::zend_ast_get_str;
 
 #[inline(always)]
-unsafe extern "C" fn zend_ast_create_binary_op(
+unsafe fn zend_ast_create_binary_op(
     mut opcode: uint32_t,
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
@@ -30212,7 +30212,7 @@ static yyr2: php_zend_helpers::SyncStatic<[yytype_int8; 636]> = php_zend_helpers
 ]);
 pub const YYINITDEPTH: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const YYMAXDEPTH: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
-unsafe extern "C" fn yypcontext_expected_tokens(
+unsafe fn yypcontext_expected_tokens(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
@@ -30258,7 +30258,7 @@ unsafe extern "C" fn yypcontext_expected_tokens(
     }
     return yycount;
 }
-unsafe extern "C" fn yy_syntax_error_arguments(
+unsafe fn yy_syntax_error_arguments(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
@@ -30287,7 +30287,7 @@ unsafe extern "C" fn yy_syntax_error_arguments(
     }
     return yycount;
 }
-unsafe extern "C" fn yysyntax_error(
+unsafe fn yysyntax_error(
     mut yymsg_alloc: *mut ::core::ffi::c_long,
     mut yymsg: *mut *mut ::core::ffi::c_char,
     mut yyctx: *const yypcontext_t,
@@ -30399,7 +30399,7 @@ unsafe extern "C" fn yysyntax_error(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn yydestruct(
+unsafe fn yydestruct(
     mut yymsg: *const ::core::ffi::c_char,
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut ZENDSTYPE,

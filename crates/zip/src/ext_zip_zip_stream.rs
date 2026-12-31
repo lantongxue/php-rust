@@ -400,7 +400,7 @@ use php_zend_helpers::zend_string_release_ex;
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
 #[inline(always)]
-pub(crate) unsafe extern "C" fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {
+pub(crate) unsafe fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {
     return if php_zend_type_core::ptr_is_present((*obj).archive.is_null()) {
         (*(*obj).archive).za
     } else {

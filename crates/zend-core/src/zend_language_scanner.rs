@@ -818,20 +818,20 @@ unsafe fn encoding_filter_intermediate_to_internal(
         zend_multibyte_encoding_utf8,
     );
 }
-unsafe extern "C" fn _yy_push_state(mut new_state: ::core::ffi::c_int) {
+unsafe fn _yy_push_state(mut new_state: ::core::ffi::c_int) {
     zend_stack_push(
         &raw mut language_scanner_globals.state_stack,
         &raw mut language_scanner_globals.yy_state as *mut ::core::ffi::c_void,
     );
     language_scanner_globals.yy_state = new_state;
 }
-unsafe extern "C" fn yy_pop_state() {
+unsafe fn yy_pop_state() {
     let mut stack_state: *mut ::core::ffi::c_int =
         zend_stack_top(&raw mut language_scanner_globals.state_stack) as *mut ::core::ffi::c_int;
     language_scanner_globals.yy_state = *stack_state;
     zend_stack_del_top(&raw mut language_scanner_globals.state_stack);
 }
-unsafe extern "C" fn yy_scan_buffer(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
+unsafe fn yy_scan_buffer(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
     language_scanner_globals.yy_cursor = str as *mut ::core::ffi::c_uchar;
     language_scanner_globals.yy_limit = language_scanner_globals.yy_cursor.offset(len as isize);
     if crate::zend_type_core::ptr_is_absent(language_scanner_globals.yy_start.is_null()) {
@@ -1394,7 +1394,7 @@ pub unsafe fn open_file_for_scanning(
     compiler_globals.increment_lineno = false;
     return SUCCESS;
 }
-unsafe extern "C" fn zend_compile(mut type_0: ::core::ffi::c_int) -> *mut zend_op_array {
+unsafe fn zend_compile(mut type_0: ::core::ffi::c_int) -> *mut zend_op_array {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     let mut original_in_compilation: bool = compiler_globals.in_compilation;
     compiler_globals.in_compilation = true;

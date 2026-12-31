@@ -696,7 +696,7 @@ use php_zend_helpers::_zend_hash_append_ex;
 use php_zend_helpers::_zend_hash_append;
 
 #[inline(always)]
-unsafe extern "C" fn _zend_hash_append_ind(
+unsafe fn _zend_hash_append_ind(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut ptr: *mut zval,
@@ -5971,7 +5971,7 @@ use php_zend_helpers::zend_string_tolower;
 use php_zend_helpers::zend_unwrap_reference;
 
 #[inline(always)]
-unsafe extern "C" fn zend_assign_to_variable_ex(
+unsafe fn zend_assign_to_variable_ex(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
     mut value_type: zend_uchar,

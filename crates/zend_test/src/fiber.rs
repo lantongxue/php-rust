@@ -501,7 +501,7 @@ unsafe fn zend_test_fiber_suspend(
     (*fiber).caller = ::core::ptr::null_mut::<zend_fiber_context>();
     return zend_test_fiber_switch_to(caller, value, false_0 != 0);
 }
-unsafe extern "C" fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
+unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
     let mut fiber: *mut zend_test_fiber = zend_test_globals.active_fiber;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
