@@ -1,5 +1,6 @@
+use php_zend_core::zend::zend_error;
 use php_zend_helpers::sys::{malloc, strcmp, strftime};
-use php_zend_helpers::core_api::{zend_error};
+
 use php_zend_helpers::sys::{sprintf};
 use php_zend_helpers::sys::{clock_gettime, fclose, fgets, fopen, gettimeofday};
 pub type _IO_wide_data = php_zend_layout::IoWideData;

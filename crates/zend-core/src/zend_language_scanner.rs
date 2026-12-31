@@ -2,6 +2,14 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use crate::zend_ast::zend_ast_destroy;
+use crate::zend::zend_begin_record_errors;
+use crate::zend::zend_emit_recorded_errors;
+use crate::zend::zend_error;
+use crate::zend::zend_free_recorded_errors;
+use crate::zend::zend_message_dispatcher;
+use crate::zend_compile::zend_set_compiled_filename;
+use crate::zend_language_parser::zendparse;
 use crate::zend_opcode::init_op_array;
 use crate::zend_exceptions::zend_clear_exception;
 use crate::zend_exceptions::zend_exception_restore;
@@ -27,7 +35,7 @@ use crate::zend_stack::zend_stack_push;
 use crate::zend_stack::zend_stack_top;
 
 use crate::zend_ast::zend_ast_process;
-use php_zend_helpers::core_api::{_safe_erealloc, zend_error, zend_error_noreturn, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_safe_erealloc, zend_error_noreturn, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{__errno_location, memchr, memcmp, memmove, memset, strcmp, strlen, strncasecmp, strtoll, strtoul};
@@ -109,13 +117,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
-    fn zend_begin_record_errors();
-    fn zend_emit_recorded_errors();
-    fn zend_free_recorded_errors();
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    fn zend_set_compiled_filename(new_compiled_filename: *mut zend_string) -> *mut zend_string;
-    fn zend_ast_destroy(ast: *mut zend_ast);
     fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
@@ -125,7 +127,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut compiler_globals: _zend_compiler_globals;
-    fn zendparse() -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
 }
 pub type YYCONDTYPE = ::core::ffi::c_uint;

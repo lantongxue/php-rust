@@ -3,8 +3,8 @@
 // for the pointer-only uses in this translation).
 
 extern "C" {
-    fn zend_create_member_string(class_name: *mut zend_string, member_name: *mut zend_string) -> *mut zend_string;
 }
+use crate::zend_compile::zend_create_member_string;
 use crate::zend_string::zend_string_concat2;
 use crate::zend_string::zend_string_concat3;
 use crate::zend_string::zend_string_hash_func;

@@ -1,7 +1,9 @@
+use php_zend_core::zend_execute_API::zend_set_timeout;
+use php_zend_core::zend_execute_API::zend_unset_timeout;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_ini::zend_ini_get_value;
 use php_zend_helpers::decl2::{xdebug_str_add_fmt, xdebug_str_new};
-use php_zend_helpers::core_api3::{zend_set_timeout, zend_unset_timeout};
+
 
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
 use php_zend_helpers::core_api::{zend_hash_str_find};

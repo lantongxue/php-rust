@@ -1,6 +1,19 @@
 // Round 499: re-transpiled with HAVE_DOM (oracle rebuilt
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
+use php_zend_core::zend_API::object_init_with_constructor;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_declare_typed_class_constant;
+use php_zend_core::zend_API::zend_declare_typed_property;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_execute::zend_readonly_property_modification_error_ex;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_object_handlers::zend_std_get_method;
 use php_zend_core::zend_object_handlers::zend_std_get_properties;
@@ -15,10 +28,10 @@ use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_fetch_resource2;
 use php_zend_core::zend_list::zend_list_delete;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
-use php_zend_helpers::core_api3::{object_init_with_constructor, zend_declare_typed_class_constant, zend_declare_typed_property, zend_readonly_property_modification_error_ex};
-use php_zend_helpers::core_api2::{_php_stream_read, expand_filepath, php_file_le_pstream, php_file_le_stream, zend_register_internal_class_with_flags};
+
+use php_zend_helpers::core_api2::{_php_stream_read, expand_filepath, php_file_le_pstream, php_file_le_stream};
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_dup, zend_hash_destroy, zend_hash_update, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_array_dup, zend_hash_destroy, zend_hash_update, zval_ptr_dtor};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, getcwd, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlStrEqual, xmlSubstituteEntitiesDefault};

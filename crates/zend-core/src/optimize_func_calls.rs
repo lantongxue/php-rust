@@ -2,8 +2,8 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 extern "C" {
-    fn zend_get_call_op(init_op: *const zend_op, fbc: *mut zend_function, result_used: bool) -> uint8_t;
 }
+use crate::zend_compile::zend_get_call_op;
 use crate::zend_optimizer::zend_optimizer_convert_to_free_op1;
 use crate::zend_optimizer::zend_optimizer_add_literal;
 use crate::zend_optimizer::zend_optimizer_get_called_func;

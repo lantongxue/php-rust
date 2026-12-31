@@ -1,5 +1,6 @@
+use php_zend_core::zend_compile::zend_get_compiled_variable_name;
 use php_zend_core::zend_alloc::_estrndup;
-use php_zend_helpers::core_api3::{zend_get_compiled_variable_name};
+
 use php_c2rust_standard::ext_standard_head::php_setcookie;
 
 use php_zend_helpers::sys::{free, getpid, malloc, memcpy};

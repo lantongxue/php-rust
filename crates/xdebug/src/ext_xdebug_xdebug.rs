@@ -1,13 +1,18 @@
+use php_zend_core::zend::_zend_bailout;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_get_module_version;
+use php_zend_core::zend_compile::zend_is_auto_global_str;
+use php_zend_core::zend_API::zend_startup_module;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateLong;
 use php_zend_core::zend_ini::OnUpdateString;
 use php_zend_core::zend_ini::zend_alter_ini_entry;
 use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
 use php_zend_core::zend_alloc::_estrndup;
-use php_zend_helpers::core_api3::{zend_get_module_version, zend_is_auto_global_str, zend_startup_module};
+
 
 use php_c2rust_main::main_printf::php_printf;
-use php_zend_helpers::core_api::{_zend_bailout, php_info_print_table_header, zend_error};
+use php_zend_helpers::core_api::{php_info_print_table_header};
 use php_zend_helpers::alloc::{_efree};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_dispatch;
 use php_c2rust_main::main_php_ini::display_ini_entries;

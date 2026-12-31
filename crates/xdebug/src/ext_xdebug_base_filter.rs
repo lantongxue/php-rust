@@ -1,6 +1,8 @@
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
-use php_zend_helpers::core_api::{zend_error, zend_parse_parameters};
+
 use php_zend_helpers::sys::{strdup, strlen, strncasecmp};
 use crate::ext_xdebug_lib_llist::xdebug_llist_empty;
 use crate::ext_xdebug_lib_log::xdebug_log_ex;

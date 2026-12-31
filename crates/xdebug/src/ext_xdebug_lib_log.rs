@@ -1,8 +1,12 @@
+use php_zend_core::zend_API::add_next_index_stringl;
+use php_zend_core::zend::zend_vspprintf;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_highlight::zend_html_puts;
 use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_colspan_header;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_stringl, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, php_info_print_table_header, php_info_print_table_row};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{fclose, fflush, stat};
@@ -36,12 +40,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn zend_vspprintf(
-        pbuf: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
-    ) -> size_t;
     static mut module_registry: HashTable;
     static mut executor_globals: zend_executor_globals;
     static mut sapi_module: sapi_module_struct;

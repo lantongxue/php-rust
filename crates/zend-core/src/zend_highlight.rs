@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_language_scanner::lex_scan;
 use crate::zend_exceptions::zend_clear_exception;
 use php_zend_helpers::core_api3::zend_printf;
 use php_zend_helpers::alloc::_efree;
@@ -43,7 +44,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
     static mut zend_write: zend_write_func_t;
-    fn lex_scan(zendlval: *mut zval, elem: *mut zend_parser_stack_elem) -> ::core::ffi::c_int;
     static mut language_scanner_globals: zend_php_scanner_globals;
 }
 pub type size_t = usize;

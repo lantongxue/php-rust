@@ -1,7 +1,10 @@
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_compile::zend_get_compiled_variable_name;
+use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_constants::zend_register_long_constant;
-use php_zend_helpers::core_api3::{zend_get_compiled_variable_name};
+
 use crate::ext_xdebug_lib_file::xdebug_file_ctor;
-use php_zend_helpers::core_api::{zend_error, zend_parse_parameters};
+
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, strdup, strlen};
 use crate::ext_xdebug_lib_file::xdebug_file_dtor;

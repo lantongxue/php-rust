@@ -1,10 +1,16 @@
+use php_zend_core::zend_API::add_next_index_string;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_get_parameters_array_ex;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_execute_API::zend_rebuild_symbol_table;
+use php_zend_core::zend_API::zend_wrong_param_count;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_alloc::zend_memory_peak_usage;
 use php_zend_core::zend_alloc::zend_memory_usage;
-use php_zend_helpers::core_api3::{zend_get_parameters_array_ex, zend_rebuild_symbol_table};
+
 use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_main::main_printf::php_printf;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_string, zend_error, zend_parse_parameters, zend_wrong_param_count};
+use php_zend_helpers::core_api::{_zend_new_array};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{printf};
 use crate::ext_xdebug_lib_str::xdebug_str_free;

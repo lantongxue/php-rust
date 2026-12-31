@@ -1,11 +1,15 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_execute::zend_readonly_property_modification_error_ex;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_alloc::zend_handle_delayed_oom;
-use php_zend_helpers::core_api3::{zend_readonly_property_modification_error_ex};
+
 use crate::ext_uri_php_uri::php_uri_ce_error;
-use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{zval_ptr_dtor};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,

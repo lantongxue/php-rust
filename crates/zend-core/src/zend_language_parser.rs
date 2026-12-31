@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_ast::zend_ast_create_1;
+use crate::zend_ast::zend_ast_create_2;
+use crate::zend_ast::zend_ast_create_3;
+use crate::zend_ast::zend_ast_create_list_1;
 use crate::zend_exceptions::zend_throw_exception;
 use crate::zend::zenderror;
 
@@ -71,19 +75,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    fn zend_ast_create_list_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
-    fn zend_ast_create_3(
-        kind: zend_ast_kind,
-        child1: *mut zend_ast,
-        child2: *mut zend_ast,
-        child3: *mut zend_ast,
-    ) -> *mut zend_ast;
-    fn zend_ast_create_2(
-        kind: zend_ast_kind,
-        child1: *mut zend_ast,
-        child2: *mut zend_ast,
-    ) -> *mut zend_ast;
-    fn zend_ast_create_1(kind: zend_ast_kind, child: *mut zend_ast) -> *mut zend_ast;
     fn stpcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,

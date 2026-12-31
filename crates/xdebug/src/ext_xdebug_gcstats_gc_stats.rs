@@ -1,8 +1,10 @@
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_gc::gc_enabled;
 use php_zend_core::zend_gc::zend_gc_get_status;
 use php_zend_core::zend_alloc::zend_memory_usage;
 use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
-use php_zend_helpers::core_api::{zend_error, zend_parse_parameters};
+
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{fclose, fflush};
 use php_zend_helpers::sys::{free, malloc, strdup, strlen};

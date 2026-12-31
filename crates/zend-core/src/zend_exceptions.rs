@@ -2,16 +2,34 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 extern "C" {
-    fn zend_get_object_type_case(ce: *const zend_class_entry, upper_case: bool) -> *const ::core::ffi::c_char;
-    fn zend_user_exception_handler();
-    fn zend_unset_property(scope: *const zend_class_entry, object: *mut zend_object, name: *const ::core::ffi::c_char, name_length: size_t);
-    fn zend_update_property_ex(scope: *const zend_class_entry, object: *mut zend_object, name: *mut zend_string, value: *mut zval);
-    fn zend_wrong_parameters_none_error();
 }
+use crate::zend::_zend_bailout;
+use crate::zend_API::object_init_ex;
+use crate::zend_API::object_properties_init;
+use crate::zend_execute_API::zend_call_function;
+use crate::zend_API::zend_class_implements;
+use crate::zend_API::zend_declare_typed_property;
+use crate::zend::zend_error;
+use crate::zend_compile::zend_get_compiled_filename;
+use crate::zend_compile::zend_get_compiled_lineno;
+use crate::zend_execute_API::zend_get_executed_filename;
+use crate::zend_execute_API::zend_get_executed_lineno;
+use crate::zend_API::zend_get_object_type_case;
+use crate::zend_API::zend_parse_parameters;
+use crate::zend_API::zend_read_property_ex;
+use crate::zend_API::zend_register_internal_class_with_flags;
+use crate::zend_API::zend_register_internal_interface;
+use crate::zend::zend_strpprintf_unchecked;
+use crate::zend::zend_throw_error;
+use crate::zend_API::zend_unset_property;
+use crate::zend_API::zend_update_property_ex;
+use crate::zend::zend_user_exception_handler;
+use crate::zend::zend_vstrpprintf;
+use crate::zend_API::zend_wrong_parameters_none_error;
 use crate::zend_objects::zend_objects_new;
 use crate::zend_smart_str::smart_str_append_zval;
-use php_zend_helpers::core_api2::{zend_call_function, zend_get_executed_filename, zend_get_executed_lineno, zend_read_property_ex, zend_register_internal_class_with_flags, zend_register_internal_interface};
-use php_zend_helpers::core_api::{_zend_bailout, object_init_ex, object_properties_init, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_find, zend_hash_find_known_hash, zend_parse_parameters, zend_strpprintf_unchecked, zend_throw_error};
+
+use php_zend_helpers::core_api::{zend_error_noreturn, zend_hash_find, zend_hash_find_known_hash};
 use php_zend_helpers::sys::{memcpy, memset, strlen, strstr};
 use crate::zend_builtin_functions::zend_fetch_debug_backtrace;
 use crate::zend_variables::zval_ptr_dtor;
@@ -42,22 +60,7 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_vstrpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
-    ) -> *mut zend_string;
     static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
-    fn zend_get_compiled_filename() -> *mut zend_string;
-    fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;

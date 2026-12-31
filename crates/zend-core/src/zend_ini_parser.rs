@@ -2,13 +2,15 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 extern "C" {
-    fn zend_get_configuration_directive(name: *mut zend_string) -> *mut zval;
 }
+use crate::zend::zend_error;
+use crate::zend::zend_get_configuration_directive;
+use crate::zend_execute_API::zval_update_constant_ex;
 use crate::zend_constants::zend_get_constant;
 use crate::zend_alloc::_estrdup;
 use crate::zend_ini_scanner::ini_scanner_globals;
 
-use php_zend_helpers::core_api::{zend_error, zval_get_string_func, zval_update_constant_ex};
+use php_zend_helpers::core_api::{zval_get_string_func};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{fprintf, sprintf};
 use php_zend_helpers::sys::{free, getenv, malloc, memchr, memcpy, strlen};
