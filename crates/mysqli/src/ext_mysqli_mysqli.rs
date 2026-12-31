@@ -1,3 +1,4 @@
+use crate::ext_mysqli_mysqli_api::php_mysqli_close;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_hash::zend_hash_destroy;
@@ -175,13 +176,7 @@ use crate::ext_mysqli_mysqli_warning::php_clear_warnings;
 use crate::ext_mysqli_mysqli_warning::zim_mysqli_warning_next;
 use crate::ext_mysqli_mysqli_warning::zim_mysqli_warning___construct;
 use crate::ext_mysqli_mysqli_warning::mysqli_warning_property_entries;
-extern "C" {
-    fn php_mysqli_close(
-        mysql: *mut MY_MYSQL,
-        close_type: ::core::ffi::c_int,
-        resource_status: ::core::ffi::c_int,
-    );
-}
+
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
 pub type __uint32_t = u32;

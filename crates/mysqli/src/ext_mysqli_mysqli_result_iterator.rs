@@ -1,10 +1,4 @@
-extern "C" {
-    fn php_mysqli_fetch_into_hash_aux(
-        return_value: *mut zval,
-        result: *mut MYSQLND_RES,
-        fetchtype: zend_long,
-    );
-}
+
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
 pub type __uint32_t = u32;
@@ -766,6 +760,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 
+use crate::ext_mysqli_mysqli::php_mysqli_fetch_into_hash_aux;
 use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend::zend_throw_error;

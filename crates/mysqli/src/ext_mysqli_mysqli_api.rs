@@ -1,3 +1,5 @@
+use crate::ext_mysqli_mysqli::php_clear_mysql;
+use crate::ext_mysqli_mysqli::php_clear_stmt_bind;
 use crate::ext_mysqli_mysqli::mysqli_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_safe_erealloc;
@@ -43,8 +45,6 @@ extern "C" {
         persistent: bool,
         object_factory: *mut st_mysqlnd_object_factory_methods,
     ) -> *mut MYSQLND;
-    fn php_clear_stmt_bind(stmt: *mut MY_STMT);
-    fn php_clear_mysql(_: *mut MY_MYSQL);
     fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,

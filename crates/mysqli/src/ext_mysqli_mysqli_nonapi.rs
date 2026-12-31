@@ -1,3 +1,5 @@
+use crate::ext_mysqli_mysqli::php_mysqli_fetch_into_hash_aux;
+use crate::ext_mysqli_mysqli_api::php_mysqli_close;
 use crate::ext_mysqli_mysqli::mysqli_globals;
 use php_zend_core::zend_API::add_assoc_long_ex;
 use php_zend_core::zend_API::add_assoc_string_ex;
@@ -72,16 +74,6 @@ extern "C" {
         mysql_flags: ::core::ffi::c_uint,
         client_api_flags: ::core::ffi::c_uint,
     ) -> *mut MYSQLND;
-    fn php_mysqli_fetch_into_hash_aux(
-        return_value: *mut zval,
-        result: *mut MYSQLND_RES,
-        fetchtype: zend_long,
-    );
-    fn php_mysqli_close(
-        mysql: *mut MY_MYSQL,
-        close_type: ::core::ffi::c_int,
-        resource_status: ::core::ffi::c_int,
-    );
     fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
 }
 pub type __uint8_t = u8;

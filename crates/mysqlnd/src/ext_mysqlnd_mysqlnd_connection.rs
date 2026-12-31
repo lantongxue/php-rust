@@ -1,4 +1,9 @@
 
+use crate::ext_mysqlnd_mysqlnd_loaddata::mysqlnd_local_infile_default;
+use crate::ext_mysqlnd_mysqlnd_protocol_frame_codec::mysqlnd_pfc_free;
+use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_end;
+use crate::ext_mysqlnd_mysqlnd_vio::mysqlnd_vio_free;
+use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_protocol_payload_decoder_factory_free;
 use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use crate::ext_mysqlnd_mysqlnd_ext_plugin::mysqlnd_plugin_methods_xetters;
 use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
@@ -25,12 +30,6 @@ use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_find;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_values_names;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_fill_stats_hash;
 extern "C" {
-    fn mysqlnd_vio_free(
-        vio: *mut MYSQLND_VIO,
-        stats: *mut MYSQLND_STATS,
-        error_info: *mut MYSQLND_ERROR_INFO,
-    );
-    fn mysqlnd_stats_end(stats: *mut MYSQLND_STATS, persistent: bool);
     fn mysqlnd_run_authentication(
         conn: *mut MYSQLND_CONN_DATA,
         user: *const ::core::ffi::c_char,
@@ -51,16 +50,7 @@ extern "C" {
         conn: *mut MYSQLND_CONN_DATA,
         stmt: *mut MYSQLND_STMT,
     ) -> enum_func_status;
-    fn mysqlnd_protocol_payload_decoder_factory_free(
-        payload_decoder_factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
-    );
-    fn mysqlnd_pfc_free(
-        pfc: *mut MYSQLND_PFC,
-        stats: *mut MYSQLND_STATS,
-        error_info: *mut MYSQLND_ERROR_INFO,
-    );
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
-    fn mysqlnd_local_infile_default(conn: *mut MYSQLND_CONN_DATA);
     fn mysqlnd_cset_escape_slashes(
         cset: *const MYSQLND_CHARSET,
         newstr: *mut ::core::ffi::c_char,
