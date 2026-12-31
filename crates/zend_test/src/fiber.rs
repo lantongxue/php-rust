@@ -1605,15 +1605,105 @@ static arginfo_class__ZendTestFiber_pipeTo: php_zend_helpers::SyncStatic<[zend_i
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class__ZendTestFiber_methods: [zend_function_entry; 6] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 6];
+static class__ZendTestFiber_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 6]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim__ZendTestFiber___construct
+                   ,
+            ),
+            arg_info: &raw const arginfo_class__ZendTestFiber___construct.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"start\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim__ZendTestFiber_start
+                   ,
+            ),
+            arg_info: &raw const arginfo_class__ZendTestFiber_start.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resume\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim__ZendTestFiber_resume
+                   ,
+            ),
+            arg_info: &raw const arginfo_class__ZendTestFiber_resume.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"pipeTo\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim__ZendTestFiber_pipeTo
+                   ,
+            ),
+            arg_info: &raw const arginfo_class__ZendTestFiber_pipeTo.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"suspend\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim__ZendTestFiber_suspend
+                   ,
+            ),
+            arg_info: &raw const arginfo_class__ZendTestFiber_resume.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 unsafe fn register_class__ZendTestFiber() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -1790,105 +1880,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 unsafe fn run_static_initializers() {
-    class__ZendTestFiber_methods = [
-        _zend_function_entry {
-            fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim__ZendTestFiber___construct
-                   ,
-            ),
-            arg_info: &raw const arginfo_class__ZendTestFiber___construct.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"start\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim__ZendTestFiber_start
-                   ,
-            ),
-            arg_info: &raw const arginfo_class__ZendTestFiber_start.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"resume\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim__ZendTestFiber_resume
-                   ,
-            ),
-            arg_info: &raw const arginfo_class__ZendTestFiber_resume.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"pipeTo\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim__ZendTestFiber_pipeTo
-                   ,
-            ),
-            arg_info: &raw const arginfo_class__ZendTestFiber_pipeTo.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"suspend\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim__ZendTestFiber_suspend
-                   ,
-            ),
-            arg_info: &raw const arginfo_class__ZendTestFiber_resume.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
