@@ -24,7 +24,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -273,6 +272,7 @@ pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::module_registry;

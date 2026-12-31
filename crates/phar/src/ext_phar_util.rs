@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use crate::ext_phar_phar::phar_globals;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
@@ -134,7 +135,6 @@ extern "C" {
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    static mut core_globals: _php_core_globals;
     fn PEM_read_bio_PrivateKey(
         out: *mut BIO,
         x: *mut *mut EVP_PKEY,

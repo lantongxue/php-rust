@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use crate::ext_standard_basic_functions::basic_globals;
 use php_zend_core::zend_string::zend_one_char_string;
@@ -83,7 +84,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 extern "C" {
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

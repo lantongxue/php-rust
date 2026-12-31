@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_execute_API::zend_get_executed_filename;
 use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
@@ -28,7 +29,6 @@ use crate::ext_xdebug_lib_var::xdebug_add_variable_attributes;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

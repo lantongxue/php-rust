@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_API::zend_read_property;
 use php_zend_core::zend_alloc::_efree;
@@ -89,7 +90,6 @@ extern "C" {
         node: *const znode_op,
         execute_data: *const zend_execute_data,
     ) -> *mut zval;
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

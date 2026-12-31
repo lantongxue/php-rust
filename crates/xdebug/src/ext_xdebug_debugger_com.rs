@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_extensions::zend_extensions;
@@ -68,7 +69,6 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    static mut core_globals: _php_core_globals;
     fn fcntl(
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

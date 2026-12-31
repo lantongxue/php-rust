@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -129,7 +130,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut core_globals: _php_core_globals;
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;

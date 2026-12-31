@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
@@ -33,7 +34,6 @@ extern "C" {
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
-    static mut core_globals: _php_core_globals;
     fn MagickSetLastIterator(_: *mut MagickWand);
     fn GetPathComponent(
         _: *const ::core::ffi::c_char,

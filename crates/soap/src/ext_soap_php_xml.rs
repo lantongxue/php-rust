@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_alloc::_estrndup;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_disable_entity_loader;
 
@@ -17,7 +18,6 @@ pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
 pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
 extern "C" {
-    static mut core_globals: _php_core_globals;
     fn xmlCharStrdup(cur: *const ::core::ffi::c_char) -> *mut xmlChar;
     fn xmlFreeDoc(cur: xmlDocPtr);
     fn xmlUnlinkNode(cur: xmlNodePtr);

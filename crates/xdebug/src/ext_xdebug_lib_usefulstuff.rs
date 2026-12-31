@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::zend_hash_str_find;
@@ -38,7 +39,6 @@ extern "C" {
         __modes: *const ::core::ffi::c_char,
         __stream: *mut FILE,
     ) -> *mut FILE;
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

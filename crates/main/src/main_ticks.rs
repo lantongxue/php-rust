@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_llist::zend_llist_add_element;
 use php_zend_core::zend_llist::zend_llist_apply_with_argument;
 use php_zend_core::zend_llist::zend_llist_clean;
@@ -19,7 +20,6 @@ use php_zend_core::zend_llist::zend_llist_init;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

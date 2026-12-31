@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_hash::zend_array_dup;
 use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_variables::zval_ptr_dtor;
@@ -126,7 +127,6 @@ extern "C" {
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     static zend_pass_function: zend_internal_function;
-    static mut core_globals: _php_core_globals;
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
 }

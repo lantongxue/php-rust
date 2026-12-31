@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_API::add_assoc_string_ex;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -110,7 +111,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut core_globals: _php_core_globals;
     fn SQLAllocConnect(
         EnvironmentHandle: SQLHENV,
         ConnectionHandle: *mut SQLHDBC,

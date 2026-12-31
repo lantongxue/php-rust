@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_write;
@@ -104,7 +105,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn strsignal(__sig: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

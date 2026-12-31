@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::sapi_globals::core_globals;
 use crate::phpdbg::phpdbg_globals;
 use crate::phpdbg_prompt::phpdbg_prompt_commands;
 use php_zend_core::zend_hash::_zend_hash_init;
@@ -37,7 +38,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn is_zend_mm() -> bool;
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
@@ -129,7 +130,6 @@ use php_zend_helpers::sys::{__sigsetjmp, sqlite3_free, sqlite3_libversion};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 extern "C" {
-    static mut core_globals: _php_core_globals;
     fn sqlite3_libversion_number() -> ::core::ffi::c_int;
     fn sqlite3_close(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;

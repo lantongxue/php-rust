@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::sapi_globals::core_globals;
 use crate::fpm::fpm_globals;
 use php_sapi::zend_alloc_shim_generated::sapi_globals;
 use php_sapi::zend_alloc_shim_generated::sapi_module;
@@ -151,7 +152,6 @@ extern "C" {
     fn php_ini_activate_per_dir_config(path: *mut ::core::ffi::c_char, path_len: size_t);
     static mut stdout: *mut FILE;
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
-    static mut core_globals: _php_core_globals;
     fn php_request_startup() -> zend_result;
     fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_header() -> bool;

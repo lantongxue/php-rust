@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
@@ -186,7 +187,6 @@ extern "C" {
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    static mut core_globals: _php_core_globals;
     static mut phar_globals: zend_phar_globals;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_arrayaccess: *mut zend_class_entry;

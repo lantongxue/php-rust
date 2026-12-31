@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_c2rust_session::ext_session_session::ps_globals;
 use php_c2rust_standard::ext_standard_basic_functions::basic_globals;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -163,7 +164,6 @@ extern "C" {
         obj: *mut zend_object,
         slot: *mut zval,
     ) -> *mut zend_property_info;
-    static mut core_globals: _php_core_globals;
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;

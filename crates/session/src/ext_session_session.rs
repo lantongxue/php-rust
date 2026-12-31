@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -178,7 +179,6 @@ extern "C" {
         dest: *mut zend_long,
         arg_num: uint32_t,
     ) -> bool;
-    static mut core_globals: _php_core_globals;
     fn php_random_generate_fallback_seed() -> uint64_t;
     fn php_format_date(
         format: *const ::core::ffi::c_char,

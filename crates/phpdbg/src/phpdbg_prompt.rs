@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::add_next_index_stringl;
@@ -212,7 +213,6 @@ extern "C" {
         string_name: *const ::core::ffi::c_char,
     ) -> zend_result;
     fn zend_vm_call_opcode_handler(ex: *mut zend_execute_data) -> ::core::ffi::c_int;
-    static mut core_globals: _php_core_globals;
     static mut zend_extensions: zend_llist;
 }
 pub type size_t = usize;

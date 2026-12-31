@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_read;
@@ -217,7 +218,6 @@ extern "C" {
     fn curl_easy_duphandle(curl: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn curl_easy_reset(curl: *mut ::core::ffi::c_void);
     fn curl_easy_upkeep(curl: *mut ::core::ffi::c_void) -> CURLcode;
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
 use php_zend_core::zend::zend_error_cb;
@@ -221,7 +222,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn php_stream_xport_get_hash() -> *mut HashTable;
-    static mut core_globals: _php_core_globals;
     fn zend_do_link_class(
         ce: *mut zend_class_entry,
         lc_parent_name: *mut zend_string,

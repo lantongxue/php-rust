@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_module;
 use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -144,7 +145,6 @@ extern "C" {
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
-    static mut core_globals: _php_core_globals;
     fn xmlStrncmp(
         str1: *const xmlChar,
         str2: *const xmlChar,
