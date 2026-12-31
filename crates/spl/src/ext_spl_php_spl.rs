@@ -11,6 +11,8 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_API::add_next_index_object;
 use php_zend_core::zend_API::add_next_index_str;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -169,8 +171,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_autoload:
         php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry>;
 }

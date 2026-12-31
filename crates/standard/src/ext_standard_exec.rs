@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_next_index_stringl;
 use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
 use php_zend_core::zend_API::zend_try_assign_typed_ref_long;
@@ -59,7 +60,6 @@ extern "C" {
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn nice(__inc: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    static mut zend_empty_string: *mut zend_string;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

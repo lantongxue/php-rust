@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_alloc::_ecalloc;
 use crate::ext_session_session::php_session_create_id;
@@ -24,7 +25,6 @@ extern "C" {
         __n: size_t,
         __offset: __off_t,
     ) -> ssize_t;
-    static mut zend_empty_string: *mut zend_string;
     fn utime(
         __file: *const ::core::ffi::c_char,
         __file_times: *const utimbuf,

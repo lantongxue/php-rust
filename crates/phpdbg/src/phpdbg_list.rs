@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::zend_get_executed_lineno;
 use php_zend_core::zend_execute_API::zend_get_executed_scope;
 use php_zend_core::zend_execute_API::zend_is_executing;
@@ -45,7 +46,6 @@ extern "C" {
     fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

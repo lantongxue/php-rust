@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_next_index_bool;
 use php_zend_core::zend_API::add_next_index_double;
 use php_zend_core::zend_API::add_next_index_long;
@@ -109,9 +111,7 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
-    static mut executor_globals: zend_executor_globals;
     fn ZSTD_compress(
         dst: *mut ::core::ffi::c_void,
         dstCapacity: size_t,

@@ -11,6 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_interfaces::zend_ce_countable;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::object_properties_load;
 use php_zend_core::zend_API::zend_class_implements;
@@ -50,10 +53,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_ce_iterator: *mut zend_class_entry;
-    static mut zend_ce_countable: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

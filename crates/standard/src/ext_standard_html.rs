@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
 use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
@@ -32,7 +33,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
 }

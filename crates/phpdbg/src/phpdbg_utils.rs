@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_execute_API::zend_fetch_class_by_name;
 use php_zend_core::zend_execute_API::zend_get_executed_filename;
@@ -42,7 +43,6 @@ extern "C" {
         __fmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

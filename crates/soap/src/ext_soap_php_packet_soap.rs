@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_helpers::decl2::{xmlFreeDoc, xmlGetIntSubset};
@@ -35,8 +37,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    static mut zend_empty_string: *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

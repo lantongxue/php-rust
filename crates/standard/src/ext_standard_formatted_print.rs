@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::zend_argument_count_error;
 use php_zend_core::zend::zend_value_error;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
@@ -51,7 +52,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut executor_globals: zend_executor_globals;
     fn localeconv() -> *mut lconv;
 }
 pub type __uint8_t = u8;

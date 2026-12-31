@@ -1,3 +1,8 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_API::add_index_double;
 use php_zend_core::zend_API::array_set_zval_key;
 use php_zend_core::zend_language_scanner::highlight_file;
@@ -736,14 +741,9 @@ extern "C" {
         __nelem: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    static mut module_registry: HashTable;
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     static mut core_globals: _php_core_globals;

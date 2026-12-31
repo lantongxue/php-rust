@@ -1,4 +1,5 @@
 
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend::zend_throw_error;
@@ -15,7 +16,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut ps_globals: zend_ps_globals;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;

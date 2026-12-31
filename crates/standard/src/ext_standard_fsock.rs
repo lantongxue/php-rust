@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_API::zend_try_assign_typed_ref_empty_string;
@@ -37,7 +38,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

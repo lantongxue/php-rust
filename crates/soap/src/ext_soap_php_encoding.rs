@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_API::array_set_zval_key;
@@ -78,8 +80,6 @@ extern "C" {
         instance_ce: *const zend_class_entry,
         ce: *const zend_class_entry,
     ) -> bool;
-    static mut executor_globals: zend_executor_globals;
-    static mut zend_empty_string: *mut zend_string;
     fn xmlCheckUTF8(utf: *const ::core::ffi::c_uchar) -> ::core::ffi::c_int;
     fn xmlBufferCreate() -> xmlBufferPtr;
     fn xmlBufferCreateStatic(

@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_index_long;
 use php_zend_core::zend_API::add_index_string;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -68,7 +69,6 @@ extern "C" {
         skip: skip_stream_t,
         features: *mut AvifInfoFeatures,
     ) -> AvifInfoStatus;
-    static mut executor_globals: zend_executor_globals;
     static mut basic_functions_module: zend_module_entry;
     fn uncompress(
         dest: *mut ::core::ffi::c_uchar,

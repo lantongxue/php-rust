@@ -1,6 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::add_next_index_str;
 use php_zend_core::zend_API::add_next_index_stringl;
@@ -33,10 +37,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn sodium_version_string() -> *const ::core::ffi::c_char;
     fn sodium_library_version_major() -> ::core::ffi::c_int;
     fn sodium_library_version_minor() -> ::core::ffi::c_int;
@@ -536,7 +537,6 @@ extern "C" {
         passwd: *const ::core::ffi::c_char,
         passwdlen: ::core::ffi::c_ulonglong,
     ) -> ::core::ffi::c_int;
-    static mut zend_ce_exception: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

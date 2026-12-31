@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_argument_error;
@@ -74,7 +75,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
     fn bind(
         __fd: ::core::ffi::c_int,

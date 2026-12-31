@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend::zend_strpprintf;
@@ -79,7 +80,6 @@ extern "C" {
         ns: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
     fn load_schema(ctx: *mut sdlCtx, schema: xmlNodePtr) -> ::core::ffi::c_int;
-    static mut executor_globals: zend_executor_globals;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
     static mut xmlFree: xmlFreeFunc;

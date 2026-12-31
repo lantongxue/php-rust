@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
 use php_zend_core::zend_API::zend_wrong_parameters_count_error;
@@ -54,7 +55,6 @@ extern "C" {
         __owner: __uid_t,
         __group: __gid_t,
     ) -> ::core::ffi::c_int;
-    static mut zend_known_strings: *mut *mut zend_string;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,

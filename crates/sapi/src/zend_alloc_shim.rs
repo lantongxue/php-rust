@@ -1365,7 +1365,7 @@ pub unsafe extern "C" fn sapi_read_post_block(
 
 /// `sapi_register_post_entry` (main/SAPI.c:970): add one entry to
 /// SG(known_post_content_types), keyed by its content type.
-pub unsafe extern "C" fn sapi_register_post_entry(
+pub unsafe fn sapi_register_post_entry(
     post_entry: *const crate::main_content_types::sapi_post_entry,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;

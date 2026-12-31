@@ -5,6 +5,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_opcode::destroy_op_array;
 use php_zend_core::zend_exceptions::zend_clear_exception;
 use php_zend_core::zend_exceptions::zend_exception_error;
@@ -144,7 +149,6 @@ extern "C" {
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_user_exception_handler();
-    static mut module_registry: HashTable;
     fn zend_register_module_ex(
         module: *mut zend_module_entry,
         module_type: ::core::ffi::c_int,
@@ -160,10 +164,6 @@ extern "C" {
         named_params: *mut HashTable,
     );
     fn zend_rebuild_symbol_table() -> *mut zend_array;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn execute_ex(execute_data: *mut zend_execute_data);

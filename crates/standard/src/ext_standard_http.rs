@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend::zend_throw_error;
@@ -76,7 +77,6 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
     static mut basic_globals: php_basic_globals;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     static mut zend_ce_request_parse_body_exception: *mut zend_class_entry;

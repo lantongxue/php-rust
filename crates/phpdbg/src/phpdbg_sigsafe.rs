@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_helpers::sys::{siglongjmp, write};
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
@@ -23,7 +24,6 @@ extern "C" {
         data: *mut ::core::ffi::c_void,
         data_size: size_t,
     ) -> *mut zend_mm_heap;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_property_zval_ex;
 use php_zend_core::zend_API::object_init;
 use php_zend_core::zend_API::object_properties_init;
@@ -55,7 +56,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut executor_globals: zend_executor_globals;
     fn snmp_add_null_var(
         pdu: *mut netsnmp_pdu,
         name: *const oid,

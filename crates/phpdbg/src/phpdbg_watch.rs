@@ -5,6 +5,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_execute_API::zend_get_executed_scope;
 use php_zend_core::zend::zend_print_flat_zval_r;
 use php_zend_core::zend::zend_strpprintf;
@@ -60,8 +62,6 @@ extern "C" {
     ) -> phpdbg_btree_position;
     static mut zend_write: zend_write_func_t;
     fn syscall(__sysno: ::core::ffi::c_long, ...) -> ::core::ffi::c_long;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     fn pthread_create(
         __newthread: *mut pthread_t,
         __attr: *const pthread_attr_t,

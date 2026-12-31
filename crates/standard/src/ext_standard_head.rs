@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_execute_API::get_active_function_name;
 use php_zend_core::zend::zend_argument_count_error;
@@ -48,7 +49,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
     fn difftime(__time1: time_t, __time0: time_t) -> ::core::ffi::c_double;
     static mut sapi_globals: sapi_globals_struct;
 }

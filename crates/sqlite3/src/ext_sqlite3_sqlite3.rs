@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;
@@ -82,9 +85,7 @@ use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     fn sqlite3_libversion_number() -> ::core::ffi::c_int;
     fn sqlite3_close(_: *mut sqlite3) -> ::core::ffi::c_int;
@@ -275,7 +276,6 @@ extern "C" {
     fn sqlite3_backup_step(p: *mut sqlite3_backup, nPage: ::core::ffi::c_int)
         -> ::core::ffi::c_int;
     fn sqlite3_backup_finish(p: *mut sqlite3_backup) -> ::core::ffi::c_int;
-    static mut zend_ce_exception: *mut zend_class_entry;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

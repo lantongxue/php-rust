@@ -1,6 +1,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_API::module_registry;
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_API::add_index_str;
@@ -180,18 +186,13 @@ extern "C" {
     ) -> xmlAttrPtr;
     static std_object_handlers: zend_object_handlers;
     static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
-    static mut module_registry: HashTable;
     fn _safe_femalloc(
         nmemb: size_t,
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
@@ -257,7 +258,6 @@ extern "C" {
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
 }
 pub type size_t = usize;

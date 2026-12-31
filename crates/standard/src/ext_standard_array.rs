@@ -1,3 +1,7 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_interfaces::zend_ce_countable;
 use php_zend_core::zend_API::add_next_index_null;
 use php_zend_core::zend_API::array_set_zval_key;
 use php_zend_core::zend_execute_API::get_active_function_arg_name;
@@ -155,9 +159,7 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
     static mut basic_globals: php_basic_globals;
     fn imaxabs(__n: intmax_t) -> intmax_t;
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut zend_known_strings: *mut *mut zend_string;
     fn zend_sort(
         base: *mut ::core::ffi::c_void,
         nmemb: size_t,
@@ -166,8 +168,6 @@ extern "C" {
         swp: swap_func_t,
     );
     static zend_empty_array: HashTable;
-    static mut executor_globals: zend_executor_globals;
-    static mut zend_ce_countable: *mut zend_class_entry;
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
     fn php_random_default_algo() -> *const php_random_algo;
     fn php_random_default_status() -> *mut ::core::ffi::c_void;

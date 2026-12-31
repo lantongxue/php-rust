@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_execute_API::zend_eval_stringl;
 use php_zend_core::zend::zend_execute_scripts;
@@ -40,8 +42,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     fn rl_completion_matches(
         _: *const ::core::ffi::c_char,
