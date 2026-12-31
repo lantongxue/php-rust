@@ -561,8 +561,7 @@ unsafe fn realpath_cache_key(
     }
     return h;
 }
-#[no_mangle]
-pub unsafe extern "C" fn realpath_cache_clean() {
+pub unsafe fn realpath_cache_clean() {
     realpath_cache_clean_helper(
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as usize)
             .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as usize)

@@ -1823,8 +1823,7 @@ pub unsafe fn zend_print_zval_r_to_str(
     smart_str_0(&raw mut buf);
     return buf.s;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_print_zval_r(mut expr: *mut zval, mut indent: ::core::ffi::c_int) {
+pub unsafe fn zend_print_zval_r(mut expr: *mut zval, mut indent: ::core::ffi::c_int) {
     let mut str: *mut zend_string = zend_print_zval_r_to_str(expr, indent);
     zend_write.expect("non-null function pointer")(
         &raw mut (*str).val as *mut ::core::ffi::c_char,

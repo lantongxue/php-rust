@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_execute::zend_vm_stack_destroy;
 use crate::zend_exceptions::zend_clear_exception;
 use crate::zend_exceptions::zend_create_graceful_exit;
 use crate::zend_exceptions::zend_exception_error;
@@ -45,7 +46,6 @@ extern "C" {
     fn zend_get_page_size() -> size_t;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
-    fn zend_vm_stack_destroy();
     fn make_fcontext(
         sp: *mut ::core::ffi::c_void,
         size: size_t,

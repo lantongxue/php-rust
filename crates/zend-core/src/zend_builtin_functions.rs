@@ -7,9 +7,9 @@ extern "C" {
     fn add_assoc_long_ex(arg: *mut zval, key: *const ::core::ffi::c_char, key_len: size_t, n: zend_long);
     fn zend_wrong_parameter_error(error_code: ::core::ffi::c_int, num: uint32_t, name: *mut ::core::ffi::c_char, expected_type: zend_expected_type, arg: *mut zval);
     fn zend_wrong_parameter_type_error(num: uint32_t, expected_type: zend_expected_type, arg: *mut zval);
-    fn zend_wrong_parameters_none_error();
     fn zend_class_redeclaration_error_ex(type_0: ::core::ffi::c_int, new_name: *mut zend_string, old_ce: *mut zend_class_entry);
 }
+use crate::zend_API::zend_wrong_parameters_none_error;
 use crate::zend_exceptions::zend_trace_to_string;
 use crate::zend_operators::zend_binary_strcasecmp;
 use crate::zend_operators::zend_binary_strcmp;

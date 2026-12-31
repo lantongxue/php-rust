@@ -1342,8 +1342,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
     }
     return instance;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_lazy_object_realize(mut obj: *mut zend_object) {
+pub unsafe fn zend_lazy_object_realize(mut obj: *mut zend_object) {
     (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
         & !(IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY)) as uint32_t;
     zend_lazy_object_del_info(obj);
