@@ -2,9 +2,10 @@
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
 
+use php_zend_core::zend::zend_error;
 use php_zend_core::zend_strtod::zend_gcvt;
 use crate::main_snprintf::ap_php_conv_10;
-use php_zend_helpers::core_api::{zend_error, zend_error_noreturn};
+use php_zend_helpers::core_api::{zend_error_noreturn};
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{memset, strchr, strlen};
 use crate::main_snprintf::php_conv_fp;

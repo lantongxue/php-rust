@@ -23,12 +23,6 @@ extern "C" {
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    fn object_properties_load(object: *mut zend_object, properties: *mut HashTable);
-    fn zend_parse_arg_long_weak(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
@@ -444,6 +438,21 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const _IS_BOOL: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
 pub const _IS_NUMBER: ::core::ffi::c_int = 19;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::object_properties_load;
+use php_zend_core::zend_API::zend_argument_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_arg_long_weak;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend::zend_type_error;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
+use php_zend_core::zend_API::zend_zval_type_name;
+use php_zend_core::zend_API::zend_zval_value_name;
 use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::is_numeric_str_function;
@@ -459,9 +468,9 @@ use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_objects::zend_objects_clone_members;
 use php_zend_core::zend_hash::zend_proptable_to_symtable;
 use php_zend_core::zend_variables::zval_add_ref;
-use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
+
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{_zend_new_array, object_properties_init, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_update, zend_parse_parameters, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_type_error, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_update, zval_ptr_dtor};
 
 use php_zend_helpers::sys::{abs, memcpy, memset, strlen};
 

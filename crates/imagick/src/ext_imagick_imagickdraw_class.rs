@@ -1,7 +1,13 @@
+use php_zend_core::zend_API::add_next_index_double;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_spprintf;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::core_api2::{expand_filepath};
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_double, object_init_ex, zend_error, zend_hash_str_find, zend_parse_parameters, zend_spprintf, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{_zend_new_array, zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree};
 use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use php_zend_helpers::sys::{MagickRelinquishMemory};

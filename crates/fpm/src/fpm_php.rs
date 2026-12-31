@@ -5,8 +5,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::zend_collect_module_handlers;
+use php_zend_core::zend_API::zend_disable_functions;
+use php_zend_core::zend_compile::zend_is_auto_global;
 use php_zend_core::zend_string::zend_interned_strings_switch_storage;
-use php_zend_helpers::core_api3::{zend_collect_module_handlers, zend_disable_functions, zend_is_auto_global};
+
 use php_zend_helpers::core_api2::{zlog_ex};
 use php_c2rust_main::main_main::php_module_shutdown;
 use php_zend_helpers::core_api::{zend_hash_find};

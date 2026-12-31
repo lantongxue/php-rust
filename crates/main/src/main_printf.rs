@@ -26,6 +26,7 @@
 //! the real implementations take over. `php_printf` /
 //! `php_printf_unchecked` stay: main_main.rs only declares them extern.
 
+use php_zend_core::zend::zend_vspprintf;
 use ::core::ffi::{c_char, c_void};
 use php_zend_helpers::alloc::{_efree};
 use crate::zend_API::VaListImpl;
@@ -36,12 +37,6 @@ pub type zend_write_func_t =
     php_zend_layout::OptRustFn2<*const c_char, size_t, size_t>;
 
 extern "C" {
-    fn zend_vspprintf(
-        pbuf: *mut *mut c_char,
-        max_len: size_t,
-        format: *const c_char,
-        ap: ::core::ffi::VaList,
-    ) -> size_t;
     static mut zend_write: zend_write_func_t;
 }
 

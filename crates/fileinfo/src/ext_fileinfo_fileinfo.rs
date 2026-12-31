@@ -1,15 +1,24 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_parse_method_parameters;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend_API::zend_replace_error_handling;
+use php_zend_core::zend_API::zend_restore_error_handling;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_zval_value_name;
 use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_fetch_resource2_ex;
 use php_zend_core::zend_list::zend_fetch_resource_ex;
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, php_file_le_pstream, php_file_le_stream, zend_register_internal_class_with_flags};
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, php_file_le_pstream, php_file_le_stream};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{ap_php_snprintf, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_parse_parameters, zend_throw_error, zend_zval_value_name};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_argument_type_error};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{memcpy, memset, strlen};
@@ -46,18 +55,6 @@ extern "C" {
         _: size_t,
     ) -> *const ::core::ffi::c_char;
     static std_object_handlers: zend_object_handlers;
-    fn zend_replace_error_handling(
-        error_handling: zend_error_handling_t,
-        exception_class: *mut zend_class_entry,
-        current: *mut zend_error_handling,
-    );
-    fn zend_restore_error_handling(saved: *mut zend_error_handling);
-    fn zend_parse_method_parameters(
-        num_args: uint32_t,
-        this_ptr: *mut zval,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;

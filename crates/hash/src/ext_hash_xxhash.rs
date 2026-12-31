@@ -1,5 +1,6 @@
+use php_zend_core::zend::zend_throw_error;
 use ::core::arch::asm;
-use php_zend_helpers::core_api::{php_error_docref, zend_throw_error};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{memcpy, memset};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{

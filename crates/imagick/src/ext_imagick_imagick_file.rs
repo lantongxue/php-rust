@@ -1,3 +1,5 @@
+use php_zend_core::zend_API::zend_replace_error_handling;
+use php_zend_core::zend_API::zend_restore_error_handling;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, expand_filepath};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
@@ -21,12 +23,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _MagickWand = php_zend_layout::Magickwand;
 extern "C" {
-    fn zend_replace_error_handling(
-        error_handling: zend_error_handling_t,
-        exception_class: *mut zend_class_entry,
-        current: *mut zend_error_handling,
-    );
-    fn zend_restore_error_handling(saved: *mut zend_error_handling);
     static mut executor_globals: zend_executor_globals;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,

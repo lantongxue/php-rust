@@ -1,3 +1,4 @@
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateStringUnempty;
 use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
@@ -7,7 +8,7 @@ use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_constants::zend_register_string_constant;
 use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_helpers::decl6::{u_cleanup_74, uloc_canonicalize_74, uloc_getDefault_74};
-use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
+
 use crate::ext_intl_collator_methods::zif_collator_compare;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row};
 use php_zend_helpers::alloc::{_estrdup};

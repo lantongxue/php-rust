@@ -1,3 +1,9 @@
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_class_implements;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_register_internal_class;
+use php_zend_core::zend_API::zend_register_internal_class_ex;
+use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_operators::zend_str_tolower;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateLong;
@@ -9,9 +15,9 @@ use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_objects::zend_objects_clone_members;
 use php_zend_core::zend_smart_str::_smart_string_alloc;
 use php_zend_core::zend_smart_str::_smart_string_alloc_persistent;
-use php_zend_helpers::core_api2::{zend_register_internal_class, zend_register_internal_class_ex};
+
 use crate::ext_imagick_imagick_class::zim_Imagick_pingImageFile;
-use php_zend_helpers::core_api::{object_properties_init, php_info_print_table_header, php_info_print_table_row, zend_class_implements, zend_error, zend_spprintf};
+use php_zend_helpers::core_api::{php_info_print_table_header, php_info_print_table_row};
 use php_zend_helpers::alloc::{_efree};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;

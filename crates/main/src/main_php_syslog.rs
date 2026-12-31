@@ -9,11 +9,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn zend_vstrpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
-    ) -> *mut zend_string;
     fn closelog();
     fn openlog(
         __ident: *const ::core::ffi::c_char,
@@ -195,6 +190,7 @@ pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend::zend_vstrpprintf;
 use php_zend_helpers::zval_gc_flags;
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{free};

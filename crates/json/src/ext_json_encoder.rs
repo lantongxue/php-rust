@@ -1,11 +1,12 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::zend_read_property_ex;
 use php_zend_core::zend_object_handlers::zend_get_properties_for;
 use php_zend_core::zend_object_handlers::zend_get_recursion_guard;
 use php_zend_core::zend_object_handlers::zend_std_get_properties;
 use php_zend_core::zend_strtod::zend_gcvt;
-use php_zend_helpers::core_api2::{zend_read_property_ex};
+
 use crate::ext_json::php_json_serializable_ce;
 use php_zend_helpers::core_api::{zval_ptr_dtor};
 use php_zend_helpers::sys::{strchr, strlen};

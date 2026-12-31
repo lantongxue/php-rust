@@ -1,9 +1,14 @@
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_execute_API::zend_call_function;
+use php_zend_core::zend_API::zend_is_callable;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::core_api3::{zend_fcall_info_init};
-use php_zend_helpers::core_api2::{zend_call_function, zend_is_callable};
+
 use crate::ext_event_php_event::php_event_bevent_ce;
-use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, php_error_docref, zend_parse_parameters, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zval_ptr_dtor};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_event_php_event::php_event_buffer_ce;
 use crate::ext_event_php_event::php_event_http_conn_ce;

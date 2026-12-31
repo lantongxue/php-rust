@@ -1,3 +1,15 @@
+use php_zend_core::zend_API::add_property_str_ex;
+use php_zend_core::zend_execute_API::get_active_function_or_method_name;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::zend_declare_typed_property;
+use php_zend_core::zend_API::zend_get_callable_name;
+use php_zend_core::zend_API::zend_get_callable_zval_from_fcc;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_type_error;
+use php_zend_core::zend::zend_vspprintf;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_constants::zend_register_string_constant;
 use php_zend_core::zend_alloc::_efree_1024;
@@ -44,9 +56,9 @@ use php_zend_core::zend_llist::zend_llist_get_first_ex;
 use php_zend_core::zend_llist::zend_llist_get_last_ex;
 use php_zend_core::zend_llist::zend_llist_get_next_ex;
 use php_zend_core::zend_llist::zend_llist_init;
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, get_active_function_or_method_name, php_file_le_pstream, php_file_le_stream, zend_register_internal_class_with_flags};
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, php_file_le_pstream, php_file_le_stream};
 use php_c2rust_main::main_streams::php_stream_context_alloc;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_null_ex, add_assoc_string_ex, object_init_ex, php_error_docref, php_info_print_table_row, zend_hash_destroy, zend_type_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_null_ex, add_assoc_string_ex, php_error_docref, php_info_print_table_row, zend_hash_destroy, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -75,31 +87,6 @@ pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 extern "C" {
     fn php_libxml_sniff_charset_from_stream(s: *const php_stream) -> *mut zend_string;
     static std_object_handlers: zend_object_handlers;
-    fn zend_vspprintf(
-        pbuf: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
-    ) -> size_t;
-    fn zend_get_callable_name(callable: *mut zval) -> *mut zend_string;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn add_property_str_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *mut zend_string,
-    );
-    fn zend_get_callable_zval_from_fcc(
-        fcc: *const zend_fcall_info_cache,
-        callable: *mut zval,
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
