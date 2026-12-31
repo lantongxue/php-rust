@@ -272,7 +272,7 @@ unsafe fn scanf_format_slice<'a>(format: *mut ::core::ffi::c_char) -> &'a [u8] {
         ::core::slice::from_raw_parts(format as *const u8, len)
     }
 }
-unsafe extern "C" fn BuildCharSet(
+unsafe fn BuildCharSet(
     mut cset: *mut CharSet,
     mut format: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {

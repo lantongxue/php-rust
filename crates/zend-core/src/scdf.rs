@@ -253,7 +253,7 @@ pub const ZEND_BB_REACHABLE: ::core::ffi::c_uint =
 pub const ZEND_FUNC_FREE_LOOP_VAR: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 #[inline]
-pub(crate) extern "C" fn zend_optimizer_is_loop_var_free(opline: &zend_op) -> bool {
+pub(crate) fn zend_optimizer_is_loop_var_free(opline: &zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_FE_FREE
         && (*opline).extended_value != ZEND_FREE_ON_RETURN as uint32_t
         || (*opline).opcode as ::core::ffi::c_int == ZEND_FREE

@@ -496,7 +496,7 @@ pub const CONST_RECURSIVE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_get_special_const(
+unsafe fn zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {

@@ -520,7 +520,7 @@ pub unsafe fn xdebug_trace_open_file(
     free(filename_to_use as *mut ::core::ffi::c_void);
     return file;
 }
-unsafe extern "C" fn xdebug_start_trace(
+unsafe fn xdebug_start_trace(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
@@ -558,7 +558,7 @@ unsafe extern "C" fn xdebug_start_trace(
             )(xdebug_globals.globals.tracing.trace_context),
     );
 }
-unsafe extern "C" fn xdebug_stop_trace() {
+unsafe fn xdebug_stop_trace() {
     if xdebug_globals.globals.tracing.trace_context.is_null() {
         return;
     }

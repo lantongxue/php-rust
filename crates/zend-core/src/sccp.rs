@@ -685,7 +685,7 @@ pub(crate) unsafe fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op:
 }
 use crate::dfa_pass::zend_ssa_next_use as zend_ssa_next_use;
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_ssa_next_use_phi(
+pub(crate) unsafe fn zend_ssa_next_use_phi(
     mut ssa: *const zend_ssa,
     mut var: ::core::ffi::c_int,
     mut p: *const zend_ssa_phi,
@@ -1852,7 +1852,7 @@ unsafe fn ct_eval_array_key_exists(
     (*result).u1.type_info = (if crate::zend_type_core::ptr_is_present(value.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
     return SUCCESS;
 }
-unsafe extern "C" fn can_ct_eval_func_call(
+unsafe fn can_ct_eval_func_call(
     mut func: *mut zend_function,
     mut name: *mut zend_string,
     mut num_args: uint32_t,

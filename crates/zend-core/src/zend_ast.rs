@@ -864,7 +864,7 @@ pub const ZEND_AST_SPECIAL_SHIFT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const ZEND_AST_IS_LIST_SHIFT: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const ZEND_AST_NUM_CHILDREN_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_ast_create_ex_2(
+pub(crate) unsafe fn zend_ast_create_ex_2(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
     mut child1: *mut zend_ast,
@@ -892,7 +892,7 @@ use php_zend_helpers::zend_ast_get_zval;
 use php_zend_helpers::zend_ast_get_str;
 
 #[inline(always)]
-extern "C" fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
+fn zend_ast_get_op_array(mut ast: *mut zend_ast) -> *mut zend_ast_op_array {
     return ast as *mut zend_ast_op_array;
 }
 use php_zend_helpers::zend_ast_get_constant_name;
@@ -912,7 +912,7 @@ pub(crate) unsafe fn zend_ast_get_lineno(mut ast: *mut zend_ast) -> uint32_t {
     };
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_ast_create_binary_op(
+pub(crate) unsafe fn zend_ast_create_binary_op(
     mut opcode: uint32_t,
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
@@ -1469,7 +1469,7 @@ pub unsafe fn zend_ast_create_concat_op(
     return zend_ast_create_binary_op(ZEND_CONCAT as uint32_t, op0, op1);
 }
 #[inline]
-extern "C" fn is_power_of_two(mut n: uint32_t) -> bool {
+fn is_power_of_two(mut n: uint32_t) -> bool {
     return crate::zend_type_core::value_is_nonzero(n) && n == n & (!n).wrapping_add(1 as uint32_t);
 }
 pub unsafe fn zend_ast_list_add(
@@ -7100,7 +7100,7 @@ use php_zend_helpers::zend_print_long_to_buf;
 use php_zend_helpers::zend_arena_alloc;
 
 #[inline(always)]
-unsafe extern "C" fn zend_cast_zval_to_object(
+unsafe fn zend_cast_zval_to_object(
     mut result: *mut zval,
     mut expr: *mut zval,
     mut op1_type: uint8_t,
@@ -7152,7 +7152,7 @@ unsafe extern "C" fn zend_cast_zval_to_object(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn zend_cast_zval_to_array(
+unsafe fn zend_cast_zval_to_array(
     mut result: *mut zval,
     mut expr: *mut zval,
     mut op1_type: uint8_t,

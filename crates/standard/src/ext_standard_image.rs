@@ -722,7 +722,7 @@ static mut php_image_handlers: zend_array = _zend_array {
 };
 static mut php_image_handler_next_id: ::core::ffi::c_int =
     IMAGE_FILETYPE_FIXED_COUNT as ::core::ffi::c_int;
-unsafe extern "C" fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+unsafe fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     // Dimension decode lives in the forbid image_core; this adapter
     // owns stream seek/read and php_gfxinfo allocation.
     let mut dim: [::core::ffi::c_uchar; 5] = [0; 5];
@@ -747,7 +747,7 @@ unsafe extern "C" fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfx
     (*result).channels = info.channels;
     return result;
 }
-unsafe extern "C" fn php_handle_psd(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+unsafe fn php_handle_psd(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     let mut dim: [::core::ffi::c_uchar; 8] = [0; 8];
     if _php_stream_seek(stream, 11 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -768,7 +768,7 @@ unsafe extern "C" fn php_handle_psd(mut stream: *mut php_stream) -> *mut php_gfx
     (*result).height = info.height;
     return result;
 }
-unsafe extern "C" fn php_handle_bmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+unsafe fn php_handle_bmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     let mut dim: [::core::ffi::c_uchar; 16] = [0; 16];
     if _php_stream_seek(stream, 11 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -803,7 +803,7 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zend_string_release_ex;
 
-unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+unsafe fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut bits: ::core::ffi::c_long = 0;
     let mut a: [::core::ffi::c_uchar; 64] = [0; 64];
@@ -930,7 +930,7 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
     _efree(b as *mut ::core::ffi::c_void);
     return result;
 }
-unsafe extern "C" fn php_handle_swf(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+unsafe fn php_handle_swf(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     let mut a: [::core::ffi::c_uchar; 32] = [0; 32];
     if _php_stream_seek(stream, 5 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -953,7 +953,7 @@ unsafe extern "C" fn php_handle_swf(mut stream: *mut php_stream) -> *mut php_gfx
     (*result).channels = 0 as ::core::ffi::c_uint;
     return result;
 }
-unsafe extern "C" fn php_handle_png(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+unsafe fn php_handle_png(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     let mut dim: [::core::ffi::c_uchar; 9] = [0; 9];
     if _php_stream_seek(stream, 8 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();

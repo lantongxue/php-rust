@@ -605,7 +605,7 @@ unsafe fn zval_copy_ctor(mut zvalue: *mut zval) {
 }
 use php_zend_helpers::instanceof_function;
 
-pub(crate) unsafe extern "C" fn __xdebug_grow_vector_if_needed(mut v: *mut xdebug_vector) {
+pub(crate) unsafe fn __xdebug_grow_vector_if_needed(mut v: *mut xdebug_vector) {
     if (*v).count.wrapping_add(1 as size_t) > (*v).capacity {
         if php_zend_type_core::value_is_zero((*v).capacity) {
             (*v).capacity = 32 as size_t;
@@ -619,7 +619,7 @@ pub(crate) unsafe extern "C" fn __xdebug_grow_vector_if_needed(mut v: *mut xdebu
     }
 }
 #[inline]
-unsafe extern "C" fn xdebug_vector_push(
+unsafe fn xdebug_vector_push(
     mut v: *mut xdebug_vector,
 ) -> *mut ::core::ffi::c_void {
     let mut tmp_top: *mut ::core::ffi::c_void = NULL_0;
@@ -633,7 +633,7 @@ unsafe extern "C" fn xdebug_vector_push(
     return tmp_top;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn xdebug_vector_pop(mut v: *mut xdebug_vector) {
+pub(crate) unsafe fn xdebug_vector_pop(mut v: *mut xdebug_vector) {
     (*v)
         .dtor
         .expect(
@@ -648,7 +648,7 @@ pub(crate) unsafe extern "C" fn xdebug_vector_pop(mut v: *mut xdebug_vector) {
     (*v).count = (*v).count.wrapping_sub(1);
 }
 #[inline]
-unsafe extern "C" fn xdebug_vector_element_get(
+unsafe fn xdebug_vector_element_get(
     mut v: *mut xdebug_vector,
     mut index: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -677,7 +677,7 @@ unsafe fn xdebug_vector_alloc(
     return tmp;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn xdebug_vector_destroy(mut v: *mut xdebug_vector) {
+pub(crate) unsafe fn xdebug_vector_destroy(mut v: *mut xdebug_vector) {
     while php_zend_type_core::value_is_nonzero((*v).count) {
         xdebug_vector_pop(v);
     }
@@ -2160,7 +2160,7 @@ unsafe fn xdebug_closure_serialize_deny_wrapper(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn xdebug_fiber_entry_ctor(
+unsafe fn xdebug_fiber_entry_ctor(
     mut stack: *mut xdebug_vector,
 ) -> *mut xdebug_fiber_entry {
     let mut tmp: *mut xdebug_fiber_entry = malloc(
@@ -2173,7 +2173,7 @@ unsafe fn xdebug_fiber_entry_dtor(mut entry: *mut xdebug_fiber_entry) {
     xdebug_vector_destroy((*entry).stack);
     free(entry as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn create_key_for_fiber(
+unsafe fn create_key_for_fiber(
     mut fiber: *mut zend_fiber_context,
 ) -> *mut zend_string {
     return zend_strpprintf(

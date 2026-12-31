@@ -411,7 +411,7 @@ pub unsafe fn xdebug_trace_textual_get_filename(
     return (*(*context).trace_file).name;
 }
 use crate::ext_xdebug_tracing_trace_computerized::add_single_value as add_single_value;
-unsafe extern "C" fn add_arguments(
+unsafe fn add_arguments(
     mut line_entry: *mut xdebug_str,
     mut fse: *mut function_stack_entry,
 ) {

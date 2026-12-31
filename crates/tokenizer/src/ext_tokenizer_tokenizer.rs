@@ -1667,7 +1667,7 @@ unsafe fn add_token(
     zend_hash_next_index_insert_new(return_value_ht, &raw mut token);
     return true_0 != 0;
 }
-unsafe extern "C" fn tokenize(
+unsafe fn tokenize(
     mut return_value: *mut zval,
     mut source: *mut zend_string,
     mut token_class: *mut zend_class_entry,

@@ -539,7 +539,7 @@ pub const PHP_URL_FRAGMENT: zend_long = 7 as zend_long;
 use php_zend_helpers::smart_str_falloc;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn smart_str_fextend_ex(
+pub(crate) unsafe fn smart_str_fextend_ex(
     mut dest: *mut smart_str,
     mut len: size_t,
     mut persistent: bool,
@@ -561,7 +561,7 @@ pub(crate) unsafe extern "C" fn smart_str_fextend_ex(
     return ret;
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn smart_str_extend_ex(
+pub(crate) unsafe fn smart_str_extend_ex(
     mut dest: *mut smart_str,
     mut len: size_t,
     mut persistent: bool,
@@ -569,7 +569,7 @@ pub(crate) unsafe extern "C" fn smart_str_extend_ex(
     return smart_str_fextend_ex(dest, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn smart_str_extend(
+pub(crate) unsafe fn smart_str_extend(
     mut dest: *mut smart_str,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -627,7 +627,7 @@ pub unsafe fn php_url_free(mut theurl: *mut php_url) {
     }
     _efree(theurl as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
+unsafe fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
     let buf = ::core::slice::from_raw_parts_mut(str as *mut u8, len);
     crate::url_core::replace_controlchars(buf, |c| {
         *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -1093,7 +1093,7 @@ pub unsafe fn zif_parse_url(
     }
     php_url_free(resource);
 }
-unsafe extern "C" fn php_url_encode_impl(
+unsafe fn php_url_encode_impl(
     mut to: *mut ::core::ffi::c_uchar,
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,

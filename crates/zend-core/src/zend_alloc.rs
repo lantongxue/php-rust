@@ -967,7 +967,7 @@ unsafe fn zend_mm_hard_limit_error(
     _exit(137 as ::core::ffi::c_int);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_mm_check_limit(
+unsafe fn zend_mm_check_limit(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
     mut gc: bool,

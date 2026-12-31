@@ -963,7 +963,7 @@ unsafe fn tag_arg(
     }
 }
 #[inline]
-unsafe extern "C" fn passthru(
+unsafe fn passthru(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,

@@ -107,7 +107,7 @@ pub const LOCAL: map_element = 1;
 pub const REMOTE: map_element = 0;
 use crate::ext_xdebug_base_base::__xdebug_grow_vector_if_needed as __xdebug_grow_vector_if_needed;
 #[inline]
-unsafe extern "C" fn xdebug_vector_push(
+unsafe fn xdebug_vector_push(
     mut v: *mut xdebug_vector,
 ) -> *mut ::core::ffi::c_void {
     let mut tmp_top: *mut ::core::ffi::c_void = NULL;

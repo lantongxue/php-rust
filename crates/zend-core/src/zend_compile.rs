@@ -1283,7 +1283,7 @@ pub const ZEND_ENCAPS_VAR_DOLLAR_CURLY_VAR_VAR: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE: ::core::ffi::c_int = 0x800 as ::core::ffi::c_int;
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_check_arg_send_type(
+pub(crate) unsafe fn zend_check_arg_send_type(
     mut zf: *const zend_function,
     mut arg_num: uint32_t,
     mut mask: uint32_t,
@@ -3925,7 +3925,7 @@ unsafe fn add_type_string(
     }
     return result;
 }
-unsafe extern "C" fn resolve_class_name(
+unsafe fn resolve_class_name(
     mut name: *mut zend_string,
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_string {
@@ -15765,7 +15765,7 @@ unsafe fn zend_begin_func_decl(
     }
     return lcname;
 }
-unsafe extern "C" fn zend_compile_func_decl_ex(
+unsafe fn zend_compile_func_decl_ex(
     mut result: *mut znode,
     mut ast: *mut zend_ast,
     mut level: func_decl_level,

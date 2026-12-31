@@ -1458,7 +1458,7 @@ pub const XSL_SECPREF_WRITE_NETWORK: ::core::ffi::c_int = 32 as ::core::ffi::c_i
 pub const XSL_SECPREF_DEFAULT: ::core::ffi::c_int = XSL_SECPREF_WRITE_NETWORK
     | XSL_SECPREF_CREATE_DIRECTORY | XSL_SECPREF_WRITE_FILE;
 #[inline]
-pub(crate) extern "C" fn php_xsl_fetch_object(mut obj: *mut zend_object) -> *mut xsl_object {
+pub(crate) fn php_xsl_fetch_object(mut obj: *mut zend_object) -> *mut xsl_object {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(80 as ::core::ffi::c_ulong as isize)) as *mut xsl_object;
 }

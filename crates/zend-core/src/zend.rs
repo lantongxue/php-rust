@@ -1344,7 +1344,7 @@ pub unsafe extern "C" fn zend_strpprintf_unchecked(
     let mut arg = VaListImpl::from_va_list(args.clone());
     zend_vstrpprintf(max_len, format, arg.as_va_list())
 }
-unsafe extern "C" fn print_hash(
+unsafe fn print_hash(
     mut buf: *mut smart_str,
     mut ht: *mut HashTable,
     mut indent: ::core::ffi::c_int,
@@ -1483,7 +1483,7 @@ unsafe extern "C" fn print_hash(
         crate::zend_print_core::print_hash_close().as_ptr() as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashTable) {
+unsafe fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashTable) {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut num_key: zend_ulong = 0;
@@ -1672,7 +1672,7 @@ pub unsafe fn zend_print_flat_zval_r(mut expr: *mut zval) {
     );
     smart_str_free(&raw mut buf);
 }
-unsafe extern "C" fn zend_print_zval_r_to_buf(
+unsafe fn zend_print_zval_r_to_buf(
     mut buf: *mut smart_str,
     mut expr: *mut zval,
     mut indent: ::core::ffi::c_int,
@@ -2754,7 +2754,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
         executor_globals.exit_status = 255 as ::core::ffi::c_int;
     }
 }
-unsafe extern "C" fn zend_error_va_list(
+unsafe fn zend_error_va_list(
     mut orig_type: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     mut error_lineno: uint32_t,
@@ -4167,7 +4167,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // zend_string_equals_ci, from the zend_string.h macro: length equality
 // plus a case-insensitive byte comparison.
 #[inline(always)]
-unsafe extern "C" fn zend_string_equals_ci(
+unsafe fn zend_string_equals_ci(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {

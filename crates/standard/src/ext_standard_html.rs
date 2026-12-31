@@ -503,7 +503,7 @@ unsafe fn get_default_charset() -> *mut ::core::ffi::c_char {
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
 #[inline]
-unsafe extern "C" fn get_next_char(
+unsafe fn get_next_char(
     mut charset: entity_charset,
     mut str: *const ::core::ffi::c_uchar,
     mut str_len: size_t,

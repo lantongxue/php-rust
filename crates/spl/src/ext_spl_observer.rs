@@ -633,7 +633,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_hash_get_current_data_ptr_ex(
+pub(crate) unsafe fn zend_hash_get_current_data_ptr_ex(
     mut ht: *const HashTable,
     mut pos: *const HashPosition,
 ) -> *mut ::core::ffi::c_void {
@@ -818,7 +818,7 @@ pub const SOS_OVERRIDDEN_READ_DIMENSION: ::core::ffi::c_int = 1 as ::core::ffi::
 pub const SOS_OVERRIDDEN_WRITE_DIMENSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const SOS_OVERRIDDEN_UNSET_DIMENSION: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn spl_object_storage_from_obj(
+unsafe fn spl_object_storage_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut spl_SplObjectStorage {
     return (obj as *mut ::core::ffi::c_char).offset(-(88 as ::core::ffi::c_ulong as isize))

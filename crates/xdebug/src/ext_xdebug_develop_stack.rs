@@ -1105,7 +1105,7 @@ unsafe fn xdebug_append_sub_header(
         *formats.offset(21 as ::core::ffi::c_int as isize),
     );
 }
-unsafe extern "C" fn add_single_value(
+unsafe fn add_single_value(
     mut str: *mut xdebug_str,
     mut zv: *mut zval,
     mut html: ::core::ffi::c_int,

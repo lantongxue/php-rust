@@ -461,7 +461,7 @@ fn php_pack_reverse_int32(mut arg: uint32_t) -> uint32_t {
 fn php_pack_reverse_int64(mut arg: uint64_t) -> uint64_t {
     crate::pack_core::reverse_int64(arg)
 }
-unsafe extern "C" fn php_pack_copy_float(
+unsafe fn php_pack_copy_float(
     mut is_little_endian: ::core::ffi::c_int,
     mut dst: *mut ::core::ffi::c_void,
     mut f: ::core::ffi::c_float,
@@ -469,7 +469,7 @@ unsafe extern "C" fn php_pack_copy_float(
     let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 4);
     crate::pack_core::copy_float(php_zend_type_core::value_is_nonzero(is_little_endian), out, f);
 }
-unsafe extern "C" fn php_pack_copy_double(
+unsafe fn php_pack_copy_double(
     mut is_little_endian: ::core::ffi::c_int,
     mut dst: *mut ::core::ffi::c_void,
     mut d: ::core::ffi::c_double,
@@ -477,14 +477,14 @@ unsafe extern "C" fn php_pack_copy_double(
     let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 8);
     crate::pack_core::copy_double(php_zend_type_core::value_is_nonzero(is_little_endian), out, d);
 }
-unsafe extern "C" fn php_pack_parse_float(
+unsafe fn php_pack_parse_float(
     mut is_little_endian: ::core::ffi::c_int,
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_float {
     let inp = ::core::slice::from_raw_parts(src as *const u8, 4);
     crate::pack_core::parse_float(php_zend_type_core::value_is_nonzero(is_little_endian), inp)
 }
-unsafe extern "C" fn php_pack_parse_double(
+unsafe fn php_pack_parse_double(
     mut is_little_endian: ::core::ffi::c_int,
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_double {

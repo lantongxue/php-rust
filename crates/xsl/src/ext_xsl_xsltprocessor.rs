@@ -1046,7 +1046,7 @@ pub const XSL_SECPREF_CREATE_DIRECTORY: ::core::ffi::c_int = 8 as ::core::ffi::c
 pub const XSL_SECPREF_READ_NETWORK: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const XSL_SECPREF_WRITE_NETWORK: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn php_xsl_fetch_object(mut obj: *mut zend_object) -> *mut xsl_object {
+fn php_xsl_fetch_object(mut obj: *mut zend_object) -> *mut xsl_object {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(80 as ::core::ffi::c_ulong as isize)) as *mut xsl_object;
 }

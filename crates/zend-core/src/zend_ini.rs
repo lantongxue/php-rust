@@ -1253,7 +1253,7 @@ pub unsafe fn zend_ini_parse_bool(mut str: *mut zend_string) -> bool {
     };
     return crate::zend_ini_quantity_core::parse_bool(bytes, &isspace);
 }
-unsafe extern "C" fn zend_ini_parse_quantity_internal(
+unsafe fn zend_ini_parse_quantity_internal(
     mut value: *mut zend_string,
     mut signed_result: zend_ini_parse_quantity_signed_result_t,
     mut errstr: *mut *mut zend_string,

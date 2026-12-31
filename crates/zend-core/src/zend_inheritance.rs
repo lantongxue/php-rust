@@ -772,7 +772,7 @@ pub const ZEND_ACC_PPP_MASK: ::core::ffi::c_int =
 pub const ZEND_ACC_PPP_SET_MASK: ::core::ffi::c_int =
     ZEND_ACC_PUBLIC_SET | ZEND_ACC_PROTECTED_SET | ZEND_ACC_PRIVATE_SET;
 #[inline(always)]
-extern "C" fn zend_visibility_to_set_visibility(mut visibility: uint32_t) -> uint32_t {
+fn zend_visibility_to_set_visibility(mut visibility: uint32_t) -> uint32_t {
     match visibility {
         1 => return ZEND_ACC_PUBLIC_SET as uint32_t,
         2 => return ZEND_ACC_PROTECTED_SET as uint32_t,
@@ -894,7 +894,7 @@ use php_zend_helpers::zend_tmp_string_release;
 use php_zend_helpers::zend_string_tolower;
 
 #[inline(always)]
-unsafe extern "C" fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
+unsafe fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
     if zval_get_type(op1) as ::core::ffi::c_int != zval_get_type(op2) as ::core::ffi::c_int {
         return false;
     } else if zval_get_type(op1) as ::core::ffi::c_int <= IS_TRUE {
@@ -1244,7 +1244,7 @@ fn zend_asymmetric_visibility_string(
         return b"omitted\0" as *const u8 as *const ::core::ffi::c_char;
     };
 }
-unsafe extern "C" fn resolve_class_name(
+unsafe fn resolve_class_name(
     mut scope: *const zend_class_entry,
     mut name: *mut zend_string,
 ) -> *mut zend_string {
@@ -6751,7 +6751,7 @@ unsafe fn zend_do_traits_method_binding(
         }
     };
 }
-unsafe extern "C" fn find_first_constant_definition(
+unsafe fn find_first_constant_definition(
     mut ce: *const zend_class_entry,
     mut traits: *mut *mut zend_class_entry,
     mut current_trait: size_t,
@@ -6988,7 +6988,7 @@ unsafe fn zend_do_traits_constant_binding(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn find_first_property_definition(
+unsafe fn find_first_property_definition(
     mut ce: *const zend_class_entry,
     mut traits: *mut *mut zend_class_entry,
     mut current_trait: size_t,
@@ -11773,7 +11773,7 @@ pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 // zend_closures.c lands (then it resolves to the real class entry).
 
 
-unsafe extern "C" fn zend_is_class_subtype_of_type(
+unsafe fn zend_is_class_subtype_of_type(
     mut fe_scope: *mut zend_class_entry,
     mut fe_class_name: *mut zend_string,
     mut proto_scope: *mut zend_class_entry,

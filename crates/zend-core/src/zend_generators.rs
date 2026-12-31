@@ -567,7 +567,7 @@ use php_zend_helpers::zend_vm_calc_used_stack;
 use php_zend_helpers::zend_vm_stack_push_call_frame;
 
 #[inline(always)]
-unsafe extern "C" fn zend_vm_stack_free_extra_args_ex(
+unsafe fn zend_vm_stack_free_extra_args_ex(
     mut call_info: uint32_t,
     mut call: *mut zend_execute_data,
 ) {
@@ -2640,7 +2640,7 @@ static ZEND_GENERATOR_AT_FIRST_YIELD: uint8_t = 0x4 as uint8_t;
 static ZEND_GENERATOR_DO_INIT: uint8_t = 0x8 as uint8_t;
 static ZEND_GENERATOR_IN_FIBER: uint8_t = 0x10 as uint8_t;
 #[inline(always)]
-unsafe extern "C" fn zend_generator_get_current(
+unsafe fn zend_generator_get_current(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
     if crate::zend_type_core::ptr_is_absent((*generator).node.parent.is_null()) {
@@ -2658,7 +2658,7 @@ unsafe extern "C" fn zend_generator_get_current(
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_observer_fcall_end(
+pub(crate) unsafe fn zend_observer_fcall_end(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

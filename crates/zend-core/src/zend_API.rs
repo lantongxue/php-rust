@@ -691,7 +691,7 @@ use php_zend_helpers::zend_gc_try_delref;
 use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zval_set_refcount_p(mut pz: *mut zval, mut rc: uint32_t) -> uint32_t {
+pub(crate) unsafe fn zval_set_refcount_p(mut pz: *mut zval, mut rc: uint32_t) -> uint32_t {
     return zend_gc_set_refcount(&mut (*(*pz).value.counted).gc, rc);
 }
 use php_zend_helpers::zval_addref_p;
@@ -788,7 +788,7 @@ pub const ZEND_ACC_PPP_MASK: ::core::ffi::c_int =
 pub const ZEND_ACC_PPP_SET_MASK: ::core::ffi::c_int =
     ZEND_ACC_PUBLIC_SET | ZEND_ACC_PROTECTED_SET | ZEND_ACC_PRIVATE_SET;
 #[inline(always)]
-extern "C" fn zend_visibility_to_set_visibility(mut visibility: uint32_t) -> uint32_t {
+fn zend_visibility_to_set_visibility(mut visibility: uint32_t) -> uint32_t {
     match visibility {
         1 => return ZEND_ACC_PUBLIC_SET as uint32_t,
         2 => return ZEND_ACC_PROTECTED_SET as uint32_t,
@@ -985,7 +985,7 @@ use php_zend_helpers::zend_hash_find_ptr;
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_index_find_deref(
+unsafe fn zend_hash_index_find_deref(
     mut ht: *const HashTable,
     mut h: zend_ulong,
 ) -> *mut zval {
@@ -6884,7 +6884,7 @@ pub unsafe fn zend_post_deactivate_modules() {
 pub unsafe fn zend_next_free_module() -> ::core::ffi::c_int {
     return zend_hash_num_elements(&module_registry) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn do_register_internal_class(
+unsafe fn do_register_internal_class(
     mut orig_class_entry: *mut zend_class_entry,
     mut ce_flags: uint32_t,
 ) -> *mut zend_class_entry {
@@ -11572,7 +11572,7 @@ pub unsafe fn zend_copy_to_variable(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn zend_assign_to_variable(
+unsafe fn zend_assign_to_variable(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
     mut value_type: uint8_t,
@@ -11646,7 +11646,7 @@ unsafe fn zend_safe_assign_to_variable_noref(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_active_function() -> *mut zend_function {
+unsafe fn zend_active_function() -> *mut zend_function {
     let mut func: *mut zend_function = (*executor_globals.current_execute_data).func;
     if (*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
         return zend_active_function_ex(
@@ -11690,7 +11690,7 @@ pub(crate) unsafe fn zend_do_inheritance(
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe extern "C" fn zend_observer_class_linked_notify(
+pub(crate) unsafe fn zend_observer_class_linked_notify(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) {

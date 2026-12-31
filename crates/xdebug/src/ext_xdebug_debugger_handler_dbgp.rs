@@ -638,7 +638,7 @@ use php_zend_helpers::zend_string_equal_content;
 use php_zend_helpers::zend_string_equals;
 
 #[inline]
-pub(crate) unsafe extern "C" fn xdebug_vector_element_get(
+pub(crate) unsafe fn xdebug_vector_element_get(
     mut v: *mut xdebug_vector,
     mut index: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -856,7 +856,7 @@ static mut xdebug_error_codes: [xdebug_error_entry; 24] = [
         message: ::core::ptr::null::<::core::ffi::c_char>(),
     },
 ];
-unsafe extern "C" fn error_message_from_code(
+unsafe fn error_message_from_code(
     mut code: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     let mut error_entry: *mut xdebug_error_entry = (&raw mut xdebug_error_codes
@@ -1373,7 +1373,7 @@ unsafe fn map_remote_brkinfo_to_local(
     *local_line = (*brk_info).resolved_lineno as size_t;
     *must_free = true_0 != 0;
 }
-unsafe extern "C" fn lookup_cmd(
+unsafe fn lookup_cmd(
     mut cmd: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_dbgp_cmd {
     let mut ptr: *mut xdebug_dbgp_cmd = &raw mut dbgp_commands as *mut xdebug_dbgp_cmd;
@@ -1385,7 +1385,7 @@ unsafe extern "C" fn lookup_cmd(
     }
     return ::core::ptr::null_mut::<xdebug_dbgp_cmd>();
 }
-unsafe extern "C" fn make_message(
+unsafe fn make_message(
     mut context: *mut xdebug_con,
     mut message: *mut xdebug_xml_node,
 ) -> *mut xdebug_str {

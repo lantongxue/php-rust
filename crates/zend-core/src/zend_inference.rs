@@ -619,7 +619,7 @@ pub const ZEND_OPTIMIZER_NARROW_TO_DOUBLE: ::core::ffi::c_int = (1 as ::core::ff
 pub const ZEND_BB_REACHABLE: ::core::ffi::c_uint = (1 as ::core::ffi::c_uint)
     << 31 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_ssa_next_use(
+unsafe fn zend_ssa_next_use(
     mut ssa_op: *const zend_ssa_op,
     mut var: ::core::ffi::c_int,
     mut use_0: ::core::ffi::c_int,
@@ -648,7 +648,7 @@ unsafe extern "C" fn zend_ssa_next_use(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_ssa_next_use_phi(
+unsafe fn zend_ssa_next_use_phi(
     mut ssa: *const zend_ssa,
     mut var: ::core::ffi::c_int,
     mut p: *const zend_ssa_phi,
@@ -685,7 +685,7 @@ unsafe extern "C" fn zend_ssa_next_use_phi(
     return ::core::ptr::null_mut::<zend_ssa_phi>();
 }
 #[inline(always)]
-extern "C" fn zend_ssa_is_no_val_use(
+fn zend_ssa_is_no_val_use(
     opline: &zend_op,
     ssa_op: &zend_ssa_op,
     mut var: ::core::ffi::c_int,
@@ -745,7 +745,7 @@ use php_zend_helpers::zend_bitset_excl;
 use php_zend_helpers::zend_bitset_clear;
 
 #[inline]
-unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) -> bool {
+unsafe fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) -> bool {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
     while i < len {
@@ -766,7 +766,7 @@ unsafe extern "C" fn zend_bitset_empty(mut set: zend_bitset, mut len: uint32_t) 
 use php_zend_helpers::zend_bitset_union;
 
 #[inline]
-unsafe extern "C" fn zend_bitset_first(
+unsafe fn zend_bitset_first(
     mut set: zend_bitset,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
@@ -1318,7 +1318,7 @@ unsafe fn _ssa_op2_range_overflow(
     return 1 as ::core::ffi::c_char;
 }
 #[inline(always)]
-unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
+unsafe fn _const_op_type(mut zv: *const zval) -> uint32_t {
     let mut current_block_12: u64;
     if zval_get_type(zv) as ::core::ffi::c_int == IS_CONSTANT_AST {
         current_block_12 = 18088007599891946824;
@@ -1379,7 +1379,7 @@ unsafe extern "C" fn _const_op_type(mut zv: *const zval) -> uint32_t {
     };
 }
 #[inline(always)]
-unsafe extern "C" fn get_ssa_var_info(
+unsafe fn get_ssa_var_info(
     mut ssa: *const zend_ssa,
     mut ssa_var_num: ::core::ffi::c_int,
 ) -> uint32_t {
@@ -1400,7 +1400,7 @@ unsafe extern "C" fn get_ssa_var_info(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn _ssa_op1_info(
+unsafe fn _ssa_op1_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,
@@ -1436,7 +1436,7 @@ unsafe extern "C" fn _ssa_op1_info(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn _ssa_op2_info(
+unsafe fn _ssa_op2_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,
@@ -1509,12 +1509,12 @@ unsafe fn _ssa_result_info(
     };
 }
 #[inline(always)]
-extern "C" fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+fn zend_add_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a > ZEND_LONG_MAX as zend_long - b
         || crate::zend_type_core::value_is_negative(b) && a < ZEND_LONG_MIN as zend_long - b;
 }
 #[inline(always)]
-extern "C" fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
+fn zend_sub_will_overflow(mut a: zend_long, mut b: zend_long) -> bool {
     return crate::zend_type_core::value_is_positive(b) && a < ZEND_LONG_MIN as zend_long + b
         || crate::zend_type_core::value_is_negative(b) && a > ZEND_LONG_MAX as zend_long + b;
 }
@@ -39506,7 +39506,7 @@ unsafe fn join_class_entries(
     }
     return ce1;
 }
-unsafe extern "C" fn safe_instanceof(
+unsafe fn safe_instanceof(
     mut ce1: *mut zend_class_entry,
     mut ce2: *mut zend_class_entry,
 ) -> bool {
@@ -44296,7 +44296,7 @@ pub unsafe extern "C" fn zend_may_throw(
     );
 }
 #[inline]
-unsafe extern "C" fn zend_worklist_stack_push(
+unsafe fn zend_worklist_stack_push(
     mut stack: *mut zend_worklist_stack,
     mut i: ::core::ffi::c_int,
 ) {
@@ -44305,7 +44305,7 @@ unsafe extern "C" fn zend_worklist_stack_push(
     *(*stack).buf.wrapping_offset(fresh24 as isize) = i;
 }
 #[inline]
-unsafe extern "C" fn zend_worklist_stack_peek(
+unsafe fn zend_worklist_stack_peek(
     mut stack: *const zend_worklist_stack,
 ) -> ::core::ffi::c_int {
     return *(*stack).buf.wrapping_offset(((*stack).len - 1 as ::core::ffi::c_int) as isize);

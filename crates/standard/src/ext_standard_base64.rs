@@ -353,7 +353,7 @@ use php_zend_helpers::zend_string_efree;
 // forbid(unsafe_code) base64_core; these adapters keep the original
 // signatures for the SIMD tails and the default path.
 #[inline(always)]
-unsafe extern "C" fn php_base64_encode_impl(
+unsafe fn php_base64_encode_impl(
     in_0: *const ::core::ffi::c_uchar,
     inl: size_t,
     out: *mut ::core::ffi::c_uchar,
@@ -371,7 +371,7 @@ unsafe extern "C" fn php_base64_encode_impl(
     out.offset(written as isize)
 }
 #[inline(always)]
-unsafe extern "C" fn php_base64_decode_impl(
+unsafe fn php_base64_decode_impl(
     in_0: *const ::core::ffi::c_uchar,
     inl: size_t,
     out: *mut ::core::ffi::c_uchar,

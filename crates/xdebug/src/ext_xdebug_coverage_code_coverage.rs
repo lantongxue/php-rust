@@ -2487,7 +2487,7 @@ unsafe fn xdebug_switch_handler(
     (*execute_data).opline = (*execute_data).opline.offset(1);
     return ZEND_USER_OPCODE_CONTINUE;
 }
-unsafe extern "C" fn xdebug_fiber_entry_ctor(
+unsafe fn xdebug_fiber_entry_ctor(
     mut path_info: *mut xdebug_path_info,
 ) -> *mut xdebug_fiber_entry {
     let mut tmp: *mut xdebug_fiber_entry = malloc(
@@ -2500,7 +2500,7 @@ unsafe fn xdebug_fiber_entry_dtor(mut entry: *mut xdebug_fiber_entry) {
     xdebug_path_info_dtor((*entry).path_info);
     free(entry as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn create_key_for_fiber(
+unsafe fn create_key_for_fiber(
     mut fiber: *mut zend_fiber_context,
 ) -> *mut zend_string {
     return zend_strpprintf(

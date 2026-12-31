@@ -901,7 +901,7 @@ use crate::zend_alloc::_efree;
 use php_zend_helpers::zend_bitset_in;
 
 #[inline]
-unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
+unsafe fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
     let ref mut fresh0 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
     *fresh0 = (*fresh0 as ::core::ffi::c_ulong
         | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))

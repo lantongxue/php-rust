@@ -367,7 +367,7 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_safe_address;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_safe_addmult(
+pub(crate) unsafe fn zend_safe_addmult(
     mut nmemb: size_t,
     mut size: size_t,
     mut offset: size_t,
@@ -395,11 +395,11 @@ use php_zend_helpers::zval_get_double;
 pub static mut rounding_mode_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
-extern "C" fn php_intpow10(power: ::core::ffi::c_int) -> ::core::ffi::c_double {
+fn php_intpow10(power: ::core::ffi::c_int) -> ::core::ffi::c_double {
     crate::math_core::intpow10(power)
 }
 #[inline]
-extern "C" fn php_round_helper(
+fn php_round_helper(
     integral: ::core::ffi::c_double,
     value: ::core::ffi::c_double,
     exponent: ::core::ffi::c_double,
@@ -3039,7 +3039,7 @@ pub unsafe fn _php_math_longtobase(
         as *mut zend_string
 }
 #[inline(always)]
-unsafe extern "C" fn _php_math_longtobase_pwr2(
+unsafe fn _php_math_longtobase_pwr2(
     arg: zend_long,
     base_log2: ::core::ffi::c_int,
 ) -> *mut zend_string {

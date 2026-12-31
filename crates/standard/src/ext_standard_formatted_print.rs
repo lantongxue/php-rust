@@ -488,7 +488,7 @@ unsafe fn php_sprintf_appendchars(
     *pos = (*pos).wrapping_add(len);
 }
 #[inline]
-unsafe extern "C" fn php_sprintf_appendstring(
+unsafe fn php_sprintf_appendstring(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut add: *mut ::core::ffi::c_char,
@@ -601,7 +601,7 @@ unsafe extern "C" fn php_sprintf_appendstring(
     }
 }
 #[inline]
-unsafe extern "C" fn php_sprintf_appendint(
+unsafe fn php_sprintf_appendint(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut number: zend_long,
@@ -630,7 +630,7 @@ unsafe extern "C" fn php_sprintf_appendint(
     );
 }
 #[inline]
-unsafe extern "C" fn php_sprintf_appenduint(
+unsafe fn php_sprintf_appenduint(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut number: zend_ulong,
@@ -823,7 +823,7 @@ unsafe fn php_sprintf_appenddouble(
     );
 }
 #[inline]
-unsafe extern "C" fn php_sprintf_append2n(
+unsafe fn php_sprintf_append2n(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut number: zend_long,

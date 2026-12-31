@@ -429,7 +429,7 @@ pub const ZEND_CFG_NO_ENTRY_PREDECESSORS: ::core::ffi::c_int =
 use php_zend_helpers::_zend_ssa_remove_def;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_ssa_remove_result_def(
+pub(crate) unsafe fn zend_ssa_remove_result_def(
     mut ssa: *mut zend_ssa,
     mut ssa_op: *mut zend_ssa_op,
 ) {
@@ -439,7 +439,7 @@ pub(crate) unsafe extern "C" fn zend_ssa_remove_result_def(
     (*ssa_op).result_def = -(1 as ::core::ffi::c_int);
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_ssa_next_use(
+pub(crate) unsafe fn zend_ssa_next_use(
     mut ssa_op: *const zend_ssa_op,
     mut var: ::core::ffi::c_int,
     mut use_0: ::core::ffi::c_int,
@@ -941,7 +941,7 @@ unsafe fn zend_ssa_remove_nops(
         _efree(shiftlist as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn safe_instanceof(
+unsafe fn safe_instanceof(
     mut ce1: *const zend_class_entry,
     mut ce2: *const zend_class_entry,
 ) -> bool {

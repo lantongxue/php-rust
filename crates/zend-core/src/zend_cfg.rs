@@ -2181,7 +2181,7 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
         _efree(postnum as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn dominates(
+unsafe fn dominates(
     mut blocks: *mut zend_basic_block,
     mut a: ::core::ffi::c_int,
     mut b: ::core::ffi::c_int,
@@ -3011,7 +3011,7 @@ use php_zend_helpers::zend_bitset_len;
 use php_zend_helpers::zend_bitset_in;
 
 #[inline]
-unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
+unsafe fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
     let ref mut fresh37 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
     *fresh37 = (*fresh37 as ::core::ffi::c_ulong
         | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))
@@ -3020,7 +3020,7 @@ unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
 use php_zend_helpers::zend_bitset_clear;
 
 #[inline]
-unsafe extern "C" fn zend_worklist_stack_push(
+unsafe fn zend_worklist_stack_push(
     mut stack: *mut zend_worklist_stack,
     mut i: ::core::ffi::c_int,
 ) {
@@ -3029,7 +3029,7 @@ unsafe extern "C" fn zend_worklist_stack_push(
     *(*stack).buf.wrapping_offset(fresh36 as isize) = i;
 }
 #[inline]
-unsafe extern "C" fn zend_worklist_stack_peek(
+unsafe fn zend_worklist_stack_peek(
     mut stack: *const zend_worklist_stack,
 ) -> ::core::ffi::c_int {
     return *(*stack)
@@ -3037,7 +3037,7 @@ unsafe extern "C" fn zend_worklist_stack_peek(
         .wrapping_offset(((*stack).len - 1 as ::core::ffi::c_int) as isize);
 }
 #[inline]
-pub(crate) unsafe extern "C" fn zend_worklist_stack_pop(
+pub(crate) unsafe fn zend_worklist_stack_pop(
     mut stack: *mut zend_worklist_stack,
 ) -> ::core::ffi::c_int {
     (*stack).len -= 1;

@@ -567,14 +567,14 @@ use php_zend_helpers::zend_bitset_len;
 use php_zend_helpers::zend_bitset_in;
 
 #[inline]
-unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
+unsafe fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
     let ref mut fresh48 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
     *fresh48 = (*fresh48 as ::core::ffi::c_ulong
         | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))
         as zend_ulong;
 }
 #[inline]
-unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
+unsafe fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
     let ref mut fresh49 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
     *fresh49 = (*fresh49 as ::core::ffi::c_ulong
         & !((1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong)))
@@ -3378,7 +3378,7 @@ unsafe fn get_next_block(
     return next_block;
 }
 #[inline(always)]
-unsafe extern "C" fn in_hitlist(
+unsafe fn in_hitlist(
     mut target: ::core::ffi::c_int,
     mut jmp_hitlist: *mut ::core::ffi::c_int,
     mut jmp_hitlist_count: ::core::ffi::c_int,

@@ -3597,7 +3597,7 @@ static consumed_filter_factory: php_zend_helpers::SyncStatic<php_stream_filter_f
         ),
     }
 });
-unsafe extern "C" fn php_dechunk(
+unsafe fn php_dechunk(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut data: *mut php_chunked_filter_data,

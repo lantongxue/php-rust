@@ -472,7 +472,7 @@ static mut xdebug_error_codes: [xdebug_error_entry; 24] = [
         message: ::core::ptr::null::<::core::ffi::c_char>(),
     },
 ];
-unsafe extern "C" fn error_message_from_code(
+unsafe fn error_message_from_code(
     mut code: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     let mut error_entry: *mut xdebug_error_entry = (&raw mut xdebug_error_codes
@@ -511,7 +511,7 @@ static mut ctrl_commands: [xdebug_ctrl_cmd; 3] = {
         },
     ]
 };
-unsafe extern "C" fn lookup_cmd(
+unsafe fn lookup_cmd(
     mut cmd: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_ctrl_cmd {
     let mut ptr: *mut xdebug_ctrl_cmd = &raw mut ctrl_commands as *mut xdebug_ctrl_cmd;
@@ -523,7 +523,7 @@ unsafe extern "C" fn lookup_cmd(
     }
     return ::core::ptr::null_mut::<xdebug_ctrl_cmd>();
 }
-unsafe extern "C" fn make_message(mut message: *mut xdebug_xml_node) -> *mut xdebug_str {
+unsafe fn make_message(mut message: *mut xdebug_xml_node) -> *mut xdebug_str {
     let mut xml_message: xdebug_str = xdebug_str {
         l: 0 as size_t,
         a: 0 as size_t,

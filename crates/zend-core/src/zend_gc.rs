@@ -911,7 +911,7 @@ unsafe fn gc_adjust_threshold(mut count: ::core::ffi::c_int) {
     }
 }
 #[inline(never)]
-unsafe extern "C" fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted) {
+unsafe fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted) {
     let mut idx: uint32_t = 0;
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     if crate::zend_type_core::value_is_nonzero(gc_globals.gc_enabled as ::core::ffi::c_int) && !gc_globals.gc_active {
@@ -1625,7 +1625,7 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
         }
     }
 }
-unsafe extern "C" fn gc_compact() {
+unsafe fn gc_compact() {
     if gc_globals.num_roots.wrapping_add(GC_FIRST_ROOT as uint32_t) != gc_globals.first_unused {
         if crate::zend_type_core::value_is_nonzero(gc_globals.num_roots) {
             let mut free_0: *mut gc_root_buffer =
@@ -2977,7 +2977,7 @@ unsafe fn zend_get_gc_buffer_release() {
     (*gc_buffer).end = (*gc_buffer).cur;
     (*gc_buffer).start = (*gc_buffer).end;
 }
-unsafe extern "C" fn zend_gc_check_root_tmpvars() {
+unsafe fn zend_gc_check_root_tmpvars() {
     let mut ex: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     while crate::zend_type_core::ptr_is_present(ex.is_null()) {
@@ -3026,7 +3026,7 @@ unsafe extern "C" fn zend_gc_check_root_tmpvars() {
         ex = (*ex).prev_execute_data;
     }
 }
-unsafe extern "C" fn zend_gc_remove_root_tmpvars() {
+unsafe fn zend_gc_remove_root_tmpvars() {
     let mut ex: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     while crate::zend_type_core::ptr_is_present(ex.is_null()) {

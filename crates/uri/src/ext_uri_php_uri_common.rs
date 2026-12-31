@@ -439,7 +439,7 @@ use php_zend_helpers::zend_parse_arg_str_ex;
 use php_zend_helpers::zend_parse_arg_str;
 
 #[inline]
-extern "C" fn php_uri_object_from_obj(mut object: *mut zend_object) -> *mut php_uri_object {
+fn php_uri_object_from_obj(mut object: *mut zend_object) -> *mut php_uri_object {
     return (object as *mut ::core::ffi::c_char).wrapping_offset(-(16 as ::core::ffi::c_ulong as isize))
         as *mut php_uri_object;
 }
@@ -462,7 +462,7 @@ fn php_uri_parser_property_handler_by_name(
         }
     };
 }
-unsafe extern "C" fn get_known_string_by_property_name(
+unsafe fn get_known_string_by_property_name(
     mut property_name: php_uri_property_name,
 ) -> *mut zend_string {
     match property_name as ::core::ffi::c_uint {

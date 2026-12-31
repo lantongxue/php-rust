@@ -712,7 +712,7 @@ use php_zend_helpers::zend_call_stack_position;
 
 use php_zend_helpers::zend_call_stack_overflowed;
 
-unsafe extern "C" fn php_array_element_dump(
+unsafe fn php_array_element_dump(
     mut zv: *mut zval,
     mut index: zend_ulong,
     mut key: *mut zend_string,
@@ -747,7 +747,7 @@ unsafe extern "C" fn php_array_element_dump(
     }
     php_var_dump(zv, level + 2 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_object_property_dump(
+unsafe fn php_object_property_dump(
     mut prop_info: *mut zend_property_info,
     mut zv: *mut zval,
     mut index: zend_ulong,
@@ -831,7 +831,7 @@ unsafe extern "C" fn php_object_property_dump(
         php_var_dump(zv, level + 2 as ::core::ffi::c_int);
     };
 }
-unsafe extern "C" fn php_var_dump_object_prefix(
+unsafe fn php_var_dump_object_prefix(
     mut obj: *mut zend_object,
 ) -> *const ::core::ffi::c_char {
     // pure-Rust line: prefix decision in forbid var_core.
@@ -1252,7 +1252,7 @@ pub unsafe fn zif_var_dump(
         i += 1;
     }
 }
-unsafe extern "C" fn zval_array_element_dump(
+unsafe fn zval_array_element_dump(
     mut zv: *mut zval,
     mut index: zend_ulong,
     mut key: *mut zend_string,
@@ -1287,7 +1287,7 @@ unsafe extern "C" fn zval_array_element_dump(
     }
     php_debug_zval_dump(zv, level + 2 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn zval_object_property_dump(
+unsafe fn zval_object_property_dump(
     mut prop_info: *mut zend_property_info,
     mut zv: *mut zval,
     mut index: zend_ulong,
@@ -1767,7 +1767,7 @@ pub unsafe fn zif_debug_zval_dump(
         i += 1;
     }
 }
-unsafe extern "C" fn php_array_element_export(
+unsafe fn php_array_element_export(
     mut zv: *mut zval,
     mut index: zend_ulong,
     mut key: *mut zend_string,
@@ -1840,7 +1840,7 @@ unsafe extern "C" fn php_array_element_export(
     smart_str_appendc(buf, '\n' as i32 as ::core::ffi::c_char);
     return result;
 }
-unsafe extern "C" fn php_object_element_export(
+unsafe fn php_object_element_export(
     mut zv: *mut zval,
     mut index: zend_ulong,
     mut key: *mut zend_string,
@@ -2606,7 +2606,7 @@ unsafe fn php_add_var_hash(
     };
 }
 #[inline]
-unsafe extern "C" fn php_var_serialize_long(mut buf: *mut smart_str, mut val: zend_long) {
+unsafe fn php_var_serialize_long(mut buf: *mut smart_str, mut val: zend_long) {
     // pure-Rust line: i:<digits>; formatting in forbid var_core.
     let (out, out_len) = crate::var_core::serialize_long(val);
     let mut res: *mut ::core::ffi::c_char = smart_str_extend(buf, out_len as size_t);
@@ -2618,7 +2618,7 @@ unsafe extern "C" fn php_var_serialize_long(mut buf: *mut smart_str, mut val: ze
 }
 
 #[inline]
-unsafe extern "C" fn php_var_serialize_string(
+unsafe fn php_var_serialize_string(
     mut buf: *mut smart_str,
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -2649,7 +2649,7 @@ unsafe extern "C" fn php_var_serialize_string(
 }
 
 #[inline]
-unsafe extern "C" fn php_var_serialize_class_name(
+unsafe fn php_var_serialize_class_name(
     mut buf: *mut smart_str,
     mut struc: *mut zval,
 ) -> bool {
@@ -3190,7 +3190,7 @@ unsafe fn php_serialize_check_stack_limit() -> bool {
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-unsafe extern "C" fn php_var_serialize_intern(
+unsafe fn php_var_serialize_intern(
     mut buf: *mut smart_str,
     mut struc: *mut zval,
     mut var_hash: php_serialize_data_t,

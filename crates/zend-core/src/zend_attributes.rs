@@ -2495,7 +2495,7 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
 pub const ZEND_ATTRIBUTE_STRICT_TYPES: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_add_class_attribute(
+unsafe fn zend_add_class_attribute(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
     mut argc: uint32_t,

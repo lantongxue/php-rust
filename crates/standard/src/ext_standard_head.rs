@@ -391,7 +391,7 @@ use php_zend_helpers::zend_parse_arg_str;
 use php_zend_helpers::zend_parse_arg_string;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_parse_arg_array_ht_or_long(
+pub(crate) unsafe fn zend_parse_arg_array_ht_or_long(
     mut arg: *mut zval,
     mut dest_ht: *mut *mut HashTable,
     mut dest_long: *mut zend_long,

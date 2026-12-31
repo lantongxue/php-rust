@@ -1087,7 +1087,7 @@ pub unsafe fn zm_globals_ctor_xml(mut xml_globals_0: *mut zend_xml_globals) {
     (*xml_globals_0).default_encoding = b"UTF-8\0" as *const u8
         as *const ::core::ffi::c_char as *mut XML_Char;
 }
-unsafe extern "C" fn php_xml_malloc_wrapper(mut sz: size_t) -> *mut ::core::ffi::c_void {
+unsafe fn php_xml_malloc_wrapper(mut sz: size_t) -> *mut ::core::ffi::c_void {
     return if false {
         if sz <= 8 as size_t {
             _emalloc_8()
@@ -1158,13 +1158,13 @@ unsafe extern "C" fn php_xml_malloc_wrapper(mut sz: size_t) -> *mut ::core::ffi:
         _emalloc(sz)
     };
 }
-unsafe extern "C" fn php_xml_realloc_wrapper(
+unsafe fn php_xml_realloc_wrapper(
     mut ptr: *mut ::core::ffi::c_void,
     mut sz: size_t,
 ) -> *mut ::core::ffi::c_void {
     return _erealloc(ptr, sz);
 }
-unsafe extern "C" fn php_xml_free_wrapper(mut ptr: *mut ::core::ffi::c_void) {
+unsafe fn php_xml_free_wrapper(mut ptr: *mut ::core::ffi::c_void) {
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         _efree(ptr);
     }
@@ -1476,25 +1476,25 @@ unsafe fn xml_set_handler(
     }
 }
 #[inline]
-extern "C" fn xml_encode_iso_8859_1(
+fn xml_encode_iso_8859_1(
     mut c: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_ushort {
     return crate::xml_core::encode_iso_8859_1(c);
 }
 #[inline]
-extern "C" fn xml_decode_iso_8859_1(
+fn xml_decode_iso_8859_1(
     mut c: ::core::ffi::c_ushort,
 ) -> ::core::ffi::c_char {
     return crate::xml_core::decode_iso_8859_1(c) as ::core::ffi::c_char;
 }
 #[inline]
-extern "C" fn xml_encode_us_ascii(
+fn xml_encode_us_ascii(
     mut c: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_ushort {
     return crate::xml_core::encode_us_ascii(c);
 }
 #[inline]
-extern "C" fn xml_decode_us_ascii(
+fn xml_decode_us_ascii(
     mut c: ::core::ffi::c_ushort,
 ) -> ::core::ffi::c_char {
     return crate::xml_core::decode_us_ascii(c) as ::core::ffi::c_char;

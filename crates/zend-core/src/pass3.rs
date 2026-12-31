@@ -197,7 +197,7 @@ pub const ZEND_JMP_SET: ::core::ffi::c_int = 152;
 pub const ZEND_GENERATOR_RETURN: ::core::ffi::c_int = 161 as ::core::ffi::c_int;
 pub const ZEND_COALESCE: ::core::ffi::c_int = 169;
 #[inline(always)]
-unsafe extern "C" fn in_hitlist(
+unsafe fn in_hitlist(
     mut target: *mut zend_op,
     mut jmp_hitlist: *mut *mut zend_op,
     mut jmp_hitlist_count: ::core::ffi::c_int,

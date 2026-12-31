@@ -412,7 +412,7 @@ use php_zend_helpers::zend_arena_release;
 pub const ZEND_BB_REACHABLE: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
 #[inline(always)]
-extern "C" fn zend_ssa_is_no_val_use(
+fn zend_ssa_is_no_val_use(
     opline: &zend_op,
     ssa_op: &zend_ssa_op,
     mut var: ::core::ffi::c_int,
@@ -496,7 +496,7 @@ use php_zend_helpers::zend_bitset_excl;
 use php_zend_helpers::zend_bitset_empty;
 
 #[inline]
-pub(crate) unsafe extern "C" fn zend_bitset_first(
+pub(crate) unsafe fn zend_bitset_first(
     mut set: zend_bitset,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
@@ -535,7 +535,7 @@ use php_zend_helpers::_const_op_type;
 use php_zend_helpers::get_ssa_var_info;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn _ssa_op1_info(
+pub(crate) unsafe fn _ssa_op1_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,
@@ -562,7 +562,7 @@ pub(crate) unsafe extern "C" fn _ssa_op1_info(
     };
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn _ssa_op2_info(
+pub(crate) unsafe fn _ssa_op2_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,

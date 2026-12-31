@@ -1609,7 +1609,7 @@ unsafe fn php_mail_log_to_file(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
 }
-unsafe extern "C" fn php_mail_detect_multiple_crlf(
+unsafe fn php_mail_detect_multiple_crlf(
     mut hdr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(hdr.is_null()) {

@@ -600,7 +600,7 @@ unsafe fn zend_atomic_bool_exchange_ex(
         .swap(desired, ::core::sync::atomic::Ordering::SeqCst);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_atomic_bool_load_ex(mut obj: *const zend_atomic_bool) -> bool {
+unsafe fn zend_atomic_bool_load_ex(mut obj: *const zend_atomic_bool) -> bool {
     // Stable equivalent of core::intrinsics::atomic_load_seqcst
     // (nightly-only); AtomicBool::from_ptr is stable since 1.83.
     return ::core::sync::atomic::AtomicBool::from_ptr(
@@ -609,7 +609,7 @@ unsafe extern "C" fn zend_atomic_bool_load_ex(mut obj: *const zend_atomic_bool) 
     .load(::core::sync::atomic::Ordering::SeqCst);
 }
 #[inline(always)]
-unsafe extern "C" fn zend_atomic_bool_store_ex(mut obj: *mut zend_atomic_bool, mut desired: bool) {
+unsafe fn zend_atomic_bool_store_ex(mut obj: *mut zend_atomic_bool, mut desired: bool) {
     // Stable equivalent of core::intrinsics::atomic_store_seqcst
     // (nightly-only); AtomicBool::from_ptr is stable since 1.83.
     ::core::sync::atomic::AtomicBool::from_ptr(&raw mut (*obj).value)
@@ -772,7 +772,7 @@ pub const EG_FLAGS_IN_RESOURCE_SHUTDOWN: ::core::ffi::c_int =
 use php_zend_helpers::zend_vm_init_call_frame;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
+pub(crate) unsafe fn zend_vm_stack_push_call_frame_ex(
     mut used_stack: uint32_t,
     mut call_info: uint32_t,
     mut func: *mut zend_function,
@@ -797,7 +797,7 @@ pub(crate) unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_vm_calc_used_stack(
+unsafe fn zend_vm_calc_used_stack(
     mut num_args: uint32_t,
     mut func: *mut zend_function,
 ) -> uint32_t {
@@ -823,7 +823,7 @@ unsafe extern "C" fn zend_vm_calc_used_stack(
 use php_zend_helpers::zend_vm_stack_push_call_frame;
 
 #[inline(always)]
-unsafe extern "C" fn zend_vm_stack_free_args(mut call: *mut zend_execute_data) {
+unsafe fn zend_vm_stack_free_args(mut call: *mut zend_execute_data) {
     let mut num_args: uint32_t = (*call).This.u2.num_args;
     if crate::zend_type_core::vm_free_args_applies(
         num_args,
@@ -842,7 +842,7 @@ unsafe extern "C" fn zend_vm_stack_free_args(mut call: *mut zend_execute_data) {
     }
 }
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
+pub(crate) unsafe fn zend_vm_stack_free_call_frame_ex(
     mut call_info: uint32_t,
     mut call: *mut zend_execute_data,
 ) {
@@ -862,7 +862,7 @@ pub(crate) unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
 use php_zend_helpers::zend_vm_stack_free_call_frame;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_vm_stack_extend_call_frame(
+pub(crate) unsafe fn zend_vm_stack_extend_call_frame(
     mut call: *mut *mut zend_execute_data,
     mut passed_args: uint32_t,
     mut additional_args: uint32_t,
@@ -882,7 +882,7 @@ pub(crate) unsafe extern "C" fn zend_vm_stack_extend_call_frame(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_active_function() -> *mut zend_function {
+unsafe fn zend_active_function() -> *mut zend_function {
     let mut func: *mut zend_function = (*executor_globals.current_execute_data).func;
     if !crate::zend_type_core::active_function_internal(
         (*func).type_0 as ::core::ffi::c_int,
@@ -912,7 +912,7 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::zend_array_release;
 
 #[inline(always)]
-unsafe extern "C" fn zend_hash_release(mut array: *mut zend_array) {
+unsafe fn zend_hash_release(mut array: *mut zend_array) {
     if crate::zend_type_core::array_release_applies(
         zval_gc_flags((*array).gc.u.type_info),
     ) {
@@ -931,7 +931,7 @@ unsafe extern "C" fn zend_hash_release(mut array: *mut zend_array) {
     }
 }
 #[inline(always)]
-unsafe extern "C" fn _zend_hash_append_ind(
+unsafe fn _zend_hash_append_ind(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut ptr: *mut zval,
@@ -4643,7 +4643,7 @@ pub unsafe fn zend_set_local_var_str(
     return FAILURE;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_observer_fcall_end(
+unsafe fn zend_observer_fcall_end(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4659,7 +4659,7 @@ use php_zend_helpers::i_zval_ptr_dtor;
 
 pub const SIGPROF: ::core::ffi::c_int = 27 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
+unsafe fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
     if crate::zend_type_core::rethrow_swap_opline(
         (*(*execute_data).opline).opcode as ::core::ffi::c_int,
     ) {

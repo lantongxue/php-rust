@@ -1313,7 +1313,7 @@ unsafe fn php_bin2hex(
         '\0' as i32 as ::core::ffi::c_char;
     result
 }
-unsafe extern "C" fn php_hex2bin(
+unsafe fn php_hex2bin(
     old: *const ::core::ffi::c_uchar,
     oldlen: size_t,
 ) -> *mut zend_string {
@@ -8966,7 +8966,7 @@ unsafe fn php_strtr_array_ex(
     }
 }
 #[inline(always)]
-unsafe extern "C" fn count_chars(
+unsafe fn count_chars(
     mut p: *const ::core::ffi::c_char,
     mut length: zend_long,
     mut ch: ::core::ffi::c_char,
@@ -15239,7 +15239,7 @@ unsafe fn php_utf8_encode(
         false,
     ) as *mut zend_string
 }
-unsafe extern "C" fn php_utf8_decode(
+unsafe fn php_utf8_decode(
     s: *const ::core::ffi::c_char,
     len: size_t,
 ) -> *mut zend_string {
