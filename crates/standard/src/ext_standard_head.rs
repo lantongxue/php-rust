@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_variables::zval_ptr_safe_dtor;
 use php_zend_core::zend_string::zend_empty_string;
@@ -52,7 +53,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     fn difftime(__time1: time_t, __time0: time_t) -> ::core::ffi::c_double;
-    static mut sapi_globals: sapi_globals_struct;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

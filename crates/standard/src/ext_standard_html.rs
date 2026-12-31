@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_API::add_assoc_stringl_ex;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_string::zend_empty_string;
@@ -36,7 +37,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     static mut core_globals: _php_core_globals;
-    static mut sapi_globals: sapi_globals_struct;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_API::add_assoc_stringl_ex;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
@@ -95,7 +96,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut sapi_globals: sapi_globals_struct;
     fn gnu_get_libc_version() -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;

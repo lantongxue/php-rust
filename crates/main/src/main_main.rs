@@ -1,3 +1,5 @@
+use php_zend_core::sapi_globals::sapi_globals;
+use php_zend_core::sapi_globals::sapi_module;
 use php_zend_core::zend::get_zend_version;
 use php_zend_core::zend::zend_register_standard_ini_entries;
 use php_zend_core::zend_alloc::__zend_malloc;
@@ -276,8 +278,6 @@ extern "C" {
         mh_arg3: *mut ::core::ffi::c_void,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut sapi_module: sapi_module_struct;
-    static mut sapi_globals: sapi_globals_struct;
     fn asctime_r(__tp: *const tm, __buf: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn php_clear_stat_cache(
         clear_realpath_cache: bool,

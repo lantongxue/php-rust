@@ -1,3 +1,5 @@
+use php_zend_core::sapi_globals::sapi_globals;
+use php_zend_core::sapi_globals::sapi_module;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_compile::executor_globals;
@@ -65,8 +67,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     static mut core_globals: _php_core_globals;
-    static mut sapi_module: sapi_module_struct;
-    static mut sapi_globals: sapi_globals_struct;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

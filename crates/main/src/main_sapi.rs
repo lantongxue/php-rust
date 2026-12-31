@@ -32,7 +32,8 @@ use php_c2rust_pcre::ext_pcre::pcre_module_entry;
 use crate::main_content_types::php_setup_sapi_content_types;
 use crate::main_rfc1867::destroy_uploaded_files_hash;
 use ::core::ffi::{c_char, c_int, c_void};
-use php_c2rust_opcache::ext_opcache_zend_accelerator::{sapi_globals_struct, sapi_module_struct, HashTable, zval}; // pure-Rust line round 12
+use php_c2rust_opcache::ext_opcache_zend_accelerator::{HashTable, zval};
+use php_zend_core::sapi_globals::{sapi_globals_struct, sapi_module_struct};
 use crate::zend_alloc_shim_generated::{sapi_globals, sapi_module};
 
 extern "C" {

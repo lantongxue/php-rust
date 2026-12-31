@@ -106,3 +106,4 @@ pub mod zend_inheritance;
 pub mod zend_language_parser;
 pub mod zend_language_scanner;
 pub mod zend_system_id;
+pub mod sapi_globals;

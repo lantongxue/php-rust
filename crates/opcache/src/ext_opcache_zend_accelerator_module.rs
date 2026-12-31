@@ -1,3 +1,5 @@
+use php_zend_core::sapi_globals::sapi_globals;
+use php_zend_core::sapi_globals::sapi_module;
 use crate::ext_opcache_zend_accelerator::accel_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::_zend_new_array;
@@ -70,8 +72,6 @@ extern "C" {
         type_0: ::core::ffi::c_int,
     ) -> *mut zend_op_array;
     fn display_ini_entries(module: *mut zend_module_entry);
-    static mut sapi_module: sapi_module_struct;
-    static mut sapi_globals: sapi_globals_struct;
     fn php_format_date(
         format: *const ::core::ffi::c_char,
         format_len: size_t,

@@ -1,4 +1,6 @@
 
+use php_zend_core::sapi_globals::sapi_globals;
+use php_zend_core::sapi_globals::sapi_module;
 use php_zend_core::zend::zend_error_cb;
 use php_zend_core::zend::zend_map_ptr_static_last;
 use php_zend_core::zend::zend_map_ptr_static_size;
@@ -227,8 +229,6 @@ extern "C" {
     ) -> *mut zend_class_entry;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    static mut sapi_module: sapi_module_struct;
-    static mut sapi_globals: sapi_globals_struct;
     fn php_child_init();
     fn php_request_startup() -> zend_result;
     fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);

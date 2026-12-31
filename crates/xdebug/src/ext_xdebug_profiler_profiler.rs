@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::sapi_globals;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_alloc::zend_memory_peak_usage;
@@ -39,7 +40,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut sapi_globals: sapi_globals_struct;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

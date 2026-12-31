@@ -34,11 +34,9 @@ pub static mut jit_globals: zend_jit_globals = unsafe { ::core::mem::zeroed() };
 
 pub static language_scanner_globals_0: php_zend_helpers::SyncStatic<zend_php_scanner_globals> = php_zend_helpers::SyncStatic(unsafe { ::core::mem::zeroed() });
 
-#[no_mangle]
-pub static mut sapi_globals: sapi_globals_struct = unsafe { ::core::mem::zeroed() };
+pub use php_zend_core::sapi_globals::sapi_globals;
 
-#[no_mangle]
-pub static mut sapi_module: sapi_module_struct = unsafe { ::core::mem::zeroed() };
+pub use php_zend_core::sapi_globals::sapi_module;
 
 #[no_mangle]
 pub static mut zend_flf_functions: *mut *mut zend_function = ::core::ptr::null_mut();

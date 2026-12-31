@@ -1,3 +1,5 @@
+use php_zend_core::sapi_globals::sapi_globals;
+use php_zend_core::sapi_globals::sapi_module;
 use crate::ext_standard_file::file_globals;
 use php_zend_core::zend_string::zend_one_char_string;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -797,8 +799,6 @@ extern "C" {
         __nelem: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut environ: *mut *mut ::core::ffi::c_char;
-    static mut sapi_module: sapi_module_struct;
-    static mut sapi_globals: sapi_globals_struct;
     static mut core_globals: _php_core_globals;
     fn nanosleep(
         __requested_time: *const timespec,

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::sapi_globals::sapi_module;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_execute_API::zend_call_function;
@@ -45,7 +46,6 @@ extern "C" {
         persistent_id: *const ::core::ffi::c_char,
         retry_interval: ::core::ffi::c_long,
     ) -> *mut RedisSock;
-    static mut sapi_module: sapi_module_struct;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

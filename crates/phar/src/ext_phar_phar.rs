@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::sapi_module;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -190,7 +191,6 @@ extern "C" {
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

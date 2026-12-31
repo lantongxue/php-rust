@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::sapi_globals::sapi_module;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -124,7 +125,6 @@ extern "C" {
         path: *const ::core::ffi::c_char,
         errp: *mut *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_void;
-    static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

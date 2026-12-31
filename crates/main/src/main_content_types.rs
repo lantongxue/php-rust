@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_helpers::decl4::{sapi_read_standard_form_data, sapi_register_default_post_reader, sapi_register_input_filter, sapi_register_post_entries, sapi_register_treat_data};
 use crate::main_rfc1867::rfc1867_post_handler;
 use php_zend_helpers::sys::{strcmp};
@@ -19,7 +20,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut sapi_globals: sapi_globals_struct;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

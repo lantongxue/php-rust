@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::sapi_module;
 use crate::ext_standard_basic_functions::basic_globals;
 use php_zend_core::zend_operators::zend_tolower_map;
 use php_zend_core::zend_operators::zend_toupper_map;
@@ -175,7 +176,6 @@ extern "C" {
         arg_num: uint32_t,
     ) -> bool;
     fn localeconv() -> *mut lconv;
-    static mut sapi_module: sapi_module_struct;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;

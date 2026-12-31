@@ -1,3 +1,5 @@
+use php_zend_core::sapi_globals::sapi_globals;
+use php_zend_core::sapi_globals::sapi_module;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_core::zend_API::add_assoc_bool_ex;
@@ -177,8 +179,6 @@ extern "C" {
         arg_num: uint32_t,
     ) -> bool;
     static mut core_globals: _php_core_globals;
-    static mut sapi_module: sapi_module_struct;
-    static mut sapi_globals: sapi_globals_struct;
     fn php_random_generate_fallback_seed() -> uint64_t;
     fn php_format_date(
         format: *const ::core::ffi::c_char,
