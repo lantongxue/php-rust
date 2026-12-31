@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::compiler_globals;
 use crate::zend::zend_standard_class_def;
 use crate::zend_closures::zend_ce_closure;
 use crate::zend_compile::executor_globals;
@@ -99,7 +100,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

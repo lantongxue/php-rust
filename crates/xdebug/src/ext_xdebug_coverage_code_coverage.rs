@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_API::add_assoc_zval_ex;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::_zend_new_array;
@@ -97,7 +98,6 @@ extern "C" {
         branch_info: *mut xdebug_branch_info,
     );
     fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
-    static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;

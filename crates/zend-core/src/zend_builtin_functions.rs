@@ -9,6 +9,7 @@ extern "C" {
     fn zend_wrong_parameter_type_error(num: uint32_t, expected_type: zend_expected_type, arg: *mut zval);
     fn zend_class_redeclaration_error_ex(type_0: ::core::ffi::c_int, new_name: *mut zend_string, old_ce: *mut zend_class_entry);
 }
+use crate::zend_compile::compiler_globals;
 use crate::zend::zend_standard_class_def;
 use crate::zend::zend_write;
 use crate::zend_API::module_registry;
@@ -117,7 +118,6 @@ extern "C" {
     fn zend_rebuild_symbol_table() -> *mut zend_array;
     fn _zend_fnew_array_0() -> *mut HashTable;
     fn _zend_fnew_array(size: uint32_t) -> *mut HashTable;
-    static mut compiler_globals: _zend_compiler_globals;
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
     fn zend_get_zval_ptr(
         opline: *const zend_op,

@@ -17,6 +17,7 @@ extern "C" {
     fn scdf_remove_unreachable_blocks(scdf: *mut scdf_ctx) -> uint32_t;
     fn scdf_solve(scdf: *mut scdf_ctx, name: *const ::core::ffi::c_char);
 }
+use crate::zend_compile::compiler_globals;
 use crate::zend_compile::executor_globals;
 use crate::zend_string::zend_empty_string;
 use crate::zend_exceptions::zend_clear_exception;
@@ -96,7 +97,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut stderr: *mut FILE;
     static mut zend_flf_functions: *mut *mut zend_function;
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

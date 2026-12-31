@@ -1,4 +1,5 @@
 
+use crate::zend_compile::compiler_globals;
 use crate::zend_language_scanner::language_scanner_globals;
 use crate::zend_ini::zend_ini_string;
 use php_zend_helpers::alloc::_efree;
@@ -40,7 +41,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

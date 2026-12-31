@@ -1,3 +1,4 @@
+use crate::zend_compile::compiler_globals;
 use crate::zend_alloc::zend_handle_delayed_oom;
 use crate::zend_compile::shutdown_compiler;
 use crate::zend_opcode::destroy_op_array;
@@ -193,7 +194,6 @@ extern "C" {
     fn gc_enable(enable: bool) -> bool;
     fn gc_enabled() -> bool;
     static zend_empty_array: HashTable;
-    static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut language_scanner_globals: zend_php_scanner_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;

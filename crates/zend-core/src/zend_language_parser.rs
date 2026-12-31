@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::compiler_globals;
 use crate::zend_language_scanner::language_scanner_globals;
 use crate::zend_string::zend_empty_string;
 use crate::zend_string::zend_known_strings;
@@ -82,7 +83,6 @@ extern "C" {
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

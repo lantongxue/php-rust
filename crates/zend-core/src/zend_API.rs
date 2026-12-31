@@ -4,6 +4,7 @@
 extern "C" {
     fn fast_registration() -> bool;
 }
+use crate::zend_compile::compiler_globals;
 use crate::zend::zend_standard_class_def;
 use crate::zend_closures::zend_ce_closure;
 use crate::zend_compile::executor_globals;
@@ -173,7 +174,6 @@ extern "C" {
     fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
     static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
     static mut zend_flf_functions: *mut *mut zend_function;
-    static mut compiler_globals: _zend_compiler_globals;
     fn zend_incompatible_double_to_long_error(d: ::core::ffi::c_double);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

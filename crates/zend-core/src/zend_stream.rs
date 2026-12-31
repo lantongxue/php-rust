@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::compiler_globals;
 use crate::zend_alloc::_erealloc;
 use php_zend_helpers::core_api3::zend_fopen;
 use php_zend_helpers::core_api::{_safe_erealloc};
@@ -56,7 +57,6 @@ extern "C" {
     static mut stdin: *mut FILE;
     static mut zend_stream_open_function:
         php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_hash::zend_array_dup;
 use php_zend_core::zend_hash::zend_hash_str_find;
@@ -122,7 +123,6 @@ extern "C" {
     static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
-    static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;

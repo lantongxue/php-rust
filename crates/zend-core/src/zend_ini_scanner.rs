@@ -39,7 +39,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -285,6 +284,7 @@ extern "C" {
         len: *mut size_t,
     ) -> zend_result;
 }
+use crate::zend_compile::compiler_globals;
 use crate::zend_stack::zend_stack_push;
 use crate::zend_stack::zend_stack_top;
 use php_zend_helpers::zval_gc_flags;

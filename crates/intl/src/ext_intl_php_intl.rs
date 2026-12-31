@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::compiler_globals;
 use crate::ext_intl_intl_error::IntlException_ce_ptr;
 use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_string::zend_known_strings;
@@ -248,7 +249,6 @@ pub type UBreakIterator = php_zend_layout::Ubreakiterator;
 pub type UCollator = php_zend_layout::Ucollator;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut compiler_globals: _zend_compiler_globals;
     fn ucal_getTZDataVersion_74(status: *mut UErrorCode) -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use crate::zend_compile::compiler_globals;
 use crate::zend_compile::executor_globals;
 use crate::zend_interfaces::zend_ce_serializable;
 use crate::zend_observer::zend_observer_fcall_op_array_extension;
@@ -69,7 +70,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

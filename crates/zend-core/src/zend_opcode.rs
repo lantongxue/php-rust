@@ -1,6 +1,7 @@
 extern "C" {
     fn zend_resolve_goto_label(op_array: *mut zend_op_array, opline: *mut zend_op);
 }
+use crate::zend_compile::compiler_globals;
 use crate::zend_extensions::zend_extensions;
 use crate::zend_observer::zend_observer_fcall_op_array_extension;
 use crate::zend_operators::add_function;
@@ -92,7 +93,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

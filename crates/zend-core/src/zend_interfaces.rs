@@ -4,6 +4,7 @@
 extern "C" {
     fn zend_call_known_function(fn_0: *mut zend_function, object: *mut zend_object, called_scope: *mut zend_class_entry, retval_ptr: *mut zval, param_count: uint32_t, params: *mut zval, named_params: *mut HashTable);
 }
+use crate::zend_compile::compiler_globals;
 use crate::zend_compile::executor_globals;
 use crate::zend_string::zend_known_strings;
 use crate::zend_string::zend_string_init_interned;
@@ -72,7 +73,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

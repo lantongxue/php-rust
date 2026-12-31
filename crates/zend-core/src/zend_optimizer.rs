@@ -24,6 +24,7 @@ extern "C" {
         op_array: *const zend_op_array,
     ) -> *mut *mut zend_call_info;
 }
+use crate::zend_compile::compiler_globals;
 use crate::sapi_globals::core_globals;
 use crate::zend_API::module_registry;
 use crate::zend_compile::executor_globals;
@@ -90,7 +91,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    static mut compiler_globals: _zend_compiler_globals;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
     fn zend_vm_set_opcode_handler_ex(
         opcode: *mut zend_op,

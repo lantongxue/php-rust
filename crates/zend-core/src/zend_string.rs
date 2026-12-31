@@ -1,3 +1,4 @@
+use crate::zend_compile::compiler_globals;
 use crate::zend_hash::_zend_hash_init;
 use crate::zend_hash::zend_hash_real_init_mixed;
 use php_zend_helpers::core_api3::{_safe_femalloc, _safe_malloc};
@@ -18,7 +19,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 extern "C" {
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

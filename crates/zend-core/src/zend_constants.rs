@@ -1,6 +1,7 @@
 extern "C" {
     fn fast_registration() -> bool;
 }
+use crate::zend_compile::compiler_globals;
 use crate::zend_compile::executor_globals;
 use crate::zend_string::zend_known_strings;
 use crate::zend_string::zend_new_interned_string;
@@ -70,7 +71,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

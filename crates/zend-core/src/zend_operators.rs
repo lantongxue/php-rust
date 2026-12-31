@@ -1,4 +1,5 @@
 
+use crate::zend_compile::compiler_globals;
 use crate::zend::zend_standard_class_def;
 use crate::zend_closures::zend_ce_closure;
 use crate::zend_exceptions::zend_ce_arithmetic_error;
@@ -95,7 +96,6 @@ pub type __m128i_u = __m128i;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    pub static mut compiler_globals: _zend_compiler_globals;
     pub static mut executor_globals: zend_executor_globals;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;
 }

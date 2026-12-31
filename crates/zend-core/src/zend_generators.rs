@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::compiler_globals;
 use crate::zend_compile::executor_globals;
 use crate::zend_exceptions::zend_ce_exception;
 use crate::zend_exceptions::zend_ce_throwable;
@@ -74,7 +75,6 @@ extern "C" {
         catch_op_num: uint32_t,
     );
     static std_object_handlers: zend_object_handlers;
-    static mut compiler_globals: _zend_compiler_globals;
     fn zend_free_compiled_variables(execute_data: *mut zend_execute_data);
 }
 pub type size_t = usize;

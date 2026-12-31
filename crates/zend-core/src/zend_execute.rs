@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::compiler_globals;
 use crate::zend::zend_illegal_container_offset;
 use crate::zend_gc::gc_possible_root;
 use crate::zend_objects_API::zend_objects_store_del;
@@ -257,7 +258,6 @@ extern "C" {
         arg_info: *mut zend_internal_arg_info,
     ) -> zend_result;
     fn zend_parse_arg_long_weak(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
-    static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:

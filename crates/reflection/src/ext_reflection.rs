@@ -10,6 +10,7 @@
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend_lazy_objects::zend_lazy_object_realize;
 use php_zend_core::zend_variables::rc_dtor_func;
@@ -131,7 +132,6 @@ extern "C" {
     fn zend_lazy_object_get_initializer_zv(obj: *mut zend_object) -> *mut zval;
     fn zend_lazy_object_get_instance(obj: *mut zend_object) -> *mut zend_object;
     fn zend_lazy_object_decr_lazy_props(obj: *const zend_object) -> bool;
-    static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_attribute_str(
         attributes: *mut HashTable,
