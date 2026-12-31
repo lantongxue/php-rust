@@ -1,6 +1,14 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_random::ext_random_csprng::php_random_bytes;
+use php_zend_core::zend_API::zend_declare_class_constant_ex;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_dup;
+use php_zend_core::zend_hash::zend_hash_get_current_data_ex;
+use php_zend_core::zend_hash::zend_hash_str_find;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
@@ -31,7 +39,7 @@ use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_smart_str::_smart_string_alloc;
 use php_zend_core::zend_smart_str::_smart_string_alloc_persistent;
 use php_zend_core::zend_llist::zend_llist_destroy;
-use php_zend_helpers::core_api3::{php_random_bytes, zend_declare_class_constant_ex};
+
 use crate::ext_redis_library::redis_free_reply_callbacks;
 use crate::ext_redis_library::redis_free_socket;
 use crate::ext_redis_library::redis_sock_clear_err;
@@ -49,8 +57,8 @@ use crate::ext_redis_redis_commands::redis_unpack_handler;
 use crate::ext_redis_redis_commands::redis_unserialize_handler;
 
 use php_c2rust_session::ext_session_session::php_session_register_module;
-use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_array_dup, zend_hash_get_current_data_ex, zend_hash_index_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_str_find, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_hash_index_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex};
+use php_zend_helpers::alloc::{_safe_emalloc};
 use php_zend_helpers::sys::{gettimeofday};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;

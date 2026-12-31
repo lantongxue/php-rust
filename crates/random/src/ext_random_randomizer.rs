@@ -11,6 +11,8 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_dup;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_load;
@@ -29,7 +31,7 @@ use php_zend_core::zend_hash::_zend_new_array_0;
 
 
 use php_c2rust_standard::ext_standard_array::php_array_data_shuffle;
-use php_zend_helpers::core_api::{_zend_new_array, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert};
+use php_zend_helpers::core_api::{zend_hash_index_find, zend_hash_next_index_insert};
 use php_zend_helpers::sys::{memcpy, strlen};
 use php_c2rust_standard::ext_standard_array::php_array_pick_keys;
 use php_c2rust_standard::ext_standard_string::php_binary_string_shuffle;

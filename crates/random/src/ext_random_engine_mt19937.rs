@@ -11,6 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_dup;
+use php_zend_core::zend_hash::zend_hash_str_add;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_properties_load;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -24,7 +27,7 @@ use php_zend_core::zend_object_handlers::zend_std_get_properties;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::core_api3::{php_random_generate_fallback_seed};
 use crate::ext_random_random::php_random_range;
-use php_zend_helpers::core_api::{_zend_new_array, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_add};
+use php_zend_helpers::core_api::{zend_hash_index_find, zend_hash_next_index_insert};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_random_random::random_ce_Random_RandomException;
 use crate::ext_random_random::php_random_bin2hex_le;

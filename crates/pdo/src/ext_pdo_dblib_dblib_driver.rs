@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend::zend_spprintf;
@@ -13,7 +14,7 @@ use php_zend_helpers::decl7::{pdo_dblib_msg_handler, pdo_get_bool_param, pdo_get
 use php_zend_helpers::core_api3::{php_pdo_get_exception};
 use crate::ext_pdo_dblib_pdo_dblib::dblib_globals;
 
-use php_zend_helpers::alloc::{_efree};
+
 use crate::ext_pdo_pdo_dbh::pdo_raise_impl_error;
 use php_zend_helpers::sys::{free, strcmp, strlen};
 use crate::ext_pdo_dblib_pdo_dblib::pdo_dblib_error_handler;

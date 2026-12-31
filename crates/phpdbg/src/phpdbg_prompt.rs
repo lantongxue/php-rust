@@ -5,6 +5,49 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::add_next_index_long;
+use php_zend_core::zend_API::add_next_index_stringl;
+use php_zend_core::zend_API::zend_read_property_ex;
+use php_zend_core::zend_API::zend_update_property_string;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_alloc::_emalloc;
+use php_zend_core::zend_alloc::_emalloc_1024;
+use php_zend_core::zend_alloc::_emalloc_112;
+use php_zend_core::zend_alloc::_emalloc_1280;
+use php_zend_core::zend_alloc::_emalloc_128;
+use php_zend_core::zend_alloc::_emalloc_1536;
+use php_zend_core::zend_alloc::_emalloc_160;
+use php_zend_core::zend_alloc::_emalloc_16;
+use php_zend_core::zend_alloc::_emalloc_1792;
+use php_zend_core::zend_alloc::_emalloc_192;
+use php_zend_core::zend_alloc::_emalloc_2048;
+use php_zend_core::zend_alloc::_emalloc_224;
+use php_zend_core::zend_alloc::_emalloc_24;
+use php_zend_core::zend_alloc::_emalloc_2560;
+use php_zend_core::zend_alloc::_emalloc_256;
+use php_zend_core::zend_alloc::_emalloc_3072;
+use php_zend_core::zend_alloc::_emalloc_320;
+use php_zend_core::zend_alloc::_emalloc_32;
+use php_zend_core::zend_alloc::_emalloc_384;
+use php_zend_core::zend_alloc::_emalloc_40;
+use php_zend_core::zend_alloc::_emalloc_448;
+use php_zend_core::zend_alloc::_emalloc_48;
+use php_zend_core::zend_alloc::_emalloc_512;
+use php_zend_core::zend_alloc::_emalloc_56;
+use php_zend_core::zend_alloc::_emalloc_640;
+use php_zend_core::zend_alloc::_emalloc_64;
+use php_zend_core::zend_alloc::_emalloc_768;
+use php_zend_core::zend_alloc::_emalloc_80;
+use php_zend_core::zend_alloc::_emalloc_896;
+use php_zend_core::zend_alloc::_emalloc_8;
+use php_zend_core::zend_alloc::_emalloc_96;
+use php_zend_core::zend_alloc::_emalloc_huge;
+use php_zend_core::zend_alloc::_emalloc_large;
+use php_zend_core::zend_execute_API::zend_get_executed_filename;
+use php_zend_core::zend_execute_API::zend_get_executed_lineno;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_destroy;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend::zend_append_version_info;
 use php_zend_core::zend::zend_print_zval_r;
 use php_zend_core::zend::zend_user_exception_handler;
@@ -42,10 +85,10 @@ use php_zend_core::zend_generators::zend_generator_update_current;
 use php_zend_core::zend_generators::zend_generator_update_root;
 use php_zend_core::zend_extensions::zend_register_extension;
 use php_zend_core::zend_llist::zend_llist_apply;
-use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_lineno, zend_read_property_ex, zend_update_property_string};
+
 use php_c2rust_main::main_output::php_output_activate;
-use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, add_next_index_long, add_next_index_str, add_next_index_stringl, zend_array_destroy, zend_spprintf, zend_strpprintf, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
+use php_zend_helpers::core_api::{_zend_bailout, add_next_index_str, zend_spprintf, zend_strpprintf};
+
 use php_zend_helpers::sys::{__sigsetjmp, fclose, fgets, fopen, pclose, popen, stat};
 use php_zend_helpers::sys::{__ctype_b_loc, chdir, dlclose, dlerror, dlopen, dlsym, strtok};
 use php_zend_helpers::sys::{free, getenv, malloc, memcmp, memcpy, memmove, memset, realloc, strchr, strcmp, strdup, strlen};

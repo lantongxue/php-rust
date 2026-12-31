@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_dup;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend_API::add_next_index_string;
@@ -13,7 +16,7 @@ use php_zend_core::zend_constants::zend_register_string_constant;
 use php_zend_core::zend_hash::_zend_new_array_0;
 
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_new_array, zend_array_dup, zval_ptr_dtor};
+
 use php_zend_helpers::sys::{add_history, read_history, readline};
 use php_zend_helpers::sys::{calloc, free, memcpy, strdup, strlen, strncmp};
 use crate::ext_readline_readline_cli::zm_startup_cli_readline;

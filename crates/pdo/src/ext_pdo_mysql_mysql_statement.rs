@@ -1009,16 +1009,22 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
+use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
+use php_c2rust_main::main_streams::php_file_le_pstream;
+use php_c2rust_main::main_streams::php_file_le_stream;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend::zend_strpprintf;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_list::zend_fetch_resource2_ex;
-use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, php_file_le_pstream, php_file_le_stream};
+
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{_zend_new_array, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree};
+
+
 use crate::ext_pdo_pdo_dbh::pdo_raise_impl_error;
 use php_zend_helpers::sys::{strcpy};
 use php_zend_helpers::sys::{free};

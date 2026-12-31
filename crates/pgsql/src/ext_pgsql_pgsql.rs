@@ -1,6 +1,23 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_streams::_php_stream_alloc;
+use php_c2rust_main::main_streams::_php_stream_free;
+use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
+use php_c2rust_main::main_streams::php_file_le_pstream;
+use php_c2rust_main::main_streams::php_file_le_stream;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
+use php_zend_core::zend_API::add_assoc_bool_ex;
+use php_zend_core::zend_API::add_assoc_long_ex;
+use php_zend_core::zend_API::add_assoc_string_ex;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_destroy;
+use php_zend_core::zend_hash::zend_array_dup;
+use php_zend_core::zend_hash::zend_hash_destroy;
+use php_zend_core::zend_hash::zend_hash_str_find;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -98,10 +115,10 @@ use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_core::zend_iterators::zend_iterator_dtor;
 use php_zend_core::zend_strtod::zend_strtod;
 use php_zend_helpers::decl5::{lo_close, lo_creat, lo_create, lo_export, lo_import, lo_import_with_oid, lo_lseek, lo_lseek64, lo_open, lo_read, lo_tell, lo_truncate, lo_unlink, lo_write};
-use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_free, _php_stream_open_wrapper_ex, php_file_le_pstream, php_file_le_stream, php_output_write, zend_objects_not_comparable};
+use php_zend_helpers::core_api2::{php_output_write, zend_objects_not_comparable};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_bool_ex, add_assoc_long_ex, add_assoc_string_ex, ap_php_snprintf, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_error_noreturn, zend_hash_destroy, zend_hash_find, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_error_noreturn, zend_hash_find, zend_hash_next_index_insert, zend_hash_update};
+use php_zend_helpers::alloc::{_safe_emalloc};
 use php_zend_helpers::sys::{poll};
 use php_zend_helpers::sys::{PQfreemem, PQlibVersion, strtok_r, strtoul, time};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strcmp, strlen, usleep};

@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_execute_API::zend_get_executed_filename;
@@ -18,7 +19,7 @@ use php_zend_helpers::decl4::{phpdbg_print};
 
 use php_c2rust_main::main_output::php_output_activate;
 use php_zend_helpers::core_api::{zend_hash_find};
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{__sigsetjmp, memset, strlen};
 use php_c2rust_main::main_output::php_output_deactivate;
 use php_c2rust_main::main_printf::php_printf;
