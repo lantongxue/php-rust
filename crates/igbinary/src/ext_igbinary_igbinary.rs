@@ -1778,7 +1778,7 @@ unsafe fn igsd_defer_dtor(
     (*_z1).u1.type_info = _t;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn igbinary_serialize(
+pub unsafe fn igbinary_serialize(
     mut ret: *mut *mut uint8_t,
     mut ret_len: *mut size_t,
     mut z: *mut zval,
@@ -1884,7 +1884,7 @@ pub unsafe fn igbinary_serialize_ex(
     igbinary_serialize_data_deinit(&raw mut igsd);
     return return_code;
 }
-pub unsafe extern "C" fn igbinary_unserialize(
+pub unsafe fn igbinary_unserialize(
     mut buf: *const uint8_t,
     mut buf_len: size_t,
     mut z: *mut zval,

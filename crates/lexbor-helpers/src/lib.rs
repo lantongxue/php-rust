@@ -14,7 +14,7 @@
 
 #![allow(non_camel_case_types, dead_code, non_snake_case)]
 
-pub unsafe extern "C" fn lxb_html_document_original_ref(
+pub unsafe fn lxb_html_document_original_ref(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_document_t {
     if (*(document as *mut lxb_dom_node_t)).owner_document
@@ -25,7 +25,7 @@ pub unsafe extern "C" fn lxb_html_document_original_ref(
     return document as *mut lxb_dom_document_t;
 }
 
-pub unsafe extern "C" fn lexbor_hash_entry_str(
+pub unsafe fn lexbor_hash_entry_str(
     mut entry: *const lexbor_hash_entry_t,
 ) -> *mut lxb_char_t {
     if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
@@ -34,7 +34,7 @@ pub unsafe extern "C" fn lexbor_hash_entry_str(
     return (*entry).u.long_str;
 }
 
-pub unsafe extern "C" fn lxb_dom_document_owner(
+pub unsafe fn lxb_dom_document_owner(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
     return (*(document as *mut lxb_dom_node_t)).owner_document;
@@ -49,13 +49,13 @@ pub fn lxb_html_tag_is_void(mut tag_id: lxb_tag_id_t) -> bool {
     };
 }
 
-pub unsafe extern "C" fn lexbor_array_obj_length(
+pub unsafe fn lexbor_array_obj_length(
     mut array: *mut lexbor_array_obj_t,
 ) -> size_t {
     return (*array).length;
 }
 
-pub unsafe extern "C" fn lexbor_array_obj_get(
+pub unsafe fn lexbor_array_obj_get(
     mut array: *const lexbor_array_obj_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -80,7 +80,7 @@ pub unsafe fn lexbor_array_length(mut array: *mut lexbor_array_t) -> size_t {
     return (*array).length;
 }
 
-pub unsafe extern "C" fn lexbor_mraw_data_size(
+pub unsafe fn lexbor_mraw_data_size(
     mut data: *mut ::core::ffi::c_void,
 ) -> size_t {
     return *((data as *mut uint8_t)
@@ -106,7 +106,7 @@ pub unsafe fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
     return lexbor_mraw_data_size((*str).data as *mut ::core::ffi::c_void);
 }
 
-pub extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
+pub fn lexbor_mem_align(mut size: size_t) -> size_t {
     return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as size_t {
         size.wrapping_add(
             LEXBOR_MEM_ALIGN_STEP.wrapping_sub(size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP)),
@@ -116,7 +116,7 @@ pub extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
     };
 }
 
-pub unsafe extern "C" fn lxb_dom_attr_value(
+pub unsafe fn lxb_dom_attr_value(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -132,7 +132,7 @@ pub unsafe extern "C" fn lxb_dom_attr_value(
     return (*(*attr).value).data;
 }
 
-pub unsafe extern "C" fn lxb_dom_document_create_text(
+pub unsafe fn lxb_dom_document_create_text(
     mut document: *mut lxb_dom_document_t,
     mut len: size_t,
 ) -> *mut lxb_char_t {
@@ -142,7 +142,7 @@ pub unsafe extern "C" fn lxb_dom_document_create_text(
     ) as *mut lxb_char_t;
 }
 
-pub unsafe extern "C" fn lxb_dom_document_destroy_interface(
+pub unsafe fn lxb_dom_document_destroy_interface(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     return (*(*(intrfc as *mut lxb_dom_node_t)).owner_document)

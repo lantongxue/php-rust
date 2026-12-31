@@ -24,7 +24,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 static mut fpm_shm_size: size_t = 0 as size_t;
-pub unsafe extern "C" fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+pub unsafe fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut mem: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -62,7 +62,7 @@ pub unsafe extern "C" fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_
     fpm_shm_size = fpm_shm_size.wrapping_add(size);
     return mem;
 }
-pub unsafe extern "C" fn fpm_shm_free(
+pub unsafe fn fpm_shm_free(
     mut mem: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> ::core::ffi::c_int {

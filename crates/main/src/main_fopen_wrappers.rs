@@ -766,7 +766,7 @@ unsafe fn php_fopen_and_set_opened_path(
     }
     return fp;
 }
-pub unsafe extern "C" fn php_fopen_primary_script(
+pub unsafe fn php_fopen_primary_script(
     mut file_handle: *mut zend_file_handle,
 ) -> ::core::ffi::c_int {
     let mut path_info: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();

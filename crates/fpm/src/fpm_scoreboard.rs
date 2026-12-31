@@ -672,7 +672,7 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_get_from_child(
     let mut child_index: ::core::ffi::c_int = (*child).scoreboard_i;
     return fpm_scoreboard_proc_get_ex(scoreboard, child_index, nprocs);
 }
-pub unsafe extern "C" fn fpm_scoreboard_acquire(
+pub unsafe fn fpm_scoreboard_acquire(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut nohang: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_s {

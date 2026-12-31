@@ -178,7 +178,7 @@ pub unsafe fn zstr_set_len(mut s: *mut zend_string, len: usize) {
 }
 
 /// zend_string_alloc(len, persistent=false)
-pub unsafe extern "C" fn zend_string_alloc(len: usize, _persistent: bool) -> *mut zend_string {
+pub unsafe fn zend_string_alloc(len: usize, _persistent: bool) -> *mut zend_string {
     let size = (24 + len + 1 + 7) & !7usize;
     let ret = _emalloc(size) as *mut zend_string;
     // gc: refcount=1, type_info=GC_STRING (IS_STRING|GC_NOT_COLLECTABLE)
@@ -189,7 +189,7 @@ pub unsafe extern "C" fn zend_string_alloc(len: usize, _persistent: bool) -> *mu
     ret
 }
 /// zend_string_release_ex(s, false)
-pub unsafe extern "C" fn zend_string_release_ex(s: *mut zend_string, _persistent: bool) {
+pub unsafe fn zend_string_release_ex(s: *mut zend_string, _persistent: bool) {
     if php_zend_type_core::ptr_is_absent(s.is_null()) {
         return;
     }
@@ -204,11 +204,11 @@ pub unsafe extern "C" fn zend_string_release_ex(s: *mut zend_string, _persistent
     }
 }
 /// zend_string_efree
-pub unsafe extern "C" fn zend_string_efree(s: *mut zend_string) {
+pub unsafe fn zend_string_efree(s: *mut zend_string) {
     _efree(s as *mut ::core::ffi::c_void);
 }
 /// zend_string_copy
-pub unsafe extern "C" fn zend_string_copy(s: *mut zend_string) -> *mut zend_string {
+pub unsafe fn zend_string_copy(s: *mut zend_string) -> *mut zend_string {
     let type_info = *((s as *const u8).add(4) as *const u32);
     if type_info & (1 << 6) == 0 {
         let rc = s as *mut u32;
@@ -217,7 +217,7 @@ pub unsafe extern "C" fn zend_string_copy(s: *mut zend_string) -> *mut zend_stri
     s
 }
 /// zend_string_extend(s, len, false): realloc to len, keep content
-pub unsafe extern "C" fn zend_string_extend(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
+pub unsafe fn zend_string_extend(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
     if zstr_len(s) >= len {
         return s;
     }
@@ -227,7 +227,7 @@ pub unsafe extern "C" fn zend_string_extend(s: *mut zend_string, len: usize, _pe
     ret
 }
 /// zend_string_realloc(s, len, false)
-pub unsafe extern "C" fn zend_string_realloc(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
+pub unsafe fn zend_string_realloc(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
     let size = (24 + len + 1 + 7) & !7usize;
     let ret = _erealloc(s as *mut ::core::ffi::c_void, size) as *mut zend_string;
     zstr_set_len(ret, len);
@@ -483,7 +483,7 @@ pub unsafe fn intl_check_locale_len(locale_len: usize) -> bool {
 /// zend_string_free (Zend/zend_string.h inline; needed as a real
 /// symbol once --export-dynamic stops dead-stripping the
 /// intl_convertcpp translation that references it, R519 H6).
-pub unsafe extern "C" fn zend_string_free(s: *mut zend_string) {
+pub unsafe fn zend_string_free(s: *mut zend_string) {
     let type_info = *((s as *const u8).add(4) as *const u32);
     if type_info & (1 << 6) == 0 {
         // not interned; pefree(s, GC_FLAGS & IS_STR_PERSISTENT)

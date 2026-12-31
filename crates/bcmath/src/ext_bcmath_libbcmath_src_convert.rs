@@ -24,7 +24,7 @@ pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 pub type BC_VECTOR = uint64_t;
 pub const SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);
-pub unsafe extern "C" fn bc_copy_and_toggle_bcd(
+pub unsafe fn bc_copy_and_toggle_bcd(
     mut dest: *mut ::core::ffi::c_char,
     mut source: *const ::core::ffi::c_char,
     mut source_end: *const ::core::ffi::c_char,

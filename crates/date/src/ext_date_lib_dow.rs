@@ -135,7 +135,7 @@ pub unsafe extern "C" fn timelib_day_of_year(
         + d
         - 1 as timelib_sll;
 }
-pub unsafe extern "C" fn timelib_days_in_month(
+pub unsafe fn timelib_days_in_month(
     mut y: timelib_sll,
     mut m: timelib_sll,
 ) -> timelib_sll {
@@ -289,14 +289,14 @@ pub unsafe fn timelib_date_from_isodate(
     }
     *d = daynr;
 }
-pub extern "C" fn timelib_valid_time(
+pub fn timelib_valid_time(
     mut h: timelib_sll,
     mut i: timelib_sll,
     mut s: timelib_sll,
 ) -> ::core::ffi::c_int {
     return crate::date_core::valid_time(h, i, s) as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn timelib_valid_date(
+pub unsafe fn timelib_valid_date(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,

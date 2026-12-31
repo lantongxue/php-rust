@@ -971,7 +971,7 @@ unsafe extern "C" fn fpm_socket_af_unix_listening_socket(
         ::core::mem::size_of::<sockaddr_un>() as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn fpm_sockets_init_main() -> ::core::ffi::c_int {
+pub unsafe fn fpm_sockets_init_main() -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_uint = 0;
     let mut lq_len: ::core::ffi::c_uint = 0;
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();

@@ -87,7 +87,7 @@ use crate::fpm_signals::fd_set_blocked as fd_set_blocked;
 static mut fd_stderr_original: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut fd_stdout: [::core::ffi::c_int; 2] = [0; 2];
 static mut fd_stderr: [::core::ffi::c_int; 2] = [0; 2];
-pub unsafe extern "C" fn fpm_stdio_init_main() -> ::core::ffi::c_int {
+pub unsafe fn fpm_stdio_init_main() -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = open(
         b"/dev/null\0" as *const u8 as *const ::core::ffi::c_char,
         O_RDWR,
@@ -135,7 +135,7 @@ pub unsafe fn fpm_stdio_init_final() -> ::core::ffi::c_int {
     zlog_set_launched();
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int {
+pub unsafe fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int {
     zlog_ex(
         b"fpm_stdio_save_original_stderr\0" as *const u8 as *const ::core::ffi::c_char,
         81 as ::core::ffi::c_int,
@@ -156,7 +156,7 @@ pub unsafe extern "C" fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int 
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_stdio_restore_original_stderr(
+pub unsafe fn fpm_stdio_restore_original_stderr(
     mut close_after_restore: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if -(1 as ::core::ffi::c_int) != fd_stderr_original {
@@ -184,7 +184,7 @@ pub unsafe extern "C" fn fpm_stdio_restore_original_stderr(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int {
+pub unsafe fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int {
     if fpm_use_error_log() != 0 {
         if fpm_globals.error_log_fd > 0 as ::core::ffi::c_int
             && fpm_globals.error_log_fd != STDERR_FILENO

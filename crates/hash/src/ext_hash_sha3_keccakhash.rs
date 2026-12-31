@@ -18,7 +18,7 @@ pub const BAD_HASHLEN: HashReturn = 2;
 pub const FAIL: HashReturn = 1;
 pub const SUCCESS: HashReturn = 0;
 pub type Keccak_HashInstance = php_hash_algorithms::sha3::KeccakHashContext;
-pub unsafe extern "C" fn Keccak_HashInitialize(
+pub unsafe fn Keccak_HashInitialize(
     mut instance: *mut Keccak_HashInstance,
     mut rate: ::core::ffi::c_uint,
     mut capacity: ::core::ffi::c_uint,

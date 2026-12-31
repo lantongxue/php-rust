@@ -496,7 +496,7 @@ pub unsafe fn php_network_freeaddresses(mut sal: *mut *mut sockaddr) {
     }
     _efree(sal as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn php_network_getaddresses(
+pub unsafe fn php_network_getaddresses(
     mut host: *const ::core::ffi::c_char,
     mut socktype: ::core::ffi::c_int,
     mut sal: *mut *mut *mut sockaddr,

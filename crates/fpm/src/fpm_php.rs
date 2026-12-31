@@ -585,7 +585,7 @@ pub unsafe extern "C" fn fpm_php_init_child(
     php_child_init();
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_php_limit_extensions(
+pub unsafe fn fpm_php_limit_extensions(
     mut path: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut p: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

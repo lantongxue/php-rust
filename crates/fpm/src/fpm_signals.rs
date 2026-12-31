@@ -281,7 +281,7 @@ unsafe fn sig_handler(mut signo: ::core::ffi::c_int) {
     });
     *__errno_location() = saved_errno;
 }
-pub unsafe extern "C" fn fpm_signals_init_main() -> ::core::ffi::c_int {
+pub unsafe fn fpm_signals_init_main() -> ::core::ffi::c_int {
     let mut act: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 {
             sa_handler: None,
@@ -446,7 +446,7 @@ pub unsafe extern "C" fn fpm_signals_init_child() -> ::core::ffi::c_int {
 pub unsafe fn fpm_signals_get_fd() -> ::core::ffi::c_int {
     return sp[0 as ::core::ffi::c_int as usize];
 }
-pub unsafe extern "C" fn fpm_signals_init_mask() -> ::core::ffi::c_int {
+pub unsafe fn fpm_signals_init_mask() -> ::core::ffi::c_int {
     static init_signal_array: [::core::ffi::c_int; 3] = [SIGUSR1, SIGUSR2, SIGCHLD];
     let mut size: size_t = (::core::mem::size_of::<[::core::ffi::c_int; 3]>() as size_t)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_int>() as size_t);
@@ -508,7 +508,7 @@ pub unsafe extern "C" fn fpm_signals_init_mask() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_signals_block() -> ::core::ffi::c_int {
+pub unsafe fn fpm_signals_block() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int
         > sigprocmask(
             SIG_BLOCK,
@@ -526,7 +526,7 @@ pub unsafe extern "C" fn fpm_signals_block() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_signals_child_block() -> ::core::ffi::c_int {
+pub unsafe fn fpm_signals_child_block() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int
         > sigprocmask(
             SIG_BLOCK,
@@ -544,7 +544,7 @@ pub unsafe extern "C" fn fpm_signals_child_block() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_signals_unblock() -> ::core::ffi::c_int {
+pub unsafe fn fpm_signals_unblock() -> ::core::ffi::c_int {
     let mut all_signals: sigset_t = __sigset_t { __val: [0; 16] };
     sigfillset(&raw mut all_signals);
     if 0 as ::core::ffi::c_int

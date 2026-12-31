@@ -780,7 +780,7 @@ unsafe extern "C" fn rb_get_iterator(
 }
 
 /// resourcebundle_register_class
-pub unsafe extern "C" fn resourcebundle_register_class() {
+pub unsafe fn resourcebundle_register_class() {
     let ce = register_internal_class(
         b"ResourceBundle\0",
         &raw const CLASS_RESOURCEBUNDLE_METHODS as *const zend_function_entry,
@@ -1020,7 +1020,7 @@ pub unsafe fn zim_IntlDatePatternGenerator_getBestPattern(
 }
 
 /// dateformat_register_IntlDatePatternGenerator_class
-pub unsafe extern "C" fn dateformat_register_IntlDatePatternGenerator_class() {
+pub unsafe fn dateformat_register_IntlDatePatternGenerator_class() {
     let ce = register_internal_class(
         b"IntlDatePatternGenerator\0",
         &raw const CLASS_INTLDATEPATTERNGENERATOR_METHODS as *const zend_function_entry,
@@ -1131,7 +1131,7 @@ unsafe fn spoof_clone_obj(
 }
 
 /// spoofchecker_register_Spoofchecker_class
-pub unsafe extern "C" fn spoofchecker_register_Spoofchecker_class() {
+pub unsafe fn spoofchecker_register_Spoofchecker_class() {
     let ce = register_internal_class(
         b"Spoofchecker\0",
         &raw const CLASS_SPOOFCHECKER_METHODS as *const zend_function_entry,

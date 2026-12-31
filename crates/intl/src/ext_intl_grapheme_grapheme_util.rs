@@ -137,7 +137,7 @@ unsafe fn grapheme_iterator_slot() -> *mut *mut UBreakIterator {
 }
 
 /// grapheme_close_global_iterator - clean up
-pub unsafe extern "C" fn grapheme_close_global_iterator() {
+pub unsafe fn grapheme_close_global_iterator() {
     let slot = grapheme_iterator_slot();
     if php_zend_type_core::ptr_is_present((*slot).is_null()) {
         ubrk_close(*slot);
@@ -220,7 +220,7 @@ pub unsafe extern "C" fn grapheme_ascii_check(day: *const u8, mut len: usize) ->
 }
 
 /// grapheme_split_string
-pub unsafe extern "C" fn grapheme_split_string(
+pub unsafe fn grapheme_split_string(
     text: *const u16,
     text_length: i32,
     boundary_array: *mut i32,
@@ -248,7 +248,7 @@ pub unsafe extern "C" fn grapheme_split_string(
 }
 
 /// grapheme_count_graphemes
-pub unsafe extern "C" fn grapheme_count_graphemes(
+pub unsafe fn grapheme_count_graphemes(
     bi: *mut UBreakIterator,
     string: *mut u16,
     string_len: i32,
@@ -270,7 +270,7 @@ pub unsafe extern "C" fn grapheme_count_graphemes(
 }
 
 /// grapheme_get_haystack_offset
-pub unsafe extern "C" fn grapheme_get_haystack_offset(
+pub unsafe fn grapheme_get_haystack_offset(
     bi: *mut UBreakIterator,
     mut offset: i32,
 ) -> i32 {
@@ -303,7 +303,7 @@ pub unsafe extern "C" fn grapheme_get_haystack_offset(
 }
 
 /// grapheme_strrpos_ascii: borrowed from ext/standard/string.c
-pub unsafe extern "C" fn grapheme_strrpos_ascii(
+pub unsafe fn grapheme_strrpos_ascii(
     haystack: *mut ::core::ffi::c_char,
     haystack_len: usize,
     needle: *mut ::core::ffi::c_char,
@@ -364,7 +364,7 @@ unsafe fn grapheme_usearch_next_from(
 }
 
 /// grapheme_strpos_utf16
-pub unsafe extern "C" fn grapheme_strpos_utf16(
+pub unsafe fn grapheme_strpos_utf16(
     haystack: *mut ::core::ffi::c_char,
     haystack_len: usize,
     needle: *mut ::core::ffi::c_char,

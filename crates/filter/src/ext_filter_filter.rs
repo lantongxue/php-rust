@@ -935,7 +935,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 3] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 3];
-pub extern "C" fn php_filter_init_globals(
+pub fn php_filter_init_globals(
     filter_globals_0: &mut zend_filter_globals,
 ) {
     (*filter_globals_0).post_array.u1.type_info = IS_UNDEF as uint32_t;

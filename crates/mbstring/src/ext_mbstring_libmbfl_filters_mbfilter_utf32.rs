@@ -372,7 +372,7 @@ pub unsafe fn mbfl_filt_conv_utf32_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_utf32be_wchar(
+pub unsafe fn mbfl_filt_conv_utf32be_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -450,7 +450,7 @@ pub unsafe fn mbfl_filt_conv_wchar_utf32be(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_utf32le_wchar(
+pub unsafe fn mbfl_filt_conv_utf32le_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {

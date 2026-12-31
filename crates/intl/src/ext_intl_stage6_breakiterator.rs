@@ -496,7 +496,7 @@ unsafe fn bi_is_boundary(bio: *mut breakiter_layout, offset: i32) -> bool {
 // ---- registration ----
 
 /// breakiterator_register_BreakIterator_class
-pub unsafe extern "C" fn breakiterator_register_BreakIterator_class() {
+pub unsafe fn breakiterator_register_BreakIterator_class() {
     let ce = register_internal_class(
         b"IntlBreakIterator\0",
         &raw const CLASS_INTLBREAKITERATOR_METHODS as *const zend_function_entry,
@@ -544,7 +544,7 @@ pub unsafe extern "C" fn breakiterator_register_BreakIterator_class() {
 }
 
 /// breakiterator_register_IntlPartsIterator_class
-pub unsafe extern "C" fn breakiterator_register_IntlPartsIterator_class() {
+pub unsafe fn breakiterator_register_IntlPartsIterator_class() {
     let ce = register_subclass(
         b"IntlPartsIterator\0",
         &raw const CLASS_INTLPARTSITERATOR_METHODS as *const zend_function_entry,

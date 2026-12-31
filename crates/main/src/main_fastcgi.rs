@@ -880,7 +880,7 @@ pub unsafe fn fcgi_init() -> ::core::ffi::c_int {
     }
     return is_fastcgi;
 }
-pub unsafe extern "C" fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
+pub unsafe fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_zero(is_initialized) { return fcgi_init() } else { return is_fastcgi };
 }
 pub unsafe fn fcgi_shutdown() {
@@ -905,7 +905,7 @@ unsafe fn is_port_number(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fcgi_listen(
+pub unsafe fn fcgi_listen(
     mut path: *const ::core::ffi::c_char,
     mut backlog: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

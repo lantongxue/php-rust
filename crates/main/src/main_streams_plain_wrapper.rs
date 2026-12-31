@@ -1688,7 +1688,7 @@ unsafe fn php_plain_files_dir_opener(
     }
     return stream;
 }
-pub unsafe extern "C" fn _php_stream_fopen(
+pub unsafe fn _php_stream_fopen(
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut opened_path: *mut *mut zend_string,

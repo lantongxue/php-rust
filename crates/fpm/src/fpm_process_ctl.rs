@@ -532,7 +532,7 @@ unsafe fn fpm_pctl_action_next() {
     fpm_signal_sent = sig;
     fpm_pctl_timeout_set(timeout);
 }
-pub unsafe extern "C" fn fpm_pctl(
+pub unsafe fn fpm_pctl(
     mut new_state: ::core::ffi::c_int,
     mut action: ::core::ffi::c_int,
 ) {

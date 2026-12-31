@@ -1238,7 +1238,7 @@ unsafe fn im_round_helper(
         return ceil(value - 0.5f64)
     };
 }
-pub unsafe extern "C" fn php_imagick_thumbnail_dimensions(
+pub unsafe fn php_imagick_thumbnail_dimensions(
     mut magick_wand: *mut MagickWand,
     mut bestfit: zend_bool,
     mut desired_width: zend_long,
@@ -1267,7 +1267,7 @@ pub unsafe extern "C" fn php_imagick_thumbnail_dimensions(
         None => return false,
     }
 }
-pub unsafe extern "C" fn php_imagick_validate_map(
+pub unsafe fn php_imagick_validate_map(
     mut map: *const ::core::ffi::c_char,
 ) -> zend_bool {
     return crate::imagick_core::validate_map(

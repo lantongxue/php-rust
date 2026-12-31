@@ -78,7 +78,7 @@ unsafe fn php_opt_error(
     return PHP_GETOPT_INVALID_ARG;
 }
 pub static mut php_optidx: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-pub unsafe extern "C" fn php_getopt(
+pub unsafe fn php_getopt(
     mut argc: ::core::ffi::c_int,
     mut argv: *const *mut ::core::ffi::c_char,
     mut opts: *const opt_struct,

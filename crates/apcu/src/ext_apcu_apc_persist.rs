@@ -947,7 +947,7 @@ unsafe fn apc_persist_create_entry(
 unsafe fn apc_persist_sma_init_entry(mut entry: *mut apc_cache_entry_t) {
     (*entry).ref_count = 1 as zend_long;
 }
-pub unsafe extern "C" fn apc_persist(
+pub unsafe fn apc_persist(
     mut sma: *mut apc_sma_t,
     mut serializer: *mut apc_serializer_t,
     mut key: *mut zend_string,

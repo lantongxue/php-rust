@@ -4319,7 +4319,7 @@ pub unsafe fn zm_startup_hash(
 /// class table every request, so the class must be re-registered
 /// each time, while the hashtable + algo registration in
 /// zm_startup_hash runs Once.
-pub unsafe extern "C" fn hash_register_classes() {
+pub unsafe fn hash_register_classes() {
     php_hashcontext_ce = register_class_HashContext();
     (*php_hashcontext_ce).c2rust_unnamed_0.create_object = Some(
         php_hashcontext_create,
@@ -7060,7 +7060,7 @@ static mut class_HashContext_methods: [zend_function_entry; 5] = [_zend_function
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 5];
-pub unsafe extern "C" fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"HASH_HMAC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),

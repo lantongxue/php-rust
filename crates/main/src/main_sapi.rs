@@ -131,13 +131,13 @@ pub unsafe fn sapi_startup(sf: *mut sapi_module_struct) {
     sapi_globals_ctor(&raw mut sapi_globals);
 }
 
-pub unsafe extern "C" fn sapi_shutdown() {
+pub unsafe fn sapi_shutdown() {
     sapi_globals_dtor(&raw mut sapi_globals);
 }
 
 // main/SAPI.c:502-572 (sapi_deactivate_module /
 // sapi_deactivate_destroy / sapi_deactivate).
-pub unsafe extern "C" fn sapi_deactivate_module() {
+pub unsafe fn sapi_deactivate_module() {
     let sg = &raw mut sapi_globals;
     zend_llist_destroy(&raw mut (*sg).sapi_headers.headers as *mut php_zend_layout::ZendLlist);
     if php_zend_type_core::ptr_is_present((*sg).request_info.request_body.is_null()) {
@@ -177,7 +177,7 @@ pub unsafe extern "C" fn sapi_deactivate_module() {
     }
 }
 
-pub unsafe extern "C" fn sapi_deactivate_destroy() {
+pub unsafe fn sapi_deactivate_destroy() {
     let sg = &raw mut sapi_globals;
     if php_zend_type_core::ptr_is_present((*sg).rfc1867_uploaded_files.is_null()) {
         destroy_uploaded_files_hash();
@@ -197,13 +197,13 @@ pub unsafe extern "C" fn sapi_deactivate_destroy() {
     (*sg).global_request_time = 0.0;
 }
 
-pub unsafe extern "C" fn sapi_deactivate() {
+pub unsafe fn sapi_deactivate() {
     sapi_deactivate_module();
     sapi_deactivate_destroy();
 }
 
 // main/SAPI.c:565-572 (sapi_initialize_empty_request).
-pub unsafe extern "C" fn sapi_initialize_empty_request() {
+pub unsafe fn sapi_initialize_empty_request() {
     let sg = &raw mut sapi_globals;
     (*sg).server_context = std::ptr::null_mut();
     (*sg).request_info.request_method = std::ptr::null_mut();

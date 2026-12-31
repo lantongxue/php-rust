@@ -590,7 +590,7 @@ pub static mut msgpack_functions: [zend_function_entry; 5] = [_zend_function_ent
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 5];
-pub unsafe extern "C" fn msgpack_init_globals(
+pub unsafe fn msgpack_init_globals(
     mut msgpack_globals_0: *mut zend_msgpack_globals,
 ) {
     if core_globals.display_errors != 0 {
@@ -903,7 +903,7 @@ pub unsafe fn php_msgpack_serialize(
     msgpack_serialize_zval(buf, val, var_hash as *mut HashTable);
     msgpack_serialize_var_destroy(&raw mut var_hash);
 }
-pub unsafe extern "C" fn php_msgpack_unserialize(
+pub unsafe fn php_msgpack_unserialize(
     mut return_value: *mut zval,
     mut str: *mut ::core::ffi::c_char,
     mut str_len: size_t,

@@ -997,7 +997,7 @@ unsafe fn append_ini_path(
     }
     strlcat(php_ini_search_path, path, search_path_size);
 }
-pub unsafe extern "C" fn php_init_config() {
+pub unsafe fn php_init_config() {
     let mut php_ini_file_name: *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut php_ini_search_path: *mut ::core::ffi::c_char =
@@ -1668,7 +1668,7 @@ pub unsafe fn php_parse_user_ini_file(
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn php_ini_activate_config(
+pub unsafe fn php_ini_activate_config(
     mut source_hash: *const HashTable,
     mut modify_type: ::core::ffi::c_int,
     mut stage: ::core::ffi::c_int,
@@ -1757,7 +1757,7 @@ pub unsafe fn cfg_get_entry(
 ) -> *mut zval {
     return zend_hash_str_find(&raw mut configuration_hash, name, name_length) as *mut zval;
 }
-pub unsafe extern "C" fn cfg_get_long(
+pub unsafe fn cfg_get_long(
     mut varname: *const ::core::ffi::c_char,
     mut result: *mut zend_long,
 ) -> zend_result {

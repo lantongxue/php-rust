@@ -81,7 +81,7 @@ pub unsafe fn fpm_trace_ready(mut pid: pid_t) -> ::core::ffi::c_int {
     traced_pid = pid;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_trace_close(mut pid: pid_t) -> ::core::ffi::c_int {
+pub unsafe fn fpm_trace_close(mut pid: pid_t) -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_long
         > ptrace(
             PTRACE_DETACH,
@@ -103,7 +103,7 @@ pub unsafe extern "C" fn fpm_trace_close(mut pid: pid_t) -> ::core::ffi::c_int {
     traced_pid = 0 as ::core::ffi::c_int as pid_t;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_trace_get_long(
+pub unsafe fn fpm_trace_get_long(
     mut addr: ::core::ffi::c_long,
     mut data: *mut ::core::ffi::c_long,
 ) -> ::core::ffi::c_int {

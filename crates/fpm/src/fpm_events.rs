@@ -542,7 +542,7 @@ pub unsafe extern "C" fn fpm_event_init_main() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
+pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
     static mut signal_fd_event: fpm_event_s = fpm_event_s {
         fd: 0,
         timeout: timeval { tv_sec: 0, tv_usec: 0 },

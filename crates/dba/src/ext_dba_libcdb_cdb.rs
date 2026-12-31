@@ -266,7 +266,7 @@ unsafe fn cdb_match(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn cdb_hash(
+pub unsafe fn cdb_hash(
     mut buf: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
 ) -> uint32 {

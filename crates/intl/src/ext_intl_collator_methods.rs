@@ -656,7 +656,7 @@ unsafe fn collator_skip_ws(mut end_ptr: *const u16) -> *const u16 {
 }
 
 /// collator_is_numeric(): returns IS_LONG / IS_DOUBLE / 0
-pub unsafe extern "C" fn collator_is_numeric(
+pub unsafe fn collator_is_numeric(
     str_: *mut u16,
     length: i32,
     lval: *mut i64,

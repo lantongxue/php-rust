@@ -305,7 +305,7 @@ pub unsafe fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_setup_sapi_content_types() -> ::core::ffi::c_int {
+pub unsafe fn php_setup_sapi_content_types() -> ::core::ffi::c_int {
     sapi_register_post_entries(&raw const php_post_entries.0 as *const sapi_post_entry);
     return SUCCESS as ::core::ffi::c_int;
 }

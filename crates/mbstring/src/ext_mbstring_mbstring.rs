@@ -24186,7 +24186,7 @@ pub static mut ext_functions: [zend_function_entry; 66] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 66];
-pub unsafe extern "C" fn register_mbstring_symbols(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn register_mbstring_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"MB_ONIGURUMA_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),

@@ -117,7 +117,7 @@ pub static mut fpm_globals: fpm_globals_s = fpm_globals_s {
     force_stderr: 0 as ::core::ffi::c_int,
     send_config_pipe: [0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int],
 };
-pub unsafe extern "C" fn fpm_init(
+pub unsafe fn fpm_init(
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut ::core::ffi::c_char,
     mut config: *mut ::core::ffi::c_char,

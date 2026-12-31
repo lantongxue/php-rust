@@ -717,7 +717,7 @@ pub unsafe fn php_output_activate() -> ::core::ffi::c_int {
     output_globals.flags |= PHP_OUTPUT_ACTIVATED;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_output_deactivate() {
+pub unsafe fn php_output_deactivate() {
     let mut handler: *mut *mut php_output_handler =
         ::core::ptr::null_mut::<*mut php_output_handler>();
     if php_zend_type_core::flags_any_set(output_globals.flags, PHP_OUTPUT_ACTIVATED) {
@@ -763,7 +763,7 @@ pub unsafe fn php_output_get_status() -> ::core::ffi::c_int {
         }))
         & 0xff as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_output_write_unbuffered(
+pub unsafe fn php_output_write_unbuffered(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {

@@ -202,7 +202,7 @@ pub unsafe fn php_startup_ticks() {
         1 as ::core::ffi::c_uchar,
     );
 }
-pub unsafe extern "C" fn php_deactivate_ticks() {
+pub unsafe fn php_deactivate_ticks() {
     zend_llist_clean(&raw mut core_globals.tick_functions);
 }
 pub unsafe fn php_shutdown_ticks(mut core_globals_0: *mut php_core_globals) {

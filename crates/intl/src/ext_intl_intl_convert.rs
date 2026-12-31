@@ -357,7 +357,7 @@ pub unsafe extern "C" fn intl_convert_utf16_to_utf8(
         as ::core::ffi::c_char;
     return dst;
 }
-pub unsafe extern "C" fn intl_convert_utf8_offset_to_utf16(
+pub unsafe fn intl_convert_utf8_offset_to_utf16(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut position: *mut int32_t,
@@ -387,7 +387,7 @@ pub unsafe extern "C" fn intl_convert_utf8_offset_to_utf16(
     *position = utf16_position;
     return true_0 != 0;
 }
-pub unsafe extern "C" fn intl_convert_utf16_offset_to_utf8(
+pub unsafe fn intl_convert_utf16_offset_to_utf8(
     mut str: *const UChar,
     mut str_len: int32_t,
     mut position: int32_t,

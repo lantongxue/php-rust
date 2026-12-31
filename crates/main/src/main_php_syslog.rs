@@ -300,7 +300,7 @@ pub unsafe fn php_openlog(
     openlog(ident, option, facility);
     core_globals.have_called_openlog = true;
 }
-pub unsafe extern "C" fn php_closelog() {
+pub unsafe fn php_closelog() {
     closelog();
     core_globals.have_called_openlog = false;
 }

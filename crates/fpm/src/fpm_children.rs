@@ -313,7 +313,7 @@ pub unsafe extern "C" fn fpm_children_free(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_children_bury() {
+pub unsafe fn fpm_children_bury() {
     let mut status: ::core::ffi::c_int = 0;
     let mut pid: pid_t = 0;
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();

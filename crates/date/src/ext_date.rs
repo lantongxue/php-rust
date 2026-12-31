@@ -2797,7 +2797,7 @@ pub unsafe extern "C" fn php_format_date(
     timelib_time_dtor(t);
     return string;
 }
-pub unsafe extern "C" fn php_idate(
+pub unsafe fn php_idate(
     mut format: ::core::ffi::c_char,
     mut ts: time_t,
     mut localtime: bool,
@@ -4740,7 +4740,7 @@ unsafe fn date_interval_has_property(
     }
     return retval;
 }
-pub unsafe extern "C" fn date_register_classes() {
+pub unsafe fn date_register_classes() {
     date_ce_interface = register_class_DateTimeInterface();
     (*date_ce_interface)
         .c2rust_unnamed_0
@@ -25799,7 +25799,7 @@ static mut class_DatePeriod_methods: [zend_function_entry; 12] = [_zend_function
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 12];
-pub unsafe extern "C" fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn register_php_date_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"DATE_ATOM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),

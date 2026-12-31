@@ -2312,7 +2312,7 @@ pub unsafe fn ap_php_vsnprintf(
     let mut cc: size_t = strx_printv(buf, len, format, ap.as_va_list());
     return cc as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn ap_php_vasprintf(
+pub unsafe fn ap_php_vasprintf(
     mut buf: *mut *mut ::core::ffi::c_char,
     mut format: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,

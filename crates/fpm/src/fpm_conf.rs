@@ -2928,7 +2928,7 @@ unsafe extern "C" fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_conf_unlink_pid() -> ::core::ffi::c_int {
+pub unsafe fn fpm_conf_unlink_pid() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(fpm_global_config.pid_file.is_null()) {
         if 0 as ::core::ffi::c_int > unlink(fpm_global_config.pid_file) {
             zlog_ex(
@@ -2944,7 +2944,7 @@ pub unsafe extern "C" fn fpm_conf_unlink_pid() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_conf_write_pid() -> ::core::ffi::c_int {
+pub unsafe fn fpm_conf_write_pid() -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present(fpm_global_config.pid_file.is_null()) {
         let mut buf: [::core::ffi::c_char; 64] = [0; 64];

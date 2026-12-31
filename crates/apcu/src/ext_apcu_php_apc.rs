@@ -548,7 +548,7 @@ pub static mut apc_str_deletion_time: *mut zend_string = ::core::ptr::null::<
 >() as *mut zend_string;
 pub static mut apc_str_hits: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-pub unsafe extern "C" fn php_apc_init_globals(mut apcu_globals_0: *mut zend_apcu_globals) {
+pub unsafe fn php_apc_init_globals(mut apcu_globals_0: *mut zend_apcu_globals) {
     (*apcu_globals_0).initialized = false;
     (*apcu_globals_0).slam_defense = false;
     (*apcu_globals_0).expunge_threshold = 0 as ::core::ffi::c_int

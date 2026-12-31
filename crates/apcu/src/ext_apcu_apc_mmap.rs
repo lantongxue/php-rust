@@ -122,7 +122,7 @@ pub unsafe extern "C" fn apc_mmap(
     }
     return shmaddr;
 }
-pub unsafe extern "C" fn apc_unmap(
+pub unsafe fn apc_unmap(
     mut shmaddr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {

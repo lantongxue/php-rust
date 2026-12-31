@@ -1701,7 +1701,7 @@ pub unsafe fn msgpack_convert_object(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn msgpack_convert_template(
+pub unsafe fn msgpack_convert_template(
     mut return_value: *mut zval,
     mut tpl: *mut zval,
     mut value: *mut zval,

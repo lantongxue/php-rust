@@ -520,7 +520,7 @@ pub unsafe fn zif_dl_test_frameless(
     (*__z_0).value.lval = value;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zflf_dl_test_frameless_1(
+pub unsafe fn zflf_dl_test_frameless_1(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
 ) {
@@ -906,7 +906,7 @@ pub static mut dl_test_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub extern "C" fn get_module() -> *mut zend_module_entry {
+pub fn get_module() -> *mut zend_module_entry {
     return &raw mut dl_test_module_entry;
 }
 pub const PHP_DL_TEST_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;

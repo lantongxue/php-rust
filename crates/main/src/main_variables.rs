@@ -722,7 +722,7 @@ unsafe fn php_register_variable_quick(
     zend_hash_update_ind(ht, key as *mut zend_string, val as *mut zval);
     zend_string_release_ex(key as *mut zend_string, false);
 }
-pub unsafe extern "C" fn php_register_known_variable(
+pub unsafe fn php_register_known_variable(
     mut var_name: *const ::core::ffi::c_char,
     mut var_name_len: size_t,
     mut value: *mut zval,
@@ -9821,7 +9821,7 @@ unsafe fn _php_import_environment_variables(mut array_ptr: *mut zval) {
 unsafe fn _php_load_environment_variables(mut array_ptr: *mut zval) {
     php_import_environment_variables.expect("non-null function pointer")(array_ptr);
 }
-pub unsafe extern "C" fn php_build_argv(
+pub unsafe fn php_build_argv(
     mut s: *const ::core::ffi::c_char,
     mut track_vars_array: *mut zval,
 ) {
@@ -10136,7 +10136,7 @@ unsafe fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mut HashTable
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn php_hash_environment() -> zend_result {
+pub unsafe fn php_hash_environment() -> zend_result {
     memset(
         &raw mut core_globals.http_globals as *mut zval as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
