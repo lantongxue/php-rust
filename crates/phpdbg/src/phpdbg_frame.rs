@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg::phpdbg_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_known_strings;
@@ -38,7 +39,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut output_globals: zend_output_globals;
-    static mut phpdbg_globals: zend_phpdbg_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

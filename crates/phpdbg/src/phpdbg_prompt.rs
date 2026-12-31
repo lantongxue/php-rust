@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::phpdbg::phpdbg_globals;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_API::add_next_index_long;
@@ -171,7 +172,6 @@ extern "C" {
     fn phpdbg_list_watchpoints();
     fn phpdbg_list_function_byname(_: *const ::core::ffi::c_char, _: size_t);
     static phpdbg_help_commands: [phpdbg_command_t; 0];
-    static mut phpdbg_globals: zend_phpdbg_globals;
     fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
     fn phpdbg_free_err_buf();
     fn phpdbg_do_print_stack(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
