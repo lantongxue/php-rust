@@ -216,15 +216,7 @@ pub unsafe fn lxb_css_log_not_supported(
         description,
     );
 }
-pub unsafe fn lxb_css_log_type_by_id(
-    mut type_0: lxb_css_log_type_t,
-    mut out_length: *mut size_t,
-) -> *const lxb_char_t {
-    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-        *out_length = lxb_css_log_types_map[type_0 as usize].length;
-    }
-    return lxb_css_log_types_map[type_0 as usize].msg as *const lxb_char_t;
-}
+
 
 
 

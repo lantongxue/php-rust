@@ -358,35 +358,8 @@ pub unsafe extern "C" fn uriSetPathMmA(
 }
 
 
-unsafe fn uriDropEmptyFirstPathSegmentW(
-    mut uri: *mut UriUriW,
-    mut memory: *mut UriMemoryManager,
-) {
-    let originalHead: *mut UriPathSegmentW = (*uri).pathHead;
-    (*uri).pathHead = (*(*uri).pathHead).next as *mut UriPathSegmentW;
-    (*originalHead).text.first = ::core::ptr::null::<wchar_t>();
-    (*originalHead).text.afterLast = ::core::ptr::null::<wchar_t>();
-    (*memory)
-        .free
-        .expect(
-            "non-null function pointer",
-        )(
-        memory as *mut UriMemoryManagerStruct,
-        originalHead as *mut ::core::ffi::c_void,
-    );
-}
-unsafe fn uriTransformEmptyLeadPathSegmentsW(
-    mut uri: *mut UriUriW,
-    mut memory: *mut UriMemoryManager,
-) {
-    if uriHasHostW(uri) == URI_TRUE || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null())
-        || (*(*uri).pathHead).text.first != (*(*uri).pathHead).text.afterLast
-    {
-        return;
-    }
-    uriDropEmptyFirstPathSegmentW(uri, memory);
-    (*uri).absolutePath = URI_TRUE as UriBool;
-}
+
+
 
 
 

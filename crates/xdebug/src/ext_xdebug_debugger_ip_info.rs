@@ -223,73 +223,10 @@ pub const NLMSG_ERROR: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const NLMSG_DONE: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;
 pub const RTA_ALIGNTO: ::core::ffi::c_uint = 4 as ::core::ffi::c_uint;
 pub const BUFFER_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-unsafe fn convert_to_quad(
-    mut domain: ::core::ffi::c_int,
-    mut buf: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_char {
-    let mut ip: *mut ::core::ffi::c_char = calloc(
-        1 as size_t,
-        (INET6_ADDRSTRLEN + 1 as ::core::ffi::c_int) as size_t,
-    ) as *mut ::core::ffi::c_char;
-    inet_ntop(domain, buf, ip, INET6_ADDRSTRLEN as socklen_t);
-    return ip;
-}
 
 
-unsafe fn parse_ifa_msg(
-    mut ifa: *mut ifaddrmsg,
-    mut buf: *mut ::core::ffi::c_void,
-    mut len: size_t,
-    mut wanted_iface: *const ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_char {
-    let mut ifname: [::core::ffi::c_char; 16] = [0; 16];
-    let mut rta: *mut rtattr = ::core::ptr::null_mut::<rtattr>();
-    let mut fa: ::core::ffi::c_int = (*ifa).ifa_family as ::core::ffi::c_int;
-    if_indextoname(
-        (*ifa).ifa_index as ::core::ffi::c_uint,
-        &raw mut ifname as *mut ::core::ffi::c_char,
-    );
-    if strcmp(&raw mut ifname as *mut ::core::ffi::c_char, wanted_iface)
-        != 0 as ::core::ffi::c_int
-    {
-        return ::core::ptr::null_mut::<::core::ffi::c_char>();
-    }
-    rta = buf as *mut rtattr;
-    while len >= ::core::mem::size_of::<rtattr>() as ::core::ffi::c_int as size_t
-        && (*rta).rta_len as usize >= ::core::mem::size_of::<rtattr>() as usize
-        && (*rta).rta_len as size_t <= len
-    {
-        if (*rta).rta_type as ::core::ffi::c_int == IFA_ADDRESS as ::core::ffi::c_int {
-            return convert_to_quad(
-                fa,
-                (rta as *mut ::core::ffi::c_char)
-                    .offset(
-                        ((::core::mem::size_of::<rtattr>() as usize)
-                            .wrapping_add(RTA_ALIGNTO as usize)
-                            .wrapping_sub(1 as usize)
-                            & !RTA_ALIGNTO.wrapping_sub(1 as ::core::ffi::c_uint)
-                                as usize)
-                            .wrapping_add(0 as usize) as isize,
-                    ) as *mut ::core::ffi::c_void,
-            );
-        }
-        len = len
-            .wrapping_sub(
-                (((*rta).rta_len as ::core::ffi::c_uint)
-                    .wrapping_add(RTA_ALIGNTO)
-                    .wrapping_sub(1 as ::core::ffi::c_uint)
-                    & !RTA_ALIGNTO.wrapping_sub(1 as ::core::ffi::c_uint)) as size_t,
-            );
-        rta = (rta as *mut ::core::ffi::c_char)
-            .offset(
-                (((*rta).rta_len as ::core::ffi::c_uint)
-                    .wrapping_add(RTA_ALIGNTO)
-                    .wrapping_sub(1 as ::core::ffi::c_uint)
-                    & !RTA_ALIGNTO.wrapping_sub(1 as ::core::ffi::c_uint)) as isize,
-            ) as *mut rtattr;
-    }
-    return ::core::ptr::null_mut::<::core::ffi::c_char>();
-}
+
+
 
 
 unsafe fn get_gateway_and_iface(

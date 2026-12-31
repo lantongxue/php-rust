@@ -8764,58 +8764,13 @@ pub unsafe extern "C" fn zend_fcall_info_init(
     (*fci).named_params = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
 }
-pub unsafe fn zend_fcall_info_args_clear(
-    mut fci: *mut zend_fcall_info,
-    mut free_mem: bool,
-) {
-    if crate::zend_type_core::ptr_is_present((*fci).params.is_null()) {
-        let mut p: *mut zval = (*fci).params;
-        let mut end: *mut zval = p.offset((*fci).param_count as isize);
-        while p != end {
-            i_zval_ptr_dtor(p as *mut zval);
-            p = p.offset(1);
-        }
-        if free_mem {
-            _efree((*fci).params as *mut ::core::ffi::c_void);
-            (*fci).params = ::core::ptr::null_mut::<zval>();
-        }
-    }
-    (*fci).param_count = 0 as uint32_t;
-}
 
 
 
 
 
-pub unsafe fn zend_fcall_info_argv(
-    mut fci: *mut zend_fcall_info,
-    mut argc: uint32_t,
-    mut argv: *mut VaListImpl,
-) {
-    zend_fcall_info_args_clear(fci, crate::zend_type_core::value_is_zero(argc));
-    if crate::zend_type_core::value_is_nonzero(argc) {
-        let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
-        (*fci).param_count = argc;
-        (*fci).params = _erealloc(
-            (*fci).params as *mut ::core::ffi::c_void,
-            ((*fci).param_count as size_t).wrapping_mul(::core::mem::size_of::<zval>() as size_t),
-        ) as *mut zval;
-        let mut i: uint32_t = 0 as uint32_t;
-        while i < argc {
-            arg = (*argv).arg::<*mut zval>();
-            let mut _z1: *mut zval = (*fci).params.offset(i as isize) as *mut zval;
-            let mut _z2: *const zval = arg;
-            let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-            let mut _t: uint32_t = (*_z2).u1.type_info;
-            (*_z1).value.counted = _gc;
-            (*_z1).u1.type_info = _t;
-            if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-                zend_gc_addref(&mut (*_gc).gc);
-            }
-            i = i.wrapping_add(1);
-        }
-    }
-}
+
+
 
 
 pub unsafe fn zend_get_callable_zval_from_fcc(

@@ -6503,60 +6503,7 @@ unsafe fn lxb_url_percent_decode(
     (*str).length = dp.offset_from((*str).data) as ::core::ffi::c_long as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe fn lxb_url_percent_decode_plus(
-    mut data: *const lxb_char_t,
-    mut end: *const lxb_char_t,
-    mut str: *mut lexbor_str_t,
-    mut mraw: *mut lexbor_mraw_t,
-) -> lxb_status_t {
-    let mut c: lxb_char_t = 0;
-    let mut dp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut status: lxb_status_t = 0;
-    let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    status = lxb_url_str_init(
-        str,
-        mraw,
-        (end.offset_from(data) as ::core::ffi::c_long + 1 as ::core::ffi::c_long)
-            as size_t,
-    );
-    if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        return status;
-    }
-    p = data;
-    dp = (*str).data;
-    while p < end {
-        let fresh38 = p;
-        p = p.offset(1);
-        c = *fresh38;
-        if c as ::core::ffi::c_int != '%' as i32 {
-            if c as ::core::ffi::c_int == '+' as i32 {
-                c = ' ' as i32 as lxb_char_t;
-            }
-            let fresh39 = dp;
-            dp = dp.offset(1);
-            *fresh39 = c;
-        } else {
-            if p.offset(2 as ::core::ffi::c_int as isize) <= end
-                && lexbor_str_res_map_hex[*p.offset(0 as ::core::ffi::c_int as isize)
-                    as usize] as ::core::ffi::c_int != 0xff as ::core::ffi::c_int
-                && lexbor_str_res_map_hex[*p.offset(1 as ::core::ffi::c_int as isize)
-                    as usize] as ::core::ffi::c_int != 0xff as ::core::ffi::c_int
-            {
-                c = ((lexbor_str_res_map_hex[*p.offset(0 as ::core::ffi::c_int as isize)
-                    as usize] as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                    | lexbor_str_res_map_hex[*p.offset(1 as ::core::ffi::c_int as isize)
-                        as usize] as ::core::ffi::c_int) as lxb_char_t;
-                p = p.offset(2 as ::core::ffi::c_int as isize);
-            }
-            let fresh40 = dp;
-            dp = dp.offset(1);
-            *fresh40 = c;
-        }
-    }
-    *dp = '\0' as i32 as lxb_char_t;
-    (*str).length = dp.offset_from((*str).data) as ::core::ffi::c_long as size_t;
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 pub unsafe fn lxb_url_erase(mut url: *mut lxb_url_t) {
     if php_zend_type_core::ptr_is_absent(url.is_null()) {
         return;
@@ -7459,45 +7406,10 @@ pub unsafe extern "C" fn lxb_url_clone(
     return ::core::ptr::null_mut::<lxb_url_t>();
 }
 
-#[inline]
-unsafe fn lxb_url_search_params_entry(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut last: *mut lxb_url_search_entry_t,
-    mut mraw: *mut lexbor_mraw_t,
-    mut query: *const lxb_char_t,
-    mut p: *const lxb_char_t,
-    mut status: *mut lxb_status_t,
-) -> *mut lxb_url_search_entry_t {
-    let mut entry: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    entry = lexbor_mraw_calloc(
-        mraw,
-        ::core::mem::size_of::<lxb_url_search_entry_t>() as size_t,
-    ) as *mut lxb_url_search_entry_t;
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        *status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
-            as lxb_status_t;
-        return ::core::ptr::null_mut::<lxb_url_search_entry_t>();
-    }
-    (*last).next = entry;
-    (*entry).prev = last;
-    (*entry).next = ::core::ptr::null_mut::<lxb_url_search_entry_t>();
-    (*search_params).length = (*search_params).length.wrapping_add(1 as size_t);
-    *status = lxb_url_percent_decode_plus(query, p, &raw mut (*entry).name, mraw);
-    return entry;
-}
 
 
-unsafe fn lxb_url_search_params_entry_destroy(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut entry: *mut lxb_url_search_entry_t,
-) {
-    let mut mraw: *mut lexbor_mraw_t = (*search_params).mraw;
-    lexbor_str_destroy(&raw mut (*entry).name, mraw, false_0 != 0);
-    lexbor_str_destroy(&raw mut (*entry).value, mraw, false_0 != 0);
-    lexbor_mraw_free(mraw, entry as *mut ::core::ffi::c_void);
-}
+
+
 
 
 
