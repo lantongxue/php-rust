@@ -1,34 +1,6 @@
 pub type timelib_sll = ::core::ffi::c_longlong;
-static m_table_common: [::core::ffi::c_int; 13] = [
-    -(1 as ::core::ffi::c_int),
-    0 as ::core::ffi::c_int,
-    3 as ::core::ffi::c_int,
-    3 as ::core::ffi::c_int,
-    6 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    4 as ::core::ffi::c_int,
-    6 as ::core::ffi::c_int,
-    2 as ::core::ffi::c_int,
-    5 as ::core::ffi::c_int,
-    0 as ::core::ffi::c_int,
-    3 as ::core::ffi::c_int,
-    5 as ::core::ffi::c_int,
-];
-static m_table_leap: [::core::ffi::c_int; 13] = [
-    -(1 as ::core::ffi::c_int),
-    6 as ::core::ffi::c_int,
-    2 as ::core::ffi::c_int,
-    3 as ::core::ffi::c_int,
-    6 as ::core::ffi::c_int,
-    1 as ::core::ffi::c_int,
-    4 as ::core::ffi::c_int,
-    6 as ::core::ffi::c_int,
-    2 as ::core::ffi::c_int,
-    5 as ::core::ffi::c_int,
-    0 as ::core::ffi::c_int,
-    3 as ::core::ffi::c_int,
-    5 as ::core::ffi::c_int,
-];
+
+
 fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> timelib_sll {
     return crate::date_core::positive_mod(x, y);
 }

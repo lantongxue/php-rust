@@ -511,10 +511,10 @@ pub type xmlEnumerationPtr = *mut xmlEnumeration;
 pub type xmlEnumeration = _xmlEnumeration;
 pub type _xmlEnumeration = php_xml_layout::Xmlenumeration<xmlChar>;
 pub type xmlAttributeDefault = ::core::ffi::c_uint;
-pub const XML_ATTRIBUTE_FIXED: xmlAttributeDefault = 4;
-pub const XML_ATTRIBUTE_IMPLIED: xmlAttributeDefault = 3;
-pub const XML_ATTRIBUTE_REQUIRED: xmlAttributeDefault = 2;
-pub const XML_ATTRIBUTE_NONE: xmlAttributeDefault = 1;
+
+
+
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _xmlAttribute {

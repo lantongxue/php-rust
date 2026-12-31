@@ -286,11 +286,7 @@ pub type lxb_css_rule_list = php_lexbor_layout::LxbCssRuleList<lxb_css_rule_t>;
 pub type lxb_css_rule_list_t = lxb_css_rule_list;
 pub type lxb_css_rule_declaration_list_t = lxb_css_rule_declaration_list;
 pub type lxb_css_rule_declaration_list = php_lexbor_layout::LxbCssRuleDeclarationList<lxb_css_rule_t>;
-static str_s: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
-        data: b"\\\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    });
+
 static str_s_0: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
         data: b"\\\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)

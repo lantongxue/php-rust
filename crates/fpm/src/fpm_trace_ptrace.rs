@@ -10,49 +10,49 @@ extern "C" {
 pub type __pid_t = ::core::ffi::c_int;
 pub type pid_t = __pid_t;
 pub type __ptrace_request = ::core::ffi::c_uint;
-pub const PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG: __ptrace_request = 16913;
-pub const PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG: __ptrace_request = 16912;
-pub const PTRACE_GET_RSEQ_CONFIGURATION: __ptrace_request = 16911;
-pub const PTRACE_GET_SYSCALL_INFO: __ptrace_request = 16910;
-pub const PTRACE_SECCOMP_GET_METADATA: __ptrace_request = 16909;
-pub const PTRACE_SECCOMP_GET_FILTER: __ptrace_request = 16908;
-pub const PTRACE_SETSIGMASK: __ptrace_request = 16907;
-pub const PTRACE_GETSIGMASK: __ptrace_request = 16906;
-pub const PTRACE_PEEKSIGINFO: __ptrace_request = 16905;
-pub const PTRACE_LISTEN: __ptrace_request = 16904;
-pub const PTRACE_INTERRUPT: __ptrace_request = 16903;
-pub const PTRACE_SEIZE: __ptrace_request = 16902;
-pub const PTRACE_SETREGSET: __ptrace_request = 16901;
-pub const PTRACE_GETREGSET: __ptrace_request = 16900;
-pub const PTRACE_SETSIGINFO: __ptrace_request = 16899;
-pub const PTRACE_GETSIGINFO: __ptrace_request = 16898;
-pub const PTRACE_GETEVENTMSG: __ptrace_request = 16897;
-pub const PTRACE_SETOPTIONS: __ptrace_request = 16896;
-pub const PTRACE_SINGLEBLOCK: __ptrace_request = 33;
-pub const PTRACE_SYSEMU_SINGLESTEP: __ptrace_request = 32;
-pub const PTRACE_SYSEMU: __ptrace_request = 31;
-pub const PTRACE_ARCH_PRCTL: __ptrace_request = 30;
-pub const PTRACE_SET_THREAD_AREA: __ptrace_request = 26;
-pub const PTRACE_GET_THREAD_AREA: __ptrace_request = 25;
-pub const PTRACE_SYSCALL: __ptrace_request = 24;
-pub const PTRACE_SETFPXREGS: __ptrace_request = 19;
-pub const PTRACE_GETFPXREGS: __ptrace_request = 18;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const PTRACE_DETACH: __ptrace_request = 17;
 pub const PTRACE_ATTACH: __ptrace_request = 16;
-pub const PTRACE_SETFPREGS: __ptrace_request = 15;
-pub const PTRACE_GETFPREGS: __ptrace_request = 14;
-pub const PTRACE_SETREGS: __ptrace_request = 13;
-pub const PTRACE_GETREGS: __ptrace_request = 12;
-pub const PTRACE_SINGLESTEP: __ptrace_request = 9;
-pub const PTRACE_KILL: __ptrace_request = 8;
-pub const PTRACE_CONT: __ptrace_request = 7;
-pub const PTRACE_POKEUSER: __ptrace_request = 6;
-pub const PTRACE_POKEDATA: __ptrace_request = 5;
-pub const PTRACE_POKETEXT: __ptrace_request = 4;
-pub const PTRACE_PEEKUSER: __ptrace_request = 3;
+
+
+
+
+
+
+
+
+
+
+
 pub const PTRACE_PEEKDATA: __ptrace_request = 2;
-pub const PTRACE_PEEKTEXT: __ptrace_request = 1;
-pub const PTRACE_TRACEME: __ptrace_request = 0;
+
+
 pub const ZLOG_ERROR: C2RustUnnamed = 4;
 pub type C2RustUnnamed = ::core::ffi::c_uint;
 pub const ZLOG_ALERT: C2RustUnnamed = 5;

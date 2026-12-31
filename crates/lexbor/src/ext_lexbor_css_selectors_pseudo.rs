@@ -258,7 +258,7 @@ pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_BACKDROP: C2RustUnnamed_2 = 2;
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_AFTER: C2RustUnnamed_2 = 1;
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT__UNDEF: C2RustUnnamed_2 = 0;
 pub type C2RustUnnamed_3 = ::core::ffi::c_uint;
-pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_FUNCTION__LAST_ENTRY: C2RustUnnamed_3 = 1;
+
 pub const LXB_CSS_SELECTOR_PSEUDO_ELEMENT_FUNCTION__UNDEF: C2RustUnnamed_3 = 0;
 pub type lxb_css_selectors_pseudo_data_func_t = php_lexbor_layout::LxbCssSelectorsPseudoDataFunc<lxb_char_t, lxb_css_selector_combinator_t, lxb_css_syntax_cb_function_t>;
 pub type lxb_css_selectors_pseudo_data_t = php_lexbor_layout::LxbCssSelectorsPseudoData<lxb_char_t>;

@@ -72,12 +72,7 @@ pub const LXB_CSS_LOG_WARNING: lxb_css_log_type_t = 1;
 pub const LXB_CSS_LOG_INFO: lxb_css_log_type_t = 0;
 pub type lxb_css_log_message_t = php_lexbor_layout::LxbCssLogMessage<lexbor_str_t, lxb_css_log_type_t>;
 pub type lxb_css_log_t = php_lexbor_layout::LxbCssLog<lexbor_array_obj_t, lexbor_mraw_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_log_type_str_t {
-    pub msg: *const ::core::ffi::c_char,
-    pub length: size_t,
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -86,24 +81,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LXB_PRINT_ERROR: size_t = -(1 as ::core::ffi::c_int) as size_t;
 use php_lexbor_helpers::lexbor_array_obj_get;
 
-static lxb_css_log_types_map: php_zend_helpers::SyncStatic<[lxb_css_log_type_str_t; 4]> = php_zend_helpers::SyncStatic([
-    lxb_css_log_type_str_t {
-        msg: b"Info\0" as *const u8 as *const ::core::ffi::c_char,
-        length: 4 as size_t,
-    },
-    lxb_css_log_type_str_t {
-        msg: b"Warning\0" as *const u8 as *const ::core::ffi::c_char,
-        length: 7 as size_t,
-    },
-    lxb_css_log_type_str_t {
-        msg: b"Error\0" as *const u8 as *const ::core::ffi::c_char,
-        length: 5 as size_t,
-    },
-    lxb_css_log_type_str_t {
-        msg: b"Syntax error\0" as *const u8 as *const ::core::ffi::c_char,
-        length: 12 as size_t,
-    },
-]);
+
 pub unsafe fn lxb_css_log_create() -> *mut lxb_css_log_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lxb_css_log_t>() as size_t)
         as *mut lxb_css_log_t;

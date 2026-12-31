@@ -106,14 +106,14 @@ pub type timelib_tzdb_index_entry = _timelib_tzdb_index_entry;
 pub type _timelib_tzdb = php_zend_layout::TimelibTzdb<timelib_tzdb_index_entry>;
 pub type timelib_tzdb = _timelib_tzdb;
 pub type _timelib_format_specifier_code = ::core::ffi::c_uint;
-pub const TIMELIB_FORMAT_YEAR_ISO: _timelib_format_specifier_code = 40;
+
 pub const TIMELIB_FORMAT_YEAR_EXPANDED: _timelib_format_specifier_code = 39;
 pub const TIMELIB_FORMAT_YEAR_FOUR_DIGIT: _timelib_format_specifier_code = 38;
 pub const TIMELIB_FORMAT_YEAR_TWO_DIGIT: _timelib_format_specifier_code = 37;
 pub const TIMELIB_FORMAT_WHITESPACE: _timelib_format_specifier_code = 36;
-pub const TIMELIB_FORMAT_WEEK_OF_YEAR: _timelib_format_specifier_code = 35;
-pub const TIMELIB_FORMAT_WEEK_OF_YEAR_ISO: _timelib_format_specifier_code = 34;
-pub const TIMELIB_FORMAT_TIMEZONE_OFFSET_MINUTES: _timelib_format_specifier_code = 33;
+
+
+
 pub const TIMELIB_FORMAT_TIMEZONE_OFFSET: _timelib_format_specifier_code = 32;
 pub const TIMELIB_FORMAT_TEXTUAL_MONTH_FULL: _timelib_format_specifier_code = 31;
 pub const TIMELIB_FORMAT_TEXTUAL_MONTH_3_LETTER: _timelib_format_specifier_code = 30;
@@ -141,8 +141,8 @@ pub const TIMELIB_FORMAT_EPOCH_SECONDS: _timelib_format_specifier_code = 9;
 pub const TIMELIB_FORMAT_END: _timelib_format_specifier_code = 8;
 pub const TIMELIB_FORMAT_DAY_SUFFIX: _timelib_format_specifier_code = 7;
 pub const TIMELIB_FORMAT_DAY_OF_YEAR: _timelib_format_specifier_code = 6;
-pub const TIMELIB_FORMAT_DAY_OF_WEEK: _timelib_format_specifier_code = 5;
-pub const TIMELIB_FORMAT_DAY_OF_WEEK_ISO: _timelib_format_specifier_code = 4;
+
+
 pub const TIMELIB_FORMAT_DAY_TWO_DIGIT_PADDED: _timelib_format_specifier_code = 3;
 pub const TIMELIB_FORMAT_DAY_TWO_DIGIT: _timelib_format_specifier_code = 2;
 pub const TIMELIB_FORMAT_ANY_SEPARATOR: _timelib_format_specifier_code = 1;

@@ -951,13 +951,13 @@ pub const LXB_CSS_ALIGNMENT_BASELINE_ALPHABETIC: C2RustUnnamed_14 = 14;
 pub const LXB_CSS_ALIGNMENT_BASELINE_TEXT_BOTTOM: C2RustUnnamed_14 = 13;
 pub const LXB_CSS_ALIGNMENT_BASELINE_BASELINE: C2RustUnnamed_14 = 11;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
-pub const LXB_CSS_BASELINE_SHIFT_BOTTOM: C2RustUnnamed_15 = 25;
-pub const LXB_CSS_BASELINE_SHIFT_CENTER: C2RustUnnamed_15 = 7;
-pub const LXB_CSS_BASELINE_SHIFT_TOP: C2RustUnnamed_15 = 24;
-pub const LXB_CSS_BASELINE_SHIFT_SUPER: C2RustUnnamed_15 = 23;
-pub const LXB_CSS_BASELINE_SHIFT_SUB: C2RustUnnamed_15 = 22;
-pub const LXB_CSS_BASELINE_SHIFT__PERCENTAGE: C2RustUnnamed_15 = 21;
-pub const LXB_CSS_BASELINE_SHIFT__LENGTH: C2RustUnnamed_15 = 20;
+
+
+
+
+
+
+
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
 pub const LXB_CSS_BASELINE_SOURCE_LAST: C2RustUnnamed_16 = 27;
 pub const LXB_CSS_BASELINE_SOURCE_FIRST: C2RustUnnamed_16 = 26;
@@ -1197,7 +1197,7 @@ pub const LXB_CSS_DOMINANT_BASELINE_ALPHABETIC: C2RustUnnamed_21 = 14;
 pub const LXB_CSS_DOMINANT_BASELINE_TEXT_BOTTOM: C2RustUnnamed_21 = 13;
 pub const LXB_CSS_DOMINANT_BASELINE_AUTO: C2RustUnnamed_21 = 12;
 pub type C2RustUnnamed_22 = ::core::ffi::c_uint;
-pub const LXB_CSS_FLEX_NONE: C2RustUnnamed_22 = 31;
+
 pub type C2RustUnnamed_23 = ::core::ffi::c_uint;
 pub const LXB_CSS_FLEX_BASIS_CONTENT: C2RustUnnamed_23 = 259;
 pub type C2RustUnnamed_24 = ::core::ffi::c_uint;
@@ -1359,10 +1359,10 @@ pub const LXB_CSS_TEXT_DECORATION_STYLE_DOTTED: C2RustUnnamed_49 = 33;
 pub const LXB_CSS_TEXT_DECORATION_STYLE_DOUBLE: C2RustUnnamed_49 = 36;
 pub const LXB_CSS_TEXT_DECORATION_STYLE_SOLID: C2RustUnnamed_49 = 35;
 pub type C2RustUnnamed_50 = ::core::ffi::c_uint;
-pub const LXB_CSS_TEXT_INDENT_EACH_LINE: C2RustUnnamed_50 = 340;
-pub const LXB_CSS_TEXT_INDENT_HANGING: C2RustUnnamed_50 = 258;
-pub const LXB_CSS_TEXT_INDENT__PERCENTAGE: C2RustUnnamed_50 = 21;
-pub const LXB_CSS_TEXT_INDENT__LENGTH: C2RustUnnamed_50 = 20;
+
+
+
+
 pub type C2RustUnnamed_51 = ::core::ffi::c_uint;
 pub const LXB_CSS_TEXT_JUSTIFY_INTER_CHARACTER: C2RustUnnamed_51 = 342;
 pub const LXB_CSS_TEXT_JUSTIFY_INTER_WORD: C2RustUnnamed_51 = 341;
@@ -1390,8 +1390,8 @@ pub const LXB_CSS_UNICODE_BIDI_ISOLATE: C2RustUnnamed_55 = 353;
 pub const LXB_CSS_UNICODE_BIDI_EMBED: C2RustUnnamed_55 = 352;
 pub const LXB_CSS_UNICODE_BIDI_NORMAL: C2RustUnnamed_55 = 298;
 pub type C2RustUnnamed_56 = ::core::ffi::c_uint;
-pub const LXB_CSS_VERTICAL_ALIGN_LAST: C2RustUnnamed_56 = 27;
-pub const LXB_CSS_VERTICAL_ALIGN_FIRST: C2RustUnnamed_56 = 26;
+
+
 pub type C2RustUnnamed_57 = ::core::ffi::c_uint;
 pub const LXB_CSS_VISIBILITY_COLLAPSE: C2RustUnnamed_57 = 357;
 pub const LXB_CSS_VISIBILITY_HIDDEN: C2RustUnnamed_57 = 32;

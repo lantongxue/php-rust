@@ -52,22 +52,7 @@ pub const TIMELIB_SPECIAL_DAY_OF_WEEK_IN_MONTH: ::core::ffi::c_uint = 2 as ::cor
 pub const TIMELIB_SPECIAL_LAST_DAY_OF_WEEK_IN_MONTH: ::core::ffi::c_uint = 3 as ::core::ffi::c_uint;
 pub const MINS_PER_HOUR: ::core::ffi::c_int = 60 as ::core::ffi::c_int;
 pub const SECS_PER_HOUR: ::core::ffi::c_int = 3600 as ::core::ffi::c_int;
-pub static mut timelib_error_messages: [*const ::core::ffi::c_char; 10] = [
-    b"No error\0" as *const u8 as *const ::core::ffi::c_char,
-    b"Cannot allocate buffer for parsing\0" as *const u8 as *const ::core::ffi::c_char,
-    b"Corrupt tzfile: The transitions in the file don't always increase\0" as *const u8
-        as *const ::core::ffi::c_char,
-    b"Corrupt tzfile: The expected 64-bit preamble is missing\0" as *const u8
-        as *const ::core::ffi::c_char,
-    b"Corrupt tzfile: No abbreviation could be found for a transition\0" as *const u8
-        as *const ::core::ffi::c_char,
-    b"The version used in this timezone identifier is unsupported\0" as *const u8
-        as *const ::core::ffi::c_char,
-    b"No timezone with this name could be found\0" as *const u8 as *const ::core::ffi::c_char,
-    b"A 'slim' timezone file has been detected\0" as *const u8 as *const ::core::ffi::c_char,
-    b"The embedded POSIX string is not valid\0" as *const u8 as *const ::core::ffi::c_char,
-    b"The embedded POSIX string is empty\0" as *const u8 as *const ::core::ffi::c_char,
-];
+
 
 #[no_mangle]
 pub unsafe extern "C" fn timelib_time_ctor() -> *mut timelib_time {

@@ -195,8 +195,8 @@ pub const PHP_JSON_T_INT: php_json_yytokentype = 261;
 pub const yycSTR_P1: YYCONDTYPE = 1;
 pub const PHP_JSON_T_EOI: php_json_yytokentype = 265;
 pub type YYCONDTYPE = ::core::ffi::c_uint;
-pub const yycSTR_P2_UTF: YYCONDTYPE = 3;
-pub const yycSTR_P2_BIN: YYCONDTYPE = 2;
+
+
 pub type php_json_yytokentype = ::core::ffi::c_int;
 pub const PHP_JSON_YYUNDEF: php_json_yytokentype = 257;
 pub const PHP_JSON_YYerror: php_json_yytokentype = 256;

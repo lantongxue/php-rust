@@ -1098,15 +1098,15 @@ pub struct gdImageStruct {
 pub type interpolation_method = php_zend_layout::OptRustFn2<::core::ffi::c_double, ::core::ffi::c_double, ::core::ffi::c_double>;
 pub type gdInterpolationMethod = ::core::ffi::c_uint;
 pub const GD_METHOD_COUNT: gdInterpolationMethod = 30;
-pub const GD_WELSH: gdInterpolationMethod = 30;
-pub const GD_COSINE: gdInterpolationMethod = 29;
-pub const GD_CUBIC_SPLINE: gdInterpolationMethod = 28;
-pub const GD_QUADRATIC_BSPLINE: gdInterpolationMethod = 27;
-pub const GD_BLACKMAN_SINC: gdInterpolationMethod = 26;
-pub const GD_BLACKMAN_BESSEL: gdInterpolationMethod = 25;
-pub const GD_LANCZOS8: gdInterpolationMethod = 24;
-pub const GD_LANCZOS3: gdInterpolationMethod = 23;
-pub const GD_LINEAR: gdInterpolationMethod = 22;
+
+
+
+
+
+
+
+
+
 pub const GD_DEFAULT: gdInterpolationMethod = 0;
 pub type gdAffineStandardMatrix = ::core::ffi::c_uint;
 pub type gdRectPtr = *mut gdRect;
@@ -1357,19 +1357,19 @@ pub const PHP_GDIMG_TYPE_WEBP: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
 pub const PHP_GDIMG_TYPE_BMP: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const PHP_GDIMG_TYPE_TGA: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 pub const PHP_GDIMG_TYPE_AVIF: ::core::ffi::c_int = 14;
-pub const PHP_IMG_GIF: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const PHP_IMG_JPG: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const PHP_IMG_PNG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-pub const PHP_IMG_WBMP: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-pub const PHP_IMG_XPM: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-pub const PHP_IMG_WEBP: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-pub const PHP_IMG_BMP: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
-pub const PHP_IMG_TGA: ::core::ffi::c_int = 128 as ::core::ffi::c_int;
+
+
+
+
+
+
+
+
 pub const IMAGE_FILTER_MAX_ARGS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const PHP_GD_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
-pub const PHP_GD_FLIP_HORIZONTAL: zend_long = 1 as zend_long;
-pub const PHP_GD_FLIP_VERTICAL: zend_long = 2 as zend_long;
-pub const PHP_GD_FLIP_BOTH: zend_long = 3 as zend_long;
+
+
+
 pub static mut gd_image_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -6428,11 +6428,7 @@ pub unsafe fn zif_imagetypes(
     (*__z).value.lval = ret as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-static php_sig_gd2: [::core::ffi::c_char; 3] = [
-    'g' as i32 as ::core::ffi::c_char,
-    'd' as i32 as ::core::ffi::c_char,
-    '2' as i32 as ::core::ffi::c_char,
-];
+
 unsafe fn _php_image_type(mut data: *mut zend_string) -> ::core::ffi::c_int {
     let sniffed = crate::gd_core::signature_image_type(::core::slice::from_raw_parts(
         &raw const (*data).val as *const u8,

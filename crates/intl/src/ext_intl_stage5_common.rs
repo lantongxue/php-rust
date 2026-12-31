@@ -38,7 +38,7 @@ pub const MAY_BE_ANY: u32 = MAY_BE_NULL
     | (1 << 9); // MAY_BE_RESOURCE
 pub const MAY_BE_VOID: u32 = 1 << 14;
 pub const MAY_BE_STATIC: u32 = 1 << 15;
-pub const MAY_BE_ITERABLE: u32 = 1 << 21;
+
 pub const ZEND_ACC_ABSTRACT: u32 = 1 << 6;
 
 pub const U_MEMORY_ALLOCATION_ERROR: UErrorCode = 7;

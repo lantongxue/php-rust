@@ -241,11 +241,11 @@ pub const CURL_LOCK_DATA_COOKIE: C2RustUnnamed_15 = 2;
 pub const CURL_LOCK_DATA_SHARE: C2RustUnnamed_15 = 1;
 pub const CURL_LOCK_DATA_NONE: C2RustUnnamed_15 = 0;
 pub type CURLSHcode = ::core::ffi::c_uint;
-pub const CURLSHE_LAST: CURLSHcode = 6;
-pub const CURLSHE_NOT_BUILT_IN: CURLSHcode = 5;
-pub const CURLSHE_NOMEM: CURLSHcode = 4;
-pub const CURLSHE_INVALID: CURLSHcode = 3;
-pub const CURLSHE_IN_USE: CURLSHcode = 2;
+
+
+
+
+
 pub const CURLSHE_BAD_OPTION: CURLSHcode = 1;
 pub const CURLSHE_OK: CURLSHcode = 0;
 pub type CURLSHoption = ::core::ffi::c_uint;

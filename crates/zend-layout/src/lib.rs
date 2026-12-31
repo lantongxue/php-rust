@@ -19,10 +19,10 @@
 /// signatures cannot be expressed generically and stay inline.
 /// Bare (non-optional) counterpart, e.g. INIT_ARRAY element type.
 pub type ExternFn0<R> = unsafe fn() -> R;
-pub type RustFn1<A, R> = unsafe fn(A) -> R;
-pub type RustFn2<A, B, R> = unsafe fn(A, B) -> R;
-pub type RustFn3<A, B, C, R> = unsafe fn(A, B, C) -> R;
-pub type RustFn4<A, B, C, D, R> = unsafe fn(A, B, C, D) -> R;
+
+
+
+
 /// Rust-ABI optional fn pointer (round 152: internal tables only).
 pub type OptRustFn0<R> = Option<unsafe fn() -> R>;
 pub type OptRustFn1<A, R> = Option<unsafe fn(A) -> R>;
@@ -22781,26 +22781,8 @@ pub struct NominalFpmChild<Config, AddrDomain, Uid, Gid, Scoreboard, ZlogBuffer>
     pub scoreboard_i: core::ffi::c_int,
     pub log_stream: *mut ZlogStreamV3<ZlogBuffer>,
 }
-/// Nominal lxb_encoding_data (round 163).
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct NominalLxbEncodingData<Encode, Decode> {
-    pub encoding: core::ffi::c_uint,
-    pub encode: LxbEncodingEncodeF<Encode, u32, core::ffi::c_uint>,
-    pub decode: LxbEncodingDecodeF<Decode, core::ffi::c_uchar, core::ffi::c_uint>,
-    pub encode_single: LxbEncodingEncodeSingleF<Encode, core::ffi::c_uchar, u32>,
-    pub decode_single: LxbEncodingDecodeSingleF<Decode, core::ffi::c_uchar, u32>,
-    pub name: *mut core::ffi::c_uchar,
-}
-/// Nominal lxb_dom_document_type full variant (round 163).
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct NominalLxbDomDocumentType<Node, Str> {
-    pub node: Node,
-    pub name: usize,
-    pub public_id: Str,
-    pub system_id: Str,
-}
+
+
 /// Nominal lxb_css_rule (round 163).
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -22813,65 +22795,9 @@ pub struct NominalLxbCssRule<Memory> {
     pub ref_count: usize,
 }
 
-/// Nominal lxb_css_syntax_rule (round 164): state fn types
-/// constructed with Self breaking the alias cycle.
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct NominalLxbCssSyntaxRule<Parser, Token, Cbx, BlockEnd> {
-    pub phase: LxbCssSyntaxStateF<Parser, Token, Self>,
-    pub state: LxbCssParserStateF<Parser, Token>,
-    pub back: LxbCssSyntaxStateF<Parser, Token, Self>,
-    pub back_state: LxbCssParserStateF<Parser, Token>,
-    pub context: *mut core::ffi::c_void,
-    pub context_old: *mut core::ffi::c_void,
-    pub returned: *mut core::ffi::c_void,
-    pub cbx: Cbx,
-    pub offset: usize,
-    pub deep: usize,
-    pub begin: usize,
-    pub block_end: BlockEnd,
-    pub nested: bool,
-    pub skip_consume: bool,
-    pub important: bool,
-    pub failed: bool,
-}
-/// Nominal lxb_css_syntax_cb_block (round 164).
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct NominalLxbCssSyntaxCbBlock<Cb, Parser, Token, AtRule, Decl, Qual> {
-    pub cb: Cb,
-    pub next: LxbCssParserStateF<Parser, Token>,
-    pub at_rule: LxbCssSyntaxBeginAtRuleF<Parser, Token, AtRule>,
-    pub declarations: LxbCssSyntaxBeginDeclarationsF<Parser, Token, Decl>,
-    pub qualified_rule: LxbCssSyntaxBeginQualifiedRuleF<Parser, Token, Qual>,
-}
-/// Nominal lxb_css_parser (round 164).
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct NominalLxbCssParser<Tkz, Selectors, Memory, Rule, State, Type, Token, Str, Log, Stage, Offset, Status> {
-    pub tkz: *mut Tkz,
-    pub selectors: *mut Selectors,
-    pub memory: *mut Memory,
-    pub rules_begin: *mut Rule,
-    pub rules_end: *mut Rule,
-    pub rules: *mut Rule,
-    pub states_begin: *mut State,
-    pub states_end: *mut State,
-    pub states: *mut State,
-    pub types_begin: *mut Type,
-    pub types_end: *mut Type,
-    pub types_pos: *mut Type,
-    pub token_end: Token,
-    pub str_0: Str,
-    pub str_size: usize,
-    pub log: *mut Log,
-    pub stage: Stage,
-    pub offset: Offset,
-    pub loop_0: bool,
-    pub fake_null: bool,
-    pub my_tkz: bool,
-    pub status: Status,
-}
+
+
+
 /// Nominal st_mysqlnd_debug (round 164): methods with Self.
 #[derive(Copy, Clone)]
 #[repr(C)]

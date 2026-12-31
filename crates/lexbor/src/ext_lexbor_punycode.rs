@@ -49,20 +49,13 @@ pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
 pub type lexbor_serialize_cb_f = php_zend_layout::LexborSerializeCbF<lxb_char_t, lxb_status_t>;
 pub type lexbor_serialize_cb_cp_f = php_zend_layout::LexborSerializeCbCpF<lxb_codepoint_t, lxb_status_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lexbor_serialize_ctx_t {
-    pub cb: lexbor_serialize_cb_f,
-    pub ctx: *mut ::core::ffi::c_void,
-    pub opt: intptr_t,
-    pub count: size_t,
-}
+
 pub type lxb_punycode_encode_cb_f = php_zend_layout::LxbPunycodeEncodeCbF<lxb_char_t, lxb_status_t>;
-pub const LXB_PUNYCODE_SKEW: C2RustUnnamed_2 = 38;
+
 pub const LXB_PUNYCODE_TMIN: C2RustUnnamed_2 = 1;
 pub const LXB_PUNYCODE_BASE: C2RustUnnamed_2 = 36;
 pub const LXB_PUNYCODE_TMAX: C2RustUnnamed_2 = 26;
-pub const LXB_PUNYCODE_DAMP: C2RustUnnamed_2 = 700;
+
 pub const LXB_PUNYCODE_DELIMITER: C2RustUnnamed_2 = 45;
 pub const LXB_PUNYCODE_INITIAL_BIAS: C2RustUnnamed_2 = 72;
 pub const LXB_PUNYCODE_INITIAL_N: C2RustUnnamed_2 = 128;

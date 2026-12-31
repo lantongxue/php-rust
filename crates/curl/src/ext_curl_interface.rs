@@ -662,7 +662,7 @@ pub type curl_seek_callback = php_zend_layout::OptRustFn3<*mut ::core::ffi::c_vo
 pub type curl_read_callback = php_zend_layout::OptRustFn4<*mut ::core::ffi::c_char, size_t, size_t, *mut ::core::ffi::c_void, size_t>;
 pub type curl_free_callback = php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>;
 pub type curl_infotype = ::core::ffi::c_uint;
-pub const CURLINFO_END: curl_infotype = 7;
+
 pub const CURLINFO_SSL_DATA_OUT: curl_infotype = 6;
 pub const CURLINFO_SSL_DATA_IN: curl_infotype = 5;
 pub const CURLINFO_DATA_OUT: curl_infotype = 4;
@@ -773,7 +773,7 @@ pub const CURLE_FAILED_INIT: CURLcode = 2;
 pub const CURLE_UNSUPPORTED_PROTOCOL: CURLcode = 1;
 pub const CURLE_OK: CURLcode = 0;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
-pub const CURLPX_LAST: C2RustUnnamed_15 = 34;
+
 pub const CURLPX_USER_REJECTED: C2RustUnnamed_15 = 33;
 pub const CURLPX_UNKNOWN_MODE: C2RustUnnamed_15 = 32;
 pub const CURLPX_UNKNOWN_FAIL: C2RustUnnamed_15 = 31;
@@ -813,7 +813,7 @@ pub const CURLPROXY_SOCKS5_HOSTNAME: C2RustUnnamed_16 = 7;
 pub const CURLPROXY_SOCKS4A: C2RustUnnamed_16 = 6;
 pub const CURLPROXY_SOCKS5: C2RustUnnamed_16 = 5;
 pub const CURLPROXY_SOCKS4: C2RustUnnamed_16 = 4;
-pub const CURLPROXY_HTTPS2: C2RustUnnamed_16 = 3;
+
 pub const CURLPROXY_HTTPS: C2RustUnnamed_16 = 2;
 pub const CURLPROXY_HTTP_1_0: C2RustUnnamed_16 = 1;
 pub const CURLPROXY_HTTP: C2RustUnnamed_16 = 0;
@@ -823,35 +823,35 @@ pub const CURLKHMATCH_MISSING: curl_khmatch = 2;
 pub const CURLKHMATCH_MISMATCH: curl_khmatch = 1;
 pub const CURLKHMATCH_OK: curl_khmatch = 0;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
-pub const CURLUSESSL_LAST: C2RustUnnamed_17 = 4;
+
 pub const CURLUSESSL_ALL: C2RustUnnamed_17 = 3;
 pub const CURLUSESSL_CONTROL: C2RustUnnamed_17 = 2;
 pub const CURLUSESSL_TRY: C2RustUnnamed_17 = 1;
 pub const CURLUSESSL_NONE: C2RustUnnamed_17 = 0;
 pub type C2RustUnnamed_18 = ::core::ffi::c_uint;
-pub const CURLFTPSSL_CCC_LAST: C2RustUnnamed_18 = 3;
+
 pub const CURLFTPSSL_CCC_ACTIVE: C2RustUnnamed_18 = 2;
 pub const CURLFTPSSL_CCC_PASSIVE: C2RustUnnamed_18 = 1;
 pub const CURLFTPSSL_CCC_NONE: C2RustUnnamed_18 = 0;
 pub type C2RustUnnamed_19 = ::core::ffi::c_uint;
-pub const CURLFTPAUTH_LAST: C2RustUnnamed_19 = 3;
+
 pub const CURLFTPAUTH_TLS: C2RustUnnamed_19 = 2;
 pub const CURLFTPAUTH_SSL: C2RustUnnamed_19 = 1;
 pub const CURLFTPAUTH_DEFAULT: C2RustUnnamed_19 = 0;
 pub type C2RustUnnamed_20 = ::core::ffi::c_uint;
-pub const CURLFTP_CREATE_DIR_LAST: C2RustUnnamed_20 = 3;
+
 pub const CURLFTP_CREATE_DIR_RETRY: C2RustUnnamed_20 = 2;
 pub const CURLFTP_CREATE_DIR: C2RustUnnamed_20 = 1;
 pub const CURLFTP_CREATE_DIR_NONE: C2RustUnnamed_20 = 0;
 pub type C2RustUnnamed_21 = ::core::ffi::c_uint;
-pub const CURLFTPMETHOD_LAST: C2RustUnnamed_21 = 4;
+
 pub const CURLFTPMETHOD_SINGLECWD: C2RustUnnamed_21 = 3;
 pub const CURLFTPMETHOD_NOCWD: C2RustUnnamed_21 = 2;
 pub const CURLFTPMETHOD_MULTICWD: C2RustUnnamed_21 = 1;
 pub const CURLFTPMETHOD_DEFAULT: C2RustUnnamed_21 = 0;
 pub type CURLoption = ::core::ffi::c_uint;
-pub const CURLOPT_LASTENTRY: CURLoption = 10324;
-pub const CURLOPT_HAPROXY_CLIENT_IP: CURLoption = 10323;
+
+
 pub const CURLOPT_QUICK_EXIT: CURLoption = 322;
 pub const CURLOPT_CA_CACHE_TIMEOUT: CURLoption = 321;
 pub const CURLOPT_WS_OPTIONS: CURLoption = 320;
@@ -870,10 +870,10 @@ pub const CURLOPT_DOH_SSL_VERIFYSTATUS: CURLoption = 308;
 pub const CURLOPT_DOH_SSL_VERIFYHOST: CURLoption = 307;
 pub const CURLOPT_DOH_SSL_VERIFYPEER: CURLoption = 306;
 pub const CURLOPT_AWS_SIGV4: CURLoption = 10305;
-pub const CURLOPT_HSTSWRITEDATA: CURLoption = 10304;
-pub const CURLOPT_HSTSWRITEFUNCTION: CURLoption = 20303;
-pub const CURLOPT_HSTSREADDATA: CURLoption = 10302;
-pub const CURLOPT_HSTSREADFUNCTION: CURLoption = 20301;
+
+
+
+
 pub const CURLOPT_HSTS: CURLoption = 10300;
 pub const CURLOPT_HSTS_CTRL: CURLoption = 299;
 pub const CURLOPT_SSL_EC_CURVES: CURLoption = 10298;
@@ -890,9 +890,9 @@ pub const CURLOPT_MAXAGE_CONN: CURLoption = 288;
 pub const CURLOPT_ALTSVC: CURLoption = 10287;
 pub const CURLOPT_ALTSVC_CTRL: CURLoption = 286;
 pub const CURLOPT_HTTP09_ALLOWED: CURLoption = 285;
-pub const CURLOPT_TRAILERDATA: CURLoption = 10284;
-pub const CURLOPT_TRAILERFUNCTION: CURLoption = 20283;
-pub const CURLOPT_CURLU: CURLoption = 10282;
+
+
+
 pub const CURLOPT_UPKEEP_INTERVAL_MS: CURLoption = 281;
 pub const CURLOPT_UPLOAD_BUFFERSIZE: CURLoption = 280;
 pub const CURLOPT_DOH_URL: CURLoption = 10279;
@@ -901,8 +901,8 @@ pub const CURLOPT_PROXY_TLS13_CIPHERS: CURLoption = 10277;
 pub const CURLOPT_TLS13_CIPHERS: CURLoption = 10276;
 pub const CURLOPT_DNS_SHUFFLE_ADDRESSES: CURLoption = 275;
 pub const CURLOPT_HAPROXYPROTOCOL: CURLoption = 274;
-pub const CURLOPT_RESOLVER_START_DATA: CURLoption = 10273;
-pub const CURLOPT_RESOLVER_START_FUNCTION: CURLoption = 20272;
+
+
 pub const CURLOPT_HAPPY_EYEBALLS_TIMEOUT_MS: CURLoption = 271;
 pub const CURLOPT_TIMEVALUE_LARGE: CURLoption = 30270;
 pub const CURLOPT_MIMEPOST: CURLoption = 10269;
@@ -933,8 +933,8 @@ pub const CURLOPT_KEEP_SENDING_ON_ERROR: CURLoption = 245;
 pub const CURLOPT_TCP_FASTOPEN: CURLoption = 244;
 pub const CURLOPT_CONNECT_TO: CURLoption = 10243;
 pub const CURLOPT_TFTP_NO_OPTIONS: CURLoption = 242;
-pub const CURLOPT_STREAM_DEPENDS_E: CURLoption = 10241;
-pub const CURLOPT_STREAM_DEPENDS: CURLoption = 10240;
+
+
 pub const CURLOPT_STREAM_WEIGHT: CURLoption = 239;
 pub const CURLOPT_DEFAULT_PROTOCOL: CURLoption = 10238;
 pub const CURLOPT_PIPEWAIT: CURLoption = 237;
@@ -965,21 +965,21 @@ pub const CURLOPT_TCP_KEEPALIVE: CURLoption = 213;
 pub const CURLOPT_ACCEPTTIMEOUT_MS: CURLoption = 212;
 pub const CURLOPT_DNS_SERVERS: CURLoption = 10211;
 pub const CURLOPT_GSSAPI_DELEGATION: CURLoption = 210;
-pub const CURLOPT_CLOSESOCKETDATA: CURLoption = 10209;
-pub const CURLOPT_CLOSESOCKETFUNCTION: CURLoption = 20208;
+
+
 pub const CURLOPT_TRANSFER_ENCODING: CURLoption = 207;
 pub const CURLOPT_TLSAUTH_TYPE: CURLoption = 10206;
 pub const CURLOPT_TLSAUTH_PASSWORD: CURLoption = 10205;
 pub const CURLOPT_TLSAUTH_USERNAME: CURLoption = 10204;
 pub const CURLOPT_RESOLVE: CURLoption = 10203;
 pub const CURLOPT_FNMATCH_DATA: CURLoption = 10202;
-pub const CURLOPT_CHUNK_DATA: CURLoption = 10201;
+
 pub const CURLOPT_FNMATCH_FUNCTION: CURLoption = 20200;
-pub const CURLOPT_CHUNK_END_FUNCTION: CURLoption = 20199;
-pub const CURLOPT_CHUNK_BGN_FUNCTION: CURLoption = 20198;
+
+
 pub const CURLOPT_WILDCARDMATCH: CURLoption = 197;
-pub const CURLOPT_INTERLEAVEFUNCTION: CURLoption = 20196;
-pub const CURLOPT_INTERLEAVEDATA: CURLoption = 10195;
+
+
 pub const CURLOPT_RTSP_SERVER_CSEQ: CURLoption = 194;
 pub const CURLOPT_RTSP_CLIENT_CSEQ: CURLoption = 193;
 pub const CURLOPT_RTSP_TRANSPORT: CURLoption = 10192;
@@ -989,8 +989,8 @@ pub const CURLOPT_RTSP_REQUEST: CURLoption = 189;
 pub const CURLOPT_FTP_USE_PRET: CURLoption = 188;
 pub const CURLOPT_MAIL_RCPT: CURLoption = 10187;
 pub const CURLOPT_MAIL_FROM: CURLoption = 10186;
-pub const CURLOPT_SSH_KEYDATA: CURLoption = 10185;
-pub const CURLOPT_SSH_KEYFUNCTION: CURLoption = 20184;
+
+
 pub const CURLOPT_SSH_KNOWNHOSTS: CURLoption = 10183;
 pub const CURLOPT_REDIR_PROTOCOLS: CURLoption = 182;
 pub const CURLOPT_PROTOCOLS: CURLoption = 181;
@@ -1006,12 +1006,12 @@ pub const CURLOPT_CERTINFO: CURLoption = 172;
 pub const CURLOPT_ADDRESS_SCOPE: CURLoption = 171;
 pub const CURLOPT_ISSUERCERT: CURLoption = 10170;
 pub const CURLOPT_CRLFILE: CURLoption = 10169;
-pub const CURLOPT_SEEKDATA: CURLoption = 10168;
-pub const CURLOPT_SEEKFUNCTION: CURLoption = 20167;
+
+
 pub const CURLOPT_PROXY_TRANSFER_MODE: CURLoption = 166;
 pub const CURLOPT_COPYPOSTFIELDS: CURLoption = 10165;
-pub const CURLOPT_OPENSOCKETDATA: CURLoption = 10164;
-pub const CURLOPT_OPENSOCKETFUNCTION: CURLoption = 20163;
+
+
 pub const CURLOPT_SSH_HOST_PUBLIC_KEY_MD5: CURLoption = 10162;
 pub const CURLOPT_POSTREDIR: CURLoption = 161;
 pub const CURLOPT_NEW_DIRECTORY_PERMS: CURLoption = 160;
@@ -1025,14 +1025,14 @@ pub const CURLOPT_SSH_PRIVATE_KEYFILE: CURLoption = 10153;
 pub const CURLOPT_SSH_PUBLIC_KEYFILE: CURLoption = 10152;
 pub const CURLOPT_SSH_AUTH_TYPES: CURLoption = 151;
 pub const CURLOPT_SSL_SESSIONID_CACHE: CURLoption = 150;
-pub const CURLOPT_SOCKOPTDATA: CURLoption = 10149;
-pub const CURLOPT_SOCKOPTFUNCTION: CURLoption = 20148;
+
+
 pub const CURLOPT_FTP_ALTERNATIVE_TO_USER: CURLoption = 10147;
 pub const CURLOPT_MAX_RECV_SPEED_LARGE: CURLoption = 30146;
 pub const CURLOPT_MAX_SEND_SPEED_LARGE: CURLoption = 30145;
-pub const CURLOPT_CONV_FROM_UTF8_FUNCTION: CURLoption = 20144;
-pub const CURLOPT_CONV_TO_NETWORK_FUNCTION: CURLoption = 20143;
-pub const CURLOPT_CONV_FROM_NETWORK_FUNCTION: CURLoption = 20142;
+
+
+
 pub const CURLOPT_CONNECT_ONLY: CURLoption = 141;
 pub const CURLOPT_LOCALPORTRANGE: CURLoption = 140;
 pub const CURLOPT_LOCALPORT: CURLoption = 139;
@@ -1041,23 +1041,23 @@ pub const CURLOPT_FTP_SKIP_PASV_IP: CURLoption = 137;
 pub const CURLOPT_IGNORE_CONTENT_LENGTH: CURLoption = 136;
 pub const CURLOPT_COOKIELIST: CURLoption = 10135;
 pub const CURLOPT_FTP_ACCOUNT: CURLoption = 10134;
-pub const CURLOPT_IOCTLDATA: CURLoption = 10131;
-pub const CURLOPT_IOCTLFUNCTION: CURLoption = 20130;
+
+
 pub const CURLOPT_FTPSSLAUTH: CURLoption = 129;
 pub const CURLOPT_TCP_NODELAY: CURLoption = 121;
-pub const CURLOPT_POSTFIELDSIZE_LARGE: CURLoption = 30120;
+
 pub const CURLOPT_USE_SSL: CURLoption = 119;
 pub const CURLOPT_NETRC_FILE: CURLoption = 10118;
 pub const CURLOPT_MAXFILESIZE_LARGE: CURLoption = 30117;
-pub const CURLOPT_RESUME_FROM_LARGE: CURLoption = 30116;
+
 pub const CURLOPT_INFILESIZE_LARGE: CURLoption = 30115;
 pub const CURLOPT_MAXFILESIZE: CURLoption = 114;
 pub const CURLOPT_IPRESOLVE: CURLoption = 113;
 pub const CURLOPT_SERVER_RESPONSE_TIMEOUT: CURLoption = 112;
 pub const CURLOPT_PROXYAUTH: CURLoption = 111;
 pub const CURLOPT_FTP_CREATE_MISSING_DIRS: CURLoption = 110;
-pub const CURLOPT_SSL_CTX_DATA: CURLoption = 10109;
-pub const CURLOPT_SSL_CTX_FUNCTION: CURLoption = 20108;
+
+
 pub const CURLOPT_HTTPAUTH: CURLoption = 107;
 pub const CURLOPT_FTP_USE_EPRT: CURLoption = 106;
 pub const CURLOPT_UNRESTRICTED_AUTH: CURLoption = 105;
@@ -1092,7 +1092,7 @@ pub const CURLOPT_EGDSOCKET: CURLoption = 10077;
 pub const CURLOPT_RANDOM_FILE: CURLoption = 10076;
 pub const CURLOPT_FORBID_REUSE: CURLoption = 75;
 pub const CURLOPT_FRESH_CONNECT: CURLoption = 74;
-pub const CURLOPT_OBSOLETE72: CURLoption = 72;
+
 pub const CURLOPT_MAXCONNECTS: CURLoption = 71;
 pub const CURLOPT_TELNETOPTIONS: CURLoption = 10070;
 pub const CURLOPT_FILETIME: CURLoption = 69;
@@ -1120,7 +1120,7 @@ pub const CURLOPT_NOBODY: CURLoption = 44;
 pub const CURLOPT_NOPROGRESS: CURLoption = 43;
 pub const CURLOPT_HEADER: CURLoption = 42;
 pub const CURLOPT_VERBOSE: CURLoption = 41;
-pub const CURLOPT_OBSOLETE40: CURLoption = 10040;
+
 pub const CURLOPT_POSTQUOTE: CURLoption = 10039;
 pub const CURLOPT_STDERR: CURLoption = 10037;
 pub const CURLOPT_CUSTOMREQUEST: CURLoption = 10036;
@@ -1133,7 +1133,7 @@ pub const CURLOPT_QUOTE: CURLoption = 10028;
 pub const CURLOPT_CRLF: CURLoption = 27;
 pub const CURLOPT_KEYPASSWD: CURLoption = 10026;
 pub const CURLOPT_SSLCERT: CURLoption = 10025;
-pub const CURLOPT_HTTPPOST: CURLoption = 10024;
+
 pub const CURLOPT_HTTPHEADER: CURLoption = 10023;
 pub const CURLOPT_COOKIE: CURLoption = 10022;
 pub const CURLOPT_RESUME_FROM: CURLoption = 21;
@@ -1157,7 +1157,7 @@ pub const CURLOPT_PORT: CURLoption = 3;
 pub const CURLOPT_URL: CURLoption = 10002;
 pub const CURLOPT_WRITEDATA: CURLoption = 10001;
 pub type C2RustUnnamed_22 = ::core::ffi::c_uint;
-pub const CURL_HTTP_VERSION_LAST: C2RustUnnamed_22 = 32;
+
 pub const CURL_HTTP_VERSION_3ONLY: C2RustUnnamed_22 = 31;
 pub const CURL_HTTP_VERSION_3: C2RustUnnamed_22 = 30;
 pub const CURL_HTTP_VERSION_2_PRIOR_KNOWLEDGE: C2RustUnnamed_22 = 5;
@@ -1167,7 +1167,7 @@ pub const CURL_HTTP_VERSION_1_1: C2RustUnnamed_22 = 2;
 pub const CURL_HTTP_VERSION_1_0: C2RustUnnamed_22 = 1;
 pub const CURL_HTTP_VERSION_NONE: C2RustUnnamed_22 = 0;
 pub type C2RustUnnamed_23 = ::core::ffi::c_uint;
-pub const CURL_RTSPREQ_LAST: C2RustUnnamed_23 = 12;
+
 pub const CURL_RTSPREQ_RECEIVE: C2RustUnnamed_23 = 11;
 pub const CURL_RTSPREQ_RECORD: C2RustUnnamed_23 = 10;
 pub const CURL_RTSPREQ_SET_PARAMETER: C2RustUnnamed_23 = 9;
@@ -1179,14 +1179,14 @@ pub const CURL_RTSPREQ_SETUP: C2RustUnnamed_23 = 4;
 pub const CURL_RTSPREQ_ANNOUNCE: C2RustUnnamed_23 = 3;
 pub const CURL_RTSPREQ_DESCRIBE: C2RustUnnamed_23 = 2;
 pub const CURL_RTSPREQ_OPTIONS: C2RustUnnamed_23 = 1;
-pub const CURL_RTSPREQ_NONE: C2RustUnnamed_23 = 0;
+
 pub type CURL_NETRC_OPTION = ::core::ffi::c_uint;
-pub const CURL_NETRC_LAST: CURL_NETRC_OPTION = 3;
+
 pub const CURL_NETRC_REQUIRED: CURL_NETRC_OPTION = 2;
 pub const CURL_NETRC_OPTIONAL: CURL_NETRC_OPTION = 1;
 pub const CURL_NETRC_IGNORED: CURL_NETRC_OPTION = 0;
 pub type C2RustUnnamed_24 = ::core::ffi::c_uint;
-pub const CURL_SSLVERSION_LAST: C2RustUnnamed_24 = 8;
+
 pub const CURL_SSLVERSION_TLSv1_3: C2RustUnnamed_24 = 7;
 pub const CURL_SSLVERSION_TLSv1_2: C2RustUnnamed_24 = 6;
 pub const CURL_SSLVERSION_TLSv1_1: C2RustUnnamed_24 = 5;
@@ -1196,7 +1196,7 @@ pub const CURL_SSLVERSION_SSLv2: C2RustUnnamed_24 = 2;
 pub const CURL_SSLVERSION_TLSv1: C2RustUnnamed_24 = 1;
 pub const CURL_SSLVERSION_DEFAULT: C2RustUnnamed_24 = 0;
 pub type C2RustUnnamed_25 = ::core::ffi::c_uint;
-pub const CURL_SSLVERSION_MAX_LAST: C2RustUnnamed_25 = 524288;
+
 pub const CURL_SSLVERSION_MAX_TLSv1_3: C2RustUnnamed_25 = 458752;
 pub const CURL_SSLVERSION_MAX_TLSv1_2: C2RustUnnamed_25 = 393216;
 pub const CURL_SSLVERSION_MAX_TLSv1_1: C2RustUnnamed_25 = 327680;
@@ -1204,11 +1204,11 @@ pub const CURL_SSLVERSION_MAX_TLSv1_0: C2RustUnnamed_25 = 262144;
 pub const CURL_SSLVERSION_MAX_DEFAULT: C2RustUnnamed_25 = 65536;
 pub const CURL_SSLVERSION_MAX_NONE: C2RustUnnamed_25 = 0;
 pub type CURL_TLSAUTH = ::core::ffi::c_uint;
-pub const CURL_TLSAUTH_LAST: CURL_TLSAUTH = 2;
+
 pub const CURL_TLSAUTH_SRP: CURL_TLSAUTH = 1;
-pub const CURL_TLSAUTH_NONE: CURL_TLSAUTH = 0;
+
 pub type C2RustUnnamed_26 = ::core::ffi::c_uint;
-pub const CURL_TIMECOND_LAST: C2RustUnnamed_26 = 4;
+
 pub const CURL_TIMECOND_LASTMOD: C2RustUnnamed_26 = 3;
 pub const CURL_TIMECOND_IFUNMODSINCE: C2RustUnnamed_26 = 2;
 pub const CURL_TIMECOND_IFMODSINCE: C2RustUnnamed_26 = 1;
@@ -1222,7 +1222,7 @@ pub struct curl_certinfo {
 pub type CURLINFO = ::core::ffi::c_uint;
 pub const CURLINFO_LASTONE: CURLINFO = 64;
 pub const CURLINFO_CONN_ID: CURLINFO = 6291520;
-pub const CURLINFO_XFER_ID: CURLINFO = 6291519;
+
 pub const CURLINFO_CAPATH: CURLINFO = 1048638;
 pub const CURLINFO_CAINFO: CURLINFO = 1048637;
 pub const CURLINFO_REFERER: CURLINFO = 1048636;
@@ -1240,9 +1240,9 @@ pub const CURLINFO_SCHEME: CURLINFO = 1048625;
 pub const CURLINFO_PROTOCOL: CURLINFO = 2097200;
 pub const CURLINFO_PROXY_SSL_VERIFYRESULT: CURLINFO = 2097199;
 pub const CURLINFO_HTTP_VERSION: CURLINFO = 2097198;
-pub const CURLINFO_TLS_SSL_PTR: CURLINFO = 4194349;
-pub const CURLINFO_ACTIVESOCKET: CURLINFO = 5242924;
-pub const CURLINFO_TLS_SESSION: CURLINFO = 4194347;
+
+
+
 pub const CURLINFO_LOCAL_PORT: CURLINFO = 2097194;
 pub const CURLINFO_LOCAL_IP: CURLINFO = 1048617;
 pub const CURLINFO_PRIMARY_PORT: CURLINFO = 2097192;
@@ -1256,7 +1256,7 @@ pub const CURLINFO_APPCONNECT_TIME: CURLINFO = 3145761;
 pub const CURLINFO_PRIMARY_IP: CURLINFO = 1048608;
 pub const CURLINFO_REDIRECT_URL: CURLINFO = 1048607;
 pub const CURLINFO_FTP_ENTRY_PATH: CURLINFO = 1048606;
-pub const CURLINFO_LASTSOCKET: CURLINFO = 2097181;
+
 pub const CURLINFO_COOKIELIST: CURLINFO = 4194332;
 pub const CURLINFO_SSL_ENGINES: CURLINFO = 4194331;
 pub const CURLINFO_NUM_CONNECTS: CURLINFO = 2097178;
@@ -1292,7 +1292,7 @@ pub const CURLINFO_NAMELOOKUP_TIME: CURLINFO = 3145732;
 pub const CURLINFO_TOTAL_TIME: CURLINFO = 3145731;
 pub const CURLINFO_RESPONSE_CODE: CURLINFO = 2097154;
 pub const CURLINFO_EFFECTIVE_URL: CURLINFO = 1048577;
-pub const CURLINFO_NONE: CURLINFO = 0;
+
 pub type C2RustUnnamed_27 = ::core::ffi::c_uint;
 pub const CURL_LOCK_DATA_LAST: C2RustUnnamed_27 = 8;
 pub const CURL_LOCK_DATA_HSTS: C2RustUnnamed_27 = 7;
@@ -1312,18 +1312,18 @@ pub const CURLSHOPT_UNSHARE: C2RustUnnamed_28 = 2;
 pub const CURLSHOPT_SHARE: C2RustUnnamed_28 = 1;
 pub const CURLSHOPT_NONE: C2RustUnnamed_28 = 0;
 pub type CURLversion = ::core::ffi::c_uint;
-pub const CURLVERSION_LAST: CURLversion = 11;
+
 pub const CURLVERSION_ELEVENTH: CURLversion = 10;
-pub const CURLVERSION_TENTH: CURLversion = 9;
-pub const CURLVERSION_NINTH: CURLversion = 8;
-pub const CURLVERSION_EIGHTH: CURLversion = 7;
-pub const CURLVERSION_SEVENTH: CURLversion = 6;
-pub const CURLVERSION_SIXTH: CURLversion = 5;
-pub const CURLVERSION_FIFTH: CURLversion = 4;
-pub const CURLVERSION_FOURTH: CURLversion = 3;
-pub const CURLVERSION_THIRD: CURLversion = 2;
-pub const CURLVERSION_SECOND: CURLversion = 1;
-pub const CURLVERSION_FIRST: CURLversion = 0;
+
+
+
+
+
+
+
+
+
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct curl_version_info_data {

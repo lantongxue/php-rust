@@ -317,7 +317,7 @@ pub const LXB_DOM_ATTR__UNDEF: C2RustUnnamed_2 = 0;
 pub type lxb_html_token_attr_type = ::core::ffi::c_uint;
 pub const LXB_HTML_TOKEN_ATTR_TYPE_VALUE_NULL: lxb_html_token_attr_type = 2;
 pub const LXB_HTML_TOKEN_ATTR_TYPE_NAME_NULL: lxb_html_token_attr_type = 1;
-pub const LXB_HTML_TOKEN_ATTR_TYPE_UNDEF: lxb_html_token_attr_type = 0;
+
 pub type lxb_html_token_type = ::core::ffi::c_uint;
 pub const LXB_HTML_TOKEN_TYPE_DONE: lxb_html_token_type = 8;
 pub const LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS: lxb_html_token_type = 4;

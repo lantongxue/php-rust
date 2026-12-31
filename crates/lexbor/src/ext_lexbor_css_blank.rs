@@ -215,32 +215,7 @@ pub type lxb_css_syntax_tokenizer = php_lexbor_layout::LxbCssSyntaxTokenizer<lex
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-static lxb_css_blank_list_rules: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_list_rules_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_list_rules {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
-                   ,
-            ),
-            end: Some(
-                lxb_css_blank_list_rules_end
-                   ,
-            ),
-        },
-        next: Some(
-            lxb_css_blank_list_rules_next
-               ,
-        ),
-        at_rule: Some(
-            lxb_css_blank_at_rule_begin
-               ,
-        ),
-        qualified_rule: Some(
-            lxb_css_blank_qualified_rule_begin
-               ,
-        ),
-    }
-});
+
 static lxb_css_blank_at_rule: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_at_rule_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {

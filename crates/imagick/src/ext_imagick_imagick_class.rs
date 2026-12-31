@@ -2478,9 +2478,9 @@ pub const NoDitherMethod: DitherMethod = 1;
 pub const UndefinedDitherMethod: DitherMethod = 0;
 pub type RegistryType = ::core::ffi::c_uint;
 pub const StringRegistryType: RegistryType = 3;
-pub const ImageInfoRegistryType: RegistryType = 2;
-pub const ImageRegistryType: RegistryType = 1;
-pub const UndefinedRegistryType: RegistryType = 0;
+
+
+
 pub type DistortImageMethod = ::core::ffi::c_uint;
 pub const SentinelDistortion: DistortImageMethod = 18;
 pub const ResizeDistortion: DistortImageMethod = 17;

@@ -585,7 +585,7 @@ pub const IPPROTO_IGMP: C2RustUnnamed_15 = 2;
 pub const IPPROTO_ICMP: C2RustUnnamed_15 = 1;
 pub const IPPROTO_IP: C2RustUnnamed_15 = 0;
 pub type event_method_feature = ::core::ffi::c_uint;
-pub const EV_FEATURE_EARLY_CLOSE: event_method_feature = 8;
+
 pub const EV_FEATURE_FDS: event_method_feature = 4;
 pub const EV_FEATURE_O1: event_method_feature = 2;
 pub const EV_FEATURE_ET: event_method_feature = 1;

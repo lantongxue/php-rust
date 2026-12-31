@@ -410,7 +410,7 @@ pub type php_stream_ops = _php_stream_ops;
 pub type _php_stream_ops = php_zend_layout::PhpStreamOps<zval, zend_resource, zend_string, ssize_t>;
 pub type _php_stream_filter_factory = php_zend_layout::PhpStreamFilterFactory<zval, php_stream_filter>;
 pub type php_stream_filter_factory = _php_stream_filter_factory;
-pub type BZFILE = ();
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_bz2_stream_data_t {

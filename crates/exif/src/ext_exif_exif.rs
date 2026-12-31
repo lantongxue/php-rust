@@ -1053,47 +1053,45 @@ pub const TAG_FMT_IFD: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 pub const TAG_IMAGEWIDTH: ::core::ffi::c_int = 256;
 pub const TAG_IMAGEHEIGHT: ::core::ffi::c_int = 257;
 pub const TAG_PHOTOMETRIC_INTERPRETATION: ::core::ffi::c_int = 262;
-pub const TAG_MAKE: ::core::ffi::c_uint = 271 as ::core::ffi::c_uint;
-pub const TAG_MODEL: ::core::ffi::c_uint = 272 as ::core::ffi::c_uint;
+
+
 pub const TAG_STRIP_OFFSETS: ::core::ffi::c_int = 0x111 as ::core::ffi::c_int;
-pub const TAG_STRIP_BYTE_COUNTS: ::core::ffi::c_uint = 279 as ::core::ffi::c_uint;
+
 pub const TAG_SUB_IFD: ::core::ffi::c_int = 0x14a as ::core::ffi::c_int;
 pub const TAG_JPEG_INTERCHANGE_FORMAT: ::core::ffi::c_int = 0x201 as ::core::ffi::c_int;
-pub const TAG_JPEG_INTERCHANGE_FORMAT_LEN: ::core::ffi::c_uint = 514
-    as ::core::ffi::c_uint;
-pub const TAG_COPYRIGHT: ::core::ffi::c_uint = 33432 as ::core::ffi::c_uint;
-pub const TAG_EXPOSURETIME: ::core::ffi::c_uint = 33434 as ::core::ffi::c_uint;
-pub const TAG_FNUMBER: ::core::ffi::c_uint = 33437 as ::core::ffi::c_uint;
+
+
+
+
 pub const TAG_EXIF_IFD_POINTER: ::core::ffi::c_int = 0x8769 as ::core::ffi::c_int;
 pub const TAG_GPS_IFD_POINTER: ::core::ffi::c_int = 0x8825 as ::core::ffi::c_int;
-pub const TAG_SHUTTERSPEED: ::core::ffi::c_uint = 37377 as ::core::ffi::c_uint;
-pub const TAG_APERTURE: ::core::ffi::c_uint = 37378 as ::core::ffi::c_uint;
-pub const TAG_MAX_APERTURE: ::core::ffi::c_uint = 37381 as ::core::ffi::c_uint;
-pub const TAG_SUBJECT_DISTANCE: ::core::ffi::c_uint = 37382 as ::core::ffi::c_uint;
+
+
+
+
 pub const TAG_MAKER_NOTE: ::core::ffi::c_int = 0x927c as ::core::ffi::c_int;
-pub const TAG_USERCOMMENT: ::core::ffi::c_uint = 37510 as ::core::ffi::c_uint;
-pub const TAG_XP_TITLE: ::core::ffi::c_uint = 40091 as ::core::ffi::c_uint;
-pub const TAG_XP_COMMENTS: ::core::ffi::c_uint = 40092 as ::core::ffi::c_uint;
-pub const TAG_XP_AUTHOR: ::core::ffi::c_uint = 40093 as ::core::ffi::c_uint;
-pub const TAG_XP_KEYWORDS: ::core::ffi::c_uint = 40094 as ::core::ffi::c_uint;
-pub const TAG_XP_SUBJECT: ::core::ffi::c_uint = 40095 as ::core::ffi::c_uint;
+
+
+
+
+
+
 pub const TAG_COMP_IMAGE_WIDTH: ::core::ffi::c_int = 40962;
 pub const TAG_COMP_IMAGE_HEIGHT: ::core::ffi::c_int = 40963;
 pub const TAG_INTEROP_IFD_POINTER: ::core::ffi::c_int = 40965;
-pub const TAG_FOCALPLANE_X_RES: ::core::ffi::c_uint = 41486 as ::core::ffi::c_uint;
-pub const TAG_FOCALPLANE_RESOLUTION_UNIT: ::core::ffi::c_uint = 41488
-    as ::core::ffi::c_uint;
+
+
 pub const TAG_NONE: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const TAG_COMPUTED_VALUE: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 pub const TAG_END_OF_LIST: ::core::ffi::c_int = 0xfffd as ::core::ffi::c_int;
-pub const PMI_BLACK_IS_ZERO: size_t = 0 as size_t;
-pub const PMI_WHITE_IS_ZERO: size_t = 1 as size_t;
-pub const PMI_RGB: size_t = 2 as size_t;
-pub const PMI_PALETTE_COLOR: size_t = 3 as size_t;
-pub const PMI_TRANSPARENCY_MASK: size_t = 4 as size_t;
-pub const PMI_SEPARATED: size_t = 5 as size_t;
-pub const PMI_YCBCR: size_t = 6 as size_t;
-pub const PMI_CIELAB: size_t = 8 as size_t;
+
+
+
+
+
+
+
+
 static mut tag_table_IFD: [tag_info_type; 250] = [
     tag_info_type {
         Tag: 0xb as ::core::ffi::c_ushort,
@@ -4775,7 +4773,7 @@ static mut tag_table_VND_RICOH: [tag_info_type; 7] = [
             as *mut ::core::ffi::c_char,
     },
 ];
-pub const REQUIRES_CUSTOM_PARSING: *mut ::core::ffi::c_void = NULL_0;
+
 static mut maker_note_array: [maker_note_type; 21] = {
     [
         maker_note_type {

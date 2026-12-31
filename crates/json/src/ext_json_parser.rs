@@ -289,18 +289,18 @@ pub union PHP_JSON_YYSTYPE {
     pub value: zval,
 }
 pub type yysymbol_kind_t = ::core::ffi::c_int;
-pub const YYSYMBOL_value: yysymbol_kind_t = 31;
-pub const YYSYMBOL_key: yysymbol_kind_t = 30;
-pub const YYSYMBOL_element: yysymbol_kind_t = 29;
-pub const YYSYMBOL_elements: yysymbol_kind_t = 28;
-pub const YYSYMBOL_array_end: yysymbol_kind_t = 27;
-pub const YYSYMBOL_26_2: yysymbol_kind_t = 26;
-pub const YYSYMBOL_array: yysymbol_kind_t = 25;
-pub const YYSYMBOL_member: yysymbol_kind_t = 24;
-pub const YYSYMBOL_members: yysymbol_kind_t = 23;
-pub const YYSYMBOL_object_end: yysymbol_kind_t = 22;
-pub const YYSYMBOL_21_1: yysymbol_kind_t = 21;
-pub const YYSYMBOL_object: yysymbol_kind_t = 20;
+
+
+
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_start: yysymbol_kind_t = 19;
 pub const YYSYMBOL_YYACCEPT: yysymbol_kind_t = 18;
 pub const YYSYMBOL_17_: yysymbol_kind_t = 17;
@@ -309,15 +309,15 @@ pub const YYSYMBOL_15_: yysymbol_kind_t = 15;
 pub const YYSYMBOL_14_: yysymbol_kind_t = 14;
 pub const YYSYMBOL_13_: yysymbol_kind_t = 13;
 pub const YYSYMBOL_12_: yysymbol_kind_t = 12;
-pub const YYSYMBOL_PHP_JSON_T_ERROR: yysymbol_kind_t = 11;
-pub const YYSYMBOL_PHP_JSON_T_EOI: yysymbol_kind_t = 10;
-pub const YYSYMBOL_PHP_JSON_T_ESTRING: yysymbol_kind_t = 9;
-pub const YYSYMBOL_PHP_JSON_T_STRING: yysymbol_kind_t = 8;
-pub const YYSYMBOL_PHP_JSON_T_DOUBLE: yysymbol_kind_t = 7;
-pub const YYSYMBOL_PHP_JSON_T_INT: yysymbol_kind_t = 6;
-pub const YYSYMBOL_PHP_JSON_T_FALSE: yysymbol_kind_t = 5;
-pub const YYSYMBOL_PHP_JSON_T_TRUE: yysymbol_kind_t = 4;
-pub const YYSYMBOL_PHP_JSON_T_NUL: yysymbol_kind_t = 3;
+
+
+
+
+
+
+
+
+
 pub const YYSYMBOL_YYUNDEF: yysymbol_kind_t = 2;
 pub const YYSYMBOL_YYerror: yysymbol_kind_t = 1;
 pub const YYSYMBOL_YYEOF: yysymbol_kind_t = 0;

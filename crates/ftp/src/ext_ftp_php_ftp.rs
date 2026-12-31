@@ -4059,9 +4059,9 @@ pub unsafe fn zif_ftp_get_option(
     };
 }
 pub const PHP_FTP_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
-pub const PHP_FTP_OPT_TIMEOUT_SEC: zend_long = 0 as zend_long;
-pub const PHP_FTP_OPT_AUTOSEEK: zend_long = 1 as zend_long;
-pub const PHP_FTP_OPT_USEPASVADDRESS: zend_long = 2 as zend_long;
+
+
+
 pub const PHP_FTP_AUTORESUME: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const FTP_DEFAULT_TIMEOUT: ::core::ffi::c_int = 90 as ::core::ffi::c_int;
 pub const FTP_DEFAULT_AUTOSEEK: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

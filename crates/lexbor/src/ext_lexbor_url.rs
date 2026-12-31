@@ -288,7 +288,7 @@ pub const LXB_URL_STATE_RELATIVE_STATE: lxb_url_state_t = 6;
 pub const LXB_URL_STATE_PATH_OR_AUTHORITY_STATE: lxb_url_state_t = 5;
 pub const LXB_URL_STATE_SPECIAL_RELATIVE_OR_AUTHORITY_STATE: lxb_url_state_t = 4;
 pub const LXB_URL_STATE_NO_SCHEME_STATE: lxb_url_state_t = 3;
-pub const LXB_URL_STATE_SCHEME_STATE: lxb_url_state_t = 2;
+
 pub const LXB_URL_STATE_SCHEME_START_STATE: lxb_url_state_t = 1;
 pub const LXB_URL_STATE__UNDEF: lxb_url_state_t = 0;
 pub type lxb_url_scheme_type_t = ::core::ffi::c_uint;
@@ -367,15 +367,8 @@ pub struct lxb_url_search_entry {
     pub prev: *mut lxb_url_search_entry_t,
 }
 pub type lxb_url_search_entry_t = lxb_url_search_entry;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_url_search_params_t {
-    pub first: *mut lxb_url_search_entry_t,
-    pub last: *mut lxb_url_search_entry_t,
-    pub mraw: *mut lexbor_mraw_t,
-    pub length: size_t,
-}
-pub type lxb_url_search_params_match_f = php_zend_layout::OptRustFn3<*mut lxb_url_search_params_t, *mut lxb_url_search_entry_t, *mut ::core::ffi::c_void, lexbor_action_t>;
+
+
 pub type lxb_url_map_type_t = ::core::ffi::c_uint;
 pub const LXB_URL_MAP_ALL: lxb_url_map_type_t = 255;
 pub const LXB_URL_MAP_X_WWW_FORM: lxb_url_map_type_t = 128;
@@ -398,13 +391,7 @@ pub struct lxb_url_idna_ctx_t {
     pub mraw: *mut lexbor_mraw_t,
     pub str_0: *mut lexbor_str_t,
 }
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_url_search_params_ctx_t {
-    pub out_buf: *mut *mut lexbor_str_t,
-    pub out_length: size_t,
-    pub out_size: size_t,
-}
+
 static mp_str: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
         data: b"\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 1]>() as size_t)

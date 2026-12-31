@@ -206,7 +206,7 @@ pub type PHP_SHA3_224_CTX = PHP_SHA3_CTX;
 pub type HashReturn = ::core::ffi::c_uint;
 pub const BAD_HASHLEN: HashReturn = 2;
 pub const FAIL: HashReturn = 1;
-pub const SHA3_SUCCESS: HashReturn = 0;
+
 pub type BitSequence = ::core::ffi::c_uchar;
 pub type DataLength = size_t;
 pub type PHP_SHA3_256_CTX = PHP_SHA3_CTX;

@@ -1253,14 +1253,14 @@ pub struct _MagickPixelPacket {
 }
 pub type MagickPixelPacket = _MagickPixelPacket;
 pub type ComplianceType = ::core::ffi::c_uint;
-pub const AllCompliance: ComplianceType = 2147483647;
-pub const MVGCompliance: ComplianceType = 8;
-pub const XPMCompliance: ComplianceType = 4;
-pub const X11Compliance: ComplianceType = 2;
-pub const SVGCompliance: ComplianceType = 1;
-pub const CSSCompliance: ComplianceType = 1;
-pub const NoCompliance: ComplianceType = 0;
-pub const UndefinedCompliance: ComplianceType = 0;
+
+
+
+
+
+
+
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _SegmentInfo {
@@ -1315,9 +1315,9 @@ pub const NonZeroRule: FillRule = 2;
 pub const EvenOddRule: FillRule = 1;
 pub const UndefinedRule: FillRule = 0;
 pub type GradientType = ::core::ffi::c_uint;
-pub const RadialGradient: GradientType = 2;
-pub const LinearGradient: GradientType = 1;
-pub const UndefinedGradient: GradientType = 0;
+
+
+
 pub type LineCap = ::core::ffi::c_uint;
 pub const SquareCap: LineCap = 3;
 pub const RoundCap: LineCap = 2;
@@ -1336,13 +1336,13 @@ pub const ReplaceMethod: PaintMethod = 2;
 pub const PointMethod: PaintMethod = 1;
 pub const UndefinedMethod: PaintMethod = 0;
 pub type ReferenceType = ::core::ffi::c_uint;
-pub const GradientReference: ReferenceType = 1;
-pub const UndefinedReference: ReferenceType = 0;
+
+
 pub type SpreadMethod = ::core::ffi::c_uint;
-pub const RepeatSpread: SpreadMethod = 3;
-pub const ReflectSpread: SpreadMethod = 2;
-pub const PadSpread: SpreadMethod = 1;
-pub const UndefinedSpread: SpreadMethod = 0;
+
+
+
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _PointInfo {

@@ -595,18 +595,18 @@ pub type DBC = __dbc;
 pub type db_pgno_t = u_int32_t;
 pub type db_recno_t = u_int32_t;
 pub type DB_CACHE_PRIORITY = ::core::ffi::c_uint;
-pub const DB_PRIORITY_VERY_HIGH: DB_CACHE_PRIORITY = 5;
-pub const DB_PRIORITY_HIGH: DB_CACHE_PRIORITY = 4;
-pub const DB_PRIORITY_DEFAULT: DB_CACHE_PRIORITY = 3;
-pub const DB_PRIORITY_LOW: DB_CACHE_PRIORITY = 2;
-pub const DB_PRIORITY_VERY_LOW: DB_CACHE_PRIORITY = 1;
-pub const DB_PRIORITY_UNCHANGED: DB_CACHE_PRIORITY = 0;
+
+
+
+
+
+
 pub type DBC_INTERNAL = __dbc_internal;
 pub type DBTYPE = ::core::ffi::c_uint;
 pub const DB_UNKNOWN: DBTYPE = 5;
-pub const DB_QUEUE: DBTYPE = 4;
+
 pub const DB_RECNO: DBTYPE = 3;
-pub const DB_HEAP: DBTYPE = 6;
+
 pub const DB_HASH: DBTYPE = 2;
 pub const DB_BTREE: DBTYPE = 1;
 pub type DB_LOCK = __db_lock_u;
@@ -619,15 +619,15 @@ pub struct __db_lock_u {
     pub mode: db_lockmode_t,
 }
 pub type db_lockmode_t = ::core::ffi::c_uint;
-pub const DB_LOCK_WWRITE: db_lockmode_t = 8;
-pub const DB_LOCK_READ_UNCOMMITTED: db_lockmode_t = 7;
-pub const DB_LOCK_IWR: db_lockmode_t = 6;
-pub const DB_LOCK_IREAD: db_lockmode_t = 5;
-pub const DB_LOCK_IWRITE: db_lockmode_t = 4;
-pub const DB_LOCK_WAIT: db_lockmode_t = 3;
-pub const DB_LOCK_WRITE: db_lockmode_t = 2;
-pub const DB_LOCK_READ: db_lockmode_t = 1;
-pub const DB_LOCK_NG: db_lockmode_t = 0;
+
+
+
+
+
+
+
+
+
 pub type roff_t = db_size_t;
 pub type db_size_t = size_t;
 pub type DB_LOCK_ILOCK = __db_ilock;
@@ -1007,26 +1007,26 @@ pub struct __db_preplist {
     pub gid: [u_int8_t; 128],
 }
 pub type DB_MEM_CONFIG = ::core::ffi::c_uint;
-pub const DB_MEM_THREAD: DB_MEM_CONFIG = 6;
-pub const DB_MEM_TRANSACTION: DB_MEM_CONFIG = 5;
-pub const DB_MEM_LOGID: DB_MEM_CONFIG = 4;
-pub const DB_MEM_LOCKER: DB_MEM_CONFIG = 3;
-pub const DB_MEM_LOCKOBJECT: DB_MEM_CONFIG = 2;
-pub const DB_MEM_LOCK: DB_MEM_CONFIG = 1;
+
+
+
+
+
+
 pub type DB_BACKUP_CONFIG = ::core::ffi::c_uint;
-pub const DB_BACKUP_WRITE_DIRECT: DB_BACKUP_CONFIG = 4;
-pub const DB_BACKUP_SIZE: DB_BACKUP_CONFIG = 3;
-pub const DB_BACKUP_READ_SLEEP: DB_BACKUP_CONFIG = 2;
-pub const DB_BACKUP_READ_COUNT: DB_BACKUP_CONFIG = 1;
+
+
+
+
 pub type db_recops = ::core::ffi::c_uint;
-pub const DB_TXN_LOG_VERIFY: db_recops = 8;
-pub const DB_TXN_PRINT: db_recops = 7;
-pub const DB_TXN_POPENFILES: db_recops = 6;
-pub const DB_TXN_OPENFILES: db_recops = 5;
-pub const DB_TXN_FORWARD_ROLL: db_recops = 4;
-pub const DB_TXN_BACKWARD_ROLL: db_recops = 3;
-pub const DB_TXN_APPLY: db_recops = 1;
-pub const DB_TXN_ABORT: db_recops = 0;
+
+
+
+
+
+
+
+
 pub type DB_REPMGR_STAT = __db_repmgr_stat;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1330,20 +1330,20 @@ pub struct __log_rec_spec {
     pub fmt: [::core::ffi::c_char; 4],
 }
 pub type log_rec_type_t = ::core::ffi::c_uint;
-pub const LOGREC_TIME: log_rec_type_t = 13;
-pub const LOGREC_POINTER: log_rec_type_t = 12;
-pub const LOGREC_PGLIST: log_rec_type_t = 11;
-pub const LOGREC_PGDDBT: log_rec_type_t = 10;
-pub const LOGREC_PGDBT: log_rec_type_t = 9;
-pub const LOGREC_OP: log_rec_type_t = 8;
-pub const LOGREC_LOCKS: log_rec_type_t = 7;
-pub const LOGREC_DBT: log_rec_type_t = 6;
-pub const LOGREC_DBOP: log_rec_type_t = 5;
-pub const LOGREC_DB: log_rec_type_t = 4;
-pub const LOGREC_DATA: log_rec_type_t = 3;
-pub const LOGREC_HDR: log_rec_type_t = 2;
-pub const LOGREC_ARG: log_rec_type_t = 1;
-pub const LOGREC_Done: log_rec_type_t = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub type DB_LOGC = __db_log_cursor;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1377,17 +1377,17 @@ pub struct __db_lockreq {
     pub lock: DB_LOCK,
 }
 pub type db_lockop_t = ::core::ffi::c_uint;
-pub const DB_LOCK_UPGRADE_WRITE: db_lockop_t = 10;
-pub const DB_LOCK_TRADE: db_lockop_t = 9;
-pub const DB_LOCK_TIMEOUT: db_lockop_t = 8;
-pub const DB_LOCK_PUT_READ: db_lockop_t = 7;
-pub const DB_LOCK_PUT_OBJ: db_lockop_t = 6;
-pub const DB_LOCK_PUT_ALL: db_lockop_t = 5;
-pub const DB_LOCK_PUT: db_lockop_t = 4;
-pub const DB_LOCK_INHERIT: db_lockop_t = 3;
-pub const DB_LOCK_GET_TIMEOUT: db_lockop_t = 2;
-pub const DB_LOCK_GET: db_lockop_t = 1;
-pub const DB_LOCK_DUMP: db_lockop_t = 0;
+
+
+
+
+
+
+
+
+
+
+
 pub type DB_LOCK_STAT = __db_lock_stat;
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -465,9 +465,9 @@ pub unsafe fn PHP_FNV164Final(
     ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
 }
 pub const PHP_FNV1_32_INIT: uint32_t = 0x811c9dc5 as ::core::ffi::c_uint as uint32_t;
-pub const PHP_FNV_32_PRIME: uint32_t = 0x1000193 as ::core::ffi::c_int as uint32_t;
+
 pub const PHP_FNV1_64_INIT: uint64_t = 0xcbf29ce484222325 as ::core::ffi::c_ulonglong as uint64_t;
-pub const PHP_FNV_64_PRIME: uint64_t = 0x100000001b3 as ::core::ffi::c_ulonglong as uint64_t;
+
 pub const PHP_FNV132_SPEC: [::core::ffi::c_char; 3] =
     [b'l' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];
 pub const PHP_FNV164_SPEC: [::core::ffi::c_char; 3] =

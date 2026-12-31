@@ -44,19 +44,19 @@ pub const ZLOG_NOTICE: C2RustUnnamed = 2;
 pub const ZLOG_DEBUG: C2RustUnnamed = 1;
 pub type EPOLL_EVENTS = ::core::ffi::c_uint;
 pub const EPOLLET: EPOLL_EVENTS = 2147483648;
-pub const EPOLLONESHOT: EPOLL_EVENTS = 1073741824;
-pub const EPOLLWAKEUP: EPOLL_EVENTS = 536870912;
-pub const EPOLLEXCLUSIVE: EPOLL_EVENTS = 268435456;
-pub const EPOLLRDHUP: EPOLL_EVENTS = 8192;
-pub const EPOLLHUP: EPOLL_EVENTS = 16;
-pub const EPOLLERR: EPOLL_EVENTS = 8;
-pub const EPOLLMSG: EPOLL_EVENTS = 1024;
-pub const EPOLLWRBAND: EPOLL_EVENTS = 512;
-pub const EPOLLWRNORM: EPOLL_EVENTS = 256;
-pub const EPOLLRDBAND: EPOLL_EVENTS = 128;
-pub const EPOLLRDNORM: EPOLL_EVENTS = 64;
-pub const EPOLLOUT: EPOLL_EVENTS = 4;
-pub const EPOLLPRI: EPOLL_EVENTS = 2;
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub const EPOLLIN: EPOLL_EVENTS = 1;
 #[derive(Copy, Clone)]
 #[repr(C)]

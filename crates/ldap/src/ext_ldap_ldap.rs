@@ -903,15 +903,15 @@ pub struct ldapvlvinfo {
 pub type LDAPVLVInfo = ldapvlvinfo;
 pub type passpolicyerror_enum = ::core::ffi::c_uint;
 pub const PP_noError: passpolicyerror_enum = 65535;
-pub const PP_passwordTooLong: passpolicyerror_enum = 9;
-pub const PP_passwordInHistory: passpolicyerror_enum = 8;
-pub const PP_passwordTooYoung: passpolicyerror_enum = 7;
-pub const PP_passwordTooShort: passpolicyerror_enum = 6;
-pub const PP_insufficientPasswordQuality: passpolicyerror_enum = 5;
-pub const PP_mustSupplyOldPassword: passpolicyerror_enum = 4;
-pub const PP_passwordModNotAllowed: passpolicyerror_enum = 3;
-pub const PP_changeAfterReset: passpolicyerror_enum = 2;
-pub const PP_accountLocked: passpolicyerror_enum = 1;
+
+
+
+
+
+
+
+
+
 pub const PP_passwordExpired: passpolicyerror_enum = 0;
 pub type LDAPPasswordPolicyError = passpolicyerror_enum;
 pub type zend_ldap_globals = _zend_ldap_globals;
@@ -1209,8 +1209,8 @@ pub const LDAP_MOD_DELETE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const LDAP_MOD_REPLACE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const LDAP_MOD_BVALUES: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const LDAP_SASL_QUIET: ::core::ffi::c_uint = 2 as ::core::ffi::c_uint;
-pub const PHP_LDAP_ESCAPE_FILTER: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
-pub const PHP_LDAP_ESCAPE_DN: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
+
+
 pub static mut ldap_globals: zend_ldap_globals = _zend_ldap_globals {
     num_links: 0,
     max_links: 0,
@@ -10151,10 +10151,10 @@ pub const LDAP_MODIFY_BATCH_ATTRIB: [::core::ffi::c_char; 7] = { const __S: &[u8
 pub const LDAP_MODIFY_BATCH_MODTYPE: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"modtype\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const LDAP_MODIFY_BATCH_VALUES: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"values\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SASL_CB_LIST_END: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const SASL_CB_USER: ::core::ffi::c_ulong = 16385 as ::core::ffi::c_ulong;
-pub const SASL_CB_AUTHNAME: ::core::ffi::c_ulong = 16386 as ::core::ffi::c_ulong;
-pub const SASL_CB_PASS: ::core::ffi::c_ulong = 16388 as ::core::ffi::c_ulong;
-pub const SASL_CB_GETREALM: ::core::ffi::c_ulong = 16392 as ::core::ffi::c_ulong;
+
+
+
+
 static arginfo_ldap_connect: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: ::core::ptr::null::<::core::ffi::c_char>(),

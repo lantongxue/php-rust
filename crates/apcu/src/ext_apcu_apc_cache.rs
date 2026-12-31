@@ -392,7 +392,7 @@ pub type _apc_cache_header_t = php_zend_layout::ApcCacheHeader<apc_lock_t, time_
 pub type apc_cache_slam_key_t = php_zend_layout::ApcCacheSlamKey<time_t, pid_t>;
 pub type apc_cache_entry_t = php_zend_layout::ApcCacheEntry<zend_string, zval, uintptr_t, time_t>;
 pub type apc_cache_t = _apc_cache_t;
-pub type apc_cache_updater_t = php_zend_layout::OptRustFn3<*mut apc_cache_t, *mut apc_cache_entry_t, *mut ::core::ffi::c_void, zend_bool>;
+
 pub type apc_cache_atomic_updater_t = php_zend_layout::ApcCacheAtomicUpdaterT<apc_cache_t, zend_bool>;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

@@ -439,7 +439,7 @@ pub const CURLE_URL_MALFORMAT: CURLcode = 3;
 pub const CURLE_FAILED_INIT: CURLcode = 2;
 pub const CURLE_UNSUPPORTED_PROTOCOL: CURLcode = 1;
 pub const CURLE_OK: CURLcode = 0;
-pub type CURLM = ();
+
 pub type CURLMcode = ::core::ffi::c_int;
 pub const CURLM_LAST: CURLMcode = 13;
 pub const CURLM_UNRECOVERABLE_POLL: CURLMcode = 12;

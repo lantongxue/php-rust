@@ -326,17 +326,17 @@ pub type MagickBooleanType = ::core::ffi::c_uint;
 pub const MagickTrue: MagickBooleanType = 1;
 pub const MagickFalse: MagickBooleanType = 0;
 pub type PathType = ::core::ffi::c_uint;
-pub const BasePathSansCompressExtension: PathType = 10;
-pub const SubcanonicalPath: PathType = 9;
-pub const CanonicalPath: PathType = 8;
-pub const SubimagePath: PathType = 7;
-pub const ExtensionPath: PathType = 6;
-pub const BasePath: PathType = 5;
+
+
+
+
+
+
 pub const TailPath: PathType = 4;
 pub const HeadPath: PathType = 3;
-pub const RootPath: PathType = 2;
+
 pub const MagickPath: PathType = 1;
-pub const UndefinedPath: PathType = 0;
+
 pub type _php_imagick_object = php_zend_layout::PhpImagickObject<MagickWand, zend_object>;
 pub type php_imagick_object = _php_imagick_object;
 pub type _php_imagick_rw_result_t = ::core::ffi::c_uint;

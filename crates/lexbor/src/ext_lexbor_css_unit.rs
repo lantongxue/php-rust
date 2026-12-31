@@ -26,7 +26,7 @@ pub const LXB_CSS_UNIT__LAST_ENTRY: C2RustUnnamed_0 = 34;
 pub const LXB_CSS_UNIT__UNDEF: C2RustUnnamed_0 = 0;
 pub type lxb_css_data_t = php_lexbor_layout::LxbCssData<lxb_char_t, uintptr_t>;
 pub type C2RustUnnamed_1 = ::core::ffi::c_uint;
-pub const LXB_CSS_UNIT_ABSOLUTE__LAST_ENTRY: C2RustUnnamed_1 = 8;
+
 pub const LXB_CSS_UNIT_PX: C2RustUnnamed_1 = 7;
 pub const LXB_CSS_UNIT_PT: C2RustUnnamed_1 = 6;
 pub const LXB_CSS_UNIT_PC: C2RustUnnamed_1 = 5;
@@ -34,9 +34,9 @@ pub const LXB_CSS_UNIT_MM: C2RustUnnamed_1 = 4;
 pub const LXB_CSS_UNIT_IN: C2RustUnnamed_1 = 3;
 pub const LXB_CSS_UNIT_CM: C2RustUnnamed_1 = 2;
 pub const LXB_CSS_UNIT_Q: C2RustUnnamed_1 = 1;
-pub const LXB_CSS_UNIT_ABSOLUTE__BEGIN: C2RustUnnamed_1 = 1;
+
 pub type C2RustUnnamed_2 = ::core::ffi::c_uint;
-pub const LXB_CSS_UNIT_RELATIVE__LAST_ENTRY: C2RustUnnamed_2 = 22;
+
 pub const LXB_CSS_UNIT_VW: C2RustUnnamed_2 = 21;
 pub const LXB_CSS_UNIT_VMIN: C2RustUnnamed_2 = 20;
 pub const LXB_CSS_UNIT_VMAX: C2RustUnnamed_2 = 19;
@@ -51,24 +51,24 @@ pub const LXB_CSS_UNIT_EX: C2RustUnnamed_2 = 11;
 pub const LXB_CSS_UNIT_EM: C2RustUnnamed_2 = 10;
 pub const LXB_CSS_UNIT_CH: C2RustUnnamed_2 = 9;
 pub const LXB_CSS_UNIT_CAP: C2RustUnnamed_2 = 8;
-pub const LXB_CSS_UNIT_RELATIVE__BEGIN: C2RustUnnamed_2 = 8;
+
 pub type C2RustUnnamed_3 = ::core::ffi::c_uint;
-pub const LXB_CSS_UNIT_FREQUENCY__LAST_ENTRY: C2RustUnnamed_3 = 28;
+
 pub const LXB_CSS_UNIT_KHZ: C2RustUnnamed_3 = 27;
 pub const LXB_CSS_UNIT_HZ: C2RustUnnamed_3 = 26;
-pub const LXB_CSS_UNIT_FREQUENCY__BEGIN: C2RustUnnamed_3 = 26;
+
 pub type C2RustUnnamed_4 = ::core::ffi::c_uint;
-pub const LXB_CSS_UNIT_RESOLUTION__LAST_ENTRY: C2RustUnnamed_4 = 32;
+
 pub const LXB_CSS_UNIT_X: C2RustUnnamed_4 = 31;
 pub const LXB_CSS_UNIT_DPPX: C2RustUnnamed_4 = 30;
 pub const LXB_CSS_UNIT_DPI: C2RustUnnamed_4 = 29;
 pub const LXB_CSS_UNIT_DPCM: C2RustUnnamed_4 = 28;
-pub const LXB_CSS_UNIT_RESOLUTION__BEGIN: C2RustUnnamed_4 = 28;
+
 pub type C2RustUnnamed_5 = ::core::ffi::c_uint;
-pub const LXB_CSS_UNIT_DURATION__LAST_ENTRY: C2RustUnnamed_5 = 34;
+
 pub const LXB_CSS_UNIT_S: C2RustUnnamed_5 = 33;
 pub const LXB_CSS_UNIT_MS: C2RustUnnamed_5 = 32;
-pub const LXB_CSS_UNIT_DURATION__BEGIN: C2RustUnnamed_5 = 32;
+
 pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

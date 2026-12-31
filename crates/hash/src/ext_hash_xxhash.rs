@@ -228,15 +228,11 @@ pub type XXH_NAMESPACEXXH32_state_t = XXH_NAMESPACEXXH32_state_s;
 pub type XXH_NAMESPACEXXH32_state_s = php_hash_algorithms::xxh32::Xxh32State;
 pub type XXH32_hash_t = uint32_t;
 pub type xxh_u32 = XXH32_hash_t;
-pub type XXH_alignment = ::core::ffi::c_uint;
-pub const XXH_unaligned: XXH_alignment = 1;
-pub const XXH_aligned: XXH_alignment = 0;
+
+
+
 pub type xxh_u8 = uint8_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct XXH_NAMESPACEXXH32_canonical_t {
-    pub digest: [::core::ffi::c_uchar; 4],
-}
+
 pub type XXH_NAMESPACEXXH_errorcode = ::core::ffi::c_uint;
 pub const XXH_NAMESPACEXXH_ERROR: XXH_NAMESPACEXXH_errorcode = 1;
 pub const XXH_NAMESPACEXXH_OK: XXH_NAMESPACEXXH_errorcode = 0;
@@ -250,11 +246,7 @@ pub type XXH_NAMESPACEXXH64_state_t = XXH_NAMESPACEXXH64_state_s;
 pub type XXH_NAMESPACEXXH64_state_s = php_hash_algorithms::xxh64::Xxh64State;
 pub type XXH64_hash_t = uint64_t;
 pub type xxh_u64 = XXH64_hash_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct XXH_NAMESPACEXXH64_canonical_t {
-    pub digest: [::core::ffi::c_uchar; 8],
-}
+
 pub type PHP_XXH3_CTX = PHP_XXH3_64_CTX;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -872,7 +864,7 @@ pub unsafe fn PHP_XXH3_128_Copy(
 }
 pub const XXH3_SECRET_SIZE_MIN: ::core::ffi::c_int = 136 as ::core::ffi::c_int;
 pub const XXH3_INTERNALBUFFER_SIZE: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
-pub const XXH32_ENDJMP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+
 unsafe fn XXH_memcpy(
     mut dest: *mut ::core::ffi::c_void,
     mut src: *const ::core::ffi::c_void,
@@ -907,8 +899,8 @@ unsafe fn XXH_readLE32(mut ptr: *const ::core::ffi::c_void) -> xxh_u32 {
 pub const XXH_PRIME32_1: ::core::ffi::c_uint = 0x9e3779b1 as ::core::ffi::c_uint;
 pub const XXH_PRIME32_2: ::core::ffi::c_uint = 0x85ebca77 as ::core::ffi::c_uint;
 pub const XXH_PRIME32_3: ::core::ffi::c_uint = 0xc2b2ae3d as ::core::ffi::c_uint;
-pub const XXH_PRIME32_4: ::core::ffi::c_uint = 0x27d4eb2f as ::core::ffi::c_uint;
-pub const XXH_PRIME32_5: ::core::ffi::c_uint = 0x165667b1 as ::core::ffi::c_uint;
+
+
 unsafe fn XXH_read64(mut memPtr: *const ::core::ffi::c_void) -> xxh_u64 {
     let mut val: xxh_u64 = 0;
     XXH_memcpy(

@@ -60,7 +60,7 @@ pub type int32_t = __int32_t;
 pub type int64_t = __int64_t;
 pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
-pub type timelib_ulong = uint64_t;
+
 pub type timelib_sll = ::core::ffi::c_longlong;
 pub type _ttinfo = php_zend_layout::Ttinfo;
 pub type ttinfo = _ttinfo;

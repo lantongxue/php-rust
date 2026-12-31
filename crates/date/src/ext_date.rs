@@ -1052,8 +1052,8 @@ pub const PHP_DATE_TIMEZONE_GROUP_UTC: ::core::ffi::c_int = 0x400 as ::core::ffi
 pub const PHP_DATE_TIMEZONE_GROUP_ALL: ::core::ffi::c_int = 0x7ff as ::core::ffi::c_int;
 pub const PHP_DATE_TIMEZONE_GROUP_ALL_W_BC: ::core::ffi::c_int = 0xfff as ::core::ffi::c_int;
 pub const PHP_DATE_TIMEZONE_PER_COUNTRY: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
-pub const PHP_DATE_PERIOD_EXCLUDE_START_DATE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
-pub const PHP_DATE_PERIOD_INCLUDE_END_DATE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
+
+
 pub static mut date_globals: zend_date_globals = _zend_date_globals {
     default_timezone: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     timezone: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,

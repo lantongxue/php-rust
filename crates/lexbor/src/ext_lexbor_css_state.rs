@@ -789,32 +789,7 @@ static lxb_css_state_list_rules: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_
         ),
     }
 });
-static lxb_css_state_at_rule: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_at_rule_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_at_rule {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                lxb_css_state_at_rule_prelude_failed
-                   ,
-            ),
-            end: Some(
-                lxb_css_state_at_rule_end
-                   ,
-            ),
-        },
-        prelude: Some(
-            lxb_css_state_at_rule_prelude
-               ,
-        ),
-        prelude_end: Some(
-            lxb_css_state_at_rule_prelude_end
-               ,
-        ),
-        block: Some(
-            lxb_css_state_at_rule_block_begin
-               ,
-        ),
-    }
-});
+
 static lxb_css_state_qualified_rule: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_qualified_rule_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_qualified_rule {
         cb: lxb_css_syntax_cb_base {

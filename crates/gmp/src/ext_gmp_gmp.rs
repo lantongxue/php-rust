@@ -383,7 +383,7 @@ pub type mp_ptr = *mut mp_limb_t;
 pub type mp_srcptr = *const mp_limb_t;
 pub type mp_size_t = ::core::ffi::c_long;
 pub type gmp_randalg_t = ::core::ffi::c_uint;
-pub const GMP_RAND_ALG_LC: gmp_randalg_t = 0;
+
 pub const GMP_RAND_ALG_DEFAULT: gmp_randalg_t = 0;
 #[derive(Copy, Clone)]
 #[repr(C)]

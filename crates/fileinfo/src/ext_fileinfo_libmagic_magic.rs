@@ -935,16 +935,16 @@ pub fn magic_version() -> ::core::ffi::c_int {
 
 pub const MAGIC_ERROR: ::core::ffi::c_int = 0x200 as ::core::ffi::c_int;
 pub const MAGIC_VERSION: ::core::ffi::c_int = 546 as ::core::ffi::c_int;
-pub const MAGIC_PARAM_INDIR_MAX: ::core::ffi::c_int = 0;
-pub const MAGIC_PARAM_NAME_MAX: ::core::ffi::c_int = 1;
-pub const MAGIC_PARAM_ELF_PHNUM_MAX: ::core::ffi::c_int = 2;
-pub const MAGIC_PARAM_ELF_SHNUM_MAX: ::core::ffi::c_int = 3;
-pub const MAGIC_PARAM_ELF_NOTES_MAX: ::core::ffi::c_int = 4;
-pub const MAGIC_PARAM_REGEX_MAX: ::core::ffi::c_int = 5;
-pub const MAGIC_PARAM_BYTES_MAX: ::core::ffi::c_int = 6;
-pub const MAGIC_PARAM_ENCODING_MAX: ::core::ffi::c_int = 7;
-pub const MAGIC_PARAM_ELF_SHSIZE_MAX: ::core::ffi::c_int = 8;
-pub const MAGIC_PARAM_MAGWARN_MAX: ::core::ffi::c_int = 9;
+
+
+
+
+
+
+
+
+
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

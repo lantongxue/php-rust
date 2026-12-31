@@ -2013,25 +2013,7 @@ pub static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256] = [
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-pub static lexbor_str_res_map_hex_to_char: [lxb_char_t; 17] = [
-    0x30 as ::core::ffi::c_int as lxb_char_t,
-    0x31 as ::core::ffi::c_int as lxb_char_t,
-    0x32 as ::core::ffi::c_int as lxb_char_t,
-    0x33 as ::core::ffi::c_int as lxb_char_t,
-    0x34 as ::core::ffi::c_int as lxb_char_t,
-    0x35 as ::core::ffi::c_int as lxb_char_t,
-    0x36 as ::core::ffi::c_int as lxb_char_t,
-    0x37 as ::core::ffi::c_int as lxb_char_t,
-    0x38 as ::core::ffi::c_int as lxb_char_t,
-    0x39 as ::core::ffi::c_int as lxb_char_t,
-    0x41 as ::core::ffi::c_int as lxb_char_t,
-    0x42 as ::core::ffi::c_int as lxb_char_t,
-    0x43 as ::core::ffi::c_int as lxb_char_t,
-    0x44 as ::core::ffi::c_int as lxb_char_t,
-    0x45 as ::core::ffi::c_int as lxb_char_t,
-    0x46 as ::core::ffi::c_int as lxb_char_t,
-    0 as ::core::ffi::c_int as lxb_char_t,
-];
+
 pub static lexbor_str_res_map_hex_to_char_lowercase: [lxb_char_t; 17] = [
     0x30 as ::core::ffi::c_int as lxb_char_t,
     0x31 as ::core::ffi::c_int as lxb_char_t,

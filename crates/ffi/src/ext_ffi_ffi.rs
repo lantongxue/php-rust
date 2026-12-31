@@ -619,12 +619,12 @@ pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V31<C2RustUnnamed_20
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V32<HashTable, zend_ffi_type, ffi_abi>;
 pub type ffi_abi = ::core::ffi::c_uint;
 pub const FFI_DEFAULT_ABI: ffi_abi = 2;
-pub const FFI_LAST_ABI: ffi_abi = 5;
-pub const FFI_GNUW64: ffi_abi = 4;
-pub const FFI_EFI64: ffi_abi = 3;
-pub const FFI_WIN64: ffi_abi = 3;
-pub const FFI_UNIX64: ffi_abi = 2;
-pub const FFI_FIRST_ABI: ffi_abi = 1;
+
+
+
+
+
+
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V26<zend_string, HashTable>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V22<zend_ffi_type>;
 pub type C2RustUnnamed_19 = php_zend_layout::C2rustunnamed19V16<zend_ffi_type>;
@@ -772,9 +772,9 @@ pub struct ffi_cif {
 }
 pub const FFI_OK: ffi_status = 0;
 pub type ffi_status = ::core::ffi::c_uint;
-pub const FFI_BAD_ARGTYPE: ffi_status = 3;
-pub const FFI_BAD_ABI: ffi_status = 2;
-pub const FFI_BAD_TYPEDEF: ffi_status = 1;
+
+
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct ffi_closure {
@@ -839,38 +839,38 @@ pub struct _zend_ffi_val {
 pub type C2RustUnnamed_24 = php_zend_layout::C2rustunnamed24V6<C2RustUnnamed_25, zend_ffi_double>;
 pub type C2RustUnnamed_25 = php_zend_layout::C2rustunnamed25V6;
 pub type zend_ffi_val = _zend_ffi_val;
-pub const attr_unsupported: C2RustUnnamed_27 = 19;
-pub const attr_gcc_struct: C2RustUnnamed_27 = 10;
-pub const attr_ms_struct: C2RustUnnamed_27 = 9;
-pub const attr_packed: C2RustUnnamed_27 = 8;
-pub const attr_aligned: C2RustUnnamed_27 = 7;
-pub const attr_vectorcall: C2RustUnnamed_27 = 6;
-pub const attr_sysv_abi: C2RustUnnamed_27 = 5;
-pub const attr_ms_abi: C2RustUnnamed_27 = 4;
-pub const attr_stdcall: C2RustUnnamed_27 = 3;
-pub const attr_thiscall: C2RustUnnamed_27 = 2;
-pub const attr_fastcall: C2RustUnnamed_27 = 1;
-pub const attr_cdecl: C2RustUnnamed_27 = 0;
+
+
+
+
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_26 = php_zend_layout::C2rustunnamed26V5;
 pub type C2RustUnnamed_27 = ::core::ffi::c_uint;
-pub const attr_warn_unused_result: C2RustUnnamed_27 = 18;
-pub const attr_noreturn: C2RustUnnamed_27 = 17;
-pub const attr_pure: C2RustUnnamed_27 = 16;
-pub const attr_leaf: C2RustUnnamed_27 = 15;
-pub const attr_nothrow: C2RustUnnamed_27 = 14;
-pub const attr_deprecated: C2RustUnnamed_27 = 13;
-pub const attr_malloc: C2RustUnnamed_27 = 12;
-pub const attr_const: C2RustUnnamed_27 = 11;
-pub const attr_unsupported_0: C2RustUnnamed_29 = 7;
-pub const attr_mode: C2RustUnnamed_29 = 2;
-pub const attr_aligned_0: C2RustUnnamed_29 = 1;
-pub const attr_regparam: C2RustUnnamed_29 = 0;
+
+
+
+
+
+
+
+
+
+
+
+
 pub type C2RustUnnamed_28 = php_zend_layout::C2rustunnamed28V3;
 pub type C2RustUnnamed_29 = ::core::ffi::c_uint;
-pub const attr_deprecated_0: C2RustUnnamed_29 = 6;
-pub const attr_format: C2RustUnnamed_29 = 5;
-pub const attr_alloc_size: C2RustUnnamed_29 = 4;
-pub const attr_nonnull: C2RustUnnamed_29 = 3;
+
+
+
+
 static mut names: [C2RustUnnamed_26; 20] = [C2RustUnnamed_26 {
     len: 0,
     name: ::core::ptr::null::<::core::ffi::c_char>(),

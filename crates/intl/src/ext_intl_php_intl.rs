@@ -739,10 +739,10 @@ pub const UIDNA_USE_STD3_RULES: C2RustUnnamed_15 = 2;
 pub const UIDNA_ALLOW_UNASSIGNED: C2RustUnnamed_15 = 1;
 pub const UIDNA_DEFAULT: C2RustUnnamed_15 = 0;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
-pub const UIDNA_CHECK_CONTEXTO: C2RustUnnamed_15 = 64;
+
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
-pub const UIDNA_ERROR_CONTEXTO_DIGITS: C2RustUnnamed_16 = 16384;
-pub const UIDNA_ERROR_CONTEXTO_PUNCTUATION: C2RustUnnamed_16 = 8192;
+
+
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

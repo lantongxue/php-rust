@@ -282,24 +282,7 @@ unsafe fn lxb_css_parser_buffer_set(
 ) {
     lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
 }
-static lxb_css_syntax_anb_pipe: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_pipe_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_pipe {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
-                   ,
-            ),
-            end: Some(
-                lxb_css_syntax_anb_end
-                   ,
-            ),
-        },
-        prelude: Some(
-            lxb_css_syntax_anb_state
-               ,
-        ),
-    }
-});
+
 
 unsafe fn lxb_css_syntax_anb_state(
     mut parser: *mut lxb_css_parser_t,

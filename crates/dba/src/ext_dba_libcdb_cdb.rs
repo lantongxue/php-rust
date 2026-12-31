@@ -233,7 +233,7 @@ pub struct cdb {
     pub dpos: uint32,
     pub dlen: uint32,
 }
-pub const CDB_HASHSTART: ::core::ffi::c_int = 5381 as ::core::ffi::c_int;
+
 unsafe fn cdb_match(
     mut c: *mut cdb,
     mut key: *mut ::core::ffi::c_char,

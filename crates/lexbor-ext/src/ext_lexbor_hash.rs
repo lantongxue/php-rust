@@ -156,18 +156,7 @@ pub static lexbor_hash_search_lower_var: lexbor_hash_search_t = {
         ),
     }
 };
-pub static lexbor_hash_search_upper_var: lexbor_hash_search_t = {
-    lexbor_hash_search {
-        hash: Some(
-            lexbor_hash_make_id_upper
-               ,
-        ),
-        cmp: Some(
-            lexbor_str_data_nupcmp_right
-               ,
-        ),
-    }
-};
+
 #[no_mangle]
 pub static lexbor_hash_search_raw: php_zend_helpers::SyncStatic<*const lexbor_hash_search_t> = php_zend_helpers::SyncStatic({
     &raw const lexbor_hash_search_var
@@ -176,9 +165,7 @@ pub static lexbor_hash_search_raw: php_zend_helpers::SyncStatic<*const lexbor_ha
 pub static lexbor_hash_search_lower: php_zend_helpers::SyncStatic<*const lexbor_hash_search_t> = php_zend_helpers::SyncStatic({
     &raw const lexbor_hash_search_lower_var
 });
-pub static lexbor_hash_search_upper: php_zend_helpers::SyncStatic<*const lexbor_hash_search_t> = php_zend_helpers::SyncStatic({
-    &raw const lexbor_hash_search_upper_var
-});
+
 #[inline]
 unsafe fn lexbor_hash_table_create(
     mut hash: *mut lexbor_hash_t,

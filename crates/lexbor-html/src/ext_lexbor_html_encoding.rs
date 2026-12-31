@@ -48,24 +48,9 @@ pub struct lxb_html_encoding_t {
     pub result: lexbor_array_obj_t,
 }
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_encoding_name_t {
-    pub alias: lexbor_str_t,
-    pub name: lexbor_str_t,
-}
-static lxb_html_encoding_utf_16le: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
-        data: b"UTF-16LE\0" as *const u8 as *const ::core::ffi::c_char
-            as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    });
-static lxb_html_encoding_utf_16be: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
-        data: b"UTF-16BE\0" as *const u8 as *const ::core::ffi::c_char
-            as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    });
+
+
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -98,148 +83,7 @@ fn lxb_html_encoding_meta_result(
 ) -> *mut lexbor_array_obj_t {
     return &raw mut (*em).result;
 }
-static lxb_html_encoding_names: php_zend_helpers::SyncStatic<[lxb_html_encoding_name_t; 10]> = php_zend_helpers::SyncStatic([
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"unicodefffe\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"utf-16be\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"csunicode\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"iso-10646-ucs-2\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"ucs-2\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"unicode\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"unicodefeff\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"utf-16\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"utf-16le\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-        lxb_html_encoding_name_t {
-            alias: lexbor_str_t {
-                data: b"x-user-defined\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-            name: lexbor_str_t {
-                data: b"windows-1252\0" as *const u8 as *const ::core::ffi::c_char
-                    as *mut lxb_char_t,
-                length: (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            },
-        },
-    ]);
+
 #[inline]
 unsafe fn lxb_html_encoding_skip_spaces(
     mut data: *const lxb_char_t,

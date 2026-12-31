@@ -303,132 +303,13 @@ static lxb_css_selectors_complex_list_cb: php_zend_helpers::SyncStatic<lxb_css_s
         ),
     }
 });
-static lxb_css_selectors_compound_list_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_components {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
-                   ,
-            ),
-            end: Some(
-                lxb_css_selectors_components_end
-                   ,
-            ),
-        },
-        prelude: Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_compound_list as *const ())
-               ,
-        ),
-    }
-});
-static lxb_css_selectors_simple_list_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_components {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
-                   ,
-            ),
-            end: Some(
-                lxb_css_selectors_components_end
-                   ,
-            ),
-        },
-        prelude: Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_simple_list as *const ())
-               ,
-        ),
-    }
-});
-static lxb_css_selectors_relative_list_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_components {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
-                   ,
-            ),
-            end: Some(
-                lxb_css_selectors_components_end
-                   ,
-            ),
-        },
-        prelude: Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_relative_list as *const ())
-               ,
-        ),
-    }
-});
-static lxb_css_selectors_complex_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_components {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
-                   ,
-            ),
-            end: Some(
-                lxb_css_selectors_components_end
-                   ,
-            ),
-        },
-        prelude: Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex as *const ())
-               ,
-        ),
-    }
-});
-static lxb_css_selectors_compound_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_components {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
-                   ,
-            ),
-            end: Some(
-                lxb_css_selectors_components_end
-                   ,
-            ),
-        },
-        prelude: Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_compound as *const ())
-               ,
-        ),
-    }
-});
-static lxb_css_selectors_simple_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_components {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
-                   ,
-            ),
-            end: Some(
-                lxb_css_selectors_components_end
-                   ,
-            ),
-        },
-        prelude: Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_simple as *const ())
-               ,
-        ),
-    }
-});
-static lxb_css_selectors_relative_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
-    lxb_css_syntax_cb_components {
-        cb: lxb_css_syntax_cb_base {
-            failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
-                   ,
-            ),
-            end: Some(
-                lxb_css_selectors_components_end
-                   ,
-            ),
-        },
-        prelude: Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_relative as *const ())
-               ,
-        ),
-    }
-});
+
+
+
+
+
+
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t {
     return lexbor_calloc(

@@ -94,12 +94,8 @@ pub type lxb_html_document_parse_cb_t = php_lexbor_layout::LxbHtmlDocumentParseC
 pub type lxb_html_document_parse_cb_f = php_zend_layout::LxbHtmlDocumentParseCbF<lxb_html_tree_t, lxb_dom_node_t, lxb_status_t>;
 pub type lxb_html_body_element_t = lxb_html_body_element;
 pub type lxb_html_head_element_t = lxb_html_head_element;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_html_window {
-    pub event_target: lxb_dom_event_target_t,
-}
-pub type lxb_html_window_t = lxb_html_window;
+
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
