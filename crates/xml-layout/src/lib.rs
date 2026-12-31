@@ -894,3 +894,84 @@ impl<Xmlparsernodeinfo> Clone for Xmlparsernodeinfoseq<Xmlparsernodeinfo> {
         *self
     }
 }
+
+/// Nominal _xmlXPathParserContext (round 186): context Self-constructs
+/// NominalXmlXPathContext to break context -> funcLookup -> function ->
+/// parser -> context alias cycle.
+#[repr(C)]
+pub struct NominalXmlXPathParserContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict> {
+    pub cur: *const Char,
+    pub base: *const Char,
+    pub error: core::ffi::c_int,
+    pub context: *mut NominalXmlXPathContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict>,
+    pub value: ObjectPtr,
+    pub valueNr: core::ffi::c_int,
+    pub valueMax: core::ffi::c_int,
+    pub valueTab: *mut ObjectPtr,
+    pub comp: CompPtr,
+    pub xptr: core::ffi::c_int,
+    pub ancestor: Node,
+    pub valueFrame: core::ffi::c_int,
+}
+impl<Doc, Node: Copy, Hash, Type, Ns, Char, ObjectPtr: Copy, CompPtr: Copy, VarFunc, ErrorFunc, XmlError, Dict> Copy for NominalXmlXPathParserContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict> {}
+impl<Doc, Node: Copy, Hash, Type, Ns, Char, ObjectPtr: Copy, CompPtr: Copy, VarFunc, ErrorFunc, XmlError, Dict> Clone for NominalXmlXPathParserContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict> {
+    fn clone(&self) -> Self { *self }
+}
+/// Nominal _xmlXPathContext (round 186).
+#[repr(C)]
+pub struct NominalXmlXPathContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict> {
+    pub doc: Doc,
+    pub node: Node,
+    pub nb_variables_unused: core::ffi::c_int,
+    pub max_variables_unused: core::ffi::c_int,
+    pub varHash: Hash,
+    pub nb_types: core::ffi::c_int,
+    pub max_types: core::ffi::c_int,
+    pub types: Type,
+    pub nb_funcs_unused: core::ffi::c_int,
+    pub max_funcs_unused: core::ffi::c_int,
+    pub funcHash: Hash,
+    pub nb_axis: core::ffi::c_int,
+    pub max_axis: core::ffi::c_int,
+    pub axis: *mut NominalXmlXPathAxis<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict>,
+    pub namespaces: *mut Ns,
+    pub nsNr: core::ffi::c_int,
+    pub user: *mut core::ffi::c_void,
+    pub contextSize: core::ffi::c_int,
+    pub proximityPosition: core::ffi::c_int,
+    pub xptr: core::ffi::c_int,
+    pub here: Node,
+    pub origin: Node,
+    pub nsHash: Hash,
+    pub varLookupFunc: VarFunc,
+    pub varLookupData: *mut core::ffi::c_void,
+    pub extra: *mut core::ffi::c_void,
+    pub function: *const Char,
+    pub functionURI: *const Char,
+    pub funcLookupFunc: Option<unsafe fn(*mut core::ffi::c_void, *const Char, *const Char) -> Option<unsafe fn(*mut NominalXmlXPathParserContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict>, core::ffi::c_int)>>,
+    pub funcLookupData: *mut core::ffi::c_void,
+    pub tmpNsList: *mut Ns,
+    pub tmpNsNr: core::ffi::c_int,
+    pub userData: *mut core::ffi::c_void,
+    pub error: ErrorFunc,
+    pub lastError: XmlError,
+    pub debugNode: Node,
+    pub dict: Dict,
+    pub flags: core::ffi::c_int,
+    pub cache: *mut core::ffi::c_void,
+    pub opLimit: core::ffi::c_ulong,
+    pub opCount: core::ffi::c_ulong,
+    pub depth: core::ffi::c_int,
+}
+impl<Doc: Copy, Node: Copy, Hash: Copy, Type: Copy, Ns, Char, ObjectPtr, CompPtr, VarFunc: Copy, ErrorFunc: Copy, XmlError: Copy, Dict: Copy> Copy for NominalXmlXPathContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict> {}
+impl<Doc: Copy, Node: Copy, Hash: Copy, Type: Copy, Ns, Char, ObjectPtr, CompPtr, VarFunc: Copy, ErrorFunc: Copy, XmlError: Copy, Dict: Copy> Clone for NominalXmlXPathContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// Nominal _xmlXPathAxis (round 186): func Self-constructs parser type.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalXmlXPathAxis<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict> {
+    pub name: *const Char,
+    pub func: Option<unsafe fn(*mut NominalXmlXPathParserContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict>, ObjectPtr) -> ObjectPtr>,
+}

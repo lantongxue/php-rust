@@ -23079,3 +23079,35 @@ pub struct NominalMysqlndConnectionData<Pfc, Vio, Str: Copy, Charset, Infile, Up
     >,
     pub persistent: bool,
 }
+
+/// Nominal _encode concrete cluster (round 186): details Self-constructs
+/// encodeType sdl_type pointer to break sdlType -> encode -> encodeType cycle.
+#[repr(C)]
+pub struct NominalEncode<Sdl, Str, Zv, Mapping, Node> {
+    pub details: Encodetype<Str, *mut Sdl, Mapping>,
+    pub to_zval: OptRustFn3<*mut Zv, *mut Encodetype<Str, *mut Sdl, Mapping>, Node, *mut Zv>,
+    pub to_xml: OptRustFn4<*mut Encodetype<Str, *mut Sdl, Mapping>, *mut Zv, core::ffi::c_int, Node, Node>,
+}
+impl<Sdl, Str, Zv, Mapping: Copy, Node> Copy for NominalEncode<Sdl, Str, Zv, Mapping, Node> {}
+impl<Sdl, Str, Zv, Mapping: Copy, Node> Clone for NominalEncode<Sdl, Str, Zv, Mapping, Node> {
+    fn clone(&self) -> Self { *self }
+}
+/// Nominal _sdlType concrete cluster (round 186): model Self-constructs
+/// the content-model union, encode Self-constructs NominalEncode.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalSdlType<Restrictions, Str, Zv, Mapping, Node> {
+    pub kind: core::ffi::c_uint,
+    pub nillable: core::ffi::c_char,
+    pub name: *mut core::ffi::c_char,
+    pub namens: *mut core::ffi::c_char,
+    pub elements: *mut NominalArray,
+    pub attributes: *mut NominalArray,
+    pub restrictions: *mut Restrictions,
+    pub encode: *mut NominalEncode<Self, Str, Zv, Mapping, Node>,
+    pub model: *mut Sdlcontentmodel<C2rustunnamed15V14<NominalArray, *mut Self>, core::ffi::c_uint>,
+    pub def: *mut core::ffi::c_char,
+    pub fixed: *mut core::ffi::c_char,
+    pub ref_0: *mut core::ffi::c_char,
+    pub form: core::ffi::c_uint,
+}

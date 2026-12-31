@@ -3318,3 +3318,25 @@ const _: () = {
     assert!(core::mem::size_of::<NominalLxbDomDocumentType2<u8, u8, u8>>() == 144);
     assert!(core::mem::offset_of!(NominalLxbDomDocumentType2<u8, u8, u8>, name) == 104);
 };
+
+/// Nominal lxb_unicode_normalizer concrete cluster (round 186):
+/// decomposition handler Self-constructs to break handler cycle.
+#[repr(C)]
+pub struct NominalLxbUnicodeNormalizer2<Codepoint, Char> {
+    pub decomposition: Option<unsafe fn(*mut Self, Codepoint, *mut *mut LxbUnicodeBuffer<Codepoint>, *mut *const LxbUnicodeBuffer<Codepoint>) -> *mut LxbUnicodeBuffer<Codepoint>>,
+    pub composition: Option<unsafe fn(*mut LxbUnicodeBuffer<Codepoint>, *mut LxbUnicodeBuffer<Codepoint>, *mut LxbUnicodeBuffer<Codepoint>)>,
+    pub starter: *mut LxbUnicodeBuffer<Codepoint>,
+    pub buf: *mut LxbUnicodeBuffer<Codepoint>,
+    pub end: *const LxbUnicodeBuffer<Codepoint>,
+    pub p: *mut LxbUnicodeBuffer<Codepoint>,
+    pub ican: *mut LxbUnicodeBuffer<Codepoint>,
+    pub tmp: [Char; 4],
+    pub tmp_lenght: u8,
+    pub quick_ccc: u8,
+    pub quick_type: u8,
+    pub flush_cp: usize,
+}
+impl<Codepoint, Char: Copy> Copy for NominalLxbUnicodeNormalizer2<Codepoint, Char> {}
+impl<Codepoint, Char: Copy> Clone for NominalLxbUnicodeNormalizer2<Codepoint, Char> {
+    fn clone(&self) -> Self { *self }
+}

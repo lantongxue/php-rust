@@ -327,7 +327,7 @@ pub const PHP_LIBXML_CTX_ERROR: php_libxml_error_level = 1;
 pub const PHP_LIBXML_ERROR: php_libxml_error_level = 0;
 pub type xmlXPathParserContextPtr = *mut xmlXPathParserContext;
 pub type xmlXPathParserContext = _xmlXPathParserContext;
-pub type _xmlXPathParserContext = php_xml_layout::Xmlxpathparsercontext<xmlChar, xmlXPathContextPtr, xmlXPathObjectPtr, xmlXPathCompExprPtr, xmlNodePtr>;
+pub type _xmlXPathParserContext = php_xml_layout::NominalXmlXPathParserContext<xmlDocPtr, xmlNodePtr, xmlHashTablePtr, xmlXPathTypePtr, xmlNsPtr, xmlChar, xmlXPathObjectPtr, xmlXPathCompExprPtr, xmlXPathVariableLookupFunc, xmlStructuredErrorFunc, xmlError, xmlDictPtr>;
 pub type xmlNodePtr = *mut xmlNode;
 pub type xmlNode = _xmlNode;
 pub type _xmlNode = php_xml_layout::XmlNode<_xmlDoc, _xmlAttr>;
@@ -391,52 +391,7 @@ pub const XPATH_NODESET: xmlXPathObjectType = 1;
 pub const XPATH_UNDEFINED: xmlXPathObjectType = 0;
 pub type xmlXPathContextPtr = *mut xmlXPathContext;
 pub type xmlXPathContext = _xmlXPathContext;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _xmlXPathContext {
-    pub doc: xmlDocPtr,
-    pub node: xmlNodePtr,
-    pub nb_variables_unused: ::core::ffi::c_int,
-    pub max_variables_unused: ::core::ffi::c_int,
-    pub varHash: xmlHashTablePtr,
-    pub nb_types: ::core::ffi::c_int,
-    pub max_types: ::core::ffi::c_int,
-    pub types: xmlXPathTypePtr,
-    pub nb_funcs_unused: ::core::ffi::c_int,
-    pub max_funcs_unused: ::core::ffi::c_int,
-    pub funcHash: xmlHashTablePtr,
-    pub nb_axis: ::core::ffi::c_int,
-    pub max_axis: ::core::ffi::c_int,
-    pub axis: xmlXPathAxisPtr,
-    pub namespaces: *mut xmlNsPtr,
-    pub nsNr: ::core::ffi::c_int,
-    pub user: *mut ::core::ffi::c_void,
-    pub contextSize: ::core::ffi::c_int,
-    pub proximityPosition: ::core::ffi::c_int,
-    pub xptr: ::core::ffi::c_int,
-    pub here: xmlNodePtr,
-    pub origin: xmlNodePtr,
-    pub nsHash: xmlHashTablePtr,
-    pub varLookupFunc: xmlXPathVariableLookupFunc,
-    pub varLookupData: *mut ::core::ffi::c_void,
-    pub extra: *mut ::core::ffi::c_void,
-    pub function: *const xmlChar,
-    pub functionURI: *const xmlChar,
-    pub funcLookupFunc: xmlXPathFuncLookupFunc,
-    pub funcLookupData: *mut ::core::ffi::c_void,
-    pub tmpNsList: *mut xmlNsPtr,
-    pub tmpNsNr: ::core::ffi::c_int,
-    pub userData: *mut ::core::ffi::c_void,
-    pub error: xmlStructuredErrorFunc,
-    pub lastError: xmlError,
-    pub debugNode: xmlNodePtr,
-    pub dict: xmlDictPtr,
-    pub flags: ::core::ffi::c_int,
-    pub cache: *mut ::core::ffi::c_void,
-    pub opLimit: ::core::ffi::c_ulong,
-    pub opCount: ::core::ffi::c_ulong,
-    pub depth: ::core::ffi::c_int,
-}
+pub type _xmlXPathContext = php_xml_layout::NominalXmlXPathContext<xmlDocPtr, xmlNodePtr, xmlHashTablePtr, xmlXPathTypePtr, xmlNsPtr, xmlChar, xmlXPathObjectPtr, xmlXPathCompExprPtr, xmlXPathVariableLookupFunc, xmlStructuredErrorFunc, xmlError, xmlDictPtr>;
 pub type xmlDictPtr = *mut xmlDict;
 pub type xmlDict = _xmlDict;
 pub type xmlError = _xmlError;
@@ -456,7 +411,7 @@ pub type xmlHashTablePtr = *mut xmlHashTable;
 pub type xmlHashTable = _xmlHashTable;
 pub type xmlXPathAxisPtr = *mut xmlXPathAxis;
 pub type xmlXPathAxis = _xmlXPathAxis;
-pub type _xmlXPathAxis = php_xml_layout::Xmlxpathaxis<xmlChar, xmlXPathAxisFunc>;
+pub type _xmlXPathAxis = php_xml_layout::NominalXmlXPathAxis<xmlDocPtr, xmlNodePtr, xmlHashTablePtr, xmlXPathTypePtr, xmlNsPtr, xmlChar, xmlXPathObjectPtr, xmlXPathCompExprPtr, xmlXPathVariableLookupFunc, xmlStructuredErrorFunc, xmlError, xmlDictPtr>;
 pub type xmlXPathAxisFunc = php_zend_layout::XmlXPathAxisFunc<xmlXPathParserContextPtr, xmlXPathObjectPtr>;
 pub type xmlXPathTypePtr = *mut xmlXPathType;
 pub type xmlXPathType = _xmlXPathType;

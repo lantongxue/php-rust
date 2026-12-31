@@ -223,22 +223,7 @@ pub type lxb_encoding_encode_t = php_lexbor_layout::LxbEncodingEncode<lxb_encodi
 pub type lxb_encoding_decode_f = php_zend_layout::LxbEncodingDecodeF<lxb_encoding_decode_t, lxb_char_t, lxb_status_t>;
 pub type lxb_encoding_encode_f = php_zend_layout::LxbEncodingEncodeF<lxb_encoding_encode_t, lxb_codepoint_t, lxb_status_t>;
 pub type lxb_unicode_quick_type_t = uint8_t;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_unicode_normalizer {
-    pub decomposition: lxb_unicode_de_handler_f,
-    pub composition: lxb_unicode_co_handler_f,
-    pub starter: *mut lxb_unicode_buffer_t,
-    pub buf: *mut lxb_unicode_buffer_t,
-    pub end: *const lxb_unicode_buffer_t,
-    pub p: *mut lxb_unicode_buffer_t,
-    pub ican: *mut lxb_unicode_buffer_t,
-    pub tmp: [lxb_char_t; 4],
-    pub tmp_lenght: uint8_t,
-    pub quick_ccc: uint8_t,
-    pub quick_type: lxb_unicode_quick_type_t,
-    pub flush_cp: size_t,
-}
+pub type lxb_unicode_normalizer = php_lexbor_layout::NominalLxbUnicodeNormalizer2<lxb_codepoint_t, lxb_char_t>;
 pub type lxb_unicode_buffer_t = php_lexbor_layout::LxbUnicodeBuffer<lxb_codepoint_t>;
 pub type lxb_unicode_co_handler_f = php_zend_layout::LxbUnicodeCoHandlerF<lxb_unicode_buffer_t>;
 pub type lxb_unicode_de_handler_f = php_zend_layout::LxbUnicodeDeHandlerF<lxb_unicode_normalizer_t, lxb_codepoint_t, lxb_unicode_buffer_t>;

@@ -311,23 +311,7 @@ pub type _encodeType = php_zend_layout::Encodetype<zend_string, sdlTypePtr, soap
 pub type soapMappingPtr = *mut _soapMapping;
 pub type _soapMapping = php_zend_layout::Soapmapping<zval>;
 pub type sdlTypePtr = *mut _sdlType;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _sdlType {
-    pub kind: sdlTypeKind,
-    pub nillable: ::core::ffi::c_char,
-    pub name: *mut ::core::ffi::c_char,
-    pub namens: *mut ::core::ffi::c_char,
-    pub elements: *mut HashTable,
-    pub attributes: *mut HashTable,
-    pub restrictions: sdlRestrictionsPtr,
-    pub encode: encodePtr,
-    pub model: sdlContentModelPtr,
-    pub def: *mut ::core::ffi::c_char,
-    pub fixed: *mut ::core::ffi::c_char,
-    pub ref_0: *mut ::core::ffi::c_char,
-    pub form: sdlForm,
-}
+pub type _sdlType = php_zend_layout::NominalSdlType<_sdlRestrictions, zend_string, zval, soapMappingPtr, xmlNodePtr>;
 pub type sdlForm = _sdlForm;
 pub type _sdlForm = ::core::ffi::c_uint;
 pub const XSD_FORM_UNQUALIFIED: _sdlForm = 2;
@@ -346,7 +330,7 @@ pub const XSD_CONTENT_ALL: _sdlContentKind = 2;
 pub const XSD_CONTENT_SEQUENCE: _sdlContentKind = 1;
 pub const XSD_CONTENT_ELEMENT: _sdlContentKind = 0;
 pub type encodePtr = *mut _encode;
-pub type _encode = php_zend_layout::Encode<zval, encodeType, encodeTypePtr, xmlNodePtr>;
+pub type _encode = php_zend_layout::NominalEncode<_sdlType, zend_string, zval, soapMappingPtr, xmlNodePtr>;
 pub type encodeTypePtr = *mut _encodeType;
 pub type encodeType = _encodeType;
 pub type sdlRestrictionsPtr = *mut _sdlRestrictions;
