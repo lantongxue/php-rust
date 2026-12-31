@@ -632,7 +632,6 @@ pub unsafe fn zend_user_it_new_iterator(
         retval,
     );
 }
-#[no_mangle]
 pub unsafe fn zend_user_it_invalidate_current(mut _iter: *mut zend_object_iterator) {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     if !(zval_get_type(&raw const (*iter).value) as ::core::ffi::c_int == IS_UNDEF) {

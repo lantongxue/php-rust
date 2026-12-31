@@ -2207,7 +2207,6 @@ unsafe fn free_internal_attribute(mut v: *mut zval) {
         _efree((*v).value.ptr);
     };
 }
-#[no_mangle]
 pub unsafe fn zend_mark_internal_attribute(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_internal_attribute {

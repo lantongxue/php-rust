@@ -3330,7 +3330,6 @@ unsafe fn pow_function_base(
         return FAILURE
     };
 }
-#[no_mangle]
 pub unsafe fn pow_function(
     mut result: *mut zval,
     mut op1: *mut zval,

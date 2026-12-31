@@ -919,7 +919,6 @@ unsafe fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void) {
             .expect("non-null function pointer")(info as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {
     (*conn).infile.local_infile_init = Some(
         mysqlnd_local_infile_init

@@ -422,7 +422,6 @@ pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
         }
     }
 }
-#[no_mangle]
 pub unsafe fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
     if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;

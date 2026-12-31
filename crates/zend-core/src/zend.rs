@@ -2899,7 +2899,6 @@ pub unsafe extern "C" fn zend_emit_recorded_errors_ex(
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub unsafe fn zend_emit_recorded_errors() {
     executor_globals.record_errors = false_0 != 0;
     zend_emit_recorded_errors_ex(executor_globals.num_errors, executor_globals.errors);
@@ -3313,7 +3312,6 @@ pub unsafe extern "C" fn zend_make_compiled_string_description(
     );
     return compiled_string_description;
 }
-#[no_mangle]
 pub unsafe fn free_estring(mut str_p: *mut *mut ::core::ffi::c_char) {
     _efree(*str_p as *mut ::core::ffi::c_void);
 }

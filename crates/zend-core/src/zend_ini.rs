@@ -1323,7 +1323,6 @@ pub unsafe fn zend_ini_parse_uquantity_warn(
     }
     return retval;
 }
-#[no_mangle]
 pub unsafe fn zend_ini_boolean_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
@@ -1358,7 +1357,6 @@ pub unsafe fn zend_ini_boolean_displayer_cb(
         );
     };
 }
-#[no_mangle]
 pub unsafe fn zend_ini_color_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
@@ -1420,7 +1418,6 @@ pub unsafe fn display_link_numbers(
         }
     }
 }
-#[no_mangle]
 pub unsafe fn OnUpdateBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1434,7 +1431,6 @@ pub unsafe fn OnUpdateBool(
     *p = zend_ini_parse_bool(new_value);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn OnUpdateLong(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1448,7 +1444,6 @@ pub unsafe fn OnUpdateLong(
     *p = zend_ini_parse_quantity_warn(new_value, (*entry).name);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn OnUpdateLongGEZero(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1466,7 +1461,6 @@ pub unsafe fn OnUpdateLongGEZero(
     *p = tmp;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn OnUpdateReal(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1484,7 +1478,6 @@ pub unsafe fn OnUpdateReal(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn OnUpdateString(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1503,7 +1496,6 @@ pub unsafe fn OnUpdateString(
     };
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn OnUpdateStringUnempty(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1529,7 +1521,6 @@ pub unsafe fn OnUpdateStringUnempty(
     };
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn OnUpdateStr(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1544,7 +1535,6 @@ pub unsafe fn OnUpdateStr(
     *p = new_value;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn OnUpdateStrNotEmpty(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,

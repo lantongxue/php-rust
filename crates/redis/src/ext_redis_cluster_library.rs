@@ -4498,7 +4498,6 @@ pub unsafe extern "C" fn cluster_send_command(
     (*c).redir_type = REDIR_NONE;
     return 0 as ::core::ffi::c_short;
 }
-#[no_mangle]
 pub unsafe fn cluster_bulk_raw_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4565,7 +4564,6 @@ unsafe fn cluster_bulk_resp_to_zval(
     _efree(resp as *mut ::core::ffi::c_void);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn cluster_bulk_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4621,7 +4619,6 @@ pub unsafe fn cluster_bulk_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut zret);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_bulk_withmeta_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4681,7 +4678,6 @@ pub unsafe fn cluster_bulk_withmeta_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut zmeta);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_dbl_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4719,7 +4715,6 @@ pub unsafe fn cluster_dbl_resp(
         add_next_index_double(&raw mut (*c).multi_resp, dbl);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_bool_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4752,7 +4747,6 @@ pub unsafe fn cluster_bool_resp(
         add_next_index_bool(&raw mut (*c).multi_resp, true);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_hrandfield_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4774,7 +4768,6 @@ pub unsafe fn cluster_hrandfield_resp(
         }
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_pop_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4793,7 +4786,6 @@ pub unsafe fn cluster_pop_resp(
         unreachable!();
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_lpos_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4859,7 +4851,6 @@ pub unsafe fn cluster_lpos_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut zret);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_geosearch_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4925,7 +4916,6 @@ pub unsafe fn cluster_geosearch_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut zret);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_zdiff_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4944,7 +4934,6 @@ pub unsafe fn cluster_zdiff_resp(
         unreachable!();
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_zadd_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4959,7 +4948,6 @@ pub unsafe fn cluster_zadd_resp(
         cluster_dbl_resp(execute_data, return_value, c, redis_empty_ctx);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_increx_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4974,7 +4962,6 @@ pub unsafe fn cluster_increx_resp(
         cluster_mbulk_dbl_resp(execute_data, return_value, c, redis_empty_ctx);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_zrandmember_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4996,7 +4983,6 @@ pub unsafe fn cluster_zrandmember_resp(
         }
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_randmember_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5015,7 +5001,6 @@ pub unsafe fn cluster_randmember_resp(
         unreachable!();
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_object_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5030,7 +5015,6 @@ pub unsafe fn cluster_object_resp(
         cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_himport_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5045,7 +5029,6 @@ pub unsafe fn cluster_himport_resp(
         cluster_bool_resp(execute_data, return_value, c, redis_empty_ctx);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_set_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5060,7 +5043,6 @@ pub unsafe fn cluster_set_resp(
         cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_1_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5089,7 +5071,6 @@ pub unsafe fn cluster_1_resp(
         add_next_index_bool(&raw mut (*c).multi_resp, true);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_long_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5114,7 +5095,6 @@ pub unsafe fn cluster_long_resp(
         add_next_index_long(&raw mut (*c).multi_resp, (*c).reply_len as zend_long);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_type_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5244,7 +5224,6 @@ pub unsafe fn cluster_type_resp(
         add_next_index_long(&raw mut (*c).multi_resp, 0 as zend_long);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_sub_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5746,7 +5725,6 @@ unsafe fn cluster_variant_resp_generic(
     }
     cluster_free_reply(r, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe fn cluster_zrange_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5768,7 +5746,6 @@ pub unsafe fn cluster_zrange_resp(
     };
     cb.expect("non-null function pointer")(execute_data, return_value, c, ctx);
 }
-#[no_mangle]
 pub unsafe fn cluster_variant_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5785,7 +5762,6 @@ pub unsafe fn cluster_variant_resp(
         ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn cluster_variant_raw_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5800,7 +5776,6 @@ pub unsafe fn cluster_variant_raw_resp(
         ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn cluster_variant_resp_strings(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5993,7 +5968,6 @@ pub unsafe extern "C" fn cluster_scan_resp(
         FAILURE as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_info_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6064,7 +6038,6 @@ pub unsafe fn cluster_info_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_result);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_client_list_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6135,7 +6108,6 @@ pub unsafe fn cluster_client_list_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_result);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_xrange_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6217,7 +6189,6 @@ pub unsafe fn cluster_xrange_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_messages);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_xread_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6310,7 +6281,6 @@ pub unsafe fn cluster_xread_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_streams);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_xclaim_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6402,7 +6372,6 @@ pub unsafe fn cluster_xclaim_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_msg);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_vemb_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6490,7 +6459,6 @@ pub unsafe fn cluster_vemb_resp(
         return;
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_vinfo_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6570,7 +6538,6 @@ pub unsafe fn cluster_vinfo_resp(
     }
     add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_ret);
 }
-#[no_mangle]
 pub unsafe fn cluster_vgetattr_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6663,7 +6630,6 @@ pub unsafe fn cluster_vgetattr_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_ret);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_vlinks_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6737,7 +6703,6 @@ pub unsafe fn cluster_vlinks_resp(
         add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_ret);
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_xinfo_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6823,7 +6788,6 @@ pub unsafe fn cluster_xinfo_resp(
     }
     add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_ret);
 }
-#[no_mangle]
 pub unsafe fn cluster_mpop_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6972,7 +6936,6 @@ unsafe fn cluster_acl_custom_resp(
     }
     add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_ret);
 }
-#[no_mangle]
 pub unsafe fn cluster_acl_getuser_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6990,7 +6953,6 @@ pub unsafe fn cluster_acl_getuser_resp(
         ),
     );
 }
-#[no_mangle]
 pub unsafe fn cluster_acl_log_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7136,7 +7098,6 @@ pub unsafe fn cluster_multi_mbulk_resp(
         }
     };
 }
-#[no_mangle]
 pub unsafe fn cluster_mbulk_mget_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7207,7 +7168,6 @@ pub unsafe fn cluster_mbulk_mget_resp(
         }
     }
 }
-#[no_mangle]
 pub unsafe fn cluster_msetnx_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7287,7 +7247,6 @@ pub unsafe fn cluster_msetnx_resp(
         }
     }
 }
-#[no_mangle]
 pub unsafe fn cluster_del_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7329,7 +7288,6 @@ pub unsafe fn cluster_del_resp(
         }
     }
 }
-#[no_mangle]
 pub unsafe fn cluster_mset_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7363,7 +7321,6 @@ pub unsafe fn cluster_mset_resp(
         }
     }
 }
-#[no_mangle]
 pub unsafe fn cluster_mbulk_raw_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7382,7 +7339,6 @@ pub unsafe fn cluster_mbulk_raw_resp(
         redis_empty_ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn cluster_mbulk_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7401,7 +7357,6 @@ pub unsafe fn cluster_mbulk_resp(
         redis_empty_ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn cluster_mbulk_zipstr_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7420,7 +7375,6 @@ pub unsafe fn cluster_mbulk_zipstr_resp(
         redis_empty_ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn cluster_mbulk_zipdbl_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7439,7 +7393,6 @@ pub unsafe fn cluster_mbulk_zipdbl_resp(
         redis_empty_ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn cluster_mbulk_dbl_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7458,7 +7411,6 @@ pub unsafe fn cluster_mbulk_dbl_resp(
         ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn cluster_mbulk_assoc_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

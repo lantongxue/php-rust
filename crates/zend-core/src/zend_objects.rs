@@ -562,7 +562,6 @@ pub unsafe fn zend_object_std_dtor(mut object: *mut zend_object) {
         }
     }
 }
-#[no_mangle]
 pub unsafe fn zend_objects_destroy_object(mut object: *mut zend_object) {
     let mut destructor: *mut zend_function = (*(*object).ce).destructor as *mut zend_function;
     if crate::zend_type_core::ptr_is_present(destructor.is_null()) {

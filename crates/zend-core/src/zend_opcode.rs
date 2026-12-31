@@ -864,7 +864,6 @@ pub unsafe fn zend_free_internal_arg_info(mut function: *mut zend_internal_funct
         free(arg_info as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe fn zend_function_dtor(mut zv: *mut zval) {
     let mut function: *mut zend_function = (*zv).value.ptr as *mut zend_function;
     if (*function).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
@@ -1127,7 +1126,6 @@ pub unsafe fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
         *__p = ::core::ptr::null_mut::<::core::ffi::c_void>();
     }
 }
-#[no_mangle]
 pub unsafe fn destroy_zend_class(mut zv: *mut zval) {
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;

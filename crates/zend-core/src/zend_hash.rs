@@ -7989,7 +7989,6 @@ pub unsafe fn zend_array_destroy(mut ht: *mut HashTable) {
         _efree(ht as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe fn zend_hash_clean(mut ht: *mut HashTable) {
     if crate::zend_type_core::value_is_nonzero((*ht).nNumUsed) {
         if crate::zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
@@ -8326,7 +8325,6 @@ pub unsafe fn zend_hash_apply(mut ht: *mut HashTable, mut apply_func: apply_func
         }
     };
 }
-#[no_mangle]
 pub unsafe fn zend_hash_apply_with_argument(
     mut ht: *mut HashTable,
     mut apply_func: apply_func_arg_t,
@@ -11452,7 +11450,6 @@ pub unsafe fn zend_hash_sort_ex(
 ) {
     zend_hash_sort_internal(ht, sort, compar, renumber);
 }
-#[no_mangle]
 pub unsafe fn zend_array_sort_ex(
     mut ht: *mut HashTable,
     mut sort: sort_func_t,
@@ -11646,7 +11643,6 @@ pub unsafe fn zend_hash_compare(
     }
     return result;
 }
-#[no_mangle]
 pub unsafe fn zend_hash_minmax(
     mut ht: *const HashTable,
     mut compar: compare_func_t,

@@ -2927,7 +2927,6 @@ pub unsafe fn zend_verify_class_constant_type_error(
     );
     zend_string_release(type_str as *mut zend_string);
 }
-#[no_mangle]
 #[inline(never)]
 pub unsafe fn zend_verify_property_type_error(
     mut info: *const zend_property_info,
@@ -3815,9 +3814,8 @@ unsafe fn zend_check_class_constant_type(
     let mut type_mask: uint32_t = (*c).type_0.type_mask;
     return zend_verify_scalar_type_hint(type_mask, constant, crate::zend_type_core::c_bool_is_true(true_0), crate::zend_type_core::c_bool_is_true(false_0));
 }
-#[no_mangle]
 #[inline(never)]
-pub unsafe extern "C" fn zend_verify_class_constant_type(
+pub unsafe fn zend_verify_class_constant_type(
     mut c: *const zend_class_constant,
     mut name: *const zend_string,
     mut constant: *mut zval,
@@ -5833,9 +5831,8 @@ unsafe fn zend_use_scalar_as_array() {
         b"Cannot use a scalar value as an array\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 #[inline(never)]
-pub unsafe extern "C" fn zend_cannot_add_element() {
+pub unsafe fn zend_cannot_add_element() {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot add element to the array as the next element is already occupied\0" as *const u8
@@ -5859,9 +5856,8 @@ unsafe fn zend_use_new_element_for_string() {
         b"[] operator not supported for strings\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 #[inline(never)]
-pub unsafe extern "C" fn zend_call_stack_size_error() {
+pub unsafe fn zend_call_stack_size_error() {
     let mut max_stack_size: size_t = 0 as size_t;
     if executor_globals.stack_base as uintptr_t > executor_globals.stack_limit as uintptr_t {
         max_stack_size = (executor_globals.stack_base as uintptr_t)

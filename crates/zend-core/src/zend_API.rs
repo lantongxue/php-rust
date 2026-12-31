@@ -6188,7 +6188,6 @@ pub unsafe fn zend_unregister_functions(
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe fn zend_startup_module(mut module: *mut zend_module_entry) -> zend_result {
     module = zend_register_internal_module(module);
     if crate::zend_type_core::ptr_is_present(module.is_null())

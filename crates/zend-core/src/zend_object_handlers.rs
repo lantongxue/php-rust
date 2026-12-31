@@ -1948,7 +1948,6 @@ unsafe fn zend_call_get_hook(
     zend_object_release(zobj);
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe fn zend_std_read_property(
     mut zobj: *mut zend_object,
     mut name: *mut zend_string,
@@ -4039,9 +4038,8 @@ unsafe fn zend_get_user_call_function(
     return zend_get_call_trampoline_func(ce, method_name, false)
         as *mut zend_function;
 }
-#[no_mangle]
 #[inline(never)]
-pub unsafe extern "C" fn zend_bad_method_call(
+pub unsafe fn zend_bad_method_call(
     mut fbc: *const zend_function,
     mut method_name: *const zend_string,
     mut scope: *const zend_class_entry,
@@ -4069,9 +4067,8 @@ pub unsafe extern "C" fn zend_bad_method_call(
         },
     );
 }
-#[no_mangle]
 #[inline(never)]
-pub unsafe extern "C" fn zend_abstract_method_call(mut fbc: *const zend_function) {
+pub unsafe fn zend_abstract_method_call(mut fbc: *const zend_function) {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot call abstract method %s::%s()\0" as *const u8 as *const ::core::ffi::c_char,

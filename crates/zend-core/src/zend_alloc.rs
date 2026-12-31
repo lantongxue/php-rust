@@ -5535,7 +5535,6 @@ pub unsafe fn zend_mm_set_custom_handlers(
 ) {
     zend_mm_set_custom_handlers_ex(heap, _malloc, _free, _realloc, None, None);
 }
-#[no_mangle]
 pub unsafe fn zend_mm_set_custom_handlers_ex(
     mut heap: *mut zend_mm_heap,
     mut _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
