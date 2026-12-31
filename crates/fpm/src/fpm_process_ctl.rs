@@ -2,6 +2,7 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm::fpm_globals;
 use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_cleanup::fpm_cleanup_add;
 use php_zend_helpers::sys::{kill};
@@ -57,7 +58,6 @@ extern "C" {
         slowlog_timeout: ::core::ffi::c_int,
         track_finished: ::core::ffi::c_int,
     );
-    static mut fpm_globals: fpm_globals_s;
     static mut fpm_global_config: fpm_global_config_s;
     fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
     fn fpm_children_make(
