@@ -1,3 +1,4 @@
+use php_zend_core::zend_operators::zend_nan_coerced_to_type_warning;
 use php_zend_core::zend::zend_standard_class_def;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_interfaces::zend_ce_aggregate;
@@ -107,7 +108,6 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
-    fn zend_nan_coerced_to_type_warning(type_0: uint8_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

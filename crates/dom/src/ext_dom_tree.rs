@@ -1,3 +1,4 @@
+use php_zend_core::zend_gc::gc_possible_root;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_zval_type_name;
@@ -25,7 +26,6 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     static php_dom_obj_map_child_elements: php_dom_obj_map_handler;
     static mut dom_html_collection_class_entry: *mut zend_class_entry;
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;

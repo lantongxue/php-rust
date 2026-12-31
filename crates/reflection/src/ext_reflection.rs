@@ -10,6 +10,9 @@
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
+use php_zend_core::zend_execute_API::zend_call_known_function;
+use php_zend_core::zend_lazy_objects::zend_lazy_object_realize;
+use php_zend_core::zend_variables::rc_dtor_func;
 use php_zend_core::zend_API::add_next_index_str;
 use php_zend_core::zend_API::add_next_index_stringl;
 use php_zend_core::zend_execute_API::get_active_function_or_method_name;
@@ -105,21 +108,11 @@ extern "C" {
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
     static mut module_registry: HashTable;
     fn zend_separate_class_constants_table(class_type: *mut zend_class_entry) -> *mut HashTable;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
     fn zend_hooked_object_get_iterator(
         ce: *mut zend_class_entry,
         object: *mut zval,
         by_ref: ::core::ffi::c_int,
     ) -> *mut zend_object_iterator;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     static zend_empty_array: HashTable;
     fn zend_get_constant_ptr(name: *mut zend_string) -> *mut zend_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
@@ -138,7 +131,6 @@ extern "C" {
     fn zend_lazy_object_get_initializer_zv(obj: *mut zend_object) -> *mut zval;
     fn zend_lazy_object_get_instance(obj: *mut zend_object) -> *mut zend_object;
     fn zend_lazy_object_decr_lazy_props(obj: *const zend_object) -> bool;
-    fn zend_lazy_object_realize(obj: *mut zend_object);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_attribute_str(

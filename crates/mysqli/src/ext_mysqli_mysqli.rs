@@ -1,3 +1,4 @@
+use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend::zend_standard_class_def;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_interfaces::zend_ce_aggregate;
@@ -176,15 +177,6 @@ extern "C" {
         resource_status: ::core::ffi::c_int,
     );
     static std_object_handlers: zend_object_handlers;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

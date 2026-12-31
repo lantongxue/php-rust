@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_variables::rc_dtor_func;
 use php_zend_core::zend::zend_write;
 use php_zend_core::zend::zend_standard_class_def;
 use php_zend_core::zend_compile::executor_globals;
@@ -121,7 +122,6 @@ extern "C" {
     fn php_var_unserialize_get_max_depth(d: php_unserialize_data_t) -> zend_long;
     fn php_var_unserialize_get_cur_depth(d: php_unserialize_data_t) -> zend_long;
     fn php_var_unserialize_get_allowed_classes(d: php_unserialize_data_t) -> *mut HashTable;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

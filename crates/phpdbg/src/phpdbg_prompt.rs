@@ -5,6 +5,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_append_version_info;
+use php_zend_core::zend::zend_print_zval_r;
+use php_zend_core::zend::zend_user_exception_handler;
+use php_zend_core::zend_execute::execute_ex;
+use php_zend_core::zend_execute::zend_call_stack_size_error;
+use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -145,40 +151,26 @@ extern "C" {
         __fmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn zend_print_zval_r(expr: *mut zval, indent: ::core::ffi::c_int);
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
-    fn zend_user_exception_handler();
     fn zend_register_module_ex(
         module: *mut zend_module_entry,
         module_type: ::core::ffi::c_int,
     ) -> *mut zend_module_entry;
     fn zend_startup_module_ex(module: *mut zend_module_entry) -> zend_result;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
     fn zend_rebuild_symbol_table() -> *mut zend_array;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_eval_stringl(
         str: *const ::core::ffi::c_char,
         str_len: size_t,
         retval_ptr: *mut zval,
         string_name: *const ::core::ffi::c_char,
     ) -> zend_result;
-    fn zend_call_stack_size_error();
     fn zend_vm_call_opcode_handler(ex: *mut zend_execute_data) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     static mut zend_extensions: zend_llist;
-    fn zend_append_version_info(extension: *const zend_extension);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

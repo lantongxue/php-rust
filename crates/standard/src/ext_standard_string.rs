@@ -1,3 +1,4 @@
+use php_zend_core::zend_variables::rc_dtor_func;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -128,7 +129,6 @@ extern "C" {
     ) -> bool;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static zend_toupper_map: [::core::ffi::c_uchar; 256];
     fn localeconv() -> *mut lconv;

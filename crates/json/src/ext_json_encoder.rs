@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_read_property_ex;
 use php_zend_core::zend_object_handlers::zend_get_properties_for;
@@ -35,15 +36,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

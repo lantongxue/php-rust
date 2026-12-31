@@ -29,6 +29,7 @@
 // orig_format@24, orig_format_len@32, arg_types@40,
 // tz_set@48, zo@56, sizeof 112.
 
+use php_zend_core::zend_exceptions::zend_clear_exception;
 use php_zend_helpers::decl7::{_is_numeric_string_ex};
 use php_zend_helpers::decl5::{get_timezone_info};
 use crate::ext_intl_intl_convert::intl_convert_utf16_offset_to_utf8;
@@ -1163,9 +1164,7 @@ unsafe fn convert_arg(
                 // replaced by this one (a second throw while
                 // use_exceptions is on).
                 if !eg_exception().is_null() {
-                    extern "C" {
-                        fn zend_clear_exception();
-                    }
+                    
                     zend_clear_exception();
                 }
                 set_err_msg(mfo, status, b"The argument for key '%s' cannot be used as a date or time\0", key_c.as_ptr() as *const ::core::ffi::c_char);

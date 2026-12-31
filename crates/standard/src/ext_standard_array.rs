@@ -1,3 +1,4 @@
+use php_zend_core::zend_sort::zend_sort;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_string::zend_known_strings;
@@ -160,13 +161,6 @@ extern "C" {
     static mut basic_globals: php_basic_globals;
     fn imaxabs(__n: intmax_t) -> intmax_t;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn zend_sort(
-        base: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        siz: size_t,
-        cmp: compare_func_t,
-        swp: swap_func_t,
-    );
     static zend_empty_array: HashTable;
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
     fn php_random_default_algo() -> *const php_random_algo;

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_virtual_cwd::realpath_cache_clean;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
@@ -64,7 +65,6 @@ extern "C" {
         __file: *const ::core::ffi::c_char,
         __file_times: *const utimbuf,
     ) -> ::core::ffi::c_int;
-    fn realpath_cache_clean();
     fn realpath_cache_del(path: *const ::core::ffi::c_char, path_len: size_t);
     fn realpath_cache_size() -> zend_long;
     fn realpath_cache_max_buckets() -> zend_long;
