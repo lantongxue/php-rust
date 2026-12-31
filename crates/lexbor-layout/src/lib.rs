@@ -3169,3 +3169,118 @@ pub struct NominalLxbCssSelector<Str, U, Memory> {
     pub prev: *mut Self,
     pub list: *mut NominalLxbCssSelectorList<Self, Memory>,
 }
+
+/// Nominal css syntax rule (round 185).
+#[repr(C)]
+pub struct NominalLxbCssSyntaxRule2<Parser, Token, Cbx, BlockEnd> {
+    pub phase: Option<unsafe fn(*mut Parser, *const Token, *mut Self) -> *const Token>,
+    pub state: Option<unsafe fn(*mut Parser, *const Token, *mut core::ffi::c_void) -> bool>,
+    pub back: Option<unsafe fn(*mut Parser, *const Token, *mut Self) -> *const Token>,
+    pub back_state: Option<unsafe fn(*mut Parser, *const Token, *mut core::ffi::c_void) -> bool>,
+    pub context: *mut core::ffi::c_void,
+    pub context_old: *mut core::ffi::c_void,
+    pub returned: *mut core::ffi::c_void,
+    pub cbx: Cbx,
+    pub offset: usize,
+    pub deep: usize,
+    pub begin: usize,
+    pub block_end: BlockEnd,
+    pub nested: bool,
+    pub skip_consume: bool,
+    pub important: bool,
+    pub failed: bool,
+}
+impl<Parser, Token, Cbx: Copy, BlockEnd: Copy> Copy for NominalLxbCssSyntaxRule2<Parser, Token, Cbx, BlockEnd> {}
+impl<Parser, Token, Cbx: Copy, BlockEnd: Copy> Clone for NominalLxbCssSyntaxRule2<Parser, Token, Cbx, BlockEnd> {
+    fn clone(&self) -> Self { *self }
+}
+/// Nominal lxb_css_parser concrete cluster (round 185): rule/state
+/// Self-constructed breaking parser<->rule/state alias cycles.
+#[repr(C)]
+pub struct NominalLxbCssParser2<Tkz, Selectors, Memory, Token, Str, Log, Stage, Offset, Status, Types> {
+    pub tkz: *mut Tkz,
+    pub selectors: *mut Selectors,
+    pub memory: *mut Memory,
+    pub rules_begin: *mut NominalLxbCssSyntaxRule2<Self, Token, NominalLxbCssCbx<Self, Token, Status, Offset>, Types>,
+    pub rules_end: *mut NominalLxbCssSyntaxRule2<Self, Token, NominalLxbCssCbx<Self, Token, Status, Offset>, Types>,
+    pub rules: *mut NominalLxbCssSyntaxRule2<Self, Token, NominalLxbCssCbx<Self, Token, Status, Offset>, Types>,
+    pub states_begin: *mut LxbCssParserState<Option<unsafe fn(*mut Self, *const Token, *mut core::ffi::c_void) -> bool>>,
+    pub states_end: *mut LxbCssParserState<Option<unsafe fn(*mut Self, *const Token, *mut core::ffi::c_void) -> bool>>,
+    pub states: *mut LxbCssParserState<Option<unsafe fn(*mut Self, *const Token, *mut core::ffi::c_void) -> bool>>,
+    pub types_begin: *mut Types,
+    pub types_end: *mut Types,
+    pub types_pos: *mut Types,
+    pub token_end: Token,
+    pub str_0: Str,
+    pub str_size: usize,
+    pub log: *mut Log,
+    pub stage: Stage,
+    pub offset: Offset,
+    pub loop_0: bool,
+    pub fake_null: bool,
+    pub my_tkz: bool,
+    pub status: Status,
+}
+impl<Tkz, Selectors, Memory, Token: Copy, Str: Copy, Log, Stage: Copy, Offset: Copy, Status: Copy, Types> Copy for NominalLxbCssParser2<Tkz, Selectors, Memory, Token, Str, Log, Stage, Offset, Status, Types> {}
+impl<Tkz, Selectors, Memory, Token: Copy, Str: Copy, Log, Stage: Copy, Offset: Copy, Status: Copy, Types> Clone for NominalLxbCssParser2<Tkz, Selectors, Memory, Token, Str, Log, Stage, Offset, Status, Types> {
+    fn clone(&self) -> Self { *self }
+}
+/// Nominal lxb_css_syntax_cb_block (round 185).
+#[repr(C)]
+pub struct NominalLxbCssSyntaxCbBlock2<Parser, Token, AtRule, Decl, Qual, Status> {
+    pub cb: LxbCssSyntaxCbBase<Option<unsafe fn(*mut Parser, *const Token, *mut core::ffi::c_void) -> bool>, Option<unsafe fn(*mut Parser, *const Token, *mut core::ffi::c_void, bool) -> Status>>,
+    pub next: Option<unsafe fn(*mut Parser, *const Token, *mut core::ffi::c_void) -> bool>,
+    pub at_rule: Option<unsafe fn(*mut Parser, *const Token, *mut core::ffi::c_void, *mut *mut core::ffi::c_void) -> *const AtRule>,
+    pub declarations: Option<unsafe fn(*mut Parser, *const Token, *mut core::ffi::c_void, *mut *mut core::ffi::c_void) -> *const Decl>,
+    pub qualified_rule: Option<unsafe fn(*mut Parser, *const Token, *mut core::ffi::c_void, *mut *mut core::ffi::c_void) -> *const Qual>,
+}
+impl<Parser, Token, AtRule, Decl, Qual, Status> Copy for NominalLxbCssSyntaxCbBlock2<Parser, Token, AtRule, Decl, Qual, Status> {}
+impl<Parser, Token, AtRule, Decl, Qual, Status> Clone for NominalLxbCssSyntaxCbBlock2<Parser, Token, AtRule, Decl, Qual, Status> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// Nominal css cb cluster (round 185).
+pub type NominalLxbCssStateF<P, T> = Option<unsafe fn(*mut P, *const T, *mut core::ffi::c_void) -> bool>;
+pub type NominalLxbCssDoneF<P, T, S> = Option<unsafe fn(*mut P, *const T, *mut core::ffi::c_void, bool) -> S>;
+pub type NominalLxbCssCbBase<P, T, S> = LxbCssSyntaxCbBase<NominalLxbCssStateF<P, T>, NominalLxbCssDoneF<P, T, S>>;
+#[repr(C)]
+pub struct NominalLxbCssCbAtRule<P, T, S, Offset> {
+    pub cb: NominalLxbCssCbBase<P, T, S>,
+    pub prelude: NominalLxbCssStateF<P, T>,
+    pub prelude_end: NominalLxbCssDoneF<P, T, S>,
+    pub block: Option<unsafe fn(*mut P, *const T, *mut core::ffi::c_void, *mut *mut core::ffi::c_void) -> *const NominalLxbCssSyntaxCbBlock2<P, T, Self, NominalLxbCssCbDeclarations<P, T, S, Offset>, NominalLxbCssCbQualifiedRule<P, T, S, Offset>, S>>,
+}
+impl<P, T, S, Offset> Copy for NominalLxbCssCbAtRule<P, T, S, Offset> {}
+impl<P, T, S, Offset> Clone for NominalLxbCssCbAtRule<P, T, S, Offset> { fn clone(&self) -> Self { *self } }
+#[repr(C)]
+pub struct NominalLxbCssCbQualifiedRule<P, T, S, Offset> {
+    pub cb: NominalLxbCssCbBase<P, T, S>,
+    pub prelude: NominalLxbCssStateF<P, T>,
+    pub prelude_end: NominalLxbCssDoneF<P, T, S>,
+    pub block: Option<unsafe fn(*mut P, *const T, *mut core::ffi::c_void, *mut *mut core::ffi::c_void) -> *const NominalLxbCssSyntaxCbBlock2<P, T, NominalLxbCssCbAtRule<P, T, S, Offset>, NominalLxbCssCbDeclarations<P, T, S, Offset>, Self, S>>,
+}
+impl<P, T, S, Offset> Copy for NominalLxbCssCbQualifiedRule<P, T, S, Offset> {}
+impl<P, T, S, Offset> Clone for NominalLxbCssCbQualifiedRule<P, T, S, Offset> { fn clone(&self) -> Self { *self } }
+pub type NominalLxbCssCbDeclarations<P, T, S, Offset> = LxbCssSyntaxCbDeclarations<NominalLxbCssCbBase<P, T, S>, Option<unsafe fn(*mut P, *const T, *mut core::ffi::c_void, *mut *mut core::ffi::c_void) -> NominalLxbCssStateF<P, T>>, Option<unsafe fn(*mut P, *mut core::ffi::c_void, *mut core::ffi::c_void, *const T, *mut Offset, bool, bool) -> S>>;
+pub type NominalLxbCssCbListRules<P, T, S, Offset> = LxbCssSyntaxCbListRules<NominalLxbCssCbBase<P, T, S>, NominalLxbCssStateF<P, T>, Option<unsafe fn(*mut P, *const T, *mut core::ffi::c_void, *mut *mut core::ffi::c_void) -> *const NominalLxbCssCbAtRule<P, T, S, Offset>>, Option<unsafe fn(*mut P, *const T, *mut core::ffi::c_void, *mut *mut core::ffi::c_void) -> *const NominalLxbCssCbQualifiedRule<P, T, S, Offset>>>;
+pub type NominalLxbCssCbComponents<P, T, S> = LxbCssSyntaxCbComponents<NominalLxbCssCbBase<P, T, S>, NominalLxbCssStateF<P, T>>;
+pub type NominalLxbCssCbFunction<P, T, S> = LxbCssSyntaxCbFunction<NominalLxbCssCbBase<P, T, S>, NominalLxbCssStateF<P, T>>;
+pub type NominalLxbCssCbPipe<P, T, S> = LxbCssSyntaxCbPipe<NominalLxbCssCbBase<P, T, S>, NominalLxbCssStateF<P, T>>;
+/// Nominal cbx union (round 185).
+#[repr(C)]
+pub union NominalLxbCssCbx<P, T, S, Offset> {
+    pub cb: *const NominalLxbCssCbBase<P, T, S>,
+    pub list_rules: *const NominalLxbCssCbListRules<P, T, S, Offset>,
+    pub at_rule: *const NominalLxbCssCbAtRule<P, T, S, Offset>,
+    pub qualified_rule: *const NominalLxbCssCbQualifiedRule<P, T, S, Offset>,
+    pub components: *const NominalLxbCssCbComponents<P, T, S>,
+    pub declarations: *const NominalLxbCssCbDeclarations<P, T, S, Offset>,
+    pub func: *const NominalLxbCssCbFunction<P, T, S>,
+    pub block: *const NominalLxbCssSyntaxCbBlock2<P, T, NominalLxbCssCbAtRule<P, T, S, Offset>, NominalLxbCssCbDeclarations<P, T, S, Offset>, NominalLxbCssCbQualifiedRule<P, T, S, Offset>, S>,
+    pub pipe: *const NominalLxbCssCbPipe<P, T, S>,
+    pub user: *mut core::ffi::c_void,
+}
+impl<P, T, S, Offset> Copy for NominalLxbCssCbx<P, T, S, Offset> {}
+impl<P, T, S, Offset> Clone for NominalLxbCssCbx<P, T, S, Offset> {
+    fn clone(&self) -> Self { *self }
+}

@@ -106,32 +106,7 @@ pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
 pub type lxb_css_memory = php_lexbor_layout::LxbCssMemory<lexbor_dobject_t, lexbor_mraw_t>;
 pub type lxb_css_memory_t = lxb_css_memory;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_parser {
-    pub tkz: *mut lxb_css_syntax_tokenizer_t,
-    pub selectors: *mut lxb_css_selectors_t,
-    pub memory: *mut lxb_css_memory_t,
-    pub rules_begin: *mut lxb_css_syntax_rule_t,
-    pub rules_end: *mut lxb_css_syntax_rule_t,
-    pub rules: *mut lxb_css_syntax_rule_t,
-    pub states_begin: *mut lxb_css_parser_state_t,
-    pub states_end: *mut lxb_css_parser_state_t,
-    pub states: *mut lxb_css_parser_state_t,
-    pub types_begin: *mut lxb_css_syntax_token_type_t,
-    pub types_end: *mut lxb_css_syntax_token_type_t,
-    pub types_pos: *mut lxb_css_syntax_token_type_t,
-    pub token_end: lxb_css_syntax_token_t,
-    pub str_0: lexbor_str_t,
-    pub str_size: size_t,
-    pub log: *mut lxb_css_log_t,
-    pub stage: lxb_css_parser_stage_t,
-    pub offset: lxb_css_syntax_declaration_offset_t,
-    pub loop_0: bool,
-    pub fake_null: bool,
-    pub my_tkz: bool,
-    pub status: lxb_status_t,
-}
+pub type lxb_css_parser = php_lexbor_layout::NominalLxbCssParser2<lxb_css_syntax_tokenizer_t, lxb_css_selectors_t, lxb_css_memory_t, lxb_css_syntax_token_t, lexbor_str_t, lxb_css_log_t, lxb_css_parser_stage_t, lxb_css_syntax_declaration_offset_t, lxb_status_t, lxb_css_syntax_token_type_t>;
 pub type lxb_css_syntax_declaration_offset_t = lxb_css_syntax_declaration_offset;
 pub type lxb_css_syntax_declaration_offset = php_lexbor_layout::LxbCssSyntaxDeclarationOffset;
 pub type lxb_css_parser_stage_t = ::core::ffi::c_uint;
@@ -207,26 +182,18 @@ pub type lxb_css_parser_state = php_lexbor_layout::LxbCssParserState<lxb_css_par
 pub type lxb_css_parser_state_f = php_zend_layout::LxbCssParserStateF<lxb_css_parser_t, lxb_css_syntax_token_t>;
 pub type lxb_css_parser_t = lxb_css_parser;
 pub type lxb_css_syntax_rule_t = lxb_css_syntax_rule;
-pub type lxb_css_syntax_rule = php_zend_layout::NominalLxbCssSyntaxRule<lxb_css_parser_t, lxb_css_syntax_token_t, C2RustUnnamed_0, lxb_css_syntax_token_type_t>;
-pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V2<lxb_css_syntax_cb_base_t, lxb_css_syntax_cb_list_rules_t, lxb_css_syntax_cb_at_rule_t, lxb_css_syntax_cb_qualified_rule_t, lxb_css_syntax_cb_components_t, lxb_css_syntax_cb_declarations_t, lxb_css_syntax_cb_function_t, lxb_css_syntax_cb_block_t, lxb_css_syntax_cb_pipe_t>;
+pub type lxb_css_syntax_rule = php_lexbor_layout::NominalLxbCssSyntaxRule2<lxb_css_parser_t, lxb_css_syntax_token_t, C2RustUnnamed_0, lxb_css_syntax_token_type_t>;
+pub type C2RustUnnamed_0 = php_lexbor_layout::NominalLxbCssCbx<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_status_t, lxb_css_syntax_declaration_offset_t>;
 pub type lxb_css_syntax_cb_pipe_t = lxb_css_syntax_cb_pipe;
 pub type lxb_css_syntax_cb_pipe = php_lexbor_layout::LxbCssSyntaxCbPipe<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f>;
 pub type lxb_css_syntax_cb_base_t = lxb_css_syntax_cb_base;
 pub type lxb_css_syntax_cb_base = php_lexbor_layout::LxbCssSyntaxCbBase<lxb_css_parser_state_f, lxb_css_syntax_cb_done_f>;
 pub type lxb_css_syntax_cb_done_f = php_zend_layout::LxbCssSyntaxCbDoneF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_status_t>;
 pub type lxb_css_syntax_cb_block_t = lxb_css_syntax_cb_block;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_cb_block {
-    pub cb: lxb_css_syntax_cb_base_t,
-    pub next: lxb_css_parser_state_f,
-    pub at_rule: lxb_css_syntax_begin_at_rule_f,
-    pub declarations: lxb_css_syntax_begin_declarations_f,
-    pub qualified_rule: lxb_css_syntax_begin_qualified_rule_f,
-}
+pub type lxb_css_syntax_cb_block = php_lexbor_layout::NominalLxbCssSyntaxCbBlock2<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_cb_at_rule_t, lxb_css_syntax_cb_declarations_t, lxb_css_syntax_cb_qualified_rule_t, lxb_status_t>;
 pub type lxb_css_syntax_begin_qualified_rule_f = php_zend_layout::LxbCssSyntaxBeginQualifiedRuleF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_cb_qualified_rule_t>;
 pub type lxb_css_syntax_cb_qualified_rule_t = lxb_css_syntax_cb_qualified_rule;
-pub type lxb_css_syntax_cb_qualified_rule = php_lexbor_layout::LxbCssSyntaxCbQualifiedRule<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f, lxb_css_syntax_cb_done_f, lxb_css_syntax_begin_block_f>;
+pub type lxb_css_syntax_cb_qualified_rule = php_lexbor_layout::NominalLxbCssCbQualifiedRule<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_status_t, lxb_css_syntax_declaration_offset_t>;
 pub type lxb_css_syntax_begin_block_f = php_zend_layout::LxbCssSyntaxBeginBlockF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_cb_block_t>;
 pub type lxb_css_syntax_begin_declarations_f = php_zend_layout::LxbCssSyntaxBeginDeclarationsF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_cb_declarations_t>;
 pub type lxb_css_syntax_cb_declarations_t = lxb_css_syntax_cb_declarations;
@@ -235,7 +202,7 @@ pub type lxb_css_syntax_declaration_end_f = php_zend_layout::LxbCssSyntaxDeclara
 pub type lxb_css_syntax_declaration_name_f = php_zend_layout::LxbCssSyntaxDeclarationNameF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_parser_state_f>;
 pub type lxb_css_syntax_begin_at_rule_f = php_zend_layout::LxbCssSyntaxBeginAtRuleF<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_css_syntax_cb_at_rule_t>;
 pub type lxb_css_syntax_cb_at_rule_t = lxb_css_syntax_cb_at_rule;
-pub type lxb_css_syntax_cb_at_rule = php_lexbor_layout::LxbCssSyntaxCbAtRule<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f, lxb_css_syntax_cb_done_f, lxb_css_syntax_begin_block_f>;
+pub type lxb_css_syntax_cb_at_rule = php_lexbor_layout::NominalLxbCssCbAtRule<lxb_css_parser_t, lxb_css_syntax_token_t, lxb_status_t, lxb_css_syntax_declaration_offset_t>;
 pub type lxb_css_syntax_cb_function_t = lxb_css_syntax_cb_function;
 pub type lxb_css_syntax_cb_function = php_lexbor_layout::LxbCssSyntaxCbFunction<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f>;
 pub type lxb_css_syntax_cb_components_t = lxb_css_syntax_cb_components;
