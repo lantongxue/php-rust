@@ -3001,7 +3001,7 @@ pub unsafe fn zm_startup_mbstring(
         return FAILURE;
     }
     php_rfc1867_set_multibyte_callbacks(
-        Some(php_zend_helpers::transmute_const(php_mb_encoding_translation as *const ())),
+        Some(php_mb_encoding_translation),
         Some(
             php_mb_gpc_get_detect_order
                ,

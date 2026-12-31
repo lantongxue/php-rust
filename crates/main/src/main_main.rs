@@ -3700,7 +3700,7 @@ pub unsafe extern "C" fn php_module_startup(
     gc_globals_ctor();
     zend_observer_startup();
     zuf.error_function = Some(
-        php_zend_helpers::transmute_const(php_error_cb as *const ())
+        php_error_cb
            ,
     )
        ;

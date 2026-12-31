@@ -1130,20 +1130,20 @@ static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_h
     pdo_dbh_methods {
         closer: Some(dblib_handle_closer),
         preparer: Some(
-            php_zend_helpers::transmute_const(dblib_handle_preparer as *const ())
+            dblib_handle_preparer
                ,
         ),
         doer: Some(
-            php_zend_helpers::transmute_const(dblib_handle_doer as *const ())
+            dblib_handle_doer
                ,
         ),
         quoter: Some(
-            php_zend_helpers::transmute_const(dblib_handle_quoter as *const ())
+            dblib_handle_quoter
                ,
         ),
-        begin: Some(php_zend_helpers::transmute_const(dblib_handle_begin as *const ())),
+        begin: Some(dblib_handle_begin),
         commit: Some(
-            php_zend_helpers::transmute_const(dblib_handle_commit as *const ()),
+            dblib_handle_commit,
         ),
         rollback: Some(
             dblib_handle_rollback,
@@ -1161,13 +1161,13 @@ static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_h
                ,
         ),
         get_attribute: Some(
-            php_zend_helpers::transmute_const(dblib_get_attribute as *const ())
+            dblib_get_attribute
                ,
         ),
         check_liveness: None,
         get_driver_methods: None,
         persistent_shutdown: Some(
-            php_zend_helpers::transmute_const(dblib_handle_request_shutdown as *const ()),
+            dblib_handle_request_shutdown,
         ),
         in_transaction: None,
         get_gc: None,

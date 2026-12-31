@@ -2776,7 +2776,7 @@ pub unsafe fn zim_RedisCluster_get(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -2805,7 +2805,7 @@ pub unsafe fn zim_RedisCluster_getdel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -2834,7 +2834,7 @@ pub unsafe fn zim_RedisCluster_getWithMeta(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_withmeta_resp as *const ())
+            cluster_bulk_withmeta_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -2860,7 +2860,7 @@ pub unsafe fn zim_RedisCluster_set(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_set_resp as *const ())
+            cluster_set_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -3720,7 +3720,7 @@ unsafe fn cluster_generic_delete(
         kw_len,
         &raw mut z_ret,
         Some(
-            php_zend_helpers::transmute_const(cluster_del_resp as *const ())
+            cluster_del_resp
                ,
         ),
     ) < 0 as ::core::ffi::c_int
@@ -3761,7 +3761,7 @@ pub unsafe fn zim_RedisCluster_delex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -3790,7 +3790,7 @@ pub unsafe fn zim_RedisCluster_delifeq(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -3828,7 +3828,7 @@ pub unsafe fn zim_RedisCluster_msetex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -3955,7 +3955,7 @@ pub unsafe fn zim_RedisCluster_mget(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
         &raw mut z_ret,
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_mget_resp as *const ())
+            cluster_mbulk_mget_resp
                ,
         ),
     ) < 0 as ::core::ffi::c_int
@@ -4074,7 +4074,7 @@ pub unsafe fn zim_RedisCluster_mset(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
         &raw mut z_ret,
         Some(
-            php_zend_helpers::transmute_const(cluster_mset_resp as *const ())
+            cluster_mset_resp
                ,
         ),
     ) == -(1 as ::core::ffi::c_int)
@@ -4204,7 +4204,7 @@ pub unsafe fn zim_RedisCluster_msetnx(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
         &raw mut z_ret,
         Some(
-            php_zend_helpers::transmute_const(cluster_msetnx_resp as *const ())
+            cluster_msetnx_resp
                ,
         ),
     ) == -(1 as ::core::ffi::c_int)
@@ -4233,7 +4233,7 @@ pub unsafe fn zim_RedisCluster_getex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4262,7 +4262,7 @@ pub unsafe fn zim_RedisCluster_setex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4291,7 +4291,7 @@ pub unsafe fn zim_RedisCluster_psetex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4320,7 +4320,7 @@ pub unsafe fn zim_RedisCluster_setnx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4349,7 +4349,7 @@ pub unsafe fn zim_RedisCluster_getset(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4378,7 +4378,7 @@ pub unsafe fn zim_RedisCluster_exists(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -4407,7 +4407,7 @@ pub unsafe fn zim_RedisCluster_touch(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4620,7 +4620,7 @@ pub unsafe fn zim_RedisCluster_type(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_type_resp as *const ())
+            cluster_type_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -4649,7 +4649,7 @@ pub unsafe fn zim_RedisCluster_lpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_pop_resp as *const ())
+            cluster_pop_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4675,7 +4675,7 @@ pub unsafe fn zim_RedisCluster_lpos(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_lpos_resp as *const ())
+            cluster_lpos_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -4704,7 +4704,7 @@ pub unsafe fn zim_RedisCluster_rpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_pop_resp as *const ())
+            cluster_pop_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4733,7 +4733,7 @@ pub unsafe fn zim_RedisCluster_lset(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4763,7 +4763,7 @@ pub unsafe fn zim_RedisCluster_spop(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+                cluster_bulk_resp
                    ,
             ),
             0 as ::core::ffi::c_int,
@@ -4788,7 +4788,7 @@ pub unsafe fn zim_RedisCluster_spop(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+                cluster_mbulk_resp
                    ,
             ),
             0 as ::core::ffi::c_int,
@@ -4820,7 +4820,7 @@ pub unsafe fn zim_RedisCluster_srandmember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_randmember_resp as *const ())
+            cluster_randmember_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -4849,7 +4849,7 @@ pub unsafe fn zim_RedisCluster_strlen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -4878,7 +4878,7 @@ pub unsafe fn zim_RedisCluster_lpush(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4907,7 +4907,7 @@ pub unsafe fn zim_RedisCluster_rpush(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4936,7 +4936,7 @@ pub unsafe fn zim_RedisCluster_blpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4965,7 +4965,7 @@ pub unsafe fn zim_RedisCluster_brpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -4994,7 +4994,7 @@ pub unsafe fn zim_RedisCluster_rpushx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5023,7 +5023,7 @@ pub unsafe fn zim_RedisCluster_lpushx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5049,7 +5049,7 @@ pub unsafe fn zim_RedisCluster_linsert(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5078,7 +5078,7 @@ pub unsafe fn zim_RedisCluster_lindex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5104,7 +5104,7 @@ pub unsafe fn zim_RedisCluster_lrem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5133,7 +5133,7 @@ pub unsafe fn zim_RedisCluster_rpoplpush(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5159,7 +5159,7 @@ pub unsafe fn zim_RedisCluster_brpoplpush(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5188,7 +5188,7 @@ pub unsafe fn zim_RedisCluster_lmove(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5217,7 +5217,7 @@ pub unsafe fn zim_RedisCluster_lmovem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5246,7 +5246,7 @@ pub unsafe fn zim_RedisCluster_blmove(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5275,7 +5275,7 @@ pub unsafe fn zim_RedisCluster_blmovem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5304,7 +5304,7 @@ pub unsafe fn zim_RedisCluster_llen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5333,7 +5333,7 @@ pub unsafe fn zim_RedisCluster_scard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5362,7 +5362,7 @@ pub unsafe fn zim_RedisCluster_smembers(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5391,7 +5391,7 @@ pub unsafe fn zim_RedisCluster_sismember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5420,7 +5420,7 @@ pub unsafe fn zim_RedisCluster_smismember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5449,7 +5449,7 @@ pub unsafe fn zim_RedisCluster_sadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5478,7 +5478,7 @@ pub unsafe fn zim_RedisCluster_saddarray(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5507,7 +5507,7 @@ pub unsafe fn zim_RedisCluster_srem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5536,7 +5536,7 @@ pub unsafe fn zim_RedisCluster_sunion(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5562,7 +5562,7 @@ pub unsafe fn zim_RedisCluster_sunioncard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5588,7 +5588,7 @@ pub unsafe fn zim_RedisCluster_sdiffcard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5617,7 +5617,7 @@ pub unsafe fn zim_RedisCluster_sunionstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5646,7 +5646,7 @@ pub unsafe fn zim_RedisCluster_sinter(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5675,7 +5675,7 @@ pub unsafe fn zim_RedisCluster_sintercard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5704,7 +5704,7 @@ pub unsafe fn zim_RedisCluster_sinterstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5733,7 +5733,7 @@ pub unsafe fn zim_RedisCluster_sdiff(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5762,7 +5762,7 @@ pub unsafe fn zim_RedisCluster_sdiffstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5788,7 +5788,7 @@ pub unsafe fn zim_RedisCluster_smove(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5817,7 +5817,7 @@ pub unsafe fn zim_RedisCluster_persist(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -5846,7 +5846,7 @@ pub unsafe fn zim_RedisCluster_ttl(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5875,7 +5875,7 @@ pub unsafe fn zim_RedisCluster_pttl(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5904,7 +5904,7 @@ pub unsafe fn zim_RedisCluster_zcard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5933,7 +5933,7 @@ pub unsafe fn zim_RedisCluster_zscore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_dbl_resp as *const ())
+            cluster_dbl_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5962,7 +5962,7 @@ pub unsafe fn zim_RedisCluster_zmscore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_dbl_resp as *const ())
+            cluster_mbulk_dbl_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -5988,7 +5988,7 @@ pub unsafe fn zim_RedisCluster_zadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zadd_resp as *const ())
+            cluster_zadd_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6014,7 +6014,7 @@ pub unsafe fn zim_RedisCluster_zincrby(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_dbl_resp as *const ())
+            cluster_dbl_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6043,7 +6043,7 @@ pub unsafe fn zim_RedisCluster_zremrangebyscore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6072,7 +6072,7 @@ pub unsafe fn zim_RedisCluster_zcount(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6101,7 +6101,7 @@ pub unsafe fn zim_RedisCluster_zrank(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6130,7 +6130,7 @@ pub unsafe fn zim_RedisCluster_zrevrank(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6159,7 +6159,7 @@ pub unsafe fn zim_RedisCluster_hlen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6188,7 +6188,7 @@ pub unsafe fn zim_RedisCluster_hkeys(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_raw_resp as *const ())
+            cluster_mbulk_raw_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6217,7 +6217,7 @@ pub unsafe fn zim_RedisCluster_hvals(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6246,7 +6246,7 @@ pub unsafe fn zim_RedisCluster_hget(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6275,7 +6275,7 @@ pub unsafe fn zim_RedisCluster_hgetWithMeta(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_withmeta_resp as *const ())
+            cluster_bulk_withmeta_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6301,7 +6301,7 @@ pub unsafe fn zim_RedisCluster_hset(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6327,7 +6327,7 @@ pub unsafe fn zim_RedisCluster_hsetnx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6356,7 +6356,7 @@ pub unsafe fn zim_RedisCluster_hgetall(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_zipstr_resp as *const ())
+            cluster_mbulk_zipstr_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6385,7 +6385,7 @@ pub unsafe fn zim_RedisCluster_hexists(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6411,7 +6411,7 @@ pub unsafe fn zim_RedisCluster_hincrby(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6437,7 +6437,7 @@ pub unsafe fn zim_RedisCluster_hincrbyfloat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_dbl_resp as *const ())
+            cluster_dbl_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6463,7 +6463,7 @@ pub unsafe fn zim_RedisCluster_hmset(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6492,7 +6492,7 @@ pub unsafe fn zim_RedisCluster_hexpire(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6521,7 +6521,7 @@ pub unsafe fn zim_RedisCluster_hpexpire(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6550,7 +6550,7 @@ pub unsafe fn zim_RedisCluster_hexpireat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6579,7 +6579,7 @@ pub unsafe fn zim_RedisCluster_hpexpireat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6608,7 +6608,7 @@ pub unsafe fn zim_RedisCluster_httl(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6637,7 +6637,7 @@ pub unsafe fn zim_RedisCluster_hpttl(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6666,7 +6666,7 @@ pub unsafe fn zim_RedisCluster_hexpiretime(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6695,7 +6695,7 @@ pub unsafe fn zim_RedisCluster_hpexpiretime(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6724,7 +6724,7 @@ pub unsafe fn zim_RedisCluster_hpersist(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6750,7 +6750,7 @@ pub unsafe fn zim_RedisCluster_hrandfield(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_hrandfield_resp as *const ())
+            cluster_hrandfield_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6776,7 +6776,7 @@ pub unsafe fn zim_RedisCluster_hdel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6802,7 +6802,7 @@ pub unsafe fn zim_RedisCluster_hmget(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_assoc_resp as *const ())
+            cluster_mbulk_assoc_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6828,7 +6828,7 @@ pub unsafe fn zim_RedisCluster_hgetex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_assoc_resp as *const ())
+            cluster_mbulk_assoc_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6854,7 +6854,7 @@ pub unsafe fn zim_RedisCluster_hsetex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6880,7 +6880,7 @@ pub unsafe fn zim_RedisCluster_himport(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_himport_resp as *const ())
+            cluster_himport_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6906,7 +6906,7 @@ pub unsafe fn zim_RedisCluster_hgetdel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_assoc_resp as *const ())
+            cluster_mbulk_assoc_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -6932,7 +6932,7 @@ pub unsafe fn zim_RedisCluster_hstrlen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6961,7 +6961,7 @@ pub unsafe fn zim_RedisCluster_dump(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_raw_resp as *const ())
+            cluster_bulk_raw_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -6987,7 +6987,7 @@ pub unsafe fn zim_RedisCluster_incr(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7016,7 +7016,7 @@ pub unsafe fn zim_RedisCluster_incrby(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7042,7 +7042,7 @@ pub unsafe fn zim_RedisCluster_increx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_increx_resp as *const ())
+            cluster_increx_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7068,7 +7068,7 @@ pub unsafe fn zim_RedisCluster_decr(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7097,7 +7097,7 @@ pub unsafe fn zim_RedisCluster_decrby(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7126,7 +7126,7 @@ pub unsafe fn zim_RedisCluster_incrbyfloat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_dbl_resp as *const ())
+            cluster_dbl_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7155,7 +7155,7 @@ pub unsafe fn zim_RedisCluster_decrbyfloat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_dbl_resp as *const ())
+            cluster_dbl_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7184,7 +7184,7 @@ pub unsafe fn zim_RedisCluster_expire(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7213,7 +7213,7 @@ pub unsafe fn zim_RedisCluster_expireat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7242,7 +7242,7 @@ pub unsafe fn zim_RedisCluster_pexpire(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7271,7 +7271,7 @@ pub unsafe fn zim_RedisCluster_pexpireat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7300,7 +7300,7 @@ pub unsafe fn zim_RedisCluster_expiretime(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7329,7 +7329,7 @@ pub unsafe fn zim_RedisCluster_pexpiretime(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7358,7 +7358,7 @@ pub unsafe fn zim_RedisCluster_append(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7387,7 +7387,7 @@ pub unsafe fn zim_RedisCluster_getbit(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7413,7 +7413,7 @@ pub unsafe fn zim_RedisCluster_expiremember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7439,7 +7439,7 @@ pub unsafe fn zim_RedisCluster_expirememberat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7465,7 +7465,7 @@ pub unsafe fn zim_RedisCluster_setbit(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7491,7 +7491,7 @@ pub unsafe fn zim_RedisCluster_bitop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7517,7 +7517,7 @@ pub unsafe fn zim_RedisCluster_bitcount(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7543,7 +7543,7 @@ pub unsafe fn zim_RedisCluster_bitpos(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7569,7 +7569,7 @@ pub unsafe fn zim_RedisCluster_bitrangeintarray(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7598,7 +7598,7 @@ pub unsafe fn zim_RedisCluster_lget(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7627,7 +7627,7 @@ pub unsafe fn zim_RedisCluster_getrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7653,7 +7653,7 @@ pub unsafe fn zim_RedisCluster_lcs(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7682,7 +7682,7 @@ pub unsafe fn zim_RedisCluster_lmpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mpop_resp as *const ())
+            cluster_mpop_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7711,7 +7711,7 @@ pub unsafe fn zim_RedisCluster_blmpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mpop_resp as *const ())
+            cluster_mpop_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7740,7 +7740,7 @@ pub unsafe fn zim_RedisCluster_zmpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mpop_resp as *const ())
+            cluster_mpop_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7769,7 +7769,7 @@ pub unsafe fn zim_RedisCluster_bzmpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mpop_resp as *const ())
+            cluster_mpop_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7798,7 +7798,7 @@ pub unsafe fn zim_RedisCluster_ltrim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7827,7 +7827,7 @@ pub unsafe fn zim_RedisCluster_lrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7856,7 +7856,7 @@ pub unsafe fn zim_RedisCluster_zremrangebyrank(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7885,7 +7885,7 @@ pub unsafe fn zim_RedisCluster_publish(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7914,7 +7914,7 @@ pub unsafe fn zim_RedisCluster_rename(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7943,7 +7943,7 @@ pub unsafe fn zim_RedisCluster_renamenx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -7969,7 +7969,7 @@ pub unsafe fn zim_RedisCluster_pfcount(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -7995,7 +7995,7 @@ pub unsafe fn zim_RedisCluster_pfadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8021,7 +8021,7 @@ pub unsafe fn zim_RedisCluster_pfmerge(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8047,7 +8047,7 @@ pub unsafe fn zim_RedisCluster_restore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8076,7 +8076,7 @@ pub unsafe fn zim_RedisCluster_setrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8105,7 +8105,7 @@ pub unsafe fn zim_RedisCluster_zrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zrange_resp as *const ())
+            cluster_zrange_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8134,7 +8134,7 @@ pub unsafe fn zim_RedisCluster_zrangestore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8163,7 +8163,7 @@ pub unsafe fn zim_RedisCluster_zrevrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zrange_resp as *const ())
+            cluster_zrange_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8192,7 +8192,7 @@ pub unsafe fn zim_RedisCluster_zrangebyscore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zrange_resp as *const ())
+            cluster_zrange_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8221,7 +8221,7 @@ pub unsafe fn zim_RedisCluster_zunionstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8247,7 +8247,7 @@ pub unsafe fn zim_RedisCluster_zdiff(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zdiff_resp as *const ())
+            cluster_zdiff_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8273,7 +8273,7 @@ pub unsafe fn zim_RedisCluster_zdiffstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8302,7 +8302,7 @@ pub unsafe fn zim_RedisCluster_zinter(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zdiff_resp as *const ())
+            cluster_zdiff_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8331,7 +8331,7 @@ pub unsafe fn zim_RedisCluster_zunion(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zdiff_resp as *const ())
+            cluster_zdiff_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8357,7 +8357,7 @@ pub unsafe fn zim_RedisCluster_zrandmember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zrandmember_resp as *const ())
+            cluster_zrandmember_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8386,7 +8386,7 @@ pub unsafe fn zim_RedisCluster_zinterstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8415,7 +8415,7 @@ pub unsafe fn zim_RedisCluster_zintercard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8444,7 +8444,7 @@ pub unsafe fn zim_RedisCluster_zrem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8473,7 +8473,7 @@ pub unsafe fn zim_RedisCluster_zrevrangebyscore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zrange_resp as *const ())
+            cluster_zrange_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8502,7 +8502,7 @@ pub unsafe fn zim_RedisCluster_zrangebylex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8531,7 +8531,7 @@ pub unsafe fn zim_RedisCluster_zrevrangebylex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8560,7 +8560,7 @@ pub unsafe fn zim_RedisCluster_zlexcount(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8589,7 +8589,7 @@ pub unsafe fn zim_RedisCluster_zremrangebylex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8619,7 +8619,7 @@ pub unsafe fn zim_RedisCluster_zpopmax(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(cluster_mbulk_zipdbl_resp as *const ())
+                cluster_mbulk_zipdbl_resp
                    ,
             ),
             0 as ::core::ffi::c_int,
@@ -8644,7 +8644,7 @@ pub unsafe fn zim_RedisCluster_zpopmax(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(cluster_mbulk_zipdbl_resp as *const ())
+                cluster_mbulk_zipdbl_resp
                    ,
             ),
             0 as ::core::ffi::c_int,
@@ -8677,7 +8677,7 @@ pub unsafe fn zim_RedisCluster_zpopmin(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(cluster_mbulk_zipdbl_resp as *const ())
+                cluster_mbulk_zipdbl_resp
                    ,
             ),
             0 as ::core::ffi::c_int,
@@ -8702,7 +8702,7 @@ pub unsafe fn zim_RedisCluster_zpopmin(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(cluster_mbulk_zipdbl_resp as *const ())
+                cluster_mbulk_zipdbl_resp
                    ,
             ),
             0 as ::core::ffi::c_int,
@@ -8734,7 +8734,7 @@ pub unsafe fn zim_RedisCluster_bzpopmax(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8763,7 +8763,7 @@ pub unsafe fn zim_RedisCluster_bzpopmin(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8792,7 +8792,7 @@ pub unsafe fn zim_RedisCluster_sort(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8821,7 +8821,7 @@ pub unsafe fn zim_RedisCluster_sort_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8847,7 +8847,7 @@ pub unsafe fn zim_RedisCluster_object(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_object_resp as *const ())
+            cluster_object_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -8876,7 +8876,7 @@ pub unsafe fn zim_RedisCluster_subscribe(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_sub_resp as *const ())
+            cluster_sub_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -8905,7 +8905,7 @@ pub unsafe fn zim_RedisCluster_psubscribe(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_sub_resp as *const ())
+            cluster_sub_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -9016,7 +9016,7 @@ pub unsafe fn zim_RedisCluster_eval(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_raw_resp as *const ())
+            cluster_variant_raw_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -9045,7 +9045,7 @@ pub unsafe fn zim_RedisCluster_eval_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_raw_resp as *const ())
+            cluster_variant_raw_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -9074,7 +9074,7 @@ pub unsafe fn zim_RedisCluster_evalsha(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_raw_resp as *const ())
+            cluster_variant_raw_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -9103,7 +9103,7 @@ pub unsafe fn zim_RedisCluster_evalsha_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_raw_resp as *const ())
+            cluster_variant_raw_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -9132,7 +9132,7 @@ pub unsafe fn zim_RedisCluster_fcall(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_raw_resp as *const ())
+            cluster_variant_raw_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -9161,7 +9161,7 @@ pub unsafe fn zim_RedisCluster_fcall_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_raw_resp as *const ())
+            cluster_variant_raw_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -11183,7 +11183,7 @@ pub unsafe fn zim_RedisCluster_acl(
         ) == 0
     {
         cb = Some(
-            php_zend_helpers::transmute_const(cluster_acl_getuser_resp as *const ())
+            cluster_acl_getuser_resp
                ,
         );
     } else if (*op).len
@@ -11198,12 +11198,12 @@ pub unsafe fn zim_RedisCluster_acl(
         ) == 0
     {
         cb = Some(
-            php_zend_helpers::transmute_const(cluster_acl_log_resp as *const ())
+            cluster_acl_log_resp
                ,
         );
     } else {
         cb = Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         );
     }
@@ -11545,7 +11545,7 @@ pub unsafe fn zim_RedisCluster_save(
             .wrapping_sub(1 as size_t),
         TYPE_LINE,
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
     );
@@ -11562,7 +11562,7 @@ pub unsafe fn zim_RedisCluster_bgsave(
             .wrapping_sub(1 as size_t),
         TYPE_LINE,
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
     );
@@ -11577,7 +11577,7 @@ pub unsafe fn zim_RedisCluster_flushdb(
         b"FLUSHDB\0" as *const u8 as *const ::core::ffi::c_char,
         TYPE_LINE,
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
     );
@@ -11592,7 +11592,7 @@ pub unsafe fn zim_RedisCluster_flushall(
         b"FLUSHALL\0" as *const u8 as *const ::core::ffi::c_char,
         TYPE_LINE,
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
     );
@@ -11609,7 +11609,7 @@ pub unsafe fn zim_RedisCluster_dbsize(
             .wrapping_sub(1 as size_t),
         TYPE_INT,
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
     );
@@ -11626,7 +11626,7 @@ pub unsafe fn zim_RedisCluster_bgrewriteaof(
             .wrapping_sub(1 as size_t),
         TYPE_LINE,
         Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         ),
     );
@@ -11643,7 +11643,7 @@ pub unsafe fn zim_RedisCluster_lastsave(
             .wrapping_sub(1 as size_t),
         TYPE_INT,
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
     );
@@ -11786,7 +11786,7 @@ pub unsafe fn zim_RedisCluster_info(
             c,
             slot,
             Some(
-                php_zend_helpers::transmute_const(cluster_info_resp as *const ())
+                cluster_info_resp
                    ,
             ),
             redis_empty_ctx,
@@ -11963,7 +11963,7 @@ pub unsafe fn zim_RedisCluster_client(
             TYPE_LINE as ::core::ffi::c_int
         }) as REDIS_REPLY_TYPE;
         cb = Some(
-            php_zend_helpers::transmute_const(cluster_client_list_resp as *const ())
+            cluster_client_list_resp
                ,
         );
     } else if (*op).len
@@ -11989,7 +11989,7 @@ pub unsafe fn zim_RedisCluster_client(
     {
         rtype = TYPE_LINE;
         cb = Some(
-            php_zend_helpers::transmute_const(cluster_bool_resp as *const ())
+            cluster_bool_resp
                ,
         );
     } else if (*op).len
@@ -12009,7 +12009,7 @@ pub unsafe fn zim_RedisCluster_client(
             TYPE_LINE as ::core::ffi::c_int
         }) as REDIS_REPLY_TYPE;
         cb = Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         );
     } else {
@@ -12198,7 +12198,7 @@ pub unsafe fn zim_RedisCluster_geoadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -12227,7 +12227,7 @@ pub unsafe fn zim_RedisCluster_geohash(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_raw_resp as *const ())
+            cluster_mbulk_raw_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -12256,7 +12256,7 @@ pub unsafe fn zim_RedisCluster_geopos(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -12282,7 +12282,7 @@ pub unsafe fn zim_RedisCluster_geodist(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_dbl_resp as *const ())
+            cluster_dbl_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -12311,7 +12311,7 @@ pub unsafe fn zim_RedisCluster_georadius(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -12340,7 +12340,7 @@ pub unsafe fn zim_RedisCluster_georadius_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -12369,7 +12369,7 @@ pub unsafe fn zim_RedisCluster_georadiusbymember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -12398,7 +12398,7 @@ pub unsafe fn zim_RedisCluster_georadiusbymember_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -12424,7 +12424,7 @@ pub unsafe fn zim_RedisCluster_geosearch(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_geosearch_resp as *const ())
+            cluster_geosearch_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -12450,7 +12450,7 @@ pub unsafe fn zim_RedisCluster_geosearchstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -12468,7 +12468,7 @@ pub unsafe fn zim_RedisCluster_role(
             .wrapping_sub(1 as size_t),
         TYPE_MULTIBULK,
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
     );
@@ -12485,7 +12485,7 @@ pub unsafe fn zim_RedisCluster_time(
             .wrapping_sub(1 as size_t),
         TYPE_MULTIBULK,
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
     );
@@ -12502,7 +12502,7 @@ pub unsafe fn zim_RedisCluster_randomkey(
             .wrapping_sub(1 as size_t),
         TYPE_BULK,
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+            cluster_bulk_resp
                ,
         ),
     );
@@ -12754,7 +12754,7 @@ unsafe fn cluster_gen_wait_cmd(
         c,
         (*cmd).slot,
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
     );
@@ -12944,7 +12944,7 @@ pub unsafe fn zim_RedisCluster_ping(
                 c,
                 slot,
                 Some(
-                    php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+                    cluster_bulk_resp
                        ,
                 ),
                 redis_empty_ctx,
@@ -12954,7 +12954,7 @@ pub unsafe fn zim_RedisCluster_ping(
                 c,
                 slot,
                 Some(
-                    php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+                    cluster_variant_resp
                        ,
                 ),
                 redis_empty_ctx,
@@ -13025,7 +13025,7 @@ pub unsafe fn zim_RedisCluster_vadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13051,7 +13051,7 @@ pub unsafe fn zim_RedisCluster_vsim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_zrange_resp as *const ())
+            cluster_zrange_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13080,7 +13080,7 @@ pub unsafe fn zim_RedisCluster_vcard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13109,7 +13109,7 @@ pub unsafe fn zim_RedisCluster_vdim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13138,7 +13138,7 @@ pub unsafe fn zim_RedisCluster_vinfo(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_vinfo_resp as *const ())
+            cluster_vinfo_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13167,7 +13167,7 @@ pub unsafe fn zim_RedisCluster_vismember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13193,7 +13193,7 @@ pub unsafe fn zim_RedisCluster_vemb(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_vemb_resp as *const ())
+            cluster_vemb_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13222,7 +13222,7 @@ pub unsafe fn zim_RedisCluster_vrandmember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_randmember_resp as *const ())
+            cluster_randmember_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13251,7 +13251,7 @@ pub unsafe fn zim_RedisCluster_vrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13280,7 +13280,7 @@ pub unsafe fn zim_RedisCluster_vrem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13306,7 +13306,7 @@ pub unsafe fn zim_RedisCluster_vlinks(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_vlinks_resp as *const ())
+            cluster_vlinks_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13332,7 +13332,7 @@ pub unsafe fn zim_RedisCluster_vgetattr(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_vgetattr_resp as *const ())
+            cluster_vgetattr_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13358,7 +13358,7 @@ pub unsafe fn zim_RedisCluster_vsetattr(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13384,7 +13384,7 @@ pub unsafe fn zim_RedisCluster_gcra(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13410,7 +13410,7 @@ pub unsafe fn zim_RedisCluster_xack(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13436,7 +13436,7 @@ pub unsafe fn zim_RedisCluster_xackdel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13462,7 +13462,7 @@ pub unsafe fn zim_RedisCluster_xadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_raw_resp as *const ())
+            cluster_bulk_raw_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13488,7 +13488,7 @@ pub unsafe fn zim_RedisCluster_xclaim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_xclaim_resp as *const ())
+            cluster_xclaim_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13514,7 +13514,7 @@ pub unsafe fn zim_RedisCluster_xautoclaim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_xclaim_resp as *const ())
+            cluster_xclaim_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13543,7 +13543,7 @@ pub unsafe fn zim_RedisCluster_xdel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13569,7 +13569,7 @@ pub unsafe fn zim_RedisCluster_xdelex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13595,7 +13595,7 @@ pub unsafe fn zim_RedisCluster_xgroup(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp as *const ())
+            cluster_variant_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13621,7 +13621,7 @@ pub unsafe fn zim_RedisCluster_xinfo(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_xinfo_resp as *const ())
+            cluster_xinfo_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13650,7 +13650,7 @@ pub unsafe fn zim_RedisCluster_xlen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13676,7 +13676,7 @@ pub unsafe fn zim_RedisCluster_xpending(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp_strings as *const ())
+            cluster_variant_resp_strings
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13705,7 +13705,7 @@ pub unsafe fn zim_RedisCluster_xrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_xrange_resp as *const ())
+            cluster_xrange_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13734,7 +13734,7 @@ pub unsafe fn zim_RedisCluster_xrevrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_xrange_resp as *const ())
+            cluster_xrange_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13760,7 +13760,7 @@ pub unsafe fn zim_RedisCluster_xread(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_xread_resp as *const ())
+            cluster_xread_resp
                ,
         ),
         1 as ::core::ffi::c_int,
@@ -13786,7 +13786,7 @@ pub unsafe fn zim_RedisCluster_xreadgroup(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_xread_resp as *const ())
+            cluster_xread_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13812,7 +13812,7 @@ pub unsafe fn zim_RedisCluster_xtrim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_long_resp as *const ())
+            cluster_long_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -13962,7 +13962,7 @@ pub unsafe fn zim_RedisCluster_echo(
             c,
             slot,
             Some(
-                php_zend_helpers::transmute_const(cluster_bulk_resp as *const ())
+                cluster_bulk_resp
                    ,
             ),
             redis_empty_ctx,
@@ -14196,7 +14196,7 @@ pub unsafe fn zim_RedisCluster_rawcommand(
             c,
             (*cmd).slot,
             Some(
-                php_zend_helpers::transmute_const(cluster_variant_raw_resp as *const ())
+                cluster_variant_raw_resp
                    ,
             ),
             redis_empty_ctx,
@@ -14264,7 +14264,7 @@ pub unsafe fn zim_RedisCluster_bless(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(cluster_variant_raw_resp as *const ())
+                cluster_variant_raw_resp
                    ,
             ),
             0 as ::core::ffi::c_int,
@@ -14362,7 +14362,7 @@ pub unsafe fn zim_RedisCluster_command(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_variant_resp_strings as *const ())
+            cluster_variant_resp_strings
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -14388,7 +14388,7 @@ pub unsafe fn zim_RedisCluster_copy(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_1_resp as *const ())
+            cluster_1_resp
                ,
         ),
         0 as ::core::ffi::c_int,
@@ -14417,7 +14417,7 @@ pub unsafe fn zim_RedisCluster_digest(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(cluster_bulk_raw_resp as *const ())
+            cluster_bulk_raw_resp
                ,
         ),
         1 as ::core::ffi::c_int,

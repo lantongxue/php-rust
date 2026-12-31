@@ -15499,7 +15499,7 @@ unsafe fn reflection_property_check_lazy_compatible(
     }
     if ((*(*object).handlers).write_property
         != Some(
-            php_zend_helpers::transmute_const(zend_std_write_property as *const ())
+            zend_std_write_property
                ,
         ))
     {

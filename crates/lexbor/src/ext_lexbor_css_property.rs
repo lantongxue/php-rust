@@ -2171,11 +2171,11 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property__undef_destroy as *const ())
+                lxb_css_property__undef_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property__undef_serialize as *const ())
+                lxb_css_property__undef_serialize
                    ,
             ),
             initial: ::core::ptr::null::<::core::ffi::c_void>()
@@ -2191,15 +2191,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property__custom_create as *const ())
+                lxb_css_property__custom_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property__custom_destroy as *const ())
+                lxb_css_property__custom_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property__custom_serialize as *const ())
+                lxb_css_property__custom_serialize
                    ,
             ),
             initial: LXB_CSS_PROPERTY__CUSTOM as ::core::ffi::c_int as uintptr_t
@@ -2215,15 +2215,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_align_content_create as *const ())
+                lxb_css_property_align_content_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_align_content_destroy as *const ())
+                lxb_css_property_align_content_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_align_content_serialize as *const ())
+                lxb_css_property_align_content_serialize
                    ,
             ),
             initial: &lxb_css_property_align_content_t {
@@ -2241,15 +2241,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_align_items_create as *const ())
+                lxb_css_property_align_items_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_align_items_destroy as *const ())
+                lxb_css_property_align_items_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_align_items_serialize as *const ())
+                lxb_css_property_align_items_serialize
                    ,
             ),
             initial: &lxb_css_property_align_items_t {
@@ -2267,15 +2267,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_align_self_create as *const ())
+                lxb_css_property_align_self_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_align_self_destroy as *const ())
+                lxb_css_property_align_self_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_align_self_serialize as *const ())
+                lxb_css_property_align_self_serialize
                    ,
             ),
             initial: &lxb_css_property_align_self_t {
@@ -2294,15 +2294,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_alignment_baseline_create as *const ())
+                lxb_css_property_alignment_baseline_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_alignment_baseline_destroy as *const ())
+                lxb_css_property_alignment_baseline_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_alignment_baseline_serialize as *const ())
+                lxb_css_property_alignment_baseline_serialize
                    ,
             ),
             initial: &lxb_css_property_alignment_baseline_t {
@@ -2320,15 +2320,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_background_color_create as *const ())
+                lxb_css_property_background_color_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_background_color_destroy as *const ())
+                lxb_css_property_background_color_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_background_color_serialize as *const ())
+                lxb_css_property_background_color_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
@@ -2357,15 +2357,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_baseline_shift_create as *const ())
+                lxb_css_property_baseline_shift_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_baseline_shift_destroy as *const ())
+                lxb_css_property_baseline_shift_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_baseline_shift_serialize as *const ())
+                lxb_css_property_baseline_shift_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -2390,15 +2390,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_baseline_source_create as *const ())
+                lxb_css_property_baseline_source_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_baseline_source_destroy as *const ())
+                lxb_css_property_baseline_source_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_baseline_source_serialize as *const ())
+                lxb_css_property_baseline_source_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_source_t {
@@ -2416,15 +2416,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_create as *const ())
+                lxb_css_property_border_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_destroy as *const ())
+                lxb_css_property_border_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_serialize as *const ())
+                lxb_css_property_border_serialize
                    ,
             ),
             initial: &lxb_css_property_border_left_t {
@@ -2466,15 +2466,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_bottom_create as *const ())
+                lxb_css_property_border_bottom_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_bottom_destroy as *const ())
+                lxb_css_property_border_bottom_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_bottom_serialize as *const ())
+                lxb_css_property_border_bottom_serialize
                    ,
             ),
             initial: &lxb_css_property_border_left_t {
@@ -2517,15 +2517,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_bottom_color_create as *const ())
+                lxb_css_property_border_bottom_color_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_bottom_color_destroy as *const ())
+                lxb_css_property_border_bottom_color_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_bottom_color_serialize as *const ())
+                lxb_css_property_border_bottom_color_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
@@ -2555,15 +2555,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_left_create as *const ())
+                lxb_css_property_border_left_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_left_destroy as *const ())
+                lxb_css_property_border_left_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_left_serialize as *const ())
+                lxb_css_property_border_left_serialize
                    ,
             ),
             initial: &lxb_css_property_border_left_t {
@@ -2606,15 +2606,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_left_color_create as *const ())
+                lxb_css_property_border_left_color_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_left_color_destroy as *const ())
+                lxb_css_property_border_left_color_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_left_color_serialize as *const ())
+                lxb_css_property_border_left_color_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
@@ -2643,15 +2643,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_right_create as *const ())
+                lxb_css_property_border_right_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_right_destroy as *const ())
+                lxb_css_property_border_right_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_right_serialize as *const ())
+                lxb_css_property_border_right_serialize
                    ,
             ),
             initial: &lxb_css_property_border_left_t {
@@ -2694,15 +2694,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_right_color_create as *const ())
+                lxb_css_property_border_right_color_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_right_color_destroy as *const ())
+                lxb_css_property_border_right_color_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_right_color_serialize as *const ())
+                lxb_css_property_border_right_color_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
@@ -2731,15 +2731,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_top_create as *const ())
+                lxb_css_property_border_top_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_top_destroy as *const ())
+                lxb_css_property_border_top_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_top_serialize as *const ())
+                lxb_css_property_border_top_serialize
                    ,
             ),
             initial: &lxb_css_property_border_left_t {
@@ -2781,15 +2781,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_top_color_create as *const ())
+                lxb_css_property_border_top_color_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_top_color_destroy as *const ())
+                lxb_css_property_border_top_color_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_border_top_color_serialize as *const ())
+                lxb_css_property_border_top_color_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
@@ -2818,15 +2818,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_bottom_create as *const ())
+                lxb_css_property_bottom_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_bottom_destroy as *const ())
+                lxb_css_property_bottom_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_bottom_serialize as *const ())
+                lxb_css_property_bottom_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -2851,15 +2851,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_box_sizing_create as *const ())
+                lxb_css_property_box_sizing_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_box_sizing_destroy as *const ())
+                lxb_css_property_box_sizing_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_box_sizing_serialize as *const ())
+                lxb_css_property_box_sizing_serialize
                    ,
             ),
             initial: &lxb_css_property_box_sizing_t {
@@ -2877,15 +2877,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_clear_create as *const ())
+                lxb_css_property_clear_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_clear_destroy as *const ())
+                lxb_css_property_clear_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_clear_serialize as *const ())
+                lxb_css_property_clear_serialize
                    ,
             ),
             initial: &lxb_css_property_clear_t {
@@ -2903,15 +2903,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_color_create as *const ())
+                lxb_css_property_color_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_color_destroy as *const ())
+                lxb_css_property_color_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_color_serialize as *const ())
+                lxb_css_property_color_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
@@ -2940,15 +2940,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_direction_create as *const ())
+                lxb_css_property_direction_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_direction_destroy as *const ())
+                lxb_css_property_direction_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_direction_serialize as *const ())
+                lxb_css_property_direction_serialize
                    ,
             ),
             initial: &lxb_css_property_direction_t {
@@ -2966,15 +2966,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_display_create as *const ())
+                lxb_css_property_display_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_display_destroy as *const ())
+                lxb_css_property_display_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_display_serialize as *const ())
+                lxb_css_property_display_serialize
                    ,
             ),
             initial: &lxb_css_property_display_t {
@@ -2995,15 +2995,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_dominant_baseline_create as *const ())
+                lxb_css_property_dominant_baseline_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_dominant_baseline_destroy as *const ())
+                lxb_css_property_dominant_baseline_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_dominant_baseline_serialize as *const ())
+                lxb_css_property_dominant_baseline_serialize
                    ,
             ),
             initial: &lxb_css_property_dominant_baseline_t {
@@ -3021,15 +3021,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_create as *const ())
+                lxb_css_property_flex_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_destroy as *const ())
+                lxb_css_property_flex_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_serialize as *const ())
+                lxb_css_property_flex_serialize
                    ,
             ),
             initial: &lxb_css_property_flex_t {
@@ -3074,15 +3074,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_basis_create as *const ())
+                lxb_css_property_flex_basis_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_basis_destroy as *const ())
+                lxb_css_property_flex_basis_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_basis_serialize as *const ())
+                lxb_css_property_flex_basis_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -3107,15 +3107,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_direction_create as *const ())
+                lxb_css_property_flex_direction_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_direction_destroy as *const ())
+                lxb_css_property_flex_direction_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_direction_serialize as *const ())
+                lxb_css_property_flex_direction_serialize
                    ,
             ),
             initial: &lxb_css_property_flex_direction_t {
@@ -3133,15 +3133,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_flow_create as *const ())
+                lxb_css_property_flex_flow_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_flow_destroy as *const ())
+                lxb_css_property_flex_flow_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_flow_serialize as *const ())
+                lxb_css_property_flex_flow_serialize
                    ,
             ),
             initial: &lxb_css_property_flex_flow_t {
@@ -3160,15 +3160,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_grow_create as *const ())
+                lxb_css_property_flex_grow_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_grow_destroy as *const ())
+                lxb_css_property_flex_grow_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_grow_serialize as *const ())
+                lxb_css_property_flex_grow_serialize
                    ,
             ),
             initial: &lxb_css_property_flex_shrink_t {
@@ -3190,15 +3190,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_shrink_create as *const ())
+                lxb_css_property_flex_shrink_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_shrink_destroy as *const ())
+                lxb_css_property_flex_shrink_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_shrink_serialize as *const ())
+                lxb_css_property_flex_shrink_serialize
                    ,
             ),
             initial: &lxb_css_property_flex_shrink_t {
@@ -3220,15 +3220,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_wrap_create as *const ())
+                lxb_css_property_flex_wrap_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_wrap_destroy as *const ())
+                lxb_css_property_flex_wrap_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_flex_wrap_serialize as *const ())
+                lxb_css_property_flex_wrap_serialize
                    ,
             ),
             initial: &lxb_css_property_flex_wrap_t {
@@ -3246,15 +3246,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_create as *const ())
+                lxb_css_property_float_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_destroy as *const ())
+                lxb_css_property_float_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_serialize as *const ())
+                lxb_css_property_float_serialize
                    ,
             ),
             initial: &lxb_css_property_float_t {
@@ -3281,15 +3281,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_defer_create as *const ())
+                lxb_css_property_float_defer_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_defer_destroy as *const ())
+                lxb_css_property_float_defer_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_defer_serialize as *const ())
+                lxb_css_property_float_defer_serialize
                    ,
             ),
             initial: &lxb_css_property_z_index_t {
@@ -3308,15 +3308,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_offset_create as *const ())
+                lxb_css_property_float_offset_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_offset_destroy as *const ())
+                lxb_css_property_float_offset_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_offset_serialize as *const ())
+                lxb_css_property_float_offset_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -3341,15 +3341,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_reference_create as *const ())
+                lxb_css_property_float_reference_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_reference_destroy as *const ())
+                lxb_css_property_float_reference_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_float_reference_serialize as *const ())
+                lxb_css_property_float_reference_serialize
                    ,
             ),
             initial: &lxb_css_property_float_reference_t {
@@ -3367,15 +3367,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_family_create as *const ())
+                lxb_css_property_font_family_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_family_destroy as *const ())
+                lxb_css_property_font_family_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_family_serialize as *const ())
+                lxb_css_property_font_family_serialize
                    ,
             ),
             initial: NULL,
@@ -3390,15 +3390,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_size_create as *const ())
+                lxb_css_property_font_size_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_size_destroy as *const ())
+                lxb_css_property_font_size_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_size_serialize as *const ())
+                lxb_css_property_font_size_serialize
                    ,
             ),
             initial: &lxb_css_property_font_size_t {
@@ -3426,15 +3426,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_stretch_create as *const ())
+                lxb_css_property_font_stretch_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_stretch_destroy as *const ())
+                lxb_css_property_font_stretch_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_stretch_serialize as *const ())
+                lxb_css_property_font_stretch_serialize
                    ,
             ),
             initial: &lxb_css_value_percentage_type_t {
@@ -3456,15 +3456,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_style_create as *const ())
+                lxb_css_property_font_style_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_style_destroy as *const ())
+                lxb_css_property_font_style_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_style_serialize as *const ())
+                lxb_css_property_font_style_serialize
                    ,
             ),
             initial: &lxb_css_property_font_style_t {
@@ -3487,15 +3487,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_weight_create as *const ())
+                lxb_css_property_font_weight_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_weight_destroy as *const ())
+                lxb_css_property_font_weight_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_font_weight_serialize as *const ())
+                lxb_css_property_font_weight_serialize
                    ,
             ),
             initial: &lxb_css_property_flex_shrink_t {
@@ -3518,15 +3518,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_hanging_punctuation_create as *const ())
+                lxb_css_property_hanging_punctuation_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_hanging_punctuation_destroy as *const ())
+                lxb_css_property_hanging_punctuation_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_hanging_punctuation_serialize as *const ())
+                lxb_css_property_hanging_punctuation_serialize
                    ,
             ),
             initial: &lxb_css_property_hanging_punctuation_t {
@@ -3547,15 +3547,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_height_create as *const ())
+                lxb_css_property_height_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_height_destroy as *const ())
+                lxb_css_property_height_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_height_serialize as *const ())
+                lxb_css_property_height_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -3580,15 +3580,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_hyphens_create as *const ())
+                lxb_css_property_hyphens_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_hyphens_destroy as *const ())
+                lxb_css_property_hyphens_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_hyphens_serialize as *const ())
+                lxb_css_property_hyphens_serialize
                    ,
             ),
             initial: &lxb_css_property_hyphens_t {
@@ -3606,15 +3606,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_block_end_create as *const ())
+                lxb_css_property_inset_block_end_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_block_end_destroy as *const ())
+                lxb_css_property_inset_block_end_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_block_end_serialize as *const ())
+                lxb_css_property_inset_block_end_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -3640,15 +3640,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_block_start_create as *const ())
+                lxb_css_property_inset_block_start_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_block_start_destroy as *const ())
+                lxb_css_property_inset_block_start_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_block_start_serialize as *const ())
+                lxb_css_property_inset_block_start_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -3673,15 +3673,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_inline_end_create as *const ())
+                lxb_css_property_inset_inline_end_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_inline_end_destroy as *const ())
+                lxb_css_property_inset_inline_end_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_inline_end_serialize as *const ())
+                lxb_css_property_inset_inline_end_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -3707,15 +3707,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_inline_start_create as *const ())
+                lxb_css_property_inset_inline_start_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_inline_start_destroy as *const ())
+                lxb_css_property_inset_inline_start_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_inset_inline_start_serialize as *const ())
+                lxb_css_property_inset_inline_start_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -3740,15 +3740,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_justify_content_create as *const ())
+                lxb_css_property_justify_content_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_justify_content_destroy as *const ())
+                lxb_css_property_justify_content_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_justify_content_serialize as *const ())
+                lxb_css_property_justify_content_serialize
                    ,
             ),
             initial: &lxb_css_property_justify_content_t {
@@ -3766,15 +3766,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_left_create as *const ())
+                lxb_css_property_left_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_left_destroy as *const ())
+                lxb_css_property_left_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_left_serialize as *const ())
+                lxb_css_property_left_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -3799,15 +3799,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_letter_spacing_create as *const ())
+                lxb_css_property_letter_spacing_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_letter_spacing_destroy as *const ())
+                lxb_css_property_letter_spacing_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_letter_spacing_serialize as *const ())
+                lxb_css_property_letter_spacing_serialize
                    ,
             ),
             initial: &lxb_css_value_length_type_t {
@@ -3830,15 +3830,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_line_break_create as *const ())
+                lxb_css_property_line_break_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_line_break_destroy as *const ())
+                lxb_css_property_line_break_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_line_break_serialize as *const ())
+                lxb_css_property_line_break_serialize
                    ,
             ),
             initial: &lxb_css_property_line_break_t {
@@ -3856,15 +3856,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_line_height_create as *const ())
+                lxb_css_property_line_height_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_line_height_destroy as *const ())
+                lxb_css_property_line_height_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_line_height_serialize as *const ())
+                lxb_css_property_line_height_serialize
                    ,
             ),
             initial: &lxb_css_property_line_height_t {
@@ -3888,15 +3888,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_create as *const ())
+                lxb_css_property_margin_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_destroy as *const ())
+                lxb_css_property_margin_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_serialize as *const ())
+                lxb_css_property_margin_serialize
                    ,
             ),
             initial: &lxb_css_property_margin_t {
@@ -3957,15 +3957,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_bottom_create as *const ())
+                lxb_css_property_margin_bottom_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_bottom_destroy as *const ())
+                lxb_css_property_margin_bottom_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_bottom_serialize as *const ())
+                lxb_css_property_margin_bottom_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -3990,15 +3990,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_left_create as *const ())
+                lxb_css_property_margin_left_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_left_destroy as *const ())
+                lxb_css_property_margin_left_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_left_serialize as *const ())
+                lxb_css_property_margin_left_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4023,15 +4023,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_right_create as *const ())
+                lxb_css_property_margin_right_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_right_destroy as *const ())
+                lxb_css_property_margin_right_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_right_serialize as *const ())
+                lxb_css_property_margin_right_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4056,15 +4056,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_top_create as *const ())
+                lxb_css_property_margin_top_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_top_destroy as *const ())
+                lxb_css_property_margin_top_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_margin_top_serialize as *const ())
+                lxb_css_property_margin_top_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4089,15 +4089,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_max_height_create as *const ())
+                lxb_css_property_max_height_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_max_height_destroy as *const ())
+                lxb_css_property_max_height_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_max_height_serialize as *const ())
+                lxb_css_property_max_height_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4122,15 +4122,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_max_width_create as *const ())
+                lxb_css_property_max_width_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_max_width_destroy as *const ())
+                lxb_css_property_max_width_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_max_width_serialize as *const ())
+                lxb_css_property_max_width_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4155,15 +4155,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_min_height_create as *const ())
+                lxb_css_property_min_height_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_min_height_destroy as *const ())
+                lxb_css_property_min_height_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_min_height_serialize as *const ())
+                lxb_css_property_min_height_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4188,15 +4188,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_min_width_create as *const ())
+                lxb_css_property_min_width_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_min_width_destroy as *const ())
+                lxb_css_property_min_width_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_min_width_serialize as *const ())
+                lxb_css_property_min_width_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4221,15 +4221,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_opacity_create as *const ())
+                lxb_css_property_opacity_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_opacity_destroy as *const ())
+                lxb_css_property_opacity_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_opacity_serialize as *const ())
+                lxb_css_property_opacity_serialize
                    ,
             ),
             initial: &lxb_css_value_number_percentage_t {
@@ -4253,15 +4253,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_order_create as *const ())
+                lxb_css_property_order_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_order_destroy as *const ())
+                lxb_css_property_order_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_order_serialize as *const ())
+                lxb_css_property_order_serialize
                    ,
             ),
             initial: &lxb_css_property_z_index_t {
@@ -4282,15 +4282,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_block_create as *const ())
+                lxb_css_property_overflow_block_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_block_destroy as *const ())
+                lxb_css_property_overflow_block_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_block_serialize as *const ())
+                lxb_css_property_overflow_block_serialize
                    ,
             ),
             initial: &lxb_css_property_overflow_block_t {
@@ -4308,15 +4308,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_inline_create as *const ())
+                lxb_css_property_overflow_inline_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_inline_destroy as *const ())
+                lxb_css_property_overflow_inline_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_inline_serialize as *const ())
+                lxb_css_property_overflow_inline_serialize
                    ,
             ),
             initial: &lxb_css_property_overflow_inline_t {
@@ -4334,15 +4334,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_wrap_create as *const ())
+                lxb_css_property_overflow_wrap_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_wrap_destroy as *const ())
+                lxb_css_property_overflow_wrap_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_wrap_serialize as *const ())
+                lxb_css_property_overflow_wrap_serialize
                    ,
             ),
             initial: &lxb_css_property_overflow_wrap_t {
@@ -4360,15 +4360,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_x_create as *const ())
+                lxb_css_property_overflow_x_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_x_destroy as *const ())
+                lxb_css_property_overflow_x_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_x_serialize as *const ())
+                lxb_css_property_overflow_x_serialize
                    ,
             ),
             initial: &lxb_css_property_overflow_x_t {
@@ -4386,15 +4386,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_y_create as *const ())
+                lxb_css_property_overflow_y_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_y_destroy as *const ())
+                lxb_css_property_overflow_y_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_overflow_y_serialize as *const ())
+                lxb_css_property_overflow_y_serialize
                    ,
             ),
             initial: &lxb_css_property_overflow_y_t {
@@ -4412,15 +4412,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_create as *const ())
+                lxb_css_property_padding_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_destroy as *const ())
+                lxb_css_property_padding_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_serialize as *const ())
+                lxb_css_property_padding_serialize
                    ,
             ),
             initial: &lxb_css_property_padding_t {
@@ -4481,15 +4481,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_bottom_create as *const ())
+                lxb_css_property_padding_bottom_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_bottom_destroy as *const ())
+                lxb_css_property_padding_bottom_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_bottom_serialize as *const ())
+                lxb_css_property_padding_bottom_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4514,15 +4514,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_left_create as *const ())
+                lxb_css_property_padding_left_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_left_destroy as *const ())
+                lxb_css_property_padding_left_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_left_serialize as *const ())
+                lxb_css_property_padding_left_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4547,15 +4547,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_right_create as *const ())
+                lxb_css_property_padding_right_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_right_destroy as *const ())
+                lxb_css_property_padding_right_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_right_serialize as *const ())
+                lxb_css_property_padding_right_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4580,15 +4580,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_top_create as *const ())
+                lxb_css_property_padding_top_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_top_destroy as *const ())
+                lxb_css_property_padding_top_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_padding_top_serialize as *const ())
+                lxb_css_property_padding_top_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4613,15 +4613,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_position_create as *const ())
+                lxb_css_property_position_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_position_destroy as *const ())
+                lxb_css_property_position_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_position_serialize as *const ())
+                lxb_css_property_position_serialize
                    ,
             ),
             initial: &lxb_css_property_position_t {
@@ -4639,15 +4639,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_right_create as *const ())
+                lxb_css_property_right_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_right_destroy as *const ())
+                lxb_css_property_right_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_right_serialize as *const ())
+                lxb_css_property_right_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -4672,15 +4672,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_tab_size_create as *const ())
+                lxb_css_property_tab_size_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_tab_size_destroy as *const ())
+                lxb_css_property_tab_size_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_tab_size_serialize as *const ())
+                lxb_css_property_tab_size_serialize
                    ,
             ),
             initial: &lxb_css_property_tab_size_t {
@@ -4704,15 +4704,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_align_create as *const ())
+                lxb_css_property_text_align_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_align_destroy as *const ())
+                lxb_css_property_text_align_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_align_serialize as *const ())
+                lxb_css_property_text_align_serialize
                    ,
             ),
             initial: &lxb_css_property_text_align_t {
@@ -4730,15 +4730,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_align_all_create as *const ())
+                lxb_css_property_text_align_all_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_align_all_destroy as *const ())
+                lxb_css_property_text_align_all_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_align_all_serialize as *const ())
+                lxb_css_property_text_align_all_serialize
                    ,
             ),
             initial: &lxb_css_property_text_align_all_t {
@@ -4756,15 +4756,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_align_last_create as *const ())
+                lxb_css_property_text_align_last_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_align_last_destroy as *const ())
+                lxb_css_property_text_align_last_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_align_last_serialize as *const ())
+                lxb_css_property_text_align_last_serialize
                    ,
             ),
             initial: &lxb_css_property_text_align_last_t {
@@ -4783,15 +4783,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_combine_upright_create as *const ())
+                lxb_css_property_text_combine_upright_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_combine_upright_destroy as *const ())
+                lxb_css_property_text_combine_upright_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_combine_upright_serialize as *const ())
+                lxb_css_property_text_combine_upright_serialize
                    ,
             ),
             initial: &lxb_css_property_text_combine_upright_t {
@@ -4811,15 +4811,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_create as *const ())
+                lxb_css_property_text_decoration_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_destroy as *const ())
+                lxb_css_property_text_decoration_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_serialize as *const ())
+                lxb_css_property_text_decoration_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_t {
@@ -4864,15 +4864,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_color_create as *const ())
+                lxb_css_property_text_decoration_color_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_color_destroy as *const ())
+                lxb_css_property_text_decoration_color_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_color_serialize as *const ())
+                lxb_css_property_text_decoration_color_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_color_t {
@@ -4903,15 +4903,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_line_create as *const ())
+                lxb_css_property_text_decoration_line_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_line_destroy as *const ())
+                lxb_css_property_text_decoration_line_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_line_serialize as *const ())
+                lxb_css_property_text_decoration_line_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_line_t {
@@ -4935,15 +4935,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_style_create as *const ())
+                lxb_css_property_text_decoration_style_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_style_destroy as *const ())
+                lxb_css_property_text_decoration_style_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_decoration_style_serialize as *const ())
+                lxb_css_property_text_decoration_style_serialize
                    ,
             ),
             initial: &lxb_css_property_text_decoration_style_t {
@@ -4962,15 +4962,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_indent_create as *const ())
+                lxb_css_property_text_indent_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_indent_destroy as *const ())
+                lxb_css_property_text_indent_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_indent_serialize as *const ())
+                lxb_css_property_text_indent_serialize
                    ,
             ),
             initial: &lxb_css_property_text_indent_t {
@@ -5001,15 +5001,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_justify_create as *const ())
+                lxb_css_property_text_justify_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_justify_destroy as *const ())
+                lxb_css_property_text_justify_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_justify_serialize as *const ())
+                lxb_css_property_text_justify_serialize
                    ,
             ),
             initial: &lxb_css_property_text_justify_t {
@@ -5027,15 +5027,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_orientation_create as *const ())
+                lxb_css_property_text_orientation_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_orientation_destroy as *const ())
+                lxb_css_property_text_orientation_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_orientation_serialize as *const ())
+                lxb_css_property_text_orientation_serialize
                    ,
             ),
             initial: &lxb_css_property_text_orientation_t {
@@ -5053,15 +5053,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_overflow_create as *const ())
+                lxb_css_property_text_overflow_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_overflow_destroy as *const ())
+                lxb_css_property_text_overflow_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_overflow_serialize as *const ())
+                lxb_css_property_text_overflow_serialize
                    ,
             ),
             initial: &lxb_css_property_text_overflow_t {
@@ -5079,15 +5079,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_transform_create as *const ())
+                lxb_css_property_text_transform_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_transform_destroy as *const ())
+                lxb_css_property_text_transform_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_text_transform_serialize as *const ())
+                lxb_css_property_text_transform_serialize
                    ,
             ),
             initial: &lxb_css_property_text_transform_t {
@@ -5106,15 +5106,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_top_create as *const ())
+                lxb_css_property_top_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_top_destroy as *const ())
+                lxb_css_property_top_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_top_serialize as *const ())
+                lxb_css_property_top_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -5139,15 +5139,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_unicode_bidi_create as *const ())
+                lxb_css_property_unicode_bidi_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_unicode_bidi_destroy as *const ())
+                lxb_css_property_unicode_bidi_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_unicode_bidi_serialize as *const ())
+                lxb_css_property_unicode_bidi_serialize
                    ,
             ),
             initial: &lxb_css_property_unicode_bidi_t {
@@ -5165,15 +5165,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_vertical_align_create as *const ())
+                lxb_css_property_vertical_align_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_vertical_align_destroy as *const ())
+                lxb_css_property_vertical_align_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_vertical_align_serialize as *const ())
+                lxb_css_property_vertical_align_serialize
                    ,
             ),
             initial: &lxb_css_property_vertical_align_t {
@@ -5204,15 +5204,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_visibility_create as *const ())
+                lxb_css_property_visibility_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_visibility_destroy as *const ())
+                lxb_css_property_visibility_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_visibility_serialize as *const ())
+                lxb_css_property_visibility_serialize
                    ,
             ),
             initial: &lxb_css_property_visibility_t {
@@ -5230,15 +5230,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_white_space_create as *const ())
+                lxb_css_property_white_space_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_white_space_destroy as *const ())
+                lxb_css_property_white_space_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_white_space_serialize as *const ())
+                lxb_css_property_white_space_serialize
                    ,
             ),
             initial: &lxb_css_property_white_space_t {
@@ -5256,15 +5256,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_width_create as *const ())
+                lxb_css_property_width_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_width_destroy as *const ())
+                lxb_css_property_width_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_width_serialize as *const ())
+                lxb_css_property_width_serialize
                    ,
             ),
             initial: &lxb_css_property_baseline_shift_t {
@@ -5289,15 +5289,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_word_break_create as *const ())
+                lxb_css_property_word_break_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_word_break_destroy as *const ())
+                lxb_css_property_word_break_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_word_break_serialize as *const ())
+                lxb_css_property_word_break_serialize
                    ,
             ),
             initial: &lxb_css_property_word_break_t {
@@ -5315,15 +5315,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_word_spacing_create as *const ())
+                lxb_css_property_word_spacing_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_word_spacing_destroy as *const ())
+                lxb_css_property_word_spacing_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_word_spacing_serialize as *const ())
+                lxb_css_property_word_spacing_serialize
                    ,
             ),
             initial: &lxb_css_value_length_type_t {
@@ -5346,15 +5346,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_word_wrap_create as *const ())
+                lxb_css_property_word_wrap_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_word_wrap_destroy as *const ())
+                lxb_css_property_word_wrap_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_word_wrap_serialize as *const ())
+                lxb_css_property_word_wrap_serialize
                    ,
             ),
             initial: &lxb_css_property_word_wrap_t {
@@ -5372,15 +5372,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_wrap_flow_create as *const ())
+                lxb_css_property_wrap_flow_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_wrap_flow_destroy as *const ())
+                lxb_css_property_wrap_flow_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_wrap_flow_serialize as *const ())
+                lxb_css_property_wrap_flow_serialize
                    ,
             ),
             initial: &lxb_css_property_wrap_flow_t {
@@ -5398,15 +5398,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_wrap_through_create as *const ())
+                lxb_css_property_wrap_through_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_wrap_through_destroy as *const ())
+                lxb_css_property_wrap_through_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_wrap_through_serialize as *const ())
+                lxb_css_property_wrap_through_serialize
                    ,
             ),
             initial: &lxb_css_property_wrap_through_t {
@@ -5424,15 +5424,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_writing_mode_create as *const ())
+                lxb_css_property_writing_mode_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_writing_mode_destroy as *const ())
+                lxb_css_property_writing_mode_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_writing_mode_serialize as *const ())
+                lxb_css_property_writing_mode_serialize
                    ,
             ),
             initial: &lxb_css_property_writing_mode_t {
@@ -5450,15 +5450,15 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
                    ,
             ),
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_z_index_create as *const ())
+                lxb_css_property_z_index_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_z_index_destroy as *const ())
+                lxb_css_property_z_index_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_property_z_index_serialize as *const ())
+                lxb_css_property_z_index_serialize
                    ,
             ),
             initial: &lxb_css_property_z_index_t {

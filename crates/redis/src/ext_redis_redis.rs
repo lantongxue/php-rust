@@ -2971,7 +2971,7 @@ pub unsafe fn zm_startup_redis(
     if redis_first_minit {
     le_cluster_slot_cache = zend_register_list_destructors_ex(
         None,
-        Some(php_zend_helpers::transmute_const(cluster_cache_dtor as *const ())),
+        Some(cluster_cache_dtor),
         b"Redis cluster slot cache\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );
@@ -2986,7 +2986,7 @@ pub unsafe fn zm_startup_redis(
     le_redis_pconnect = zend_register_list_destructors_ex(
         None,
         Some(
-            php_zend_helpers::transmute_const(redis_connections_pool_dtor as *const ()),
+            redis_connections_pool_dtor,
         ),
         b"phpredis persistent connections pool\0" as *const u8
             as *const ::core::ffi::c_char,

@@ -4309,7 +4309,7 @@ pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
                ,
         ),
         fetch: Some(
-            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_stmt_fetch_pub as *const ())
+            mysqlnd_mysqlnd_stmt_fetch_pub
                ,
         ),
         bind_parameters: Some(
@@ -4417,7 +4417,7 @@ pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
                ,
         ),
         flush: Some(
-            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_stmt_flush_pub as *const ())
+            mysqlnd_mysqlnd_stmt_flush_pub
                ,
         ),
         free_stmt_result: Some(

@@ -573,15 +573,15 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
             unique: LXB_CSS_AT_RULE__UNDEF as ::core::ffi::c_int as uintptr_t,
             cbs: &raw const lxb_css_at_rule__undef_cb as *const ::core::ffi::c_void,
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule__undef_create as *const ())
+                lxb_css_at_rule__undef_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule__undef_destroy as *const ())
+                lxb_css_at_rule__undef_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule__undef_serialize as *const ())
+                lxb_css_at_rule__undef_serialize
                    ,
             ),
             initial: ::core::ptr::null::<::core::ffi::c_void>()
@@ -594,15 +594,15 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
             unique: LXB_CSS_AT_RULE__CUSTOM as ::core::ffi::c_int as uintptr_t,
             cbs: &raw const lxb_css_at_rule__custom_cb as *const ::core::ffi::c_void,
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule__custom_create as *const ())
+                lxb_css_at_rule__custom_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule__custom_destroy as *const ())
+                lxb_css_at_rule__custom_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule__custom_serialize as *const ())
+                lxb_css_at_rule__custom_serialize
                    ,
             ),
             initial: LXB_CSS_AT_RULE__CUSTOM as ::core::ffi::c_int as uintptr_t
@@ -615,15 +615,15 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
             unique: LXB_CSS_AT_RULE_FONT_FACE as ::core::ffi::c_int as uintptr_t,
             cbs: &raw const lxb_css_at_rule_font_face_cb as *const ::core::ffi::c_void,
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule_font_face_create as *const ())
+                lxb_css_at_rule_font_face_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule_font_face_destroy as *const ())
+                lxb_css_at_rule_font_face_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule_font_face_serialize as *const ())
+                lxb_css_at_rule_font_face_serialize
                    ,
             ),
             initial: NULL,
@@ -635,15 +635,15 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
             unique: LXB_CSS_AT_RULE_MEDIA as ::core::ffi::c_int as uintptr_t,
             cbs: &raw const lxb_css_at_rule_media_cb as *const ::core::ffi::c_void,
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule_media_create as *const ())
+                lxb_css_at_rule_media_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule_media_destroy as *const ())
+                lxb_css_at_rule_media_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule_media_serialize as *const ())
+                lxb_css_at_rule_media_serialize
                    ,
             ),
             initial: NULL,
@@ -655,15 +655,15 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
             unique: LXB_CSS_AT_RULE_NAMESPACE as ::core::ffi::c_int as uintptr_t,
             cbs: &raw const lxb_css_at_rule_namespace_cb as *const ::core::ffi::c_void,
             create: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule_namespace_create as *const ())
+                lxb_css_at_rule_namespace_create
                    ,
             ),
             destroy: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule_namespace_destroy as *const ())
+                lxb_css_at_rule_namespace_destroy
                    ,
             ),
             serialize: Some(
-                php_zend_helpers::transmute_const(lxb_css_at_rule_namespace_serialize as *const ())
+                lxb_css_at_rule_namespace_serialize
                    ,
             ),
             initial: NULL,
