@@ -6942,3 +6942,43 @@ standard offset 2880。php-test
   standard offset 1040 起。可并行分片：锚点按
   crate、dl 登记表；应用验证推送单线。php-test
   不刷新。
+
+- 第 186 轮（2026-12-31）：dom/剩余锚点具体名义簇
+  5 批 + docs。b1 lxb_dom_document_type 10 副本（8 全 +
+  2 opaque）：lexbor-layout NominalLxbDomDocumentType2
+  node 字段 Self 构造 document 型断 node→document→
+  doctype 环，offset1080 双边同 35 过/5 跳。b2
+  _zend_fiber_context 10 + fpm_child_s 7 副本别名化
+  （NominalZendFiberContext/NominalFpmChild 已有型），
+  offset1120 双边同 35 过/5 跳。b3 _xmlXPathContext 6
+  + lxb_unicode_normalizer 4 + _sdlType 5 副本整簇
+  名义：xml-layout NominalXmlXPathContext/ParserContext/
+  Axis（funcLookup/axis func Self 构造）、lexbor-layout
+  NominalLxbUnicodeNormalizer2（decomposition Self
+  构造）、zend-layout NominalSdlType/NominalEncode
+  （model/encode/details Self 构造）；首验 Char Copy
+  bound、lexbor-unicode buffer 副本型不匹配、XPath
+  axis 与 sdl encode 环节点 E0391 多次如实保留后
+  整簇修正，offset1160 双边同 26 过/14 跳。b4 同
+  crate extern 声明改 use 候选 114 处/51 文件逐波
+  恢复净 2 文件，offset1200 双边同 28 过/12 跳。
+  b5 剥 no_mangle/static 均 0，跨 crate 声明改 use
+  候选 34 处/12 文件逐波恢复净 2 文件，offset1240
+  双边同 40 过。各批 Rust 独有失败 0，php -m 79 行
+  差仅 oracle 缺 PECL，zend-type-core 测试 239。
+  度量拆分（git grep 口径）：unsafe 本身
+  27,432→27,437（+5 为 layout 名义簇 fn 型 unsafe
+  字面量，名义化不消 unsafe 定义，不冒充消除），
+  extern "C" 5,062、no_mangle 3,095、static mut
+  2,616、transmute 3,386、transmute_const 2,404、
+  export_name 83 持平，*mut 247,044→246,938
+  （结构体副本删除），forbid 15+64、crate 98。VPS
+  剩 7.7G/target 5.9G（低于 10G 阈值，待无构建时
+  持锁清理）。尚未真正纯 Rust。登记：多副本
+  struct/union 普查仅剩 SIMD loadu/storeu、VaListImpl
+  各 10 与 zend_value 等 3 副本小族；dl 217 登记
+  不变（静态 199/不做 6/评估 12）；下一轮 dl 集成、
+  剩余小锚点、声明转换/剥导出续、unsafe 签名
+  safe 化评估；standard offset 1280 起。可并行
+  分片：锚点按 crate、dl 登记表；应用验证推送
+  单线。php-test 不刷新。
