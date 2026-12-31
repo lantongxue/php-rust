@@ -1566,8 +1566,7 @@ pub unsafe fn php_mysqli_dtor(mut res: *mut zend_resource) {
 pub unsafe fn php_le_pmysqli() -> ::core::ffi::c_int {
     return le_pmysqli;
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_clear_stmt_bind(mut stmt: *mut MY_STMT) {
+pub unsafe fn php_clear_stmt_bind(mut stmt: *mut MY_STMT) {
     if php_zend_type_core::ptr_is_present((*stmt).stmt.is_null()) {
         if (*(*(*stmt).stmt).m)
             .dtor
@@ -1589,8 +1588,7 @@ pub unsafe extern "C" fn php_clear_stmt_bind(mut stmt: *mut MY_STMT) {
     }
     _efree(stmt as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_clear_mysql(mut mysql: *mut MY_MYSQL) {
+pub unsafe fn php_clear_mysql(mut mysql: *mut MY_MYSQL) {
     if php_zend_type_core::ptr_is_present((*mysql).hash_key.is_null()) {
         zend_string_release_ex(
             (*mysql).hash_key as *mut zend_string,
@@ -2692,8 +2690,7 @@ pub unsafe fn zim_mysqli_result_getIterator(
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_mysqli_fetch_into_hash_aux(
+pub unsafe fn php_mysqli_fetch_into_hash_aux(
     mut return_value: *mut zval,
     mut result: *mut MYSQLND_RES,
     mut fetchtype: zend_long,

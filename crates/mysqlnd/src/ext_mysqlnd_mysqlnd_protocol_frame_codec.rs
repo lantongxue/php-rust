@@ -1848,8 +1848,7 @@ pub unsafe extern "C" fn mysqlnd_pfc_init(
         .expect("non-null function pointer")(persistent, stats, error_info);
     return pfc;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_pfc_free(
+pub unsafe fn mysqlnd_pfc_free(
     pfc: *mut MYSQLND_PFC,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,

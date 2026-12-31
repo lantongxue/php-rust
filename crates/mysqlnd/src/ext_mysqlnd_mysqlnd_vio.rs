@@ -2231,8 +2231,7 @@ pub unsafe extern "C" fn mysqlnd_vio_init(
     vio = (*factory).get_vio.expect("non-null function pointer")(persistent, stats, error_info);
     return vio;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_vio_free(
+pub unsafe fn mysqlnd_vio_free(
     vio: *mut MYSQLND_VIO,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,

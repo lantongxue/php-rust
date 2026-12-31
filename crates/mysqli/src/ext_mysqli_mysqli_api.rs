@@ -1591,8 +1591,7 @@ pub unsafe fn zif_mysqli_character_set_name(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_mysqli_close(
+pub unsafe fn php_mysqli_close(
     mut mysql: *mut MY_MYSQL,
     mut close_type: ::core::ffi::c_int,
     mut resource_status: ::core::ffi::c_int,

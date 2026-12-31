@@ -7059,8 +7059,7 @@ pub unsafe extern "C" fn mysqlnd_protocol_payload_decoder_factory_init(
         .expect("non-null function pointer")(conn, persistent);
     return ret;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_protocol_payload_decoder_factory_free(
+pub unsafe fn mysqlnd_protocol_payload_decoder_factory_free(
     factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
 ) {
     DBG_ENTER(

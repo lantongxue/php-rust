@@ -1214,8 +1214,7 @@ pub unsafe fn mysqlnd_stats_init(
     }) as *mut MYSQLND_STATS;
     (**stats).count = statistic_count;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persistent: bool) {
+pub unsafe fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persistent: bool) {
     if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         free(stats as *mut ::core::ffi::c_void);
     } else {

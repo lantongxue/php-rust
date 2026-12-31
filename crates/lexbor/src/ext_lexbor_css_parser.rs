@@ -542,8 +542,7 @@ pub unsafe fn lxb_css_parser_selectors_destroy(
         );
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_parser_clean(mut parser: *mut lxb_css_parser_t) {
+pub unsafe fn lxb_css_parser_clean(mut parser: *mut lxb_css_parser_t) {
     lxb_css_syntax_tokenizer_clean((*parser).tkz);
     lxb_css_log_clean((*parser).log);
     (*parser).rules = (*parser).rules_begin;
