@@ -779,16 +779,7 @@ pub struct lexbor_libxml2_bridge_parse_context {
 }
 pub type dom_html5_serialize_context = php_zend_layout::DomHtml5SerializeContext<zend_result, php_dom_private_data>;
 pub type lxb_encoding_data_t = lxb_encoding_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_data {
-    pub encoding: lxb_encoding_t,
-    pub encode: lxb_encoding_encode_f,
-    pub decode: lxb_encoding_decode_f,
-    pub encode_single: lxb_encoding_encode_single_f,
-    pub decode_single: lxb_encoding_decode_single_f,
-    pub name: *mut lxb_char_t,
-}
+pub type lxb_encoding_data = php_lexbor_layout::NominalLxbEncodingData2<C2RustUnnamed_18, lxb_char_t, lxb_codepoint_t, lxb_status_t>;
 pub type lxb_encoding_decode_single_f = php_zend_layout::LxbEncodingDecodeSingleF<lxb_encoding_decode_t, lxb_char_t, lxb_codepoint_t>;
 pub type lxb_encoding_decode_t = php_lexbor_layout::LxbEncodingDecode<C2RustUnnamed_18, lxb_encoding_data_t, lxb_codepoint_t, lxb_status_t>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V20<lxb_encoding_ctx_utf_8_t, lxb_encoding_ctx_gb18030_t, lxb_encoding_ctx_euc_jp_t, lxb_encoding_ctx_2022_jp_t>;

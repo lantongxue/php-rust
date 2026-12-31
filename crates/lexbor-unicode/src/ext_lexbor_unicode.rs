@@ -182,16 +182,7 @@ pub struct lxb_encoding_encode_t {
     pub state: ::core::ffi::c_uint,
 }
 pub type lxb_encoding_data_t = lxb_encoding_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_data {
-    pub encoding: lxb_encoding_t,
-    pub encode: lxb_encoding_encode_f,
-    pub decode: lxb_encoding_decode_f,
-    pub encode_single: lxb_encoding_encode_single_f,
-    pub decode_single: lxb_encoding_decode_single_f,
-    pub name: *mut lxb_char_t,
-}
+pub type lxb_encoding_data = php_lexbor_layout::NominalLxbEncodingData2<::core::ffi::c_void, lxb_char_t, lxb_codepoint_t, lxb_status_t>;
 pub type lxb_encoding_decode_single_f = php_zend_layout::LxbEncodingDecodeSingleF<lxb_encoding_decode_t, lxb_char_t, lxb_codepoint_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]

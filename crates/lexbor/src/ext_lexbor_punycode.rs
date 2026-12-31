@@ -69,16 +69,7 @@ pub const LXB_PUNYCODE_INITIAL_N: C2RustUnnamed_2 = 128;
 pub const LXB_ENCODING_DECODE_ERROR: C2RustUnnamed_1 = 2097151;
 pub type lxb_encoding_encode_t = php_lexbor_layout::LxbEncodingEncode<lxb_encoding_data_t, lxb_char_t>;
 pub type lxb_encoding_data_t = lxb_encoding_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_encoding_data {
-    pub encoding: lxb_encoding_t,
-    pub encode: lxb_encoding_encode_f,
-    pub decode: lxb_encoding_decode_f,
-    pub encode_single: lxb_encoding_encode_single_f,
-    pub decode_single: lxb_encoding_decode_single_f,
-    pub name: *mut lxb_char_t,
-}
+pub type lxb_encoding_data = php_lexbor_layout::NominalLxbEncodingData2<C2RustUnnamed_0, lxb_char_t, lxb_codepoint_t, lxb_status_t>;
 pub type lxb_encoding_decode_single_f = php_zend_layout::LxbEncodingDecodeSingleF<lxb_encoding_decode_t, lxb_char_t, lxb_codepoint_t>;
 pub type lxb_encoding_decode_t = php_lexbor_layout::LxbEncodingDecode<C2RustUnnamed_0, lxb_encoding_data_t, lxb_codepoint_t, lxb_status_t>;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V13<lxb_encoding_ctx_utf_8_t, lxb_encoding_ctx_gb18030_t, lxb_encoding_ctx_euc_jp_t, lxb_encoding_ctx_2022_jp_t>;

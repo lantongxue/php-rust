@@ -3284,3 +3284,18 @@ impl<P, T, S, Offset> Copy for NominalLxbCssCbx<P, T, S, Offset> {}
 impl<P, T, S, Offset> Clone for NominalLxbCssCbx<P, T, S, Offset> {
     fn clone(&self) -> Self { *self }
 }
+
+/// Nominal lxb_encoding_data concrete cluster (round 185).
+#[repr(C)]
+pub struct NominalLxbEncodingData2<Un, Char, Codepoint, Status> {
+    pub encoding: core::ffi::c_uint,
+    pub encode: Option<unsafe fn(*mut LxbEncodingEncode<Self, Char>, *mut *const Codepoint, *const Codepoint) -> Status>,
+    pub decode: Option<unsafe fn(*mut LxbEncodingDecode<Un, Self, Codepoint, Status>, *mut *const Char, *const Char) -> Status>,
+    pub encode_single: Option<unsafe fn(*mut LxbEncodingEncode<Self, Char>, *mut *mut Char, *const Char, Codepoint) -> i8>,
+    pub decode_single: Option<unsafe fn(*mut LxbEncodingDecode<Un, Self, Codepoint, Status>, *mut *const Char, *const Char) -> Codepoint>,
+    pub name: *mut Char,
+}
+impl<Un, Char, Codepoint, Status> Copy for NominalLxbEncodingData2<Un, Char, Codepoint, Status> {}
+impl<Un, Char, Codepoint, Status> Clone for NominalLxbEncodingData2<Un, Char, Codepoint, Status> {
+    fn clone(&self) -> Self { *self }
+}
