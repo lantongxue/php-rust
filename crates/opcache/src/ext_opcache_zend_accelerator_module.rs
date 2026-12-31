@@ -1,3 +1,5 @@
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend::zend_resolve_path;
 use php_zend_core::zend_closures::zend_ce_closure;
 use php_zend_core::zend_func_info::zend_func_info_rid;
@@ -30,8 +32,8 @@ use php_zend_core::zend_stream::zend_destroy_file_handle;
 use php_zend_core::zend_stream::zend_stream_init_filename_ex;
 
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
-use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_hash_update};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_hash_update};
+
 use php_zend_helpers::sys::{__sigsetjmp, asctime, localtime};
 use php_zend_helpers::sys::{memcmp, strcmp, strlen};
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;

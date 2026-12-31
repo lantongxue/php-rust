@@ -70,13 +70,16 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_alloc::_emalloc;
+use php_zend_core::zend_alloc::_emalloc_32;
 use php_zend_core::zend_alloc::zend_handle_delayed_oom;
 use php_zend_core::zend_extensions::zend_get_op_array_extension_handle;
 use php_zend_core::zend_observer::zend_observer_fcall_begin_prechecked;
 use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
 use php_zend_helpers::decl7::{_Unwind_Backtrace, _Unwind_GetCFA, zend_cpu_supports, zend_fetch_static_property, zend_frameless_observed_call, zend_handle_undef_args};
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_nested_func_helper;
-use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_32};
+
 use php_zend_core::zend_alloc::{_efree_32, _erealloc};
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_undefined_long_key_ex;
 use php_zend_helpers::sys::{__errno_location, mprotect};

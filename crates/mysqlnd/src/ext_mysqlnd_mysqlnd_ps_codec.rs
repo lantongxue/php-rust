@@ -1,3 +1,4 @@
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend::zend_strpprintf;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_operators::convert_to_double;
@@ -8,7 +9,7 @@ use php_zend_core::zend_strtod::zend_strtod;
 
 
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
-use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, zval_ptr_dtor};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref};
 use php_zend_helpers::sys::{pow};
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_field_length;

@@ -1,12 +1,18 @@
+use php_c2rust_main::main_streams::_php_stream_free;
+use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
+use php_c2rust_main::main_streams::_php_stream_read;
+use php_c2rust_main::main_streams::_php_stream_write;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_hash::zend_hash_del_bucket;
 use php_zend_core::zend_hash::zend_hash_index_del;
 use php_zend_core::zend_hash::zend_hash_str_del;
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_write};
+
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
-use php_zend_helpers::core_api::{zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree};
+
+
 use php_zend_helpers::sys::{setsockopt};
 use php_zend_helpers::sys::{free, memcmp, strlen};
 use php_c2rust_main::main_streams::_php_stream_set_option;

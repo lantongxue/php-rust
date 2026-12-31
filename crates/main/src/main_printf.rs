@@ -26,10 +26,11 @@
 //! the real implementations take over. `php_printf` /
 //! `php_printf_unchecked` stay: main_main.rs only declares them extern.
 
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend::zend_write;
 use php_zend_core::zend::zend_vspprintf;
 use ::core::ffi::{c_char, c_void};
-use php_zend_helpers::alloc::{_efree};
+
 use crate::zend_API::VaListImpl;
 
 pub type size_t = usize;

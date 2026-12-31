@@ -889,13 +889,15 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend::zend_throw_error;
 use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree};
+
+
 
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

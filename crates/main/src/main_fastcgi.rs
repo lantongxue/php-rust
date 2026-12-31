@@ -5,10 +5,13 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::zend_hash_destroy;
+use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_hash::_zend_hash_init;
 use crate::main_network::php_network_gethostbyname;
-use php_zend_helpers::core_api::{zend_hash_add, zend_hash_destroy, zend_hash_str_find};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{zend_hash_add};
+
 use php_zend_helpers::sys::{chmod, poll, sigemptyset};
 use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, listen, recv, setsockopt, shutdown, socket, strncpy};
 use php_zend_helpers::sys::{calloc, close, free, getenv, malloc, memcmp, memcpy, memset, read, strchr, strdup, strerror, strlen, strncmp, unlink, write};
@@ -880,8 +883,7 @@ pub unsafe fn fcgi_init() -> ::core::ffi::c_int {
 pub unsafe extern "C" fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_zero(is_initialized) { return fcgi_init() } else { return is_fastcgi };
 }
-#[no_mangle]
-pub unsafe extern "C" fn fcgi_shutdown() {
+pub unsafe fn fcgi_shutdown() {
     if php_zend_type_core::value_is_nonzero(is_initialized) {
         zend_hash_destroy(&raw mut fcgi_mgmt_vars);
     }

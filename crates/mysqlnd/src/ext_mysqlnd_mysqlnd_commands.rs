@@ -1,7 +1,8 @@
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend::zend_spprintf;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 use php_zend_helpers::core_api::{php_error_docref};
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{getpid};
 extern "C" {
     fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;

@@ -871,9 +871,10 @@ pub type st_mysqlnd_reverse_api = php_zend_layout::StMysqlndReverseApi<zval, zen
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{zend_hash_destroy};
+
 use php_zend_helpers::sys::{strlen};
 
 use php_zend_helpers::zend_hash_str_add_ptr;

@@ -1,3 +1,7 @@
+use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
+use php_c2rust_main::main_streams::_php_stream_seek;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
@@ -8,10 +12,10 @@ use php_zend_helpers::decl8::{mb_fast_convert, mb_guess_encoding_for_strings};
 
 use php_zend_helpers::decl4::{sapi_handle_post};
 use php_zend_helpers::core_api3::{php_url_decode};
-use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_seek};
+
 use php_c2rust_main::main_variables::php_default_treat_data;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{php_error_docref};
+
 use php_c2rust_main::main_variables::php_register_variable_safe;
 use php_zend_helpers::sys::{strtok_r};
 use php_zend_helpers::sys::{strchr, strlen};

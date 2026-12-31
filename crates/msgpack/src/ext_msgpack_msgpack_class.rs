@@ -1,3 +1,7 @@
+use php_zend_core::zend_object_handlers::zend_std_cast_object_tostring;
+use php_zend_core::zend_operators::zend_nan_coerced_to_type_warning;
+use php_zend_core::zend_operators::zend_object_is_true;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_string::zend_empty_string;
@@ -11,10 +15,10 @@ use php_zend_core::zend_API::zend_register_internal_class;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
-use php_zend_helpers::core_api3::{zend_nan_coerced_to_type_warning};
-use php_zend_helpers::core_api2::{zend_std_cast_object_tostring};
+
+
 use crate::ext_msgpack_msgpack::php_msgpack_serialize;
-use php_zend_helpers::core_api::{zend_object_is_true, zval_ptr_dtor};
+
 
 use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{memcpy, memset, strlen};

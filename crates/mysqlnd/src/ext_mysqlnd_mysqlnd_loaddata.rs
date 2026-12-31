@@ -1,4 +1,7 @@
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read};
+
+use php_c2rust_main::main_streams::_php_stream_free;
+use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
+use php_c2rust_main::main_streams::_php_stream_read;
 use php_c2rust_main::main_fopen_wrappers::php_check_specific_open_basedir;
 use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{strcpy};

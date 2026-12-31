@@ -1,3 +1,7 @@
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_hash_destroy;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend::zend_standard_class_def;
@@ -45,8 +49,8 @@ use php_zend_core::zend_ptr_stack::zend_ptr_stack_clean;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_destroy;
 
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
-use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_hash_add, zend_hash_destroy, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_hash_add};
+
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;

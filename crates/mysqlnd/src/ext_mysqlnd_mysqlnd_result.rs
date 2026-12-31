@@ -1,7 +1,9 @@
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_hash_index_add;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zend_hash_index_add, zend_hash_index_update, zend_hash_update};
+use php_zend_helpers::core_api::{php_error_docref, zend_hash_index_update, zend_hash_update};
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_destroy;
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_restore_state;
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_save_state;

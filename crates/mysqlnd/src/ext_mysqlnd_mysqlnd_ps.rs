@@ -1,10 +1,13 @@
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_variables::zval_ptr_dtor;
+use php_zend_core::zend_variables::zval_ptr_safe_dtor;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_API::zend_try_assign_typed_ref_zval_ex;
 use php_zend_core::zend_llist::zend_llist_clean;
 
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
-use php_zend_helpers::core_api::{zval_ptr_dtor, zval_ptr_safe_dtor};
-use php_zend_helpers::alloc::{_efree};
+
+
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_destroy;
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_restore_state;
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_save_state;

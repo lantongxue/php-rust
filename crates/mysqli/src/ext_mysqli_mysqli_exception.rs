@@ -1,3 +1,4 @@
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_read_property;
 use php_zend_core::zend_API::zend_update_property_long;
@@ -8,7 +9,7 @@ use php_zend_core::zend_exceptions::zend_throw_exception_object;
 
 use crate::ext_mysqli_mysqli::mysqli_exception_class_entry;
 use php_zend_helpers::core_api::{php_error_docref};
-use php_zend_helpers::alloc::{_efree};
+
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
 }

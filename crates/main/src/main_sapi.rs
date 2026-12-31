@@ -11,13 +11,16 @@
 //! these now carry the real C behaviour. The php/php-cgi bins
 //! do not call them (harness path unchanged).
 
+use php_zend_core::zend_API::add_assoc_stringl_ex;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_llist::zend_llist_destroy;
 use php_zend_helpers::decl4::{sapi_read_post_block};
 use php_zend_helpers::core_api3::{php_register_extensions};
 use php_c2rust_calendar::ext_calendar_calendar::calendar_module_entry;
-use php_zend_helpers::core_api::{add_assoc_stringl_ex, zend_hash_destroy};
-use php_zend_helpers::alloc::{_efree};
+
+
 use php_c2rust_ctype::ext_ctype::ctype_module_entry;
 use php_c2rust_gettext::ext_gettext_gettext::php_gettext_module_entry;
 use php_c2rust_shmop::ext_shmop_shmop::shmop_module_entry;
@@ -121,8 +124,7 @@ unsafe fn sapi_globals_dtor(globals: *mut sapi_globals_struct) {
 // main/SAPI.c:68-103 (sapi_startup / sapi_shutdown; NTS, so
 // reentrancy_startup/shutdown are the php_reentrancy.h no-op
 // macros and there is no TSRM/win32 part).
-#[no_mangle]
-pub unsafe extern "C" fn sapi_startup(sf: *mut sapi_module_struct) {
+pub unsafe fn sapi_startup(sf: *mut sapi_module_struct) {
     (*sf).ini_entries = std::ptr::null_mut();
     sapi_module = *sf;
     sapi_globals_ctor(&raw mut sapi_globals);

@@ -1,3 +1,6 @@
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_alloc::_safe_erealloc;
+use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_index_long;
 use php_zend_core::zend_API::add_property_str_ex;
@@ -19,8 +22,8 @@ use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_llist::zend_llist_clean;
 
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, php_error_docref};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{php_error_docref};
+
 use php_zend_helpers::sys::{strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_debug::mysqlnd_debug;
