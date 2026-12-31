@@ -1409,7 +1409,6 @@ pub unsafe extern "C" fn redis_sock_read_scan_reply(
         _ => return -(1 as ::core::ffi::c_int),
     };
 }
-#[no_mangle]
 pub unsafe fn redis_pubsub_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1453,7 +1452,6 @@ pub unsafe fn redis_pubsub_response(
 unsafe fn ht_free_subs(mut data: *mut zval) {
     _efree((*data).value.ptr);
 }
-#[no_mangle]
 pub unsafe fn redis_subscribe_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1830,7 +1828,6 @@ pub unsafe fn redis_subscribe_response(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_unsubscribe_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2541,7 +2538,6 @@ pub unsafe extern "C" fn redis_pool_spprintf(
     smart_str_0(&raw mut str);
     return str.s;
 }
-#[no_mangle]
 pub unsafe fn redis_bulk_double_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2574,7 +2570,6 @@ pub unsafe fn redis_bulk_double_response(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_type_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2665,7 +2660,6 @@ pub unsafe fn redis_type_response(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_config_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2692,7 +2686,6 @@ pub unsafe fn redis_config_response(
             "non-null function pointer",
         )(execute_data, return_value, redis_sock, z_tab, ctx);
 }
-#[no_mangle]
 pub unsafe fn redis_zrange_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2719,7 +2712,6 @@ pub unsafe fn redis_zrange_response(
             "non-null function pointer",
         )(execute_data, return_value, redis_sock, z_tab, ctx);
 }
-#[no_mangle]
 pub unsafe fn redis_randmember_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2746,7 +2738,6 @@ pub unsafe fn redis_randmember_response(
             "non-null function pointer",
         )(execute_data, return_value, redis_sock, z_tab, ctx);
 }
-#[no_mangle]
 pub unsafe fn redis_info_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3112,7 +3103,6 @@ pub unsafe fn redis_parse_client_list_response(
         }
     }
 }
-#[no_mangle]
 pub unsafe fn redis_zadd_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3139,7 +3129,6 @@ pub unsafe fn redis_zadd_response(
             "non-null function pointer",
         )(execute_data, return_value, redis_sock, z_tab, redis_empty_ctx);
 }
-#[no_mangle]
 pub unsafe fn redis_increx_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3166,7 +3155,6 @@ pub unsafe fn redis_increx_response(
             "non-null function pointer",
         )(execute_data, return_value, redis_sock, z_tab, redis_empty_ctx);
 }
-#[no_mangle]
 pub unsafe fn redis_zrandmember_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3207,7 +3195,6 @@ pub unsafe fn redis_zrandmember_response(
         }
     };
 }
-#[no_mangle]
 pub unsafe fn redis_zdiff_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3239,7 +3226,6 @@ pub unsafe fn redis_zdiff_response(
         unreachable!();
     };
 }
-#[no_mangle]
 pub unsafe fn redis_set_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3271,7 +3257,6 @@ pub unsafe fn redis_set_response(
         unreachable!();
     };
 }
-#[no_mangle]
 pub unsafe fn redis_hrandfield_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3312,7 +3297,6 @@ pub unsafe fn redis_hrandfield_response(
         }
     };
 }
-#[no_mangle]
 pub unsafe fn redis_pop_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3344,7 +3328,6 @@ pub unsafe fn redis_pop_response(
         unreachable!();
     };
 }
-#[no_mangle]
 pub unsafe fn redis_object_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3372,7 +3355,6 @@ pub unsafe fn redis_object_response(
         )
     };
 }
-#[no_mangle]
 pub unsafe fn redis_himport_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3462,7 +3444,6 @@ pub unsafe extern "C" fn redis_read_lpos_response(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_lpos_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4540,7 +4521,6 @@ pub unsafe fn redis_lpos_response(
     }
     return res;
 }
-#[no_mangle]
 pub unsafe fn redis_select_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4598,7 +4578,6 @@ pub unsafe extern "C" fn redis_boolean_response_impl(
         FAILURE as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub unsafe fn redis_boolean_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4615,7 +4594,6 @@ pub unsafe fn redis_boolean_response(
         None,
     );
 }
-#[no_mangle]
 pub unsafe fn redis_long_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5356,7 +5334,6 @@ pub unsafe extern "C" fn redis_read_mpop_response(
     (*zdst).u1.type_info = IS_FALSE as uint32_t;
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_mpop_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5509,7 +5486,6 @@ pub unsafe extern "C" fn redis_read_geosearch_response(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_geosearch_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5594,7 +5570,6 @@ pub unsafe fn redis_client_trackinginfo_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_client_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5813,7 +5788,6 @@ unsafe fn redis_hello_response(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_hello_server_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5835,7 +5809,6 @@ pub unsafe fn redis_hello_server_response(
         hello_ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn redis_hello_version_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5901,7 +5874,6 @@ pub unsafe fn redis_function_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_function_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5985,7 +5957,6 @@ pub unsafe fn redis_command_info_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_command_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6101,7 +6072,6 @@ pub unsafe extern "C" fn redis_read_stream_messages(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_xrange_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6209,7 +6179,6 @@ pub unsafe extern "C" fn redis_read_stream_messages_multi(
         }
     };
 }
-#[no_mangle]
 pub unsafe fn redis_xread_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6448,7 +6417,6 @@ pub unsafe extern "C" fn redis_read_xclaim_reply(
     }
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe fn redis_xclaim_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6711,7 +6679,6 @@ pub unsafe extern "C" fn redis_read_vinfo_response(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_vinfo_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6839,7 +6806,6 @@ pub unsafe extern "C" fn redis_read_vemb_response(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_vemb_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6925,7 +6891,6 @@ pub unsafe extern "C" fn redis_read_vlinks_response(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_vlinks_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7013,7 +6978,6 @@ pub unsafe fn redis_deserialize_vgetattr_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_vgetattr_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7084,7 +7048,6 @@ pub unsafe fn redis_vgetattr_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_xinfo_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7139,7 +7102,6 @@ pub unsafe fn redis_xinfo_reply(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_acl_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7207,7 +7169,6 @@ pub unsafe fn redis_acl_response(
         }
     };
 }
-#[no_mangle]
 pub unsafe fn redis_read_acl_log_reply(
     mut redis_sock: *mut RedisSock,
     mut zret: *mut zval,
@@ -7384,7 +7345,6 @@ pub unsafe fn redis_acl_log_reply(
         ),
     );
 }
-#[no_mangle]
 pub unsafe fn redis_mbulk_reply_zipped_raw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7417,7 +7377,6 @@ pub unsafe fn redis_mbulk_reply_zipped_keys_int(
         SCORE_DECODE_INT,
     );
 }
-#[no_mangle]
 pub unsafe fn redis_mbulk_reply_zipped_keys_dbl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7434,7 +7393,6 @@ pub unsafe fn redis_mbulk_reply_zipped_keys_dbl(
         SCORE_DECODE_DOUBLE,
     );
 }
-#[no_mangle]
 pub unsafe fn redis_mbulk_reply_zipped_vals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7451,7 +7409,6 @@ pub unsafe fn redis_mbulk_reply_zipped_vals(
         SCORE_DECODE_NONE,
     );
 }
-#[no_mangle]
 pub unsafe fn redis_1_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7506,7 +7463,6 @@ unsafe fn redis_bulk_resp_to_zval(
     _efree(resp as *mut ::core::ffi::c_void);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_string_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7542,7 +7498,6 @@ pub unsafe fn redis_string_response(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe fn redis_bulk_withmeta_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7606,7 +7561,6 @@ pub unsafe fn redis_bulk_withmeta_response(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe fn redis_ping_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9469,7 +9423,6 @@ pub unsafe fn redis_sock_set_backoff(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_sock_read_multibulk_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9529,7 +9482,6 @@ pub unsafe fn redis_sock_read_multibulk_reply(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_mbulk_reply_raw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9592,7 +9544,6 @@ pub unsafe fn redis_mbulk_reply_raw(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_mbulk_reply_double(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10009,7 +9960,6 @@ unsafe fn redis_mbulk_reply_zipped_raw_variant(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_mbulk_reply_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12022,7 +11972,6 @@ unsafe fn variant_reply_generic(
         SUCCESS as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub unsafe fn redis_read_raw_variant_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12040,7 +11989,6 @@ pub unsafe fn redis_read_raw_variant_reply(
         ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn redis_read_variant_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12060,7 +12008,6 @@ pub unsafe fn redis_read_variant_reply(
         ctx,
     );
 }
-#[no_mangle]
 pub unsafe fn redis_read_variant_reply_strings(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

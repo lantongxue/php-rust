@@ -6,6 +6,17 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_rule::lxb_css_rule_declaration_list_destroy;
+use crate::ext_lexbor_css_rule::lxb_css_rule_list_destroy;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_at_rule_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_block_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_components_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_consume;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_declarations_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_function_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_list_rules_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_qualified_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_run;
 use crate::ext_lexbor_css_parser::lxb_css_parser_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
 use php_lexbor_helpers::decl::{lexbor_realloc};
@@ -14,67 +25,17 @@ use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_char_to_two_hex_value_
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_css_syntax_state::lxb_css_syntax_res_name_map;
 extern "C" {
-    fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
-    fn lxb_css_syntax_parser_qualified_push(
-        parser: *mut lxb_css_parser_t,
-        qualified: *const lxb_css_syntax_cb_qualified_rule_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-        nested: bool,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_list_rules_push(
-        parser: *mut lxb_css_parser_t,
-        list_rules: *const lxb_css_syntax_cb_list_rules_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_function_push(
-        parser: *mut lxb_css_parser_t,
-        func: *const lxb_css_syntax_cb_function_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_declarations_push(
-        parser: *mut lxb_css_parser_t,
-        declr: *const lxb_css_syntax_cb_declarations_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-        name_validate: bool,
-        nested: bool,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
-    fn lxb_css_syntax_parser_components_push(
-        parser: *mut lxb_css_parser_t,
-        comp: *const lxb_css_syntax_cb_components_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_block_push(
-        parser: *mut lxb_css_parser_t,
-        block: *const lxb_css_syntax_cb_block_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_at_rule_push(
-        parser: *mut lxb_css_parser_t,
-        at_rule: *const lxb_css_syntax_cb_at_rule_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-        nested: bool,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_rule_list_destroy(
-        list: *mut lxb_css_rule_list_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_rule_list_t;
-    fn lxb_css_rule_declaration_list_destroy(
-        list: *mut lxb_css_rule_declaration_list_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_rule_declaration_list_t;
+
+
+
+
+
+
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -363,8 +324,7 @@ static lxb_css_syntax_str_ws: php_zend_helpers::SyncStatic<lexbor_str_t> = php_z
         length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     });
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_parse_list_rules(
+pub unsafe fn lxb_css_syntax_parse_list_rules(
     mut parser: *mut lxb_css_parser_t,
     mut cb: *const lxb_css_syntax_cb_list_rules_t,
     mut data: *const lxb_char_t,

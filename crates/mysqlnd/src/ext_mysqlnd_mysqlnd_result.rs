@@ -1169,7 +1169,6 @@ unsafe fn mysqlnd_mysqlnd_res_read_result_metadata_pub(
     }
     return PASS;
 }
-#[no_mangle]
 pub unsafe fn mysqlnd_query_read_result_set_header(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut s: *mut MYSQLND_STMT,
@@ -2868,7 +2867,6 @@ pub static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffer
         ),
     }
 };
-#[no_mangle]
 pub unsafe fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -> *mut MYSQLND_RES {
     let alloc_size: size_t = (::core::mem::size_of::<MYSQLND_RES>() as size_t).wrapping_add(
         (mysqlnd_plugin_count() as size_t)

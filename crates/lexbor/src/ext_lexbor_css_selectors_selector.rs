@@ -1454,8 +1454,7 @@ pub unsafe fn lxb_css_selector_serialize_chain(
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain(
+pub unsafe fn lxb_css_selector_serialize_list_chain(
     mut list: *mut lxb_css_selector_list_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

@@ -6,6 +6,15 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_list_destroy;
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_complex;
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_compound;
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_compound_list;
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_relative;
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_simple;
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_simple_list;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_components_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_run;
 use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_complex_list;
 use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_relative_list;
 use crate::ext_lexbor_css_state::lxb_css_state_failed;
@@ -16,48 +25,18 @@ use crate::ext_lexbor_css_css::lxb_css_memory_create;
 use crate::ext_lexbor_css_css::lxb_css_memory_init;
 use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
 extern "C" {
-    fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
-    fn lxb_css_syntax_parser_components_push(
-        parser: *mut lxb_css_parser_t,
-        comp: *const lxb_css_syntax_cb_components_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-    ) -> *mut lxb_css_syntax_rule_t;
 
-    fn lxb_css_selectors_state_simple_list(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_simple(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
 
-    fn lxb_css_selectors_state_relative(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_compound_list(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_compound(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
 
-    fn lxb_css_selectors_state_complex(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
+
+
+
+
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -301,15 +280,13 @@ static lxb_css_selectors_complex_list_cb: php_zend_helpers::SyncStatic<lxb_css_s
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t {
+pub unsafe fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_selectors_t>() as size_t,
     ) as *mut lxb_css_selectors_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_init(
+pub unsafe fn lxb_css_selectors_init(
     mut selectors: *mut lxb_css_selectors_t,
 ) -> lxb_status_t {
     if php_zend_type_core::ptr_is_absent(selectors.is_null()) {
@@ -340,8 +317,7 @@ pub unsafe fn lxb_css_selectors_clean(
         (*selectors).failed = false_0 != 0;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_destroy(
+pub unsafe fn lxb_css_selectors_destroy(
     mut selectors: *mut lxb_css_selectors_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_selectors_t {

@@ -718,7 +718,6 @@ pub unsafe fn phpdbg_do_help_cmd(mut type_0: *const ::core::ffi::c_char) {
     }
     pretty_print(help);
 }
-#[no_mangle]
 pub unsafe fn phpdbg_do_help(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {

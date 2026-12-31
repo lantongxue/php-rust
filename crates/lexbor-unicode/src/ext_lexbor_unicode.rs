@@ -1,3 +1,6 @@
+use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_free;
+use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_malloc;
+use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_realloc;
 extern "C" {
     fn lxb_encoding_encode_utf_8_single(
         ctx: *mut lxb_encoding_encode_t,
@@ -10,12 +13,9 @@ extern "C" {
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
     fn lxb_encoding_decode_utf_8_length(data: lxb_char_t) -> uint8_t;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+
+
+
     fn floorf(__x: ::core::ffi::c_float) -> ::core::ffi::c_float;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,

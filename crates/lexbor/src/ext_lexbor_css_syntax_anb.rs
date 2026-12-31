@@ -6,6 +6,14 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_parser::lxb_css_parser_memory_fail;
+use crate::ext_lexbor_css_parser::lxb_css_parser_success;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_consume;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_pipe_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_run;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_token;
+use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_error;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp;
 use crate::ext_lexbor_css_state::lxb_css_state_failed;
 use crate::ext_lexbor_css_parser::lxb_css_parser_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
@@ -15,31 +23,15 @@ use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_data_to_long;
 use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
 use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_copy_cb;
 extern "C" {
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lxb_css_syntax_token_error(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        module_name: *const ::core::ffi::c_char,
-    ) -> *mut lxb_css_log_message_t;
-    fn lxb_css_syntax_parser_token(
-        parser: *mut lxb_css_parser_t,
-    ) -> *const lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
-    fn lxb_css_syntax_parser_pipe_push(
-        parser: *mut lxb_css_parser_t,
-        pipe: *const lxb_css_syntax_cb_pipe_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
 
-    fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
+
+
+
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -291,8 +283,7 @@ fn lxb_css_syntax_anb_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_anb_handler(
+pub unsafe fn lxb_css_syntax_anb_handler(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut anb: *mut lxb_css_syntax_anb_t,

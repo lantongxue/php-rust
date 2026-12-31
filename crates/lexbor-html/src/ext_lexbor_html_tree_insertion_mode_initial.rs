@@ -790,7 +790,6 @@ static mut lxb_html_tree_insertion_mode_initial_doctype_lim_pub_start: [lxb_html
         len: 36 as size_t,
     },
 ];
-#[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_initial(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,

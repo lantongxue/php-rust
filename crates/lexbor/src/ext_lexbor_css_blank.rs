@@ -6,14 +6,15 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_parser::lxb_css_parser_success;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_consume;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_token;
 use crate::ext_lexbor_css_state::lxb_css_state_failed;
 extern "C" {
-    fn lxb_css_syntax_parser_token(
-        parser: *mut lxb_css_parser_t,
-    ) -> *const lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
 
-    fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

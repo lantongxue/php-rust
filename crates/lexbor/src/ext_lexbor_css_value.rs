@@ -5744,8 +5744,7 @@ pub unsafe fn lxb_css_value_by_id(
     }
     return ::core::ptr::null::<lxb_css_data_t>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_value_by_name(
+pub unsafe fn lxb_css_value_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_css_value_type_t {

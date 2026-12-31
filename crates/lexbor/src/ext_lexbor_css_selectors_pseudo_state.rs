@@ -6,57 +6,42 @@
     unused_assignments,
     unused_mut
 )]use php_zend_helpers::sys::{memcpy};
+use crate::ext_lexbor_css_parser::lxb_css_parser_fail;
+use crate::ext_lexbor_css_parser::lxb_css_parser_failed;
+use crate::ext_lexbor_css_parser::lxb_css_parser_memory_fail;
+use crate::ext_lexbor_css_parser::lxb_css_parser_success;
+use crate::ext_lexbor_css_parser::lxb_css_parser_unexpected_data;
+use crate::ext_lexbor_css_syntax_anb::lxb_css_syntax_anb_handler;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_components_push;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_consume;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_token;
+use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_consume;
+use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_error;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_alloc;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp;
 use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_complex_list;
 use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_relative_list;
 use crate::ext_lexbor_css_state::lxb_css_state_failed;
 
 extern "C" {
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_syntax_token_error(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        module_name: *const ::core::ffi::c_char,
-    ) -> *mut lxb_css_log_message_t;
-    fn lxb_css_syntax_token_consume(tkz: *mut lxb_css_syntax_tokenizer_t);
-    fn lxb_css_syntax_parser_token(
-        parser: *mut lxb_css_parser_t,
-    ) -> *const lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
-    fn lxb_css_syntax_parser_components_push(
-        parser: *mut lxb_css_parser_t,
-        comp: *const lxb_css_syntax_cb_components_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_anb_handler(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        anb: *mut lxb_css_syntax_anb_t,
-    ) -> lxb_status_t;
 
 
 
-    fn lxb_css_parser_unexpected_data(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-    ) -> bool;
-    fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_fail(parser: *mut lxb_css_parser_t, status: lxb_status_t) -> bool;
-    fn lexbor_mraw_alloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

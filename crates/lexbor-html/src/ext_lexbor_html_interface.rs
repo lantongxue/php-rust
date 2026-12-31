@@ -6454,7 +6454,6 @@ pub unsafe extern "C" fn lxb_html_interface_create(
     (*node).ns = ns as uintptr_t;
     return node as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe fn lxb_html_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut intrfc: *const ::core::ffi::c_void,
@@ -6527,7 +6526,6 @@ unsafe fn lxb_html_interface_clone_element(
     }
     return new;
 }
-#[no_mangle]
 pub unsafe fn lxb_html_interface_destroy(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {

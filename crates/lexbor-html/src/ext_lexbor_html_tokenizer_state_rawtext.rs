@@ -408,7 +408,6 @@ pub(crate) unsafe fn lxb_html_tokenizer_temp_append(
         .offset(size as isize);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe fn lxb_html_tokenizer_state_rawtext_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,

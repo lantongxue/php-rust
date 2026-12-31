@@ -6,6 +6,15 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_parser::lxb_css_parser_failed;
+use crate::ext_lexbor_css_parser::lxb_css_parser_memory_fail;
+use crate::ext_lexbor_css_parser::lxb_css_parser_success;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_consume;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_token;
+use crate::ext_lexbor_css_syntax_parser::lxb_css_syntax_parser_token_wo_ws;
+use crate::ext_lexbor_css_value::lxb_css_value_by_name;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_alloc;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_lowercase;
 use php_zend_helpers::sys::{memcpy};
@@ -13,29 +22,15 @@ use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_serialize_str;
 use crate::ext_lexbor_css_unit::lxb_css_unit_absolute_relative_by_name;
 use crate::ext_lexbor_css_unit::lxb_css_unit_angle_by_name;
 extern "C" {
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lxb_css_value_by_name(
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_css_value_type_t;
-    fn lxb_css_syntax_parser_token_wo_ws(
-        parser: *mut lxb_css_parser_t,
-    ) -> *const lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_token(
-        parser: *mut lxb_css_parser_t,
-    ) -> *const lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
-    fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
-    fn lexbor_mraw_alloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
+
+
+
+
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2614,7 +2609,6 @@ unsafe fn lxb_css_property_state_color_handler(
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state__undef(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -2622,7 +2616,6 @@ pub unsafe fn lxb_css_property_state__undef(
 ) -> bool {
     return lxb_css_parser_failed(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state__custom(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -2653,7 +2646,6 @@ pub unsafe fn lxb_css_property_state__custom(
     }
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_display(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -2871,7 +2863,6 @@ pub unsafe fn lxb_css_property_state_display(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_order(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -2909,7 +2900,6 @@ pub unsafe fn lxb_css_property_state_order(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_visibility(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -2936,7 +2926,6 @@ pub unsafe fn lxb_css_property_state_visibility(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_width(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -2970,7 +2959,6 @@ pub unsafe fn lxb_css_property_state_width(
     }
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_height(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -2978,7 +2966,6 @@ pub unsafe fn lxb_css_property_state_height(
 ) -> bool {
     return lxb_css_property_state_width(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_box_sizing(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3005,7 +2992,6 @@ pub unsafe fn lxb_css_property_state_box_sizing(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_min_width(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3013,7 +2999,6 @@ pub unsafe fn lxb_css_property_state_min_width(
 ) -> bool {
     return lxb_css_property_state_width(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_min_height(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3021,7 +3006,6 @@ pub unsafe fn lxb_css_property_state_min_height(
 ) -> bool {
     return lxb_css_property_state_width(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_max_width(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3055,7 +3039,6 @@ pub unsafe fn lxb_css_property_state_max_width(
     }
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_max_height(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3191,7 +3174,6 @@ unsafe fn lxb_css_property_state_mp_top(
     }
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_margin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3204,7 +3186,6 @@ pub unsafe fn lxb_css_property_state_margin(
         true_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_margin_top(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3217,7 +3198,6 @@ pub unsafe fn lxb_css_property_state_margin_top(
         true_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_margin_right(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3230,7 +3210,6 @@ pub unsafe fn lxb_css_property_state_margin_right(
         true_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_margin_bottom(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3243,7 +3222,6 @@ pub unsafe fn lxb_css_property_state_margin_bottom(
         true_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_margin_left(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3256,7 +3234,6 @@ pub unsafe fn lxb_css_property_state_margin_left(
         true_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_padding(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3269,7 +3246,6 @@ pub unsafe fn lxb_css_property_state_padding(
         false_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_padding_top(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3282,7 +3258,6 @@ pub unsafe fn lxb_css_property_state_padding_top(
         false_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_padding_right(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3295,7 +3270,6 @@ pub unsafe fn lxb_css_property_state_padding_right(
         false_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_padding_bottom(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3308,7 +3282,6 @@ pub unsafe fn lxb_css_property_state_padding_bottom(
         false_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_padding_left(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3455,7 +3428,6 @@ unsafe fn lxb_css_property_state_line_width_style_color(
         }
     };
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_border(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3525,7 +3497,6 @@ pub unsafe fn lxb_css_property_state_border(
     }
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_border_top(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3533,7 +3504,6 @@ pub unsafe fn lxb_css_property_state_border_top(
 ) -> bool {
     return lxb_css_property_state_border(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_border_right(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3541,7 +3511,6 @@ pub unsafe fn lxb_css_property_state_border_right(
 ) -> bool {
     return lxb_css_property_state_border(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_border_bottom(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3549,7 +3518,6 @@ pub unsafe fn lxb_css_property_state_border_bottom(
 ) -> bool {
     return lxb_css_property_state_border(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_border_left(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3557,7 +3525,6 @@ pub unsafe fn lxb_css_property_state_border_left(
 ) -> bool {
     return lxb_css_property_state_border(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_border_top_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3565,7 +3532,6 @@ pub unsafe fn lxb_css_property_state_border_top_color(
 ) -> bool {
     return lxb_css_property_state_color(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_border_right_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3573,7 +3539,6 @@ pub unsafe fn lxb_css_property_state_border_right_color(
 ) -> bool {
     return lxb_css_property_state_color(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_border_bottom_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3581,7 +3546,6 @@ pub unsafe fn lxb_css_property_state_border_bottom_color(
 ) -> bool {
     return lxb_css_property_state_color(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_border_left_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3589,7 +3553,6 @@ pub unsafe fn lxb_css_property_state_border_left_color(
 ) -> bool {
     return lxb_css_property_state_color(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_background_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3597,7 +3560,6 @@ pub unsafe fn lxb_css_property_state_background_color(
 ) -> bool {
     return lxb_css_property_state_color(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3635,7 +3597,6 @@ pub unsafe fn lxb_css_property_state_color(
     }
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_opacity(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3672,7 +3633,6 @@ pub unsafe fn lxb_css_property_state_opacity(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_position(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3699,7 +3659,6 @@ pub unsafe fn lxb_css_property_state_position(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_top(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3712,7 +3671,6 @@ pub unsafe fn lxb_css_property_state_top(
         true_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_right(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3720,7 +3678,6 @@ pub unsafe fn lxb_css_property_state_right(
 ) -> bool {
     return lxb_css_property_state_top(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_bottom(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3728,7 +3685,6 @@ pub unsafe fn lxb_css_property_state_bottom(
 ) -> bool {
     return lxb_css_property_state_top(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_left(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3736,7 +3692,6 @@ pub unsafe fn lxb_css_property_state_left(
 ) -> bool {
     return lxb_css_property_state_top(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_inset_block_start(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3744,7 +3699,6 @@ pub unsafe fn lxb_css_property_state_inset_block_start(
 ) -> bool {
     return lxb_css_property_state_top(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_inset_inline_start(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3752,7 +3706,6 @@ pub unsafe fn lxb_css_property_state_inset_inline_start(
 ) -> bool {
     return lxb_css_property_state_top(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_inset_block_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3760,7 +3713,6 @@ pub unsafe fn lxb_css_property_state_inset_block_end(
 ) -> bool {
     return lxb_css_property_state_top(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_inset_inline_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3768,7 +3720,6 @@ pub unsafe fn lxb_css_property_state_inset_inline_end(
 ) -> bool {
     return lxb_css_property_state_top(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_transform(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3857,7 +3808,6 @@ pub unsafe fn lxb_css_property_state_text_transform(
     }
     return lxb_css_parser_failed(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_align(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3884,7 +3834,6 @@ pub unsafe fn lxb_css_property_state_text_align(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_align_all(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3911,7 +3860,6 @@ pub unsafe fn lxb_css_property_state_text_align_all(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_align_last(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3938,7 +3886,6 @@ pub unsafe fn lxb_css_property_state_text_align_last(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_justify(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3965,7 +3912,6 @@ pub unsafe fn lxb_css_property_state_text_justify(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_indent(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4087,7 +4033,6 @@ pub unsafe fn lxb_css_property_state_text_indent(
     }
     return lxb_css_parser_failed(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_white_space(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4114,7 +4059,6 @@ pub unsafe fn lxb_css_property_state_white_space(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_tab_size(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4150,7 +4094,6 @@ pub unsafe fn lxb_css_property_state_tab_size(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_word_break(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4177,7 +4120,6 @@ pub unsafe fn lxb_css_property_state_word_break(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_line_break(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4204,7 +4146,6 @@ pub unsafe fn lxb_css_property_state_line_break(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_hyphens(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4231,7 +4172,6 @@ pub unsafe fn lxb_css_property_state_hyphens(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_overflow_wrap(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4258,7 +4198,6 @@ pub unsafe fn lxb_css_property_state_overflow_wrap(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_word_wrap(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4266,7 +4205,6 @@ pub unsafe fn lxb_css_property_state_word_wrap(
 ) -> bool {
     return lxb_css_property_state_overflow_wrap(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_word_spacing(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4304,7 +4242,6 @@ pub unsafe fn lxb_css_property_state_word_spacing(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_letter_spacing(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4312,7 +4249,6 @@ pub unsafe fn lxb_css_property_state_letter_spacing(
 ) -> bool {
     return lxb_css_property_state_word_spacing(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_hanging_punctuation(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4401,7 +4337,6 @@ pub unsafe fn lxb_css_property_state_hanging_punctuation(
     }
     return lxb_css_parser_failed(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_font_family(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4507,7 +4442,6 @@ pub unsafe fn lxb_css_property_state_font_family(
     }
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_font_weight(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4547,7 +4481,6 @@ pub unsafe fn lxb_css_property_state_font_weight(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_font_stretch(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4585,7 +4518,6 @@ pub unsafe fn lxb_css_property_state_font_stretch(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_font_style(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4646,7 +4578,6 @@ pub unsafe fn lxb_css_property_state_font_style(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_font_size(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4684,7 +4615,6 @@ pub unsafe fn lxb_css_property_state_font_size(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_float_reference(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4711,7 +4641,6 @@ pub unsafe fn lxb_css_property_state_float_reference(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_float(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4846,7 +4775,6 @@ pub unsafe fn lxb_css_property_state_float(
         return lxb_css_parser_success(parser);
     };
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_clear(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4873,7 +4801,6 @@ pub unsafe fn lxb_css_property_state_clear(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_float_defer(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4908,7 +4835,6 @@ pub unsafe fn lxb_css_property_state_float_defer(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_float_offset(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4945,7 +4871,6 @@ pub unsafe fn lxb_css_property_state_float_offset(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_wrap_flow(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4972,7 +4897,6 @@ pub unsafe fn lxb_css_property_state_wrap_flow(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_wrap_through(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4999,7 +4923,6 @@ pub unsafe fn lxb_css_property_state_wrap_through(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_flex_direction(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5026,7 +4949,6 @@ pub unsafe fn lxb_css_property_state_flex_direction(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_flex_wrap(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5053,7 +4975,6 @@ pub unsafe fn lxb_css_property_state_flex_wrap(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_flex_flow(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5184,7 +5105,6 @@ unsafe fn lxb_css_property_state_flex_grow_basis(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_flex(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5266,7 +5186,6 @@ pub unsafe fn lxb_css_property_state_flex(
         return lxb_css_parser_success(parser);
     };
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_flex_grow(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5304,7 +5223,6 @@ pub unsafe fn lxb_css_property_state_flex_grow(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_flex_shrink(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5343,7 +5261,6 @@ pub unsafe fn lxb_css_property_state_flex_shrink(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_flex_basis(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5380,7 +5297,6 @@ pub unsafe fn lxb_css_property_state_flex_basis(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_justify_content(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5407,7 +5323,6 @@ pub unsafe fn lxb_css_property_state_justify_content(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_align_items(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5434,7 +5349,6 @@ pub unsafe fn lxb_css_property_state_align_items(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_align_self(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5461,7 +5375,6 @@ pub unsafe fn lxb_css_property_state_align_self(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_align_content(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5488,7 +5401,6 @@ pub unsafe fn lxb_css_property_state_align_content(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_dominant_baseline(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5573,7 +5485,6 @@ pub unsafe fn lxb_css_property_state_baseline_shift_h(
         _ => return false_0 != 0,
     };
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_vertical_align(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5692,7 +5603,6 @@ pub unsafe fn lxb_css_property_state_vertical_align(
         maps = ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as uint8_t;
     };
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_baseline_source(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5720,7 +5630,6 @@ pub unsafe fn lxb_css_property_state_baseline_source(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_alignment_baseline(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5748,7 +5657,6 @@ pub unsafe fn lxb_css_property_state_alignment_baseline(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_baseline_shift(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5784,7 +5692,6 @@ pub unsafe fn lxb_css_property_state_baseline_shift(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_line_height(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5820,7 +5727,6 @@ pub unsafe fn lxb_css_property_state_line_height(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_z_index(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5858,7 +5764,6 @@ pub unsafe fn lxb_css_property_state_z_index(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_direction(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5885,7 +5790,6 @@ pub unsafe fn lxb_css_property_state_direction(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_unicode_bidi(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5912,7 +5816,6 @@ pub unsafe fn lxb_css_property_state_unicode_bidi(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_writing_mode(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5939,7 +5842,6 @@ pub unsafe fn lxb_css_property_state_writing_mode(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_orientation(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -5966,7 +5868,6 @@ pub unsafe fn lxb_css_property_state_text_orientation(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_combine_upright(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6014,7 +5915,6 @@ pub unsafe fn lxb_css_property_state_text_combine_upright(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_overflow_x(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6041,7 +5941,6 @@ pub unsafe fn lxb_css_property_state_overflow_x(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_overflow_y(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6049,7 +5948,6 @@ pub unsafe fn lxb_css_property_state_overflow_y(
 ) -> bool {
     return lxb_css_property_state_overflow_x(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_overflow_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6057,7 +5955,6 @@ pub unsafe fn lxb_css_property_state_overflow_block(
 ) -> bool {
     return lxb_css_property_state_overflow_x(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_overflow_inline(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6065,7 +5962,6 @@ pub unsafe fn lxb_css_property_state_overflow_inline(
 ) -> bool {
     return lxb_css_property_state_overflow_x(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_overflow(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6193,7 +6089,6 @@ pub unsafe fn lxb_css_property_state_text_decoration_line_h(
         }
     };
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_decoration_line(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6256,7 +6151,6 @@ pub unsafe fn lxb_css_property_state_text_decoration_style_h(
         _ => return false_0 != 0,
     };
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_decoration_style(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6284,7 +6178,6 @@ pub unsafe fn lxb_css_property_state_text_decoration_style(
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_parser_success(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_decoration_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6292,7 +6185,6 @@ pub unsafe fn lxb_css_property_state_text_decoration_color(
 ) -> bool {
     return lxb_css_property_state_color(parser, token, ctx);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_property_state_text_decoration(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

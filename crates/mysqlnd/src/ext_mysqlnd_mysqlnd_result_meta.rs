@@ -1253,7 +1253,6 @@ static mut mysqlnd_mysqlnd_res_meta_methods: st_mysqlnd_res_meta_methods = {
         ),
     }
 };
-#[no_mangle]
 pub unsafe fn mysqlnd_result_meta_init(
     mut result: *mut MYSQLND_RES,
     mut field_count: ::core::ffi::c_uint,

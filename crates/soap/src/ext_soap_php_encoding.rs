@@ -2831,8 +2831,7 @@ pub unsafe extern "C" fn master_to_zval(
     }
     return master_to_zval_int(ret, encode, data);
 }
-#[no_mangle]
-pub unsafe extern "C" fn to_xml_user(
+pub unsafe fn to_xml_user(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
@@ -2898,8 +2897,7 @@ pub unsafe extern "C" fn to_xml_user(
     }
     return ret;
 }
-#[no_mangle]
-pub unsafe extern "C" fn to_zval_user(
+pub unsafe fn to_zval_user(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut node: xmlNodePtr,
@@ -9531,8 +9529,7 @@ unsafe fn to_xml_any(
     (*parent).last = ret as *mut _xmlNode;
     return ret;
 }
-#[no_mangle]
-pub unsafe extern "C" fn sdl_guess_convert_zval(
+pub unsafe fn sdl_guess_convert_zval(
     mut ret: *mut zval,
     mut enc: encodeTypePtr,
     mut data: xmlNodePtr,
@@ -9572,8 +9569,7 @@ pub unsafe extern "C" fn sdl_guess_convert_zval(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn sdl_guess_convert_xml(
+pub unsafe fn sdl_guess_convert_xml(
     mut enc: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,

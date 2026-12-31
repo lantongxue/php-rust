@@ -6,35 +6,26 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_rule::lxb_css_rule_destroy;
+use crate::ext_lexbor_css_selectors_selectors::lxb_css_selectors_clean;
+use crate::ext_lexbor_css_selectors_selectors::lxb_css_selectors_destroy;
+use crate::ext_lexbor_css_selectors_selectors::lxb_css_selectors_init;
+use crate::ext_lexbor_css_state::lxb_css_state_cb_list_rules;
+use crate::ext_lexbor_css_syntax_syntax::lxb_css_syntax_parse_list_rules;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
 use crate::ext_lexbor_css_css::lxb_css_memory_create;
 use crate::ext_lexbor_css_css::lxb_css_memory_init;
 use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
 extern "C" {
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_syntax_parse_list_rules(
-        parser: *mut lxb_css_parser_t,
-        cb: *const lxb_css_syntax_cb_list_rules_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_css_rule_list_t;
-    fn lxb_css_state_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t;
-    fn lxb_css_selectors_init(selectors: *mut lxb_css_selectors_t) -> lxb_status_t;
-    fn lxb_css_selectors_destroy(
-        selectors: *mut lxb_css_selectors_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_selectors_t;
-    fn lxb_css_selectors_clean(selectors: *mut lxb_css_selectors_t);
-    fn lxb_css_rule_destroy(
-        node: *mut lxb_css_rule_t,
-        self_destroy: bool,
-    ) -> *mut ::core::ffi::c_void;
+
+
+
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

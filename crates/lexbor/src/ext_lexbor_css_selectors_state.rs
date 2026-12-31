@@ -624,7 +624,6 @@ unsafe fn lxb_css_selectors_state_complex_list_end(
         ),
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_selectors_state_relative_list(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -665,7 +664,6 @@ unsafe fn lxb_css_selectors_state_relative_list_end(
         ),
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_selectors_state_relative(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -934,7 +932,6 @@ unsafe fn lxb_css_selectors_state_relative_handler(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe fn lxb_css_selectors_state_complex(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -1111,7 +1108,6 @@ unsafe fn lxb_css_selectors_state_complex_end(
         ));
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe fn lxb_css_selectors_state_compound_list(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -1152,7 +1148,6 @@ unsafe fn lxb_css_selectors_state_compound_list_end(
         ),
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_selectors_state_compound(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -1544,7 +1539,6 @@ unsafe fn lxb_css_selectors_state_compound_pseudo(
     }
     return lxb_css_parser_unexpected(parser);
 }
-#[no_mangle]
 pub unsafe fn lxb_css_selectors_state_simple_list(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -1585,7 +1579,6 @@ unsafe fn lxb_css_selectors_state_simple_list_end(
         ),
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_css_selectors_state_simple(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

@@ -393,7 +393,6 @@ pub unsafe fn create_sentinel_object(
     (*obj).std.handlers = &raw mut redis_sentinel_object_handlers;
     return &raw mut (*obj).std;
 }
-#[no_mangle]
 pub unsafe fn sentinel_mbulk_reply_zipped_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

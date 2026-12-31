@@ -1391,7 +1391,6 @@ pub unsafe fn zend_ini_color_displayer_cb(
         );
     };
 }
-#[no_mangle]
 pub unsafe fn display_link_numbers(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,

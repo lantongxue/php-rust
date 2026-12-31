@@ -6,6 +6,10 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_selectors_selectors::lxb_css_selectors_create;
+use crate::ext_lexbor_css_selectors_selectors::lxb_css_selectors_destroy;
+use crate::ext_lexbor_css_selectors_selectors::lxb_css_selectors_init;
+use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_error;
 use crate::ext_lexbor_css_state::lxb_css_state_success;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_calloc, lexbor_realloc};
 use php_zend_helpers::sys::{memset};
@@ -18,18 +22,11 @@ use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_init;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_clean;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_destroy;
 extern "C" {
-    fn lxb_css_syntax_token_error(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        module_name: *const ::core::ffi::c_char,
-    ) -> *mut lxb_css_log_message_t;
 
-    fn lxb_css_selectors_init(selectors: *mut lxb_css_selectors_t) -> lxb_status_t;
-    fn lxb_css_selectors_destroy(
-        selectors: *mut lxb_css_selectors_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_selectors_t;
-    fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t;
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -695,8 +692,7 @@ pub unsafe extern "C" fn lxb_css_parser_unexpected_status(
     (*(*parser).rules).failed = true_0 != 0;
     return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_parser_unexpected_data(
+pub unsafe fn lxb_css_parser_unexpected_data(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> bool {

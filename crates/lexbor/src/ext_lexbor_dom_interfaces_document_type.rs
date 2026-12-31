@@ -6,47 +6,28 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_data_by_id;
+use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_local_name_append;
+use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_qualified_name_append;
+use crate::ext_lexbor_dom_interfaces_node::lxb_dom_node_interface_copy;
+use crate::ext_lexbor_dom_interfaces_node::lxb_dom_node_interface_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_alloc;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_destroy;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_copy;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 extern "C" {
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_attr_qualified_name_append(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_dom_attr_data_t;
-    fn lxb_dom_attr_local_name_append(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_dom_attr_data_t;
-    fn lxb_dom_attr_data_by_id(
-        hash: *mut lexbor_hash_t,
-        attr_id: lxb_dom_attr_id_t,
-    ) -> *const lxb_dom_attr_data_t;
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_node_interface_copy(
-        dst: *mut lxb_dom_node_t,
-        src: *const lxb_dom_node_t,
-        is_attr: bool,
-    ) -> lxb_status_t;
-    fn lexbor_mraw_alloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
+
+
+
+
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

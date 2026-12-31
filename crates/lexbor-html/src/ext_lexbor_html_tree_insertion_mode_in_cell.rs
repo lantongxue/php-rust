@@ -569,7 +569,6 @@ unsafe fn lxb_html_tree_insertion_mode_in_cell_anything_else_closed(
 ) -> bool {
     return lxb_html_tree_insertion_mode_in_cell_anything_else(tree, token);
 }
-#[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_in_cell(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,

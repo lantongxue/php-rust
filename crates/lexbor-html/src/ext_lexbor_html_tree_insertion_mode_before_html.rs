@@ -491,7 +491,6 @@ unsafe fn lxb_html_tree_open_elements_push(
 ) -> lxb_status_t {
     return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_before_html(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,

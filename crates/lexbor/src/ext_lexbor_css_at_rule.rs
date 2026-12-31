@@ -706,8 +706,7 @@ pub unsafe fn lxb_css_at_rule_destroy(
         .destroy
         .expect("non-null function pointer")(memory, value, self_destroy);
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_convert_to_undef(
+pub unsafe fn lxb_css_at_rule_convert_to_undef(
     mut parser: *mut lxb_css_parser_t,
     mut at: *mut lxb_css_rule_at_t,
 ) -> lxb_status_t {

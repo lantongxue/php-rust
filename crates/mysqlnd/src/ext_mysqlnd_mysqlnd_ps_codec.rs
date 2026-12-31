@@ -3422,7 +3422,6 @@ unsafe fn mysqlnd_stmt_execute_store_params(
     );
     return ret;
 }
-#[no_mangle]
 pub unsafe fn mysqlnd_stmt_execute_generate_request(
     s: *mut MYSQLND_STMT,
     mut request: *mut *mut zend_uchar,

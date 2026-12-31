@@ -448,7 +448,6 @@ unsafe fn lxb_html_tree_insert_html_element(
         false_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_before_head(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,

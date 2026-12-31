@@ -6,28 +6,22 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_property::lxb_css_property_by_id;
+use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_list_destroy;
+use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_serialize_list_chain;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_destroy;
 use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_by_id;
 use crate::ext_lexbor_css_at_rule::lxb_css_at_rule__undef_destroy;
 use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_media_destroy;
 use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_namespace_destroy;
 use crate::ext_lexbor_css_property::lxb_css_property_destroy;
 extern "C" {
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_selector_serialize_list_chain(
-        list: *mut lxb_css_selector_list_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
-    fn lxb_css_property_by_id(id: uintptr_t) -> *const lxb_css_entry_data_t;
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -590,8 +584,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_rule_destroy(
+pub unsafe fn lxb_css_rule_destroy(
     mut rule: *mut lxb_css_rule_t,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
@@ -678,8 +671,7 @@ pub unsafe fn lxb_css_rule_serialize(
     return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_rule_list_destroy(
+pub unsafe fn lxb_css_rule_list_destroy(
     mut list: *mut lxb_css_rule_list_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_list_t {
@@ -1107,8 +1099,7 @@ pub unsafe fn lxb_css_rule_bad_style_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_rule_declaration_list_destroy(
+pub unsafe fn lxb_css_rule_declaration_list_destroy(
     mut list: *mut lxb_css_rule_declaration_list_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_declaration_list_t {
