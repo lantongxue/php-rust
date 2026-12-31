@@ -2,6 +2,8 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use crate::zend_string::zend_empty_string;
+use crate::zend_compile::executor_globals;
 use crate::zend_compile::compiler_globals;
 use crate::zend_ast::zend_ast_destroy;
 use crate::zend::zend_begin_record_errors;
@@ -125,9 +127,7 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut executor_globals: zend_executor_globals;
 }
 pub type YYCONDTYPE = ::core::ffi::c_uint;
 pub const yycST_NOWDOC: YYCONDTYPE = 10;

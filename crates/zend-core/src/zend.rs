@@ -1,3 +1,8 @@
+use crate::zend_API::module_registry;
+use crate::zend_exceptions::zend_ce_error;
+use crate::zend_string::zend_empty_string;
+use crate::zend_string::zend_known_strings;
+use crate::zend_compile::executor_globals;
 use crate::zend_compile::compiler_globals;
 use crate::zend_alloc::zend_handle_delayed_oom;
 use crate::zend_compile::shutdown_compiler;
@@ -187,14 +192,12 @@ extern "C" {
     ) -> zend_result;
     static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
     static mut zend_flf_functions: *mut *mut zend_function;
-    static mut module_registry: HashTable;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
     static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
     fn gc_enable(enable: bool) -> bool;
     fn gc_enabled() -> bool;
     static zend_empty_array: HashTable;
-    static mut executor_globals: zend_executor_globals;
     static mut language_scanner_globals: zend_php_scanner_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:
@@ -202,14 +205,11 @@ extern "C" {
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_is_executing() -> bool;
-    static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_ce_type_error: *mut zend_class_entry;
     static mut zend_ce_value_error: *mut zend_class_entry;
     static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

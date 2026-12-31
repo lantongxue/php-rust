@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_string::zend_known_strings;
+use crate::zend_compile::executor_globals;
 use crate::zend::_zend_bailout;
 use crate::zend::zend_error_zstr_at;
 use crate::zend_compile::zend_get_compiled_filename;
@@ -79,8 +81,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn mremap(
         __addr: *mut ::core::ffi::c_void,
