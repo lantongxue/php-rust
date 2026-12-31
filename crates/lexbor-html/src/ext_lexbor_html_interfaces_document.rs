@@ -8,7 +8,6 @@
 )]
 use crate::ext_lexbor_html_interfaces_title_element::lxb_html_title_element_text;
 use php_lexbor_helpers::decl::{lexbor_calloc};
-use crate::ext_lexbor_html_interfaces_title_element::lxb_html_title_element_strict_text;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;

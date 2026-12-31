@@ -21,7 +21,6 @@ use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_create;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
 use crate::ext_lexbor_dom_interface::lxb_dom_interface_destroy;
-use crate::ext_lexbor_dom_interfaces_cdata_section::lxb_dom_cdata_section_interface_create;
 use crate::ext_lexbor_dom_interfaces_element::lxb_dom_element_create;
 use crate::ext_lexbor_dom_interfaces_element::lxb_dom_element_destroy;
 use crate::ext_lexbor_dom_interfaces_processing_instruction::lxb_dom_processing_instruction_interface_create;
@@ -387,13 +386,7 @@ unsafe fn lxb_dom_document_destroy_struct(
 }
 use php_lexbor_helpers::lxb_dom_document_create_text;
 
-#[inline]
-pub(crate) unsafe fn lxb_dom_document_destroy_text(
-    mut document: *mut lxb_dom_document_t,
-    mut text: *mut lxb_char_t,
-) -> *mut ::core::ffi::c_void {
-    return lexbor_mraw_free((*document).text, text as *mut ::core::ffi::c_void);
-}
+
 #[inline]
 fn lxb_dom_document_element(document: &lxb_dom_document_t) -> *mut lxb_dom_element_t {
     return document.element;

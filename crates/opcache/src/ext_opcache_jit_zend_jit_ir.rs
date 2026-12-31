@@ -4920,9 +4920,7 @@ pub unsafe fn zend_jit_set_sp_adj_vm() {
 // zend_cpu_supports_cldemote (PHP_HAVE_BUILTIN_CPU_
 // SUPPORTS + GCC >= 11 in this build: __builtin_cpu_
 // supports("cldemote"), CPUID.7:ECX bit 25).
-pub unsafe fn zend_cpu_supports_sse2() -> c_int {
-    zend_cpu_supports(2214592512u32 as c_int)
-}
+
 pub unsafe fn zend_cpu_supports_avx() -> c_int {
     zend_cpu_supports(268435456)
 }
@@ -68442,11 +68440,7 @@ pub unsafe fn zend_jit_globals_ctor(
 // ZTS only -- not compiled in this non-ZTS build;
 // translated as dead code per this round's scope,
 // the integrator may drop it).
-pub unsafe fn zend_jit_globals_dtor(
-    jit_globals_param: *mut zend_jit_globals,
-) {
-    zend_jit_trace_free_caches(jit_globals_param);
-}
+
 
 // zend_jit.c:3714-3746 (static upstream). Decodes
 // the 4-digit number into locals first and writes

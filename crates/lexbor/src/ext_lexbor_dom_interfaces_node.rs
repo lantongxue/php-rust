@@ -668,16 +668,7 @@ unsafe fn lxb_dom_document_type_name(
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
-#[inline]
-unsafe fn lxb_dom_processing_instruction_target(
-    mut pi: *mut lxb_dom_processing_instruction_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    if php_zend_type_core::ptr_is_present(len.is_null()) {
-        *len = (*pi).target.length;
-    }
-    return (*pi).target.data;
-}
+
 pub unsafe fn lxb_dom_node_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_node_t {

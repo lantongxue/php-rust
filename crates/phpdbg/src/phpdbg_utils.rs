@@ -664,76 +664,10 @@ static mut elements: [phpdbg_element_t; 4] = [_phpdbg_element_t {
     name_length: 0,
     id: 0,
 }; 4];
-pub unsafe fn phpdbg_is_numeric(
-    mut str: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(str.is_null()) {
-        return 0 as ::core::ffi::c_int;
-    }
-    let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
-    if crate::phpdbg_core::is_numeric(
-        bytes,
-        |b| *(*__ctype_b_loc()).offset(b as isize) as ::core::ffi::c_int
-            & _ISspace as ::core::ffi::c_int != 0,
-        |b| *(*__ctype_b_loc()).offset(b as isize) as ::core::ffi::c_int
-            & _ISdigit as ::core::ffi::c_int != 0,
-    ) {
-        _ISdigit as ::core::ffi::c_int
-    } else {
-        0 as ::core::ffi::c_int
-    }
-}
-pub unsafe fn phpdbg_is_empty(
-    mut str: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(str.is_null()) {
-        return 1 as ::core::ffi::c_int;
-    }
-    let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
-    crate::phpdbg_core::is_empty(bytes, |b| {
-        *(*__ctype_b_loc()).offset(b as isize) as ::core::ffi::c_int
-            & _ISspace as ::core::ffi::c_int != 0
-    }) as ::core::ffi::c_int
-}
-pub unsafe fn phpdbg_is_addr(
-    mut str: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
-    crate::phpdbg_core::is_addr(bytes) as ::core::ffi::c_int
-}
-pub unsafe fn phpdbg_is_class_method(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut class: *mut *mut ::core::ffi::c_char,
-    mut method: *mut *mut ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
-    let Some(sep_idx) = crate::phpdbg_core::class_method_sep(bytes, len) else {
-        return 0 as ::core::ffi::c_int;
-    };
-    let sep: *const ::core::ffi::c_char = str.offset(sep_idx as isize);
-    if php_zend_type_core::ptr_is_present(class.is_null()) {
-        if *str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '\\' as i32
-        {
-            str = str.offset(1);
-            len = len.wrapping_sub(1);
-        }
-        *class = _estrndup(str, sep.offset_from(str) as ::core::ffi::c_long as size_t);
-        *(*class).offset(sep.offset_from(str) as ::core::ffi::c_long as isize) = 0
-            as ::core::ffi::c_char;
-    }
-    if php_zend_type_core::ptr_is_present(method.is_null()) {
-        *method = _estrndup(
-            sep.offset(2 as ::core::ffi::c_int as isize),
-            str
-                .offset(len as isize)
-                .offset_from(sep.offset(2 as ::core::ffi::c_int as isize))
-                as ::core::ffi::c_long as size_t,
-        );
-    }
-    return 1 as ::core::ffi::c_int;
-}
+
+
+
+
 pub unsafe fn phpdbg_resolve_path(
     mut path: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {

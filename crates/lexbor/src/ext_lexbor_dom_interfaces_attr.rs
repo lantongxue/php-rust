@@ -798,32 +798,7 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_destroy(
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
 }
-pub unsafe fn lxb_dom_attr_set_name(
-    mut attr: *mut lxb_dom_attr_t,
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-    mut to_lowercase: bool,
-) -> lxb_status_t {
-    let mut data: *mut lxb_dom_attr_data_t = ::core::ptr::null_mut::<
-        lxb_dom_attr_data_t,
-    >();
-    let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
-        .owner_document;
-    data = lxb_dom_attr_local_name_append((*doc).attrs, name, length);
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
-    }
-    (*attr).node.local_name = (*data).attr_id as uintptr_t;
-    if to_lowercase as ::core::ffi::c_int == false_0 {
-        data = lxb_dom_attr_qualified_name_append((*doc).attrs, name, length);
-        if php_zend_type_core::ptr_is_absent(data.is_null()) {
-            return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
-                as lxb_status_t;
-        }
-        (*attr).qualified_name = data as lxb_dom_attr_id_t;
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 
 pub unsafe fn lxb_dom_attr_set_value(
     mut attr: *mut lxb_dom_attr_t,
@@ -1068,26 +1043,7 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_local_name(
     return lexbor_hash_search(hash, lexbor_hash_search_lower, name, length)
         as *const lxb_dom_attr_data_t;
 }
-pub unsafe fn lxb_dom_attr_data_by_qualified_name(
-    mut hash: *mut lexbor_hash_t,
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_dom_attr_data_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(length) {
-        return ::core::ptr::null::<lxb_dom_attr_data_t>();
-    }
-    entry = lexbor_shs_entry_get_static(
-        &raw const lxb_dom_attr_res_shs_data as *const lexbor_shs_entry_t,
-        name,
-        length,
-    );
-    if php_zend_type_core::ptr_is_present(entry.is_null()) {
-        return (*entry).value as *const lxb_dom_attr_data_t;
-    }
-    return lexbor_hash_search(hash, lexbor_hash_search_raw, name, length)
-        as *const lxb_dom_attr_data_t;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
     mut attr: *mut lxb_dom_attr_t,

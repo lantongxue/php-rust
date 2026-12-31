@@ -1714,10 +1714,7 @@ pub unsafe fn ir_fix_stack_frame(ctx: *mut ir_ctx) {
 
 // ---- ir_ra.c ----
 
-/// ir_regs_number (ir_ra.c:30-33).
-pub fn ir_regs_number() -> c_int {
-    IR_REG_NUM as c_int
-}
+
 
 /// ir_reg_is_int (ir_ra.c:35-39).
 pub fn ir_reg_is_int(reg: i32) -> bool {
@@ -3365,50 +3362,7 @@ pub unsafe fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
     1
 }
 
-/// ir_compute_dessa_moves (ir_ra.c:2118-2162).
-pub unsafe fn ir_compute_dessa_moves(ctx: *mut ir_ctx) -> c_int {
-    let mut b: u32 = 1;
-    while b <= (*ctx).cfg_blocks_count {
-        let bb = bb_at(&*(ctx), b);
-        debug_assert!(php_zend_type_core::flags_are_clear((*bb).flags, IR_BB_UNREACHABLE));
-        let mut k = (*bb).predecessors_count as i32;
-        if k > 1 {
-            let use_list = (*ctx).use_lists.offset((*bb).start as isize);
-            let mut n = (*use_list).count;
-            if n > 1 {
-                debug_assert!(
-                    k == (*base(&*(ctx), (*bb).start)).inputs_count as i32
-                );
-                k += 1;
-                let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-                while php_zend_type_core::value_is_positive(n) {
-                    let use_ = *p;
-                    let insn = base(&*(ctx), use_);
-                    if (*insn).op == IR_PHI {
-                        let mut j: i32 = 2;
-                        while j <= k {
-                            if ir_is_const_ref(ops_of(insn, j))
-                                || vreg_of(ctx, ops_of(insn, j)) != vreg_of(ctx, use_)
-                            {
-                                let pred = *(*ctx)
-                                    .cfg_edges
-                                    .add(((*bb).predecessors as i32 + (j - 2)) as usize);
-                                (*bb_at(&*(ctx), pred)).flags &= !IR_BB_EMPTY;
-                                (*bb_at(&*(ctx), pred)).flags |= IR_BB_DESSA_MOVES;
-                                (*ctx).flags2 |= IR_LR_HAVE_DESSA_MOVES;
-                            }
-                            j += 1;
-                        }
-                    }
-                    p = p.add(1);
-                    n -= 1;
-                }
-            }
-        }
-        b += 1;
-    }
-    1
-}
+
 
 /// ir_gen_dessa_moves (ir_ra.c:2164-2337).
 pub unsafe fn ir_gen_dessa_moves(

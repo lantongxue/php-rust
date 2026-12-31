@@ -116,16 +116,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_dom_document_owner;
 
-#[inline]
-pub(crate) unsafe fn lxb_dom_processing_instruction_target(
-    mut pi: *mut lxb_dom_processing_instruction_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    if php_zend_type_core::ptr_is_present(len.is_null()) {
-        *len = (*pi).target.length;
-    }
-    return (*pi).target.data;
-}
+
 pub unsafe fn lxb_dom_processing_instruction_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_processing_instruction_t {

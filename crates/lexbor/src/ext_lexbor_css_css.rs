@@ -309,17 +309,7 @@ pub unsafe fn lxb_css_memory_init(
     lxb_css_memory_destroy(memory, false_0 != 0);
     return status;
 }
-pub unsafe fn lxb_css_memory_clean(mut memory: *mut lxb_css_memory_t) {
-    if php_zend_type_core::ptr_is_present((*memory).objs.is_null()) {
-        lexbor_dobject_clean((*memory).objs);
-    }
-    if php_zend_type_core::ptr_is_present((*memory).mraw.is_null()) {
-        lexbor_mraw_clean((*memory).mraw);
-    }
-    if php_zend_type_core::ptr_is_present((*memory).tree.is_null()) {
-        lexbor_mraw_clean((*memory).tree);
-    }
-}
+
 pub unsafe fn lxb_css_memory_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut self_destroy: bool,
@@ -341,27 +331,9 @@ pub unsafe fn lxb_css_memory_destroy(
     }
     return memory;
 }
-pub unsafe fn lxb_css_memory_ref_inc(
-    mut memory: *mut lxb_css_memory_t,
-) -> *mut lxb_css_memory_t {
-    if (SIZE_MAX as size_t).wrapping_sub((*memory).ref_count) == 0 as size_t {
-        return ::core::ptr::null_mut::<lxb_css_memory_t>();
-    }
-    (*memory).ref_count = (*memory).ref_count.wrapping_add(1);
-    return memory;
-}
 
-pub unsafe fn lxb_css_memory_ref_dec_destroy(
-    mut memory: *mut lxb_css_memory_t,
-) -> *mut lxb_css_memory_t {
-    if php_zend_type_core::value_is_positive((*memory).ref_count) {
-        (*memory).ref_count = (*memory).ref_count.wrapping_sub(1);
-    }
-    if php_zend_type_core::value_is_zero((*memory).ref_count) {
-        return lxb_css_memory_destroy(memory, true_0 != 0);
-    }
-    return memory;
-}
+
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_make_data(
     mut parser: *mut lxb_css_parser_t,

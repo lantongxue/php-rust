@@ -18,37 +18,7 @@ extern "C" {
     static mut stderr: *mut libc::FILE;
 }
 
-pub fn ir_consistency_check() {
-    debug_assert!(php_zend_type_core::value_is_zero(IR_UNUSED));
-    debug_assert!(php_zend_type_core::value_is_zero(IR_NOP));
 
-    debug_assert!(IR_BOOL == IR_C_BOOL);
-    debug_assert!(IR_U8 == IR_C_U8);
-    debug_assert!(IR_U16 == IR_C_U16);
-    debug_assert!(IR_U32 == IR_C_U32);
-    debug_assert!(IR_U64 == IR_C_U64);
-    debug_assert!(IR_ADDR == IR_C_ADDR);
-    debug_assert!(IR_CHAR == IR_C_CHAR);
-    debug_assert!(IR_I8 == IR_C_I8);
-    debug_assert!(IR_I16 == IR_C_I16);
-    debug_assert!(IR_I32 == IR_C_I32);
-    debug_assert!(IR_I64 == IR_C_I64);
-    debug_assert!(IR_DOUBLE == IR_C_DOUBLE);
-    debug_assert!(IR_FLOAT == IR_C_FLOAT);
-
-    debug_assert!((IR_EQ ^ 1) == IR_NE);
-    debug_assert!((IR_LT ^ 3) == IR_GT);
-    debug_assert!((IR_GT ^ 3) == IR_LT);
-    debug_assert!((IR_LE ^ 3) == IR_GE);
-    debug_assert!((IR_GE ^ 3) == IR_LE);
-    debug_assert!((IR_ULT ^ 3) == IR_UGT);
-    debug_assert!((IR_UGT ^ 3) == IR_ULT);
-    debug_assert!((IR_ULE ^ 3) == IR_UGE);
-    debug_assert!((IR_UGE ^ 3) == IR_ULE);
-    debug_assert!((IR_ORDERED ^ 1) == IR_UNORDERED);
-
-    debug_assert!(IR_ADD + 1 == IR_SUB);
-}
 
 struct ir_check_ctx {
     arena: *mut ir_arena,

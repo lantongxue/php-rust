@@ -1451,27 +1451,7 @@ pub static zend_toupper_map: [::core::ffi::c_uchar; 256] = [
     0xfe as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe fn zend_atol_internal(
-    mut str: *const ::core::ffi::c_char,
-    mut str_len: size_t,
-) -> zend_long {
-    // pure-Rust line: suffix scaling in forbid
-    // zend_ini_quantity_core; strlen/strtoll stay here.
-    if crate::zend_type_core::value_is_zero(str_len) {
-        str_len = strlen(str);
-    }
-    let retval: zend_ulong = strtoll(
-        str,
-        ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
-        0 as ::core::ffi::c_int,
-    ) as zend_ulong;
-    let last = if crate::zend_type_core::value_is_positive(str_len) {
-        Some(*str.offset(str_len.wrapping_sub(1 as size_t) as isize) as u8)
-    } else {
-        None
-    };
-    return crate::zend_ini_quantity_core::atol_apply_suffix(retval, last) as zend_long;
-}
+
 
 
 pub unsafe fn convert_scalar_to_number(mut op: *mut zval) {
@@ -6899,23 +6879,7 @@ pub unsafe fn zend_compare_arrays(
         (*a2).value.arr as *mut HashTable,
     );
 }
-pub unsafe fn zend_compare_objects(
-    mut o1: *mut zval,
-    mut o2: *mut zval,
-) -> ::core::ffi::c_int {
-    match crate::zend_type_core::compare_objects_decision(
-        (*o1).value.obj == (*o2).value.obj,
-        &|| (*(*(*o1).value.obj).handlers).compare.is_some(),
-    ) {
-        crate::zend_type_core::CompareObjectsDecision::Equal => 0 as ::core::ffi::c_int,
-        crate::zend_type_core::CompareObjectsDecision::NoHandler => 1 as ::core::ffi::c_int,
-        crate::zend_type_core::CompareObjectsDecision::CallHandler => {
-            (*(*(*o1).value.obj).handlers)
-                .compare
-                .expect("non-null function pointer")(o1 as *mut zval, o2 as *mut zval)
-        }
-    }
-}
+
 pub unsafe fn zend_long_to_str(mut num: zend_long) -> *mut zend_string {
     if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as zend_ulong as u64) {
         return zend_one_char_string[c as usize]
@@ -6943,33 +6907,7 @@ pub unsafe fn zend_long_to_str(mut num: zend_long) -> *mut zend_string {
         return str;
     };
 }
-pub unsafe fn zend_ulong_to_str(mut num: zend_ulong) -> *mut zend_string {
-    if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as u64) {
-        return zend_one_char_string[c as usize]
-    } else {
-        let mut buf: [::core::ffi::c_char; 21] = [0; 21];
-        let mut res: *mut ::core::ffi::c_char = zend_print_ulong_to_buf(
-            (&raw mut buf as *mut ::core::ffi::c_char)
-                .offset(
-                    ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize,
-                )
-                .offset(-(1 as ::core::ffi::c_int as isize)),
-            num,
-        );
-        let mut str: *mut zend_string = zend_string_init(
-            res,
-            (&raw mut buf as *mut ::core::ffi::c_char)
-                .offset(
-                    ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize,
-                )
-                .offset(-(1 as ::core::ffi::c_int as isize))
-                .offset_from(res) as ::core::ffi::c_long as size_t,
-            false,
-        ) as *mut zend_string;
-        (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(1 << 9).bits();
-        return str;
-    };
-}
+
 #[inline(always)]
 unsafe fn zend_print_u64_to_buf(
     mut buf: *mut ::core::ffi::c_char,

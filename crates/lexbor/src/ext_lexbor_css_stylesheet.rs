@@ -9,8 +9,6 @@
 use crate::ext_lexbor_css_css::lxb_css_memory_create;
 use crate::ext_lexbor_css_css::lxb_css_memory_init;
 use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
-use crate::ext_lexbor_css_css::lxb_css_memory_ref_inc;
-use crate::ext_lexbor_css_css::lxb_css_memory_ref_dec_destroy;
 extern "C" {
     fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,

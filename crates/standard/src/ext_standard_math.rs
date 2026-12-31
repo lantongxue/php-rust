@@ -394,20 +394,8 @@ use php_zend_helpers::zval_get_double;
 
 pub static mut rounding_mode_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[inline]
-fn php_intpow10(power: ::core::ffi::c_int) -> ::core::ffi::c_double {
-    crate::math_core::intpow10(power)
-}
-#[inline]
-fn php_round_helper(
-    integral: ::core::ffi::c_double,
-    value: ::core::ffi::c_double,
-    exponent: ::core::ffi::c_double,
-    places: ::core::ffi::c_int,
-    mode: ::core::ffi::c_int,
-) -> ::core::ffi::c_double {
-    crate::math_core::round_helper(integral, value, exponent, places, mode)
-}
+
+
 pub unsafe fn _php_math_round(
     value: ::core::ffi::c_double,
     places: ::core::ffi::c_int,
@@ -2963,35 +2951,7 @@ pub unsafe fn zif_rad2deg(
         rad / 3.14159265358979323846f64 * 180 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe fn _php_math_basetolong(
-    arg: *mut zval,
-    base: ::core::ffi::c_int,
-) -> zend_long {
-    if zval_get_type(arg) as ::core::ffi::c_int != IS_STRING
-        || !crate::math_core::base_valid(base as i64)
-    {
-        return 0 as zend_long;
-    }
-    // SAFETY: arg is a live string zval; the warning suffix
-    // pointer stays inside its NUL-terminated buffer.
-    let bytes = ::core::slice::from_raw_parts(
-        (&raw const (*(*arg).value.str_0).val).cast::<u8>(),
-        (*(*arg).value.str_0).len,
-    );
-    match crate::math_core::base_to_long(bytes, base) {
-        Ok(num) => num,
-        Err(at) => {
-            php_error_docref(
-                ::core::ptr::null::<::core::ffi::c_char>(),
-                E_WARNING,
-                b"Number %s is too big to fit in long\0" as *const u8
-                    as *const ::core::ffi::c_char,
-                bytes.as_ptr().add(at).cast::<::core::ffi::c_char>(),
-            );
-            ZEND_LONG_MAX as zend_long
-        }
-    }
-}
+
 pub unsafe fn _php_math_basetozval(
     str: *mut zend_string,
     base: ::core::ffi::c_int,

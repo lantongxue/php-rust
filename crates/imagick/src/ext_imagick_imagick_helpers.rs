@@ -1225,19 +1225,7 @@ pub unsafe fn php_imagick_progress_monitor_callable(
     }
     return MagickTrue;
 }
-#[inline]
-unsafe fn im_round_helper(
-    mut value: ::core::ffi::c_double,
-) -> ::core::ffi::c_double {
-    if value >= 0.0f64 {
-        if value < 1 as ::core::ffi::c_int as ::core::ffi::c_double {
-            return 1 as ::core::ffi::c_int as ::core::ffi::c_double;
-        }
-        return floor(value + 0.5f64);
-    } else {
-        return ceil(value - 0.5f64)
-    };
-}
+
 pub unsafe fn php_imagick_thumbnail_dimensions(
     mut magick_wand: *mut MagickWand,
     mut bestfit: zend_bool,

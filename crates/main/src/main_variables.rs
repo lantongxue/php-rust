@@ -722,16 +722,7 @@ unsafe fn php_register_variable_quick(
     zend_hash_update_ind(ht, key as *mut zend_string, val as *mut zval);
     zend_string_release_ex(key as *mut zend_string, false);
 }
-pub unsafe fn php_register_known_variable(
-    mut var_name: *const ::core::ffi::c_char,
-    mut var_name_len: size_t,
-    mut value: *mut zval,
-    mut track_vars_array: *mut zval,
-) {
-    let mut symbol_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    symbol_table = (*track_vars_array).value.arr as *mut HashTable;
-    php_register_variable_quick(var_name, var_name_len, value, symbol_table);
-}
+
 unsafe fn php_is_forbidden_variable_name(
     mut mangled_name: *const ::core::ffi::c_char,
     mut mangled_name_len: size_t,

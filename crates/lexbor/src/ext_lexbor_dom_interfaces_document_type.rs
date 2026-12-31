@@ -7,7 +7,6 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_copy;
-use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_copy_to_with_null;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 extern "C" {
@@ -248,13 +247,7 @@ unsafe fn lxb_dom_document_create_text(
     ) as *mut lxb_char_t;
 }
 
-#[inline]
-unsafe fn lxb_dom_document_destroy_text(
-    mut document: *mut lxb_dom_document_t,
-    mut text: *mut lxb_char_t,
-) -> *mut ::core::ffi::c_void {
-    return lexbor_mraw_free((*document).text, text as *mut ::core::ffi::c_void);
-}
+
 #[inline]
 unsafe fn lxb_dom_document_owner(
     mut document: *mut lxb_dom_document_t,

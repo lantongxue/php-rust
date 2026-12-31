@@ -3273,71 +3273,7 @@ unsafe fn xx_mainloop(
     }
     (*(*ctx).buf.s).len = rest;
 }
-pub unsafe fn php_url_scanner_adapt_single_url(
-    mut url: *const ::core::ffi::c_char,
-    mut urllen: size_t,
-    mut name: *const ::core::ffi::c_char,
-    mut value: *const ::core::ffi::c_char,
-    mut newlen: *mut size_t,
-    mut encode: bool,
-) -> *mut ::core::ffi::c_char {
-    let mut result: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut surl: smart_str = smart_str {
-        s: ::core::ptr::null_mut::<zend_string>(),
-        a: 0,
-    };
-    let mut buf: smart_str = smart_str {
-        s: ::core::ptr::null_mut::<zend_string>(),
-        a: 0,
-    };
-    let mut url_app: smart_str = smart_str {
-        s: ::core::ptr::null_mut::<zend_string>(),
-        a: 0,
-    };
-    let mut encoded: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    smart_str_appendl(&raw mut surl, url, urllen);
-    if encode {
-        encoded = php_raw_url_encode(name, strlen(name));
-        smart_str_appendl(
-            &raw mut url_app,
-            &raw mut (*encoded).val as *mut ::core::ffi::c_char,
-            (*encoded).len,
-        );
-        zend_string_free(encoded as *mut zend_string);
-    } else {
-        smart_str_appends(&raw mut url_app, name);
-    }
-    smart_str_appendc(&raw mut url_app, '=' as i32 as ::core::ffi::c_char);
-    if encode {
-        encoded = php_raw_url_encode(value, strlen(value));
-        smart_str_appendl(
-            &raw mut url_app,
-            &raw mut (*encoded).val as *mut ::core::ffi::c_char,
-            (*encoded).len,
-        );
-        zend_string_free(encoded as *mut zend_string);
-    } else {
-        smart_str_appends(&raw mut url_app, value);
-    }
-    append_modified_url(
-        &raw mut surl,
-        &raw mut buf,
-        &raw mut url_app,
-        core_globals.arg_separator.output,
-        1 as ::core::ffi::c_int,
-    );
-    smart_str_0(&raw mut buf);
-    if php_zend_type_core::ptr_is_present(newlen.is_null()) {
-        *newlen = (*buf.s).len;
-    }
-    result = _estrndup(
-        &raw mut (*buf.s).val as *mut ::core::ffi::c_char,
-        (*buf.s).len,
-    );
-    smart_str_free(&raw mut url_app);
-    smart_str_free(&raw mut buf);
-    return result;
-}
+
 unsafe fn url_adapt_ext(
     mut src: *const ::core::ffi::c_char,
     mut srclen: size_t,

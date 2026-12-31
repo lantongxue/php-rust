@@ -2399,16 +2399,7 @@ pub unsafe extern "C" fn zval_update_constant_ex(
     };
     return zval_update_constant_with_ctx(p, scope, &raw mut ctx);
 }
-pub unsafe fn zval_update_constant(mut pp: *mut zval) -> zend_result {
-    return zval_update_constant_ex(
-        pp,
-        if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
-            zend_get_executed_scope()
-        } else {
-            compiler_globals.active_class_entry
-        },
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn _call_user_function_impl(
     mut object: *mut zval,
@@ -3959,14 +3950,7 @@ pub unsafe fn zend_eval_stringl_ex(
     }
     return result;
 }
-pub unsafe fn zend_eval_string_ex(
-    mut str: *const ::core::ffi::c_char,
-    mut retval_ptr: *mut zval,
-    mut string_name: *const ::core::ffi::c_char,
-    mut handle_exceptions: bool,
-) -> zend_result {
-    return zend_eval_stringl_ex(str, strlen(str), retval_ptr, string_name, handle_exceptions);
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_timeout() -> ! {
     zend_atomic_bool_store_ex(&raw mut executor_globals.timed_out, false_0 != 0);

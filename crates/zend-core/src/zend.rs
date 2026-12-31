@@ -1277,18 +1277,7 @@ pub unsafe extern "C" fn zend_spprintf(
     let mut arg = VaListImpl::from_va_list(args.clone());
     zend_vspprintf(message, max_len, format, arg.as_va_list())
 }
-pub unsafe extern "C" fn zend_spprintf_unchecked(
-    mut message: *mut *mut ::core::ffi::c_char,
-    mut max_len: size_t,
-    mut format: *const ::core::ffi::c_char,
-    mut args: ...
-) -> size_t {
-    // NOTE (round 8): the round-3 lossy version (raw format string as
-    // the message) is lifted — VaListImpl now exists (round 4), so the
-    // variadic arguments forward into zend_vspprintf for real.
-    let mut arg = VaListImpl::from_va_list(args.clone());
-    zend_vspprintf(message, max_len, format, arg.as_va_list())
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_vstrpprintf(
     mut max_len: size_t,
@@ -1546,27 +1535,7 @@ unsafe fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashTable) {
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe fn zend_make_printable_zval(
-    mut expr: *mut zval,
-    mut expr_copy: *mut zval,
-) -> bool {
-    if !crate::zend_print_core::printable_needs_copy(zval_get_type(expr) as i32) {
-        return false;
-    } else {
-        let mut __z: *mut zval = expr_copy;
-        let mut __s: *mut zend_string = zval_get_string_func(expr as *mut zval);
-        (*__z).value.str_0 = __s as *mut zend_string;
-        (*__z).u1.type_info =
-            (if crate::zend_print_core::printable_copy_interned(
-                crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t),
-            ) {
-                IS_INTERNED_STRING_EX
-            } else {
-                IS_STRING_EX
-            }) as uint32_t;
-        return true;
-    };
-}
+
 pub unsafe fn zend_print_zval(
     mut expr: *mut zval,
     mut indent: ::core::ffi::c_int,

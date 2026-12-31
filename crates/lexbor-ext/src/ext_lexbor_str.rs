@@ -2903,30 +2903,8 @@ pub unsafe fn lexbor_str_whitespace_from_begin(
     return i;
 }
 
-pub unsafe fn lexbor_str_copy_to(
-    mut str: *mut lexbor_str_t,
-    mut buff: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_char_t {
-    let mut data_begin: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    data_begin = (*str).data.offset((*str).length as isize) as *mut lxb_char_t;
-    memcpy(
-        data_begin as *mut ::core::ffi::c_void,
-        buff as *const ::core::ffi::c_void,
-        (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(length),
-    );
-    (*str).length = (*str).length.wrapping_add(length);
-    return data_begin;
-}
-pub unsafe fn lexbor_str_copy_to_with_null(
-    mut str: *mut lexbor_str_t,
-    mut buff: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_char_t {
-    let mut data_begin: *mut lxb_char_t = lexbor_str_copy_to(str, buff, length);
-    *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
-    return data_begin;
-}
+
+
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_str_data_ncasecmp_first(
     mut first: *const lxb_char_t,

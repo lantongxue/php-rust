@@ -827,28 +827,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_convert_to_undef(
 }
 
 
-pub unsafe fn lxb_css_at_rule_serialize_name(
-    mut style: *const ::core::ffi::c_void,
-    mut type_0: lxb_css_at_rule_type_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut data: *const lxb_css_entry_at_rule_data_t = ::core::ptr::null::<
-        lxb_css_entry_at_rule_data_t,
-    >();
-    if type_0 == LXB_CSS_AT_RULE__UNDEF as ::core::ffi::c_int as lxb_css_at_rule_type_t {
-        return lxb_css_at_rule__undef_serialize_name(style, cb, ctx)
-    } else if type_0
-        == LXB_CSS_AT_RULE__CUSTOM as ::core::ffi::c_int as lxb_css_at_rule_type_t
-    {
-        return lxb_css_at_rule__custom_serialize_name(style, cb, ctx)
-    }
-    data = lxb_css_at_rule_by_id(type_0 as uintptr_t);
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
-    }
-    return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
-}
+
 
 pub unsafe fn lxb_css_at_rule__undef_create(
     mut memory: *mut lxb_css_memory_t,
@@ -956,22 +935,7 @@ pub unsafe fn lxb_css_at_rule__undef_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_at_rule__undef_serialize_name(
-    mut at: *const ::core::ffi::c_void,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut data: *const lxb_css_entry_at_rule_data_t = ::core::ptr::null::<
-        lxb_css_entry_at_rule_data_t,
-    >();
-    let mut undef: *const lxb_css_at_rule__undef_t = at
-        as *const lxb_css_at_rule__undef_t;
-    data = lxb_css_at_rule_by_id((*undef).type_0 as uintptr_t);
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
-    }
-    return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
-}
+
 pub unsafe fn lxb_css_at_rule__custom_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1057,18 +1021,7 @@ pub unsafe fn lxb_css_at_rule__custom_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_at_rule__custom_serialize_name(
-    mut at: *const ::core::ffi::c_void,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut custom: *const lxb_css_at_rule__custom_t = at
-        as *const lxb_css_at_rule__custom_t;
-    return cb
-        .expect(
-            "non-null function pointer",
-        )((*custom).name.data, (*custom).name.length, ctx);
-}
+
 pub unsafe fn lxb_css_at_rule_media_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {

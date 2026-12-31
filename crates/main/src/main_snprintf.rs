@@ -2298,36 +2298,7 @@ pub unsafe fn ap_php_vsnprintf(
     let mut cc: size_t = strx_printv(buf, len, format, ap.as_va_list());
     return cc as ::core::ffi::c_int;
 }
-pub unsafe fn ap_php_vasprintf(
-    mut buf: *mut *mut ::core::ffi::c_char,
-    mut format: *const ::core::ffi::c_char,
-    mut ap: ::core::ffi::VaList,
-) -> ::core::ffi::c_int {
-    let mut ap = VaListImpl::from_va_list(ap);
 
-    let mut ap2: VaListImpl;
-    let mut cc: ::core::ffi::c_int = 0;
-    ap2 = ap.clone();
-    cc = ap_php_vsnprintf(
-        ::core::ptr::null_mut::<::core::ffi::c_char>(),
-        0 as size_t,
-        format,
-        ap2.as_va_list(),
-    );
-    *buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if cc >= 0 as ::core::ffi::c_int {
-        cc += 1;
-        *buf = malloc(cc as size_t) as *mut ::core::ffi::c_char;
-        if php_zend_type_core::ptr_is_present((*buf).is_null()) {
-            cc = ap_php_vsnprintf(*buf, cc as size_t, format, ap.as_va_list());
-            if cc < 0 as ::core::ffi::c_int {
-                free(*buf as *mut ::core::ffi::c_void);
-                *buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
-            }
-        }
-    }
-    return cc;
-}
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

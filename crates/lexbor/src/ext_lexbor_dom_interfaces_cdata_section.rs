@@ -114,24 +114,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 use php_lexbor_helpers::lxb_dom_document_owner;
 
-pub unsafe fn lxb_dom_cdata_section_interface_create(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_cdata_section_t {
-    let mut element: *mut lxb_dom_cdata_section_t = ::core::ptr::null_mut::<
-        lxb_dom_cdata_section_t,
-    >();
-    element = lexbor_mraw_calloc(
-        (*document).mraw,
-        ::core::mem::size_of::<lxb_dom_cdata_section_t>() as size_t,
-    ) as *mut lxb_dom_cdata_section_t;
-    if php_zend_type_core::ptr_is_absent(element.is_null()) {
-        return ::core::ptr::null_mut::<lxb_dom_cdata_section_t>();
-    }
-    let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
-    (*node).owner_document = lxb_dom_document_owner(document);
-    (*node).type_0 = LXB_DOM_NODE_TYPE_CDATA_SECTION;
-    return element;
-}
+
 
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_cdata_section_interface_destroy(

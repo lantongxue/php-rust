@@ -9,11 +9,9 @@
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_interface_clone;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc};
 use php_zend_helpers::sys::{memcpy};
-use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_set_name;
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_set_value;
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_compare;
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_remove;
-use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_data_by_qualified_name;
 use crate::ext_lexbor_ns::lxb_ns_append;
 use crate::ext_lexbor_ns::lxb_ns_data_by_id;
 use crate::ext_lexbor_ns::lxb_ns_prefix_data_by_id;

@@ -82,22 +82,7 @@ unsafe fn _ir_add_predecessors(insn: *const ir_insn, worklist: *mut ir_worklist)
     }
 }
 
-pub unsafe fn ir_reset_cfg(ctx: *mut ir_ctx) {
-    (*ctx).cfg_blocks_count = 0;
-    (*ctx).cfg_edges_count = 0;
-    if php_zend_type_core::ptr_is_present((*ctx).cfg_blocks.is_null()) {
-        ir_mem_free((*ctx).cfg_blocks as *mut c_void);
-        (*ctx).cfg_blocks = ::core::ptr::null_mut();
-        if php_zend_type_core::ptr_is_present((*ctx).cfg_edges.is_null()) {
-            ir_mem_free((*ctx).cfg_edges as *mut c_void);
-            (*ctx).cfg_edges = ::core::ptr::null_mut();
-        }
-        if php_zend_type_core::ptr_is_present((*ctx).cfg_map.is_null()) {
-            ir_mem_free((*ctx).cfg_map as *mut c_void);
-            (*ctx).cfg_map = ::core::ptr::null_mut();
-        }
-    }
-}
+
 
 unsafe fn ir_remove_phis_inputs(
     ctx: *mut ir_ctx,

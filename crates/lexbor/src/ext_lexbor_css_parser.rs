@@ -6,7 +6,6 @@
     unused_assignments,
     unused_mut
 )]
-use crate::ext_lexbor_css_css::lxb_css_memory_clean;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_calloc, lexbor_realloc};
 use php_zend_helpers::sys::{memset};
 use crate::ext_lexbor_css_log::lxb_css_log_create;

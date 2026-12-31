@@ -112,7 +112,6 @@ use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_algo_pc
 use php_c2rust_random::ext_random_random::php_random_range;
 use php_c2rust_standard::ext_standard_basic_functions::remove_user_shutdown_function;
 use php_c2rust_standard::ext_standard_url::php_url_encode;
-use php_c2rust_standard::ext_standard_url_scanner_ex::php_url_scanner_adapt_single_url;
 use php_c2rust_standard::ext_standard_url_scanner_ex::php_url_scanner_add_session_var;
 use php_c2rust_standard::ext_standard_url_scanner_ex::php_url_scanner_reset_session_var;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;

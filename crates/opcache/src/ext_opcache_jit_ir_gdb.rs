@@ -675,48 +675,7 @@ pub unsafe fn ir_gdb_unregister_all() {
     }
 }
 
-pub unsafe fn ir_gdb_present() -> bool {
-    let mut ret = false;
-    /* __linux__ branch (ir_gdb.c:577-609): netbsd while
-     * having this procfs part, does not hold the tracer pid */
-    const O_RDONLY: c_int = 0;
-    let fd = open(b"/proc/self/status\0" as *const u8 as *const c_char, O_RDONLY);
-    if php_zend_type_core::value_is_positive(fd) {
-        let mut buf = [0 as c_char; 1024];
-        let n = read(fd, buf.as_mut_ptr() as *mut c_void, buf.len() - 1);
-        if php_zend_type_core::value_is_positive(n) {
-            buf[n as usize] = 0;
-            let mut s = strstr(buf.as_ptr(), b"TracerPid:\0" as *const u8 as *const c_char);
-            if php_zend_type_core::ptr_is_present(s.is_null()) {
-                s = s.add(::core::mem::size_of_val(b"TracerPid:\0") - 1);
-                while *s == b' ' as c_char || *s == b'\t' as c_char {
-                    s = s.add(1);
-                }
-                let pid = atoi(s);
-                if php_zend_type_core::value_is_nonzero(pid) {
-                    let mut out = [0 as c_char; 1024];
-                    snprintf(
-                        buf.as_mut_ptr(),
-                        buf.len(),
-                        b"/proc/%d/exe\0" as *const u8 as *const c_char,
-                        pid,
-                    );
-                    if readlink(buf.as_ptr(), out.as_mut_ptr(), out.len() - 1) > 0 {
-                        if !strstr(out.as_ptr(), b"gdb\0" as *const u8 as *const c_char)
-                            .is_null()
-                        {
-                            ret = true;
-                        }
-                    }
-                }
-            }
-        }
 
-        close(fd);
-    }
-
-    ret
-}
 
 pub unsafe fn ir_gdb_register(
     name: *const c_char,

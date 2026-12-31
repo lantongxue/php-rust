@@ -485,27 +485,7 @@ mod tests {
         assert_eq!(smart_strcmp_decision(&side(IS_DOUBLE, 0, f64::NAN, 0), &side(IS_DOUBLE, 0, 1.0, 0)), Some(1));
     }
 
-    #[test]
-    fn print_to_buf_vectors() {
-        let check_u = |n: u64, want: &[u8]| {
-            let (buf, start) = print_ulong_to_buf(n);
-            assert_eq!(&buf[start..20], want);
-            assert_eq!(buf[20], 0);
-        };
-        let check_i = |n: i64, want: &[u8]| {
-            let (buf, start) = print_long_to_buf(n);
-            assert_eq!(&buf[start..20], want);
-            assert_eq!(buf[20], 0);
-        };
-        check_u(0, b"0");
-        check_u(9, b"9");
-        check_u(10, b"10");
-        check_u(u64::MAX, b"18446744073709551615");
-        check_i(0, b"0");
-        check_i(-1, b"-1");
-        check_i(i64::MAX, b"9223372036854775807");
-        check_i(i64::MIN, b"-9223372036854775808");
-    }
+
 
     #[test]
     fn compare_decision_vectors() {

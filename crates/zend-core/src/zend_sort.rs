@@ -5,23 +5,7 @@ pub type size_t = usize;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t = php_zend_layout::SwapFuncT;
 
-pub unsafe fn zend_insert_sort(
-    base: *mut ::core::ffi::c_void,
-    nmemb: size_t,
-    siz: size_t,
-    cmp: compare_func_t,
-    swp: swap_func_t,
-) {
-    let cmp_fn = cmp.expect("non-null function pointer");
-    let swp_fn = swp.expect("non-null function pointer");
-    let at = |i: usize| (base as *mut ::core::ffi::c_char).offset((i * siz) as isize) as *mut ::core::ffi::c_void;
-    crate::zend_sort_core::insert_sort(
-        0,
-        nmemb,
-        &mut |a, b| cmp_fn(at(a), at(b)),
-        &mut |a, b| swp_fn(at(a), at(b)),
-    );
-}
+
 
 #[no_mangle]
 pub unsafe fn zend_sort(
