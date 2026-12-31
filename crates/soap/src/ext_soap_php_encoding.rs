@@ -4950,7 +4950,7 @@ unsafe fn to_zval_object_ex(
                 if ce != zend_standard_class_def
                     && (*(*sdlType).encode).to_zval
                         == Some(
-                            php_zend_helpers::transmute_const(sdl_guess_convert_zval as *const ())
+                            sdl_guess_convert_zval
                                ,
                         ) && !(*(*sdlType).encode).details.sdl_type.is_null()
                     && ((*(*(*sdlType).encode).details.sdl_type).kind

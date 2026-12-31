@@ -7458,12 +7458,12 @@ unsafe fn sdl_deserialize_encoder(
     *in_0 = (*in_0).offset(4 as ::core::ffi::c_int as isize);
     (*enc).details.sdl_type = *types.offset(i as isize);
     (*enc).to_xml = Some(
-        php_zend_helpers::transmute_const(sdl_guess_convert_xml as *const ())
+        sdl_guess_convert_xml
            ,
     )
        ;
     (*enc).to_zval = Some(
-        php_zend_helpers::transmute_const(sdl_guess_convert_zval as *const ())
+        sdl_guess_convert_zval
            ,
     );
     if php_zend_type_core::ptr_is_absent((*enc).details.sdl_type.is_null()) {

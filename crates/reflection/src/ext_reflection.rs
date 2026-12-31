@@ -13789,7 +13789,7 @@ pub unsafe fn zim_ReflectionClass_isIterable(
     (*return_value).u1.type_info = (if (*ce).get_iterator.is_some()
         && (*ce).get_iterator
             != Some(
-                php_zend_helpers::transmute_const(zend_hooked_object_get_iterator as *const ())
+                zend_hooked_object_get_iterator
                    ,
             )
         || php_zend_type_core::value_is_nonzero(instanceof_function(ce, zend_ce_traversable) as ::core::ffi::c_int)

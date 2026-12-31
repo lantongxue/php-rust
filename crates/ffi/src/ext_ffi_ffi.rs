@@ -17195,7 +17195,7 @@ pub unsafe extern "C" fn zend_ffi_add_enum_val(
             0 as uint32_t,
             if php_zend_type_core::value_is_nonzero(ffi_globals.persistent as ::core::ffi::c_int) {
                 Some(
-                    php_zend_helpers::transmute_const(zend_ffi_symbol_hash_persistent_dtor as *const ())
+                    zend_ffi_symbol_hash_persistent_dtor
                        ,
                 )
             } else {
@@ -17416,7 +17416,7 @@ pub unsafe extern "C" fn zend_ffi_make_struct_type(mut dcl: *mut zend_ffi_dcl) {
         0 as uint32_t,
         if php_zend_type_core::value_is_nonzero(ffi_globals.persistent as ::core::ffi::c_int) {
             Some(
-                php_zend_helpers::transmute_const(zend_ffi_field_hash_persistent_dtor as *const ())
+                zend_ffi_field_hash_persistent_dtor
                    ,
             )
         } else {
@@ -19276,7 +19276,7 @@ pub unsafe extern "C" fn zend_ffi_declare(
             0 as uint32_t,
             if php_zend_type_core::value_is_nonzero(ffi_globals.persistent as ::core::ffi::c_int) {
                 Some(
-                    php_zend_helpers::transmute_const(zend_ffi_symbol_hash_persistent_dtor as *const ())
+                    zend_ffi_symbol_hash_persistent_dtor
                        ,
                 )
             } else {
@@ -19881,7 +19881,7 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
             0 as uint32_t,
             if php_zend_type_core::value_is_nonzero(ffi_globals.persistent as ::core::ffi::c_int) {
                 Some(
-                    php_zend_helpers::transmute_const(zend_ffi_tag_hash_persistent_dtor as *const ())
+                    zend_ffi_tag_hash_persistent_dtor
                        ,
                 )
             } else {

@@ -3571,7 +3571,7 @@ unsafe fn soap_create_typemap(
                         zend_gc_addref(&mut (*_gc).gc);
                     }
                     (*new_enc).to_xml = Some(
-                        php_zend_helpers::transmute_const(to_xml_user as *const ())
+                        to_xml_user
                            ,
                     )
                        ;
@@ -3601,7 +3601,7 @@ unsafe fn soap_create_typemap(
                         zend_gc_addref(&mut (*_gc_1).gc);
                     }
                     (*new_enc).to_zval = Some(
-                        php_zend_helpers::transmute_const(to_zval_user as *const ())
+                        to_zval_user
                            ,
                     )
                        ;

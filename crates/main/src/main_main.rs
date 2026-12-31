@@ -3729,7 +3729,7 @@ pub unsafe fn php_module_startup(
        ;
     zuf.ticks_function = Some(php_run_ticks)
        ;
-    zuf.on_timeout = Some(php_zend_helpers::transmute_const(php_on_timeout as *const ()))
+    zuf.on_timeout = Some(php_on_timeout)
        ;
     zuf.stream_open_function = Some(
         php_zend_helpers::transmute_const(php_stream_open_for_zend as *const ()),
