@@ -519,8 +519,7 @@ unsafe fn zend_extension_op_array_dtor_handler(
             .expect("non-null function pointer")(op_array);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn init_op_array(
+pub unsafe fn init_op_array(
     mut op_array: *mut zend_op_array,
     mut type_0: uint8_t,
     mut initial_ops_size: ::core::ffi::c_int,
@@ -1532,8 +1531,7 @@ pub unsafe fn zend_class_add_ref(mut zv: *mut zval) {
         (*ce).refcount += 1;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_destroy_static_vars(mut op_array: *mut zend_op_array) {
+pub unsafe fn zend_destroy_static_vars(mut op_array: *mut zend_op_array) {
     if crate::zend_type_core::ptr_is_present((*op_array).static_variables_ptr__ptr.is_null()) {
         let mut ht: *mut HashTable = (if (*op_array).static_variables_ptr__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
@@ -1562,8 +1560,7 @@ pub unsafe extern "C" fn zend_destroy_static_vars(mut op_array: *mut zend_op_arr
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn destroy_op_array(mut op_array: *mut zend_op_array) {
+pub unsafe fn destroy_op_array(mut op_array: *mut zend_op_array) {
     let mut i: uint32_t = 0;
     if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_HEAP_RT_CACHE as uint32_t)
         && crate::zend_type_core::ptr_is_present((*op_array).run_time_cache__ptr.is_null())
@@ -2459,8 +2456,7 @@ unsafe fn zend_calc_live_ranges(
         _efree(last_use as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_recalc_live_ranges(
+pub unsafe fn zend_recalc_live_ranges(
     mut op_array: *mut zend_op_array,
     mut needs_live_range: zend_needs_live_range_cb,
 ) {
@@ -2774,8 +2770,7 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
     }
     zend_calc_live_ranges(op_array, None);
 }
-#[no_mangle]
-pub unsafe extern "C" fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
+pub unsafe fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
     match opcode {
         ZEND_BW_NOT => {
             return ::core::mem::transmute::<

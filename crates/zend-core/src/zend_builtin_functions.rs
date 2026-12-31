@@ -6802,8 +6802,7 @@ pub unsafe fn zif_debug_print_backtrace(
     zend_string_release(str as *mut zend_string);
     zval_ptr_dtor(&raw mut backtrace);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fetch_debug_backtrace(
+pub unsafe fn zend_fetch_debug_backtrace(
     mut return_value: *mut zval,
     mut skip_last: ::core::ffi::c_int,
     mut options: ::core::ffi::c_int,

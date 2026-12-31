@@ -799,8 +799,7 @@ unsafe fn ini_error(mut msg: *const ::core::ffi::c_char) {
     }
     _efree(error_buf as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_parse_ini_file(
+pub unsafe fn zend_parse_ini_file(
     mut fh: *mut zend_file_handle,
     mut unbuffered_errors: bool,
     mut scanner_mode: ::core::ffi::c_int,

@@ -1652,15 +1652,13 @@ unsafe fn zend_closure_compare(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_closure_method_def(
+pub unsafe fn zend_get_closure_method_def(
     mut obj: *mut zend_object,
 ) -> *const zend_function {
     let mut closure: *mut zend_closure = obj as *mut zend_closure;
     return &raw mut (*closure).func;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_closure_this_ptr(mut obj: *mut zval) -> *mut zval {
+pub unsafe fn zend_get_closure_this_ptr(mut obj: *mut zval) -> *mut zval {
     let mut closure: *mut zend_closure = (*obj).value.obj as *mut zend_closure;
     return &raw mut (*closure).this_ptr;
 }
@@ -2160,8 +2158,7 @@ pub unsafe fn zend_create_closure(
         crate::zend_type_core::flags_any_set((*func).common.fn_flags, ZEND_ACC_FAKE_CLOSURE as uint32_t),
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_create_fake_closure(
+pub unsafe fn zend_create_fake_closure(
     mut res: *mut zval,
     mut func: *mut zend_function,
     mut scope: *mut zend_class_entry,
@@ -3248,8 +3245,7 @@ unsafe fn zend_create_closure_ex(
     }
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_closure_invoke_method(
+pub unsafe fn zend_get_closure_invoke_method(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     let mut closure: *mut zend_closure = object as *mut zend_closure;

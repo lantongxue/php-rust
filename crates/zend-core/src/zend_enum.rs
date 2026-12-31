@@ -2381,8 +2381,7 @@ static mut backed_enum_methods: [zend_function_entry; 4] = [_zend_function_entry
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 4];
-#[no_mangle]
-pub unsafe extern "C" fn zend_register_internal_enum(
+pub unsafe fn zend_register_internal_enum(
     mut name: *const ::core::ffi::c_char,
     mut type_0: uint8_t,
     mut functions: *const zend_function_entry,
@@ -2854,8 +2853,7 @@ pub unsafe fn zend_enum_add_case(
     );
     (*c).value.u2.constant_flags |= ZEND_CLASS_CONST_IS_CASE as uint32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_enum_add_case_cstr(
+pub unsafe fn zend_enum_add_case_cstr(
     mut ce: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,
     mut value: *mut zval,
@@ -2879,8 +2877,7 @@ unsafe fn zend_enum_case_from_class_constant(
     }
     return (*c).value.value.obj as *mut zend_object;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_enum_get_case(
+pub unsafe fn zend_enum_get_case(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) -> *mut zend_object {
@@ -2889,8 +2886,7 @@ pub unsafe extern "C" fn zend_enum_get_case(
             as *mut zend_class_constant;
     return zend_enum_case_from_class_constant(c);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_enum_get_case_cstr(
+pub unsafe fn zend_enum_get_case_cstr(
     mut ce: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,
 ) -> *mut zend_object {
