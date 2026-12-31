@@ -7248,7 +7248,7 @@ unsafe fn phar_zend_stream_fsizer(
     return (*(handle as *mut phar_archive_data)).halt_offset.wrapping_add(32 as size_t);
 }
 pub static mut phar_orig_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
-pub unsafe extern "C" fn phar_resolve_path(
+pub unsafe fn phar_resolve_path(
     mut filename: *mut zend_string,
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = phar_find_in_include_path(
@@ -7260,7 +7260,7 @@ pub unsafe extern "C" fn phar_resolve_path(
     }
     return ret;
 }
-pub unsafe extern "C" fn phar_compile_file(
+pub unsafe fn phar_compile_file(
     mut file_handle: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
@@ -8032,7 +8032,7 @@ pub unsafe fn zm_shutdown_phar(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn phar_request_initialize() {
+pub unsafe fn phar_request_initialize() {
     if !phar_globals.request_init {
         phar_globals.last_phar = ::core::ptr::null_mut::<phar_archive_data>();
         phar_globals.last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();

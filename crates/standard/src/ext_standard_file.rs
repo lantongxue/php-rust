@@ -9214,7 +9214,7 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_global_constant_attribute;
 
-pub unsafe extern "C" fn register_file_symbols(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn register_file_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"SEEK_SET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),

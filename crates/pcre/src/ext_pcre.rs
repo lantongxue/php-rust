@@ -8672,7 +8672,7 @@ pub static mut ext_functions: [zend_function_entry; 12] = [_zend_function_entry 
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 12];
-pub unsafe extern "C" fn register_php_pcre_symbols(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn register_php_pcre_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"PREG_PATTERN_ORDER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),

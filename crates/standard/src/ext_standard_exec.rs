@@ -1159,7 +1159,7 @@ pub unsafe fn php_escape_shell_cmd(
     (*cmd).len = y;
     return cmd;
 }
-pub unsafe extern "C" fn php_escape_shell_arg(
+pub unsafe fn php_escape_shell_arg(
     mut unescaped_arg: *const zend_string,
 ) -> *mut zend_string {
     let mut l: size_t = (*unescaped_arg).len;

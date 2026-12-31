@@ -656,7 +656,7 @@ unsafe fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
     true
 }
 
-pub unsafe extern "C" fn ir_gdb_unregister_all() {
+pub unsafe fn ir_gdb_unregister_all() {
     __jit_debug_descriptor.action_flag = IR_GDBJIT_UNREGISTER;
     loop {
         let entry = __jit_debug_descriptor.first_entry;
@@ -675,7 +675,7 @@ pub unsafe extern "C" fn ir_gdb_unregister_all() {
     }
 }
 
-pub unsafe extern "C" fn ir_gdb_present() -> bool {
+pub unsafe fn ir_gdb_present() -> bool {
     let mut ret = false;
     /* __linux__ branch (ir_gdb.c:577-609): netbsd while
      * having this procfs part, does not hold the tracer pid */
@@ -718,7 +718,7 @@ pub unsafe extern "C" fn ir_gdb_present() -> bool {
     ret
 }
 
-pub unsafe extern "C" fn ir_gdb_register(
+pub unsafe fn ir_gdb_register(
     name: *const c_char,
     start: *const c_void,
     size: usize,

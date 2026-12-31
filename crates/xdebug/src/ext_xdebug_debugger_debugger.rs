@@ -757,7 +757,7 @@ fn xdebug_handle_hit_value(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_do_eval(
+pub unsafe fn xdebug_do_eval(
     mut eval_string: *mut ::core::ffi::c_char,
     mut ret_zval: *mut zval,
     mut return_message: *mut *mut zend_string,

@@ -3398,7 +3398,7 @@ unsafe fn php_url_scanner_ex_deactivate(mut is_session: bool) {
     smart_str_free(&raw mut (*ctx).arg);
     smart_str_free(&raw mut (*ctx).attr_val);
 }
-pub unsafe extern "C" fn php_url_scanner_early_rinit() {
+pub unsafe fn php_url_scanner_early_rinit() {
     php_url_scanner_ex_activate(true);
     php_url_scanner_ex_activate(false);
 }

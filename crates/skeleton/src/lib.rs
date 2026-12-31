@@ -421,7 +421,7 @@ pub static mut skeleton_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub extern "C" fn get_module() -> *mut zend_module_entry {
+pub fn get_module() -> *mut zend_module_entry {
     return &raw mut skeleton_module_entry;
 }
 static arginfo_test1: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([

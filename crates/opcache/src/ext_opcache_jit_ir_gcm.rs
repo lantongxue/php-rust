@@ -696,7 +696,7 @@ unsafe fn ir_gcm_schedule_late(ctx: *mut ir_ctx, ref_: ir_ref, mut b: u32) {
     }
 }
 
-pub unsafe extern "C" fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
+pub unsafe fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
     let mut queue_early = ::core::mem::MaybeUninit::<ir_list>::uninit();
     let queue_early = queue_early.as_mut_ptr();
     let mut queue_late = ::core::mem::MaybeUninit::<ir_list>::uninit();
@@ -1676,7 +1676,7 @@ pub unsafe fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
     1
 }
 
-pub unsafe extern "C" fn ir_build_prev_refs(ctx: *mut ir_ctx) {
+pub unsafe fn ir_build_prev_refs(ctx: *mut ir_ctx) {
     (*ctx).prev_ref =
         ir_mem_malloc((*ctx).insns_count as usize * ::core::mem::size_of::<ir_ref>())
             as *mut ir_ref;

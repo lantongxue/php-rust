@@ -179,7 +179,7 @@ unsafe fn ir_patch_code(
     ret
 }
 
-pub unsafe extern "C" fn ir_patch(
+pub unsafe fn ir_patch(
     code: *const c_void,
     size: usize,
     mut jmp_table_size: u32,

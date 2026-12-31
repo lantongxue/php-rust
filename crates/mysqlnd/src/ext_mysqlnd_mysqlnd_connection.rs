@@ -2528,7 +2528,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_sqlstate_pub(
         MYSQLND_SQLSTATE_NULL.as_ptr()
     };
 }
-pub unsafe extern "C" fn mysqlnd_old_escape_string(
+pub unsafe fn mysqlnd_old_escape_string(
     mut newstr: *mut ::core::ffi::c_char,
     mut escapestr: *const ::core::ffi::c_char,
     mut escapestr_len: size_t,

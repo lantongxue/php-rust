@@ -82,7 +82,7 @@ unsafe fn _ir_add_predecessors(insn: *const ir_insn, worklist: *mut ir_worklist)
     }
 }
 
-pub unsafe extern "C" fn ir_reset_cfg(ctx: *mut ir_ctx) {
+pub unsafe fn ir_reset_cfg(ctx: *mut ir_ctx) {
     (*ctx).cfg_blocks_count = 0;
     (*ctx).cfg_edges_count = 0;
     if php_zend_type_core::ptr_is_present((*ctx).cfg_blocks.is_null()) {
@@ -279,7 +279,7 @@ unsafe fn ir_cfg_remove_dead_inputs(
     count
 }
 
-pub unsafe extern "C" fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
+pub unsafe fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
     let mut worklist: ir_worklist = ::core::mem::zeroed();
     let mut bb_count: u32 = 0;
     let mut edges_count: u32 = 0;
@@ -895,7 +895,7 @@ unsafe fn ir_build_dominators_tree_slow(ctx: *mut ir_ctx) -> c_int {
 /* A single pass modification of "A Simple, Fast Dominance Algorithm" by
  * Cooper, Harvey and Kennedy, that relays on IR block ordering.
  * It may fallback to the general slow fixed-point algorithm.  */
-pub unsafe extern "C" fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
+pub unsafe fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
     let mut worklist: ir_list = ::core::mem::zeroed();
     ir_list_init(&mut worklist, (*ctx).cfg_blocks_count / 2);
 
@@ -1299,7 +1299,7 @@ unsafe fn ir_check_loop_entry_in_preds(ctx: *mut ir_ctx, hdr: u32, work: *mut ir
     }
 }
 
-pub unsafe extern "C" fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
+pub unsafe fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
     let blocks = (*ctx).cfg_blocks;
     let edges = (*ctx).cfg_edges;
     let mut work: ir_worklist = ::core::mem::zeroed();
@@ -2263,7 +2263,7 @@ unsafe fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
     1
 }
 
-pub unsafe extern "C" fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {
+pub unsafe fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {
     if (*ctx).cfg_blocks_count <= 2 {
         return 1;
     }
@@ -2330,7 +2330,7 @@ pub unsafe extern "C" fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {
 }
 
 /* JMP target optimisation */
-pub unsafe extern "C" fn ir_skip_empty_target_blocks(ctx: *const ir_ctx, b: u32) -> u32 {
+pub unsafe fn ir_skip_empty_target_blocks(ctx: *const ir_ctx, b: u32) -> u32 {
     _ir_skip_empty_blocks(ctx, b)
 }
 
@@ -2364,7 +2364,7 @@ pub unsafe fn ir_next_block(ctx: *const ir_ctx, mut b: u32) -> u32 {
     b
 }
 
-pub unsafe extern "C" fn ir_get_true_false_blocks(
+pub unsafe fn ir_get_true_false_blocks(
     ctx: *const ir_ctx,
     b: u32,
     true_block: *mut u32,

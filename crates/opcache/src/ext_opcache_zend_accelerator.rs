@@ -4661,7 +4661,7 @@ unsafe fn zend_accel_inheritance_cache_find(
     }
     return ::core::ptr::null_mut::<zend_inheritance_cache_entry>();
 }
-pub unsafe extern "C" fn persistent_stream_open_function(
+pub unsafe fn persistent_stream_open_function(
     mut handle: *mut zend_file_handle,
 ) -> zend_result {
     if php_zend_type_core::ptr_is_present(accel_globals.cache_persistent_script.is_null()) {
@@ -4686,7 +4686,7 @@ pub unsafe extern "C" fn persistent_stream_open_function(
     }
     return accelerator_orig_zend_stream_open_function.expect("non-null function pointer")(handle);
 }
-pub unsafe extern "C" fn persistent_zend_resolve_path(
+pub unsafe fn persistent_zend_resolve_path(
     mut filename: *mut zend_string,
 ) -> *mut zend_string {
     if !file_cache_only && php_zend_type_core::value_is_nonzero(accel_globals.accelerator_enabled as ::core::ffi::c_int) {
@@ -5006,7 +5006,7 @@ pub unsafe fn zm_activate_zend_accelerator(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn accel_deactivate() {
+pub unsafe fn accel_deactivate() {
     zend_jit_deactivate();
 }
 pub unsafe fn accel_post_deactivate() -> zend_result {
@@ -5494,7 +5494,7 @@ unsafe fn accel_move_code_to_huge_pages() {
         );
     }
 }
-pub unsafe extern "C" fn start_accel_extension() {
+pub unsafe fn start_accel_extension() {
     zend_register_extension(&raw mut opcache_extension_entry as *mut _, NULL_0);
 }
 unsafe extern "C" fn accel_startup(mut extension: *mut zend_extension) -> ::core::ffi::c_int {
@@ -5839,7 +5839,7 @@ unsafe fn accel_post_shutdown() {
     }
     zend_shared_alloc_shutdown();
 }
-pub unsafe extern "C" fn accel_shutdown() {
+pub unsafe fn accel_shutdown() {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     let mut _file_cache_only: bool = false_0 != 0;
     zend_jit_shutdown();

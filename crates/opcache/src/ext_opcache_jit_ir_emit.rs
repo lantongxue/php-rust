@@ -1169,7 +1169,7 @@ pub const IR_HAS_BLOCK_ADDR: u32 = 1 << 12; // ir_private.h:1021
 /// ir_match (ir_emit.c:897-976). The per-insn matcher
 /// itself (ir_match_insn/ir_match_insn2) is at the end
 /// of this file (stage 8b chunk 2, round 568).
-pub unsafe extern "C" fn ir_match(ctx: *mut ir_ctx) -> c_int {
+pub unsafe fn ir_match(ctx: *mut ir_ctx) -> c_int {
     let mut entries_count: u32 = 0;
     (*ctx).rules = ir_mem_calloc(
         (*ctx).insns_count as usize,
@@ -1256,7 +1256,7 @@ pub unsafe extern "C" fn ir_match(ctx: *mut ir_ctx) -> c_int {
 }
 
 /// ir_get_spill_slot_offset (ir_emit.c:978-986).
-pub unsafe extern "C" fn ir_get_spill_slot_offset(
+pub unsafe fn ir_get_spill_slot_offset(
     ctx: *const ir_ctx,
     ref_: ir_ref,
 ) -> i32 {
@@ -30641,7 +30641,7 @@ pub unsafe fn _ir_next_block(ctx: *mut ir_ctx, mut _b: u32) -> u32 {
 }
 
 /// ir_emit_code (ir_emit_x86.h:30303-31064).
-pub unsafe extern "C" fn ir_emit_code(
+pub unsafe fn ir_emit_code(
     ctx: *mut ir_ctx,
     size_ptr: *mut usize,
 ) -> *mut c_void {
@@ -31545,7 +31545,7 @@ pub unsafe extern "C" fn ir_emit_code(
 }
 
 /// ir_emit_exitgroup (ir_emit_x86.h:31066-31128).
-pub unsafe extern "C" fn ir_emit_exitgroup(
+pub unsafe fn ir_emit_exitgroup(
     first_exit_point: u32,
     exit_points_per_group: u32,
     exit_addr: *const c_void,
@@ -31633,7 +31633,7 @@ pub unsafe extern "C" fn ir_emit_exitgroup(
 }
 
 /// ir_needs_thunk (ir_emit_x86.h:31130-31133).
-pub unsafe extern "C" fn ir_needs_thunk(
+pub unsafe fn ir_needs_thunk(
     code_buffer: *const ir_code_buffer,
     addr: *mut c_void,
 ) -> bool {
@@ -31642,7 +31642,7 @@ pub unsafe extern "C" fn ir_needs_thunk(
 }
 
 /// ir_emit_thunk (ir_emit_x86.h:31135-31187).
-pub unsafe extern "C" fn ir_emit_thunk(
+pub unsafe fn ir_emit_thunk(
     code_buffer: *mut ir_code_buffer,
     addr: *mut c_void,
     size_ptr: *mut usize,
@@ -31704,7 +31704,7 @@ pub unsafe extern "C" fn ir_emit_thunk(
 }
 
 /// ir_fix_thunk (ir_emit_x86.h:31189-31209).
-pub unsafe extern "C" fn ir_fix_thunk(thunk_entry: *mut c_void, addr: *mut c_void) {
+pub unsafe fn ir_fix_thunk(thunk_entry: *mut c_void, addr: *mut c_void) {
     let code = thunk_entry as *mut u8;
 
     if core::mem::size_of::<*mut c_void>() == 8

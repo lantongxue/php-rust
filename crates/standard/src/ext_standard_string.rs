@@ -2605,7 +2605,7 @@ pub unsafe fn zif_wordwrap(
     (*return_value).value.str_0 = newtext;
     (*return_value).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn php_explode(
+pub unsafe fn php_explode(
     delim: *const zend_string,
     str: *mut zend_string,
     return_value: *mut zval,
@@ -2663,7 +2663,7 @@ pub unsafe extern "C" fn php_explode(
         zend_hash_next_index_insert_new((*return_value).value.arr as *mut HashTable, &raw mut tmp);
     }
 }
-pub unsafe extern "C" fn php_explode_negative_limit(
+pub unsafe fn php_explode_negative_limit(
     delim: *const zend_string,
     str: *mut zend_string,
     return_value: *mut zval,
@@ -3964,7 +3964,7 @@ pub unsafe fn zif_str_decrement(
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn php_basename(
+pub unsafe fn php_basename(
     s: *const ::core::ffi::c_char,
     len: size_t,
     suffix: *const ::core::ffi::c_char,
@@ -9393,7 +9393,7 @@ unsafe fn php_str_to_str_i_ex(
     }
     return zend_string_copy(haystack as *mut zend_string) as *mut zend_string;
 }
-pub unsafe extern "C" fn php_str_to_str(
+pub unsafe fn php_str_to_str(
     haystack: *const ::core::ffi::c_char,
     length: size_t,
     needle: *const ::core::ffi::c_char,
@@ -10787,7 +10787,7 @@ pub unsafe fn php_addcslashes(
 }
 static mut php_addslashes_ptr: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> =
     None;
-pub unsafe extern "C" fn php_addslashes(mut str: *mut zend_string) -> *mut zend_string {
+pub unsafe fn php_addslashes(mut str: *mut zend_string) -> *mut zend_string {
     return php_addslashes_ptr.expect("non-null function pointer")(str);
 }
 #[inline(always)]
@@ -12760,7 +12760,7 @@ pub unsafe fn php_strip_tags(
 ) -> size_t {
     return php_strip_tags_ex(rbuf, len, allow, allow_len, false);
 }
-pub unsafe extern "C" fn php_strip_tags_ex(
+pub unsafe fn php_strip_tags_ex(
     mut rbuf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut allow: *const ::core::ffi::c_char,

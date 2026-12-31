@@ -1730,7 +1730,7 @@ unsafe fn zm_startup_zend_accelerator(
     start_accel_extension();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zend_accel_register_ini_entries() {
+pub unsafe fn zend_accel_register_ini_entries() {
     let mut module: *mut zend_module_entry = zend_hash_str_find_ptr_lc(
         &raw mut module_registry,
         ACCELERATOR_PRODUCT_NAME.as_ptr(),

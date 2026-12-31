@@ -12430,7 +12430,7 @@ pub unsafe fn zif_range(
         }
     };
 }
-pub unsafe extern "C" fn php_array_data_shuffle(
+pub unsafe fn php_array_data_shuffle(
     mut engine: php_random_algo_with_state,
     mut array: *mut zval,
 ) -> bool {
@@ -21449,7 +21449,7 @@ pub unsafe fn zif_array_multisort(
     _efree(arrays as *mut ::core::ffi::c_void);
     array_globals.multisort_func = old_multisort_func;
 }
-pub unsafe extern "C" fn php_array_pick_keys(
+pub unsafe fn php_array_pick_keys(
     mut engine: php_random_algo_with_state,
     mut input: *mut zval,
     mut num_req: zend_long,

@@ -921,7 +921,7 @@ unsafe fn ps_fetch_is_length_too_short(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn ps_fetch_from_1_to_8_bytes(
+pub unsafe fn ps_fetch_from_1_to_8_bytes(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,

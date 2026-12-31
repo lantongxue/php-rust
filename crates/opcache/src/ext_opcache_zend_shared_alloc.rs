@@ -656,7 +656,7 @@ unsafe fn zend_shared_alloc_get_largest_free_block() -> size_t {
 }
 pub const MIN_FREE_MEMORY: ::core::ffi::c_int =
     64 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zend_shared_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+pub unsafe fn zend_shared_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut i: ::core::ffi::c_int = 0;
     let mut block_size: size_t = size.wrapping_add(
         (if ::core::mem::align_of::<align_test>() < 8 as usize {
@@ -871,7 +871,7 @@ pub unsafe fn zend_shared_alloc_lock() {
     }
     accel_globals.locked = true;
 }
-pub unsafe extern "C" fn zend_shared_alloc_unlock() {
+pub unsafe fn zend_shared_alloc_unlock() {
     let mut mem_write_unlock: flock = flock {
         l_type: 0,
         l_whence: 0,
@@ -913,7 +913,7 @@ pub unsafe fn zend_shared_alloc_checkpoint_xlat_table() -> uint32_t {
 pub unsafe fn zend_shared_alloc_restore_xlat_table(mut checkpoint: uint32_t) {
     zend_hash_discard(&raw mut accel_globals.xlat_table, checkpoint);
 }
-pub unsafe extern "C" fn zend_shared_alloc_register_xlat_entry(
+pub unsafe fn zend_shared_alloc_register_xlat_entry(
     mut key_pointer: *const ::core::ffi::c_void,
     mut value: *const ::core::ffi::c_void,
 ) {
@@ -925,7 +925,7 @@ pub unsafe extern "C" fn zend_shared_alloc_register_xlat_entry(
         value as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zend_shared_alloc_get_xlat_entry(
+pub unsafe fn zend_shared_alloc_get_xlat_entry(
     mut key_pointer: *const ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let mut retval: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -990,7 +990,7 @@ pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
         i += 1;
     }
 }
-pub unsafe extern "C" fn zend_accel_in_shm(mut ptr: *mut ::core::ffi::c_void) -> bool {
+pub unsafe fn zend_accel_in_shm(mut ptr: *mut ::core::ffi::c_void) -> bool {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent(smm_shared_globals.is_null()) {
         return false_0 != 0;

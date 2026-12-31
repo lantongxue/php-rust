@@ -215,7 +215,7 @@ unsafe fn dasm_m_free(p: *mut c_void) {
 }
 
 /// Initialize DynASM state.
-pub unsafe extern "C" fn dasm_init(Dst: *mut *mut dasm_State, maxsection: c_int) {
+pub unsafe fn dasm_init(Dst: *mut *mut dasm_State, maxsection: c_int) {
     let mut psz: usize = 0;
     *Dst = ::core::ptr::null_mut();
     dasm_m_grow!(Dst, dasm_State, *Dst, psz, dasm_psz(maxsection));
@@ -235,7 +235,7 @@ pub unsafe extern "C" fn dasm_init(Dst: *mut *mut dasm_State, maxsection: c_int)
 }
 
 /// Free DynASM state.
-pub unsafe extern "C" fn dasm_free(Dst: *mut *mut dasm_State) {
+pub unsafe fn dasm_free(Dst: *mut *mut dasm_State) {
     let d: *mut dasm_State = *Dst;
     let mut i: c_int = 0;
     while i < (*d).maxsection {
@@ -256,7 +256,7 @@ pub unsafe extern "C" fn dasm_free(Dst: *mut *mut dasm_State) {
 
 /// Setup global label array. Must be called before
 /// dasm_setup().
-pub unsafe extern "C" fn dasm_setupglobal(
+pub unsafe fn dasm_setupglobal(
     Dst: *mut *mut dasm_State,
     gl: *mut *mut c_void,
     maxgl: c_uint,
@@ -274,7 +274,7 @@ pub unsafe extern "C" fn dasm_setupglobal(
 
 /// Grow PC label array. Can be called after
 /// dasm_setup(), too.
-pub unsafe extern "C" fn dasm_growpc(Dst: *mut *mut dasm_State, maxpc: c_uint) {
+pub unsafe fn dasm_growpc(Dst: *mut *mut dasm_State, maxpc: c_uint) {
     let d: *mut dasm_State = *Dst;
     let osz: usize = (*d).pcsize;
     dasm_m_grow!(
@@ -292,7 +292,7 @@ pub unsafe extern "C" fn dasm_growpc(Dst: *mut *mut dasm_State, maxpc: c_uint) {
 }
 
 /// Setup encoder.
-pub unsafe extern "C" fn dasm_setup(
+pub unsafe fn dasm_setup(
     Dst: *mut *mut dasm_State,
     actionlist: *const c_void,
 ) {
@@ -581,7 +581,7 @@ pub unsafe extern "C" fn dasm_put(
 /// Pass 2: Link sections, shrink branches/aligns,
 /// fix label offsets. (The DASM_CHECKS block maps
 /// to nothing.)
-pub unsafe extern "C" fn dasm_link(
+pub unsafe fn dasm_link(
     Dst: *mut *mut dasm_State,
     szp: *mut usize,
 ) -> c_int {
@@ -790,7 +790,7 @@ unsafe fn dasma_(mut cp: *mut u8, x: isize) -> *mut u8 {
 }
 
 /// Pass 3: Encode sections.
-pub unsafe extern "C" fn dasm_encode(
+pub unsafe fn dasm_encode(
     Dst: *mut *mut dasm_State,
     buffer: *mut c_void,
 ) -> c_int {
@@ -1142,7 +1142,7 @@ pub unsafe extern "C" fn dasm_encode(
 }
 
 /// Get PC label offset.
-pub unsafe extern "C" fn dasm_getpclabel(
+pub unsafe fn dasm_getpclabel(
     Dst: *mut *mut dasm_State,
     pc: c_uint,
 ) -> c_int {

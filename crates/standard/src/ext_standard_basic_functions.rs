@@ -3239,7 +3239,7 @@ pub unsafe fn zif_long2ip(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn php_getenv(
+pub unsafe fn php_getenv(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> *mut zend_string {
@@ -50447,7 +50447,7 @@ pub static mut ext_functions: [zend_function_entry; 543] = [_zend_function_entry
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 543];
-pub unsafe extern "C" fn register_basic_functions_symbols(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"EXTR_OVERWRITE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -52895,7 +52895,7 @@ pub unsafe extern "C" fn register_basic_functions_symbols(mut module_number: ::c
     *fresh18 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
-pub unsafe extern "C" fn register_class___PHP_Incomplete_Class() -> *mut zend_class_entry {
+pub unsafe fn register_class___PHP_Incomplete_Class() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -53064,7 +53064,7 @@ pub unsafe extern "C" fn register_class___PHP_Incomplete_Class() -> *mut zend_cl
     );
     return class_entry;
 }
-pub unsafe extern "C" fn register_class_AssertionError(
+pub unsafe fn register_class_AssertionError(
     mut class_entry_Error: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
@@ -53217,7 +53217,7 @@ pub unsafe extern "C" fn register_class_AssertionError(
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);
     return class_entry;
 }
-pub unsafe extern "C" fn register_class_RoundingMode() -> *mut zend_class_entry {
+pub unsafe fn register_class_RoundingMode() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"RoundingMode\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,

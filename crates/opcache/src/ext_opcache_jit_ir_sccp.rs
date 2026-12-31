@@ -4190,7 +4190,7 @@ pub unsafe fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueue) {
 }
 
 // ir_iter_cleanup (ir_sccp.c:3878-3917).
-pub unsafe extern "C" fn ir_iter_cleanup(ctx: *mut ir_ctx) {
+pub unsafe fn ir_iter_cleanup(ctx: *mut ir_ctx) {
     let mut iter_worklist = ir_bitqueue {
         len: 0,
         pos: 0,
@@ -4238,7 +4238,7 @@ pub unsafe extern "C" fn ir_iter_cleanup(ctx: *mut ir_ctx) {
 }
 
 // ir_sccp (ir_sccp.c:3919-3943).
-pub unsafe extern "C" fn ir_sccp(ctx: *mut ir_ctx) -> c_int {
+pub unsafe fn ir_sccp(ctx: *mut ir_ctx) -> c_int {
     let mut sccp_worklist = ir_bitqueue {
         len: 0,
         pos: 0,

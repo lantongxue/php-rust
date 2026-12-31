@@ -2296,7 +2296,7 @@ unsafe fn xdebug_fiber_switch_observer(
     }
     zend_string_release(to_key as *mut zend_string);
 }
-pub unsafe extern "C" fn xdebug_base_minit(
+pub unsafe fn xdebug_base_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
@@ -2360,7 +2360,7 @@ extern "C" {
 // Hand-restored: c2rust dropped this function with
 // "name not declared: 'zend_ce_closure'" (base.c:1326); faithful
 // translation of base.c xdebug_base_rinit (see cleanup.py header).
-pub unsafe extern "C" fn xdebug_base_rinit() {
+pub unsafe fn xdebug_base_rinit() {
     if (xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
         || xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0)
         && zend_hash_str_find(

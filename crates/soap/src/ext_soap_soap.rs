@@ -1879,7 +1879,7 @@ unsafe fn php_soap_prepare_globals() {
         SOAP_1_2_ENC_NS_PREFIX.as_ptr() as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn php_soap_init_globals(mut soap_globals_0: *mut zend_soap_globals) {
+pub unsafe fn php_soap_init_globals(mut soap_globals_0: *mut zend_soap_globals) {
     (*soap_globals_0).typemap = ::core::ptr::null_mut::<HashTable>();
     (*soap_globals_0).use_soap_error_handler = false;
     (*soap_globals_0).error_code = ::core::ptr::null_mut::<::core::ffi::c_char>();

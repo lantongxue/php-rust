@@ -1293,7 +1293,7 @@ pub unsafe fn mysqlnd_result_meta_init(
 pub fn mysqlnd_result_metadata_get_methods() -> *mut st_mysqlnd_res_meta_methods {
     return &raw mut mysqlnd_mysqlnd_res_meta_methods;
 }
-pub unsafe extern "C" fn _mysqlnd_plugin_get_plugin_result_metadata_data(
+pub unsafe fn _mysqlnd_plugin_get_plugin_result_metadata_data(
     mut meta: *const MYSQLND_RES_METADATA,
     mut plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {

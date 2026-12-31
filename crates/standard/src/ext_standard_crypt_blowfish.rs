@@ -1,6 +1,6 @@
 use php_zend_helpers::sys::{__errno_location};
 
-pub unsafe extern "C" fn php_crypt_blowfish_rn(
+pub unsafe fn php_crypt_blowfish_rn(
     key: *const ::core::ffi::c_char,
     setting: *const ::core::ffi::c_char,
     output: *mut ::core::ffi::c_char,

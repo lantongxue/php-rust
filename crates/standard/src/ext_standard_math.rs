@@ -408,7 +408,7 @@ extern "C" fn php_round_helper(
 ) -> ::core::ffi::c_double {
     crate::math_core::round_helper(integral, value, exponent, places, mode)
 }
-pub unsafe extern "C" fn _php_math_round(
+pub unsafe fn _php_math_round(
     value: ::core::ffi::c_double,
     places: ::core::ffi::c_int,
     mode: ::core::ffi::c_int,
@@ -2963,7 +2963,7 @@ pub unsafe fn zif_rad2deg(
         rad / 3.14159265358979323846f64 * 180 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn _php_math_basetolong(
+pub unsafe fn _php_math_basetolong(
     arg: *mut zval,
     base: ::core::ffi::c_int,
 ) -> zend_long {
@@ -2992,7 +2992,7 @@ pub unsafe extern "C" fn _php_math_basetolong(
         }
     }
 }
-pub unsafe extern "C" fn _php_math_basetozval(
+pub unsafe fn _php_math_basetozval(
     str: *mut zend_string,
     base: ::core::ffi::c_int,
     ret: *mut zval,
@@ -3026,7 +3026,7 @@ pub unsafe extern "C" fn _php_math_basetozval(
         }
     }
 }
-pub unsafe extern "C" fn _php_math_longtobase(
+pub unsafe fn _php_math_longtobase(
     arg: zend_long,
     base: ::core::ffi::c_int,
 ) -> *mut zend_string {
@@ -3052,7 +3052,7 @@ unsafe extern "C" fn _php_math_longtobase_pwr2(
     out[len] = 0;
     ret
 }
-pub unsafe extern "C" fn _php_math_zvaltobase(
+pub unsafe fn _php_math_zvaltobase(
     arg: *mut zval,
     base: ::core::ffi::c_int,
 ) -> *mut zend_string {
@@ -3718,7 +3718,7 @@ pub unsafe fn _php_math_number_format(
         1 as size_t,
     );
 }
-pub unsafe extern "C" fn _php_math_number_format_ex(
+pub unsafe fn _php_math_number_format_ex(
     mut d: ::core::ffi::c_double,
     mut dec: ::core::ffi::c_int,
     mut dec_point: *const ::core::ffi::c_char,
@@ -3835,7 +3835,7 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
     zend_string_release_ex(tmpbuf as *mut zend_string, false);
     return res;
 }
-pub unsafe extern "C" fn _php_math_number_format_long(
+pub unsafe fn _php_math_number_format_long(
     mut num: zend_long,
     mut dec: zend_long,
     mut dec_point: *const ::core::ffi::c_char,

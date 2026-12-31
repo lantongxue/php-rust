@@ -3278,7 +3278,7 @@ static mut phar_orig_functions: _phar_orig_functions = _phar_orig_functions {
     orig_readfile: None,
     orig_stat: None,
 };
-pub unsafe extern "C" fn phar_save_orig_functions() {
+pub unsafe fn phar_save_orig_functions() {
     phar_orig_functions.orig_fopen = phar_globals.orig_fopen;
     phar_orig_functions.orig_file_get_contents = phar_globals.orig_file_get_contents;
     phar_orig_functions.orig_is_file = phar_globals.orig_is_file;

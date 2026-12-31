@@ -664,7 +664,7 @@ static mut elements: [phpdbg_element_t; 4] = [_phpdbg_element_t {
     name_length: 0,
     id: 0,
 }; 4];
-pub unsafe extern "C" fn phpdbg_is_numeric(
+pub unsafe fn phpdbg_is_numeric(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
@@ -683,7 +683,7 @@ pub unsafe extern "C" fn phpdbg_is_numeric(
         0 as ::core::ffi::c_int
     }
 }
-pub unsafe extern "C" fn phpdbg_is_empty(
+pub unsafe fn phpdbg_is_empty(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
@@ -695,13 +695,13 @@ pub unsafe extern "C" fn phpdbg_is_empty(
             & _ISspace as ::core::ffi::c_int != 0
     }) as ::core::ffi::c_int
 }
-pub unsafe extern "C" fn phpdbg_is_addr(
+pub unsafe fn phpdbg_is_addr(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
     crate::phpdbg_core::is_addr(bytes) as ::core::ffi::c_int
 }
-pub unsafe extern "C" fn phpdbg_is_class_method(
+pub unsafe fn phpdbg_is_class_method(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut class: *mut *mut ::core::ffi::c_char,

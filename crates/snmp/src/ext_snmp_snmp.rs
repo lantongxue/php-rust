@@ -6069,7 +6069,7 @@ pub unsafe fn zim_SNMP_getError(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn php_snmp_add_property(
+pub unsafe fn php_snmp_add_property(
     mut h: *mut HashTable,
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,

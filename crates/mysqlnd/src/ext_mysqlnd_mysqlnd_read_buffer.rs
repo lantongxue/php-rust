@@ -45,7 +45,7 @@ unsafe fn mysqlnd_read_buffer_free(mut buffer: *mut *mut MYSQLND_READ_BUFFER) {
         *buffer = ::core::ptr::null_mut::<MYSQLND_READ_BUFFER>();
     }
 }
-pub unsafe extern "C" fn mysqlnd_create_read_buffer(count: size_t) -> *mut MYSQLND_READ_BUFFER {
+pub unsafe fn mysqlnd_create_read_buffer(count: size_t) -> *mut MYSQLND_READ_BUFFER {
     let mut ret: *mut MYSQLND_READ_BUFFER = mysqlnd_allocator
         .m_emalloc
         .expect("non-null function pointer")(

@@ -3520,7 +3520,7 @@ pub unsafe fn zim_Uri_WhatWg_Url___debugInfo(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-pub unsafe extern "C" fn php_uri_object_create(
+pub unsafe fn php_uri_object_create(
     mut class_type: *mut zend_class_entry,
     mut parser: *const php_uri_parser,
 ) -> *mut php_uri_object {

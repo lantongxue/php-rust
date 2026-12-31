@@ -7286,12 +7286,12 @@ pub unsafe fn request_startup() {
     // to the base fns before hooking), so this only restores
     // the outer pointers, exactly C's post-MINIT state.
     {
-        let phar_compile_fn: unsafe extern "C" fn(
+        let phar_compile_fn: unsafe fn(
             *mut phar::zend_file_handle,
             ::core::ffi::c_int,
         ) -> *mut phar::zend_op_array = phar::phar_compile_file;
         c::zend_compile_file = Some(std::mem::transmute(phar_compile_fn));
-        let phar_resolve_fn: unsafe extern "C" fn(
+        let phar_resolve_fn: unsafe fn(
             *mut phar::zend_string,
         ) -> *mut phar::zend_string = phar::phar_resolve_path;
         z::zend_resolve_path = Some(std::mem::transmute(phar_resolve_fn));
@@ -7763,11 +7763,11 @@ pub unsafe fn request_startup() {
                 ::core::ffi::c_int,
             ) -> *mut accel::zend_op_array = accel::persistent_compile_file;
             c::zend_compile_file = Some(std::mem::transmute(compile_fn));
-            let stream_open_fn: unsafe extern "C" fn(
+            let stream_open_fn: unsafe fn(
                 *mut accel::zend_file_handle,
             ) -> accel::zend_result = accel::persistent_stream_open_function;
             z::zend_stream_open_function = Some(std::mem::transmute(stream_open_fn));
-            let resolve_fn: unsafe extern "C" fn(
+            let resolve_fn: unsafe fn(
                 *mut accel::zend_string,
             ) -> *mut accel::zend_string = accel::persistent_zend_resolve_path;
             z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));

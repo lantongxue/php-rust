@@ -1493,7 +1493,7 @@ pub unsafe fn ir_addrtab_set(
 }
 
 /*** Memory API (ir.c:1868-1975, non-Windows, no pkey) ***/
-pub unsafe extern "C" fn ir_mem_mmap(size: usize) -> *mut c_void {
+pub unsafe fn ir_mem_mmap(size: usize) -> *mut c_void {
     let prot_flags = libc::PROT_EXEC;
     let mut ret = libc::mmap(
         ::core::ptr::null_mut(),
@@ -1514,14 +1514,14 @@ pub unsafe fn ir_mem_unmap(ptr: *mut c_void, size: usize) -> c_int {
     1
 }
 
-pub unsafe extern "C" fn ir_mem_protect(ptr: *mut c_void, size: usize) -> c_int {
+pub unsafe fn ir_mem_protect(ptr: *mut c_void, size: usize) -> c_int {
     if libc::mprotect(ptr, size, libc::PROT_READ | libc::PROT_EXEC) != 0 {
         return 0;
     }
     1
 }
 
-pub unsafe extern "C" fn ir_mem_unprotect(ptr: *mut c_void, size: usize) -> c_int {
+pub unsafe fn ir_mem_unprotect(ptr: *mut c_void, size: usize) -> c_int {
     if libc::mprotect(ptr, size, libc::PROT_READ | libc::PROT_WRITE) != 0 {
         return 0;
     }
@@ -1538,7 +1538,7 @@ pub fn ir_mem_flush(ptr: *mut c_void, size: usize) -> c_int {
 }
 
 /*** String / const printing (ir.c:81-228, 704-733) ***/
-pub unsafe extern "C" fn ir_print_escaped_str(
+pub unsafe fn ir_print_escaped_str(
     mut s: *const c_char,
     mut len: usize,
     f: *mut libc::FILE,
@@ -1602,7 +1602,7 @@ pub unsafe extern "C" fn ir_print_escaped_str(
     }
 }
 
-pub unsafe extern "C" fn ir_str(ctx: *mut ir_ctx, s: *const c_char) -> ir_ref {
+pub unsafe fn ir_str(ctx: *mut ir_ctx, s: *const c_char) -> ir_ref {
     if php_zend_type_core::ptr_is_absent((*ctx).strtab.data.is_null()) {
         crate::ext_opcache_jit_ir_strtab::ir_strtab_init(&mut (*ctx).strtab, 64, 4096);
     }
@@ -1616,7 +1616,7 @@ pub unsafe extern "C" fn ir_str(ctx: *mut ir_ctx, s: *const c_char) -> ir_ref {
     )
 }
 
-pub unsafe extern "C" fn ir_strl(
+pub unsafe fn ir_strl(
     ctx: *mut ir_ctx,
     s: *const c_char,
     len: usize,
@@ -1633,7 +1633,7 @@ pub unsafe extern "C" fn ir_strl(
     )
 }
 
-pub unsafe extern "C" fn ir_get_str(ctx: *const ir_ctx, idx: ir_ref) -> *const c_char {
+pub unsafe fn ir_get_str(ctx: *const ir_ctx, idx: ir_ref) -> *const c_char {
     debug_assert!(php_zend_type_core::ptr_is_present((*ctx).strtab.data.is_null()));
     crate::ext_opcache_jit_ir_strtab::ir_strtab_str(&(*ctx).strtab, idx - 1)
 }
@@ -1767,7 +1767,7 @@ pub unsafe fn ir_print_const(
 
 /// ir_binding_find (ir.c:1190-1194). C dereferences
 /// ctx->binding unconditionally; callers check it first.
-pub unsafe extern "C" fn ir_binding_find(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
+pub unsafe fn ir_binding_find(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
     let var = ir_hashtab_find((*ctx).binding, ref_ as u32);
     if var != IR_INVALID_VAL as ir_ref {
         var
@@ -1777,7 +1777,7 @@ pub unsafe extern "C" fn ir_binding_find(ctx: *const ir_ctx, ref_: ir_ref) -> ir
 }
 
 /// ir_reg_name (ir_x86.dasc:944-965).
-pub extern "C" fn ir_reg_name(reg: i8, mut type_: ir_type) -> *const c_char {
+pub fn ir_reg_name(reg: i8, mut type_: ir_type) -> *const c_char {
     if reg >= IR_REG_NUM {
         debug_assert!(
             (reg as u8 as usize)
@@ -2050,7 +2050,7 @@ pub unsafe fn ir_truncate(ctx: *mut ir_ctx) {
     (*ctx).ir_base = buf.offset((*ctx).consts_limit as isize);
 }
 
-pub unsafe extern "C" fn ir_init(
+pub unsafe fn ir_init(
     ctx: *mut ir_ctx,
     flags: u32,
     consts_limit: ir_ref,
@@ -2082,7 +2082,7 @@ pub unsafe extern "C" fn ir_init(
     set_val_u64(&mut *(base_insn(&*(ctx), IR_TRUE)), 1);
 }
 
-pub unsafe extern "C" fn ir_free(ctx: *mut ir_ctx) {
+pub unsafe fn ir_free(ctx: *mut ir_ctx) {
     let buf = (*ctx).ir_base.offset(-((*ctx).consts_limit as isize));
     ir_mem_free(buf as *mut c_void);
     if php_zend_type_core::ptr_is_present((*ctx).value_params.is_null()) {
@@ -2149,7 +2149,7 @@ pub unsafe extern "C" fn ir_free(ctx: *mut ir_ctx) {
 
 /*** Constants (ir.c:488-702) ***/
 
-pub unsafe extern "C" fn ir_unique_const_addr(ctx: *mut ir_ctx, addr: usize) -> ir_ref {
+pub unsafe fn ir_unique_const_addr(ctx: *mut ir_ctx, addr: usize) -> ir_ref {
     let ref_ = ir_next_const(ctx);
     let insn = base_insn(&*(ctx), ref_);
     // C: IR_OPT(IR_ADDR, IR_ADDR) — op 6 is IR_C_ADDR.
@@ -2217,7 +2217,7 @@ pub unsafe fn ir_const_ex(
     ref_
 }
 
-pub unsafe extern "C" fn ir_const(ctx: *mut ir_ctx, val: ir_val, type_: u8) -> ir_ref {
+pub unsafe fn ir_const(ctx: *mut ir_ctx, val: ir_val, type_: u8) -> ir_ref {
     ir_const_ex(ctx, val, type_, ir_opt(type_ as u32, type_ as u32))
 }
 
@@ -2252,7 +2252,7 @@ pub unsafe fn ir_const_float(ctx: *mut ir_ctx, c: f32) -> ir_ref {
     ir_const(ctx, val, IR_FLOAT)
 }
 
-pub unsafe extern "C" fn ir_const_addr(ctx: *mut ir_ctx, c: usize) -> ir_ref {
+pub unsafe fn ir_const_addr(ctx: *mut ir_ctx, c: usize) -> ir_ref {
     if php_zend_type_core::value_is_zero(c) {
         return IR_NULL;
     }
@@ -2341,7 +2341,7 @@ pub unsafe fn ir_proto_1(
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[t1])
 }
-pub unsafe extern "C" fn ir_proto_2(
+pub unsafe fn ir_proto_2(
     ctx: *mut ir_ctx,
     flags: u8,
     ret_type: ir_type,
@@ -2409,7 +2409,7 @@ pub unsafe fn ir_proto(
 
 /*** Emit (ir.c:828-859) ***/
 
-pub unsafe extern "C" fn ir_emit(
+pub unsafe fn ir_emit(
     ctx: *mut ir_ctx,
     opt: u32,
     op1: ir_ref,
@@ -2427,10 +2427,10 @@ pub unsafe extern "C" fn ir_emit(
 pub unsafe fn ir_emit0(ctx: *mut ir_ctx, opt: u32) -> ir_ref {
     ir_emit(ctx, opt, IR_UNUSED, IR_UNUSED, IR_UNUSED)
 }
-pub unsafe extern "C" fn ir_emit1(ctx: *mut ir_ctx, opt: u32, op1: ir_ref) -> ir_ref {
+pub unsafe fn ir_emit1(ctx: *mut ir_ctx, opt: u32, op1: ir_ref) -> ir_ref {
     ir_emit(ctx, opt, op1, IR_UNUSED, IR_UNUSED)
 }
-pub unsafe extern "C" fn ir_emit2(
+pub unsafe fn ir_emit2(
     ctx: *mut ir_ctx,
     opt: u32,
     op1: ir_ref,
@@ -2470,7 +2470,7 @@ pub unsafe extern "C" fn ir_emit_n(ctx: *mut ir_ctx, opt: u32, count: i32) -> ir
     ref_
 }
 
-pub unsafe extern "C" fn ir_set_op(ctx: *mut ir_ctx, ref_: ir_ref, n: i32, val: ir_ref) {
+pub unsafe fn ir_set_op(ctx: *mut ir_ctx, ref_: ir_ref, n: i32, val: ir_ref) {
     let insn = base_insn(&*(ctx), ref_);
     ir_insn_set_op(insn, n, val);
 }
@@ -2513,7 +2513,7 @@ pub unsafe fn ir_var(
     )
 }
 
-pub unsafe extern "C" fn ir_bind(
+pub unsafe fn ir_bind(
     ctx: *mut ir_ctx,
     var: ir_ref,
     mut def: ir_ref,
@@ -2541,7 +2541,7 @@ pub unsafe extern "C" fn ir_bind(
 
 /*** Def-use lists (ir.c:1253-1502, the #else branch) ***/
 
-pub unsafe extern "C" fn ir_build_def_use_lists(ctx: *mut ir_ctx) {
+pub unsafe fn ir_build_def_use_lists(ctx: *mut ir_ctx) {
     let lists = ir_mem_calloc(
         (*ctx).insns_limit as usize,
         ::core::mem::size_of::<ir_use_list>(),
@@ -5913,7 +5913,7 @@ unsafe fn ir_fold_patterns(
 // the pattern table, then the restart/CSE/emit/copy/const
 // tails. Key = op | op1.op<<7 | op2.op<<14; masks walk
 // 0x1fffff -> 0x1fc07f -> 0x003fff -> 0x00007f.
-pub unsafe extern "C" fn ir_folding(
+pub unsafe fn ir_folding(
     ctx: *mut ir_ctx,
     mut opt: u32,
     mut op1: ir_ref,
@@ -6014,7 +6014,7 @@ pub unsafe extern "C" fn ir_folding(
 }
 
 // ir_fold / ir_fold0-3 (ir.c:1075-1104).
-pub unsafe extern "C" fn ir_fold(
+pub unsafe fn ir_fold(
     ctx: *mut ir_ctx,
     mut opt: u32,
     op1: ir_ref,
@@ -6039,15 +6039,15 @@ pub unsafe extern "C" fn ir_fold(
     )
 }
 
-pub unsafe extern "C" fn ir_fold0(ctx: *mut ir_ctx, opt: u32) -> ir_ref {
+pub unsafe fn ir_fold0(ctx: *mut ir_ctx, opt: u32) -> ir_ref {
     ir_fold(ctx, opt, IR_UNUSED, IR_UNUSED, IR_UNUSED)
 }
 
-pub unsafe extern "C" fn ir_fold1(ctx: *mut ir_ctx, opt: u32, op1: ir_ref) -> ir_ref {
+pub unsafe fn ir_fold1(ctx: *mut ir_ctx, opt: u32, op1: ir_ref) -> ir_ref {
     ir_fold(ctx, opt, op1, IR_UNUSED, IR_UNUSED)
 }
 
-pub unsafe extern "C" fn ir_fold2(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref) -> ir_ref {
+pub unsafe fn ir_fold2(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref) -> ir_ref {
     ir_fold(ctx, opt, op1, op2, IR_UNUSED)
 }
 

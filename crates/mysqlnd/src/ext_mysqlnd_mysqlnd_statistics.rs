@@ -1221,7 +1221,7 @@ pub unsafe fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persistent: bool)
         _efree(stats as *mut ::core::ffi::c_void);
     };
 }
-pub unsafe extern "C" fn _mysqlnd_get_client_stats(
+pub unsafe fn _mysqlnd_get_client_stats(
     mut stats_ptr: *mut MYSQLND_STATS,
     mut return_value: *mut zval,
 ) {

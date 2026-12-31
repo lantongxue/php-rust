@@ -10,7 +10,7 @@ pub type zend_result = core::ffi::c_int;
 // The Zend initialization harness imports this ABI status constant.
 pub const SUCCESS: zend_result = 0;
 
-pub extern "C" fn crc32_sse42_pclmul_update(
+pub fn crc32_sse42_pclmul_update(
     _kind: X86_CRC32_TYPE,
     _crc: *mut u32,
     _input: *const u8,

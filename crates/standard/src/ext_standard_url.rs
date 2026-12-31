@@ -645,7 +645,7 @@ pub unsafe fn php_url_parse_ex(
     let mut has_port: bool = false;
     return php_url_parse_ex2(str, length, &raw mut has_port);
 }
-pub unsafe extern "C" fn php_url_parse_ex2(
+pub unsafe fn php_url_parse_ex2(
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
     mut has_port: *mut bool,
@@ -1272,7 +1272,7 @@ pub unsafe fn zif_urldecode(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn php_url_decode_ex(
+pub unsafe fn php_url_decode_ex(
     mut dest: *mut ::core::ffi::c_char,
     mut src: *const ::core::ffi::c_char,
     mut src_len: size_t,

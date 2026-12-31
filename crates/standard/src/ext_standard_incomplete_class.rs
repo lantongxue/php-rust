@@ -400,7 +400,7 @@ unsafe fn php_create_incomplete_object(
     object_properties_init(object, class_type);
     return object;
 }
-pub unsafe extern "C" fn php_register_incomplete_class_handlers() {
+pub unsafe fn php_register_incomplete_class_handlers() {
     memcpy(
         &raw mut php_incomplete_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

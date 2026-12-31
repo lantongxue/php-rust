@@ -1147,7 +1147,7 @@ pub unsafe extern "C" fn mysqlnd_connect_run_authentication(
     }
     return ret;
 }
-pub unsafe extern "C" fn mysqlnd_auth_handshake(
+pub unsafe fn mysqlnd_auth_handshake(
     mut conn: *mut MYSQLND_CONN_DATA,
     user: *const ::core::ffi::c_char,
     passwd: *const ::core::ffi::c_char,
@@ -1502,7 +1502,7 @@ pub unsafe extern "C" fn mysqlnd_auth_handshake(
     }
     return ret;
 }
-pub unsafe extern "C" fn mysqlnd_auth_change_user(
+pub unsafe fn mysqlnd_auth_change_user(
     conn: *mut MYSQLND_CONN_DATA,
     user: *const ::core::ffi::c_char,
     user_len: size_t,

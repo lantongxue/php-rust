@@ -1542,7 +1542,7 @@ unsafe extern "C" fn msgpack_serialize_object(
     );
     zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
 }
-pub unsafe extern "C" fn msgpack_serialize_zval(
+pub unsafe fn msgpack_serialize_zval(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut var_hash: *mut HashTable,

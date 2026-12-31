@@ -1897,7 +1897,7 @@ pub unsafe fn cluster_hash_key_zstr(
         (*key).len as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn mstime() -> ::core::ffi::c_longlong {
+pub unsafe fn mstime() -> ::core::ffi::c_longlong {
     let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     let mut mst: ::core::ffi::c_longlong = 0;
     gettimeofday(&raw mut tv, NULL_2);

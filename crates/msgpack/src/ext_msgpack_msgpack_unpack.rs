@@ -1550,7 +1550,7 @@ pub unsafe fn msgpack_unserialize_map(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn msgpack_unserialize_map_item(
+pub unsafe fn msgpack_unserialize_map_item(
     mut unpack: *mut msgpack_unpack_data,
     mut container: *mut *mut zval,
     mut key: *mut zval,

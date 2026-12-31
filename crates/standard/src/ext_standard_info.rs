@@ -587,7 +587,7 @@ unsafe fn php_info_print_stream_hash(
         );
     };
 }
-pub unsafe extern "C" fn php_info_print_module(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn php_info_print_module(mut zend_module: *mut zend_module_entry) {
     if (*zend_module).info_func.is_some() || php_zend_type_core::ptr_is_present((*zend_module).version.is_null()) {
         if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
             let mut url_name: *mut zend_string =

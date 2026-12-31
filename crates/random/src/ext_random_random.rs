@@ -975,7 +975,7 @@ pub unsafe fn php_random_status_free(
         _efree(status);
     };
 }
-pub unsafe extern "C" fn php_random_engine_common_init(
+pub unsafe fn php_random_engine_common_init(
     mut ce: *mut zend_class_entry,
     mut algo: *const php_random_algo,
 ) -> *mut php_random_engine {
@@ -1984,7 +1984,7 @@ unsafe fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals)
 /// re-registered each time (the handler-struct setup is
 /// idempotent). zm_startup_random keeps calling this for
 /// fidelity; the harness calls it directly per request.
-pub unsafe extern "C" fn random_register_classes() {
+pub unsafe fn random_register_classes() {
     random_ce_Random_Engine = register_class_Random_Engine();
     random_ce_Random_CryptoSafeEngine =
         register_class_Random_CryptoSafeEngine(random_ce_Random_Engine);
