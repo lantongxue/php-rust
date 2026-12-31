@@ -6446,3 +6446,57 @@ standard offset 2880。php-test
   crate:: 引用普查、锚点按 crate、
   dl 登记表；应用验证推送单线。
   php-test 不刷新。
+- 第 174 轮（2026-12-31，5 批 + docs）：
+  zend-core 整簇扩 10 模块（zend/
+  zend_API/zend_ast/zend_compile/
+  zend_execute/zend_execute_API/
+  zend_inheritance/zend_language_parser/
+  zend_language_scanner/zend_system_id，
+  81→91 模块，src 剩 9 文件 cgi/
+  cli_server/harness/alloc_shim(+generated)/
+  lib/type_core + 内联 2）。b1 整簇迁入
+  （fast_registration 改 extern 声明、
+  zend_flf_capacity/count 静态迁入 zend）
+  `0c2359abd` offset2480 双边同 18 过/
+  14 失败/8 跳。b2 调用方转换 365 文件
+  + core 内部 fixcore 泛化，锚点文件
+  wave 恢复（core 13+execute_API、opcache
+  jit 6、main_main、xdebug 2、phpdbg、
+  intl 24、alloc_shim，helpers 声明恢复
+  41+）7 段推送 `38c161bf2` offset2520
+  双边同 37 过/3 跳；首验多轮失败保留。
+  b3 剥整簇导出 96 处（asm
+  php_rust_interrupt_helper 链接失败恢复
+  保留）`32a79e997` offset2560 双边同
+  37 过/3 跳。b4 transmute_const 解包
+  468 候选 wave 恢复后净 391 处/40 文件
+  （重启丢锁一次，树完好重取 HELD）
+  `72db4886a` offset2600 双边同 37 过/
+  3 跳。b5 剥无 extern 引用 no_mangle
+  9 处 `dca5dc49b` offset2640 双边同
+  38 过/2 跳。各批 Rust 独有失败 0，
+  php -m 79 行差仅 oracle 缺 PECL，
+  zend-type-core 测试 239。度量拆分
+  （git grep 口径）：unsafe 本身 27,403
+  持平（迁模块/剥导出/解包不消 unsafe
+  定义，不冒充消除），extern "C"
+  5,324→5,221，no_mangle 3,345→3,240，
+  transmute 3,777→3,386、transmute_const
+  2,795→2,404（包装回收），static mut
+  3,897、export_name 83 持平，*mut
+  251,689→250,876，forbid 15+64、
+  crate 97，zend-core 91 模块。
+  VPS 剩 9.9G/target 4.7G。尚未真正
+  纯 Rust。登记：src 剩 harness/cgi/
+  cli_server/alloc_shim 簇（引 ext_*/main_*
+  crate 与 harness 环）；锚点恢复文件
+  （intl/opcache-jit/xdebug 等）保留
+  extern/helpers 声明；mysqlnd/html_tree
+  名义别名环仍阻断整簇。下一轮：
+  harness/cgi/cli_server/alloc_shim
+  评估迁入或拆环、锚点整簇名义化、
+  剥 no_mangle 与解包；standard offset
+  2680 起。可并行分片：src 模块
+  crate:: 引用普查、锚点按 crate、
+  dl 登记表；应用验证推送单线。
+  php-test 不刷新。
