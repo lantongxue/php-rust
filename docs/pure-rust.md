@@ -7141,3 +7141,50 @@ standard offset 2880。php-test
   Rust 化；standard offset 2200 起。可并行
   分片：dl 登记表、handler 按扩展；应用验证
   推送单线。php-test 不刷新。
+- 第 191 轮（2027-01-01）：漏剥 no_mangle +
+  transmute_const 解包整批，5 批 + docs。
+  b1 旧 strip_nm 只认 extern 形，漏 Rust ABI
+  no_mangle 78 + 带属性 extern 等共剥 82 处/
+  16 文件，offset2240 oracle 36 过/4 跳、Rust
+  35 过/1 失败（已知 proc_open_array 抖动
+  首跑保留），42f37a40e。b2 transmute_const
+  包 Rust ABI 定义候选 1,928 整批解包、整文件
+  逐波恢复净 117 处/22 文件（首验失败保留），
+  offset2280 双边同 35 过/5 跳，566cb58b9。
+  b3 同候选 per-name 逐波重包（只重包 E0308
+  裸名行；首验误重包调用点 322 处与 mut/
+  unsafe 关键词 4 处如实保留后回退修正；
+  服务重启丢锁一次、树完好重获 HELD 只续
+  b3）净解包 591 处/12 文件，offset2320
+  双边同 40 过，a97c3cb26。b4 transmute_const
+  名字同 crate extern 声明改 use 定义 324 处/
+  61 文件 + 解包逐波净 transmute_const
+  1,680→1,176（内层属性插入位置、hash
+  helpers canonical 改直引定义、lexbor-html
+  锚点调用点整文件恢复，首验失败保留），
+  offset2360 双边同 40 过，ad52ed821。b5
+  helpers canonical tc 名字改直引同 crate
+  定义 151 处/38 文件 + 解包逐波净
+  transmute_const 1,176→988，offset2400
+  双边同 39 过/1 失败。各批 Rust 独有失败
+  0（b1 已知抖动除外），php -m 79 行差仅
+  oracle 缺 PECL，zend-type-core 测试 239。
+  度量拆分（git grep 口径）：unsafe 本身
+  26,321 持平（解包/剥导出不消 unsafe 定义，
+  不冒充消除）；extern "C" 3,221→3,215；
+  no_mangle 3,093→3,011；static mut 2,602、
+  export_name 83 持平；transmute
+  3,327→1,927、transmute_const 2,388→988
+  （隔离包装回收）；*mut 243,523→242,880；
+  forbid 15+64、crate 98。VPS 剩 13G/target
+  897M。尚未真正纯 Rust。登记：剩余
+  transmute_const 988 多为上下文擦除型/
+  extern 型字段与锚点调用点；dl 217 登记
+  不变（静态 199/不做 6/评估 12），
+  get_module 导出仅 dl_test/skeleton；
+  下一轮 dl 集成、handler 表型/引用化、
+  跨 crate helpers tc 直引（419 处）、剩余
+  extern 值使用回调型 Rust 化；standard
+  offset 2440 起。可并行分片：dl 登记表、
+  handler 按扩展、tc 按 crate；应用验证推送
+  单线。php-test 不刷新。
