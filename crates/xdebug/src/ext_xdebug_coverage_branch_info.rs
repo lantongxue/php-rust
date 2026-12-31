@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_file_ctor;
 use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{calloc, free, malloc, realloc, strlen};
@@ -32,7 +33,6 @@ extern "C" {
         num_key: ::core::ffi::c_ulong,
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
     fn xdebug_coverage_function_ctor(
         function_name: *mut ::core::ffi::c_char,
     ) -> *mut xdebug_coverage_function;

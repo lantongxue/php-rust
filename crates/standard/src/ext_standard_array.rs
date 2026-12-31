@@ -1,3 +1,5 @@
+use crate::ext_standard_basic_functions::basic_globals;
+use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -203,9 +205,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
-    static mut basic_globals: php_basic_globals;
     fn imaxabs(__n: intmax_t) -> intmax_t;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
     fn php_random_default_algo() -> *const php_random_algo;
     fn php_random_default_status() -> *mut ::core::ffi::c_void;

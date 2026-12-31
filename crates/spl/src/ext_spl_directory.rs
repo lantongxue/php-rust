@@ -11,6 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_UnexpectedValueException;
+use php_c2rust_standard::ext_standard_file::file_globals;
+use php_zend_core::zend_string::zend_one_char_string;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
@@ -138,7 +141,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
     fn php_fgetcsv(
         stream: *mut php_stream,
         delimiter: ::core::ffi::c_char,
@@ -151,9 +153,7 @@ extern "C" {
         escape_str: *const zend_string,
         arg_num: uint32_t,
     ) -> ::core::ffi::c_int;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

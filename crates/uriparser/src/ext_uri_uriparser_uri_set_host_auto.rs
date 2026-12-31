@@ -1,3 +1,4 @@
+use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 extern "C" {
     fn uriSetHostRegNameMmW(
         uri: *mut UriUriW,
@@ -34,7 +35,6 @@ extern "C" {
         afterLast: *const ::core::ffi::c_char,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
-    static mut defaultMemoryManager: UriMemoryManager;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

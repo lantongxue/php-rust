@@ -1,3 +1,5 @@
+use crate::ext_xdebug_xdebug::xdebug_global_mode;
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_gc::gc_collect_cycles;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::zend_error;
@@ -28,8 +30,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut xdebug_globals: zend_xdebug_globals;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
 }
 pub type size_t = usize;

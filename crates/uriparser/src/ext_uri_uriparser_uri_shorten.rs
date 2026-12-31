@@ -1,3 +1,4 @@
+use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use crate::ext_uri_uriparser_uri_common::uriConstPwdA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriW;
@@ -39,7 +40,6 @@ extern "C" {
     ) -> UriBool;
     static uriConstPwdW: *const wchar_t;
     static uriConstParentW: *const wchar_t;
-    static mut defaultMemoryManager: UriMemoryManager;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

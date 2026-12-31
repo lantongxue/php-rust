@@ -30,8 +30,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    static mut zend_one_char_string: [*mut zend_string; 256];
-    static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
@@ -391,6 +389,8 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend_operators::zend_tolower_map;
+use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;

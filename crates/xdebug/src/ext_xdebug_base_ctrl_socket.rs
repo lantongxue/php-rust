@@ -1,3 +1,5 @@
+use crate::ext_xdebug_xdebug::xdebug_global_mode;
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_alloc::zend_memory_usage;
 use php_zend_helpers::decl2::{xdebug_str_new, xdebug_xml_add_child, xdebug_xml_node_init_ex};
 
@@ -32,8 +34,6 @@ pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut xdebug_globals: zend_xdebug_globals;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
     static mut stdout: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,

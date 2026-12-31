@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_UnexpectedValueException;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
 use php_zend_core::zend_alloc::_emalloc_112;
@@ -126,7 +127,6 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
     fn php_var_serialize_init() -> php_serialize_data_t;
     fn php_var_serialize_destroy(d: php_serialize_data_t);
     fn php_var_serialize(buf: *mut smart_str, struc: *mut zval, data: *mut php_serialize_data_t);

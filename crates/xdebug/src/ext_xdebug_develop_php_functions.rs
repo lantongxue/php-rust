@@ -1,3 +1,5 @@
+use crate::ext_xdebug_xdebug::xdebug_global_mode;
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_compile::executor_globals;
@@ -40,8 +42,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
     fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
-    static mut xdebug_globals: zend_xdebug_globals;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     static mut core_globals: _php_core_globals;
 }

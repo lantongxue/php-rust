@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_uri::ext_uri_php_uri::php_uri_struct_free;
 use php_zend_core::zend_execute_API::zend_call_known_function;
 use php_zend_core::zend_compile::executor_globals;
@@ -57,7 +58,6 @@ extern "C" {
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
     static mut core_globals: _php_core_globals;
-    static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

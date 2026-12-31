@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::php_file_le_pstream;
 use php_c2rust_main::main_streams::php_file_le_stream;
@@ -160,7 +161,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn sockatmark(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn hstrerror(__err_num: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    static mut file_globals: php_file_globals;
     fn fcntl(
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

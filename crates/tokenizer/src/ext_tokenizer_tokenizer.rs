@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
 use php_zend_core::zend_alloc::_emalloc_112;
@@ -75,9 +76,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
-extern "C" {
-    static mut zend_one_char_string: [*mut zend_string; 256];
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

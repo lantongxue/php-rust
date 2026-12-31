@@ -1,3 +1,4 @@
+use crate::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -102,7 +103,6 @@ extern "C" {
         read_mode: php_uri_component_read_mode,
         silent: bool,
     ) -> *mut php_uri;
-    static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

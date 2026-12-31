@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_UnexpectedValueException;
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -123,7 +124,6 @@ pub struct pcre2_real_match_data_8 { _private: [u8; 0] }
 pub struct _pcre_cache_entry { _private: [u8; 0] }
 
 extern "C" {
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
     fn php_pcre_split_impl(
         pce: *mut pcre_cache_entry,
         subject_str: *mut zend_string,

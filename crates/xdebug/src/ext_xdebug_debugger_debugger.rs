@@ -1,3 +1,5 @@
+use crate::ext_xdebug_xdebug::xdebug_global_mode;
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_known_strings;
@@ -61,8 +63,6 @@ extern "C" {
         num_key: ::core::ffi::c_ulong,
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;

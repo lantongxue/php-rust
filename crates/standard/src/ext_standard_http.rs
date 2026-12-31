@@ -1,3 +1,5 @@
+use crate::ext_standard_basic_functions::basic_globals;
+use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_compile::zend_unmangle_property_name_ex;
 use php_zend_core::zend_hash::_zend_new_array;
@@ -80,8 +82,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 extern "C" {
-    static mut basic_globals: php_basic_globals;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
 }

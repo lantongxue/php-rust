@@ -1,3 +1,4 @@
+use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 extern "C" {
     fn uriMakeOwnerMmA(
         uri: *mut UriUriA,
@@ -20,7 +21,6 @@ extern "C" {
         sourceRange: *const UriTextRangeA,
         memory: *mut UriMemoryManager,
     ) -> UriBool;
-    static mut defaultMemoryManager: UriMemoryManager;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

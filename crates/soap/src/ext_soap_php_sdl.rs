@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_soap_soap::soap_globals;
+use php_c2rust_standard::ext_standard_file::file_globals;
 use crate::ext_soap_php_xml::parse_namespace;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
@@ -57,7 +59,6 @@ pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
     fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
-    static mut soap_globals: zend_soap_globals;
     fn sdl_guess_convert_zval(
         ret: *mut zval,
         enc: encodeTypePtr,
@@ -77,7 +78,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn load_schema(ctx: *mut sdlCtx, schema: xmlNodePtr) -> ::core::ffi::c_int;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    static mut file_globals: php_file_globals;
     static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;

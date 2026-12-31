@@ -1,3 +1,5 @@
+use crate::ext_standard_basic_functions::basic_globals;
+use crate::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
@@ -126,13 +128,11 @@ extern "C" {
         read_mode: php_uri_component_read_mode,
         silent: bool,
     ) -> *mut php_uri;
-    static mut basic_globals: php_basic_globals;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

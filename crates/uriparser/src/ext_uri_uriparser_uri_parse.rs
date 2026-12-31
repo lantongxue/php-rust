@@ -1,3 +1,4 @@
+use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use crate::ext_uri_uriparser_uri_common::uriSafeToPointToA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriW;
@@ -19,7 +20,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn uriFixEmptyTrailSegmentW(uri: *mut UriUriW, memory: *mut UriMemoryManager);
     fn uriFixEmptyTrailSegmentA(uri: *mut UriUriA, memory: *mut UriMemoryManager);
-    static mut defaultMemoryManager: UriMemoryManager;
     fn wcslen(__s: *const wchar_t) -> ::core::ffi::c_ulong;
 }
 pub type UriBool = ::core::ffi::c_int;

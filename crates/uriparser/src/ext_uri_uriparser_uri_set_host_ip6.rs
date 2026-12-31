@@ -1,3 +1,4 @@
+use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use php_zend_helpers::sys::{memcpy};
 extern "C" {
     fn uriParseSingleUriExMmA(
@@ -37,7 +38,6 @@ extern "C" {
         uri: *mut UriUriW,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
-    static mut defaultMemoryManager: UriMemoryManager;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

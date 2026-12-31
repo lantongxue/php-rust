@@ -1,3 +1,4 @@
+use crate::ext_standard_basic_functions::basic_functions_module;
 use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -115,7 +116,6 @@ extern "C" {
         skip: skip_stream_t,
         features: *mut AvifInfoFeatures,
     ) -> AvifInfoStatus;
-    static mut basic_functions_module: zend_module_entry;
     fn uncompress(
         dest: *mut ::core::ffi::c_uchar,
         destLen: *mut ::core::ffi::c_ulong,

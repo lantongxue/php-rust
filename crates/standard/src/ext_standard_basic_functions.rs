@@ -1,3 +1,5 @@
+use crate::ext_standard_file::file_globals;
+use php_zend_core::zend_string::zend_one_char_string;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_write;
@@ -795,7 +797,6 @@ extern "C" {
         __nelem: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut environ: *mut *mut ::core::ffi::c_char;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     static mut core_globals: _php_core_globals;
@@ -813,7 +814,6 @@ extern "C" {
     ) -> *mut servent;
     fn getprotobyname(__name: *const ::core::ffi::c_char) -> *mut protoent;
     fn getprotobynumber(__proto: ::core::ffi::c_int) -> *mut protoent;
-    static mut file_globals: php_file_globals;
 }
 
 unsafe fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval) { zif_header_register_callback_extern(execute_data, return_value) }

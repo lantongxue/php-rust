@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_standard_basic_functions::basic_globals;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -144,9 +145,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 // for the pointer-only uses in this translation).
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
-extern "C" {
-    static mut basic_globals: php_basic_globals;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

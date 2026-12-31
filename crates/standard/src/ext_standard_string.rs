@@ -1,3 +1,7 @@
+use crate::ext_standard_basic_functions::basic_globals;
+use php_zend_core::zend_operators::zend_tolower_map;
+use php_zend_core::zend_operators::zend_toupper_map;
+use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -165,15 +169,11 @@ extern "C" {
         escape_str: *const zend_string,
         arg_num: uint32_t,
     ) -> ::core::ffi::c_int;
-    static mut basic_globals: php_basic_globals;
     fn zend_flf_parse_arg_str_slow(
         arg: *mut zval,
         dest: *mut *mut zend_string,
         arg_num: uint32_t,
     ) -> bool;
-    static mut zend_one_char_string: [*mut zend_string; 256];
-    static zend_tolower_map: [::core::ffi::c_uchar; 256];
-    static zend_toupper_map: [::core::ffi::c_uchar; 256];
     fn localeconv() -> *mut lconv;
     static mut sapi_module: sapi_module_struct;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_seek;
@@ -247,7 +248,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
-    static mut file_globals: php_file_globals;
     static mut sapi_globals: sapi_globals_struct;
     fn xmlCharStrdup(cur: *const ::core::ffi::c_char) -> *mut xmlChar;
     fn xmlBuildQName(

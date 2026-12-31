@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_hash::_zend_new_array_0;
@@ -12,7 +13,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut xdebug_globals: zend_xdebug_globals;
     static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;

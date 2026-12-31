@@ -1,4 +1,6 @@
 
+use crate::ext_xdebug_xdebug::xdebug_global_mode;
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_API::add_assoc_double_ex;
 use php_zend_core::zend_API::add_assoc_long_ex;
 use php_zend_core::zend_API::add_assoc_str_ex;
@@ -95,8 +97,6 @@ extern "C" {
         cb: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
         argument: *mut ::core::ffi::c_void,
     );
-    static mut xdebug_globals: zend_xdebug_globals;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     static mut stderr: *mut FILE;
     static mut core_globals: _php_core_globals;

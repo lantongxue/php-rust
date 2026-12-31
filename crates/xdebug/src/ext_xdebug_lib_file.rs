@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use crate::ext_xdebug_lib_log::xdebug_log_ex;
 use php_zend_helpers::sys::{fclose, fflush, fileno, fwrite};
 use php_zend_helpers::sys::{free, malloc, strcmp, strdup};
@@ -11,7 +12,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut xdebug_globals: zend_xdebug_globals;
     fn vfprintf(
         __s: *mut FILE,
         __format: *const ::core::ffi::c_char,
