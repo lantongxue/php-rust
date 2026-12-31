@@ -1,10 +1,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_estrdup;
 use crate::ext_dba_libinifile_inifile::inifile_version;
 use php_zend_helpers::core_api::{php_error_docref};
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{strlen};
 use crate::ext_dba_libinifile_inifile::inifile_alloc;
 pub type _IO_wide_data = php_zend_layout::IoWideData;

@@ -1,6 +1,8 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_string::zend_known_strings;
@@ -18,8 +20,8 @@ use php_zend_core::zend_operators::zend_str_toupper;
 use php_zend_core::zend_hash::_zend_hash_init;
 
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_hash_destroy};
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error};
+use php_zend_helpers::alloc::{_safe_emalloc};
 use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use php_zend_helpers::sys::{memcpy, strcmp, strlen, xmlStrEqual};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;

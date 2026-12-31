@@ -1,5 +1,6 @@
+use php_zend_core::zend_alloc::_efree;
 use crate::ext_bcmath_bcmath::bcmath_globals;
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::alloc::{_safe_emalloc};
 use php_zend_helpers::sys::{memset};
 use crate::ext_bcmath_libbcmath_src_div::bc_divide;
 use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;

@@ -1,3 +1,6 @@
+use php_c2rust_main::main_fopen_wrappers::expand_filepath;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::zend_argument_error;
@@ -15,10 +18,10 @@ use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_operators::zend_str_tolower_dup_ex;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
-use php_zend_helpers::core_api2::{expand_filepath};
+
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{php_error_docref, zend_hash_destroy};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{php_error_docref};
+
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, __xmlSaveNoEmptyTags, getcwd, xmlInitParser, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlStrEqual, xmlStrdup, xmlStrlen, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;

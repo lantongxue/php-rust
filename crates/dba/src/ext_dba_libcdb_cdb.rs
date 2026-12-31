@@ -1,7 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api2::{_php_stream_read, _php_stream_seek};
+
+use php_c2rust_main::main_streams::_php_stream_read;
+use php_c2rust_main::main_streams::_php_stream_seek;
 use crate::ext_dba_libcdb_uint32::uint32_unpack;
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{memcmp};

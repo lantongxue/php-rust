@@ -1,6 +1,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_dup;
+use php_zend_core::zend_hash::zend_hash_str_update;
+use php_zend_core::zend_object_handlers::zend_std_cast_object_tostring;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_exceptions::zend_ce_division_by_zero_error;
@@ -34,9 +39,9 @@ use php_zend_core::zend_hash::zend_new_pair;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_helpers::core_api3::{zend_parse_arg_long_slow};
-use php_zend_helpers::core_api2::{zend_std_cast_object_tostring};
+
 use php_c2rust_standard::ext_standard_math::rounding_mode_ce;
-use php_zend_helpers::core_api::{_zend_new_array, php_info_print_table_row, zend_argument_type_error, zend_array_dup, zend_hash_find, zend_hash_str_update, zend_hash_update, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_info_print_table_row, zend_argument_type_error, zend_hash_find, zend_hash_update};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;

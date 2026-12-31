@@ -1,3 +1,5 @@
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::object_init_ex;
@@ -17,7 +19,7 @@ use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_helpers::core_api2::{zend_objects_not_comparable};
 use crate::ext_curl_interface::curl_globals;
-use php_zend_helpers::core_api::{_zend_new_array, zend_argument_type_error, zend_hash_index_find, zval_ptr_dtor};
+use php_zend_helpers::core_api::{zend_argument_type_error, zend_hash_index_find};
 use php_zend_helpers::sys::{memcpy, strlen};
 use crate::ext_curl_interface::curl_share_ce;
 use crate::ext_curl_interface::curl_share_persistent_ce;

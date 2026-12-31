@@ -1,6 +1,15 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_streams::_php_stream_free;
+use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_hash_add_new;
+use php_zend_core::zend_hash::zend_hash_destroy;
+use php_zend_core::zend_hash::zend_hash_get_current_data_ex;
+use php_zend_core::zend_object_handlers::zend_std_cast_object_tostring;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
@@ -38,10 +47,10 @@ use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_list::zend_register_persistent_resource_ex;
 use php_zend_helpers::decl4::{dba_delete_cdb, dba_delete_db1, dba_delete_db4, dba_delete_dbm, dba_delete_flatfile, dba_delete_gdbm, dba_delete_inifile, dba_delete_lmdb, dba_delete_ndbm, dba_delete_tcadb, dba_exists_cdb, dba_exists_db1, dba_exists_db4, dba_exists_dbm, dba_exists_flatfile, dba_exists_gdbm, dba_exists_inifile, dba_exists_lmdb, dba_exists_ndbm, dba_exists_tcadb, dba_fetch_cdb, dba_fetch_db1, dba_fetch_db4, dba_fetch_dbm, dba_fetch_flatfile, dba_fetch_gdbm, dba_fetch_inifile, dba_fetch_lmdb, dba_fetch_ndbm, dba_fetch_tcadb, dba_firstkey_cdb, dba_firstkey_db1, dba_firstkey_db4, dba_firstkey_dbm, dba_firstkey_flatfile, dba_firstkey_gdbm, dba_firstkey_inifile, dba_firstkey_lmdb, dba_firstkey_ndbm, dba_firstkey_tcadb, dba_info_cdb, dba_info_db1, dba_info_db4, dba_info_dbm, dba_info_flatfile, dba_info_gdbm, dba_info_inifile, dba_info_lmdb, dba_info_ndbm, dba_info_tcadb, dba_nextkey_cdb, dba_nextkey_db1, dba_nextkey_db4, dba_nextkey_dbm, dba_nextkey_flatfile, dba_nextkey_gdbm, dba_nextkey_inifile, dba_nextkey_lmdb, dba_nextkey_ndbm, dba_nextkey_tcadb, dba_open_cdb, dba_open_db1, dba_open_db4, dba_open_dbm, dba_open_flatfile, dba_open_gdbm, dba_open_inifile, dba_open_lmdb, dba_open_ndbm, dba_open_tcadb, dba_optimize_cdb, dba_optimize_db1, dba_optimize_db4, dba_optimize_dbm, dba_optimize_flatfile, dba_optimize_gdbm, dba_optimize_inifile, dba_optimize_lmdb, dba_optimize_ndbm, dba_optimize_tcadb, dba_sync_cdb, dba_sync_db1, dba_sync_db4, dba_sync_dbm, dba_sync_flatfile, dba_sync_gdbm, dba_sync_inifile, dba_sync_lmdb, dba_sync_ndbm, dba_sync_tcadb, dba_update_cdb, dba_update_db1, dba_update_db4, dba_update_dbm, dba_update_flatfile, dba_update_gdbm, dba_update_inifile, dba_update_lmdb, dba_update_ndbm, dba_update_tcadb};
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, zend_objects_not_comparable, zend_std_cast_object_tostring};
+use php_zend_helpers::core_api2::{zend_objects_not_comparable};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, php_info_print_table_row, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_get_current_data_ex, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_hash_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex};
+
 use php_zend_helpers::sys::{fcntl};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;

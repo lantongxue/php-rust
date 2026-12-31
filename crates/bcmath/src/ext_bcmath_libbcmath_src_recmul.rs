@@ -1,5 +1,6 @@
+use php_zend_core::zend_alloc::_efree;
 use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::alloc::{_safe_emalloc};
 use crate::ext_bcmath_libbcmath_src_rmzero::_bc_rm_leading_zeros;
 use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
 

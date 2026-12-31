@@ -841,10 +841,11 @@ pub unsafe fn timelib_dump_rel_time(mut d: *mut timelib_rel_time) {
     }
     printf(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_helpers::toupper;
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{printf};
 use php_zend_helpers::sys::{__ctype_toupper_loc, fabs, floor};
 use php_zend_helpers::sys::{memcpy, strlen};

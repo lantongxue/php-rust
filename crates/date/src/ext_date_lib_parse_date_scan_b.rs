@@ -687,9 +687,10 @@ static timelib_month_lookup: php_zend_helpers::SyncStatic<[timelib_lookup_table;
         value: 0 as ::core::ffi::c_int,
     },
 ]);
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_ecalloc;
 use crate::ext_date_lib_parse_date_core::alloc_error_message as alloc_error_message;
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{memcpy};
 
 use crate::ext_date_lib_parse_date_core::add_error as add_error;
