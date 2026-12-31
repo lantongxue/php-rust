@@ -7062,3 +7062,39 @@ standard offset 2880。php-test
   Rust 化；standard offset 1760 起。可并行分片：
   dl 登记表、签名 safe 化按 crate；应用验证推送
   单线。php-test 不刷新。
+- 第 189 轮（2027-01-01）：unsafe 签名 safe 化整批
+  + 死定义删除 5 批 + docs。b1 干净体 pub/private
+  unsafe fn 候选 20 剥 unsafe，逐波恢复别名调用
+  eg_exception 4、hash/mbstring SIMD target_feature
+  6、zlib from_stream_mut 1，净 10 真签名 safe 化，
+  offset1760 双边同 21 过/1 失败/18 跳，7af0f90b6
+  （首验失败多次如实保留）。b2 死定义删除新杠杆：
+  pub unsafe fn 名全树仅定义处出现（无声明/调用/
+  引用/字符串）746 处/199 文件删除，pdo doc
+  comment 孤儿手修，offset1800 双边同 18 过/22 跳。
+  b3 死定义不动点续删 175 处（pub/私有/extern
+  unsafe），offset1840 双边同 0 过/3 失败/37 跳。
+  b4 不动点尾 45 处至 0，strip no_mangle 0，
+  offset1880 双边同 0 过/8 失败/32 跳。b5 死
+  pub fn 46 处删除，offset1920 双边同 28 过/
+  12 跳。各批 Rust 独有失败 0，php -m 79 行差
+  仅 oracle 缺 PECL，zend-type-core 测试 239。
+  度量拆分（git grep 口径）：unsafe 本身
+  27,362→26,382（-980：b1 签名 safe 化 -10，
+  b2-b4 死 unsafe 定义删除 -970，真消除非
+  ABI 内化），extern "C" 3,242→3,224，
+  no_mangle 3,093、static mut 2,616→2,612、
+  transmute 3,350→3,343、transmute_const 2,404、
+  export_name 83，*mut 246,815→243,920，
+  forbid 15+64、crate 98。VPS 剩 7.2G/target
+  5.9G（低于 10G 阈值，待无构建时持锁清理）。
+  尚未真正纯 Rust。登记：死定义不动点已清零
+  （count=1），pub unsafe count=2 仍 4,210
+  （多为定义+表引用/声明，须逐类判）；dl 217
+  登记不变（静态 199/不做 6/评估 12），
+  get_module 导出仅 dl_test/skeleton；下一轮
+  count=2 死定义分类（定义+extern 声明可删）、
+  dl 集成、剩余 extern 值使用回调型 Rust 化；
+  standard offset 2000 起。可并行分片：dl 登记
+  表、死定义按 crate；应用验证推送单线。
+  php-test 不刷新。
