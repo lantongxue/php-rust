@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_declare_class_constant_long;
 use php_zend_core::zend_API::zend_declare_class_constant_stringl;
@@ -258,7 +260,6 @@ extern "C" {
     fn _php_event_free_http_cb(cb: *mut php_event_http_cb_t);
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut executor_globals: zend_executor_globals;
     fn event_config_free(cfg: *mut event_config);
     fn event_base_free(_: *mut event_base);
     fn event_set_log_callback(cb: event_log_cb);
@@ -300,7 +301,6 @@ extern "C" {
         opts: uint64_t,
         settings: *const OPENSSL_INIT_SETTINGS,
     ) -> ::core::ffi::c_int;
-    static mut zend_ce_exception: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

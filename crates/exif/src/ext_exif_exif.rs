@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_API::add_index_double;
 use php_zend_core::zend_API::add_index_long;
 use php_zend_core::zend_API::add_index_string;
@@ -54,7 +56,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn expf(__x: ::core::ffi::c_float) -> ::core::ffi::c_float;
     fn logf(__x: ::core::ffi::c_float) -> ::core::ffi::c_float;
-    static mut module_registry: HashTable;
     fn _safe_femalloc(
         nmemb: size_t,
         size: size_t,
@@ -66,7 +67,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

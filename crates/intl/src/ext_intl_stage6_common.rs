@@ -10,6 +10,7 @@
 // (udatpg_*/ubrk_*/utext_*/u_*); ext/intl C/C++ never
 // compiled/linked as-is.
 
+pub use php_zend_core::zend_interfaces::zend_ce_countable;
 use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_helpers::core_api3::{_femalloc, _safe_femalloc};
 use crate::ext_intl_stage2_common::*;
@@ -246,7 +247,6 @@ extern "C" {
         ...
     );
     pub static mut zend_ce_aggregate: *mut zend_class_entry;
-    pub static mut zend_ce_countable: *mut zend_class_entry;
     pub fn zend_create_internal_iterator_zval(return_value: *mut zval, object: *mut zval);
     pub fn zend_illegal_container_offset(
         ce_name: *mut zend_string,

@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_error;
 use crate::ext_dom_domexception::php_dom_throw_error;
 
@@ -11,8 +13,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

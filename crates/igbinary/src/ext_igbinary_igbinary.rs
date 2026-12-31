@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend::zend_error;
@@ -112,10 +115,7 @@ extern "C" {
         class_type: *mut zend_class_entry,
     ) -> *mut HashTable;
     static mut zend_string_init_existing_interned: zend_string_init_existing_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn zend_get_property_info_for_slot_slow(
         obj: *mut zend_object,
         slot: *mut zval,

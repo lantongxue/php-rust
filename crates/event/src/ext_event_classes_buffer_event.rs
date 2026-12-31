@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_is_callable;
 use php_zend_core::zend_API::zend_parse_parameters;
@@ -31,7 +32,6 @@ pub struct ssl_cipher_st {
     _private: [u8; 0],
 }
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
     fn evutil_parse_sockaddr_port(
         str: *const ::core::ffi::c_char,
         out: *mut sockaddr,

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_alloc::_ecalloc;
@@ -53,7 +54,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    static mut zend_known_strings: *mut *mut zend_string;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,

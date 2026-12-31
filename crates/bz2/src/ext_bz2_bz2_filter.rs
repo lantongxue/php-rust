@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_alloc::__zend_calloc;
 use php_zend_core::zend_alloc::_ecalloc;
@@ -23,7 +24,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut executor_globals: zend_executor_globals;
     fn BZ2_bzCompressInit(
         strm: *mut bz_stream,
         blockSize100k: ::core::ffi::c_int,

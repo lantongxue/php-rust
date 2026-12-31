@@ -5,6 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_compile::zend_dirname;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend::zend_spprintf;
@@ -101,11 +104,8 @@ extern "C" {
     fn php_handle_aborted_connection();
     static mut fpm_globals: fpm_globals_s;
     static mut stdout: *mut FILE;
-    static mut module_registry: HashTable;
     fn display_ini_entries(module: *mut zend_module_entry);
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     static mut core_globals: _php_core_globals;

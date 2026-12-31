@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_declare_typed_class_constant;
 use php_zend_core::zend::zend_error;
@@ -69,10 +72,7 @@ extern "C" {
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_ce_error: *mut zend_class_entry;
     static mut sapi_module: sapi_module_struct;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;

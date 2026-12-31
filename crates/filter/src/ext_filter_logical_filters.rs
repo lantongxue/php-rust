@@ -1,4 +1,5 @@
 
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::get_active_function_name;
 use php_zend_core::zend::zend_value_error;
 use crate::ext_filter_sanitizing_filters::php_filter_url;
@@ -34,7 +35,6 @@ extern "C" {
         silent: bool,
     ) -> *mut php_uri;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    static mut executor_globals: zend_executor_globals;
     // Round 508: bundled-pcre2 rename, mapped like ext_pcre (build.rs).
     #[link_name = "pcre2_match_8"]
     fn php_pcre2_match(

@@ -1,3 +1,8 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_exceptions::zend_ce_exception;
+use php_zend_core::zend_interfaces::zend_ce_countable;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_class_implements;
@@ -399,14 +404,9 @@ extern "C" {
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     static mut xmlFree: xmlFreeFunc;
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
-    static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_aggregate: *mut zend_class_entry;
-    static mut zend_ce_countable: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

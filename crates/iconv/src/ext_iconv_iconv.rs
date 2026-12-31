@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_API::add_next_index_stringl;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -53,8 +55,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     static mut sapi_globals: sapi_globals_struct;
     fn gnu_get_libc_version() -> *const ::core::ffi::c_char;
 }

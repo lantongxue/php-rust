@@ -1,3 +1,4 @@
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_API::object_init_ex;
@@ -48,7 +49,6 @@ extern "C" {
         lev: *mut evconnlistener,
         errorcb: evconnlistener_errorcb,
     );
-    static mut zend_ce_exception: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

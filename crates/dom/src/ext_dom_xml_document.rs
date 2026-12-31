@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
@@ -35,7 +36,6 @@ extern "C" {
         require_well_formed: bool,
         private_data: *mut php_dom_private_data,
     ) -> ::core::ffi::c_int;
-    static mut executor_globals: zend_executor_globals;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlOutputBufferCreateFilename(
         URI: *const ::core::ffi::c_char,

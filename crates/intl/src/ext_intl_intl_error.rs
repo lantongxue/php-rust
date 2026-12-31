@@ -9,7 +9,6 @@ extern "C" {
         src_len: int32_t,
         status: *mut UErrorCode,
     ) -> *mut zend_string;
-    static mut zend_empty_string: *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -361,6 +360,7 @@ pub struct _zend_intl_globals {
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_execute_API::get_active_function_or_method_name;
 use php_zend_core::zend_execute_API::zend_is_executing;
 use php_zend_core::zend_string::zend_string_concat3;

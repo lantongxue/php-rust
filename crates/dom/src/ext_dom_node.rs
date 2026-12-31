@@ -1,6 +1,9 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_parse_parameters;
@@ -79,9 +82,6 @@ extern "C" {
     fn php_dom_private_data_create() -> *mut php_dom_private_data;
     static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
     static php_dom_obj_map_attributes: php_dom_obj_map_handler;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
     fn xmlOutputBufferCreateFilename(
         URI: *const ::core::ffi::c_char,

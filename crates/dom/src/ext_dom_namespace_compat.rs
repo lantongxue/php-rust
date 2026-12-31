@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_hash::zend_hash_index_lookup;
 use php_zend_core::zend_hash::zend_hash_real_init_mixed;
@@ -12,7 +13,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
     static mut xmlMalloc: xmlMallocFunc;
     static mut xmlFree: xmlFreeFunc;
 }

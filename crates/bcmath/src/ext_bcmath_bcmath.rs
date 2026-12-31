@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_class_implements;
@@ -67,8 +69,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;
 }

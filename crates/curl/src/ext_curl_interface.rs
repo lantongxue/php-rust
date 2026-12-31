@@ -1,3 +1,7 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_execute_API::get_active_function_name;
 use php_zend_core::zend_API::object_init_ex;
@@ -95,10 +99,6 @@ extern "C" {
     static mut stderr: *mut FILE;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn curl_mime_init(easy: *mut ::core::ffi::c_void) -> *mut curl_mime;
     fn curl_mime_free(mime: *mut curl_mime);
     fn curl_mime_addpart(mime: *mut curl_mime) -> *mut curl_mimepart;

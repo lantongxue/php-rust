@@ -24,8 +24,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     static __gmp_version: *const ::core::ffi::c_char;
     fn __gmp_randinit_mt(_: gmp_randstate_ptr);
     fn __gmp_randseed(_: gmp_randstate_ptr, _: mpz_srcptr);
@@ -438,6 +436,8 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const _IS_BOOL: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
 pub const _IS_NUMBER: ::core::ffi::c_int = 19;
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::object_properties_load;
 use php_zend_core::zend_API::zend_argument_error;

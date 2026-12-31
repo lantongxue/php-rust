@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_ini_parser::zend_parse_ini_string;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
@@ -50,7 +51,6 @@ extern "C" {
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
-    static mut zend_known_strings: *mut *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

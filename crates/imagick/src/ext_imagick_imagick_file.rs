@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_replace_error_handling;
 use php_zend_core::zend_API::zend_restore_error_handling;
 use php_zend_core::zend_alloc::_estrdup;
@@ -23,7 +24,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _MagickWand = php_zend_layout::Magickwand;
 extern "C" {
-    static mut executor_globals: zend_executor_globals;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,

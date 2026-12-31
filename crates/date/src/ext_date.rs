@@ -1,6 +1,11 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::add_index_long;
 use php_zend_core::zend_API::add_index_string;
 use php_zend_core::zend_API::add_next_index_long;
@@ -234,17 +239,12 @@ extern "C" {
     fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_parse_arg_number_slow(arg: *mut zval, dest: *mut *mut zval, arg_num: uint32_t) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn timelib_get_time_zone_info(
         ts: timelib_sll,
         tz: *mut timelib_tzinfo,
     ) -> *mut timelib_time_offset;
     fn timelib_time_offset_dtor(t: *mut timelib_time_offset);
     static mut zend_ce_aggregate: *mut zend_class_entry;
-    static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
 }
 pub type size_t = usize;

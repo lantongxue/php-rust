@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_helpers::decl2::{xmlHasProp};
 use php_lexbor_helpers::decl::{lexbor_dobject_calloc, lexbor_str_data_ncasecmp, lexbor_str_data_ncmp};
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
@@ -27,7 +28,6 @@ extern "C" {
     ) -> bool;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     static zend_tolower_map: [::core::ffi::c_uchar; 256];
-    static mut executor_globals: zend_executor_globals;
     static mut xmlFree: xmlFreeFunc;
 }
 pub type xmlChar = ::core::ffi::c_uchar;

@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_execute_API::zend_call_function;
 use php_zend_core::zend_API::zend_try_assign_typed_ref_long;
 use php_zend_core::zend_API::zend_try_assign_typed_ref_string;
@@ -37,13 +39,11 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type event_base = php_zend_layout::EventBase;
 extern "C" {
-    static mut executor_globals: zend_executor_globals;
     fn getsockname(
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    static mut zend_ce_exception: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_c2rust_lexbor::ext_lexbor_ns::lxb_ns_data_by_link;
 use php_zend_helpers::sys::{memset, strlen, xmlStrEqual, xmlStrlen};
 use php_c2rust_lexbor::ext_lexbor_tag::lxb_tag_data_by_name;
@@ -94,7 +95,6 @@ extern "C" {
         ctx: *mut dom_html5_serialize_context,
         node: *const xmlNode,
     ) -> zend_result;
-    static mut executor_globals: zend_executor_globals;
     fn xmlOutputBufferCreateIO(
         iowrite: xmlOutputWriteCallback,
         ioclose: xmlOutputCloseCallback,

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_read_property_ex;
 use php_zend_core::zend_object_handlers::zend_get_properties_for;
 use php_zend_core::zend_object_handlers::zend_get_recursion_guard;
@@ -43,7 +44,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

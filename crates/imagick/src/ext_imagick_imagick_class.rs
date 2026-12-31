@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_next_index_double;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::add_next_index_string;
@@ -97,7 +98,6 @@ extern "C" {
         filename_len: size_t,
     ) -> zend_bool;
     fn php_imagick_file_deinit(file: *mut php_imagick_file_t);
-    static mut executor_globals: zend_executor_globals;
     fn MagickSetIteratorIndex(_: *mut MagickWand, _: ssize_t) -> MagickBooleanType;
     fn DestroyMagickWand(_: *mut MagickWand) -> *mut MagickWand;
     fn CloneMagickWand(_: *const MagickWand) -> *mut MagickWand;

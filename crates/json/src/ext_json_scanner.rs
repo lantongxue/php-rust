@@ -9,7 +9,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -215,6 +214,7 @@ pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_strtod::zend_strtod;
 use php_zend_helpers::zval_gc_flags;
 use php_zend_helpers::sys::{memcpy, strncmp, strtoll};
