@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::zend_hash::zend_hash_str_find;
@@ -53,7 +54,6 @@ pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
     static mut xdebug_handler_dbgp: xdebug_remote_handler;
     static mut xdebug_globals: zend_xdebug_globals;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn sprintf(
         __s: *mut ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,

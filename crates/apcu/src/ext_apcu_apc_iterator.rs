@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_apcu_php_apc::apc_user_cache;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -98,7 +99,6 @@ extern "C" {
     fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
     fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
     fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    static mut apc_user_cache: *mut _apc_cache_t;
     fn apc_time() -> time_t;
     fn apc_stack_size(stack: *mut apc_stack_t) -> ::core::ffi::c_int;
     fn apc_stack_push(stack: *mut apc_stack_t, item: *mut ::core::ffi::c_void);

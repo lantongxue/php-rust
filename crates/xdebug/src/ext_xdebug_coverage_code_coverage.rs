@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_API::add_assoc_zval_ex;
@@ -71,7 +72,6 @@ extern "C" {
         num_key: ::core::ffi::c_ulong,
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_filter_run_internal(
         fse: *mut function_stack_entry,
         group: ::core::ffi::c_int,

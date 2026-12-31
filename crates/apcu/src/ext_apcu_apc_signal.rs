@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 
+use crate::ext_apcu_php_apc::apc_user_cache;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -47,7 +48,6 @@ use crate::ext_apcu_php_apc::apcu_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut apc_user_cache: *mut _apc_cache_t;
     fn sigaction(
         __sig: ::core::ffi::c_int,
         __act: *const sigaction,
