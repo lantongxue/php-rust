@@ -6901,3 +6901,44 @@ standard offset 2880。php-test
   名义簇、dl 集成、锚点清除后声明转换/剥导出续；
   standard offset 800 起。可并行分片：lexbor 锚点按
   crate、dl 登记表；应用验证推送单线。php-test 不刷新。
+
+- 第 185 轮（2026-12-31）：lexbor 具体名义簇整簇收敛
+  5 批 + docs。b1 lxb_html_tree 31 副本：lexbor-layout
+  NominalLxbHtmlTree（tokenizer Self 构造）+
+  NominalLxbHtmlDocument（parse_cb 簇内构造，断
+  tree→document→parse_cb→tree 环），107 处 document
+  别名改名义型、lexbor-helpers 声明同步；首验 E0391
+  与 helpers E0308 如实保留后修正，offset840 双边同
+  40 过。b2 lxb_css_parser/cb_block 各 21 副本：
+  NominalLxbCssParser2（rule/state/cbx Self 构造）+
+  NominalLxbCssCbx union + cb 名义簇（at_rule/
+  qualified_rule 名义 struct 断 block 环）；首验
+  E0391 多次如实保留，offset880 双边同 40 过。b3
+  lxb_encoding_data 10 副本 NominalLxbEncodingData2
+  （encode/decode Self 构造，lexbor-unicode 补
+  lexbor-layout 依赖）；lxb_dom_document_type 别名化
+  首验 E0391（node→document→doctype→node 环）恢复
+  8 副本登记，须 dom node/document 名义簇；offset920
+  双边同 27 过/13 跳。b4 锚点清除后 extern 声明改
+  use 候选 116 处/53 文件逐波恢复净 3 文件，
+  offset960 双边同 21 过/19 跳。b5 剥无引用
+  no_mangle 9 处/7 文件，offset1000 双边同 22 过/
+  18 跳。各批 Rust 独有失败 0，php -m 79 行差仅
+  oracle 缺 PECL，zend-type-core 测试 239。度量拆分
+  （git grep 口径）：unsafe 本身 27,403→27,432
+  （+29 为 layout 名义簇 fn 型 unsafe 字面量，名义化
+  不消 unsafe 定义，不冒充消除），extern "C"
+  5,070→5,062，no_mangle 3,104→3,095，static mut
+  2,616、transmute 3,386、transmute_const 2,404、
+  export_name 83 持平，*mut 247,472→247,044
+  （结构体副本删除），forbid 15+64、crate 98。VPS
+  剩 7.8G/target 5.9G（低于 10G 阈值，待无构建时
+  持锁清理）。尚未真正纯 Rust。登记：lexbor
+  html_tree/css_parser/cb_block/encoding_data 多副本
+  清零；剩余锚点 lxb_dom_document_type 8 全副本 +
+  2 opaque（dom node/document 簇）、其它锚点按普查；
+  dl 217 登记不变（静态 199/不做 6/评估 12）；
+  下一轮 dom 名义簇、dl 集成、声明转换/剥导出续；
+  standard offset 1040 起。可并行分片：锚点按
+  crate、dl 登记表；应用验证推送单线。php-test
+  不刷新。
