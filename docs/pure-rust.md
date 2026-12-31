@@ -6982,3 +6982,41 @@ standard offset 2880。php-test
   safe 化评估；standard offset 1280 起。可并行
   分片：锚点按 crate、dl 登记表；应用验证推送
   单线。php-test 不刷新。
+
+- 第 187 轮（2026-12-31）：剩余小锚点 + 声明转换续
+  3 批 + docs（b3/b4 净 0 登记）。b1 VaListImpl
+  9 份 crate 副本（apcu/fpm/imagick/main/opcache/
+  phpdbg/standard/xdebug/zend_test valist.rs）改
+  zend-core zend_va_list 再导出，offset1320 双边同
+  32 过/8 跳。b2 小锚点同体别名：conf_method_st
+  （openssl 2 副本）、pdo_pgsql_db_handle（pdo 2 副本
+  + 删重复 inherent impl bitfield 方法）、
+  _spl_filesystem_object（phar 2 副本改 spl 型）；
+  intl zend_value 别名首验 zend_array 锚点型不匹配
+  恢复登记，offset1360 双边同 35 过/5 跳。b3 同
+  crate 声明改 use 候选 112 处/49 文件逐波恢复净 0，
+  offset1400 双边同 37 过/1 失败/2 跳。b4 跨 crate
+  候选 32 处/10 文件逐波恢复净 0，offset1440 双边
+  同 34 过/6 跳。b5 剥 no_mangle 2 处、static 0，
+  offset1480 双边同 29 过/11 跳。各批 Rust 独有
+  失败 0，php -m 79 行差仅 oracle 缺 PECL，
+  zend-type-core 测试 239。unsafe 签名普查：
+  unsafe fn 定义行 26,606（pub 14,610/私有 11,833/
+  pub(crate) 163）、unsafe 块仅 232，签名 safe 化
+  须函数体引用化/隔离包装整批推进。度量拆分
+  （git grep 口径）：unsafe 本身 27,437→27,401
+  （-36 为 valist 副本删除的 unsafe fn/transmute
+  字面量，非签名 safe 化，不冒充消除），extern "C"
+  5,062→5,060，no_mangle 3,095→3,093，static mut
+  2,616、transmute_const 2,404、export_name 83
+  持平，transmute 3,386→3,350，*mut
+  246,938→246,815，forbid 15+64、crate 98。VPS
+  剩 7.5G/target 5.9G（低于 10G 阈值，待无构建时
+  持锁清理）。尚未真正纯 Rust。登记：多副本
+  struct/union 仅 SIMD loadu/storeu 各约 10 与
+  zend_value/pcre2_real_compile_context_8 各 3
+  副本；dl 217 登记不变（静态 199/不做 6/评估
+  12）；下一轮 dl 集成、SIMD 副本收敛、unsafe
+  签名 safe 化整批评估；standard offset 1520 起。
+  可并行分片：dl 登记表、锚点按 crate；应用验证
+  推送单线。php-test 不刷新。
