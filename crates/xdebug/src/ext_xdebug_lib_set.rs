@@ -5,9 +5,10 @@ pub type size_t = usize;
 pub type _xdebug_set = php_zend_layout::XdebugSet;
 pub type xdebug_set = _xdebug_set;
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_set_create(
+pub extern "C" fn xdebug_set_create(
     mut size: ::core::ffi::c_uint,
 ) -> *mut xdebug_set {
+    unsafe {
     let mut tmp: *mut xdebug_set = ::core::ptr::null_mut::<xdebug_set>();
     tmp = calloc(1 as size_t, ::core::mem::size_of::<xdebug_set>() as size_t)
         as *mut xdebug_set;
@@ -21,6 +22,7 @@ pub unsafe extern "C" fn xdebug_set_create(
         );
     (*tmp).setinfo = calloc(1 as size_t, size as size_t) as *mut ::core::ffi::c_uchar;
     return tmp;
+    }
 }
 pub fn xdebug_set_free(mut set: *mut xdebug_set) {
     unsafe {

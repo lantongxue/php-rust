@@ -476,9 +476,10 @@ pub const XDEBUG_CONTROL_SOCKET_OFF: ::core::ffi::c_int = 1 as ::core::ffi::c_in
 pub const XDEBUG_CONTROL_SOCKET_DEFAULT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const XDEBUG_CONTROL_SOCKET_TIME: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_init_library_globals(
+pub extern "C" fn xdebug_init_library_globals(
     mut xg: *mut xdebug_library_globals_t,
 ) {
+    unsafe {
     (*xg).headers = ::core::ptr::null_mut::<xdebug_llist>();
     (*xg).mode_from_environment = 0 as ::core::ffi::c_int;
     (*xg).log_file = ::core::ptr::null_mut::<FILE>();
@@ -498,6 +499,7 @@ pub unsafe extern "C" fn xdebug_init_library_globals(
     );
     (*xdebug_globals.as_ptr()).settings.library.log_level = 0 as zend_long;
     (*xg).diagnosis_buffer = ::core::ptr::null_mut::<xdebug_str>();
+    }
 }
 pub fn xdebug_library_zend_startup() {
     unsafe {
@@ -1334,9 +1336,10 @@ pub fn xdebug_lib_start_if_mode_is_trigger(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_get_stack_frame(
+pub extern "C" fn xdebug_get_stack_frame(
     mut nr: ::core::ffi::c_int,
 ) -> *mut function_stack_entry {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
         return ::core::ptr::null_mut::<function_stack_entry>();
     }
@@ -1352,6 +1355,7 @@ pub unsafe extern "C" fn xdebug_get_stack_frame(
             .wrapping_sub(nr as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
+    }
 }
 fn xdebug_used_var_hash_from_llist_dtor(
     mut data: *mut ::core::ffi::c_void,
@@ -1373,9 +1377,10 @@ fn xdebug_compare_le_xdebug_str(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_declared_var_hash_from_llist(
+pub extern "C" fn xdebug_declared_var_hash_from_llist(
     mut list: *mut xdebug_llist,
 ) -> *mut xdebug_hash {
+    unsafe {
     let mut tmp: *mut xdebug_hash = ::core::ptr::null_mut::<xdebug_hash>();
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
@@ -1405,33 +1410,42 @@ pub unsafe extern "C" fn xdebug_declared_var_hash_from_llist(
         le = (*le).next as *mut xdebug_llist_element;
     }
     return tmp;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_lib_set_active_data(
+pub extern "C" fn xdebug_lib_set_active_data(
     mut execute_data: *mut zend_execute_data,
 ) {
+    unsafe {
     (*xdebug_globals.as_ptr()).globals.library.active_execute_data = execute_data;
     (*xdebug_globals.as_ptr()).globals.library.active_object = if php_zend_type_core::ptr_is_present(execute_data.is_null()) {
         &raw mut (*execute_data).This
     } else {
         ::core::ptr::null_mut::<zval>()
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_lib_set_active_stack_entry(
+pub extern "C" fn xdebug_lib_set_active_stack_entry(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     (*xdebug_globals.as_ptr()).globals.library.active_stack_entry = fse;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_lib_set_active_symbol_table(
+pub extern "C" fn xdebug_lib_set_active_symbol_table(
     mut symbol_table: *mut HashTable,
 ) {
+    unsafe {
     (*xdebug_globals.as_ptr()).globals.library.active_symbol_table = symbol_table;
+    }
 }
-pub unsafe fn xdebug_lib_has_active_data() -> ::core::ffi::c_int {
+pub fn xdebug_lib_has_active_data() -> ::core::ffi::c_int {
+    unsafe {
     return php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.active_execute_data.is_null())
         as ::core::ffi::c_int;
+    }
 }
 pub fn xdebug_lib_has_active_function() -> ::core::ffi::c_int {
     unsafe {
@@ -1445,12 +1459,16 @@ pub fn xdebug_lib_has_active_object() -> ::core::ffi::c_int {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_lib_has_active_symbol_table() -> ::core::ffi::c_int {
+pub extern "C" fn xdebug_lib_has_active_symbol_table() -> ::core::ffi::c_int {
+    unsafe {
     return php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.active_symbol_table.is_null())
         as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_lib_get_active_data() -> *mut zend_execute_data {
+pub fn xdebug_lib_get_active_data() -> *mut zend_execute_data {
+    unsafe {
     return (*xdebug_globals.as_ptr()).globals.library.active_execute_data;
+    }
 }
 pub fn xdebug_lib_get_active_func_oparray() -> *mut zend_op_array {
     unsafe {
@@ -1730,9 +1748,10 @@ fn xdebug_declared_var_dtor(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_lib_register_compiled_variables(
+pub extern "C" fn xdebug_lib_register_compiled_variables(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_present((*fse).declared_vars.is_null()) {
         return;
@@ -1757,6 +1776,7 @@ pub unsafe extern "C" fn xdebug_lib_register_compiled_variables(
             ) as *const ::core::ffi::c_void,
         );
         i = i.wrapping_add(1);
+    }
     }
 }
 pub fn xdebug_lib_path_mapping_enabled() -> bool {

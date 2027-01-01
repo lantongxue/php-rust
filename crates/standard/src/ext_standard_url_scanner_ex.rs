@@ -506,10 +506,12 @@ pub const PHP_OUTPUT_HANDLER_FINAL: ::core::ffi::c_int = 0x8 as ::core::ffi::c_i
 pub const PHP_OUTPUT_HANDLER_CONT: ::core::ffi::c_int = PHP_OUTPUT_HANDLER_WRITE;
 pub const PHP_OUTPUT_HANDLER_END: ::core::ffi::c_int = PHP_OUTPUT_HANDLER_FINAL;
 pub const PHP_OUTPUT_HANDLER_STDFLAGS: ::core::ffi::c_int = 0x70 as ::core::ffi::c_int;
-unsafe fn tag_dtor(mut zv: *mut zval) {
+fn tag_dtor(mut zv: *mut zval) {
+    unsafe {
     free((*zv).value.ptr);
+    }
 }
-unsafe fn php_ini_on_update_tags(
+fn php_ini_on_update_tags(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -518,6 +520,7 @@ unsafe fn php_ini_on_update_tags(
     mut stage: ::core::ffi::c_int,
     mut is_session: bool,
 ) -> zend_result {
+    unsafe {
     let mut ctx: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -606,8 +609,9 @@ unsafe fn php_ini_on_update_tags(
     }
     _efree(tmp as *mut ::core::ffi::c_void);
     return SUCCESS;
+    }
 }
-unsafe fn OnUpdateSessionTags(
+fn OnUpdateSessionTags(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -615,6 +619,7 @@ unsafe fn OnUpdateSessionTags(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if !zend_string_starts_with_cstr(
         new_value,
         b"a=href,area=href,frame=src,form=\0" as *const u8 as *const ::core::ffi::c_char,
@@ -636,8 +641,9 @@ unsafe fn OnUpdateSessionTags(
         stage,
         php_zend_type_core::value_is_nonzero(true_0),
     ) as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateOutputTags(
+fn OnUpdateOutputTags(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -645,6 +651,7 @@ unsafe fn OnUpdateOutputTags(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return php_ini_on_update_tags(
         entry,
         new_value,
@@ -654,8 +661,9 @@ unsafe fn OnUpdateOutputTags(
         stage,
         php_zend_type_core::value_is_nonzero(false_0),
     ) as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_ini_on_update_hosts(
+fn php_ini_on_update_hosts(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -664,6 +672,7 @@ unsafe fn php_ini_on_update_hosts(
     mut stage: ::core::ffi::c_int,
     mut is_session: bool,
 ) -> zend_result {
+    unsafe {
     let mut hosts: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -728,8 +737,9 @@ unsafe fn php_ini_on_update_hosts(
     }
     _efree(tmp as *mut ::core::ffi::c_void);
     return SUCCESS;
+    }
 }
-unsafe fn OnUpdateSessionHosts(
+fn OnUpdateSessionHosts(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -737,6 +747,7 @@ unsafe fn OnUpdateSessionHosts(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*new_value).len) {
         php_error_docref(
             b"session.configuration\0" as *const u8 as *const ::core::ffi::c_char,
@@ -754,8 +765,9 @@ unsafe fn OnUpdateSessionHosts(
         stage,
         php_zend_type_core::value_is_nonzero(true_0),
     ) as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateOutputHosts(
+fn OnUpdateOutputHosts(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -763,6 +775,7 @@ unsafe fn OnUpdateOutputHosts(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return php_ini_on_update_hosts(
         entry,
         new_value,
@@ -772,6 +785,7 @@ unsafe fn OnUpdateOutputHosts(
         stage,
         php_zend_type_core::value_is_nonzero(false_0),
     ) as ::core::ffi::c_int;
+    }
 }
 static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -868,13 +882,14 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = php_
         },
     ]);
 #[inline]
-unsafe fn append_modified_url(
+fn append_modified_url(
     mut url: *mut smart_str,
     mut dest: *mut smart_str,
     mut url_app: *mut smart_str,
     mut separator: *const zend_string,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut url_parts: *mut php_url = ::core::ptr::null_mut::<php_url>();
     smart_str_0(url);
     url_parts = php_url_parse_ex(
@@ -1009,13 +1024,15 @@ unsafe fn append_modified_url(
         );
     }
     php_url_free(url_parts);
+    }
 }
 #[inline]
-unsafe fn tag_arg(
+fn tag_arg(
     mut ctx: *mut url_adapt_state_ex_t,
     mut quotes: ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut f: ::core::ffi::c_char = 0 as ::core::ffi::c_char;
     *(&raw mut (*(*ctx).arg.s).val as *mut ::core::ffi::c_char)
         .offset((*(*ctx).arg.s).len as isize) = '\0' as i32 as ::core::ffi::c_char;
@@ -1043,20 +1060,24 @@ unsafe fn tag_arg(
     if php_zend_type_core::value_is_nonzero(quotes) {
         smart_str_appendc(&raw mut (*ctx).result, type_0);
     }
+    }
 }
 #[inline]
-unsafe fn passthru(
+fn passthru(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     smart_str_appendl(
         &raw mut (*ctx).result,
         start,
         xp.offset_from(start) as ::core::ffi::c_long as size_t,
     );
+    }
 }
-unsafe fn check_http_host(mut target: *mut ::core::ffi::c_char) -> zend_result {
+fn check_http_host(mut target: *mut ::core::ffi::c_char) -> zend_result {
+    unsafe {
     let mut host: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut host_tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1101,8 +1122,10 @@ unsafe fn check_http_host(mut target: *mut ::core::ffi::c_char) -> zend_result {
         zend_string_release_ex(host_tmp as *mut zend_string, false);
     }
     return FAILURE;
+    }
 }
-unsafe fn check_host_whitelist(mut ctx: *mut url_adapt_state_ex_t) -> zend_result {
+fn check_host_whitelist(mut ctx: *mut url_adapt_state_ex_t) -> zend_result {
+    unsafe {
     let mut url_parts: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut allowed_hosts: *mut HashTable = if php_zend_type_core::value_is_nonzero((*ctx).type_0) {
         &raw mut (*basic_globals.as_ptr()).url_adapt_session_hosts_ht
@@ -1164,12 +1187,14 @@ unsafe fn check_host_whitelist(mut ctx: *mut url_adapt_state_ex_t) -> zend_resul
     }
     php_url_free(url_parts);
     return SUCCESS;
+    }
 }
-unsafe fn handle_form(
+fn handle_form(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut doit: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*(*ctx).form_app.s).len > 0 as size_t {
         match (*(*ctx).tag.s).len {
@@ -1191,13 +1216,15 @@ unsafe fn handle_form(
     if php_zend_type_core::value_is_nonzero(doit) {
         smart_str_append_smart_str(&raw mut (*ctx).result, &raw mut (*ctx).form_app);
     }
+    }
 }
 #[inline]
-unsafe fn handle_tag(
+fn handle_tag(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut ok: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut i: ::core::ffi::c_uint = 0;
     if php_zend_type_core::ptr_is_present((*ctx).tag.s.is_null()) {
@@ -1268,13 +1295,15 @@ unsafe fn handle_tag(
     } else {
         STATE_PLAIN as ::core::ffi::c_int
     };
+    }
 }
 #[inline]
-unsafe fn handle_arg(
+fn handle_arg(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ctx).arg.s.is_null()) {
         (*(*ctx).arg.s).len = 0 as size_t;
     }
@@ -1294,15 +1323,17 @@ unsafe fn handle_arg(
     } else {
         (*ctx).attr_type = ATTR_NORMAL as ::core::ffi::c_int;
     };
+    }
 }
 #[inline]
-unsafe fn handle_val(
+fn handle_val(
     mut ctx: *mut url_adapt_state_ex_t,
     mut start: *mut ::core::ffi::c_char,
     mut xp: *mut ::core::ffi::c_char,
     mut quotes: ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_char,
 ) {
+    unsafe {
     smart_str_setl(
         &raw mut (*ctx).val,
         start.offset(quotes as ::core::ffi::c_int as isize),
@@ -1322,13 +1353,15 @@ unsafe fn handle_val(
         );
     }
     tag_arg(ctx, quotes, type_0);
+    }
 }
 #[inline]
-unsafe fn xx_mainloop(
+fn xx_mainloop(
     mut ctx: *mut url_adapt_state_ex_t,
     mut newdata: *const ::core::ffi::c_char,
     mut newlen: size_t,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut q: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -3354,15 +3387,17 @@ unsafe fn xx_mainloop(
         );
     }
     (*(*ctx).buf.s).len = rest;
+    }
 }
 
-unsafe fn url_adapt_ext(
+fn url_adapt_ext(
     mut src: *const ::core::ffi::c_char,
     mut srclen: size_t,
     mut newlen: *mut size_t,
     mut do_flush: bool,
     mut ctx: *mut url_adapt_state_ex_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut retval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     xx_mainloop(ctx, src, srclen);
     if php_zend_type_core::ptr_is_absent((*ctx).result.s.is_null()) {
@@ -3389,8 +3424,10 @@ unsafe fn url_adapt_ext(
     );
     smart_str_free(&raw mut (*ctx).result);
     return retval;
+    }
 }
-unsafe fn php_url_scanner_ex_activate(mut is_session: bool) {
+fn php_url_scanner_ex_activate(mut is_session: bool) {
+    unsafe {
     let mut ctx: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
         ctx = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
@@ -3402,8 +3439,10 @@ unsafe fn php_url_scanner_ex_activate(mut is_session: bool) {
         0 as ::core::ffi::c_int,
         160 as size_t,
     );
+    }
 }
-unsafe fn php_url_scanner_ex_deactivate(mut is_session: bool) {
+fn php_url_scanner_ex_deactivate(mut is_session: bool) {
+    unsafe {
     let mut ctx: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
         ctx = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
@@ -3415,13 +3454,16 @@ unsafe fn php_url_scanner_ex_deactivate(mut is_session: bool) {
     smart_str_free(&raw mut (*ctx).tag);
     smart_str_free(&raw mut (*ctx).arg);
     smart_str_free(&raw mut (*ctx).attr_val);
+    }
 }
-pub unsafe fn php_url_scanner_early_rinit() {
+pub fn php_url_scanner_early_rinit() {
+    unsafe {
     php_url_scanner_ex_activate(true);
     php_url_scanner_ex_activate(false);
+    }
 }
 #[inline]
-unsafe fn php_url_scanner_session_handler_impl(
+fn php_url_scanner_session_handler_impl(
     mut output: *mut ::core::ffi::c_char,
     mut output_len: size_t,
     mut handled_output: *mut *mut ::core::ffi::c_char,
@@ -3429,6 +3471,7 @@ unsafe fn php_url_scanner_session_handler_impl(
     mut mode: ::core::ffi::c_int,
     mut is_session: bool,
 ) {
+    unsafe {
     let mut len: size_t = 0;
     let mut url_state: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
@@ -3479,14 +3522,16 @@ unsafe fn php_url_scanner_session_handler_impl(
             *handled_output = _estrndup(output, *handled_output_len);
         }
     };
+    }
 }
-unsafe fn php_url_scanner_session_handler(
+fn php_url_scanner_session_handler(
     mut output: *mut ::core::ffi::c_char,
     mut output_len: size_t,
     mut handled_output: *mut *mut ::core::ffi::c_char,
     mut handled_output_len: *mut size_t,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     php_url_scanner_session_handler_impl(
         output,
         output_len,
@@ -3495,14 +3540,16 @@ unsafe fn php_url_scanner_session_handler(
         mode,
         php_zend_type_core::value_is_nonzero(true_0),
     );
+    }
 }
-unsafe fn php_url_scanner_output_handler(
+fn php_url_scanner_output_handler(
     mut output: *mut ::core::ffi::c_char,
     mut output_len: size_t,
     mut handled_output: *mut *mut ::core::ffi::c_char,
     mut handled_output_len: *mut size_t,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     php_url_scanner_session_handler_impl(
         output,
         output_len,
@@ -3511,9 +3558,10 @@ unsafe fn php_url_scanner_output_handler(
         mode,
         php_zend_type_core::value_is_nonzero(false_0),
     );
+    }
 }
 #[inline]
-unsafe fn php_url_scanner_add_var_impl(
+fn php_url_scanner_add_var_impl(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut value: *const ::core::ffi::c_char,
@@ -3521,6 +3569,7 @@ unsafe fn php_url_scanner_add_var_impl(
     mut encode: bool,
     mut is_session: bool,
 ) {
+    unsafe {
     let mut sname: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -3651,30 +3700,36 @@ unsafe fn php_url_scanner_add_var_impl(
             PHP_OUTPUT_HANDLER_STDFLAGS,
         );
     }
+    }
 }
-pub unsafe fn php_url_scanner_add_session_var(
+pub fn php_url_scanner_add_session_var(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut value: *const ::core::ffi::c_char,
     mut value_len: size_t,
     mut encode: bool,
 ) -> zend_result {
+    unsafe {
     php_url_scanner_add_var_impl(name, name_len, value, value_len, encode, php_zend_type_core::value_is_nonzero(true_0));
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_url_scanner_add_var(
+pub extern "C" fn php_url_scanner_add_var(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut value: *const ::core::ffi::c_char,
     mut value_len: size_t,
     mut encode: bool,
 ) -> zend_result {
+    unsafe {
     php_url_scanner_add_var_impl(name, name_len, value, value_len, encode, php_zend_type_core::value_is_nonzero(false_0));
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn php_url_scanner_reset_vars_impl(mut is_session: bool) {
+fn php_url_scanner_reset_vars_impl(mut is_session: bool) {
+    unsafe {
     let mut url_state: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
         url_state = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
@@ -3687,19 +3742,23 @@ unsafe fn php_url_scanner_reset_vars_impl(mut is_session: bool) {
     if php_zend_type_core::ptr_is_present((*url_state).url_app.s.is_null()) {
         (*(*url_state).url_app.s).len = 0 as size_t;
     }
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn php_url_scanner_reset_vars() -> zend_result {
+pub extern "C" fn php_url_scanner_reset_vars() -> zend_result {
+    unsafe {
     php_url_scanner_reset_vars_impl(php_zend_type_core::value_is_nonzero(false_0));
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn php_url_scanner_reset_var_impl(
+fn php_url_scanner_reset_var_impl(
     mut name: *mut zend_string,
     mut encode: ::core::ffi::c_int,
     mut is_session: bool,
 ) -> zend_result {
+    unsafe {
     let mut start: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut limit: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -3892,36 +3951,44 @@ unsafe fn php_url_scanner_reset_var_impl(
     smart_str_free(&raw mut sname);
     smart_str_free(&raw mut hname);
     return ret as zend_result;
+    }
 }
-pub unsafe fn php_url_scanner_reset_session_var(
+pub fn php_url_scanner_reset_session_var(
     mut name: *mut zend_string,
     mut encode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     return php_url_scanner_reset_var_impl(name, encode, php_zend_type_core::value_is_nonzero(true_0));
+    }
 }
 
-pub unsafe fn zm_startup_url_scanner_ex(
+pub fn zm_startup_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
         module_number,
         type_0,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_url_scanner_ex(
+pub fn zm_shutdown_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_url_scanner_ex(
+pub fn zm_activate_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*basic_globals.as_ptr()).url_adapt_session_ex.active = 0 as ::core::ffi::c_int;
     (*basic_globals.as_ptr()).url_adapt_session_ex.tag_type = 0 as ::core::ffi::c_int;
     (*basic_globals.as_ptr()).url_adapt_session_ex.attr_type = 0 as ::core::ffi::c_int;
@@ -3929,11 +3996,13 @@ pub unsafe fn zm_activate_url_scanner_ex(
     (*basic_globals.as_ptr()).url_adapt_output_ex.tag_type = 0 as ::core::ffi::c_int;
     (*basic_globals.as_ptr()).url_adapt_output_ex.attr_type = 0 as ::core::ffi::c_int;
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_url_scanner_ex(
+pub fn zm_deactivate_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*basic_globals.as_ptr()).url_adapt_session_ex.active) {
         php_url_scanner_ex_deactivate(php_zend_type_core::value_is_nonzero(true_0));
         (*basic_globals.as_ptr()).url_adapt_session_ex.active = 0 as ::core::ffi::c_int;
@@ -3951,6 +4020,7 @@ pub unsafe fn zm_deactivate_url_scanner_ex(
     smart_str_free(&raw mut (*basic_globals.as_ptr()).url_adapt_output_ex.form_app);
     smart_str_free(&raw mut (*basic_globals.as_ptr()).url_adapt_output_ex.url_app);
     return SUCCESS;
+    }
 }
 pub const ENT_HTML_QUOTE_SINGLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ENT_HTML_QUOTE_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -3988,20 +4058,24 @@ use php_zend_helpers::smart_str_append;
 use php_zend_helpers::smart_str_appendc;
 
 #[inline(always)]
-unsafe fn smart_str_append_smart_str(
+fn smart_str_append_smart_str(
     mut dest: *mut smart_str,
     mut src: *const smart_str,
 ) {
+    unsafe {
     smart_str_append_smart_str_ex(dest, src, php_zend_type_core::value_is_nonzero(false_0));
+    }
 }
 #[inline(always)]
-unsafe fn smart_str_setl(
+fn smart_str_setl(
     mut dest: *mut smart_str,
     mut src: *const ::core::ffi::c_char,
     mut len: size_t,
 ) {
+    unsafe {
     smart_str_free(dest);
     smart_str_appendl(dest, src, len);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

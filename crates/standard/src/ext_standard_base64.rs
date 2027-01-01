@@ -428,21 +428,25 @@ pub fn php_base64_decode_ex_avx512_vbmi(
     }
 
 #[no_mangle]
-pub unsafe extern "C" fn php_base64_encode_ex(
+pub extern "C" fn php_base64_encode_ex(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
+    unsafe {
     return php_base64_encode_ptr.get().expect("non-null function pointer")(str, length, flags);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_base64_decode_ex(
+pub extern "C" fn php_base64_decode_ex(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut strict: bool,
 ) -> *mut zend_string {
+    unsafe {
     return php_base64_decode_ex_ptr.get()
         .expect("non-null function pointer")(str, length, strict);
+    }
 }
 #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
 #[no_mangle]
@@ -458,10 +462,11 @@ pub fn zm_startup_base64_intrin(
 
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[no_mangle]
-pub unsafe fn zm_startup_base64_intrin(
+pub fn zm_startup_base64_intrin(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut current_block_17: u64;
     if zend_cpu_supports_avx512_vbmi() != 0 {
         current_block_17 = 18088007599891946824;
@@ -561,6 +566,7 @@ pub unsafe fn zm_startup_base64_intrin(
         }
     }
     return SUCCESS;
+    }
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]

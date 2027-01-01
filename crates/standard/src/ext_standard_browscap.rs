@@ -1868,7 +1868,7 @@ fn browscap_bdata_dtor(mut bdata: *mut browser_data, mut persistent: bool) {
     }
 }
 #[no_mangle]
-pub unsafe fn OnChangeBrowscap(
+pub fn OnChangeBrowscap(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1876,6 +1876,7 @@ pub unsafe fn OnChangeBrowscap(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if stage == PHP_INI_STAGE_STARTUP {
         return SUCCESS as ::core::ffi::c_int;
     } else if stage == PHP_INI_STAGE_ACTIVATE {
@@ -1895,6 +1896,7 @@ pub unsafe fn OnChangeBrowscap(
         return SUCCESS as ::core::ffi::c_int;
     }
     return FAILURE as ::core::ffi::c_int;
+    }
 }
 pub fn zm_startup_browscap(
     mut type_0: ::core::ffi::c_int,

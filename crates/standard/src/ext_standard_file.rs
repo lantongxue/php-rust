@@ -807,16 +807,20 @@ pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int
 pub use php_zend_core::sapi_globals::file_globals;
 static le_stream_context: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(FAILURE as ::core::ffi::c_int);
 #[no_mangle]
-pub unsafe extern "C" fn php_le_stream_context() -> ::core::ffi::c_int {
+pub extern "C" fn php_le_stream_context() -> ::core::ffi::c_int {
+    unsafe {
     return le_stream_context.get();
+    }
 }
-unsafe fn file_context_dtor(mut res: *mut zend_resource) {
+fn file_context_dtor(mut res: *mut zend_resource) {
+    unsafe {
     let mut context: *mut php_stream_context = (*res).ptr as *mut php_stream_context;
     if zval_get_type(&raw mut (*context).options) as ::core::ffi::c_int != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*context).options);
         (*context).options.u1.type_info = IS_UNDEF as uint32_t;
     }
     php_stream_context_free(context);
+    }
 }
 fn file_globals_ctor(mut file_globals_p: *mut php_file_globals) {
     unsafe {
@@ -6500,16 +6504,18 @@ pub fn zif_copy(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_copy_file(
+pub extern "C" fn php_copy_file(
     mut src: *const ::core::ffi::c_char,
     mut dest: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     return php_copy_file_ctx(
         src,
         dest,
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<php_stream_context>(),
     );
+    }
 }
 pub fn php_copy_file_ex(
     mut src: *const ::core::ffi::c_char,
@@ -6932,10 +6938,11 @@ fn php_fgetcsv_lookup_trailing_spaces(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_csv_handle_escape_argument(
+pub extern "C" fn php_csv_handle_escape_argument(
     mut escape_str: *const zend_string,
     mut arg_num: uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present(escape_str.is_null()) {
         if !crate::filestat_core::csv_escape_len_valid((*escape_str).len as u64) {
             zend_argument_value_error(
@@ -6963,6 +6970,7 @@ pub unsafe extern "C" fn php_csv_handle_escape_argument(
         }
         return '\\' as i32 as ::core::ffi::c_uchar as ::core::ffi::c_int;
     };
+    }
 }
 pub fn zif_fputcsv(
     mut execute_data: *mut zend_execute_data,
@@ -7831,7 +7839,7 @@ pub fn php_bc_fgetcsv_empty_line() -> *mut HashTable {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_fgetcsv(
+pub extern "C" fn php_fgetcsv(
     mut stream: *mut php_stream,
     mut delimiter: ::core::ffi::c_char,
     mut enclosure: ::core::ffi::c_char,
@@ -7839,6 +7847,7 @@ pub unsafe extern "C" fn php_fgetcsv(
     mut buf_len: size_t,
     mut buf: *mut ::core::ffi::c_char,
 ) -> *mut HashTable {
+    unsafe {
     let mut current_block: u64;
     let mut temp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut bptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -8643,6 +8652,7 @@ pub unsafe extern "C" fn php_fgetcsv(
         _efree(buf as *mut ::core::ffi::c_void);
     }
     return values;
+    }
 }
 pub fn zif_realpath(
     mut execute_data: *mut zend_execute_data,

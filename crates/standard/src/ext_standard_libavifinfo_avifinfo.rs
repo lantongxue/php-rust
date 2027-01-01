@@ -1573,12 +1573,13 @@ pub fn AvifInfoIdentifyStream(
     }
 }
 #[no_mangle]
-pub unsafe fn AvifInfoGetFeaturesStream(
+pub fn AvifInfoGetFeaturesStream(
     mut stream: *mut ::core::ffi::c_void,
     mut read: read_stream_t,
     mut skip: skip_stream_t,
     mut features: *mut AvifInfoFeatures,
 ) -> AvifInfoStatus {
+    unsafe {
     if php_zend_type_core::ptr_is_present(features.is_null()) {
         memset(
             features as *mut ::core::ffi::c_void,
@@ -1663,4 +1664,5 @@ pub unsafe fn AvifInfoGetFeaturesStream(
         );
     }
     return AvifInfoInternalConvertStatus(status);
+    }
 }

@@ -246,7 +246,8 @@ pub fn xdebug_str_chop(mut xs: *mut xdebug_str, mut c: size_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_str_new() -> *mut xdebug_str {
+pub extern "C" fn xdebug_str_new() -> *mut xdebug_str {
+    unsafe {
     let mut tmp: *mut xdebug_str = malloc(::core::mem::size_of::<xdebug_str>() as size_t)
         as *mut xdebug_str;
     (*tmp).l = 0 as size_t;
@@ -255,6 +256,7 @@ pub unsafe extern "C" fn xdebug_str_new() -> *mut xdebug_str {
     (*tmp).rc = 1 as size_t;
     (*tmp).is_static = false_0 != 0;
     return tmp;
+    }
 }
 pub fn xdebug_str_create(
     mut c: *const ::core::ffi::c_char,
@@ -330,7 +332,8 @@ pub fn xdebug_str_destroy(mut s: *mut xdebug_str) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_str_free(mut s: *mut xdebug_str) {
+pub extern "C" fn xdebug_str_free(mut s: *mut xdebug_str) {
+    unsafe {
     '_c2rust_label: {
         if !(*s).is_static {} else {
             __assert_fail(
@@ -349,6 +352,7 @@ pub unsafe extern "C" fn xdebug_str_free(mut s: *mut xdebug_str) {
     }
     xdebug_str_free_storage(s);
     free(s as *mut ::core::ffi::c_void);
+    }
 }
 pub fn xdebug_str_is_equal(
     mut s1: *mut xdebug_str,

@@ -8,10 +8,11 @@ pub struct UriIp4ParserStruct {
 }
 pub type UriIp4Parser = UriIp4ParserStruct;
 #[no_mangle]
-pub unsafe extern "C" fn uriStackToOctet(
+pub extern "C" fn uriStackToOctet(
     mut parser: *mut UriIp4Parser,
     mut octet: *mut ::core::ffi::c_uchar,
 ) {
+    unsafe {
     match (*parser).stackCount as ::core::ffi::c_int {
         1 => {
             *octet = (*parser).stackOne;
@@ -29,12 +30,14 @@ pub unsafe extern "C" fn uriStackToOctet(
         _ => {}
     }
     (*parser).stackCount = 0 as ::core::ffi::c_uchar;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn uriPushToStack(
+pub extern "C" fn uriPushToStack(
     mut parser: *mut UriIp4Parser,
     mut digit: ::core::ffi::c_uchar,
 ) {
+    unsafe {
     match (*parser).stackCount as ::core::ffi::c_int {
         0 => {
             (*parser).stackOne = digit;
@@ -50,4 +53,5 @@ pub unsafe extern "C" fn uriPushToStack(
         }
         _ => {}
     };
+    }
 }

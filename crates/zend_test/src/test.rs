@@ -8931,7 +8931,7 @@ pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn copy_file_range(
+pub extern "C" fn copy_file_range(
     mut fd_in: ::core::ffi::c_int,
     mut off_in: *mut off64_t,
     mut fd_out: ::core::ffi::c_int,
@@ -8939,6 +8939,7 @@ pub unsafe extern "C" fn copy_file_range(
     mut len: size_t,
     mut flags: ::core::ffi::c_uint,
 ) -> ssize_t {
+    unsafe {
     let mut original_copy_file_range: php_zend_layout::OptRustFn6<::core::ffi::c_int, *mut off64_t, ::core::ffi::c_int, *mut off64_t, size_t, ::core::ffi::c_uint, ssize_t> = ::core::mem::transmute::<
         *mut ::core::ffi::c_void,
         php_zend_layout::OptRustFn6<::core::ffi::c_int, *mut off64_t, ::core::ffi::c_int, *mut off64_t, size_t, ::core::ffi::c_uint, ssize_t>,
@@ -8948,6 +8949,7 @@ pub unsafe extern "C" fn copy_file_range(
     }
     return original_copy_file_range
         .expect("non-null function pointer")(fd_in, off_in, fd_out, off_out, len, flags);
+    }
 }
 fn zif_zend_test_create_throwing_resource(
     mut execute_data: *mut zend_execute_data,

@@ -704,26 +704,32 @@ pub fn zif_md5_file(
 }
 // Keep the Zend ABI at the boundary; the algorithm only accepts slices.
 #[no_mangle]
-pub unsafe fn PHP_MD5InitArgs(ctx: *mut PHP_MD5_CTX, _args: *mut HashTable) {
+pub fn PHP_MD5InitArgs(ctx: *mut PHP_MD5_CTX, _args: *mut HashTable) {
+    unsafe {
     // Context memory may not be initialized yet.
     { ctx.write(PHP_MD5_CTX::new()) };
+    }
 }
 #[no_mangle]
-pub unsafe fn PHP_MD5Update(
+pub fn PHP_MD5Update(
     ctx: *mut PHP_MD5_CTX,
     data: *const ::core::ffi::c_void,
     size: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(size) {
         // The input and initialized context must be disjoint valid ranges.
         { (*ctx).update(::core::slice::from_raw_parts(data.cast::<u8>(), size)) }
     }
+    }
 }
 #[no_mangle]
-pub unsafe fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX) {
+pub fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX) {
+    unsafe {
     let digest = { (*ctx).finalize_and_clear() };
     // A C caller can give us uninitialized output storage.
     { result.cast::<[u8; 16]>().write(digest) };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

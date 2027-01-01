@@ -953,7 +953,8 @@ fn xsl_objects_get_gc(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xsl_free_sheet(mut intern: *mut xsl_object) {
+pub extern "C" fn xsl_free_sheet(mut intern: *mut xsl_object) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         let mut sheet: xsltStylesheetPtr = (*intern).ptr as xsltStylesheetPtr;
         if php_zend_type_core::ptr_is_present((*sheet)._private.is_null()) {
@@ -961,6 +962,7 @@ pub unsafe extern "C" fn xsl_free_sheet(mut intern: *mut xsl_object) {
         }
         xsltFreeStylesheet(sheet);
         (*intern).ptr = NULL;
+    }
     }
 }
 pub fn xsl_objects_free_storage(mut object: *mut zend_object) {
@@ -1392,14 +1394,16 @@ fn xsl_object_set_data(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_xsl_set_object(
+pub extern "C" fn php_xsl_set_object(
     mut wrapper: *mut zval,
     mut obj: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut object: *mut xsl_object = ::core::ptr::null_mut::<xsl_object>();
     object = php_xsl_fetch_object((*wrapper).value.obj as *mut zend_object);
     (*object).ptr = obj;
     xsl_object_set_data(obj, wrapper);
+    }
 }
 pub fn zm_shutdown_xsl(
     mut type_0: ::core::ffi::c_int,

@@ -2603,11 +2603,14 @@ fn php_zip_archive_create(mut za: *mut zip) -> *mut php_zip_archive {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_zip_archive_addref(mut archive: *mut php_zip_archive) {
+pub extern "C" fn php_zip_archive_addref(mut archive: *mut php_zip_archive) {
+    unsafe {
     (*archive).refcount = (*archive).refcount.wrapping_add(1);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_zip_archive_release(mut archive: *mut php_zip_archive) {
+pub extern "C" fn php_zip_archive_release(mut archive: *mut php_zip_archive) {
+    unsafe {
     (*archive).refcount = (*archive).refcount.wrapping_sub(1);
     if php_zend_type_core::value_is_nonzero((*archive).refcount) {
         return;
@@ -2637,6 +2640,7 @@ pub unsafe extern "C" fn php_zip_archive_release(mut archive: *mut php_zip_archi
         _efree((*archive).buffers as *mut ::core::ffi::c_void);
     }
     _efree(archive as *mut ::core::ffi::c_void);
+    }
 }
 fn php_zip_object_detach_archive(
     mut ze_obj: *mut ze_zip_object,

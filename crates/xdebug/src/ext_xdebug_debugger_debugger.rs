@@ -1683,9 +1683,10 @@ fn handle_function_breakpoints(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_set_has_line_breakpoints(
+pub extern "C" fn xdebug_debugger_set_has_line_breakpoints(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     if (*fse).has_line_breakpoints {
         return;
     }
@@ -1705,6 +1706,7 @@ pub unsafe extern "C" fn xdebug_debugger_set_has_line_breakpoints(
         &raw mut (*(*fse).filename).val as *mut ::core::ffi::c_char,
         (*fse).lineno,
     );
+    }
 }
 fn mark_fse_as_having_line_breakpoints(
     mut fse: *mut function_stack_entry,
@@ -1867,17 +1869,19 @@ fn handle_breakpoints(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_handle_breakpoints(
+pub extern "C" fn xdebug_debugger_handle_breakpoints(
     mut fse: *mut function_stack_entry,
     mut breakpoint_type: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
         && (*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed as ::core::ffi::c_int != 0
     {
         if !handle_breakpoints(fse, breakpoint_type, return_value) {
             xdebug_mark_debug_connection_not_active();
         }
+    }
     }
 }
 fn xdebug_ub_write(
@@ -2472,9 +2476,10 @@ fn resolve_breakpoints_for_eval(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_debugger_register_eval(
+pub extern "C" fn xdebug_debugger_register_eval(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
         && (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler).register_eval_id.is_some()
     {
@@ -2488,6 +2493,7 @@ pub unsafe extern "C" fn xdebug_debugger_register_eval(
                 "non-null function pointer",
             )(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context, fse);
         resolve_breakpoints_for_eval(eval_id, (*fse).op_array);
+    }
     }
 }
 pub fn xdebug_debugger_restart_if_pid_changed() {

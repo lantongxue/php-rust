@@ -541,47 +541,56 @@ pub fn xdebug_profiler_init_if_requested(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_execute_ex(
+pub extern "C" fn xdebug_profiler_execute_ex(
     mut fse: *mut function_stack_entry,
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_add_function_details_user(fse, op_array);
     xdebug_profiler_function_begin(fse);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_execute_ex_end(
+pub extern "C" fn xdebug_profiler_execute_ex_end(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     xdebug_profiler_function_end(fse);
     xdebug_profiler_free_function_details(fse);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_execute_internal(
+pub extern "C" fn xdebug_profiler_execute_internal(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_add_function_details_internal(fse);
     xdebug_profiler_function_begin(fse);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_profiler_execute_internal_end(
+pub extern "C" fn xdebug_profiler_execute_internal_end(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_function_end(fse);
     xdebug_profiler_free_function_details(fse);
+    }
 }
-pub unsafe fn xdebug_profile_call_entry_dtor(
+pub fn xdebug_profile_call_entry_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut ce: *mut xdebug_call_entry = elem as *mut xdebug_call_entry;
     if !(*ce).function.is_null() {
         zend_string_release((*ce).function as *mut zend_string);
@@ -590,6 +599,7 @@ pub unsafe fn xdebug_profile_call_entry_dtor(
         zend_string_release((*ce).filename as *mut zend_string);
     }
     free(ce as *mut ::core::ffi::c_void);
+    }
 }
 fn profiler_write_header(
     mut file: *mut xdebug_file,

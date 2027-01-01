@@ -1314,17 +1314,21 @@ pub fn php_url_decode_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_url_decode(
+pub extern "C" fn php_url_decode(
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     return php_url_decode_ex(str, str, len);
+    }
 }
-pub unsafe fn php_raw_url_encode(
+pub fn php_raw_url_encode(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     return php_url_encode_helper(s, len, php_zend_type_core::value_is_nonzero(true_0));
+    }
 }
 pub fn php_url_encode_to_smart_str(
     mut buf: *mut smart_str,
@@ -1506,11 +1510,13 @@ pub fn php_raw_url_decode_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_raw_url_decode(
+pub extern "C" fn php_raw_url_decode(
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     return php_raw_url_decode_ex(str, str, len);
+    }
 }
 pub fn zif_get_headers(
     mut execute_data: *mut zend_execute_data,

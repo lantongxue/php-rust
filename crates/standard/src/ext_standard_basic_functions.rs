@@ -2780,7 +2780,8 @@ pub fn zm_deactivate_basic(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_basic_early_rinit() {
+pub extern "C" fn php_basic_early_rinit() {
+    unsafe {
     (*basic_globals.as_ptr()).serialize_lock = 0 as ::core::ffi::c_uint;
     memset(
         &raw mut (*basic_globals.as_ptr()).serialize as *mut ::core::ffi::c_void,
@@ -2793,6 +2794,7 @@ pub unsafe extern "C" fn php_basic_early_rinit() {
         ::core::mem::size_of::<C2RustUnnamed_19>() as size_t,
     );
     php_url_scanner_early_rinit();
+    }
 }
 pub fn zm_info_basic(mut zend_module: *mut zend_module_entry) {
     unsafe {
@@ -5991,7 +5993,8 @@ fn user_tick_function_compare(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_call_shutdown_functions() {
+pub extern "C" fn php_call_shutdown_functions() {
+    unsafe {
     // Round 19: C resets the delayed-OOM state to NONE at the top of
     // php_request_shutdown (main/main.c:1992), before step 1 (shutdown
     // functions), so a fatal OOM no longer suppresses the calls inside
@@ -6046,9 +6049,11 @@ pub unsafe extern "C" fn php_call_shutdown_functions() {
         }
         (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_free_shutdown_functions() {
+pub extern "C" fn php_free_shutdown_functions() {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).user_shutdown_function_names.is_null()) {
         let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -6340,6 +6345,7 @@ pub unsafe extern "C" fn php_free_shutdown_functions() {
         }
         (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
+    }
 }
 pub fn zif_register_shutdown_function(
     mut execute_data: *mut zend_execute_data,
@@ -6403,11 +6409,12 @@ pub fn zif_register_shutdown_function(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn register_user_shutdown_function(
+pub extern "C" fn register_user_shutdown_function(
     mut function_name: *const ::core::ffi::c_char,
     mut function_len: size_t,
     mut shutdown_function_entry: *mut php_shutdown_function_entry,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*basic_globals.as_ptr()).user_shutdown_function_names.is_null()) {
         (*basic_globals.as_ptr()).user_shutdown_function_names = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -6493,6 +6500,7 @@ pub unsafe extern "C" fn register_user_shutdown_function(
         ::core::mem::size_of::<php_shutdown_function_entry>() as size_t,
     );
     return true;
+    }
 }
 pub fn remove_user_shutdown_function(
     mut function_name: *const ::core::ffi::c_char,
@@ -6511,9 +6519,10 @@ pub fn remove_user_shutdown_function(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn append_user_shutdown_function(
+pub extern "C" fn append_user_shutdown_function(
     mut shutdown_function_entry: *mut php_shutdown_function_entry,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*basic_globals.as_ptr()).user_shutdown_function_names.is_null()) {
         (*basic_globals.as_ptr()).user_shutdown_function_names = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -6597,6 +6606,7 @@ pub unsafe extern "C" fn append_user_shutdown_function(
         ::core::mem::size_of::<php_shutdown_function_entry>() as size_t,
     )
     .is_null();
+    }
 }
 pub fn php_get_highlight_struct(
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,

@@ -298,10 +298,11 @@ use php_zend_helpers::xdebug_vector_element_get;
 
 pub const XFUNC_INCLUDES: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_is_stack_frame_filtered(
+pub extern "C" fn xdebug_is_stack_frame_filtered(
     mut filter_type: ::core::ffi::c_int,
     mut fse: *mut function_stack_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     match filter_type {
         XDEBUG_FILTER_CODE_COVERAGE => {
             return (*fse).filtered_code_coverage as ::core::ffi::c_int;
@@ -311,6 +312,7 @@ pub unsafe extern "C" fn xdebug_is_stack_frame_filtered(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 
 pub fn xdebug_filter_register_constants(
@@ -479,13 +481,14 @@ fn xdebug_filter_match_namespace_exclude(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_filter_run_internal(
+pub extern "C" fn xdebug_filter_run_internal(
     mut fse: *mut function_stack_entry,
     mut group: ::core::ffi::c_int,
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut type_0: ::core::ffi::c_int,
     mut filters: *mut xdebug_llist,
 ) {
+    unsafe {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
@@ -598,9 +601,11 @@ pub unsafe extern "C" fn xdebug_filter_run_internal(
         k = k.wrapping_add(1);
         le = (*le).next as *mut xdebug_llist_element;
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_filter_run(mut fse: *mut function_stack_entry) {
+pub extern "C" fn xdebug_filter_run(mut fse: *mut function_stack_entry) {
+    unsafe {
     (*fse).filtered_stack = 0 as ::core::ffi::c_uchar;
     (*fse).filtered_tracing = 0 as ::core::ffi::c_uchar;
     if (*xdebug_globals.as_ptr()).globals.base.filter_type_stack != XDEBUG_FILTER_NONE as zend_long {
@@ -621,6 +626,7 @@ pub unsafe extern "C" fn xdebug_filter_run(mut fse: *mut function_stack_entry) {
             (*xdebug_globals.as_ptr()).globals.base.filter_type_tracing as ::core::ffi::c_int,
             (*xdebug_globals.as_ptr()).globals.base.filters_tracing,
         );
+    }
     }
 }
 pub fn zif_xdebug_set_filter(

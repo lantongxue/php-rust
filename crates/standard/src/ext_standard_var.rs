@@ -3849,16 +3849,19 @@ fn php_var_serialize_intern(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_serialize(
+pub extern "C" fn php_var_serialize(
     mut buf: *mut smart_str,
     mut struc: *mut zval,
     mut data: *mut php_serialize_data_t,
 ) {
+    unsafe {
     php_var_serialize_intern(buf, struc, *data, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0));
     smart_str_0(buf);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_serialize_init() -> php_serialize_data_t {
+pub extern "C" fn php_var_serialize_init() -> php_serialize_data_t {
+    unsafe {
     let mut d: *mut php_serialize_data = ::core::ptr::null_mut::<php_serialize_data>();
     if php_zend_type_core::value_is_nonzero((*basic_globals.as_ptr()).serialize_lock) || php_zend_type_core::value_is_zero((*basic_globals.as_ptr()).serialize.level) {
         d = (if false {
@@ -3949,16 +3952,20 @@ pub unsafe extern "C" fn php_var_serialize_init() -> php_serialize_data_t {
         (*basic_globals.as_ptr()).serialize.level = (*basic_globals.as_ptr()).serialize.level.wrapping_add(1);
     }
     return d as php_serialize_data_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_serialize_set_incomplete_classes_only(
+pub extern "C" fn php_var_serialize_set_incomplete_classes_only(
     mut d: php_serialize_data_t,
     mut incomplete_classes_only: bool,
 ) {
+    unsafe {
     (*d).incomplete_classes_only = incomplete_classes_only;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_serialize_destroy(mut d: php_serialize_data_t) {
+pub extern "C" fn php_var_serialize_destroy(mut d: php_serialize_data_t) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*basic_globals.as_ptr()).serialize_lock) {
         zend_hash_destroy(&raw mut (*d).ht);
         _efree(d as *mut ::core::ffi::c_void);
@@ -3970,6 +3977,7 @@ pub unsafe extern "C" fn php_var_serialize_destroy(mut d: php_serialize_data_t) 
             _efree(d as *mut ::core::ffi::c_void);
         }
     };
+    }
 }
 pub fn zif_serialize(
     mut execute_data: *mut zend_execute_data,

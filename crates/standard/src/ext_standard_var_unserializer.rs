@@ -711,7 +711,8 @@ pub const VAR_DTOR_ENTRIES_MAX: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
 pub const VAR_WAKEUP_FLAG: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const VAR_UNSERIALIZE_FLAG: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
+pub extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
+    unsafe {
     let mut d: php_unserialize_data_t = ::core::ptr::null_mut::<php_unserialize_data>();
     if php_zend_type_core::value_is_nonzero((*basic_globals.as_ptr()).serialize_lock) || php_zend_type_core::value_is_zero((*basic_globals.as_ptr()).unserialize.level) {
         d = (if false {
@@ -804,9 +805,11 @@ pub unsafe extern "C" fn php_var_unserialize_init() -> php_unserialize_data_t {
         (*basic_globals.as_ptr()).unserialize.level = (*basic_globals.as_ptr()).unserialize.level.wrapping_add(1);
     }
     return d;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize_destroy(mut d: php_unserialize_data_t) {
+pub extern "C" fn php_var_unserialize_destroy(mut d: php_unserialize_data_t) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*basic_globals.as_ptr()).serialize_lock) {
         var_destroy(&raw mut d);
         _efree(d as *mut ::core::ffi::c_void);
@@ -818,55 +821,71 @@ pub unsafe extern "C" fn php_var_unserialize_destroy(mut d: php_unserialize_data
             _efree(d as *mut ::core::ffi::c_void);
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize_get_allowed_classes(
+pub extern "C" fn php_var_unserialize_get_allowed_classes(
     mut d: php_unserialize_data_t,
 ) -> *mut HashTable {
+    unsafe {
     return (*d).allowed_classes;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize_set_allowed_classes(
+pub extern "C" fn php_var_unserialize_set_allowed_classes(
     mut d: php_unserialize_data_t,
     mut classes: *mut HashTable,
 ) {
+    unsafe {
     (*d).allowed_classes = classes;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize_set_incomplete_classes_only(
+pub extern "C" fn php_var_unserialize_set_incomplete_classes_only(
     mut d: php_unserialize_data_t,
     mut incomplete_classes_only: bool,
 ) {
+    unsafe {
     (*d).incomplete_classes_only = incomplete_classes_only;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize_set_max_depth(
+pub extern "C" fn php_var_unserialize_set_max_depth(
     mut d: php_unserialize_data_t,
     mut max_depth: zend_long,
 ) {
+    unsafe {
     (*d).max_depth = max_depth;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize_get_max_depth(
+pub extern "C" fn php_var_unserialize_get_max_depth(
     mut d: php_unserialize_data_t,
 ) -> zend_long {
+    unsafe {
     return (*d).max_depth;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize_set_cur_depth(
+pub extern "C" fn php_var_unserialize_set_cur_depth(
     mut d: php_unserialize_data_t,
     mut cur_depth: zend_long,
 ) {
+    unsafe {
     (*d).cur_depth = cur_depth;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize_get_cur_depth(
+pub extern "C" fn php_var_unserialize_get_cur_depth(
     mut d: php_unserialize_data_t,
 ) -> zend_long {
+    unsafe {
     return (*d).cur_depth;
+    }
 }
 #[inline]
-unsafe fn var_push(mut var_hashx: *mut php_unserialize_data_t, mut rval: *mut zval) {
+fn var_push(mut var_hashx: *mut php_unserialize_data_t, mut rval: *mut zval) {
+    unsafe {
     let mut var_hash: *mut var_entries = (**var_hashx).last;
     if (*var_hash).used_slots == VAR_ENTRIES_MAX as zend_long {
         var_hash = (if false {
@@ -946,12 +965,14 @@ unsafe fn var_push(mut var_hashx: *mut php_unserialize_data_t, mut rval: *mut zv
     let fresh2 = (*var_hash).used_slots;
     (*var_hash).used_slots = (*var_hash).used_slots + 1;
     (*var_hash).data[fresh2 as usize] = rval;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn var_push_dtor(
+pub extern "C" fn var_push_dtor(
     mut var_hashx: *mut php_unserialize_data_t,
     mut rval: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::TypeFlags::new((*rval).u1.v.type_flags).is_nonzero() {
         let mut tmp_var_0: *mut zval = var_tmp_var(var_hashx);
         if php_zend_type_core::ptr_is_absent(tmp_var_0.is_null()) {
@@ -966,6 +987,7 @@ pub unsafe extern "C" fn var_push_dtor(
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
             zend_gc_addref(&mut (*_gc).gc);
         }
+    }
     }
 }
 #[inline(never)]
@@ -1092,15 +1114,18 @@ fn tmp_var(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn var_tmp_var(mut var_hashx: *mut php_unserialize_data_t) -> *mut zval {
+pub extern "C" fn var_tmp_var(mut var_hashx: *mut php_unserialize_data_t) -> *mut zval {
+    unsafe {
     return tmp_var(var_hashx, 1 as zend_long);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn var_replace(
+pub extern "C" fn var_replace(
     mut var_hashx: *mut php_unserialize_data_t,
     mut ozval: *mut zval,
     mut nzval: *mut zval,
 ) {
+    unsafe {
     let mut i: zend_long = 0;
     let mut var_hash: *mut var_entries = &raw mut (**var_hashx).entries;
     while php_zend_type_core::ptr_is_present(var_hash.is_null()) {
@@ -1112,6 +1137,7 @@ pub unsafe extern "C" fn var_replace(
             i += 1;
         }
         var_hash = (*var_hash).next as *mut var_entries;
+    }
     }
 }
 fn var_access(
@@ -2514,12 +2540,13 @@ fn object_common(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_var_unserialize(
+pub extern "C" fn php_var_unserialize(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
     mut var_hash: *mut php_unserialize_data_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut orig_var_entries: *mut var_entries = (**var_hash).last;
     let mut orig_used_slots: zend_long = if php_zend_type_core::ptr_is_present(orig_var_entries.is_null()) {
         (*orig_var_entries).used_slots
@@ -2541,6 +2568,7 @@ pub unsafe extern "C" fn php_var_unserialize(
         }
     }
     return result;
+    }
 }
 fn php_var_unserialize_internal(
     mut rval: *mut zval,

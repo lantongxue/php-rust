@@ -1184,9 +1184,10 @@ fn php_read(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn sockets_strerror(
+pub extern "C" fn sockets_strerror(
     mut error: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut buf: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     if error < -(10000 as ::core::ffi::c_int) {
         if error == INT_MIN {
@@ -1203,6 +1204,7 @@ pub unsafe extern "C" fn sockets_strerror(
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char
     }) as *mut ::core::ffi::c_char;
+    }
 }
 pub fn zm_globals_ctor_sockets(
     mut sockets_globals_0: *mut zend_sockets_globals,

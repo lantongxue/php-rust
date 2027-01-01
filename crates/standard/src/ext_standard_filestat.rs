@@ -889,16 +889,18 @@ pub fn zif_disk_free_space(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_get_gid_by_name(
+pub extern "C" fn php_get_gid_by_name(
     mut name: *const ::core::ffi::c_char,
     mut gid: *mut gid_t,
 ) -> zend_result {
+    unsafe {
     let mut gr: *mut group = getgrnam(name);
     if php_zend_type_core::ptr_is_absent(gr.is_null()) {
         return FAILURE;
     }
     *gid = (*gr).gr_gid as gid_t;
     return SUCCESS;
+    }
 }
 fn php_do_chgrp(
     mut execute_data: *mut zend_execute_data,
@@ -1131,16 +1133,18 @@ pub fn zif_lchgrp(
     php_do_chgrp(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
 #[no_mangle]
-pub unsafe extern "C" fn php_get_uid_by_name(
+pub extern "C" fn php_get_uid_by_name(
     mut name: *const ::core::ffi::c_char,
     mut uid: *mut uid_t,
 ) -> zend_result {
+    unsafe {
     let mut pw: *mut passwd = getpwnam(name);
     if php_zend_type_core::ptr_is_absent(pw.is_null()) {
         return FAILURE;
     }
     *uid = (*pw).pw_uid as uid_t;
     return SUCCESS;
+    }
 }
 fn php_do_chown(
     mut execute_data: *mut zend_execute_data,
@@ -1823,11 +1827,12 @@ pub fn zif_touch(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_clear_stat_cache(
+pub extern "C" fn php_clear_stat_cache(
     mut clear_realpath_cache: bool,
     mut filename: *const ::core::ffi::c_char,
     mut filename_len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentStatFile.is_null()) {
         zend_string_release((*basic_globals.as_ptr()).CurrentStatFile as *mut zend_string);
         (*basic_globals.as_ptr()).CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
@@ -1842,6 +1847,7 @@ pub unsafe extern "C" fn php_clear_stat_cache(
         } else {
             realpath_cache_clean();
         }
+    }
     }
 }
 pub fn zif_clearstatcache(

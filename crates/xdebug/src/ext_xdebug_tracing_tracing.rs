@@ -2038,7 +2038,8 @@ pub fn xdebug_tracing_init_if_requested(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_tracing_execute_ex(mut fse: *mut function_stack_entry) {
+pub extern "C" fn xdebug_tracing_execute_ex(mut fse: *mut function_stack_entry) {
+    unsafe {
     if (*fse).filtered_tracing as ::core::ffi::c_int != 0
         || (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
     {
@@ -2051,13 +2052,15 @@ pub unsafe extern "C" fn xdebug_tracing_execute_ex(mut fse: *mut function_stack_
                 "non-null function pointer",
             )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse);
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_tracing_execute_ex_end(
+pub extern "C" fn xdebug_tracing_execute_ex_end(
     mut fse: *mut function_stack_entry,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     if (*fse).filtered_tracing as ::core::ffi::c_int != 0
         || (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
@@ -2100,11 +2103,13 @@ pub unsafe extern "C" fn xdebug_tracing_execute_ex_end(
                 "non-null function pointer",
             )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse, return_value);
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_tracing_execute_internal(
+pub extern "C" fn xdebug_tracing_execute_internal(
     mut fse: *mut function_stack_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*fse).filtered_tracing as ::core::ffi::c_int != 0
         || (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
     {
@@ -2121,12 +2126,14 @@ pub unsafe extern "C" fn xdebug_tracing_execute_internal(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_tracing_execute_internal_end(
+pub extern "C" fn xdebug_tracing_execute_internal_end(
     mut fse: *mut function_stack_entry,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (*fse).filtered_tracing as ::core::ffi::c_int != 0
         || (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
     {
@@ -2150,6 +2157,7 @@ pub unsafe extern "C" fn xdebug_tracing_execute_internal_end(
             .expect(
                 "non-null function pointer",
             )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse, return_value);
+    }
     }
 }
 pub fn xdebug_tracing_save_trace_context(

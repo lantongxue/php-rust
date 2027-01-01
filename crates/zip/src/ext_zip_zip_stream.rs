@@ -643,12 +643,13 @@ pub static php_stream_zipio_ops: php_zend_helpers::SyncStatic<php_stream_ops> = 
     }
 });
 #[no_mangle]
-pub unsafe extern "C" fn php_stream_zip_open(
+pub extern "C" fn php_stream_zip_open(
     mut obj: *mut ze_zip_object,
     mut sb: *mut zip_stat,
     mut mode: *const ::core::ffi::c_char,
     mut flags: zip_flags_t,
 ) -> *mut php_stream {
+    unsafe {
     let mut arch: *mut zip = php_zip_object_za(obj);
     let mut zf: *mut zip_file = ::core::ptr::null_mut::<zip_file>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -816,6 +817,7 @@ pub unsafe extern "C" fn php_stream_zip_open(
         }
     }
     return stream;
+    }
 }
 pub fn php_stream_zip_opener(
     mut wrapper: *mut php_stream_wrapper,

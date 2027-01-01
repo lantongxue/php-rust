@@ -646,11 +646,12 @@ pub const END_KNOWN_TYPES: ::core::ffi::c_int = 999999 as ::core::ffi::c_int;
 pub const O_BINARY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SOAP_BIG_ENDIAN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn get_encoder_from_prefix(
+pub extern "C" fn get_encoder_from_prefix(
     mut sdl: sdlPtr,
     mut node: xmlNodePtr,
     mut type_0: *const xmlChar,
 ) -> encodePtr {
+    unsafe {
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
     let mut cptype: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -677,6 +678,7 @@ pub unsafe extern "C" fn get_encoder_from_prefix(
         _efree(ns as *mut ::core::ffi::c_void);
     }
     return enc;
+    }
 }
 fn get_element(
     mut sdl: sdlPtr,
@@ -816,11 +818,12 @@ fn get_element(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn get_encoder(
+pub extern "C" fn get_encoder(
     mut sdl: sdlPtr,
     mut ns: *const ::core::ffi::c_char,
     mut type_0: *const ::core::ffi::c_char,
 ) -> encodePtr {
+    unsafe {
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     let mut nscat: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1280,13 +1283,15 @@ pub unsafe extern "C" fn get_encoder(
     }
     _efree(nscat as *mut ::core::ffi::c_void);
     return enc;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn get_encoder_ex(
+pub extern "C" fn get_encoder_ex(
     mut sdl: sdlPtr,
     mut nscat: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> encodePtr {
+    unsafe {
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     enc = zend_hash_str_find_ptr(php_soap_defEnc.as_ptr(), nscat, len) as encodePtr;
     if php_zend_type_core::ptr_is_present(enc.is_null()) {
@@ -1300,6 +1305,7 @@ pub unsafe extern "C" fn get_encoder_ex(
         return enc
     }
     return ::core::ptr::null_mut::<_encode>();
+    }
 }
 fn is_wsdl_element(mut node: xmlNodePtr) -> ::core::ffi::c_int {
     unsafe {
@@ -1339,10 +1345,11 @@ fn is_wsdl_element(mut node: xmlNodePtr) -> ::core::ffi::c_int {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn sdl_set_uri_credentials(
+pub extern "C" fn sdl_set_uri_credentials(
     mut ctx: *mut sdlCtx,
     mut uri: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut l1: size_t = 0;
     let mut l2: size_t = 0;
@@ -1555,9 +1562,11 @@ pub unsafe extern "C" fn sdl_set_uri_credentials(
             }
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn sdl_restore_uri_credentials(mut ctx: *mut sdlCtx) {
+pub extern "C" fn sdl_restore_uri_credentials(mut ctx: *mut sdlCtx) {
+    unsafe {
     if zval_get_type(&raw mut (*ctx).old_header) as ::core::ffi::c_int != IS_UNDEF {
         php_stream_context_set_option(
             (*ctx).context,
@@ -1569,6 +1578,7 @@ pub unsafe extern "C" fn sdl_restore_uri_credentials(mut ctx: *mut sdlCtx) {
         (*ctx).old_header.u1.type_info = IS_UNDEF as uint32_t;
     }
     (*ctx).context = ::core::ptr::null_mut::<php_stream_context>();
+    }
 }
 fn load_wsdl_ex(
     mut this_ptr: *mut zval,

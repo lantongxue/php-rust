@@ -345,13 +345,14 @@ pub fn zm_shutdown_crypt(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_crypt(
+pub extern "C" fn php_crypt(
     mut password: *const ::core::ffi::c_char,
     pass_len: ::core::ffi::c_int,
     mut salt: *const ::core::ffi::c_char,
     mut salt_len: ::core::ffi::c_int,
     mut quiet: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut crypt_res: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -891,6 +892,7 @@ pub unsafe extern "C" fn php_crypt(
             return ::core::ptr::null_mut::<zend_string>();
         }
     };
+    }
 }
 pub fn zif_crypt(
     mut execute_data: *mut zend_execute_data,

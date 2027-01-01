@@ -957,11 +957,12 @@ static php_xml_compat_handlers: php_zend_helpers::SyncStatic<xmlSAXHandler> = ph
 
 
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_ParserCreate_MM(
+pub extern "C" fn php_XML_ParserCreate_MM(
     mut encoding: *const XML_Char,
     mut memsuite: *const XML_Memory_Handling_Suite,
     mut sep: *const XML_Char,
 ) -> XML_Parser {
+    unsafe {
     let mut parser: XML_Parser = ::core::ptr::null_mut::<XML_Parser_Struct>();
     parser = (if false {
         if ::core::mem::size_of::<XML_Parser_Struct>() as usize <= 8 as usize {
@@ -1065,93 +1066,117 @@ pub unsafe extern "C" fn php_XML_ParserCreate_MM(
         (*(*(*parser).parser).sax).initialized = 1 as ::core::ffi::c_uint;
     }
     return parser;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetUserData(
+pub extern "C" fn php_XML_SetUserData(
     mut parser: XML_Parser,
     mut user: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     (*parser).user = user;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn XML_GetUserData(
+pub extern "C" fn XML_GetUserData(
     mut parser: XML_Parser,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return (*parser).user;
+    }
 }
 #[no_mangle]
-pub unsafe fn php_XML_SetElementHandler(
+pub fn php_XML_SetElementHandler(
     mut parser: XML_Parser,
     mut start: XML_StartElementHandler,
     mut end: XML_EndElementHandler,
 ) {
+    unsafe {
     (*parser).h_start_element = start;
     (*parser).h_end_element = end;
+    }
 }
 #[no_mangle]
-pub unsafe fn php_XML_SetCharacterDataHandler(
+pub fn php_XML_SetCharacterDataHandler(
     mut parser: XML_Parser,
     mut cdata: XML_CharacterDataHandler,
 ) {
+    unsafe {
     (*parser).h_cdata = cdata;
+    }
 }
 #[no_mangle]
-pub unsafe fn php_XML_SetProcessingInstructionHandler(
+pub fn php_XML_SetProcessingInstructionHandler(
     mut parser: XML_Parser,
     mut pi: XML_ProcessingInstructionHandler,
 ) {
+    unsafe {
     (*parser).h_pi = pi;
+    }
 }
 
 #[no_mangle]
-pub unsafe fn php_XML_SetDefaultHandler(
+pub fn php_XML_SetDefaultHandler(
     mut parser: XML_Parser,
     mut d: XML_DefaultHandler,
 ) {
+    unsafe {
     (*parser).h_default = d;
+    }
 }
 #[no_mangle]
-pub unsafe fn php_XML_SetUnparsedEntityDeclHandler(
+pub fn php_XML_SetUnparsedEntityDeclHandler(
     mut parser: XML_Parser,
     mut unparsed_decl: XML_UnparsedEntityDeclHandler,
 ) {
+    unsafe {
     (*parser).h_unparsed_entity_decl = unparsed_decl;
+    }
 }
 #[no_mangle]
-pub unsafe fn php_XML_SetNotationDeclHandler(
+pub fn php_XML_SetNotationDeclHandler(
     mut parser: XML_Parser,
     mut notation_decl: XML_NotationDeclHandler,
 ) {
+    unsafe {
     (*parser).h_notation_decl = notation_decl;
+    }
 }
 #[no_mangle]
-pub unsafe fn php_XML_SetExternalEntityRefHandler(
+pub fn php_XML_SetExternalEntityRefHandler(
     mut parser: XML_Parser,
     mut ext_entity: XML_ExternalEntityRefHandler,
 ) {
+    unsafe {
     (*parser).h_external_entity_ref = ext_entity;
+    }
 }
 #[no_mangle]
-pub unsafe fn php_XML_SetStartNamespaceDeclHandler(
+pub fn php_XML_SetStartNamespaceDeclHandler(
     mut parser: XML_Parser,
     mut start_ns: XML_StartNamespaceDeclHandler,
 ) {
+    unsafe {
     (*parser).h_start_ns = start_ns;
+    }
 }
 #[no_mangle]
-pub unsafe fn php_XML_SetEndNamespaceDeclHandler(
+pub fn php_XML_SetEndNamespaceDeclHandler(
     mut parser: XML_Parser,
     mut end_ns: XML_EndNamespaceDeclHandler,
 ) {
+    unsafe {
     (*parser).h_end_ns = end_ns;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_Parse(
+pub extern "C" fn php_XML_Parse(
     mut parser: XML_Parser,
     mut data: *const XML_Char,
     mut data_len: ::core::ffi::c_int,
     mut is_final: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut error: ::core::ffi::c_int = xmlParseChunk(
         (*parser).parser,
         data as *mut ::core::ffi::c_char,
@@ -1168,12 +1193,15 @@ pub unsafe extern "C" fn php_XML_Parse(
             as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_GetErrorCode(
+pub extern "C" fn php_XML_GetErrorCode(
     mut parser: XML_Parser,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return (*(*parser).parser).errNo;
+    }
 }
 static error_mapping: php_zend_helpers::SyncStatic<[*const XML_Char; 102]> = php_zend_helpers::SyncStatic([
     b"No error\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char,
@@ -1378,21 +1406,26 @@ pub fn php_XML_ErrorString(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_GetCurrentLineNumber(
+pub extern "C" fn php_XML_GetCurrentLineNumber(
     mut parser: XML_Parser,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return (*(*(*parser).parser).input).line;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_GetCurrentColumnNumber(
+pub extern "C" fn php_XML_GetCurrentColumnNumber(
     mut parser: XML_Parser,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return (*(*(*parser).parser).input).col;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_GetCurrentByteIndex(
+pub extern "C" fn php_XML_GetCurrentByteIndex(
     mut parser: XML_Parser,
 ) -> ::core::ffi::c_long {
+    unsafe {
     return (*(*(*parser).parser).input)
         .consumed
         .wrapping_add(
@@ -1401,11 +1434,13 @@ pub unsafe extern "C" fn php_XML_GetCurrentByteIndex(
                 .offset_from((*(*(*parser).parser).input).base) as ::core::ffi::c_long
                 as ::core::ffi::c_ulong,
         ) as ::core::ffi::c_long;
+    }
 }
 
 
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_ParserFree(mut parser: XML_Parser) {
+pub extern "C" fn php_XML_ParserFree(mut parser: XML_Parser) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*parser).use_namespace) {
         if php_zend_type_core::ptr_is_present((*parser)._ns_separator.is_null()) {
             xmlFree
@@ -1420,6 +1455,7 @@ pub unsafe extern "C" fn php_XML_ParserFree(mut parser: XML_Parser) {
     }
     xmlFreeParserCtxt((*parser).parser);
     _efree(parser as *mut ::core::ffi::c_void);
+    }
 }
 use php_zend_core::zend_alloc::_efree;
 use php_zend_helpers::sys::{xmlFree, xmlMalloc};

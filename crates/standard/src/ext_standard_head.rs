@@ -718,7 +718,8 @@ pub fn zif_header_remove(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_header() -> bool {
+pub extern "C" fn php_header() -> bool {
+    unsafe {
     if sapi_send_headers() == FAILURE as ::core::ffi::c_int
         || php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).request_info.headers_only as ::core::ffi::c_int)
     {
@@ -726,6 +727,7 @@ pub unsafe extern "C" fn php_header() -> bool {
     } else {
         return php_zend_type_core::value_is_nonzero(true_0);
     };
+    }
 }
 pub fn php_setcookie(
     mut name: *mut zend_string,

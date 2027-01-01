@@ -571,10 +571,11 @@ fn destroy_ancillary_registry() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn get_ancillary_reg_entry(
+pub extern "C" fn get_ancillary_reg_entry(
     mut cmsg_level: ::core::ffi::c_int,
     mut msg_type: ::core::ffi::c_int,
 ) -> *mut ancillary_reg_entry {
+    unsafe {
     let mut key: anc_reg_key = anc_reg_key {
         cmsg_level: cmsg_level,
         cmsg_type: msg_type,
@@ -595,6 +596,7 @@ pub unsafe extern "C" fn get_ancillary_reg_entry(
     } else {
         return ::core::ptr::null_mut::<ancillary_reg_entry>()
     };
+    }
 }
 pub fn zif_socket_sendmsg(
     mut execute_data: *mut zend_execute_data,

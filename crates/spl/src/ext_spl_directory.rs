@@ -1101,9 +1101,10 @@ fn spl_intern_is_glob(mut intern: *const spl_filesystem_object) -> bool {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn spl_filesystem_object_get_path(
+pub extern "C" fn spl_filesystem_object_get_path(
     mut intern: *const spl_filesystem_object,
 ) -> *mut zend_string {
+    unsafe {
     if (*intern).type_0 as ::core::ffi::c_uint
         == SPL_FS_DIR as ::core::ffi::c_int as ::core::ffi::c_uint
         && php_zend_type_core::value_is_nonzero(spl_intern_is_glob(intern) as ::core::ffi::c_int)
@@ -1120,6 +1121,7 @@ pub unsafe extern "C" fn spl_filesystem_object_get_path(
         return ::core::ptr::null_mut::<zend_string>();
     }
     return zend_string_copy((*intern).path as *mut zend_string) as *mut zend_string;
+    }
 }
 fn spl_filesystem_object_get_file_name(
     mut intern: *mut spl_filesystem_object,

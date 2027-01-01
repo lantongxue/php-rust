@@ -988,7 +988,8 @@ fn is_control_socket_active() -> bool {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_control_socket_dispatch() {
+pub extern "C" fn xdebug_control_socket_dispatch() {
+    unsafe {
     if !is_control_socket_active() {
         return;
     }
@@ -1006,6 +1007,7 @@ pub unsafe extern "C" fn xdebug_control_socket_dispatch() {
         _ => {}
     }
     xdebug_control_socket_handle();
+    }
 }
 pub fn xdebug_control_socket_setup() {
     unsafe {

@@ -152,13 +152,14 @@ fn xdebug_hash_key_compare(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_hash_add_or_update(
+pub extern "C" fn xdebug_hash_add_or_update(
     mut h: *mut xdebug_hash,
     mut str_key: *const ::core::ffi::c_char,
     mut str_key_len: ::core::ffi::c_uint,
     mut num_key: ::core::ffi::c_ulong,
     mut p: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut e: *mut xdebug_hash_element = ::core::ptr::null_mut::<xdebug_hash_element>();
     let mut tmp: xdebug_hash_key = _xdebug_hash_key {
         value: C2RustUnnamed {
@@ -231,6 +232,7 @@ pub unsafe extern "C" fn xdebug_hash_add_or_update(
     } else {
         return 0 as ::core::ffi::c_int
     };
+    }
 }
 pub fn xdebug_hash_extended_delete(
     mut h: *mut xdebug_hash,
@@ -286,13 +288,14 @@ pub fn xdebug_hash_extended_delete(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_hash_extended_find(
+pub extern "C" fn xdebug_hash_extended_find(
     mut h: *mut xdebug_hash,
     mut str_key: *const ::core::ffi::c_char,
     mut str_key_len: ::core::ffi::c_uint,
     mut num_key: ::core::ffi::c_ulong,
     mut p: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut l: *mut xdebug_llist = ::core::ptr::null_mut::<xdebug_llist>();
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
@@ -336,13 +339,15 @@ pub unsafe extern "C" fn xdebug_hash_extended_find(
         le = (*le).next as *mut xdebug_llist_element;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_hash_apply(
+pub extern "C" fn xdebug_hash_apply(
     mut h: *mut xdebug_hash,
     mut user: *mut ::core::ffi::c_void,
     mut cb: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
 ) {
+    unsafe {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
@@ -359,14 +364,16 @@ pub unsafe extern "C" fn xdebug_hash_apply(
         }
         i += 1;
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
+pub extern "C" fn xdebug_hash_apply_with_argument(
     mut h: *mut xdebug_hash,
     mut user: *mut ::core::ffi::c_void,
     mut cb: php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *mut xdebug_hash_element, *mut ::core::ffi::c_void, ()>,
     mut argument: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
@@ -434,6 +441,7 @@ pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
             le = (*le).next as *mut xdebug_llist_element;
         }
         i += 1;
+    }
     }
 }
 pub fn xdebug_hash_destroy(mut h: *mut xdebug_hash) {

@@ -2896,10 +2896,11 @@ fn xdebug_create_doc_link(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_show_fname(
+pub extern "C" fn xdebug_show_fname(
     mut f: xdebug_func,
     mut flags: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     match f.type_0 {
         XFUNC_NORMAL => {
             if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).html_errors as ::core::ffi::c_int)
@@ -3015,6 +3016,7 @@ pub unsafe extern "C" fn xdebug_show_fname(
         }
         _ => return strdup(b"{unknown}\0" as *const u8 as *const ::core::ffi::c_char),
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

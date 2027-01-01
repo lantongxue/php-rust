@@ -413,7 +413,8 @@ pub fn xdebug_function_monitor_record(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_entry) {
+pub extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_entry) {
+    unsafe {
     let mut func_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -435,6 +436,7 @@ pub unsafe extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_ent
         xdebug_function_monitor_record(func_name, (*fse).filename, (*fse).lineno);
     }
     free(func_name as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zif_xdebug_start_function_monitor(
     mut execute_data: *mut zend_execute_data,

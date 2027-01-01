@@ -543,9 +543,10 @@ fn soap_xmlParse_ex(mut ctxt: xmlParserCtxtPtr) -> xmlDocPtr {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn soap_xmlParseFile(
+pub extern "C" fn soap_xmlParseFile(
     mut filename: *const ::core::ffi::c_char,
 ) -> xmlDocPtr {
+    unsafe {
     let mut old_allow_url_fopen: bool = (*core_globals.as_ptr()).allow_url_fopen;
     (*core_globals.as_ptr()).allow_url_fopen = true_0 != 0;
     let mut ctxt: xmlParserCtxtPtr = xmlCreateFileParserCtxt(filename);
@@ -560,6 +561,7 @@ pub unsafe extern "C" fn soap_xmlParseFile(
         cleanup_xml_node(ret as xmlNodePtr);
     }
     return ret;
+    }
 }
 pub fn soap_xmlParseMemory(
     mut buf: *const ::core::ffi::c_void,
@@ -618,11 +620,12 @@ pub fn attr_is_equal_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn node_is_equal_ex(
+pub extern "C" fn node_is_equal_ex(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
     mut ns: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*node).type_0 as ::core::ffi::c_uint
         != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -645,6 +648,7 @@ pub unsafe extern "C" fn node_is_equal_ex(
         return TRUE;
     }
     return FALSE;
+    }
 }
 pub fn node_is_equal_ex_one_of(
     mut node: xmlNodePtr,
@@ -693,11 +697,12 @@ pub fn get_attribute_any_ns(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn get_attribute_ex(
+pub extern "C" fn get_attribute_ex(
     mut node: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
     mut ns: *const ::core::ffi::c_char,
 ) -> xmlAttrPtr {
+    unsafe {
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         if attr_is_equal_ex(node, name, ns) != 0 {
             return node;
@@ -705,13 +710,15 @@ pub unsafe extern "C" fn get_attribute_ex(
         node = (*node).next as xmlAttrPtr;
     }
     return ::core::ptr::null_mut::<xmlAttr>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn get_node_ex(
+pub extern "C" fn get_node_ex(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
     mut ns: *const ::core::ffi::c_char,
 ) -> xmlNodePtr {
+    unsafe {
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         if node_is_equal_ex(node, name, ns) != 0 {
             return node;
@@ -719,6 +726,7 @@ pub unsafe extern "C" fn get_node_ex(
         node = (*node).next as xmlNodePtr;
     }
     return ::core::ptr::null_mut::<xmlNode>();
+    }
 }
 pub fn get_node_with_attribute_ex(
     mut node: xmlNodePtr,

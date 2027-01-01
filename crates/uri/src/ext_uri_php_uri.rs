@@ -865,9 +865,10 @@ fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut HashTable {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_uri_get_parser(
+pub extern "C" fn php_uri_get_parser(
     mut uri_parser_name: *mut zend_string,
 ) -> *const php_uri_parser {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(uri_parser_name.is_null()) {
         return zend_hash_str_find_ptr(
             uri_parsers.as_ptr(),
@@ -878,6 +879,7 @@ pub unsafe extern "C" fn php_uri_get_parser(
     }
     return zend_hash_find_ptr(uri_parsers.as_ptr(), uri_parser_name as *mut zend_string)
         as *const php_uri_parser;
+    }
 }
 pub fn php_uri_parse(
     mut uri_parser: *const php_uri_parser,
@@ -1085,13 +1087,14 @@ pub fn php_uri_free(mut internal_uri: *mut php_uri_internal) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_uri_parse_to_struct(
+pub extern "C" fn php_uri_parse_to_struct(
     mut uri_parser: *const php_uri_parser,
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,
     mut read_mode: php_uri_component_read_mode,
     mut silent: bool,
 ) -> *mut php_uri {
+    unsafe {
     let mut uri_internal: *mut php_uri_internal =
         php_uri_parse(uri_parser, uri_str, uri_str_len, silent);
     if php_zend_type_core::ptr_is_absent(uri_internal.is_null()) {
@@ -1162,9 +1165,11 @@ pub unsafe extern "C" fn php_uri_parse_to_struct(
     php_uri_free(uri_internal);
     php_uri_struct_free(uri);
     return ::core::ptr::null_mut::<php_uri>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_uri_struct_free(mut uri: *mut php_uri) {
+pub extern "C" fn php_uri_struct_free(mut uri: *mut php_uri) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*uri).scheme.is_null()) {
         zend_string_release((*uri).scheme as *mut zend_string);
     }
@@ -1187,6 +1192,7 @@ pub unsafe extern "C" fn php_uri_struct_free(mut uri: *mut php_uri) {
         zend_string_release((*uri).fragment as *mut zend_string);
     }
     _efree(uri as *mut ::core::ffi::c_void);
+    }
 }
 fn pass_errors_by_ref_and_free(
     mut errors_zv: *mut zval,

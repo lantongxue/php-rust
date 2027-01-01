@@ -454,7 +454,7 @@ pub fn xdebug_path_maps_dtor(mut maps: *mut xdebug_path_maps) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_path_map_range_set(
+pub extern "C" fn xdebug_path_map_range_set(
     mut range: *mut xdebug_path_map_range,
     mut remote_begin: ::core::ffi::c_int,
     mut remote_end: ::core::ffi::c_int,
@@ -463,6 +463,7 @@ pub unsafe extern "C" fn xdebug_path_map_range_set(
     mut local_begin: ::core::ffi::c_int,
     mut local_end: ::core::ffi::c_int,
 ) {
+    unsafe {
     (*range).remote_begin = remote_begin;
     (*range).remote_end = remote_end;
     (*range).local_flags = local_flags;
@@ -473,6 +474,7 @@ pub unsafe extern "C" fn xdebug_path_map_range_set(
     };
     (*range).local_begin = local_begin;
     (*range).local_end = local_end;
+    }
 }
 
 pub fn xdebug_path_map_range_dtor(
@@ -485,9 +487,10 @@ pub fn xdebug_path_map_range_dtor(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_path_mapping_ctor(
+pub extern "C" fn xdebug_path_mapping_ctor(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut xdebug_path_mapping {
+    unsafe {
     let mut tmp: *mut xdebug_path_mapping = calloc(
         1 as size_t,
         ::core::mem::size_of::<xdebug_path_mapping>() as size_t,
@@ -524,6 +527,7 @@ pub unsafe extern "C" fn xdebug_path_mapping_ctor(
         (*tmp).m.local_path = ::core::ptr::null_mut::<xdebug_str>();
     }
     return tmp;
+    }
 }
 pub fn xdebug_path_mapping_dtor(
     mut mapping: *mut ::core::ffi::c_void,
@@ -548,18 +552,21 @@ pub fn xdebug_path_mapping_dtor(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_path_mapping_copy(
+pub extern "C" fn xdebug_path_mapping_copy(
     mut mapping: *mut xdebug_path_mapping,
 ) -> *mut xdebug_path_mapping {
+    unsafe {
     let mut tmp: *mut xdebug_path_mapping = mapping;
     (*tmp).ref_count += 1;
     return tmp;
+    }
 }
-unsafe fn strrnchr(
+fn strrnchr(
     mut s_: *const ::core::ffi::c_char,
     mut c_: ::core::ffi::c_int,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut s: *mut ::core::ffi::c_char = *(&raw mut s_ as *mut ::core::ffi::c_void
         as *mut *mut ::core::ffi::c_char);
     let mut c: ::core::ffi::c_char = c_ as ::core::ffi::c_char;
@@ -576,6 +583,7 @@ unsafe fn strrnchr(
         s = s.offset(1);
     }
     return r;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

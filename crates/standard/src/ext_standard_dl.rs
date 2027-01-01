@@ -430,10 +430,11 @@ pub fn zif_dl(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_load_shlib(
+pub extern "C" fn php_load_shlib(
     mut path: *const ::core::ffi::c_char,
     mut errp: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut handle: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut err: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     handle = dlopen(path, PHP_RTLD_MODE | RTLD_GLOBAL);
@@ -443,6 +444,7 @@ pub unsafe extern "C" fn php_load_shlib(
         dlerror();
     }
     return handle;
+    }
 }
 
 // Pure-Rust dl integration (new definition: no external C extensions):
@@ -490,11 +492,12 @@ pub fn php_static_module_name(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_load_extension(
+pub extern "C" fn php_load_extension(
     mut filename: *const ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_int,
     mut start_now: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut handle: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut libpath: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut module_entry: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
@@ -737,6 +740,7 @@ pub unsafe extern "C" fn php_load_extension(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn php_dl(
     mut file: *const ::core::ffi::c_char,

@@ -200,11 +200,12 @@ pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 pub const AI_V4MAPPED: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const AI_ADDRCONFIG: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn php_set_inet6_addr(
+pub extern "C" fn php_set_inet6_addr(
     mut sin6: *mut sockaddr_in6,
     mut string: *mut zend_string,
     mut php_sock: *mut php_socket,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tmp: in6_addr = in6_addr {
         __in6_u: C2RustUnnamed_15 {
             __u6_addr8: [0; 16],
@@ -314,6 +315,7 @@ pub unsafe extern "C" fn php_set_inet6_addr(
         (*sin6).sin6_scope_id = scope_id as uint32_t;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub fn php_set_inet_addr(
     mut sin: *mut sockaddr_in,

@@ -365,9 +365,10 @@ pub(crate) fn xdebug_vector_element_get(
 pub const XDEBUG_JMP_EXIT: ::core::ffi::c_int = INT_MAX - 2 as ::core::ffi::c_int;
 pub const XDEBUG_BRANCH_MAX_OUTS: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_branch_info_create(
+pub extern "C" fn xdebug_branch_info_create(
     mut size: ::core::ffi::c_uint,
 ) -> *mut xdebug_branch_info {
+    unsafe {
     let mut tmp: *mut xdebug_branch_info = ::core::ptr::null_mut::<xdebug_branch_info>();
     tmp = calloc(1 as size_t, ::core::mem::size_of::<xdebug_branch_info>() as size_t)
         as *mut xdebug_branch_info;
@@ -383,11 +384,13 @@ pub unsafe extern "C" fn xdebug_branch_info_create(
     (*tmp).path_info.paths_size = 0 as ::core::ffi::c_uint;
     (*tmp).path_info.paths = ::core::ptr::null_mut::<*mut xdebug_path>();
     return tmp;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_branch_info_free(
+pub extern "C" fn xdebug_branch_info_free(
     mut branch_info: *mut xdebug_branch_info,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;
     while i < (*branch_info).path_info.paths_count {
@@ -408,15 +411,17 @@ pub unsafe extern "C" fn xdebug_branch_info_free(
     xdebug_set_free((*branch_info).starts);
     xdebug_set_free((*branch_info).ends);
     free(branch_info as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_branch_info_update(
+pub extern "C" fn xdebug_branch_info_update(
     mut branch_info: *mut xdebug_branch_info,
     mut pos: ::core::ffi::c_uint,
     mut lineno: ::core::ffi::c_uint,
     mut outidx: ::core::ffi::c_uint,
     mut jump_pos: ::core::ffi::c_uint,
 ) {
+    unsafe {
     xdebug_set_add((*branch_info).ends, pos);
     if outidx < XDEBUG_BRANCH_MAX_OUTS as ::core::ffi::c_uint {
         (*(*branch_info).branches.offset(pos as isize)).outs[outidx as usize] = jump_pos
@@ -429,6 +434,7 @@ pub unsafe extern "C" fn xdebug_branch_info_update(
         }
     }
     (*(*branch_info).branches.offset(pos as isize)).start_lineno = lineno;
+    }
 }
 fn only_leave_first_catch(
     mut opa: *mut zend_op_array,
@@ -469,10 +475,11 @@ fn only_leave_first_catch(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_branch_post_process(
+pub extern "C" fn xdebug_branch_post_process(
     mut opa: *mut zend_op_array,
     mut branch_info: *mut xdebug_branch_info,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut in_branch: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut last_start: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
@@ -535,6 +542,7 @@ pub unsafe extern "C" fn xdebug_branch_post_process(
             in_branch = 0 as ::core::ffi::c_int;
         }
         i = i.wrapping_add(1);
+    }
     }
 }
 fn xdebug_path_add(
@@ -778,9 +786,10 @@ pub fn xdebug_create_key_for_path(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_branch_find_paths(
+pub extern "C" fn xdebug_branch_find_paths(
     mut branch_info: *mut xdebug_branch_info,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;
     while i < (*(*branch_info).entry_points).size {
@@ -821,6 +830,7 @@ pub unsafe extern "C" fn xdebug_branch_find_paths(
         );
         free(str.d as *mut ::core::ffi::c_void);
         i = i.wrapping_add(1);
+    }
     }
 }
 pub fn xdebug_branch_info_mark_reached(
@@ -1078,11 +1088,12 @@ pub fn xdebug_branch_info_mark_end_of_function_reached(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn xdebug_branch_info_add_branches_and_paths(
+pub extern "C" fn xdebug_branch_info_add_branches_and_paths(
     mut filename: *mut zend_string,
     mut function_name: *mut ::core::ffi::c_char,
     mut branch_info: *mut xdebug_branch_info,
 ) {
+    unsafe {
     let mut file: *mut xdebug_coverage_file = ::core::ptr::null_mut::<
         xdebug_coverage_file,
     >();
@@ -1143,6 +1154,7 @@ pub unsafe extern "C" fn xdebug_branch_info_add_branches_and_paths(
         (*file).has_branch_info = 1 as ::core::ffi::c_int;
     }
     (*function).branch_info = branch_info;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

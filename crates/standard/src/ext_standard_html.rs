@@ -1927,7 +1927,7 @@ fn find_entity_for_char_basic(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_escape_html_entities_ex(
+pub extern "C" fn php_escape_html_entities_ex(
     mut old: *const ::core::ffi::c_uchar,
     mut oldlen: size_t,
     mut all: ::core::ffi::c_int,
@@ -1936,6 +1936,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
     mut double_encode: bool,
     mut quiet: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut current_block: u64;
     let mut cursor: size_t = 0;
     let mut maxlen: size_t = 0;
@@ -2293,6 +2294,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
         '\0' as i32 as ::core::ffi::c_char;
     (*replaced).len = len;
     return replaced;
+    }
 }
 fn php_html_entities(
     mut execute_data: *mut zend_execute_data,

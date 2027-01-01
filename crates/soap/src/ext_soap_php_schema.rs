@@ -918,10 +918,11 @@ pub fn schema_location_construct_uri(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn load_schema(
+pub extern "C" fn load_schema(
     mut ctx: *mut sdlCtx,
     mut schema: xmlNodePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut tns: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if (*(*ctx).sdl).types.is_null() {
@@ -1383,6 +1384,7 @@ pub unsafe extern "C" fn load_schema(
         trav = (*trav).next as xmlNodePtr;
     }
     return TRUE;
+    }
 }
 fn schema_simpleType(
     mut sdl: sdlPtr,
@@ -11017,7 +11019,8 @@ fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlTypePtr) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
+pub extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
+    unsafe {
     let mut sdl: sdlPtr = (*ctx).sdl;
     let mut attr: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
     let mut type_0: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
@@ -11158,6 +11161,7 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
         _efree((*ctx).attributeGroups as *mut ::core::ffi::c_void);
     }
     zend_hash_destroy(&raw mut (*ctx).fixupInProgress);
+    }
 }
 pub fn delete_model(mut zv: *mut zval) {
     unsafe {

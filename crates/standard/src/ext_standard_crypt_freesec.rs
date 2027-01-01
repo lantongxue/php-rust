@@ -27,11 +27,12 @@ pub fn _crypt_extended_init() {
     // crypt_core now; nothing to initialise.
 }
 #[no_mangle]
-pub unsafe extern "C" fn _crypt_extended_r(
+pub extern "C" fn _crypt_extended_r(
     key: *const ::core::ffi::c_uchar,
     setting: *const ::core::ffi::c_char,
     data: *mut php_crypt_extended_data,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     // Thin adapter: traditional/extended DES crypt lives in the
     // forbid(unsafe_code) crypt_core; here we only take the C
     // strings and write the result into data.output (21 bytes,
@@ -54,5 +55,6 @@ pub unsafe extern "C" fn _crypt_extended_r(
             output.cast::<::core::ffi::c_char>()
         }
         None => ::core::ptr::null_mut(),
+    }
     }
 }
