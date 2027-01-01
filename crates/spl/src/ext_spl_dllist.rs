@@ -2137,7 +2137,7 @@ pub unsafe fn zim_SplDoublyLinkedList_unserialize(
     }
     php_var_unserialize_destroy(var_hash);
     zend_throw_exception_ex(
-        spl_ce_UnexpectedValueException,
+        spl_ce_UnexpectedValueException.get(),
         0 as zend_long,
         b"Error at offset %zd of %zd bytes\0" as *const u8 as *const ::core::ffi::c_char,
         (p as *mut ::core::ffi::c_char).offset_from(buf) as ::core::ffi::c_long,
@@ -2245,7 +2245,7 @@ pub unsafe fn zim_SplDoublyLinkedList___unserialize(
         || zval_get_type(members_zv) as ::core::ffi::c_int != IS_ARRAY
     {
         zend_throw_exception(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             b"Incomplete or ill-typed serialization data\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,

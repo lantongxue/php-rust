@@ -1,3 +1,4 @@
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_UnexpectedValueException;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_interfaces::zend_ce_traversable;
 use crate::ext_phar_phar::phar_globals;
@@ -168,7 +169,6 @@ extern "C" {
     fn spl_filesystem_object_get_path(
         intern: *const spl_filesystem_object,
     ) -> *mut zend_string;
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
     fn php_var_serialize_init() -> php_serialize_data_t;
     fn php_var_serialize_destroy(d: php_serialize_data_t);
     fn php_var_serialize(
@@ -3351,7 +3351,7 @@ pub unsafe fn zim_Phar___construct(
         }
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -3359,7 +3359,7 @@ pub unsafe fn zim_Phar___construct(
             _efree(error as *mut ::core::ffi::c_void);
         } else {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Phar creation or opening failed\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -3384,14 +3384,14 @@ pub unsafe fn zim_Phar___construct(
     {
         if is_data {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"PharData class can only be used for non-executable tar and zip archives\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
         } else {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Phar class can only be used for executable tar and zip archives\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -3799,7 +3799,7 @@ unsafe fn phar_build(
     }
     if php_zend_type_core::ptr_is_absent(value.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Iterator %s returned no value\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3847,7 +3847,7 @@ unsafe fn phar_build(
                 if zval_get_type(&raw mut key) as ::core::ffi::c_int != IS_STRING {
                     zval_ptr_dtor(&raw mut key);
                     zend_throw_exception_ex(
-                        spl_ce_UnexpectedValueException,
+                        spl_ce_UnexpectedValueException.get(),
                         0 as zend_long,
                         b"Iterator %s returned an invalid key (must return a string)\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -3864,7 +3864,7 @@ unsafe fn phar_build(
                 zval_ptr_dtor_str(&raw mut key);
             } else {
                 zend_throw_exception_ex(
-                    spl_ce_UnexpectedValueException,
+                    spl_ce_UnexpectedValueException.get(),
                     0 as zend_long,
                     b"Iterator %s returned an invalid key (must return a string)\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -3911,7 +3911,7 @@ unsafe fn phar_build(
                                 );
                                 if php_zend_type_core::ptr_is_absent(fname.is_null()) {
                                     zend_throw_exception_ex(
-                                        spl_ce_UnexpectedValueException,
+                                        spl_ce_UnexpectedValueException.get(),
                                         0 as zend_long,
                                         b"Could not resolve file path\0" as *const u8
                                             as *const ::core::ffi::c_char,
@@ -3960,7 +3960,7 @@ unsafe fn phar_build(
                                     fname_len = strlen(fname);
                                 } else {
                                     zend_throw_exception_ex(
-                                        spl_ce_UnexpectedValueException,
+                                        spl_ce_UnexpectedValueException.get(),
                                         0 as zend_long,
                                         b"Could not resolve file path\0" as *const u8
                                             as *const ::core::ffi::c_char,
@@ -3983,7 +3983,7 @@ unsafe fn phar_build(
                                 );
                                 if php_zend_type_core::ptr_is_absent(fname.is_null()) {
                                     zend_throw_exception_ex(
-                                        spl_ce_UnexpectedValueException,
+                                        spl_ce_UnexpectedValueException.get(),
                                         0 as zend_long,
                                         b"Could not resolve file path\0" as *const u8
                                             as *const ::core::ffi::c_char,
@@ -4032,7 +4032,7 @@ unsafe fn phar_build(
                                     fname_len = strlen(fname);
                                 } else {
                                     zend_throw_exception_ex(
-                                        spl_ce_UnexpectedValueException,
+                                        spl_ce_UnexpectedValueException.get(),
                                         0 as zend_long,
                                         b"Could not resolve file path\0" as *const u8
                                             as *const ::core::ffi::c_char,
@@ -4059,7 +4059,7 @@ unsafe fn phar_build(
     match current_block {
         2175206323823670260 => {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Iterator %s returned an invalid value (must return a string, a stream, or an SplFileInfo object)\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -4075,7 +4075,7 @@ unsafe fn phar_build(
                 );
                 if php_zend_type_core::ptr_is_absent(temp.is_null()) {
                     zend_throw_exception_ex(
-                        spl_ce_UnexpectedValueException,
+                        spl_ce_UnexpectedValueException.get(),
                         0 as zend_long,
                         b"Could not resolve file path\0" as *const u8
                             as *const ::core::ffi::c_char,
@@ -4120,7 +4120,7 @@ unsafe fn phar_build(
                     }
                 } else {
                     zend_throw_exception_ex(
-                        spl_ce_UnexpectedValueException,
+                        spl_ce_UnexpectedValueException.get(),
                         0 as zend_long,
                         b"Iterator %s returned a path \"%s\" that is not in the base directory \"%s\"\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -4151,7 +4151,7 @@ unsafe fn phar_build(
                 if zval_get_type(&raw mut key_0) as ::core::ffi::c_int != IS_STRING {
                     zval_ptr_dtor(&raw mut key_0);
                     zend_throw_exception_ex(
-                        spl_ce_UnexpectedValueException,
+                        spl_ce_UnexpectedValueException.get(),
                         0 as zend_long,
                         b"Iterator %s returned an invalid key (must return a string)\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -4168,7 +4168,7 @@ unsafe fn phar_build(
                 zval_ptr_dtor_str(&raw mut key_0);
             } else {
                 zend_throw_exception_ex(
-                    spl_ce_UnexpectedValueException,
+                    spl_ce_UnexpectedValueException.get(),
                     0 as zend_long,
                     b"Iterator %s returned an invalid key (must return a string)\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -4178,7 +4178,7 @@ unsafe fn phar_build(
             }
             if php_check_open_basedir(fname) != 0 {
                 zend_throw_exception_ex(
-                    spl_ce_UnexpectedValueException,
+                    spl_ce_UnexpectedValueException.get(),
                     0 as zend_long,
                     b"Iterator %s returned a path \"%s\" that open_basedir prevents opening\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -4202,7 +4202,7 @@ unsafe fn phar_build(
             );
             if php_zend_type_core::ptr_is_absent(fp.is_null()) {
                 zend_throw_exception_ex(
-                    spl_ce_UnexpectedValueException,
+                    spl_ce_UnexpectedValueException.get(),
                     0 as zend_long,
                     b"Iterator %s returned a file that could not be opened \"%s\"\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -4395,7 +4395,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot write to archive - write operations restricted by INI setting\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4642,7 +4642,7 @@ pub unsafe fn zim_Phar_buildFromIterator(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot write out phar archive, phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4834,7 +4834,7 @@ unsafe fn phar_copy_file_contents(
     {
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Cannot convert phar archive \"%s\", unable to open entry \"%s\" contents: %s\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -4845,7 +4845,7 @@ unsafe fn phar_copy_file_contents(
             _efree(error as *mut ::core::ffi::c_void);
         } else {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Cannot convert phar archive \"%s\", unable to open entry \"%s\" contents\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -4872,7 +4872,7 @@ unsafe fn phar_copy_file_contents(
         ) as ::core::ffi::c_int
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot convert phar archive \"%s\", unable to copy entry \"%s\" contents\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -5620,7 +5620,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
     }
     if (*phar_globals.as_ptr()).readonly {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot write out executable phar archive, phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5787,7 +5787,7 @@ pub unsafe fn zim_Phar_convertToData(
                 format = PHAR_FORMAT_ZIP as zend_long;
             } else {
                 zend_throw_exception_ex(
-                    spl_ce_UnexpectedValueException,
+                    spl_ce_UnexpectedValueException.get(),
                     0 as zend_long,
                     b"Cannot write out data phar archive, use Phar::TAR or Phar::ZIP\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -5797,7 +5797,7 @@ pub unsafe fn zim_Phar_convertToData(
         }
         1 => {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Cannot write out data phar archive, use Phar::TAR or Phar::ZIP\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -6054,7 +6054,7 @@ pub unsafe fn zim_Phar_delete(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot write out phar archive, phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6234,7 +6234,7 @@ pub unsafe fn zim_Phar_setAlias(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot write out phar archive, phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6247,14 +6247,14 @@ pub unsafe fn zim_Phar_setAlias(
     if (*(*phar_obj).archive).is_data() != 0 {
         if (*(*phar_obj).archive).is_tar() != 0 {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"A Phar alias cannot be set in a plain tar archive\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
         } else {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"A Phar alias cannot be set in a plain zip archive\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -6306,7 +6306,7 @@ pub unsafe fn zim_Phar_setAlias(
         (*new_alias).len,
     ) {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Invalid alias \"%s\" specified for phar \"%s\"\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6548,7 +6548,7 @@ pub unsafe fn zim_Phar_stopBuffering(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot write out phar archive, phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6596,7 +6596,7 @@ pub unsafe fn zim_Phar_setStub(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot change stub, phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6606,14 +6606,14 @@ pub unsafe fn zim_Phar_setStub(
     if (*(*phar_obj).archive).is_data() != 0 {
         if (*(*phar_obj).archive).is_tar() != 0 {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"A Phar stub cannot be set in a plain tar archive\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
         } else {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"A Phar stub cannot be set in a plain zip archive\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -6709,7 +6709,7 @@ pub unsafe fn zim_Phar_setStub(
             return;
         } else {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Cannot change stub, unable to read from input stream\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -6794,14 +6794,14 @@ pub unsafe fn zim_Phar_setDefaultStub(
     if (*(*phar_obj).archive).is_data() != 0 {
         if (*(*phar_obj).archive).is_tar() != 0 {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"A Phar stub cannot be set in a plain tar archive\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
         } else {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"A Phar stub cannot be set in a plain zip archive\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -6826,7 +6826,7 @@ pub unsafe fn zim_Phar_setDefaultStub(
     }
     if (*phar_globals.as_ptr()).readonly {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot change stub: phar.readonly=1\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6837,7 +6837,7 @@ pub unsafe fn zim_Phar_setDefaultStub(
         stub = phar_create_default_stub(index, webindex, &raw mut error);
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 error,
@@ -6915,7 +6915,7 @@ pub unsafe fn zim_Phar_setSignatureAlgorithm(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot set signature algorithm, phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6961,7 +6961,7 @@ pub unsafe fn zim_Phar_setSignatureAlgorithm(
         }
         _ => {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Unknown signature algorithm specified\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -7266,7 +7266,7 @@ pub unsafe fn zim_Phar_compress(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot compress phar archive, phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7275,7 +7275,7 @@ pub unsafe fn zim_Phar_compress(
     }
     if (*(*phar_obj).archive).is_zip() != 0 {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot compress zip-based archives with whole-archive compression\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7371,7 +7371,7 @@ pub unsafe fn zim_Phar_decompress(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot decompress phar archive, phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7380,7 +7380,7 @@ pub unsafe fn zim_Phar_decompress(
     }
     if (*(*phar_obj).archive).is_zip() != 0 {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot decompress zip-based archives with whole-archive compression\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7742,7 +7742,7 @@ pub unsafe fn zim_Phar_copy(
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Cannot copy \"%s\" to \"%s\", phar is read-only\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7753,7 +7753,7 @@ pub unsafe fn zim_Phar_copy(
     }
     if phar_is_magic_phar(old_file) {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"file \"%s\" cannot be copied to file \"%s\", cannot copy Phar meta-file in %s\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7765,7 +7765,7 @@ pub unsafe fn zim_Phar_copy(
     }
     if phar_is_magic_phar(new_file) {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"file \"%s\" cannot be copied to file \"%s\", cannot copy to Phar meta-file in %s\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7781,7 +7781,7 @@ pub unsafe fn zim_Phar_copy(
     ) as *mut phar_entry_info;
     if php_zend_type_core::ptr_is_absent(oldentry.is_null()) || (*oldentry).is_deleted() as ::core::ffi::c_int != 0 {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"file \"%s\" cannot be copied to file \"%s\", file does not exist in %s\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7797,7 +7797,7 @@ pub unsafe fn zim_Phar_copy(
     ) as *mut phar_entry_info;
     if php_zend_type_core::ptr_is_present(temp.is_null()) && (*temp).is_deleted() == 0 {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"file \"%s\" cannot be copied to file \"%s\", file must not already exist in phar %s\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7814,7 +7814,7 @@ pub unsafe fn zim_Phar_copy(
         as ::core::ffi::c_uint > pcr_is_ok as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"file \"%s\" contains invalid characters %s, cannot be copied from \"%s\" in phar %s\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8726,7 +8726,7 @@ pub unsafe fn zim_Phar_getStub(
                 );
                 if php_zend_type_core::ptr_is_absent(fp.is_null()) {
                     zend_throw_exception_ex(
-                        spl_ce_UnexpectedValueException,
+                        spl_ce_UnexpectedValueException.get(),
                         0 as zend_long,
                         b"phar error: unable to open phar \"%s\"\0" as *const u8
                             as *const ::core::ffi::c_char,
@@ -8750,7 +8750,7 @@ pub unsafe fn zim_Phar_getStub(
                     }
                     if php_zend_type_core::ptr_is_absent(filter.is_null()) {
                         zend_throw_exception_ex(
-                            spl_ce_UnexpectedValueException,
+                            spl_ce_UnexpectedValueException.get(),
                             0 as zend_long,
                             b"phar error: unable to read stub of phar \"%s\" (cannot create %s filter)\0"
                                 as *const u8 as *const ::core::ffi::c_char,

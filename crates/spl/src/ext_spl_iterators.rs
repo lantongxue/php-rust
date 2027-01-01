@@ -1132,7 +1132,7 @@ unsafe fn spl_recursive_it_move_forward_ex(
                         {
                             zval_ptr_dtor(&raw mut child);
                             zend_throw_exception(
-                                spl_ce_UnexpectedValueException,
+                                spl_ce_UnexpectedValueException.get(),
                                 b"Objects returned by RecursiveIterator::getChildren() must implement RecursiveIterator\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 0 as zend_long,

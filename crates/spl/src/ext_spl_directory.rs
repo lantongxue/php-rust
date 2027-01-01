@@ -1213,7 +1213,7 @@ unsafe fn spl_filesystem_dir_open(
             '\0' as i32 as ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Failed to open directory \"%s\"\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*path).val as *mut ::core::ffi::c_char,
@@ -1920,7 +1920,7 @@ unsafe fn spl_filesystem_object_construct(
     (*intern).flags = flags;
     zend_replace_error_handling(
         EH_THROW,
-        spl_ce_UnexpectedValueException as *mut zend_class_entry,
+        spl_ce_UnexpectedValueException.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     if (if ctor_flags & 0x2 as zend_long != 0 {

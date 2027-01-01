@@ -2215,8 +2215,7 @@ pub static spl_ce_OverflowException: php_zend_helpers::SyncCell<*mut zend_class_
 pub static spl_ce_RangeException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_UnderflowException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
-pub static mut spl_ce_UnexpectedValueException: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_UnexpectedValueException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub unsafe fn zm_startup_spl_exceptions(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2233,7 +2232,6 @@ pub unsafe fn zm_startup_spl_exceptions(
     spl_ce_OverflowException.set(register_class_OverflowException(spl_ce_RuntimeException.get()));
     spl_ce_RangeException.set(register_class_RangeException(spl_ce_RuntimeException.get()));
     spl_ce_UnderflowException.set(register_class_UnderflowException(spl_ce_RuntimeException.get()));
-    spl_ce_UnexpectedValueException =
-        register_class_UnexpectedValueException(spl_ce_RuntimeException.get());
+    spl_ce_UnexpectedValueException.set(register_class_UnexpectedValueException(spl_ce_RuntimeException.get()));
     return SUCCESS;
 }

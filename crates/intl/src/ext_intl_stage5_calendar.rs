@@ -2362,7 +2362,7 @@ unsafe fn greg_constructor_body(
         else {
             if eg_exception().is_null() {
                 zend_throw_exception(
-                    IntlException_ce_ptr,
+                    IntlException_ce_ptr.get() as *mut _,
                     b"Constructor failed\0".as_ptr() as *const ::core::ffi::c_char,
                     0,
                 );

@@ -3211,7 +3211,7 @@ pub unsafe fn zim_ArrayObject_unserialize(
     }
     php_var_unserialize_destroy(var_hash);
     zend_throw_exception_ex(
-        spl_ce_UnexpectedValueException,
+        spl_ce_UnexpectedValueException.get(),
         0 as zend_long,
         b"Error at offset %ld of %zd bytes\0" as *const u8 as *const ::core::ffi::c_char,
         (p as *mut ::core::ffi::c_char).offset_from(buf) as ::core::ffi::c_long as zend_long,
@@ -3329,7 +3329,7 @@ pub unsafe fn zim_ArrayObject___unserialize(
                 && zval_get_type(iterator_class_zv) as ::core::ffi::c_int != IS_STRING)
     {
         zend_throw_exception(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             b"Incomplete or ill-typed serialization data\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3377,7 +3377,7 @@ pub unsafe fn zim_ArrayObject___unserialize(
             zend_lookup_class((*iterator_class_zv).value.str_0 as *mut zend_string);
         if php_zend_type_core::ptr_is_absent(ce.is_null()) {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Cannot deserialize ArrayObject with iterator class '%s'; no such class exists\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -3387,7 +3387,7 @@ pub unsafe fn zim_ArrayObject___unserialize(
         }
         if !instanceof_function(ce, zend_ce_iterator.get()) {
             zend_throw_exception_ex(
-                spl_ce_UnexpectedValueException,
+                spl_ce_UnexpectedValueException.get(),
                 0 as zend_long,
                 b"Cannot deserialize ArrayObject with iterator class '%s'; this class does not implement the Iterator interface\0"
                     as *const u8 as *const ::core::ffi::c_char,

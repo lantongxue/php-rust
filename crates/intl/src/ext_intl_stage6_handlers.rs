@@ -1,3 +1,4 @@
+use crate::ext_intl_intl_error::IntlException_ce_ptr;
 // Round 523 stage 6: ResourceBundle + IntlDatePatternGenerator
 // + Spoofchecker hand translations.
 // - resourcebundle/resourcebundle.c + resourcebundle_class.c +
@@ -20,7 +21,6 @@ use crate::ext_intl_stage5_handlers::{zend_object_iterator_funcs_layout, zend_ob
 use crate::ext_intl_stage6_consts::SPOOF_CONSTS;
 
 extern "C" {
-    static mut IntlException_ce_ptr: *mut zend_class_entry;
 }
 
 // ================= ResourceBundle =================
@@ -1176,7 +1176,7 @@ pub unsafe fn zim_Spoofchecker___construct(
     (*co).uspoof = uspoof_open(&raw mut (*co).err.code);
     if php_zend_type_core::value_is_positive((*co).err.code) {
         zend_throw_exception(
-            IntlException_ce_ptr,
+            IntlException_ce_ptr.get() as *mut _,
             b"Spoofchecker::__construct(): unable to open ICU Spoof Checker\0".as_ptr()
                 as *const ::core::ffi::c_char,
             0,

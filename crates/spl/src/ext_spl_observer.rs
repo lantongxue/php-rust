@@ -1657,7 +1657,7 @@ unsafe fn spl_object_storage_read_dimension(
             return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Object not found\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -1979,7 +1979,7 @@ pub unsafe fn zim_SplObjectStorage_offsetGet(
     spl_object_storage_free_hash(intern, &raw mut key);
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         zend_throw_exception_ex(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             0 as zend_long,
             b"Object not found\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -2807,7 +2807,7 @@ pub unsafe fn zim_SplObjectStorage_unserialize(
     }
     php_var_unserialize_destroy(var_hash);
     zend_throw_exception_ex(
-        spl_ce_UnexpectedValueException,
+        spl_ce_UnexpectedValueException.get(),
         0 as zend_long,
         b"Error at offset %zd of %zd bytes\0" as *const u8 as *const ::core::ffi::c_char,
         (p as *mut ::core::ffi::c_char).offset_from(buf) as ::core::ffi::c_long,
@@ -2941,7 +2941,7 @@ pub unsafe fn zim_SplObjectStorage___unserialize(
         || zval_get_type(members_zv) as ::core::ffi::c_int != IS_ARRAY
     {
         zend_throw_exception(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             b"Incomplete or ill-typed serialization data\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -2951,7 +2951,7 @@ pub unsafe fn zim_SplObjectStorage___unserialize(
     if zend_hash_num_elements(&*((*storage_zv).value.arr)).wrapping_rem(2 as uint32_t) != 0 as uint32_t
     {
         zend_throw_exception(
-            spl_ce_UnexpectedValueException,
+            spl_ce_UnexpectedValueException.get(),
             b"Odd number of elements\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2975,7 +2975,7 @@ pub unsafe fn zim_SplObjectStorage___unserialize(
             if php_zend_type_core::ptr_is_present(key.is_null()) {
                 if zval_get_type(key) as ::core::ffi::c_int != IS_OBJECT {
                     zend_throw_exception(
-                        spl_ce_UnexpectedValueException,
+                        spl_ce_UnexpectedValueException.get(),
                         b"Non-object key\0" as *const u8 as *const ::core::ffi::c_char,
                         0 as zend_long,
                     );

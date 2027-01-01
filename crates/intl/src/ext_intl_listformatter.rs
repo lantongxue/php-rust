@@ -1,3 +1,4 @@
+use crate::ext_intl_intl_error::IntlException_ce_ptr;
 // Round 521 stage 4: hand translation of
 // ext/intl/listformatter/listformatter_class.c +
 // listformatter_arginfo.h. Upstream is C binding ICU
@@ -17,7 +18,6 @@ pub struct UListFormatter {
     _private: [u8; 0],
 }
 extern "C" {
-    static mut IntlException_ce_ptr: *mut zend_class_entry;
     #[link_name = "ulistfmt_openForType_74"]
     fn ulistfmt_openForType(
         locale: *const ::core::ffi::c_char,
@@ -144,7 +144,7 @@ pub unsafe fn zim_IntlListFormatter___construct(
             b"Constructor failed\0".as_ptr() as *const ::core::ffi::c_char,
         );
         zend_throw_exception(
-            IntlException_ce_ptr,
+            IntlException_ce_ptr.get() as *mut _,
             b"Constructor failed\0".as_ptr() as *const ::core::ffi::c_char,
             0,
         );

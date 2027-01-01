@@ -1,3 +1,4 @@
+use crate::ext_intl_intl_error::IntlException_ce_ptr;
 // Round 523 stage 6: IntlBreakIterator /
 // IntlRuleBasedBreakIterator / IntlCodePointBreakIterator /
 // IntlPartsIterator hand translations.
@@ -34,7 +35,6 @@ use crate::ext_intl_stage6_common::*;
 use crate::ext_intl_stage6_consts::{BREAKITER_CONSTS, PARTS_CONSTS};
 
 extern "C" {
-    static mut IntlException_ce_ptr: *mut zend_class_entry;
     fn zend_throw_exception_ex(
         ce: *mut zend_class_entry,
         code: i64,
@@ -1077,7 +1077,7 @@ pub unsafe fn zim_IntlRuleBasedBreakIterator___construct(
         let rules_bytes = zstr_bytes(rules);
         let Some(rules16) = utf8_to_utf16_status(&rules_bytes, &raw mut status) else {
             zend_throw_exception(
-                IntlException_ce_ptr,
+                IntlException_ce_ptr.get() as *mut _,
                 b"IntlRuleBasedBreakIterator::__construct(): rules were not a valid UTF-8 string\0"
                     .as_ptr() as *const ::core::ffi::c_char,
                 0,
@@ -1107,7 +1107,7 @@ pub unsafe fn zim_IntlRuleBasedBreakIterator___construct(
                 zstr_val(parse_error_str.s)
             };
             zend_throw_exception_ex(
-                IntlException_ce_ptr,
+                IntlException_ce_ptr.get() as *mut _,
                 0,
                 b"IntlRuleBasedBreakIterator::__construct(): unable to create RuleBasedBreakIterator from rules (%s)\0"
                     .as_ptr() as *const ::core::ffi::c_char,
@@ -1133,7 +1133,7 @@ pub unsafe fn zim_IntlRuleBasedBreakIterator___construct(
         );
         if php_zend_type_core::value_is_positive(status) {
             zend_throw_exception(
-                IntlException_ce_ptr,
+                IntlException_ce_ptr.get() as *mut _,
                 b"IntlRuleBasedBreakIterator::__construct(): unable to create instance from compiled rules\0"
                     .as_ptr() as *const ::core::ffi::c_char,
                 0,

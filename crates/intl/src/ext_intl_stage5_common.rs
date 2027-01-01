@@ -1,3 +1,4 @@
+pub use crate::ext_intl_intl_error::IntlException_ce_ptr;
 // Round 522 stage 5: shared plumbing for IntlDateFormatter +
 // IntlCalendar/IntlGregorianCalendar + IntlTimeZone +
 // IntlIterator hand translations. Upstream dateformat/*.c is C
@@ -59,7 +60,6 @@ extern "C" {
     pub fn php_date_get_timezone_ce() -> *mut zend_class_entry;
     pub fn php_date_get_date_ce() -> *mut zend_class_entry;
     pub fn php_date_get_interface_ce() -> *mut zend_class_entry;
-    pub static mut IntlException_ce_ptr: *mut zend_class_entry;
     #[link_name = "ucal_open_74"]
     pub fn ucal_open(
         zone_id: *const u16,
@@ -885,7 +885,7 @@ pub unsafe fn tz_throw_with_location(msg: &[u8], add_info: Option<&[u8]>) {
     };
     let c = std::ffi::CString::new(text).unwrap_or_default();
     zend_throw_error(
-        IntlException_ce_ptr,
+        IntlException_ce_ptr.get() as *mut _,
         b"%s\0".as_ptr() as *const ::core::ffi::c_char,
         c.as_ptr(),
     );
@@ -1032,7 +1032,7 @@ pub unsafe fn convert_to_datetimezone(
         zval_ptr_dtor(&raw mut arg);
         if status == FAILURE {
             zend_throw_exception(
-                IntlException_ce_ptr,
+                IntlException_ce_ptr.get() as *mut _,
                 b"DateTimeZone constructor threw exception\0".as_ptr()
                     as *const ::core::ffi::c_char,
                 0,

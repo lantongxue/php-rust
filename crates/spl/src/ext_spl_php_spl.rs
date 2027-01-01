@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(core_intrinsics, extern_types, raw_ref_op)]
+use crate::ext_spl_exceptions::spl_ce_UnexpectedValueException;
 // Opaque C types (round 14): c2rust emitted these as extern
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
@@ -195,7 +196,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
     fn php_stream_open_for_zend_ex(
         handle: *mut zend_file_handle,
         mode: ::core::ffi::c_int,
@@ -1222,7 +1222,7 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_UnexpectedValueException,
+        spl_ce_UnexpectedValueException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -3105,7 +3105,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_UnexpectedValueException,
+        spl_ce_UnexpectedValueException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -3531,7 +3531,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_UnexpectedValueException,
+        spl_ce_UnexpectedValueException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),

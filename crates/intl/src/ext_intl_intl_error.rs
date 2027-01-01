@@ -419,9 +419,9 @@ use php_zend_helpers::smart_str_appends;
 use php_zend_helpers::smart_str_append;
 #[no_mangle]
 
-pub static mut IntlException_ce_ptr: *mut zend_class_entry = ::core::ptr::null::<
+pub static IntlException_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 unsafe fn intl_g_error_get() -> *mut intl_error {
     return &raw mut intl_globals.g_error;
 }
@@ -505,7 +505,7 @@ pub unsafe extern "C" fn intl_error_set_custom_msg(
         }
         if intl_globals.use_exceptions {
             zend_throw_error_exception(
-                IntlException_ce_ptr,
+                IntlException_ce_ptr.get(),
                 prefixed_message,
                 0 as zend_long,
                 0 as ::core::ffi::c_int,
