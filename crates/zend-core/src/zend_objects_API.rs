@@ -578,7 +578,8 @@ pub fn zend_objects_store_free_object_storage(
     }
 }
 #[inline(never)]
-unsafe fn zend_objects_store_put_cold(mut object: *mut zend_object) {
+fn zend_objects_store_put_cold(mut object: *mut zend_object) {
+    unsafe {
     let mut handle: ::core::ffi::c_int = 0;
     let mut new_size: uint32_t = (2 as uint32_t).wrapping_mul((*executor_globals.as_ptr()).objects_store.size);
     (*executor_globals.as_ptr()).objects_store.object_buckets = _erealloc(
@@ -595,6 +596,7 @@ unsafe fn zend_objects_store_put_cold(mut object: *mut zend_object) {
         .object_buckets
         .offset(handle as isize);
     *fresh3 = object;
+    }
 }
 pub fn zend_objects_store_put(mut object: *mut zend_object) {
     unsafe {

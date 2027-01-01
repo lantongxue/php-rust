@@ -305,24 +305,29 @@ use php_zend_helpers::zend_string_equal_content;
 
 use php_zend_helpers::zend_string_equals;
 
-unsafe fn zend_stream_stdio_reader(
+fn zend_stream_stdio_reader(
     mut handle: *mut ::core::ffi::c_void,
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> ssize_t {
+    unsafe {
     return fread(
         buf as *mut ::core::ffi::c_void,
         1 as size_t,
         len,
         handle as *mut FILE,
     ) as ssize_t;
+    }
 }
-unsafe fn zend_stream_stdio_closer(mut handle: *mut ::core::ffi::c_void) {
+fn zend_stream_stdio_closer(mut handle: *mut ::core::ffi::c_void) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present(handle.is_null()) && handle as *mut FILE != stdin {
         fclose(handle as *mut FILE);
     }
+    }
 }
-unsafe fn zend_stream_stdio_fsizer(mut handle: *mut ::core::ffi::c_void) -> size_t {
+fn zend_stream_stdio_fsizer(mut handle: *mut ::core::ffi::c_void) -> size_t {
+    unsafe {
     let mut buf: zend_stat_t = stat {
         st_dev: 0 as __dev_t,
         st_ino: 0,
@@ -358,8 +363,10 @@ unsafe fn zend_stream_stdio_fsizer(mut handle: *mut ::core::ffi::c_void) -> size
         return buf.st_size as size_t;
     }
     return -(1 as ::core::ffi::c_int) as size_t;
+    }
 }
-unsafe fn zend_stream_fsize(mut file_handle: *mut zend_file_handle) -> size_t {
+fn zend_stream_fsize(mut file_handle: *mut zend_file_handle) -> size_t {
+    unsafe {
     if crate::zend_type_core::value_is_nonzero((*file_handle).handle.stream.isatty) {
         return 0 as size_t;
     }
@@ -368,6 +375,7 @@ unsafe fn zend_stream_fsize(mut file_handle: *mut zend_file_handle) -> size_t {
         .stream
         .fsizer
         .expect("non-null function pointer")((*file_handle).handle.stream.handle);
+    }
 }
 pub fn zend_stream_init_fp(
     mut handle: *mut zend_file_handle,
@@ -438,9 +446,10 @@ pub fn zend_stream_open(mut handle: *mut zend_file_handle) -> zend_result {
     return SUCCESS;
     }
 }
-unsafe fn zend_stream_getc(
+fn zend_stream_getc(
     mut file_handle: *mut zend_file_handle,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: ::core::ffi::c_char = 0;
     if (*file_handle)
         .handle
@@ -455,12 +464,14 @@ unsafe fn zend_stream_getc(
         return buf as ::core::ffi::c_int;
     }
     return EOF;
+    }
 }
-unsafe fn zend_stream_read(
+fn zend_stream_read(
     mut file_handle: *mut zend_file_handle,
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> ssize_t {
+    unsafe {
     if crate::zend_type_core::value_is_nonzero((*file_handle).handle.stream.isatty) {
         let mut c: ::core::ffi::c_int = '*' as i32;
         let mut n: size_t = 0;
@@ -489,6 +500,7 @@ unsafe fn zend_stream_read(
         .expect("non-null function pointer")(
         (*file_handle).handle.stream.handle, buf, len
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_stream_fixup(
@@ -699,7 +711,8 @@ pub unsafe extern "C" fn zend_stream_fixup(
     *len = (*file_handle).len;
     return SUCCESS;
 }
-unsafe fn zend_file_handle_dtor(mut fh: *mut zend_file_handle) {
+fn zend_file_handle_dtor(mut fh: *mut zend_file_handle) {
+    unsafe {
     match (*fh).type_0 as ::core::ffi::c_int {
         1 => {
             if crate::zend_type_core::ptr_is_present((*fh).handle.fp.is_null()) {
@@ -731,11 +744,13 @@ unsafe fn zend_file_handle_dtor(mut fh: *mut zend_file_handle) {
         zend_string_release((*fh).filename);
         (*fh).filename = ::core::ptr::null_mut::<zend_string>();
     }
+    }
 }
-unsafe fn zend_compare_file_handles(
+fn zend_compare_file_handles(
     mut fh1: *mut zend_file_handle,
     mut fh2: *mut zend_file_handle,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*fh1).type_0 as ::core::ffi::c_int != (*fh2).type_0 as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
@@ -750,6 +765,7 @@ unsafe fn zend_compare_file_handles(
         }
         _ => return 0 as ::core::ffi::c_int,
     };
+    }
 }
 pub fn zend_destroy_file_handle(mut file_handle: *mut zend_file_handle) {
     unsafe {

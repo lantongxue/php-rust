@@ -1136,34 +1136,40 @@ pub const ZEND_SYMBOL_FUNCTION: ::core::ffi::c_int =
 pub const ZEND_SYMBOL_CONST: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn zend_ast_create_ex_0(
+fn zend_ast_create_ex_0(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
 ) -> *mut zend_ast {
+    unsafe {
     let mut ast: *mut zend_ast = zend_ast_create_0(kind);
     (*ast).attr = attr;
     return ast;
+    }
 }
 #[inline(always)]
-pub(crate) unsafe fn zend_ast_create_ex_1(
+pub(crate) fn zend_ast_create_ex_1(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
     mut child: *mut zend_ast,
 ) -> *mut zend_ast {
+    unsafe {
     let mut ast: *mut zend_ast = zend_ast_create_1(kind, child);
     (*ast).attr = attr;
     return ast;
+    }
 }
 #[inline(always)]
-unsafe fn zend_ast_create_ex_2(
+fn zend_ast_create_ex_2(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
     mut child1: *mut zend_ast,
     mut child2: *mut zend_ast,
 ) -> *mut zend_ast {
+    unsafe {
     let mut ast: *mut zend_ast = zend_ast_create_2(kind, child1, child2);
     (*ast).attr = attr;
     return ast;
+    }
 }
 use php_zend_helpers::zend_ast_get_list;
 
@@ -1172,44 +1178,51 @@ use php_zend_helpers::zend_ast_get_zval;
 use php_zend_helpers::zend_ast_get_str;
 
 #[inline(always)]
-unsafe fn zend_ast_create_binary_op(
+fn zend_ast_create_binary_op(
     mut opcode: uint32_t,
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
 ) -> *mut zend_ast {
+    unsafe {
     return zend_ast_create_ex_2(
         ZEND_AST_BINARY_OP as ::core::ffi::c_int as zend_ast_kind,
         opcode as zend_ast_attr,
         op0,
         op1,
     );
+    }
 }
 #[inline(always)]
-unsafe fn zend_ast_create_assign_op(
+fn zend_ast_create_assign_op(
     mut opcode: uint32_t,
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
 ) -> *mut zend_ast {
+    unsafe {
     return zend_ast_create_ex_2(
         ZEND_AST_ASSIGN_OP as ::core::ffi::c_int as zend_ast_kind,
         opcode as zend_ast_attr,
         op0,
         op1,
     );
+    }
 }
 #[inline(always)]
-unsafe fn zend_ast_create_cast(
+fn zend_ast_create_cast(
     mut type_0: uint32_t,
     mut op0: *mut zend_ast,
 ) -> *mut zend_ast {
+    unsafe {
     return zend_ast_create_ex_1(
         ZEND_AST_CAST as ::core::ffi::c_int as zend_ast_kind,
         type_0 as zend_ast_attr,
         op0,
     );
+    }
 }
 #[inline(always)]
-unsafe fn zend_ast_list_rtrim(mut ast: *mut zend_ast) -> *mut zend_ast {
+fn zend_ast_list_rtrim(mut ast: *mut zend_ast) -> *mut zend_ast {
+    unsafe {
     let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
     if crate::zend_type_core::value_is_nonzero((*list).children)
         && (*(&raw mut (*list).child as *mut *mut zend_ast)
@@ -1219,6 +1232,7 @@ unsafe fn zend_ast_list_rtrim(mut ast: *mut zend_ast) -> *mut zend_ast {
         (*list).children = (*list).children.wrapping_sub(1);
     }
     return ast;
+    }
 }
 pub const ZEND_ADD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_SUB: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -16159,10 +16173,11 @@ static yytable: php_zend_helpers::SyncStatic<[yytype_int16; 11318]> = php_zend_h
     296 as ::core::ffi::c_int as yytype_int16,
     297 as ::core::ffi::c_int as yytype_int16,
 ]);
-unsafe fn zend_yytnamerr(
+fn zend_yytnamerr(
     mut yyres: *mut ::core::ffi::c_char,
     mut yystr: *const ::core::ffi::c_char,
 ) -> size_t {
+    unsafe {
     let mut toktype: *const ::core::ffi::c_char = yystr;
     let mut toktype_len: size_t = strlen(toktype);
     if crate::zend_type_core::ptr_is_present(yyres.is_null())
@@ -16406,6 +16421,7 @@ unsafe fn zend_yytnamerr(
         *yyres.offset(toktype_len as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
     return toktype_len;
+    }
 }
 static yycheck: php_zend_helpers::SyncStatic<[yytype_int16; 11318]> = php_zend_helpers::SyncStatic([
     2 as ::core::ffi::c_int as yytype_int16,
@@ -30212,11 +30228,12 @@ static yyr2: php_zend_helpers::SyncStatic<[yytype_int8; 636]> = php_zend_helpers
 ]);
 pub const YYINITDEPTH: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const YYMAXDEPTH: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
-unsafe fn yypcontext_expected_tokens(
+fn yypcontext_expected_tokens(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yycount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut yyn: ::core::ffi::c_int =
         yypact[*(*yyctx).yyssp as ::core::ffi::c_int as usize] as ::core::ffi::c_int;
@@ -30257,12 +30274,14 @@ unsafe fn yypcontext_expected_tokens(
         *yyarg.offset(0 as ::core::ffi::c_int as isize) = YYSYMBOL_YYEMPTY;
     }
     return yycount;
+    }
 }
-unsafe fn yy_syntax_error_arguments(
+fn yy_syntax_error_arguments(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yycount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*yyctx).yytoken as ::core::ffi::c_int != YYSYMBOL_YYEMPTY as ::core::ffi::c_int {
         let mut yyn: ::core::ffi::c_int = 0;
@@ -30286,12 +30305,14 @@ unsafe fn yy_syntax_error_arguments(
         }
     }
     return yycount;
+    }
 }
-unsafe fn yysyntax_error(
+fn yysyntax_error(
     mut yymsg_alloc: *mut ::core::ffi::c_long,
     mut yymsg: *mut *mut ::core::ffi::c_char,
     mut yyctx: *const yypcontext_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yyformat: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut yyarg: [yysymbol_kind_t; 5] = [YYSYMBOL_YYEOF; 5];
     let mut yysize: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
@@ -30398,12 +30419,14 @@ unsafe fn yysyntax_error(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn yydestruct(
+fn yydestruct(
     mut yymsg: *const ::core::ffi::c_char,
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut ZENDSTYPE,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent(yymsg.is_null()) {
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
@@ -30913,6 +30936,7 @@ unsafe fn yydestruct(
         }
         _ => {}
     };
+    }
 }
 pub fn zendparse() -> ::core::ffi::c_int {
     unsafe {

@@ -286,10 +286,11 @@ pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_add_ptr;
 
 pub const ZEND_SSA_TSSA: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int;
-unsafe fn zend_range_info(
+fn zend_range_info(
     mut call_info: *const zend_call_info,
     mut ssa: *const zend_ssa,
 ) -> uint32_t {
+    unsafe {
     if !(*call_info).send_unpack
         && ((*call_info).num_args == 2 as ::core::ffi::c_int
             || (*call_info).num_args == 3 as ::core::ffi::c_int)
@@ -383,6 +384,7 @@ unsafe fn zend_range_info(
             | MAY_BE_ARRAY_OF_DOUBLE
             | MAY_BE_ARRAY_OF_STRING) as uint32_t;
     };
+    }
 }
 static old_func_infos: php_zend_helpers::SyncStatic<[func_info_t; 1]> = php_zend_helpers::SyncStatic([_func_info_t {
         name: b"range\0" as *const u8 as *const ::core::ffi::c_char,
@@ -503,7 +505,8 @@ pub unsafe extern "C" fn zend_get_func_info(
     }
     return ret;
 }
-unsafe fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t) {
+fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t) {
+    unsafe {
     let mut i: size_t = 0 as size_t;
     while i < n {
         let mut key: *mut zend_string = zend_string_init_interned.get()
@@ -529,6 +532,7 @@ unsafe fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t
         }
         zend_string_release_ex(key as *mut zend_string, true);
         i = i.wrapping_add(1);
+    }
     }
 }
 pub fn zend_func_info_startup() -> zend_result {

@@ -445,14 +445,17 @@ pub const ZEND_FIBER_GUARD_PAGES: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_FIBER_VM_STACK_SIZE: usize =
     (1024 as usize).wrapping_mul(::core::mem::size_of::<zval>() as usize);
 #[inline(always)]
-unsafe fn zend_fiber_from_context(
+fn zend_fiber_from_context(
     mut context: *mut zend_fiber_context,
 ) -> *mut zend_fiber {
+    unsafe {
     return (context as *mut ::core::ffi::c_char).offset(-(64 as ::core::ffi::c_ulong as isize))
         as *mut zend_fiber;
+    }
 }
 #[inline(always)]
-unsafe fn zend_fiber_capture_vm_state(mut state: *mut zend_fiber_vm_state) {
+fn zend_fiber_capture_vm_state(mut state: *mut zend_fiber_vm_state) {
+    unsafe {
     (*state).vm_stack = executor_globals.vm_stack;
     (*state).vm_stack_top = executor_globals.vm_stack_top as *mut zval;
     (*state).vm_stack_end = executor_globals.vm_stack_end as *mut zval;
@@ -464,9 +467,11 @@ unsafe fn zend_fiber_capture_vm_state(mut state: *mut zend_fiber_vm_state) {
     (*state).active_fiber = executor_globals.active_fiber;
     (*state).stack_base = executor_globals.stack_base;
     (*state).stack_limit = executor_globals.stack_limit;
+    }
 }
 #[inline(always)]
-unsafe fn zend_fiber_restore_vm_state(mut state: *mut zend_fiber_vm_state) {
+fn zend_fiber_restore_vm_state(mut state: *mut zend_fiber_vm_state) {
+    unsafe {
     executor_globals.vm_stack = (*state).vm_stack;
     executor_globals.vm_stack_top = (*state).vm_stack_top as *mut zval;
     executor_globals.vm_stack_end = (*state).vm_stack_end as *mut zval;
@@ -479,6 +484,7 @@ unsafe fn zend_fiber_restore_vm_state(mut state: *mut zend_fiber_vm_state) {
     executor_globals.active_fiber = (*state).active_fiber;
     executor_globals.stack_base = (*state).stack_base;
     executor_globals.stack_limit = (*state).stack_limit;
+    }
 }
 pub static zend_ce_fiber: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static zend_ce_fiber_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -515,7 +521,8 @@ static zend_fiber_function: php_zend_helpers::SyncCell<zend_function> = php_zend
 });
 static zend_fiber_switch_blocking: php_zend_helpers::SyncCell<uint32_t> = php_zend_helpers::SyncCell::new(0 as uint32_t);
 pub const ZEND_FIBER_DEFAULT_PAGE_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-unsafe fn zend_fiber_get_page_size() -> size_t {
+fn zend_fiber_get_page_size() -> size_t {
+    unsafe {
     static mut page_size: size_t = 0 as size_t;
     if crate::zend_type_core::value_is_zero(page_size) {
         page_size = zend_get_page_size();
@@ -524,8 +531,10 @@ unsafe fn zend_fiber_get_page_size() -> size_t {
         }
     }
     return page_size;
+    }
 }
-unsafe fn zend_fiber_stack_allocate(mut size: size_t) -> *mut zend_fiber_stack {
+fn zend_fiber_stack_allocate(mut size: size_t) -> *mut zend_fiber_stack {
+    unsafe {
     let mut pointer: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let page_size: size_t = zend_fiber_get_page_size() as size_t;
     let minimum_stack_size: size_t =
@@ -663,8 +672,10 @@ unsafe fn zend_fiber_stack_allocate(mut size: size_t) -> *mut zend_fiber_stack {
         as *mut ::core::ffi::c_void;
     (*stack).size = stack_size;
     return stack;
+    }
 }
-unsafe fn zend_fiber_stack_free(mut stack: *mut zend_fiber_stack) {
+fn zend_fiber_stack_free(mut stack: *mut zend_fiber_stack) {
+    unsafe {
     let page_size: size_t = zend_fiber_get_page_size() as size_t;
     let mut pointer: *mut ::core::ffi::c_void = ((*stack).pointer as uintptr_t)
         .wrapping_sub((ZEND_FIBER_GUARD_PAGES as uintptr_t).wrapping_mul(page_size as uintptr_t))
@@ -676,6 +687,7 @@ unsafe fn zend_fiber_stack_free(mut stack: *mut zend_fiber_stack) {
             .wrapping_add((ZEND_FIBER_GUARD_PAGES as size_t).wrapping_mul(page_size)),
     );
     _efree(stack as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zend_fiber_stack_limit(
     mut stack: *mut zend_fiber_stack,
@@ -693,7 +705,8 @@ pub fn zend_fiber_stack_base(
         as *mut ::core::ffi::c_void;
     }
 }
-unsafe extern "C" fn zend_fiber_trampoline(mut data: boost_context_data) -> ! {
+extern "C" fn zend_fiber_trampoline(mut data: boost_context_data) -> ! {
+    unsafe {
     let mut transfer: zend_fiber_transfer = *data.transfer;
     let mut from: *mut zend_fiber_context = transfer.context;
     (*from).handle = data.handle;
@@ -707,6 +720,7 @@ unsafe extern "C" fn zend_fiber_trampoline(mut data: boost_context_data) -> ! {
     (*context).status = ZEND_FIBER_STATUS_DEAD;
     zend_fiber_switch_context(&raw mut transfer);
     abort();
+    }
 }
 pub fn zend_fiber_switch_block() {
     unsafe {
@@ -803,7 +817,8 @@ pub fn zend_fiber_switch_context(mut transfer: *mut zend_fiber_transfer) {
     }
     }
 }
-unsafe fn zend_fiber_cleanup(mut context: *mut zend_fiber_context) {
+fn zend_fiber_cleanup(mut context: *mut zend_fiber_context) {
+    unsafe {
     let mut fiber: *mut zend_fiber = zend_fiber_from_context(context);
     let mut current_stack: zend_vm_stack = executor_globals.vm_stack;
     executor_globals.vm_stack = (*fiber).vm_stack;
@@ -812,8 +827,10 @@ unsafe fn zend_fiber_cleanup(mut context: *mut zend_fiber_context) {
     (*fiber).execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     (*fiber).stack_bottom = ::core::ptr::null_mut::<zend_execute_data>();
     (*fiber).caller = ::core::ptr::null_mut::<zend_fiber_context>();
+    }
 }
-unsafe fn zend_fiber_addref_callable(mut fiber: *mut zend_fiber) {
+fn zend_fiber_addref_callable(mut fiber: *mut zend_fiber) {
+    unsafe {
     let mut _pz: *mut zval = &raw mut (*fiber).fci.function_name;
     if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
@@ -821,17 +838,21 @@ unsafe fn zend_fiber_addref_callable(mut fiber: *mut zend_fiber) {
     if crate::zend_type_core::ptr_is_present((*fiber).fci.object.is_null()) {
         zend_gc_addref(&mut (*(*fiber).fci.object).gc);
     }
+    }
 }
-unsafe fn zend_fiber_get_gc_callable(
+fn zend_fiber_get_gc_callable(
     mut fiber: *mut zend_fiber,
     mut buf: *mut zend_get_gc_buffer,
 ) {
+    unsafe {
     zend_get_gc_buffer_add_zval(buf, &raw mut (*fiber).fci.function_name);
     if crate::zend_type_core::ptr_is_present((*fiber).fci.object.is_null()) {
         zend_get_gc_buffer_add_obj(buf, (*fiber).fci.object as *mut zend_object);
     }
+    }
 }
-unsafe fn zend_fiber_release_callable(mut fiber: *mut zend_fiber) {
+fn zend_fiber_release_callable(mut fiber: *mut zend_fiber) {
+    unsafe {
     zval_ptr_dtor(&raw mut (*fiber).fci.function_name);
     (*fiber).fci.function_name.u1.type_info = IS_UNDEF as uint32_t;
     (*fiber).fci_cache = empty_fcall_info_cache;
@@ -840,8 +861,10 @@ unsafe fn zend_fiber_release_callable(mut fiber: *mut zend_fiber) {
         (*fiber).fci.object = ::core::ptr::null_mut::<zend_object>();
         zend_object_release(object);
     }
+    }
 }
-unsafe fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
+fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
+    unsafe {
     let mut fiber: *mut zend_fiber = executor_globals.active_fiber;
     let mut error_reporting: zend_long = zend_ini_long(
         b"error_reporting\0" as *const u8 as *const ::core::ffi::c_char,
@@ -926,13 +949,15 @@ unsafe fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
         Some(zend_fiber_cleanup);
     (*fiber).vm_stack = executor_globals.vm_stack;
     (*transfer).context = (*fiber).caller;
+    }
 }
 #[inline(always)]
-unsafe fn zend_fiber_delegate_transfer_result(
+fn zend_fiber_delegate_transfer_result(
     mut transfer: *mut zend_fiber_transfer,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if crate::zend_type_core::flags_any_set((*transfer).flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int)
     {
         zend_throw_exception_internal((*transfer).value.value.obj as *mut zend_object);
@@ -949,13 +974,15 @@ unsafe fn zend_fiber_delegate_transfer_result(
     } else {
         zval_ptr_dtor(&raw mut (*transfer).value);
     };
+    }
 }
 #[inline(always)]
-unsafe fn zend_fiber_switch_to(
+fn zend_fiber_switch_to(
     mut context: *mut zend_fiber_context,
     mut value: *mut zval,
     mut exception: bool,
 ) -> zend_fiber_transfer {
+    unsafe {
     let mut transfer: zend_fiber_transfer = _zend_fiber_transfer {
         context: context,
         value: _zval_struct {
@@ -993,13 +1020,15 @@ unsafe fn zend_fiber_switch_to(
         );
     }
     return transfer;
+    }
 }
 #[inline(always)]
-unsafe fn zend_fiber_resume_internal(
+fn zend_fiber_resume_internal(
     mut fiber: *mut zend_fiber,
     mut value: *mut zval,
     mut exception: bool,
 ) -> zend_fiber_transfer {
+    unsafe {
     let mut previous: *mut zend_fiber = executor_globals.active_fiber;
     if crate::zend_type_core::ptr_is_present(previous.is_null()) {
         (*previous).execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
@@ -1010,17 +1039,20 @@ unsafe fn zend_fiber_resume_internal(
         zend_fiber_switch_to((*fiber).previous, value, exception);
     executor_globals.active_fiber = previous;
     return transfer;
+    }
 }
 #[inline(always)]
-unsafe fn zend_fiber_suspend_internal(
+fn zend_fiber_suspend_internal(
     mut fiber: *mut zend_fiber,
     mut value: *mut zval,
 ) -> zend_fiber_transfer {
+    unsafe {
     let mut caller: *mut zend_fiber_context = (*fiber).caller;
     (*fiber).previous = executor_globals.current_fiber_context;
     (*fiber).caller = ::core::ptr::null_mut::<zend_fiber_context>();
     (*fiber).execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
     return zend_fiber_switch_to(caller, value, false_0 != 0);
+    }
 }
 pub fn zend_fiber_start(
     mut fiber: *mut zend_fiber,
@@ -1080,7 +1112,8 @@ pub fn zend_fiber_suspend(
     );
     }
 }
-unsafe fn zend_fiber_object_create(mut ce: *mut zend_class_entry) -> *mut zend_object {
+fn zend_fiber_object_create(mut ce: *mut zend_class_entry) -> *mut zend_object {
+    unsafe {
     let mut fiber: *mut zend_fiber = (if false {
         if ::core::mem::size_of::<zend_fiber>() as usize <= 8 as usize {
             _emalloc_8()
@@ -1157,8 +1190,10 @@ unsafe fn zend_fiber_object_create(mut ce: *mut zend_class_entry) -> *mut zend_o
     );
     zend_object_std_init(&raw mut (*fiber).std, ce);
     return &raw mut (*fiber).std;
+    }
 }
-unsafe fn zend_fiber_object_destroy(mut object: *mut zend_object) {
+fn zend_fiber_object_destroy(mut object: *mut zend_object) {
+    unsafe {
     let mut fiber: *mut zend_fiber = object as *mut zend_fiber;
     if (*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1204,18 +1239,22 @@ unsafe fn zend_fiber_object_destroy(mut object: *mut zend_object) {
         zval_ptr_dtor(&raw mut transfer.value);
         executor_globals.exception = exception;
     };
+    }
 }
-unsafe fn zend_fiber_object_free(mut object: *mut zend_object) {
+fn zend_fiber_object_free(mut object: *mut zend_object) {
+    unsafe {
     let mut fiber: *mut zend_fiber = object as *mut zend_fiber;
     zend_fiber_release_callable(fiber);
     zval_ptr_dtor(&raw mut (*fiber).result);
     zend_object_std_dtor(&raw mut (*fiber).std);
+    }
 }
-unsafe fn zend_fiber_object_gc(
+fn zend_fiber_object_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut num: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut fiber: *mut zend_fiber = object as *mut zend_fiber;
     let mut buf: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
     zend_fiber_get_gc_callable(fiber, buf);
@@ -1305,6 +1344,7 @@ unsafe fn zend_fiber_object_gc(
     }
     zend_get_gc_buffer_use(buf, table as *mut *mut zval, num);
     return lastSymTable;
+    }
 }
 pub fn zim_Fiber___construct(
     mut execute_data: *mut zend_execute_data,
@@ -2749,7 +2789,8 @@ static class_FiberError_methods: php_zend_helpers::SyncStatic<[zend_function_ent
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_Fiber() -> *mut zend_class_entry {
+fn register_class_Fiber() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2903,10 +2944,12 @@ unsafe fn register_class_Fiber() -> *mut zend_class_entry {
         (ZEND_ACC_FINAL | ZEND_ACC_NO_DYNAMIC_PROPERTIES | ZEND_ACC_NOT_SERIALIZABLE) as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_FiberError(
+fn register_class_FiberError(
     mut class_entry_Error: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3061,6 +3104,7 @@ unsafe fn register_class_FiberError(
         ZEND_ACC_FINAL as uint32_t,
     );
     return class_entry;
+    }
 }
 fn run_static_initializers() {
 }

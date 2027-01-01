@@ -95,11 +95,12 @@ static global_orig_handlers: php_zend_helpers::SyncCell<[zend_signal_entry_t; 65
     handler: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
 }; 65]);
 static global_sigmask: php_zend_helpers::SyncCell<sigset_t> = php_zend_helpers::SyncCell::new(__sigset_t { __val: [0; 16] });
-unsafe fn zend_signal_handler_defer(
+fn zend_signal_handler_defer(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut errno_save: ::core::ffi::c_int = *__errno_location();
     let mut queue: *mut zend_signal_queue_t = ::core::ptr::null_mut::<zend_signal_queue_t>();
     let mut qtmp: *mut zend_signal_queue_t = ::core::ptr::null_mut::<zend_signal_queue_t>();
@@ -155,6 +156,7 @@ unsafe fn zend_signal_handler_defer(
         zend_signal_handler(signo, siginfo, context);
     }
     *__errno_location() = errno_save;
+    }
 }
 pub fn zend_signal_handler_unblock() {
     unsafe {
@@ -190,11 +192,12 @@ pub fn zend_signal_handler_unblock() {
     }
     }
 }
-unsafe fn zend_signal_handler(
+fn zend_signal_handler(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut errno_save: ::core::ffi::c_int = *__errno_location();
     let mut sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 { sa_handler: None },
@@ -261,6 +264,7 @@ unsafe fn zend_signal_handler(
         }
     }
     *__errno_location() = errno_save;
+    }
 }
 pub fn zend_sigaction(
     mut signo: ::core::ffi::c_int,
@@ -375,10 +379,11 @@ pub fn zend_signal(
     zend_sigaction(signo, &raw mut sa, ::core::ptr::null_mut::<sigaction>());
     }
 }
-unsafe fn zend_signal_register(
+fn zend_signal_register(
     mut signo: ::core::ffi::c_int,
     mut handler: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
 ) -> zend_result {
+    unsafe {
     let mut sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 { sa_handler: None },
         sa_mask: __sigset_t { __val: [0; 16] },
@@ -419,6 +424,7 @@ unsafe fn zend_signal_register(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 pub fn zend_signal_activate() {
     unsafe {
@@ -520,9 +526,10 @@ pub fn zend_signal_deactivate() {
     }
     }
 }
-unsafe fn zend_signal_globals_ctor(
+fn zend_signal_globals_ctor(
     mut zend_signal_globals_0: *mut zend_signal_globals_t,
 ) {
+    unsafe {
     let mut x: size_t = 0;
     memset(
         zend_signal_globals_0 as *mut ::core::ffi::c_void,
@@ -542,6 +549,7 @@ unsafe fn zend_signal_globals_ctor(
         (*queue).next = (*zend_signal_globals_0).pavail as *mut _zend_signal_queue_t;
         (*zend_signal_globals_0).pavail = queue;
         x = x.wrapping_add(1);
+    }
     }
 }
 pub fn zend_signal_init() {

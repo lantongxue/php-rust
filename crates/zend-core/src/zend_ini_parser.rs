@@ -428,7 +428,8 @@ use php_zend_helpers::zval_get_tmp_string;
 use php_zend_helpers::zend_tmp_string_release;
 
 pub const INI_ZVAL_IS_NUMBER: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe fn get_int_val(mut op: *mut zval) -> ::core::ffi::c_int {
+fn get_int_val(mut op: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     match zval_get_type(op) as ::core::ffi::c_int {
         IS_LONG => return (*op).value.lval as ::core::ffi::c_int,
         IS_DOUBLE => return (*op).value.dval as ::core::ffi::c_int,
@@ -442,13 +443,15 @@ unsafe fn get_int_val(mut op: *mut zval) -> ::core::ffi::c_int {
             unreachable!();
         }
     };
+    }
 }
-unsafe fn zend_ini_do_op(
+fn zend_ini_do_op(
     mut type_0: ::core::ffi::c_char,
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
+    unsafe {
     let mut i_result: ::core::ffi::c_int = 0;
     let mut i_op1: ::core::ffi::c_int = 0;
     let mut i_op2: ::core::ffi::c_int = 0;
@@ -499,8 +502,10 @@ unsafe fn zend_ini_do_op(
         (*__z_0).value.lval = i_result as zend_long;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     };
+    }
 }
-unsafe fn zend_ini_init_string(mut result: *mut zval) {
+fn zend_ini_init_string(mut result: *mut zval) {
+    unsafe {
     if compiler_globals.ini_parser_unbuffered_errors {
         let mut __z: *mut zval = result;
         let mut __s: *mut zend_string = zend_string_init(
@@ -517,12 +522,14 @@ unsafe fn zend_ini_init_string(mut result: *mut zval) {
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     (*result).u2.extra = 0 as uint32_t;
+    }
 }
-unsafe fn zend_ini_add_string(
+fn zend_ini_add_string(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
+    unsafe {
     let mut length: ::core::ffi::c_int = 0;
     let mut op1_len: ::core::ffi::c_int = 0;
     if zval_get_type(op1) as ::core::ffi::c_int != IS_STRING {
@@ -572,8 +579,10 @@ unsafe fn zend_ini_add_string(
             as *const ::core::ffi::c_void,
         (*(*op2).value.str_0).len.wrapping_add(1 as size_t),
     );
+    }
 }
-unsafe fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut zval) {
+fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut zval) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -636,12 +645,14 @@ unsafe fn zend_ini_get_constant(mut result: *mut zval, mut name: *mut zval) {
     } else {
         *result = *name;
     };
+    }
 }
-unsafe fn zend_ini_get_var(
+fn zend_ini_get_var(
     mut result: *mut zval,
     mut name: *mut zval,
     mut fallback: *mut zval,
 ) {
+    unsafe {
     let mut curval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut envvar: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     curval = zend_get_configuration_directive((*name).value.str_0 as *mut zend_string) as *mut zval;
@@ -694,8 +705,10 @@ unsafe fn zend_ini_get_var(
             }
         }
     };
+    }
 }
-unsafe fn ini_error(mut msg: *const ::core::ffi::c_char) {
+fn ini_error(mut msg: *const ::core::ffi::c_char) {
+    unsafe {
     let mut error_buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut error_buf_len: ::core::ffi::c_int = 0;
     let currently_parsed_filename: *const ::core::ffi::c_char =
@@ -799,6 +812,7 @@ unsafe fn ini_error(mut msg: *const ::core::ffi::c_char) {
         );
     }
     _efree(error_buf as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zend_parse_ini_file(
     mut fh: *mut zend_file_handle,
@@ -862,18 +876,21 @@ pub fn zend_parse_ini_string(
     };
     }
 }
-unsafe fn zval_ini_dtor(mut zv: *mut zval) {
+fn zval_ini_dtor(mut zv: *mut zval) {
+    unsafe {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {
         compiler_globals.ini_parser_unbuffered_errors;
         zend_string_release((*zv).value.str_0 as *mut zend_string);
     }
+    }
 }
 #[inline]
-unsafe fn convert_to_number(
+fn convert_to_number(
     mut retval: *mut zval,
     mut str: *const ::core::ffi::c_char,
     str_len: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut type_0: uint8_t = 0;
     let mut overflow: ::core::ffi::c_int = 0;
     let mut lval: zend_long = 0;
@@ -901,8 +918,10 @@ unsafe fn convert_to_number(
         }
     }
     return FAILURE;
+    }
 }
-unsafe fn normalize_value(mut zv: *mut zval) {
+fn normalize_value(mut zv: *mut zval) {
+    unsafe {
     if (*ini_scanner_globals.as_ptr()).scanner_mode != ZEND_INI_SCANNER_TYPED {
         return;
     }
@@ -929,6 +948,7 @@ unsafe fn normalize_value(mut zv: *mut zval) {
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
         }
+    }
     }
 }
 pub const YY_NULLPTR: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -1949,11 +1969,12 @@ static yyr2: php_zend_helpers::SyncStatic<[yytype_int8; 54]> = php_zend_helpers:
 ]);
 pub const YYINITDEPTH: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const YYMAXDEPTH: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
-unsafe fn yypcontext_expected_tokens(
+fn yypcontext_expected_tokens(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yycount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut yyn: ::core::ffi::c_int =
         yypact[*(*yyctx).yyssp as ::core::ffi::c_int as usize] as ::core::ffi::c_int;
@@ -1994,11 +2015,13 @@ unsafe fn yypcontext_expected_tokens(
         *yyarg.offset(0 as ::core::ffi::c_int as isize) = YYSYMBOL_YYEMPTY;
     }
     return yycount;
+    }
 }
-unsafe fn yytnamerr(
+fn yytnamerr(
     mut yyres: *mut ::core::ffi::c_char,
     mut yystr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_long {
+    unsafe {
     if *yystr as ::core::ffi::c_int == '"' as i32 {
         let mut yyn: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
         let mut yyp: *const ::core::ffi::c_char = yystr;
@@ -2033,12 +2056,14 @@ unsafe fn yytnamerr(
     } else {
         return strlen(yystr) as ::core::ffi::c_long;
     };
+    }
 }
-pub(crate) unsafe fn yy_syntax_error_arguments(
+pub(crate) fn yy_syntax_error_arguments(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yycount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*yyctx).yytoken as ::core::ffi::c_int != YYSYMBOL_YYEMPTY as ::core::ffi::c_int {
         let mut yyn: ::core::ffi::c_int = 0;
@@ -2062,12 +2087,14 @@ pub(crate) unsafe fn yy_syntax_error_arguments(
         }
     }
     return yycount;
+    }
 }
-unsafe fn yysyntax_error(
+fn yysyntax_error(
     mut yymsg_alloc: *mut ::core::ffi::c_long,
     mut yymsg: *mut *mut ::core::ffi::c_char,
     mut yyctx: *const yypcontext_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yyformat: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut yyarg: [yysymbol_kind_t; 5] = [YYSYMBOL_YYEOF; 5];
     let mut yysize: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
@@ -2174,12 +2201,14 @@ unsafe fn yysyntax_error(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn yydestruct(
+fn yydestruct(
     mut yymsg: *const ::core::ffi::c_char,
     mut yykind: yysymbol_kind_t,
     mut yyvaluep: *mut INI_STYPE,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent(yymsg.is_null()) {
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
@@ -2252,8 +2281,10 @@ unsafe fn yydestruct(
         }
         _ => {}
     };
+    }
 }
-unsafe fn ini_parse() -> ::core::ffi::c_int {
+fn ini_parse() -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
     static yyval_default: php_zend_helpers::SyncStatic<INI_STYPE> = php_zend_helpers::SyncStatic(_zval_struct {
@@ -2938,6 +2969,7 @@ unsafe fn ini_parse() -> ::core::ffi::c_int {
         free(yymsg as *mut ::core::ffi::c_void);
     }
     return yyresult;
+    }
 }
 pub const ZEND_INI_SCANNER_TYPED: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

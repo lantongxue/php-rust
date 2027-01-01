@@ -284,11 +284,12 @@ pub const SMART_STR_START_SIZE: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
 pub const SMART_STR_START_LEN: ::core::ffi::c_ulong =
     (SMART_STR_START_SIZE as ::core::ffi::c_ulong).wrapping_sub(SMART_STR_OVERHEAD);
 #[inline(always)]
-unsafe fn i_smart_str_erealloc(
+fn i_smart_str_erealloc(
     mut str: *mut smart_str,
     mut len: size_t,
     mut fallible: bool,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) {
         let mut a: size_t = if len <= SMART_STR_START_LEN as size_t {
             SMART_STR_START_LEN as size_t
@@ -350,6 +351,7 @@ unsafe fn i_smart_str_erealloc(
         (*str).s = s;
     }
     return true_0 != 0;
+    }
 }
 
 #[no_mangle]
@@ -447,16 +449,18 @@ pub unsafe extern "C" fn smart_str_frealloc(
     return i_smart_str_realloc(str, len, fallible);
 }
 
-unsafe fn zend_compute_escaped_string_len(
+fn zend_compute_escaped_string_len(
     s: *const ::core::ffi::c_char,
     l: size_t,
 ) -> size_t {
+    unsafe {
     let bytes = if crate::zend_type_core::value_is_zero(l) {
         &[][..]
     } else {
         ::core::slice::from_raw_parts(s.cast::<u8>(), l)
     };
     crate::zend_smart_str_core::escaped_string_len(bytes)
+    }
 }
 pub fn smart_str_append_escaped(
     str: *mut smart_str,

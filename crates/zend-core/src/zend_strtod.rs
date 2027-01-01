@@ -298,7 +298,8 @@ pub fn zend_shutdown_strtod() -> ::core::ffi::c_int {
     return 1 as ::core::ffi::c_int;
     }
 }
-unsafe fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
+fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
+    unsafe {
     let mut x: ::core::ffi::c_int = 0;
     let mut rv: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<
         _zend_strtod_bigint,
@@ -334,8 +335,10 @@ unsafe fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
     (*rv).wds = 0 as ::core::ffi::c_int;
     (*rv).sign = (*rv).wds;
     return rv;
+    }
 }
-unsafe fn Bfree(mut v: *mut _zend_strtod_bigint) {
+fn Bfree(mut v: *mut _zend_strtod_bigint) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present(v.is_null()) {
         if (*v).k > Kmax {
             free(v as *mut ::core::ffi::c_void);
@@ -346,12 +349,14 @@ unsafe fn Bfree(mut v: *mut _zend_strtod_bigint) {
                 as *mut zend_strtod_bigint;
         }
     }
+    }
 }
-unsafe fn multadd(
+fn multadd(
     mut b: *mut _zend_strtod_bigint,
     mut m: ::core::ffi::c_int,
     mut a: ::core::ffi::c_int,
 ) -> *mut _zend_strtod_bigint {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut wds: ::core::ffi::c_int = 0;
     let mut x: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();
@@ -403,14 +408,16 @@ unsafe fn multadd(
         (*b).wds = wds;
     }
     return b;
+    }
 }
-unsafe fn s2b(
+fn s2b(
     mut s: *const ::core::ffi::c_char,
     mut nd0: ::core::ffi::c_int,
     mut nd: ::core::ffi::c_int,
     mut y9: uint32_t,
     mut dplen: ::core::ffi::c_int,
 ) -> *mut _zend_strtod_bigint {
+    unsafe {
     let mut b: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<_zend_strtod_bigint>();
     let mut i: ::core::ffi::c_int = 0;
     let mut k: ::core::ffi::c_int = 0;
@@ -457,6 +464,7 @@ unsafe fn s2b(
         i += 1;
     }
     return b;
+    }
 }
 fn hi0bits(mut x: uint32_t) -> ::core::ffi::c_int {
     let mut k: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -525,18 +533,21 @@ fn lo0bits(y: &mut uint32_t) -> ::core::ffi::c_int {
     *y = x;
     return k;
 }
-unsafe fn i2b(mut i: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
+fn i2b(mut i: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
+    unsafe {
     let mut b: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<_zend_strtod_bigint>();
     b = Balloc(1 as ::core::ffi::c_int);
     *(&raw mut (*b).x as *mut uint32_t).offset(0 as ::core::ffi::c_int as isize) = i
         as uint32_t;
     (*b).wds = 1 as ::core::ffi::c_int;
     return b;
+    }
 }
-unsafe fn mult(
+fn mult(
     mut a: *mut _zend_strtod_bigint,
     mut b: *mut _zend_strtod_bigint,
 ) -> *mut _zend_strtod_bigint {
+    unsafe {
     let mut c: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<_zend_strtod_bigint>();
     let mut k: ::core::ffi::c_int = 0;
     let mut wa: ::core::ffi::c_int = 0;
@@ -615,11 +626,13 @@ unsafe fn mult(
     }
     (*c).wds = wc;
     return c;
+    }
 }
-unsafe fn pow5mult(
+fn pow5mult(
     mut b: *mut _zend_strtod_bigint,
     mut k: ::core::ffi::c_int,
 ) -> *mut _zend_strtod_bigint {
+    unsafe {
     let mut b1: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<
         _zend_strtod_bigint,
     >();
@@ -673,11 +686,13 @@ unsafe fn pow5mult(
         p5 = p51;
     }
     return b;
+    }
 }
-unsafe fn lshift(
+fn lshift(
     mut b: *mut _zend_strtod_bigint,
     mut k: ::core::ffi::c_int,
 ) -> *mut _zend_strtod_bigint {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut k1: ::core::ffi::c_int = 0;
     let mut n: ::core::ffi::c_int = 0;
@@ -742,11 +757,13 @@ unsafe fn lshift(
     (*b1).wds = n1 - 1 as ::core::ffi::c_int;
     Bfree(b);
     return b1;
+    }
 }
-unsafe fn cmp(
+fn cmp(
     mut a: *mut _zend_strtod_bigint,
     mut b: *mut _zend_strtod_bigint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut xa: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();
     let mut xa0: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();
     let mut xb: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();
@@ -778,11 +795,13 @@ unsafe fn cmp(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn diff(
+fn diff(
     mut a: *mut _zend_strtod_bigint,
     mut b: *mut _zend_strtod_bigint,
 ) -> *mut _zend_strtod_bigint {
+    unsafe {
     let mut c: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<_zend_strtod_bigint>();
     let mut i: ::core::ffi::c_int = 0;
     let mut wa: ::core::ffi::c_int = 0;
@@ -856,8 +875,10 @@ unsafe fn diff(
     }
     (*c).wds = wa;
     return c;
+    }
 }
-unsafe fn ulp(mut x: *mut U) -> ::core::ffi::c_double {
+fn ulp(mut x: *mut U) -> ::core::ffi::c_double {
+    unsafe {
     let mut L: int32_t = 0;
     let mut u: U = U { d: 0. };
     L = ((*x).L[1 as ::core::ffi::c_int as usize] & Exp_mask as uint32_t)
@@ -865,11 +886,13 @@ unsafe fn ulp(mut x: *mut U) -> ::core::ffi::c_double {
     u.L[1 as ::core::ffi::c_int as usize] = L as uint32_t;
     u.L[0 as ::core::ffi::c_int as usize] = 0 as uint32_t;
     return u.d;
+    }
 }
-unsafe fn b2d(
+fn b2d(
     mut a: *mut _zend_strtod_bigint,
     mut e: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut xa: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();
     let mut xa0: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();
     let mut w: uint32_t = 0;
@@ -918,12 +941,14 @@ unsafe fn b2d(
         }
     }
     return d.d;
+    }
 }
-unsafe fn d2b(
+fn d2b(
     mut d: *mut U,
     mut e: *mut ::core::ffi::c_int,
     mut bits: *mut ::core::ffi::c_int,
 ) -> *mut _zend_strtod_bigint {
+    unsafe {
     let mut b: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<_zend_strtod_bigint>();
     let mut de: ::core::ffi::c_int = 0;
     let mut k: ::core::ffi::c_int = 0;
@@ -973,11 +998,13 @@ unsafe fn d2b(
             - hi0bits(*x.offset((i - 1 as ::core::ffi::c_int) as isize));
     }
     return b;
+    }
 }
-unsafe fn ratio(
+fn ratio(
     mut a: *mut _zend_strtod_bigint,
     mut b: *mut _zend_strtod_bigint,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut da: U = U { d: 0. };
     let mut db: U = U { d: 0. };
     let mut k: ::core::ffi::c_int = 0;
@@ -997,6 +1024,7 @@ unsafe fn ratio(
             .wrapping_add((k * Exp_msk1) as uint32_t);
     }
     return da.d / db.d;
+    }
 }
 static tens: php_zend_helpers::SyncStatic<[::core::ffi::c_double; 23]> = php_zend_helpers::SyncStatic([
     1e0f64,
@@ -1040,10 +1068,11 @@ static tinytens: php_zend_helpers::SyncStatic<[::core::ffi::c_double; 5]> = php_
 pub const Scale_Bit: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const n_bigtens: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const kmask: ::core::ffi::c_int = 31 as ::core::ffi::c_int;
-unsafe fn dshift(
+fn dshift(
     mut b: *mut _zend_strtod_bigint,
     mut p2: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut rv: ::core::ffi::c_int = hi0bits(
         *(&raw mut (*b).x as *mut uint32_t)
             .wrapping_offset(((*b).wds - 1 as ::core::ffi::c_int) as isize),
@@ -1052,11 +1081,13 @@ unsafe fn dshift(
         rv -= p2;
     }
     return rv & kmask;
+    }
 }
-unsafe fn quorem(
+fn quorem(
     mut b: *mut _zend_strtod_bigint,
     mut S: *mut _zend_strtod_bigint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     let mut bx: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();
     let mut bxe: *mut uint32_t = ::core::ptr::null_mut::<uint32_t>();
@@ -1148,8 +1179,10 @@ unsafe fn quorem(
         }
     }
     return q as ::core::ffi::c_int;
+    }
 }
-unsafe fn sulp(mut x: *mut U, mut bc: *mut BCinfo) -> ::core::ffi::c_double {
+fn sulp(mut x: *mut U, mut bc: *mut BCinfo) -> ::core::ffi::c_double {
+    unsafe {
     let mut u: U = U { d: 0. };
     let mut rv: ::core::ffi::c_double = 0.;
     let mut i: ::core::ffi::c_int = 0;
@@ -1169,12 +1202,14 @@ unsafe fn sulp(mut x: *mut U, mut bc: *mut BCinfo) -> ::core::ffi::c_double {
     u.L[1 as ::core::ffi::c_int as usize] = (Exp_1 + (i << Exp_shift)) as uint32_t;
     u.L[0 as ::core::ffi::c_int as usize] = 0 as uint32_t;
     return rv * u.d;
+    }
 }
-unsafe fn bigcomp(
+fn bigcomp(
     mut rv: *mut U,
     mut s0: *const ::core::ffi::c_char,
     mut bc: *mut BCinfo,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut b: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<_zend_strtod_bigint>();
     let mut d: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<_zend_strtod_bigint>();
@@ -1395,6 +1430,7 @@ unsafe fn bigcomp(
             }
         }
     };
+    }
 }
 pub fn zend_strtod(
     mut s00: *const ::core::ffi::c_char,
@@ -2480,7 +2516,8 @@ pub fn zend_strtod(
     return if crate::zend_type_core::value_is_nonzero(sign) { -rv.d } else { rv.d };
     }
 }
-unsafe fn rv_alloc(mut i: ::core::ffi::c_int) -> *mut ::core::ffi::c_char {
+fn rv_alloc(mut i: ::core::ffi::c_int) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut j: ::core::ffi::c_int = 0;
     let mut k: ::core::ffi::c_int = 0;
     let mut r: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
@@ -2503,12 +2540,14 @@ unsafe fn rv_alloc(mut i: ::core::ffi::c_int) -> *mut ::core::ffi::c_char {
     executor_globals.strtod_state.result = r.offset(1 as ::core::ffi::c_int as isize)
         as *mut ::core::ffi::c_char;
     return executor_globals.strtod_state.result;
+    }
 }
-unsafe fn nrv_alloc(
+fn nrv_alloc(
     mut s: *const ::core::ffi::c_char,
     mut rve: *mut *mut ::core::ffi::c_char,
     mut n: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut rv: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2528,6 +2567,7 @@ unsafe fn nrv_alloc(
         *rve = t;
     }
     return rv;
+    }
 }
 pub fn zend_freedtoa(mut s: *mut ::core::ffi::c_char) {
     unsafe {
@@ -3701,7 +3741,8 @@ pub fn zend_gcvt(
     return buf;
     }
 }
-unsafe fn destroy_freelist() {
+fn destroy_freelist() {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut tmp: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<
         _zend_strtod_bigint,
@@ -3725,8 +3766,10 @@ unsafe fn destroy_freelist() {
         >();
         i += 1;
     }
+    }
 }
-unsafe fn free_p5s() {
+fn free_p5s() {
+    unsafe {
     let mut listp: *mut *mut _zend_strtod_bigint = ::core::ptr::null_mut::<
         *mut _zend_strtod_bigint,
     >();
@@ -3743,6 +3786,7 @@ unsafe fn free_p5s() {
         free(tmp as *mut ::core::ffi::c_void);
     }
     executor_globals.strtod_state.p5s = ::core::ptr::null_mut::<zend_strtod_bigint>();
+    }
 }
 pub const ZEND_STRTOD_K_MAX: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

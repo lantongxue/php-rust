@@ -659,14 +659,16 @@ pub fn zend_llist_apply(mut l: *mut zend_llist, mut func: llist_apply_func_t) {
     }
     }
 }
-unsafe fn zend_llist_swap(
+fn zend_llist_swap(
     mut p: *mut *mut zend_llist_element,
     mut q: *mut *mut zend_llist_element,
 ) {
+    unsafe {
     let mut t: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     t = *p;
     *p = *q;
     *q = t;
+    }
 }
 pub fn zend_llist_sort(
     mut l: *mut zend_llist,

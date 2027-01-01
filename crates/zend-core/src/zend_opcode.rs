@@ -500,24 +500,28 @@ use php_zend_helpers::i_zval_ptr_dtor;
 
 use php_zend_helpers::gc_check_possible_root;
 
-unsafe fn zend_extension_op_array_ctor_handler(
+fn zend_extension_op_array_ctor_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     if (*extension).op_array_ctor.is_some() {
         (*extension)
             .op_array_ctor
             .expect("non-null function pointer")(op_array);
     }
+    }
 }
-unsafe fn zend_extension_op_array_dtor_handler(
+fn zend_extension_op_array_dtor_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     if (*extension).op_array_dtor.is_some() {
         (*extension)
             .op_array_dtor
             .expect("non-null function pointer")(op_array);
+    }
     }
 }
 pub fn init_op_array(
@@ -992,7 +996,8 @@ pub fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
     }
     }
 }
-unsafe fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
+fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
+    unsafe {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
     while i < (*ce).num_traits {
@@ -1075,6 +1080,7 @@ unsafe fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
             i = i.wrapping_add(1);
         }
         _efree((*ce).trait_precedences as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
@@ -1772,7 +1778,8 @@ pub fn destroy_op_array(mut op_array: *mut zend_op_array) {
     }
     }
 }
-unsafe fn zend_update_extended_stmts(mut op_array: *mut zend_op_array) {
+fn zend_update_extended_stmts(mut op_array: *mut zend_op_array) {
+    unsafe {
     let mut opline: *mut zend_op = (*op_array).opcodes as *mut zend_op;
     let mut end: *mut zend_op = opline.wrapping_offset((*op_array).last as isize);
     while opline < end {
@@ -1793,22 +1800,26 @@ unsafe fn zend_update_extended_stmts(mut op_array: *mut zend_op_array) {
         }
         opline = opline.wrapping_offset(1);
     }
+    }
 }
-unsafe fn zend_extension_op_array_handler(
+fn zend_extension_op_array_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     if (*extension).op_array_handler.is_some() {
         (*extension)
             .op_array_handler
             .expect("non-null function pointer")(op_array);
     }
+    }
 }
-unsafe fn zend_check_finally_breakout(
+fn zend_check_finally_breakout(
     mut op_array: *mut zend_op_array,
     mut op_num: uint32_t,
     mut dst_num: uint32_t,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*op_array).last_try_catch {
@@ -1845,8 +1856,10 @@ unsafe fn zend_check_finally_breakout(
         }
         i += 1;
     }
+    }
 }
-unsafe fn zend_get_brk_cont_target(mut opline: *const zend_op) -> uint32_t {
+fn zend_get_brk_cont_target(mut opline: *const zend_op) -> uint32_t {
+    unsafe {
     let mut nest_levels: ::core::ffi::c_int = (*opline).op2.num as ::core::ffi::c_int;
     let mut array_offset: ::core::ffi::c_int = (*opline).op1.num as ::core::ffi::c_int;
     let mut jmp_to: *mut zend_brk_cont_element = ::core::ptr::null_mut::<zend_brk_cont_element>();
@@ -1868,14 +1881,16 @@ unsafe fn zend_get_brk_cont_target(mut opline: *const zend_op) -> uint32_t {
     } else {
         (*jmp_to).cont
     }) as uint32_t;
+    }
 }
-unsafe fn emit_live_range_raw(
+fn emit_live_range_raw(
     mut op_array: *mut zend_op_array,
     mut var_num: uint32_t,
     mut kind: uint32_t,
     mut start: uint32_t,
     mut end: uint32_t,
 ) {
+    unsafe {
     let mut range: *mut zend_live_range = ::core::ptr::null_mut::<zend_live_range>();
     (*op_array).last_live_range += 1;
     (*op_array).live_range = _erealloc(
@@ -1894,14 +1909,16 @@ unsafe fn emit_live_range_raw(
     (*range).var |= kind;
     (*range).start = start;
     (*range).end = end;
+    }
 }
-unsafe fn emit_live_range(
+fn emit_live_range(
     mut op_array: *mut zend_op_array,
     mut var_num: uint32_t,
     mut start: uint32_t,
     mut end: uint32_t,
     mut needs_live_range: zend_needs_live_range_cb,
 ) {
+    unsafe {
     let mut def_opline: *mut zend_op = (*op_array).opcodes.offset(start as isize) as *mut zend_op;
     let mut orig_def_opline: *mut zend_op = def_opline;
     let mut use_opline: *mut zend_op = (*op_array).opcodes.offset(end as isize) as *mut zend_op;
@@ -2054,6 +2071,7 @@ unsafe fn emit_live_range(
         _ => {}
     }
     emit_live_range_raw(op_array, var_num, kind, start, end);
+    }
 }
 fn is_fake_def(opline: &mut zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_ROPE_ADD
@@ -2076,13 +2094,16 @@ fn keeps_op1_alive(opline: &mut zend_op) -> bool {
     }
     return false;
 }
-unsafe fn cmp_live_range(
+fn cmp_live_range(
     mut a: *const zend_live_range,
     mut b: *const zend_live_range,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return (*a).start.wrapping_sub((*b).start) as ::core::ffi::c_int;
+    }
 }
-unsafe fn swap_live_range(mut a: *mut zend_live_range, mut b: *mut zend_live_range) {
+fn swap_live_range(mut a: *mut zend_live_range, mut b: *mut zend_live_range) {
+    unsafe {
     let mut tmp: uint32_t = 0;
     tmp = (*a).var;
     (*a).var = (*b).var;
@@ -2093,11 +2114,13 @@ unsafe fn swap_live_range(mut a: *mut zend_live_range, mut b: *mut zend_live_ran
     tmp = (*a).end;
     (*a).end = (*b).end;
     (*b).end = tmp;
+    }
 }
-unsafe fn zend_calc_live_ranges(
+fn zend_calc_live_ranges(
     mut op_array: *mut zend_op_array,
     mut needs_live_range: zend_needs_live_range_cb,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut opnum: uint32_t = (*op_array).last;
     let mut opline: *mut zend_op = (*op_array).opcodes.offset(opnum as isize) as *mut zend_op;
@@ -2455,6 +2478,7 @@ unsafe fn zend_calc_live_ranges(
     }
     if use_heap {
         _efree(last_use as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn zend_recalc_live_ranges(

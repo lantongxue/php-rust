@@ -29,12 +29,16 @@ fn va_list_align_up(x: usize, a: usize) -> usize {
 
 #[cfg(not(all(target_arch = "aarch64", target_vendor = "apple")))]
 impl VaListImpl {
-    pub unsafe fn from_va_list(ap: ::core::ffi::VaList<'_>) -> VaListImpl {
+    pub fn from_va_list(ap: ::core::ffi::VaList<'_>) -> VaListImpl {
+        unsafe {
         ::std::mem::transmute(ap)
+            }
     }
 
-    pub unsafe fn as_va_list(&mut self) -> ::core::ffi::VaList<'_> {
+    pub fn as_va_list(&mut self) -> ::core::ffi::VaList<'_> {
+        unsafe {
         ::std::mem::transmute_copy(self)
+            }
     }
 
     // SysV AMD64 va_arg (System V ABI section 3.5.7). GP-class values
@@ -45,7 +49,8 @@ impl VaListImpl {
     // in this TU is a pointer (GP class); the FP branch is implemented
     // for completeness. Types larger than 8 bytes are not used by this
     // TU and panic rather than silently misbehave.
-    pub unsafe fn arg<T: 'static>(&mut self) -> T {
+    pub fn arg<T: 'static>(&mut self) -> T {
+        unsafe {
         let size = ::std::mem::size_of::<T>();
         assert!(
             size <= 8,
@@ -76,6 +81,7 @@ impl VaListImpl {
         let mut out = ::std::mem::MaybeUninit::<T>::uninit();
         ::std::ptr::copy_nonoverlapping(ovf as *const u8, out.as_mut_ptr() as *mut u8, size);
         out.assume_init()
+            }
     }
 
     // C `long double` (x87 80-bit extended, 16-byte storage) is SysV
@@ -87,7 +93,8 @@ impl VaListImpl {
     // explicit integer bit), bytes 8..10 sign (bit 15) + exponent
     // (bits 0..15, bias 16383); value = mantissa * 2^(exp-16383-63).
     // Added round 8 for main/snprintf.c.
-    pub unsafe fn arg_long_double(&mut self) -> f64 {
+    pub fn arg_long_double(&mut self) -> f64 {
+        unsafe {
         let ovf = va_list_align_up(self.overflow_arg_area as usize, 16);
         self.overflow_arg_area = (ovf + 16) as *mut ::core::ffi::c_void;
         let raw = ::std::ptr::read_unaligned(ovf as *const [u8; 16]);
@@ -116,6 +123,7 @@ impl VaListImpl {
         } else {
             value
         }
+            }
     }
 }
 

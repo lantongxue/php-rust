@@ -140,7 +140,8 @@ static main_cwd_state: php_zend_helpers::SyncCell<cwd_state> = php_zend_helpers:
 });
 
 
-unsafe fn cwd_globals_ctor(mut cwd_g: *mut virtual_cwd_globals) {
+fn cwd_globals_ctor(mut cwd_g: *mut virtual_cwd_globals) {
+    unsafe {
     (*cwd_g).cwd.cwd_length = (*main_cwd_state.as_ptr()).cwd_length;
     (*cwd_g).cwd.cwd = (if false {
         if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -225,12 +226,14 @@ unsafe fn cwd_globals_ctor(mut cwd_g: *mut virtual_cwd_globals) {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as size_t,
     );
+    }
 }
-unsafe fn realpath_cache_clean_helper(
+fn realpath_cache_clean_helper(
     mut max_entries: uint32_t,
     mut cache: *mut *mut realpath_cache_bucket,
     mut cache_size: *mut zend_long,
 ) {
+    unsafe {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
     while i < max_entries {
@@ -245,8 +248,10 @@ unsafe fn realpath_cache_clean_helper(
         i = i.wrapping_add(1);
     }
     *cache_size = 0 as zend_long;
+    }
 }
-unsafe fn cwd_globals_dtor(mut cwd_g: *mut virtual_cwd_globals) {
+fn cwd_globals_dtor(mut cwd_g: *mut virtual_cwd_globals) {
+    unsafe {
     realpath_cache_clean_helper(
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as usize)
             .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as usize)
@@ -254,6 +259,7 @@ unsafe fn cwd_globals_dtor(mut cwd_g: *mut virtual_cwd_globals) {
         &raw mut (*cwd_g).realpath_cache as *mut *mut realpath_cache_bucket,
         &raw mut (*cwd_g).realpath_cache_size,
     );
+    }
 }
 pub fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
     unsafe {
@@ -466,10 +472,11 @@ pub fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::core::ffi::c_char {
 }
 
 #[inline]
-unsafe fn realpath_cache_key(
+fn realpath_cache_key(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
 ) -> zend_ulong {
+    unsafe {
     let mut h: zend_ulong = 0;
     let mut e: *const ::core::ffi::c_char = path.wrapping_offset(path_len as isize);
     h = 2166136261 as ::core::ffi::c_ulong as zend_ulong;
@@ -481,6 +488,7 @@ unsafe fn realpath_cache_key(
         h ^= *fresh6 as zend_ulong;
     }
     return h;
+    }
 }
 pub fn realpath_cache_clean() {
     unsafe {
@@ -544,7 +552,7 @@ pub unsafe extern "C" fn realpath_cache_del(
     }
 }
 #[inline]
-unsafe fn realpath_cache_add(
+fn realpath_cache_add(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
     mut realpath: *const ::core::ffi::c_char,
@@ -552,6 +560,7 @@ unsafe fn realpath_cache_add(
     mut is_dir: ::core::ffi::c_int,
     mut t: time_t,
 ) {
+    unsafe {
     let mut size: zend_long = (::core::mem::size_of::<realpath_cache_bucket>() as usize)
         .wrapping_add(path_len as usize)
         .wrapping_add(1 as usize) as zend_long;
@@ -606,13 +615,15 @@ unsafe fn realpath_cache_add(
         (*cwd_globals.as_ptr()).realpath_cache[n as usize] = bucket;
         (*cwd_globals.as_ptr()).realpath_cache_size += size;
     }
+    }
 }
 #[inline]
-unsafe fn realpath_cache_find(
+fn realpath_cache_find(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
     mut t: time_t,
 ) -> *mut realpath_cache_bucket {
+    unsafe {
     let mut key: zend_ulong = realpath_cache_key(path, path_len);
     let mut n: zend_ulong = key.wrapping_rem(
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as zend_ulong)
@@ -659,6 +670,7 @@ unsafe fn realpath_cache_find(
         }
     }
     return ::core::ptr::null_mut::<realpath_cache_bucket>();
+    }
 }
 
 #[no_mangle]

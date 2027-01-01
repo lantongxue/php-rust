@@ -296,13 +296,14 @@ fn dummy_encoding_converter(
 ) -> size_t {
     return -(1 as ::core::ffi::c_int) as size_t;
 }
-unsafe fn dummy_encoding_list_parser(
+fn dummy_encoding_list_parser(
     mut encoding_list: *const ::core::ffi::c_char,
     mut encoding_list_len: size_t,
     mut return_list: *mut *mut *const zend_encoding,
     mut return_size: *mut size_t,
     mut persistent: bool,
 ) -> zend_result {
+    unsafe {
     *return_list = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(0 as size_t)
     } else if false {
@@ -376,6 +377,7 @@ unsafe fn dummy_encoding_list_parser(
     }) as *mut *const zend_encoding;
     *return_size = 0 as size_t;
     return SUCCESS;
+    }
 }
 fn dummy_internal_encoding_getter() -> *const zend_encoding {
     return ::core::ptr::null::<zend_encoding>();

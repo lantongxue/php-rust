@@ -1556,10 +1556,11 @@ pub fn convert_scalar_to_number(mut op: *mut zval) {
     }
 }
 #[inline(never)]
-unsafe fn _zendi_convert_scalar_to_number_silent(
+fn _zendi_convert_scalar_to_number_silent(
     mut op: *mut zval,
     mut holder: *mut zval,
 ) -> *mut zval {
+    unsafe {
     use crate::zend_type_core::ScalarToNumberDecision::*;
     match crate::zend_type_core::scalar_to_number_decision(zval_get_type(op) as i32, 1) {
         ConstZero => {
@@ -1632,12 +1633,14 @@ unsafe fn _zendi_convert_scalar_to_number_silent(
         }
         Keep | Fail | UnwrapReference => return op,
     };
+    }
 }
 #[inline(never)]
-unsafe fn _zendi_try_convert_scalar_to_number(
+fn _zendi_try_convert_scalar_to_number(
     mut op: *mut zval,
     mut holder: *mut zval,
 ) -> zend_result {
+    unsafe {
     use crate::zend_type_core::ScalarToNumberDecision::*;
     match crate::zend_type_core::scalar_to_number_decision(zval_get_type(op) as i32, 2) {
         ConstZero => {
@@ -1698,12 +1701,14 @@ unsafe fn _zendi_try_convert_scalar_to_number(
             unreachable!();
         }
     };
+    }
 }
 #[inline(always)]
-unsafe fn zendi_try_convert_scalar_to_number(
+fn zendi_try_convert_scalar_to_number(
     mut op: *mut zval,
     mut holder: *mut zval,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(op) as ::core::ffi::c_int == IS_LONG
         || zval_get_type(op) as ::core::ffi::c_int == IS_DOUBLE
     {
@@ -1717,12 +1722,14 @@ unsafe fn zendi_try_convert_scalar_to_number(
     } else {
         return _zendi_try_convert_scalar_to_number(op, holder)
     };
+    }
 }
 #[inline(never)]
-unsafe fn zendi_try_get_long(
+fn zendi_try_get_long(
     mut op: *const zval,
     mut failed: *mut bool,
 ) -> zend_long {
+    unsafe {
     *failed = false;
     loop {
         use crate::zend_type_core::TryGetLongDecision::*;
@@ -1844,6 +1851,7 @@ unsafe fn zendi_try_get_long(
             }
         }
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zval_try_get_long(
@@ -2280,7 +2288,8 @@ pub unsafe extern "C" fn _try_convert_to_string(mut op: *mut zval) -> bool {
     }) as uint32_t;
     return true;
 }
-unsafe fn convert_scalar_to_array(mut op: *mut zval) {
+fn convert_scalar_to_array(mut op: *mut zval) {
+    unsafe {
     if crate::zend_type_core::scalar_to_array_nan_warning(
         zval_get_type(op) as i32,
         &|| (*op).value.dval.is_nan(),
@@ -2301,6 +2310,7 @@ unsafe fn convert_scalar_to_array(mut op: *mut zval) {
     let mut __z: *mut zval = op;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
 // Hand-written (round 11): c2rust dropped `convert_to_array`
 // (Zend/zend_operators.c:843) from the translation — the same
@@ -2695,10 +2705,11 @@ pub unsafe extern "C" fn zval_get_double_func(
     };
 }
 #[inline(always)]
-unsafe fn __zval_get_string_func(
+fn __zval_get_string_func(
     mut op: *mut zval,
     mut try_0: bool,
 ) -> *mut zend_string {
+    unsafe {
     // pure-Rust line: conversion dispatch in forbid zend-type-core.
     use crate::zend_type_core::GetStringDecision::*;
     loop {
@@ -2774,6 +2785,7 @@ unsafe fn __zval_get_string_func(
             }
         }
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zval_get_string_func(mut op: *mut zval) -> *mut zend_string {
@@ -2803,11 +2815,12 @@ unsafe fn zend_binop_error(
     );
 }
 #[inline(never)]
-unsafe fn add_function_array(
+fn add_function_array(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
+    unsafe {
     // pure-Rust line: preparation decision in forbid zend-type-core.
     match crate::zend_type_core::add_array_decision(
         result == op1,
@@ -2838,13 +2851,15 @@ unsafe fn add_function_array(
         Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())),
         false,
     );
+    }
 }
 #[inline(always)]
-unsafe fn add_function_fast(
+fn add_function_fast(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     // pure-Rust line: type-pair decision in forbid zend_arith_core.
     let decision = crate::zend_arith_core::arith_fast_decision(
         zval_get_type(op1) as i32,
@@ -2881,13 +2896,15 @@ unsafe fn add_function_fast(
     } else {
         return FAILURE
     };
+    }
 }
 #[inline(never)]
-unsafe fn add_function_slow(
+fn add_function_slow(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
     {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
@@ -2967,6 +2984,7 @@ unsafe fn add_function_slow(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
 pub unsafe fn add_function(
@@ -2983,11 +3001,12 @@ pub unsafe fn add_function(
     };
 }
 #[inline(always)]
-unsafe fn sub_function_fast(
+fn sub_function_fast(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     // pure-Rust line: type-pair decision in forbid zend_arith_core.
     let decision = crate::zend_arith_core::arith_fast_decision(
         zval_get_type(op1) as i32,
@@ -3020,13 +3039,15 @@ unsafe fn sub_function_fast(
     } else {
         return FAILURE
     };
+    }
 }
 #[inline(never)]
-unsafe fn sub_function_slow(
+fn sub_function_slow(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
     {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
@@ -3106,6 +3127,7 @@ unsafe fn sub_function_slow(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
 pub unsafe fn sub_function(
@@ -3122,11 +3144,12 @@ pub unsafe fn sub_function(
     };
 }
 #[inline(always)]
-unsafe fn mul_function_fast(
+fn mul_function_fast(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     // pure-Rust line: type-pair decision in forbid zend_arith_core.
     let decision = crate::zend_arith_core::arith_fast_decision(
         zval_get_type(op1) as i32,
@@ -3169,13 +3192,15 @@ unsafe fn mul_function_fast(
     } else {
         return FAILURE
     };
+    }
 }
 #[inline(never)]
-unsafe fn mul_function_slow(
+fn mul_function_slow(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
     {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
@@ -3255,6 +3280,7 @@ unsafe fn mul_function_slow(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
 pub unsafe fn mul_function(
@@ -3270,28 +3296,33 @@ pub unsafe fn mul_function(
         return mul_function_slow(result, op1, op2)
     };
 }
-unsafe fn zend_power_base_0_exponent_lt_0_error() {
+fn zend_power_base_0_exponent_lt_0_error() {
+    unsafe {
     zend_error(
         E_DEPRECATED,
         b"Power of base 0 and negative exponent is deprecated\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn safe_pow(
+fn safe_pow(
     mut base: ::core::ffi::c_double,
     mut exponent: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
+    unsafe {
     if (base == 0.0f64 && exponent < 0.0f64)
     {
         zend_power_base_0_exponent_lt_0_error();
     }
     return pow(base, exponent);
+    }
 }
-unsafe fn pow_function_base(
+fn pow_function_base(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     // pure-Rust line: type-pair decision in forbid zend_arith_core.
     let decision = crate::zend_arith_core::arith_fast_decision(
         zval_get_type(op1) as i32,
@@ -3344,6 +3375,7 @@ unsafe fn pow_function_base(
     } else {
         return FAILURE
     };
+    }
 }
 pub fn pow_function(
     mut result: *mut zval,
@@ -3432,11 +3464,12 @@ pub fn pow_function(
     return FAILURE;
     }
 }
-unsafe fn div_function_base(
+fn div_function_base(
     mut result: *mut zval,
     mut op1: *const zval,
     mut op2: *const zval,
 ) -> zend_div_status {
+    unsafe {
     // pure-Rust line: type-pair decision in forbid zend_arith_core.
     let decision = crate::zend_arith_core::arith_fast_decision(
         zval_get_type(op1) as i32,
@@ -3498,6 +3531,7 @@ unsafe fn div_function_base(
     } else {
         return DIV_TYPES_NOT_HANDLED
     };
+    }
 }
 #[no_mangle]
 pub unsafe fn div_function(
@@ -5311,10 +5345,11 @@ pub unsafe fn compare_function(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-unsafe fn compare_long_to_string(
+fn compare_long_to_string(
     mut lval: zend_long,
     mut str: *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut str_lval: zend_long = 0;
     let mut str_dval: ::core::ffi::c_double = 0.;
     let mut type_0: uint8_t = is_numeric_string(
@@ -5339,11 +5374,13 @@ unsafe fn compare_long_to_string(
     );
     zend_string_release(lval_as_str as *mut zend_string);
     return crate::zend_numeric_string_core::cmp_sign(cmp_result);
+    }
 }
-unsafe fn compare_double_to_string(
+fn compare_double_to_string(
     mut dval: ::core::ffi::c_double,
     mut str: *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut str_lval: zend_long = 0;
     let mut str_dval: ::core::ffi::c_double = 0.;
     let mut type_0: uint8_t = is_numeric_string(
@@ -5368,6 +5405,7 @@ unsafe fn compare_double_to_string(
     );
     zend_string_release(dval_as_str as *mut zend_string);
     return crate::zend_numeric_string_core::cmp_sign(cmp_result);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_compare(
@@ -5614,10 +5652,11 @@ pub unsafe extern "C" fn zend_compare(
         }
     };
 }
-unsafe fn hash_zval_identical_function(
+fn hash_zval_identical_function(
     mut z1: *mut zval,
     mut z2: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (zval_get_type(z1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
     {
         z1 = &raw mut (*(*z1).value.ref_0).val as *mut zval;
@@ -5628,6 +5667,7 @@ unsafe fn hash_zval_identical_function(
     }
     return fast_is_not_identical_function(z1 as *mut zval, z2 as *mut zval)
         as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_is_identical(
@@ -5805,7 +5845,8 @@ pub fn zend_string_only_has_ascii_alphanumeric(
     );
     }
 }
-unsafe fn increment_string(mut str: *mut zval) -> bool {
+fn increment_string(mut str: *mut zval) -> bool {
+    unsafe {
     let mut carry: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut pos: size_t = (*(*str).value.str_0).len.wrapping_sub(1 as size_t);
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5893,6 +5934,7 @@ unsafe fn increment_string(mut str: *mut zval) -> bool {
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
@@ -6364,11 +6406,12 @@ pub fn zend_reset_lc_ctype_locale() {
     }
 }
 #[inline(always)]
-unsafe fn zend_str_tolower_impl(
+fn zend_str_tolower_impl(
     mut dest: *mut ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
+    unsafe {
     // pure-Rust line: logic in forbid zend_case_core (scalar
     // kernel replaces the SSE2 block conversion; maps are pure
     // ASCII, verified entry by entry).
@@ -6384,13 +6427,15 @@ unsafe fn zend_str_tolower_impl(
             true,
         );
     }
+    }
 }
 #[inline(always)]
-unsafe fn zend_str_toupper_impl(
+fn zend_str_toupper_impl(
     mut dest: *mut ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
+    unsafe {
     // pure-Rust line: logic in forbid zend_case_core (scalar
     // kernel replaces the SSE2 block conversion; maps are pure
     // ASCII, verified entry by entry).
@@ -6405,6 +6450,7 @@ unsafe fn zend_str_toupper_impl(
             ::core::slice::from_raw_parts(str as *const u8, length),
             false,
         );
+    }
     }
 }
 pub fn zend_str_tolower_copy(
@@ -6624,11 +6670,12 @@ pub fn zend_str_tolower_dup_ex(
 }
 
 #[inline(always)]
-unsafe fn _zend_string_ftolower_ex(
+fn _zend_string_ftolower_ex(
     mut str: *mut zend_string,
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
+    unsafe {
     // pure-Rust line: scan/map in forbid zend_case_core;
     // allocation and refcounting stay in this adapter.
     let mut length: size_t = (*str).len;
@@ -6653,6 +6700,7 @@ unsafe fn _zend_string_ftolower_ex(
         return res;
     }
     return zend_string_copy(str as *mut zend_string) as *mut zend_string;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_string_tolower_ex(
@@ -6889,11 +6937,13 @@ pub fn zendi_smart_strcmp(
     };
     }
 }
-unsafe fn hash_zval_compare_function(
+fn hash_zval_compare_function(
     mut z1: *mut zval,
     mut z2: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return zend_compare(z1, z2);
+    }
 }
 pub fn zend_compare_symbol_tables(
     mut ht1: *mut HashTable,
@@ -6981,17 +7031,20 @@ pub fn zend_long_to_str(mut num: zend_long) -> *mut zend_string {
 }
 
 #[inline(always)]
-unsafe fn zend_print_u64_to_buf(
+fn zend_print_u64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num64: uint64_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return zend_print_ulong_to_buf(buf, num64 as zend_ulong);
+    }
 }
 #[inline(always)]
-unsafe fn zend_print_i64_to_buf(
+fn zend_print_i64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: int64_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if crate::zend_type_core::value_is_negative(num) {
         let mut result: *mut ::core::ffi::c_char = zend_print_u64_to_buf(
             buf,
@@ -7003,6 +7056,7 @@ unsafe fn zend_print_i64_to_buf(
     } else {
         return zend_print_u64_to_buf(buf, num as uint64_t)
     };
+    }
 }
 pub fn zend_u64_to_str(mut num: uint64_t) -> *mut zend_string {
     unsafe {
@@ -7221,7 +7275,8 @@ use php_zend_helpers::zend_tmp_string_release;
 use php_zend_helpers::i_zend_is_true;
 
 #[inline(always)]
-pub(crate) unsafe fn fast_long_increment_function(mut op1: *mut zval) {
+pub(crate) fn fast_long_increment_function(mut op1: *mut zval) {
+    unsafe {
     // pure-Rust line: overflow logic in forbid zend_arith_core.
     match crate::zend_arith_core::inc_long((*op1).value.lval) {
         crate::zend_arith_core::ArithResult::Long(v) => {
@@ -7233,9 +7288,11 @@ pub(crate) unsafe fn fast_long_increment_function(mut op1: *mut zval) {
             (*__z).u1.type_info = IS_DOUBLE as uint32_t;
         }
     };
+    }
 }
 #[inline(always)]
-pub(crate) unsafe fn fast_long_decrement_function(mut op1: *mut zval) {
+pub(crate) fn fast_long_decrement_function(mut op1: *mut zval) {
+    unsafe {
     // pure-Rust line: overflow logic in forbid zend_arith_core.
     match crate::zend_arith_core::dec_long((*op1).value.lval) {
         crate::zend_arith_core::ArithResult::Long(v) => {
@@ -7247,13 +7304,15 @@ pub(crate) unsafe fn fast_long_decrement_function(mut op1: *mut zval) {
             (*__z).u1.type_info = IS_DOUBLE as uint32_t;
         }
     };
+    }
 }
 #[inline(always)]
-pub(crate) unsafe fn fast_long_add_function(
+pub(crate) fn fast_long_add_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
+    unsafe {
     // pure-Rust line: overflow logic in forbid zend_arith_core.
     match crate::zend_arith_core::add_long((*op1).value.lval, (*op2).value.lval) {
         crate::zend_arith_core::ArithResult::Long(v) => {
@@ -7267,13 +7326,15 @@ pub(crate) unsafe fn fast_long_add_function(
             (*__z).u1.type_info = IS_DOUBLE as uint32_t;
         }
     }
+    }
 }
 #[inline(always)]
-pub(crate) unsafe fn fast_long_sub_function(
+pub(crate) fn fast_long_sub_function(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
+    unsafe {
     // pure-Rust line: overflow logic in forbid zend_arith_core.
     match crate::zend_arith_core::sub_long((*op1).value.lval, (*op2).value.lval) {
         crate::zend_arith_core::ArithResult::Long(v) => {
@@ -7287,12 +7348,14 @@ pub(crate) unsafe fn fast_long_sub_function(
             (*__z).u1.type_info = IS_DOUBLE as uint32_t;
         }
     }
+    }
 }
 #[inline(always)]
-pub(crate) unsafe fn fast_is_not_identical_function(
+pub(crate) fn fast_is_not_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> bool {
+    unsafe {
     // pure-Rust line: shortcut decision in forbid zend-type-core.
     use crate::zend_type_core::NotIdenticalDecision;
     match crate::zend_type_core::not_identical_fast_decision(
@@ -7302,6 +7365,7 @@ pub(crate) unsafe fn fast_is_not_identical_function(
         NotIdenticalDecision::NotIdentical => true,
         NotIdenticalDecision::Identical => false,
         NotIdenticalDecision::Defer => !zend_is_identical(op1, op2),
+    }
     }
 }
 use php_zend_helpers::zend_print_ulong_to_buf;

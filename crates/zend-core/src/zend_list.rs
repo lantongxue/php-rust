@@ -474,7 +474,8 @@ pub fn zend_list_free(mut res: *mut zend_resource) {
     );
     }
 }
-unsafe fn zend_resource_dtor(mut res: *mut zend_resource) {
+fn zend_resource_dtor(mut res: *mut zend_resource) {
+    unsafe {
     let mut ld: *mut zend_rsrc_list_dtors_entry =
         ::core::ptr::null_mut::<zend_rsrc_list_dtors_entry>();
     let mut r: zend_resource = *res;
@@ -484,6 +485,7 @@ unsafe fn zend_resource_dtor(mut res: *mut zend_resource) {
         as *mut zend_rsrc_list_dtors_entry;
     if (*ld).list_dtor_ex.is_some() {
         (*ld).list_dtor_ex.expect("non-null function pointer")(&raw mut r);
+    }
     }
 }
 pub fn zend_list_close(mut res: *mut zend_resource) {
@@ -831,17 +833,20 @@ pub fn zend_close_rsrc_list(mut ht: *mut HashTable) {
 pub fn zend_destroy_rsrc_list(mut ht: *mut HashTable) {
     zend_hash_graceful_reverse_destroy(ht);
     }
-unsafe fn clean_module_resource(
+fn clean_module_resource(
     mut zv: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut resource_id: ::core::ffi::c_int = *(arg as *mut ::core::ffi::c_int);
     return ((*(*zv).value.res).type_0 == resource_id) as ::core::ffi::c_int;
+    }
 }
-unsafe fn zend_clean_module_rsrc_dtors_cb(
+fn zend_clean_module_rsrc_dtors_cb(
     mut zv: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ld: *mut zend_rsrc_list_dtors_entry =
         (*zv).value.ptr as *mut zend_rsrc_list_dtors_entry;
     let mut module_number: ::core::ffi::c_int = *(arg as *mut ::core::ffi::c_int);
@@ -858,6 +863,7 @@ unsafe fn zend_clean_module_rsrc_dtors_cb(
     } else {
         return 0 as ::core::ffi::c_int;
     };
+    }
 }
 pub fn zend_clean_module_rsrc_dtors(mut module_number: ::core::ffi::c_int) {
     unsafe {
@@ -933,8 +939,10 @@ pub fn zend_fetch_list_dtor_id(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn list_destructors_dtor(mut zv: *mut zval) {
+fn list_destructors_dtor(mut zv: *mut zval) {
+    unsafe {
     free((*zv).value.ptr);
+    }
 }
 pub fn zend_init_rsrc_list_dtors() {
     unsafe {

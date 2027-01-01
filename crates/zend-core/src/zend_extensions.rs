@@ -533,14 +533,17 @@ pub fn zend_register_extension(
     }
     }
 }
-unsafe fn zend_extension_shutdown(mut extension: *mut zend_extension) {
+fn zend_extension_shutdown(mut extension: *mut zend_extension) {
+    unsafe {
     if (*extension).shutdown.is_some() {
         (*extension).shutdown.expect("non-null function pointer")(extension);
     }
+    }
 }
-unsafe fn zend_extension_startup(
+fn zend_extension_startup(
     mut extension: *mut zend_extension,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*extension).startup.is_some() {
         if (*extension).startup.expect("non-null function pointer")(extension)
             != SUCCESS as ::core::ffi::c_int
@@ -550,6 +553,7 @@ unsafe fn zend_extension_startup(
         zend_append_version_info(extension as *const php_zend_layout::NominalZendExtension<::core::ffi::c_void, ::core::ffi::c_void>);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn zend_startup_extensions_mechanism() {
     unsafe {
@@ -607,11 +611,12 @@ pub fn zend_extension_dtor(mut extension: *mut zend_extension) {
     }
     }
 }
-unsafe extern "C" fn zend_extension_message_dispatcher(
+extern "C" fn zend_extension_message_dispatcher(
     mut extension: *const zend_extension,
     mut num_args: ::core::ffi::c_int,
     mut args: ::core::ffi::VaList,
 ) {
+    unsafe {
     let mut args = args;
     let mut message: ::core::ffi::c_int = 0;
     let mut arg: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -623,6 +628,7 @@ unsafe extern "C" fn zend_extension_message_dispatcher(
     (*extension)
         .message_handler
         .expect("non-null function pointer")(message, arg);
+    }
 }
 pub fn zend_extension_dispatch_message(
     mut message: ::core::ffi::c_int,
@@ -999,10 +1005,11 @@ pub fn zend_get_extension(
     return ::core::ptr::null_mut::<zend_extension>();
     }
 }
-unsafe fn zend_extension_op_array_persist_calc_handler(
+fn zend_extension_op_array_persist_calc_handler(
     mut extension: *mut zend_extension,
     mut data: *mut zend_extension_persist_data,
 ) {
+    unsafe {
     if (*extension).op_array_persist_calc.is_some() {
         (*data).size = (*data).size.wrapping_add((*extension)
             .op_array_persist_calc
@@ -1010,11 +1017,13 @@ unsafe fn zend_extension_op_array_persist_calc_handler(
             (*data).op_array
         ));
     }
+    }
 }
-unsafe fn zend_extension_op_array_persist_handler(
+fn zend_extension_op_array_persist_handler(
     mut extension: *mut zend_extension,
     mut data: *mut zend_extension_persist_data,
 ) {
+    unsafe {
     if (*extension).op_array_persist.is_some() {
         let mut size: size_t = (*extension)
             .op_array_persist
@@ -1027,6 +1036,7 @@ unsafe fn zend_extension_op_array_persist_handler(
                 as *mut ::core::ffi::c_char;
             (*data).size = (*data).size.wrapping_add(size);
         }
+    }
     }
 }
 pub fn zend_extensions_op_array_persist_calc(

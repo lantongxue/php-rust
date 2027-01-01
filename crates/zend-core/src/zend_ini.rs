@@ -383,18 +383,21 @@ fn zend_is_whitespace(mut c: ::core::ffi::c_char) -> bool {
         || c as ::core::ffi::c_int == '\u{b}' as i32
         || c as ::core::ffi::c_int == '\u{c}' as i32;
 }
-unsafe fn zend_remove_ini_entries(
+fn zend_remove_ini_entries(
     mut el: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ini_entry: *mut zend_ini_entry = (*el).value.ptr as *mut zend_ini_entry;
     let mut module_number: ::core::ffi::c_int = *(arg as *mut ::core::ffi::c_int);
     return ((*ini_entry).module_number == module_number) as ::core::ffi::c_int;
+    }
 }
-unsafe fn zend_restore_ini_entry_cb(
+fn zend_restore_ini_entry_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut result: zend_result = FAILURE;
     if crate::zend_type_core::value_is_nonzero((*ini_entry).modified) {
         if (*ini_entry).on_modify.is_some() {
@@ -436,8 +439,10 @@ unsafe fn zend_restore_ini_entry_cb(
         (*ini_entry).orig_modifiable = 0 as uint8_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn free_ini_entry(mut zv: *mut zval) {
+fn free_ini_entry(mut zv: *mut zval) {
+    unsafe {
     let mut entry: *mut zend_ini_entry = (*zv).value.ptr as *mut zend_ini_entry;
     zend_string_release_ex(
         (*entry).name as *mut zend_string,
@@ -453,6 +458,7 @@ unsafe fn free_ini_entry(mut zv: *mut zval) {
         );
     }
     free(entry as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zend_ini_startup() {
     unsafe {
@@ -587,7 +593,8 @@ pub fn zend_ini_deactivate() {
     }
     }
 }
-unsafe fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
+fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent((*f).key.is_null()) && crate::zend_type_core::ptr_is_absent((*s).key.is_null()) {
         if (*f).h > (*s).h {
             return -(1 as ::core::ffi::c_int);
@@ -607,6 +614,7 @@ unsafe fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi
             (*(*s).key).len,
         );
     };
+    }
 }
 pub fn zend_ini_sort_entries() {
     unsafe {
@@ -1277,11 +1285,12 @@ pub fn zend_ini_parse_bool(mut str: *mut zend_string) -> bool {
     return crate::zend_ini_quantity_core::parse_bool(bytes, &isspace);
     }
 }
-unsafe fn zend_ini_parse_quantity_internal(
+fn zend_ini_parse_quantity_internal(
     mut value: *mut zend_string,
     mut signed_result: zend_ini_parse_quantity_signed_result_t,
     mut errstr: *mut *mut zend_string,
 ) -> zend_ulong {
+    unsafe {
     // pure-Rust line: logic in forbid zend_ini_quantity_core;
     // locale isdigit and escaped-string writing passed in.
     let bytes: &[u8] = ::core::slice::from_raw_parts(
@@ -1315,6 +1324,7 @@ unsafe fn zend_ini_parse_quantity_internal(
         ),
     };
     return retval;
+    }
 }
 pub fn zend_ini_parse_quantity(
     mut value: *mut zend_string,

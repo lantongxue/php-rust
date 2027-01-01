@@ -367,16 +367,19 @@ pub fn zend_register_iterator_wrapper() {
     (*zend_iterator_class_entry.as_ptr()).default_object_handlers = &raw const iterator_object_handlers as *const _;
     }
 }
-unsafe fn iter_wrapper_free(mut object: *mut zend_object) {
+fn iter_wrapper_free(mut object: *mut zend_object) {
+    unsafe {
     let mut iter: *mut zend_object_iterator = object as *mut zend_object_iterator;
     (*(*iter).funcs).dtor.expect("non-null function pointer")(iter as *mut zend_object_iterator);
+    }
 }
 fn iter_wrapper_dtor(mut object: *mut zend_object) {}
-unsafe fn iter_wrapper_get_gc(
+fn iter_wrapper_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut iter: *mut zend_object_iterator = object as *mut zend_object_iterator;
     if (*(*iter).funcs).get_gc.is_some() {
         return (*(*iter).funcs).get_gc.expect("non-null function pointer")(
@@ -388,6 +391,7 @@ unsafe fn iter_wrapper_get_gc(
     *table = ::core::ptr::null_mut::<zval>();
     *n = 0 as ::core::ffi::c_int;
     return ::core::ptr::null_mut::<HashTable>();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_iterator_init(mut iter: *mut zend_object_iterator) {

@@ -371,10 +371,11 @@ use php_zend_helpers::zend_object_release;
 use php_zend_helpers::zend_object_properties_size;
 
 #[inline]
-unsafe fn zend_get_property_info_for_slot_self(
+fn zend_get_property_info_for_slot_self(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
+    unsafe {
     let mut table: *mut *mut zend_property_info =
         (*(*obj).ce).properties_info_table as *mut *mut zend_property_info;
     let mut prop_num: intptr_t =
@@ -384,14 +385,16 @@ unsafe fn zend_get_property_info_for_slot_self(
     } else {
         return zend_get_property_info_for_slot_slow(obj, slot);
     };
+    }
 }
 use php_zend_helpers::zend_check_method_accessible;
 
 #[inline(always)]
-unsafe fn _zend_object_std_init(
+fn _zend_object_std_init(
     mut object: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) {
+    unsafe {
     zend_gc_set_refcount(&mut (*object).gc, 1 as uint32_t);
     (*object).gc.u.type_info = GC_OBJECT as uint32_t;
     (*object).ce = ce as *mut zend_class_entry;
@@ -405,6 +408,7 @@ unsafe fn _zend_object_std_init(
             .offset((*(*object).ce).default_properties_count as isize);
         (*guard_value).u1.type_info = IS_UNDEF as uint32_t;
         (*guard_value).u2.guard = 0 as uint32_t;
+    }
     }
 }
 #[no_mangle]
