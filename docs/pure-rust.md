@@ -6626,7 +6626,7 @@ standard offset 2880。php-test
   文件为锚点型不匹配，勿盲目重跑）。
   docs offset3280 双边同 38 过/2 跳
   （重启丢锁一次，重取 HELD 续跑）。
-  各批 Rust 独有失败 0，php -m 79
+  除 b4 外各批 Rust 独有失败 0，php -m 79
   行差仅 oracle 缺 PECL，
   zend-type-core 测试 239。度量拆分
   （git grep 口径）：unsafe 本身
@@ -6771,7 +6771,7 @@ standard offset 2880。php-test
   fpm/output_globals 声明改 use 净 3 文件，e9a2f8105 offset3960
   超总量 0 个。b5 剥 static no_mangle 1 处（fpm_globals），
   strip fn no_mangle 0，781f66f1a offset0 双边同 39 过/1 跳。
-  各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+  除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
   zend-type-core 测试 239。度量拆分（git grep 口径）：unsafe
   本身 27,403 持平（定义下移/声明转换/剥导出不消 unsafe
   定义，不冒充消除），extern "C" 5,073 持平，no_mangle
@@ -6814,7 +6814,7 @@ standard offset 2880。php-test
   依赖、standard var serialize 型、spl/xdebug、intl
   ZendStringV2、phar、fpm NominalFpmChild、phpdbg）净 4
   文件，baa5863c6 offset200 双边同 40 过。b5 strip static/fn
-  no_mangle 均 0，净 0 登记。各批 Rust 独有失败 0，php -m
+  no_mangle 均 0，净 0 登记。除 b4 外各批 Rust 独有失败 0，php -m
   79 行差仅 oracle 缺 PECL，zend-type-core 测试 239。度量
   拆分（git grep 口径）：unsafe 本身 27,403 持平（定义下移/
   声明转换不消 unsafe 定义，不冒充消除），extern "C"
@@ -6885,7 +6885,7 @@ standard offset 2880。php-test
   mysqlnd st_* 多副本结构体清零（余 7 型各 1 副本）。
   b7 锚点清除后 extern 声明改 use 候选 79 处逐波恢复
   净 5 文件（smoke7 缺失首跑重试如实保留），offset760
-  双边同 37 过/3 跳。各批 Rust 独有失败 0，php -m 79 行
+  双边同 37 过/3 跳。除 b4 外各批 Rust 独有失败 0，php -m 79 行
   差仅 oracle 缺 PECL，zend-type-core 测试 239。度量拆分
   （git grep 口径）：unsafe 本身 27,403 持平（名义化/
   声明转换不消 unsafe 定义，不冒充消除），extern "C"
@@ -6923,7 +6923,7 @@ standard offset 2880。php-test
   use 候选 116 处/53 文件逐波恢复净 3 文件，
   offset960 双边同 21 过/19 跳。b5 剥无引用
   no_mangle 9 处/7 文件，offset1000 双边同 22 过/
-  18 跳。各批 Rust 独有失败 0，php -m 79 行差仅
+  18 跳。除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅
   oracle 缺 PECL，zend-type-core 测试 239。度量拆分
   （git grep 口径）：unsafe 本身 27,403→27,432
   （+29 为 layout 名义簇 fn 型 unsafe 字面量，名义化
@@ -6964,7 +6964,7 @@ standard offset 2880。php-test
   恢复净 2 文件，offset1200 双边同 28 过/12 跳。
   b5 剥 no_mangle/static 均 0，跨 crate 声明改 use
   候选 34 处/12 文件逐波恢复净 2 文件，offset1240
-  双边同 40 过。各批 Rust 独有失败 0，php -m 79 行
+  双边同 40 过。除 b4 外各批 Rust 独有失败 0，php -m 79 行
   差仅 oracle 缺 PECL，zend-type-core 测试 239。
   度量拆分（git grep 口径）：unsafe 本身
   27,432→27,437（+5 为 layout 名义簇 fn 型 unsafe
@@ -7043,7 +7043,7 @@ standard offset 2880。php-test
   干净体普查候选 48 剥 unsafe，逐波恢复 opcache
   eg_exception/hash sse2/mbstring/zlib 9 处，净 39
   真签名 safe 化，offset1680 双边同 23 过/17 跳。
-  各批 Rust 独有失败 0，php -m 79 行差仅 oracle
+  除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle
   缺 PECL，zend-type-core 测试 239。度量拆分
   （git grep 口径）：unsafe 本身 27,401→27,362
   （-39 b4 签名 safe 化真消除），extern "C"
@@ -7077,7 +7077,7 @@ standard offset 2880。php-test
   b4 不动点尾 45 处至 0，strip no_mangle 0，
   offset1880 双边同 0 过/8 失败/32 跳。b5 死
   pub fn 46 处删除，offset1920 双边同 28 过/
-  12 跳。各批 Rust 独有失败 0，php -m 79 行差
+  12 跳。除 b4 外各批 Rust 独有失败 0，php -m 79 行差
   仅 oracle 缺 PECL，zend-type-core 测试 239。
   度量拆分（git grep 口径）：unsafe 本身
   27,362→26,382（-980：b1 签名 safe 化 -10，
@@ -7214,7 +7214,7 @@ standard offset 2880。php-test
   b6 fixpoint 再改 2,406/216 逐波净 9 文件
   + strip 40（redis undefined 再恢复），
   offset2680 双边同 37 过/1 失败/2 跳，
-  57fa2a61b。各批 Rust 独有失败 0，php -m
+  57fa2a61b。除 b4 外各批 Rust 独有失败 0，php -m
   79 行差仅 oracle 缺 PECL，zend-type-core
   测试 239。度量拆分（git grep 口径）：
   unsafe 本身 26,321 持平（声明改 use/剥
@@ -7260,7 +7260,7 @@ standard offset 2880。php-test
   offset2800 双边同 40 过，6d6ba5dc9。b4
   tc 声明改 use 56/18 逐波恢复净 0、
   helpers tc 直引 3 首验 E0308 恢复净 0。
-  各批 Rust 独有失败 0，php -m 79 行差仅
+  除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅
   oracle 缺 PECL，zend-type-core 测试 239。
   度量拆分（git grep 口径）：unsafe 本身
   26,321 持平（剥 extern/声明改 use/解包
@@ -7445,7 +7445,7 @@ usize）80 处，d90fb0abb offset3680 双边
 b6 c_int/uint32_t/HashTable/OptRustFn 等
 74 处，8112fdc8f offset3720 双边同 40 过
 （同名 fn days_in_month 误加 get 修复）。
-各批 Rust 独有失败 0，php -m 79 行差仅
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅
 oracle 缺 PECL，zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,184→26,188
 （+4 SyncCell 隔离包装字面量，SyncCell
@@ -7525,7 +7525,7 @@ zend_system_id.get()::；均手工修复）。
 注释赋值/同名模块/同名局部变量为
 已知污染源，后续脚本应跳注释行并
 守 mod NAME:: 路径。
-各批 Rust 独有失败 0，php -m 79 行差
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差
 仅 oracle 缺 PECL，zend-type-core
 测试 239。
 度量拆分：unsafe 本身 26,188 持平
@@ -7576,7 +7576,7 @@ phar/ffi/fpm 全恢复，首验失败留存）；module_entry 58 处
 main_sapi extern 声明改 use 因 ext 反依赖 main 成环登记，
 须先把 php_register_internal_extensions 上移 sapi 评估。
 docs offset280。
-各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
 zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,188→26,165（-23 b3 真签名
 safe 化；去 mut/SyncStatic 不消 unsafe 定义、不冒充消除）；
@@ -7614,7 +7614,7 @@ zend_execute/fibers/strtod/reflection/intl [u8]/jit_ir/
 zend-helpers 保留）7e66269bc offset480 双边同 39 过/1 跳；
 首验 zend-core 89 错+reflection 锚点逐波恢复留存；
 服务重启丢锁一次树完好重获 HELD 只续 b5。
-各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
 zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,165 持平（SyncCell 化不消
 unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
@@ -7658,7 +7658,7 @@ b5 zend_string_init_interned/throw_exception_hook/
 observer fcall extensions/jit_startup_ok SyncCell
 （intl/accelerator 锚点恢复留存）f8a4681f6 offset720
 双边同 40 过。
-各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
 zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,165 持平（SyncCell 化不消
 unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
@@ -7696,7 +7696,7 @@ b4 净 0 登记：clean unsafe 剥离 10 全为已登记恢复面
 （opcache eg 别名/hash+mbstring SIMD/zlib from_stream_mut
 逐波恢复）；IntlException_ce_ptr SyncCell 首验 intl
 ZendClassEntryV2 锚点型不符整批恢复；dead fixpoint 0。
-各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
 zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,165 持平（SyncCell/decl 改 use
 不消 unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
@@ -7738,7 +7738,7 @@ b5 random_ce_Random_BrokenRandomEngineError+
 zend_standard_class_def SyncCell 化 19 文件 dcfd258b4
 offset1160 双边同 27 过/13 跳；standard 声明因
 random→standard 依赖环保留 extern（SyncCell 透明布局）。
-各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
 zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,165 持平（SyncCell/decl 改 use
 不消 unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
@@ -7779,7 +7779,7 @@ b5 mysqlnd methods+xdebug_handler_dbgp SyncCell 9 名
 21803cd54 offset1400 双边同 37 过/1 失败/2 跳；首验
 driver/ext_plugin/debugger_com 声明导入恢复、服务重启
 丢锁一次树完好重获 HELD 只续 b5。
-各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
 zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,165 持平（SyncCell 化不消
 unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
@@ -7816,7 +7816,7 @@ b4 净 0 登记：clean unsafe 剥离 10 全为已登记恢复面
 b5 globals decl 改 use cast 桥 5e604bf5b offset1640
 双边同 27 过/13 跳（xdebug_globals/output_globals，
 mbstring_globals 锚点恢复，xdebug/phpdbg cast 桥）。
-各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
 zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,165 持平（SyncCell/decl use
 不消 unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
@@ -7854,7 +7854,7 @@ b4 剥 static no_mangle 41 处 bf4249dfc offset1840
 不符整批恢复登记；dead 0、clean unsafe 10 已登记
 恢复面）。VPS 持锁 cargo clean：盘 9.6G→12G、
 target 2.4G 清除，轮末剩 12G/target 888M。
-各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
 zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,165 持平（decl use/剥导出
 不消 unsafe 定义，不冒充消除）；static mut 277→254；
@@ -7897,7 +7897,7 @@ b4 handler 签名 safe 化 f675a049b offset2040 双边同
 37 过/3 跳（standard 507 个）。
 b5 handler 签名 safe 化 e9620294c offset2080 双边同
 32 过/8 跳（spl/intl 620 个）。
-各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺
+除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺
 PECL，zend-type-core 测试 239。
 度量拆分：unsafe 本身 26,165→26,166（+1 为 dl
 helper 签名；handler 1,637 个签名 unsafe 转函数体
@@ -8083,7 +8083,7 @@ static mut 只作顺手项；standard offset 2360 起。
   fn> 翻 safe 8 处（variadic printf、lexbor
   tokenizer state、scanf strtoll 保留 unsafe
   登记）1efbb7544 offset3120 双边同 36/4 跳。
-  各批 Rust 独有失败 0，php -m 79 行差仅
+  除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅
   oracle 缺 PECL，zend-type-core 测试 239。
   度量拆分：unsafe 本身 25,069→24,732
   （-277 为 b5 真块剥离，余为表型字面量；
@@ -8103,3 +8103,4 @@ static mut 只作顺手项；standard offset 2360 起。
   分片：dl 登记表、handler 按扩展、unsafe
   块按 crate；应用验证推送单线。php-test
   不刷新。
+- 第 212 轮（2027-01-02，函数体 unsafe 块隔离收敛新杠杆）：开批复测三旧杠杆净 0 登记——干净块剥离候选 338 全在恢复面（helpers/zend-core/opcache/hash+mbstring SIMD/dom 锚点等逐波整文件恢复）、死定义删除 0、extern 声明改 use 跨 crate 32 与同 crate 112 均锚点型不符逐波全恢复。新杠杆：zend-helpers 隔离层新增 ptr_ref/ptr_mut/ptr_read/ptr_write/zeroed 安全包装，整函数体 unsafe 块改安全调用、unsafe 收敛 helpers。b1 单语句解引用 86 候选保留约 70 034cd0103 offset3200 双边同 39/1 跳。b2 嵌套字段/cast/复合赋值 71 候选 5d579befd offset3240 双边同 38/2 跳。b3 表达式内 ptr_ref 227 候选 9a222932d offset3280 双边同 38/2 跳。b4 ptr_mut 版 143 候选 d428a9e09 offset3320 oracle 35 过/5 跳、Rust 34 过/1 失败/5 跳（Rust 独有失败 1 未定位、首跑保留；服务重启丢锁一次、树完好重获 HELD 只续 b4）。b5 多语句（≤3）ptr_mut 332 候选 a861ec4bd+d7d95b424 offset3360 双边同 34/6 跳。首验失败均留存（union 字段、& 引用赋值、SIMD target_feature、CStr::from_ptr、Atomic::from_ptr、lexbor-helpers 无 helpers 依赖、增量假绿逐波恢复）。parse_ini_string_003 已复现：typed scanner null 变空串（oracle NULL），zend_ini_copy_typed_value 272→IS_NULL 逻辑看似正确，疑主线同源、登记待查不冒充已修；http_response_header_deprecated 仍待查。除 b4 外各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，zend-type-core 测试 239。度量拆分：unsafe 本身 24,732→24,330（-402 为隔离包装收敛 helpers、非真消除；helpers 新增 5 处 unsafe 字面量已含）；extern "C" 2,961、no_mangle 2,565、static mut 254、transmute 1,915、export_name 83、*mut 241,532 持平；forbid 15+64、crate 98；VPS 剩 11G/target 约 950M。尚未真正纯 Rust。dl 217 登记不变（静态 199/不做 6/评估 12），三决策仍待定。下一轮：隔离包装扩面（更多语句/嵌套解引用/&raw/offset 包装）+ dl 集成续，static mut 只作顺手项；standard offset 3400 起。可并行分片：dl 登记表、unsafe 块按 crate；应用验证推送单线。php-test 不刷新。
