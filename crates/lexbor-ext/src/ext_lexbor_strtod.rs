@@ -359,11 +359,12 @@ unsafe fn lexbor_strtod_diyfp_strtod(
     }
     return lexbor_diyfp_2d(rounded);
 }
-pub unsafe fn lexbor_strtod_internal(
+pub fn lexbor_strtod_internal(
     mut start: *const lxb_char_t,
     mut length: size_t,
     mut exp: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut left: size_t = 0;
     let mut right: size_t = 0;
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -404,4 +405,5 @@ pub unsafe fn lexbor_strtod_internal(
         return 0.0f64;
     }
     return lexbor_strtod_diyfp_strtod(start, length, exp);
+    }
 }

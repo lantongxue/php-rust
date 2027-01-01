@@ -741,7 +741,8 @@ unsafe fn _php_mb_regex_globals_ctor(
     (*pglobals).regex_default_syntax = &raw mut OnigSyntaxRuby;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
+pub fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
+    unsafe {
     let mut pglobals: *mut zend_mb_regex_globals = (if true {
         __zend_malloc(::core::mem::size_of::<zend_mb_regex_globals>() as size_t)
     } else if false {
@@ -823,6 +824,7 @@ pub unsafe fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
         return ::core::ptr::null_mut::<zend_mb_regex_globals>();
     }
     return pglobals;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_mb_regex_globals_free(mut pglobals: *mut zend_mb_regex_globals) {
@@ -835,10 +837,11 @@ pub unsafe extern "C" fn php_mb_regex_globals_free(mut pglobals: *mut zend_mb_re
         _efree(pglobals as *mut ::core::ffi::c_void);
     };
 }
-pub unsafe fn zm_startup_mb_regex(
+pub fn zm_startup_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     onig_init();
     ap_php_snprintf(
         php_mb_oniguruma_version.as_ptr() as *mut ::core::ffi::c_char,
@@ -849,13 +852,16 @@ pub unsafe fn zm_startup_mb_regex(
         ONIGURUMA_VERSION_TEENY,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_mb_regex(
+pub fn zm_shutdown_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     onig_end();
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub unsafe fn zm_activate_mb_regex(
@@ -1113,14 +1119,20 @@ pub unsafe extern "C" fn php_mb_regex_set_default_mbctype(
     (*mbstring_globals.mb_regex_globals).default_mbctype = mbctype;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn php_mb_regex_get_mbctype() -> *const ::core::ffi::c_char {
+pub fn php_mb_regex_get_mbctype() -> *const ::core::ffi::c_char {
+    unsafe {
     return _php_mb_regex_mbctype2name((*mbstring_globals.mb_regex_globals).current_mbctype);
+    }
 }
-pub unsafe fn php_mb_regex_get_mbctype_encoding() -> *const mbfl_encoding {
+pub fn php_mb_regex_get_mbctype_encoding() -> *const mbfl_encoding {
+    unsafe {
     return (*mbstring_globals.mb_regex_globals).current_mbctype_mbfl_encoding;
+    }
 }
-pub unsafe fn php_mb_regex_get_default_mbctype() -> *const ::core::ffi::c_char {
+pub fn php_mb_regex_get_default_mbctype() -> *const ::core::ffi::c_char {
+    unsafe {
     return _php_mb_regex_mbctype2name((*mbstring_globals.mb_regex_globals).default_mbctype);
+    }
 }
 unsafe fn php_mbregex_compile_pattern(
     mut pattern: *const ::core::ffi::c_char,

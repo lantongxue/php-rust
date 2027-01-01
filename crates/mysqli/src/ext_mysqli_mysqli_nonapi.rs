@@ -970,12 +970,13 @@ unsafe fn php_mysqli_set_error(
         (*mysqli_globals.as_ptr()).error_msg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     };
 }
-pub unsafe fn mysqli_common_connect(
+pub fn mysqli_common_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_real_connect: bool,
     mut in_ctor: bool,
 ) {
+    unsafe {
     let mut allow_local_infile: ::core::ffi::c_uint = 0;
     let mut current_block: u64;
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
@@ -1606,6 +1607,7 @@ pub unsafe fn mysqli_common_connect(
         *fresh1 = mysqli_resource as *mut ::core::ffi::c_void;
         return;
     };
+    }
 }
 pub fn zif_mysqli_connect(
     mut execute_data: *mut zend_execute_data,

@@ -271,10 +271,11 @@ static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x2f as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-pub unsafe fn mbfl_filt_conv_base64enc(
+pub fn mbfl_filt_conv_base64enc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     n = (*filter).status & 0xff as ::core::ffi::c_int;
     if n == 0 as ::core::ffi::c_int {
@@ -366,10 +367,12 @@ pub unsafe fn mbfl_filt_conv_base64enc(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_base64enc_flush(
+pub fn mbfl_filt_conv_base64enc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut status: ::core::ffi::c_int = 0;
     let mut cache: ::core::ffi::c_int = 0;
     let mut len: ::core::ffi::c_int = 0;
@@ -487,11 +490,13 @@ pub unsafe fn mbfl_filt_conv_base64enc_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_base64dec(
+pub fn mbfl_filt_conv_base64dec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     if c == 0xd as ::core::ffi::c_int
         || c == 0xa as ::core::ffi::c_int
@@ -580,10 +585,12 @@ pub unsafe fn mbfl_filt_conv_base64dec(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_base64dec_flush(
+pub fn mbfl_filt_conv_base64dec_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut status: ::core::ffi::c_int = 0;
     let mut cache: ::core::ffi::c_int = 0;
     status = (*filter).status;
@@ -623,6 +630,7 @@ pub unsafe fn mbfl_filt_conv_base64dec_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn decode_base64(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
     if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {

@@ -1169,10 +1169,11 @@ unsafe fn mysqlnd_mysqlnd_res_read_result_metadata_pub(
     }
     return PASS;
 }
-pub unsafe fn mysqlnd_query_read_result_set_header(
+pub fn mysqlnd_query_read_result_set_header(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut s: *mut MYSQLND_STMT,
 ) -> enum_func_status {
+    unsafe {
     let mut ret: enum_func_status = PASS;
     let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
@@ -1610,6 +1611,7 @@ pub unsafe fn mysqlnd_query_read_result_set_header(
         },
     );
     return ret;
+    }
 }
 unsafe fn mysqlnd_mysqlnd_result_buffered_fetch_lengths_pub(
     result: *const MYSQLND_RES_BUFFERED,
@@ -1980,13 +1982,14 @@ unsafe fn mysqlnd_mysqlnd_res_fetch_row_pub(
     *fetched_anything = php_zend_type_core::value_is_nonzero(FALSE);
     return PASS;
 }
-pub unsafe fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
+pub fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
     conn: *mut MYSQLND_CONN_DATA,
     mut result: *mut MYSQLND_RES,
     mut meta: *mut MYSQLND_RES_METADATA,
     mut row_buffers: *mut *mut MYSQLND_ROW_BUFFER,
     mut binary_protocol: bool,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut ret: enum_func_status = PASS;
     let mut total_allocated_rows: uint64_t = 0 as uint64_t;
@@ -2282,6 +2285,7 @@ pub unsafe fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
         );
     }
     return ret;
+    }
 }
 unsafe fn mysqlnd_mysqlnd_res_store_result_pub(
     mut result: *mut MYSQLND_RES,
@@ -2867,7 +2871,8 @@ pub static mysqlnd_mysqlnd_result_buffered_methods: php_zend_helpers::SyncCell<s
         ),
     }
 });
-pub unsafe fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -> *mut MYSQLND_RES {
+pub fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -> *mut MYSQLND_RES {
+    unsafe {
     let alloc_size: size_t = (::core::mem::size_of::<MYSQLND_RES>() as size_t).wrapping_add(
         (mysqlnd_plugin_count() as size_t)
             .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
@@ -2899,6 +2904,7 @@ pub unsafe fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -> *mut MYSQ
         .expect("non-null function pointer")();
     mysqlnd_mempool_save_state(pool);
     return ret;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_result_unbuffered_init(

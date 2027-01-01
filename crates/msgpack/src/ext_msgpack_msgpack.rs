@@ -798,9 +798,10 @@ pub static msgpack_functions: php_zend_helpers::SyncStatic<[zend_function_entry;
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub unsafe fn msgpack_init_globals(
+pub fn msgpack_init_globals(
     mut msgpack_globals_0: *mut zend_msgpack_globals,
 ) {
+    unsafe {
     if (*core_globals.as_ptr()).display_errors != 0 {
         (*msgpack_globals_0).error_display = 1 as ::core::ffi::c_int != 0;
     } else {
@@ -812,11 +813,13 @@ pub unsafe fn msgpack_init_globals(
     (*msgpack_globals_0).use_str8_serialization = 1 as ::core::ffi::c_int != 0;
     (*msgpack_globals_0).serialize.var_hash = NULL;
     (*msgpack_globals_0).serialize.level = 0 as ::core::ffi::c_uint;
+    }
 }
-pub unsafe fn zm_startup_msgpack(
+pub fn zm_startup_msgpack(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 622: globals + ini table registered Once in harness
     // INI_INIT (stripped here, apcu pattern); session/apcu
     // serializer registries are append-only, so guard the
@@ -871,6 +874,7 @@ pub unsafe fn zm_startup_msgpack(
         module_number,
     );
     return SUCCESS;
+    }
 }
 unsafe fn zm_shutdown_msgpack(
     mut type_0: ::core::ffi::c_int,
@@ -945,7 +949,8 @@ pub static msgpack_module_entry: php_zend_helpers::SyncCell<zend_module_entry> =
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn ps_srlzr_encode_msgpack() -> *mut zend_string {
+pub fn ps_srlzr_encode_msgpack() -> *mut zend_string {
+    unsafe {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -960,11 +965,13 @@ pub unsafe fn ps_srlzr_encode_msgpack() -> *mut zend_string {
     msgpack_serialize_var_destroy(&raw mut var_hash);
     smart_str_0(&raw mut buf);
     return buf.s;
+    }
 }
-pub unsafe fn ps_srlzr_decode_msgpack(
+pub fn ps_srlzr_decode_msgpack(
     mut val: *const ::core::ffi::c_char,
     mut vallen: size_t,
 ) -> zend_result {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut key_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp: zval = _zval_struct {
@@ -1101,21 +1108,25 @@ pub unsafe fn ps_srlzr_decode_msgpack(
         );
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_msgpack_serialize(
+pub fn php_msgpack_serialize(
     mut buf: *mut smart_str,
     mut val: *mut zval,
 ) {
+    unsafe {
     let mut var_hash: msgpack_serialize_data_t = ::core::ptr::null_mut::<HashTable>();
     msgpack_serialize_var_init(&raw mut var_hash);
     msgpack_serialize_zval(buf, val, var_hash as *mut HashTable);
     msgpack_serialize_var_destroy(&raw mut var_hash);
+    }
 }
-pub unsafe fn php_msgpack_unserialize(
+pub fn php_msgpack_unserialize(
     mut return_value: *mut zval,
     mut str: *mut ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut off: size_t = 0 as size_t;
     let mut mp: msgpack_unpack_t = msgpack_unpack_context {
@@ -1371,6 +1382,7 @@ pub unsafe fn php_msgpack_unserialize(
     );
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     return FAILURE as ::core::ffi::c_int;
+    }
 }
 fn zif_msgpack_serialize(
     mut execute_data: *mut zend_execute_data,

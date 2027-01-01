@@ -11,10 +11,11 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LXB_PRINT_ERROR: size_t = -(1 as ::core::ffi::c_int) as size_t;
 
-pub unsafe fn lexbor_vprintf_size(
+pub fn lexbor_vprintf_size(
     mut format: *const ::core::ffi::c_char,
     mut va: ::core::ffi::VaList<'_>,
 ) -> size_t {
+    unsafe {
     let mut c: ::core::ffi::c_char = 0;
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -71,14 +72,16 @@ pub unsafe fn lexbor_vprintf_size(
         }
         format = format.offset(1);
     };
+    }
 }
 
-pub unsafe fn lexbor_vsprintf(
+pub fn lexbor_vsprintf(
     mut dst: *mut lxb_char_t,
     mut size: size_t,
     mut format: *const ::core::ffi::c_char,
     mut va: ::core::ffi::VaList<'_>,
 ) -> size_t {
+    unsafe {
     let mut c: ::core::ffi::c_char = 0;
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -194,4 +197,5 @@ pub unsafe fn lexbor_vsprintf(
         *dst = '\0' as i32 as lxb_char_t;
     }
     return dst.offset_from(start) as ::core::ffi::c_long as size_t;
+    }
 }

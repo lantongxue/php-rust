@@ -3492,9 +3492,10 @@ pub unsafe fn mysqlnd_find_charset_nr(
     }
     return ::core::ptr::null::<MYSQLND_CHARSET>();
 }
-pub unsafe fn mysqlnd_find_charset_name(
+pub fn mysqlnd_find_charset_name(
     name: *const ::core::ffi::c_char,
 ) -> *const MYSQLND_CHARSET {
+    unsafe {
     if php_zend_type_core::ptr_is_present(name.is_null()) {
         let mut c: *const MYSQLND_CHARSET = &raw const mysqlnd_charsets as *const MYSQLND_CHARSET;
         loop {
@@ -3508,13 +3509,15 @@ pub unsafe fn mysqlnd_find_charset_name(
         }
     }
     return ::core::ptr::null::<MYSQLND_CHARSET>();
+    }
 }
-pub unsafe fn mysqlnd_cset_escape_quotes(
+pub fn mysqlnd_cset_escape_quotes(
     cset: *const MYSQLND_CHARSET,
     mut newstr: *mut ::core::ffi::c_char,
     mut escapestr: *const ::core::ffi::c_char,
     escapestr_len: size_t,
 ) -> zend_ulong {
+    unsafe {
     let mut newstr_s: *const ::core::ffi::c_char = newstr;
     let mut newstr_e: *const ::core::ffi::c_char =
         newstr.offset((2 as size_t).wrapping_mul(escapestr_len) as isize);
@@ -3559,13 +3562,15 @@ pub unsafe fn mysqlnd_cset_escape_quotes(
     }
     *newstr = '\0' as i32 as ::core::ffi::c_char;
     return newstr.offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
+    }
 }
-pub unsafe fn mysqlnd_cset_escape_slashes(
+pub fn mysqlnd_cset_escape_slashes(
     cset: *const MYSQLND_CHARSET,
     mut newstr: *mut ::core::ffi::c_char,
     mut escapestr: *const ::core::ffi::c_char,
     escapestr_len: size_t,
 ) -> zend_ulong {
+    unsafe {
     let mut newstr_s: *const ::core::ffi::c_char = newstr;
     let mut newstr_e: *const ::core::ffi::c_char =
         newstr.offset((2 as size_t).wrapping_mul(escapestr_len) as isize);
@@ -3637,6 +3642,7 @@ pub unsafe fn mysqlnd_cset_escape_slashes(
     }
     *newstr = '\0' as i32 as ::core::ffi::c_char;
     return newstr.offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
+    }
 }
 
 

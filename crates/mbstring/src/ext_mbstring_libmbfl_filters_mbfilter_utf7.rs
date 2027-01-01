@@ -268,10 +268,11 @@ fn decode_base64_char(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uint {
     }
     return -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint;
 }
-pub unsafe fn mbfl_filt_conv_utf7_wchar(
+pub fn mbfl_filt_conv_utf7_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     let mut n: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     if php_zend_type_core::value_is_nonzero((*filter).status) {
@@ -597,6 +598,7 @@ pub unsafe fn mbfl_filt_conv_utf7_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn mbfl_filt_conv_utf7_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
@@ -616,10 +618,11 @@ unsafe fn mbfl_filt_conv_utf7_wchar_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn mbfl_filt_conv_wchar_utf7(
+pub fn mbfl_filt_conv_wchar_utf7(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     let mut n: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= 0 as ::core::ffi::c_int && c < 0x80 as ::core::ffi::c_int {
@@ -946,10 +949,12 @@ pub unsafe fn mbfl_filt_conv_wchar_utf7(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_wchar_utf7_flush(
+pub fn mbfl_filt_conv_wchar_utf7_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut status: ::core::ffi::c_int = (*filter).status;
     let mut cache: ::core::ffi::c_int = (*filter).cache;
     (*filter).cache = 0 as ::core::ffi::c_int;
@@ -1137,6 +1142,7 @@ pub unsafe fn mbfl_filt_conv_wchar_utf7_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline]
 fn is_base64_end(mut c: ::core::ffi::c_uchar) -> bool {

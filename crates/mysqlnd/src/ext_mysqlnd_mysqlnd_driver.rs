@@ -1015,7 +1015,8 @@ static mysqlnd_plugin_core: php_zend_helpers::SyncCell<st_mysqlnd_plugin_core> =
         },
     }
 });
-pub unsafe fn mysqlnd_library_end() {
+pub fn mysqlnd_library_end() {
+    unsafe {
     if mysqlnd_library_initted.get() as ::core::ffi::c_int == TRUE {
         mysqlnd_plugin_subsystem_end();
         mysqlnd_stats_end(mysqlnd_global_stats.get(), true);
@@ -1023,8 +1024,10 @@ pub unsafe fn mysqlnd_library_end() {
         mysqlnd_library_initted.set(php_zend_type_core::value_is_nonzero(FALSE));
         mysqlnd_reverse_api_end();
     }
+    }
 }
-pub unsafe fn mysqlnd_library_init() {
+pub fn mysqlnd_library_init() {
+    unsafe {
     if mysqlnd_library_initted.get() as ::core::ffi::c_int == FALSE {
         mysqlnd_library_initted.set(php_zend_type_core::value_is_nonzero(TRUE));
         mysqlnd_plugin_methods_xetters
@@ -1047,6 +1050,7 @@ pub unsafe fn mysqlnd_library_init() {
         mysqlnd_debug_trace_plugin_register();
         mysqlnd_register_builtin_authentication_plugins();
         mysqlnd_reverse_api_init();
+    }
     }
 }
 unsafe fn mysqlnd_mysqlnd_object_factory_get_connection_pub(

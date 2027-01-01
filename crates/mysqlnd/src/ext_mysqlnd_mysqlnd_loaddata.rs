@@ -919,7 +919,8 @@ unsafe fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void) {
             .expect("non-null function pointer")(info as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {
+pub fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {
+    unsafe {
     (*conn).infile.local_infile_init = Some(
         mysqlnd_local_infile_init
            ,
@@ -934,6 +935,7 @@ pub unsafe fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {
     );
     (*conn).infile.local_infile_end =
         Some(mysqlnd_local_infile_end);
+    }
 }
 static lost_conn: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"Lost connection to MySQL server during LOAD DATA of a local file\0" as *const u8
         as *const ::core::ffi::c_char);

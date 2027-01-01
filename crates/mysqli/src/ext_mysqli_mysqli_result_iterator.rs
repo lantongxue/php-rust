@@ -784,11 +784,12 @@ use php_zend_helpers::zval_addref_p;
 
 use php_zend_helpers::php_mysqli_fetch_object;
 
-pub unsafe fn php_mysqli_result_get_iterator(
+pub fn php_mysqli_result_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
+    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator =
         ::core::ptr::null_mut::<php_mysqli_result_iterator>();
     if php_zend_type_core::value_is_nonzero(by_ref) {
@@ -812,6 +813,7 @@ pub unsafe fn php_mysqli_result_get_iterator(
     (*iterator).result = php_mysqli_fetch_object((*object).value.obj as *mut zend_object);
     (*iterator).row_num = -(1 as ::core::ffi::c_int) as my_longlong;
     return &raw mut (*iterator).intern;
+    }
 }
 unsafe fn php_mysqli_result_iterator_dtor(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;

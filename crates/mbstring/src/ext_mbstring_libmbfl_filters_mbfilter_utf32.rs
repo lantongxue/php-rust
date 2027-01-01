@@ -337,10 +337,11 @@ unsafe fn emit_char_if_valid(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn mbfl_filt_conv_utf32_wchar(
+pub fn mbfl_filt_conv_utf32_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status < 3 as ::core::ffi::c_int {
         (*filter).cache =
             (*filter).cache << 8 as ::core::ffi::c_int | c & 0xff as ::core::ffi::c_int;
@@ -372,11 +373,13 @@ pub unsafe fn mbfl_filt_conv_utf32_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_utf32be_wchar(
+pub fn mbfl_filt_conv_utf32be_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status < 3 as ::core::ffi::c_int {
         (*filter).cache =
             (*filter).cache << 8 as ::core::ffi::c_int | c & 0xff as ::core::ffi::c_int;
@@ -393,11 +396,13 @@ pub unsafe fn mbfl_filt_conv_utf32be_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_wchar_utf32be(
+pub fn mbfl_filt_conv_wchar_utf32be(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < MBFL_WCSPLANE_UTF32MAX {
         if Some(
             (*filter)
@@ -450,11 +455,13 @@ pub unsafe fn mbfl_filt_conv_wchar_utf32be(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_utf32le_wchar(
+pub fn mbfl_filt_conv_utf32le_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status < 3 as ::core::ffi::c_int {
         (*filter).cache = ((*filter).cache as ::core::ffi::c_uint
             | (c as ::core::ffi::c_uint & 0xff as ::core::ffi::c_uint)
@@ -472,11 +479,13 @@ pub unsafe fn mbfl_filt_conv_utf32le_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_wchar_utf32le(
+pub fn mbfl_filt_conv_wchar_utf32le(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < MBFL_WCSPLANE_UTF32MAX {
         if Some(
             (*filter)
@@ -529,6 +538,7 @@ pub unsafe fn mbfl_filt_conv_wchar_utf32le(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn mbfl_filt_conv_utf32_wchar_flush(
     mut filter: *mut mbfl_convert_filter,

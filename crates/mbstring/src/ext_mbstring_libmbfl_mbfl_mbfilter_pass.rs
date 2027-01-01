@@ -150,15 +150,17 @@ pub static vtbl_pass: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-pub unsafe fn mbfl_filt_conv_pass(
+pub fn mbfl_filt_conv_pass(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return Some(
         (*filter)
             .output_function
             .expect("non-null function pointer"),
     )
     .expect("non-null function pointer")(c, (*filter).data);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -489,10 +489,11 @@ pub static vtbl_html_wchar: mbfl_convert_vtbl = {
         ),
     }
 };
-pub unsafe fn mbfl_filt_conv_html_enc(
+pub fn mbfl_filt_conv_html_enc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tmp: [::core::ffi::c_int; 64] = [0; 64];
     let mut i: ::core::ffi::c_int = 0;
     let mut uc: ::core::ffi::c_uint = 0;
@@ -614,10 +615,12 @@ pub unsafe fn mbfl_filt_conv_html_enc(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_html_enc_flush(
+pub fn mbfl_filt_conv_html_enc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*filter).status = 0 as ::core::ffi::c_int;
     (*filter).opaque = NULL;
     if (*filter).flush_function.is_some() {
@@ -625,10 +628,12 @@ pub unsafe fn mbfl_filt_conv_html_enc_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const html_enc_buffer_size: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 static html_entity_chars: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {
+pub fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {
+    unsafe {
     (*filter).status = 0 as ::core::ffi::c_int;
     (*filter).opaque = if false {
         if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
@@ -701,18 +706,22 @@ pub unsafe fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter)
     } else {
         _emalloc((16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as size_t)
     };
+    }
 }
-pub unsafe fn mbfl_filt_conv_html_dec_dtor(mut filter: *mut mbfl_convert_filter) {
+pub fn mbfl_filt_conv_html_dec_dtor(mut filter: *mut mbfl_convert_filter) {
+    unsafe {
     (*filter).status = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present((*filter).opaque.is_null()) {
         _efree((*filter).opaque);
     }
     (*filter).opaque = NULL;
+    }
 }
-pub unsafe fn mbfl_filt_conv_html_dec(
+pub fn mbfl_filt_conv_html_dec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pos: ::core::ffi::c_int = 0;
     let mut ent: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut entity: *mut mbfl_html_entity_entry = ::core::ptr::null_mut::<mbfl_html_entity_entry>();
@@ -933,10 +942,12 @@ pub unsafe fn mbfl_filt_conv_html_dec(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_html_dec_flush(
+pub fn mbfl_filt_conv_html_dec_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut status: ::core::ffi::c_int = 0;
     let mut pos: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut buffer: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -970,11 +981,13 @@ pub unsafe fn mbfl_filt_conv_html_dec_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return err;
+    }
 }
-pub unsafe fn mbfl_filt_conv_html_dec_copy(
+pub fn mbfl_filt_conv_html_dec_copy(
     mut src: *mut mbfl_convert_filter,
     mut dest: *mut mbfl_convert_filter,
 ) {
+    unsafe {
     *dest = *src;
     (*dest).opaque = if false {
         if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
@@ -1052,6 +1065,7 @@ pub unsafe fn mbfl_filt_conv_html_dec_copy(
         (*src).opaque,
         (html_enc_buffer_size + 1 as ::core::ffi::c_int) as size_t,
     );
+    }
 }
 fn is_html_entity_char(mut c: ::core::ffi::c_uchar) -> bool {
     return c as ::core::ffi::c_int >= '0' as i32 && c as ::core::ffi::c_int <= '9' as i32

@@ -363,10 +363,11 @@ unsafe fn solely_contains_http_quoted_string_tokens(
         ::core::slice::from_raw_parts(start as *const ::core::ffi::c_uchar, len),
     );
 }
-pub unsafe fn php_libxml_sniff_charset_from_string(
+pub fn php_libxml_sniff_charset_from_string(
     mut start: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     while start < end && php_zend_type_core::value_is_nonzero(is_http_whitespace(*start) as ::core::ffi::c_int) {
         start = start.offset(1);
     }
@@ -501,6 +502,7 @@ pub unsafe fn php_libxml_sniff_charset_from_string(
         zend_string_release_ex(parameter_value as *mut zend_string, false_0 != 0);
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_libxml_sniff_charset_from_stream(

@@ -278,7 +278,8 @@ unsafe fn mb_wchar_to_utf16le(
 ) {
     (*wchar_to_utf16le_ptr.as_ptr()).expect("non-null function pointer")(in_0, len, buf, end);
 }
-pub unsafe fn init_convert_utf16() {
+pub fn init_convert_utf16() {
+    unsafe {
     #[cfg(target_arch = "x86_64")]
     if std::arch::is_x86_feature_detected!("avx2") {
         utf16be_to_wchar_ptr.set(Some(
@@ -317,6 +318,7 @@ pub unsafe fn init_convert_utf16() {
                ,
         ));
     };
+    }
 }
 static mbfl_encoding_utf16_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"utf16\0" as *const u8 as *const ::core::ffi::c_char,
@@ -516,10 +518,11 @@ pub static vtbl_wchar_utf16le: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-pub unsafe fn mbfl_filt_conv_utf16_wchar(
+pub fn mbfl_filt_conv_utf16_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status == 0 as ::core::ffi::c_int {
         (*filter).cache = c & 0xff as ::core::ffi::c_int;
         (*filter).status = 1 as ::core::ffi::c_int;
@@ -571,11 +574,13 @@ pub unsafe fn mbfl_filt_conv_utf16_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_utf16be_wchar(
+pub fn mbfl_filt_conv_utf16be_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     match (*filter).status {
         0 => {
@@ -679,11 +684,13 @@ pub unsafe fn mbfl_filt_conv_utf16be_wchar(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_wchar_utf16be(
+pub fn mbfl_filt_conv_wchar_utf16be(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     if c >= 0 as ::core::ffi::c_int && c < MBFL_WCSPLANE_UCS2MAX {
         if Some(
@@ -763,11 +770,13 @@ pub unsafe fn mbfl_filt_conv_wchar_utf16be(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_utf16le_wchar(
+pub fn mbfl_filt_conv_utf16le_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     match (*filter).status {
         0 => {
@@ -872,11 +881,13 @@ pub unsafe fn mbfl_filt_conv_utf16le_wchar(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_wchar_utf16le(
+pub fn mbfl_filt_conv_wchar_utf16le(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     if c >= 0 as ::core::ffi::c_int && c < MBFL_WCSPLANE_UCS2MAX {
         if Some(
@@ -956,6 +967,7 @@ pub unsafe fn mbfl_filt_conv_wchar_utf16le(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn mbfl_filt_conv_utf16_wchar_flush(
     mut filter: *mut mbfl_convert_filter,

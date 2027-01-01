@@ -185,10 +185,11 @@ pub static vtbl_qprint_8bit: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-pub unsafe fn mbfl_filt_conv_qprintenc(
+pub fn mbfl_filt_conv_qprintenc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     let mut n: ::core::ffi::c_int = 0;
     match (*filter).status & 0xff as ::core::ffi::c_int {
@@ -336,10 +337,12 @@ pub unsafe fn mbfl_filt_conv_qprintenc(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_qprintenc_flush(
+pub fn mbfl_filt_conv_qprintenc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if Some(
         (*filter)
             .filter_function
@@ -357,6 +360,7 @@ pub unsafe fn mbfl_filt_conv_qprintenc_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 static hex2code_map: [::core::ffi::c_int; 256] = [
     -(1 as ::core::ffi::c_int),
@@ -616,10 +620,11 @@ static hex2code_map: [::core::ffi::c_int; 256] = [
     -(1 as ::core::ffi::c_int),
     -(1 as ::core::ffi::c_int),
 ];
-pub unsafe fn mbfl_filt_conv_qprintdec(
+pub fn mbfl_filt_conv_qprintdec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     let mut m: ::core::ffi::c_int = 0;
     match (*filter).status {
@@ -728,10 +733,12 @@ pub unsafe fn mbfl_filt_conv_qprintdec(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_qprintdec_flush(
+pub fn mbfl_filt_conv_qprintdec_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut status: ::core::ffi::c_int = 0;
     let mut cache: ::core::ffi::c_int = 0;
     status = (*filter).status;
@@ -776,6 +783,7 @@ pub unsafe fn mbfl_filt_conv_qprintdec_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn mb_qprint_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,

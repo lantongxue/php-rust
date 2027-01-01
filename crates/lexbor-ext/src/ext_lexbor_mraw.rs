@@ -94,9 +94,11 @@ unsafe fn lexbor_mraw_data_size(
 }
 
 
-pub unsafe fn lexbor_mraw_create() -> *mut lexbor_mraw_t {
+pub fn lexbor_mraw_create() -> *mut lexbor_mraw_t {
+    unsafe {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_mraw_t>() as size_t)
         as *mut lexbor_mraw_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_mraw_init(
@@ -142,17 +144,20 @@ pub unsafe extern "C" fn lexbor_mraw_init(
     (*mraw).ref_count = 0 as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lexbor_mraw_clean(mut mraw: *mut lexbor_mraw_t) {
+pub fn lexbor_mraw_clean(mut mraw: *mut lexbor_mraw_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(mraw.is_null()) {
         lexbor_mem_clean((*mraw).mem);
         lexbor_bst_clean((*mraw).cache);
         (*mraw).ref_count = 0 as size_t;
     }
+    }
 }
-pub unsafe fn lexbor_mraw_destroy(
+pub fn lexbor_mraw_destroy(
     mut mraw: *mut lexbor_mraw_t,
     mut destroy_self: bool,
 ) -> *mut lexbor_mraw_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(mraw.is_null()) {
         return ::core::ptr::null_mut::<lexbor_mraw_t>();
     }
@@ -162,6 +167,7 @@ pub unsafe fn lexbor_mraw_destroy(
         return lexbor_free(mraw as *mut ::core::ffi::c_void) as *mut lexbor_mraw_t;
     }
     return mraw;
+    }
 }
 #[inline]
 unsafe fn lexbor_mraw_mem_alloc(
@@ -480,11 +486,12 @@ unsafe fn lexbor_mraw_realloc_tail(
     (*chunk).length = (*chunk).size;
     return NULL;
 }
-pub unsafe fn lexbor_mraw_realloc(
+pub fn lexbor_mraw_realloc(
     mut mraw: *mut lexbor_mraw_t,
     mut data: *mut ::core::ffi::c_void,
     mut new_size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut begin: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -624,6 +631,7 @@ pub unsafe fn lexbor_mraw_realloc(
     }
     lexbor_mraw_free(mraw, data);
     return begin;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_mraw_free(

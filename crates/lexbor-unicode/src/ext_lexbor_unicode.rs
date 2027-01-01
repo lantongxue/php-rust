@@ -340,10 +340,11 @@ pub unsafe extern "C" fn lxb_unicode_normalizer_destroy(
     }
     return uc;
 }
-pub unsafe fn lxb_unicode_normalization_form_set(
+pub fn lxb_unicode_normalization_form_set(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut form: lxb_unicode_form_t,
 ) -> lxb_status_t {
+    unsafe {
     match form as ::core::ffi::c_uint {
         0 => {
             (*uc).decomposition = Some(
@@ -398,12 +399,14 @@ pub unsafe fn lxb_unicode_normalization_form_set(
         _ => return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t,
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_unicode_flush(
+pub fn lxb_unicode_flush(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut res: int8_t = 0;
     let mut tmp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut status: lxb_status_t = 0;
@@ -462,12 +465,14 @@ pub unsafe fn lxb_unicode_flush(
         );
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_unicode_flush_cp(
+pub fn lxb_unicode_flush_cp(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cb: lexbor_serialize_cb_cp_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut p: *mut lxb_unicode_buffer_t = ::core::ptr::null_mut::<
         lxb_unicode_buffer_t,
@@ -524,6 +529,7 @@ pub unsafe fn lxb_unicode_flush_cp(
         );
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 unsafe fn lxb_unicode_check_buf(
@@ -1117,11 +1123,13 @@ fn lxb_unicode_entry_compose_hangul(
     }
     return LXB_ENCODING_ERROR_CODEPOINT as ::core::ffi::c_int as lxb_codepoint_t;
 }
-pub unsafe fn lxb_unicode_compose_entry(
+pub fn lxb_unicode_compose_entry(
     mut first: lxb_codepoint_t,
     mut second: lxb_codepoint_t,
 ) -> *const lxb_unicode_composition_cp_t {
+    unsafe {
     return lxb_unicode_composition_cp(first, second);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_type(
@@ -1138,9 +1146,10 @@ pub unsafe extern "C" fn lxb_unicode_idna_type(
     idna = lxb_unicode_idna_entry(entry);
     return (*idna).type_0;
 }
-pub unsafe fn lxb_unicode_entry(
+pub fn lxb_unicode_entry(
     mut cp: lxb_codepoint_t,
 ) -> *const lxb_unicode_entry_t {
+    unsafe {
     if cp > 0x10fffe as lxb_codepoint_t {
         return (&raw const lxb_unicode_entries as *const lxb_unicode_entry_t)
             .offset(0 as ::core::ffi::c_int as isize) as *const lxb_unicode_entry_t;
@@ -1226,11 +1235,13 @@ pub unsafe fn lxb_unicode_entry(
     }
     return (&raw const lxb_unicode_entries as *const lxb_unicode_entry_t)
         .offset(0 as ::core::ffi::c_int as isize) as *const lxb_unicode_entry_t;
+    }
 }
-pub unsafe fn lxb_unicode_composition_cp(
+pub fn lxb_unicode_composition_cp(
     mut first: lxb_codepoint_t,
     mut second: lxb_codepoint_t,
 ) -> *const lxb_unicode_composition_cp_t {
+    unsafe {
     let mut norm: *const lxb_unicode_normalization_entry_t = ::core::ptr::null::<
         lxb_unicode_normalization_entry_t,
     >();
@@ -1261,38 +1272,46 @@ pub unsafe fn lxb_unicode_composition_cp(
         };
     }
     return ::core::ptr::null::<lxb_unicode_composition_cp_t>();
+    }
 }
-pub unsafe fn lxb_unicode_normalization_entry(
+pub fn lxb_unicode_normalization_entry(
     mut entry: *const lxb_unicode_entry_t,
 ) -> *const lxb_unicode_normalization_entry_t {
+    unsafe {
     return (&raw const lxb_unicode_normalization_entries
         as *const lxb_unicode_normalization_entry_t)
         .offset((*entry).normalization as isize)
         as *const lxb_unicode_normalization_entry_t;
+    }
 }
-pub unsafe fn lxb_unicode_normalization_entry_by_cp(
+pub fn lxb_unicode_normalization_entry_by_cp(
     mut cp: lxb_codepoint_t,
 ) -> *const lxb_unicode_normalization_entry_t {
+    unsafe {
     let mut entry: *const lxb_unicode_entry_t = lxb_unicode_entry(cp);
     return (&raw const lxb_unicode_normalization_entries
         as *const lxb_unicode_normalization_entry_t)
         .offset((*entry).normalization as isize)
         as *const lxb_unicode_normalization_entry_t;
+    }
 }
 
-pub unsafe fn lxb_unicode_normalization_is_null(
+pub fn lxb_unicode_normalization_is_null(
     mut entry: *const lxb_unicode_normalization_entry_t,
 ) -> bool {
+    unsafe {
     return entry
         == (&raw const lxb_unicode_normalization_entries
             as *const lxb_unicode_normalization_entry_t)
             .offset(0 as ::core::ffi::c_int as isize)
             as *const lxb_unicode_normalization_entry_t;
+    }
 }
-pub unsafe fn lxb_unicode_full_canonical(
+pub fn lxb_unicode_full_canonical(
     mut entry: *const lxb_unicode_normalization_entry_t,
     mut out_length: *mut size_t,
 ) -> *const lxb_codepoint_t {
+    unsafe {
     let mut can: *const uint32_t = ::core::ptr::null::<uint32_t>();
     if (*entry).type_0 as ::core::ffi::c_int >> 7 as ::core::ffi::c_int != 0 {
         can = ((&raw const lxb_unicode_decomposition_cps as *const lxb_codepoint_t)
@@ -1302,11 +1321,13 @@ pub unsafe fn lxb_unicode_full_canonical(
         return can.offset(1 as ::core::ffi::c_int as isize);
     }
     return lxb_unicode_full_compatibility(entry, out_length);
+    }
 }
-pub unsafe fn lxb_unicode_full_compatibility(
+pub fn lxb_unicode_full_compatibility(
     mut entry: *const lxb_unicode_normalization_entry_t,
     mut out_length: *mut size_t,
 ) -> *const lxb_codepoint_t {
+    unsafe {
     if (*entry).length as ::core::ffi::c_int > 0 as ::core::ffi::c_int {
         *out_length = (*entry).length as size_t;
         return (&raw const lxb_unicode_decomposition_cps as *const lxb_codepoint_t)
@@ -1314,12 +1335,15 @@ pub unsafe fn lxb_unicode_full_compatibility(
     }
     *out_length = 0 as size_t;
     return ::core::ptr::null::<lxb_codepoint_t>();
+    }
 }
-pub unsafe fn lxb_unicode_idna_entry(
+pub fn lxb_unicode_idna_entry(
     mut entry: *const lxb_unicode_entry_t,
 ) -> *const lxb_unicode_idna_entry_t {
+    unsafe {
     return (&raw const lxb_unicode_idna_entries as *const lxb_unicode_idna_entry_t)
         .offset((*entry).idna as isize) as *const lxb_unicode_idna_entry_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_entry_by_cp(

@@ -535,11 +535,12 @@ unsafe fn msgpack_convert_string_to_properties(
     zend_string_release(prot_name as *mut zend_string);
     return return_code;
 }
-pub unsafe fn msgpack_convert_array(
+pub fn msgpack_convert_array(
     mut return_value: *mut zval,
     mut tpl: *mut zval,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key_type: ::core::ffi::c_int = 0;
     let mut key_index: zend_ulong = 0;
@@ -910,12 +911,14 @@ pub unsafe fn msgpack_convert_array(
         }
         return SUCCESS as ::core::ffi::c_int;
     };
+    }
 }
-pub unsafe fn msgpack_convert_object(
+pub fn msgpack_convert_object(
     mut return_value: *mut zval,
     mut tpl: *mut zval,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     match zval_get_type(tpl) as ::core::ffi::c_int {
         IS_STRING => {
@@ -1700,12 +1703,14 @@ pub unsafe fn msgpack_convert_object(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_convert_template(
+pub fn msgpack_convert_template(
     mut return_value: *mut zval,
     mut tpl: *mut zval,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     match zval_get_type(tpl) as ::core::ffi::c_int {
         IS_ARRAY => return msgpack_convert_array(return_value, tpl, value),
         IS_STRING | IS_OBJECT => return msgpack_convert_object(return_value, tpl, value),
@@ -1719,6 +1724,7 @@ pub unsafe fn msgpack_convert_template(
             return FAILURE as ::core::ffi::c_int;
         }
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

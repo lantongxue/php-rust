@@ -1091,18 +1091,22 @@ pub static mysqlnd_out_of_sync: php_zend_helpers::SyncCell<*const ::core::ffi::c
         as *const ::core::ffi::c_char);
 pub static mysqlnd_out_of_memory: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(b"Out of memory\0" as *const u8 as *const ::core::ffi::c_char);
 pub static mysqlnd_global_stats: php_zend_helpers::SyncCell<*mut MYSQLND_STATS> = php_zend_helpers::SyncCell::new(::core::ptr::null::<MYSQLND_STATS>() as *mut MYSQLND_STATS);
-pub unsafe fn mysqlnd_mysqlnd_upsert_status_reset_pub(
+pub fn mysqlnd_mysqlnd_upsert_status_reset_pub(
     upsert_status: *mut MYSQLND_UPSERT_STATUS,
 ) {
+    unsafe {
     (*upsert_status).warning_count = 0 as ::core::ffi::c_uint;
     (*upsert_status).server_status = 0 as ::core::ffi::c_uint;
     (*upsert_status).affected_rows = 0 as uint64_t;
     (*upsert_status).last_insert_id = 0 as uint64_t;
+    }
 }
-pub unsafe fn mysqlnd_mysqlnd_upsert_status_set_affected_rows_to_error_pub(
+pub fn mysqlnd_mysqlnd_upsert_status_set_affected_rows_to_error_pub(
     mut upsert_status: *mut MYSQLND_UPSERT_STATUS,
 ) {
+    unsafe {
     (*upsert_status).affected_rows = !(0 as ::core::ffi::c_int) as uint64_t;
+    }
 }
 pub static mysqlnd_mysqlnd_upsert_status_methods: php_zend_helpers::SyncCell<st_mysqlnd_upsert_status_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_upsert_status_methods {
@@ -1116,11 +1120,13 @@ pub static mysqlnd_mysqlnd_upsert_status_methods: php_zend_helpers::SyncCell<st_
         ),
     }
 });
-pub unsafe fn mysqlnd_upsert_status_init(upsert_status: *mut MYSQLND_UPSERT_STATUS) {
+pub fn mysqlnd_upsert_status_init(upsert_status: *mut MYSQLND_UPSERT_STATUS) {
+    unsafe {
     (*upsert_status).m = mysqlnd_mysqlnd_upsert_status_methods.as_ptr();
     (*(*upsert_status).m)
         .reset
         .expect("non-null function pointer")(upsert_status);
+    }
 }
 unsafe fn mysqlnd_error_list_pdtor(mut pDest: *mut ::core::ffi::c_void) {
     let mut element: *mut MYSQLND_ERROR_LIST_ELEMENT = pDest as *mut MYSQLND_ERROR_LIST_ELEMENT;
@@ -1206,7 +1212,8 @@ pub static mysqlnd_mysqlnd_error_info_methods: php_zend_helpers::SyncCell<st_mys
         ),
     }
 });
-pub unsafe fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool) {
+pub fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_error_info_init\0" as *const u8 as *const ::core::ffi::c_char);
     (*info).m = mysqlnd_plugin_methods_xetters
         .error_info
@@ -1225,10 +1232,13 @@ pub unsafe fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent:
         persistent as ::core::ffi::c_uchar,
     );
     (*info).persistent = persistent;
+    }
 }
-pub unsafe fn mysqlnd_error_info_free_contents(info: *mut MYSQLND_ERROR_INFO) {
+pub fn mysqlnd_error_info_free_contents(info: *mut MYSQLND_ERROR_INFO) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_error_info_free_contents\0" as *const u8 as *const ::core::ffi::c_char);
     (*(*info).m).reset.expect("non-null function pointer")(info);
+    }
 }
 unsafe fn mysqlnd_mysqlnd_connection_state_get_pub(
     state_struct: *const st_mysqlnd_connection_state,
@@ -1263,10 +1273,12 @@ pub static mysqlnd_mysqlnd_connection_state_methods: php_zend_helpers::SyncCell<
         ),
     }
 });
-pub unsafe fn mysqlnd_connection_state_init(state: *mut st_mysqlnd_connection_state) {
+pub fn mysqlnd_connection_state_init(state: *mut st_mysqlnd_connection_state) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_connection_state_init\0" as *const u8 as *const ::core::ffi::c_char);
     (*state).m = mysqlnd_mysqlnd_connection_state_methods.as_ptr();
     (*state).state = CONN_ALLOCED;
+    }
 }
 unsafe fn mysqlnd_mysqlnd_conn_data_free_options_pub(mut conn: *mut MYSQLND_CONN_DATA) {
     let mut pers: bool = (*conn).persistent;
@@ -2437,12 +2449,13 @@ unsafe fn mysqlnd_mysqlnd_conn_data_reap_query_pub(
     );
     return ret;
 }
-pub unsafe fn mysqlnd_mysqlnd_conn_data_list_method_pub(
+pub fn mysqlnd_mysqlnd_conn_data_list_method_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
     query: *const ::core::ffi::c_char,
     achtung_wild: *const ::core::ffi::c_char,
     par1: *const ::core::ffi::c_char,
 ) -> *mut MYSQLND_RES {
+    unsafe {
     let mut show_query: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut show_query_len: size_t = 0;
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
@@ -2478,6 +2491,7 @@ pub unsafe fn mysqlnd_mysqlnd_conn_data_list_method_pub(
         _efree(show_query as *mut ::core::ffi::c_void);
     }
     return result;
+    }
 }
 unsafe fn mysqlnd_mysqlnd_conn_data_err_no_pub(
     conn: *const MYSQLND_CONN_DATA,
@@ -2501,11 +2515,12 @@ unsafe fn mysqlnd_mysqlnd_conn_data_sqlstate_pub(
         MYSQLND_SQLSTATE_NULL.as_ptr()
     };
 }
-pub unsafe fn mysqlnd_old_escape_string(
+pub fn mysqlnd_old_escape_string(
     mut newstr: *mut ::core::ffi::c_char,
     mut escapestr: *const ::core::ffi::c_char,
     mut escapestr_len: size_t,
 ) -> zend_ulong {
+    unsafe {
     DBG_ENTER(b"mysqlnd_old_escape_string\0" as *const u8 as *const ::core::ffi::c_char);
     return mysqlnd_cset_escape_slashes(
         mysqlnd_find_charset_name(b"latin1\0" as *const u8 as *const ::core::ffi::c_char),
@@ -2513,6 +2528,7 @@ pub unsafe fn mysqlnd_old_escape_string(
         escapestr,
         escapestr_len,
     );
+    }
 }
 unsafe fn mysqlnd_mysqlnd_conn_data_ssl_set_pub(
     conn: *mut MYSQLND_CONN_DATA,
@@ -4071,9 +4087,10 @@ unsafe fn mysqlnd_mysqlnd_conn_data_get_client_api_capabilities_pub(
         0 as size_t
     };
 }
-pub unsafe fn mysqlnd_mysqlnd_conn_data_stmt_init_pub(
+pub fn mysqlnd_mysqlnd_conn_data_stmt_init_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> *mut MYSQLND_STMT {
+    unsafe {
     let mut ret: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
     DBG_ENTER(b"mysqlnd_conn_data::stmt_init\0" as *const u8 as *const ::core::ffi::c_char);
     ret = (*conn)
@@ -4081,6 +4098,7 @@ pub unsafe fn mysqlnd_mysqlnd_conn_data_stmt_init_pub(
         .get_prepared_statement
         .expect("non-null function pointer")(conn);
     return ret;
+    }
 }
 pub static mysqlnd_mysqlnd_conn_data_methods: php_zend_helpers::SyncCell<st_mysqlnd_conn_data_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_conn_data_methods {
@@ -4426,9 +4444,10 @@ pub static mysqlnd_mysqlnd_conn_methods: php_zend_helpers::SyncCell<st_mysqlnd_c
         ),
     }
 });
-pub unsafe fn mysqlnd_stream_array_check_for_readiness(
+pub fn mysqlnd_stream_array_check_for_readiness(
     mut conn_array: *mut *mut MYSQLND,
 ) -> *mut *mut MYSQLND {
+    unsafe {
     let mut cnt: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut p: *mut *mut MYSQLND = conn_array;
     let mut p_p: *mut *mut MYSQLND = ::core::ptr::null_mut::<*mut MYSQLND>();
@@ -4479,6 +4498,7 @@ pub unsafe fn mysqlnd_stream_array_check_for_readiness(
         *ret_p = ::core::ptr::null_mut::<MYSQLND>();
     }
     return ret;
+    }
 }
 unsafe fn mysqlnd_stream_array_to_fd_set(
     mut conn_array: *mut *mut MYSQLND,

@@ -316,10 +316,11 @@ pub static vtbl_wchar_ucs2le: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-pub unsafe fn mbfl_filt_conv_ucs2_wchar(
+pub fn mbfl_filt_conv_ucs2_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status == 0 as ::core::ffi::c_int {
         (*filter).status = 1 as ::core::ffi::c_int;
         (*filter).cache = c & 0xff as ::core::ffi::c_int;
@@ -354,11 +355,13 @@ pub unsafe fn mbfl_filt_conv_ucs2_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_ucs2be_wchar(
+pub fn mbfl_filt_conv_ucs2be_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status == 0 as ::core::ffi::c_int {
         (*filter).status = 1 as ::core::ffi::c_int;
         (*filter).cache = (c & 0xff as ::core::ffi::c_int) << 8 as ::core::ffi::c_int;
@@ -378,11 +381,13 @@ pub unsafe fn mbfl_filt_conv_ucs2be_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_wchar_ucs2be(
+pub fn mbfl_filt_conv_wchar_ucs2be(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < MBFL_WCSPLANE_UCS2MAX {
         if Some(
             (*filter)
@@ -411,11 +416,13 @@ pub unsafe fn mbfl_filt_conv_wchar_ucs2be(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_ucs2le_wchar(
+pub fn mbfl_filt_conv_ucs2le_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status == 0 as ::core::ffi::c_int {
         (*filter).status = 1 as ::core::ffi::c_int;
         (*filter).cache = c & 0xff as ::core::ffi::c_int;
@@ -435,11 +442,13 @@ pub unsafe fn mbfl_filt_conv_ucs2le_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_wchar_ucs2le(
+pub fn mbfl_filt_conv_wchar_ucs2le(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < MBFL_WCSPLANE_UCS2MAX {
         if Some(
             (*filter)
@@ -468,6 +477,7 @@ pub unsafe fn mbfl_filt_conv_wchar_ucs2le(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub(crate) unsafe fn mbfl_filt_conv_ucs2_wchar_flush(
     mut filter: *mut mbfl_convert_filter,

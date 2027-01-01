@@ -55,14 +55,17 @@ fn lexbor_mem_align_floor(mut size: size_t) -> size_t {
         size
     };
 }
-pub unsafe fn lexbor_mem_create() -> *mut lexbor_mem_t {
+pub fn lexbor_mem_create() -> *mut lexbor_mem_t {
+    unsafe {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_mem_t>() as size_t)
         as *mut lexbor_mem_t;
+    }
 }
-pub unsafe fn lexbor_mem_init(
+pub fn lexbor_mem_init(
     mut mem: *mut lexbor_mem_t,
     mut min_chunk_size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(mem.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
@@ -77,8 +80,10 @@ pub unsafe fn lexbor_mem_init(
     (*mem).chunk_length = 1 as size_t;
     (*mem).chunk_first = (*mem).chunk;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lexbor_mem_clean(mut mem: *mut lexbor_mem_t) {
+pub fn lexbor_mem_clean(mut mem: *mut lexbor_mem_t) {
+    unsafe {
     let mut prev: *mut lexbor_mem_chunk_t = ::core::ptr::null_mut::<
         lexbor_mem_chunk_t,
     >();
@@ -100,11 +105,13 @@ pub unsafe fn lexbor_mem_clean(mut mem: *mut lexbor_mem_t) {
     (*chunk).length = 0 as size_t;
     (*mem).chunk = (*mem).chunk_first;
     (*mem).chunk_length = 1 as size_t;
+    }
 }
-pub unsafe fn lexbor_mem_destroy(
+pub fn lexbor_mem_destroy(
     mut mem: *mut lexbor_mem_t,
     mut destroy_self: bool,
 ) -> *mut lexbor_mem_t {
+    unsafe {
     let mut chunk: *mut lexbor_mem_chunk_t = ::core::ptr::null_mut::<
         lexbor_mem_chunk_t,
     >();
@@ -127,12 +134,14 @@ pub unsafe fn lexbor_mem_destroy(
         return lexbor_free(mem as *mut ::core::ffi::c_void) as *mut lexbor_mem_t;
     }
     return mem;
+    }
 }
-pub unsafe fn lexbor_mem_chunk_init(
+pub fn lexbor_mem_chunk_init(
     mut mem: *mut lexbor_mem_t,
     mut chunk: *mut lexbor_mem_chunk_t,
     mut length: size_t,
 ) -> *mut uint8_t {
+    unsafe {
     length = lexbor_mem_align(length);
     if length > (*mem).chunk_min_size {
         if (*mem).chunk_min_size > SIZE_MAX.wrapping_sub(length) {
@@ -148,11 +157,13 @@ pub unsafe fn lexbor_mem_chunk_init(
         (*chunk).size.wrapping_mul(::core::mem::size_of::<uint8_t>() as size_t),
     ) as *mut uint8_t;
     return (*chunk).data;
+    }
 }
-pub unsafe fn lexbor_mem_chunk_make(
+pub fn lexbor_mem_chunk_make(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,
 ) -> *mut lexbor_mem_chunk_t {
+    unsafe {
     let mut chunk: *mut lexbor_mem_chunk_t = lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lexbor_mem_chunk_t>() as size_t,
@@ -164,12 +175,14 @@ pub unsafe fn lexbor_mem_chunk_make(
         return lexbor_free(chunk as *mut ::core::ffi::c_void) as *mut lexbor_mem_chunk_t;
     }
     return chunk;
+    }
 }
-pub unsafe fn lexbor_mem_chunk_destroy(
+pub fn lexbor_mem_chunk_destroy(
     mut mem: *mut lexbor_mem_t,
     mut chunk: *mut lexbor_mem_chunk_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_mem_chunk_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(chunk.is_null()) || php_zend_type_core::ptr_is_absent(mem.is_null()) {
         return ::core::ptr::null_mut::<lexbor_mem_chunk_t>();
     }
@@ -181,11 +194,13 @@ pub unsafe fn lexbor_mem_chunk_destroy(
         return lexbor_free(chunk as *mut ::core::ffi::c_void) as *mut lexbor_mem_chunk_t;
     }
     return chunk;
+    }
 }
-pub unsafe fn lexbor_mem_alloc(
+pub fn lexbor_mem_alloc(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::value_is_zero(length) {
         return NULL;
     }
@@ -207,6 +222,7 @@ pub unsafe fn lexbor_mem_alloc(
         .data
         .offset((*(*mem).chunk).length.wrapping_sub(length) as isize) as *mut uint8_t
         as *mut ::core::ffi::c_void;
+    }
 }
 
 

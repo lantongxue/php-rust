@@ -1603,11 +1603,12 @@ pub fn zif_mysqli_character_set_name(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-pub unsafe fn php_mysqli_close(
+pub fn php_mysqli_close(
     mut mysql: *mut MY_MYSQL,
     mut close_type: ::core::ffi::c_int,
     mut resource_status: ::core::ffi::c_int,
 ) {
+    unsafe {
     if resource_status > MYSQLI_STATUS_INITIALIZED as ::core::ffi::c_int {
         (*mysqli_globals.as_ptr()).num_links -= 1;
     }
@@ -1661,6 +1662,7 @@ pub unsafe fn php_mysqli_close(
     }
     (*mysql).mysql = ::core::ptr::null_mut::<MYSQLND>();
     php_clear_mysql(mysql);
+    }
 }
 pub fn zif_mysqli_close(
     mut execute_data: *mut zend_execute_data,
@@ -2300,10 +2302,11 @@ pub fn zif_mysqli_stmt_execute(
     }
     }
 }
-pub unsafe fn close_stmt_and_copy_errors(
+pub fn close_stmt_and_copy_errors(
     mut stmt: *mut MY_STMT,
     mut mysql: *mut MY_MYSQL,
 ) {
+    unsafe {
     let mut error_info: MYSQLND_ERROR_INFO = *(*(*(*stmt).stmt).data).error_info;
     (*(*(*(*stmt).stmt).data).error_info).error_list.head =
         ::core::ptr::null_mut::<zend_llist_element>();
@@ -2319,6 +2322,7 @@ pub unsafe fn close_stmt_and_copy_errors(
     zend_llist_clean(&raw mut (*(*(*(*mysql).mysql).data).error_info).error_list);
     *(*(*(*mysql).mysql).data).error_info = error_info;
     (*(*(*(*mysql).mysql).data).upsert_status).affected_rows = affected_rows;
+    }
 }
 pub fn zif_mysqli_execute_query(
     mut execute_data: *mut zend_execute_data,
@@ -2637,10 +2641,11 @@ pub fn zif_mysqli_execute_query(
     close_stmt_and_copy_errors(stmt, mysql);
     }
 }
-pub unsafe fn mysqli_stmt_fetch_mysqlnd(
+pub fn mysqli_stmt_fetch_mysqlnd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut fetched_anything: bool = false;
@@ -2716,6 +2721,7 @@ pub unsafe fn mysqli_stmt_fetch_mysqlnd(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
 pub fn zif_mysqli_stmt_fetch(
     mut execute_data: *mut zend_execute_data,
@@ -3764,11 +3770,12 @@ pub fn zif_mysqli_info(
     }
     }
 }
-pub unsafe fn php_mysqli_init(
+pub fn php_mysqli_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_method: bool,
 ) {
+    unsafe {
     let mut mysqli_resource: *mut MYSQLI_RESOURCE = ::core::ptr::null_mut::<MYSQLI_RESOURCE>();
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     if php_zend_type_core::value_is_nonzero(is_method as ::core::ffi::c_int)
@@ -3827,6 +3834,7 @@ pub unsafe fn php_mysqli_init(
         .ptr;
         *fresh4 = mysqli_resource as *mut ::core::ffi::c_void;
     };
+    }
 }
 pub fn zif_mysqli_init(
     mut execute_data: *mut zend_execute_data,

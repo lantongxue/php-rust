@@ -2410,12 +2410,13 @@ unsafe fn mysqlnd_mysqlnd_stmt_use_result_pub(
     DBG_INF_FMT(b"%p\0" as *const u8 as *const ::core::ffi::c_char, result);
     return result;
 }
-pub unsafe fn mysqlnd_fetch_stmt_row_cursor(
+pub fn mysqlnd_fetch_stmt_row_cursor(
     mut result: *mut MYSQLND_RES,
     mut row_ptr: *mut *mut zval,
     flags: ::core::ffi::c_uint,
     mut fetched_anything: *mut bool,
 ) -> enum_func_status {
+    unsafe {
     let mut ret: enum_func_status = PASS;
     let mut stmt: *mut MYSQLND_STMT_DATA = (*(*result).unbuf).stmt;
     let mut conn: *mut MYSQLND_CONN_DATA = (*stmt).conn;
@@ -2556,6 +2557,7 @@ pub unsafe fn mysqlnd_fetch_stmt_row_cursor(
         (*(*result).unbuf).eof_reached as ::core::ffi::c_int,
     );
     return ret;
+    }
 }
 unsafe fn mysqlnd_mysqlnd_stmt_fetch_pub(
     s: *mut MYSQLND_STMT,
@@ -4218,10 +4220,11 @@ unsafe fn mysqlnd_mysqlnd_stmt_alloc_result_bind_pub(
         ::core::mem::size_of::<MYSQLND_RESULT_BIND>() as size_t,
     ) as *mut MYSQLND_RESULT_BIND;
 }
-pub unsafe fn mysqlnd_mysqlnd_stmt_free_parameter_bind_pub(
+pub fn mysqlnd_mysqlnd_stmt_free_parameter_bind_pub(
     s: *mut MYSQLND_STMT,
     mut param_bind: *mut MYSQLND_PARAM_BIND,
 ) {
+    unsafe {
     let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
@@ -4232,11 +4235,13 @@ pub unsafe fn mysqlnd_mysqlnd_stmt_free_parameter_bind_pub(
             .m_efree
             .expect("non-null function pointer")(param_bind as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn mysqlnd_mysqlnd_stmt_free_result_bind_pub(
+pub fn mysqlnd_mysqlnd_stmt_free_result_bind_pub(
     s: *mut MYSQLND_STMT,
     mut result_bind: *mut MYSQLND_RESULT_BIND,
 ) {
+    unsafe {
     let mut stmt: *mut MYSQLND_STMT_DATA = if php_zend_type_core::ptr_is_present(s.is_null()) {
         (*s).data
     } else {
@@ -4246,6 +4251,7 @@ pub unsafe fn mysqlnd_mysqlnd_stmt_free_result_bind_pub(
         mysqlnd_allocator
             .m_efree
             .expect("non-null function pointer")(result_bind as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub static mysqlnd_mysqlnd_stmt_methods: php_zend_helpers::SyncCell<st_mysqlnd_stmt_methods> = php_zend_helpers::SyncCell::new({
@@ -4420,12 +4426,14 @@ pub static mysqlnd_mysqlnd_stmt_methods: php_zend_helpers::SyncCell<st_mysqlnd_s
         ),
     }
 });
-pub unsafe fn _mysqlnd_init_ps_subsystem() {
+pub fn _mysqlnd_init_ps_subsystem() {
+    unsafe {
     mysqlnd_plugin_methods_xetters
         .statement
         .set
         .expect("non-null function pointer")(mysqlnd_mysqlnd_stmt_methods.as_ptr());
     _mysqlnd_init_ps_fetch_subsystem();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

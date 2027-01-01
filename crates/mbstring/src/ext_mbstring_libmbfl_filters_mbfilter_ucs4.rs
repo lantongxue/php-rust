@@ -335,10 +335,11 @@ pub static vtbl_wchar_ucs4le: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-pub unsafe fn mbfl_filt_conv_ucs4_wchar(
+pub fn mbfl_filt_conv_ucs4_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     let mut endian: ::core::ffi::c_int = 0;
     endian = (*filter).status & 0xff00 as ::core::ffi::c_int;
@@ -404,11 +405,13 @@ pub unsafe fn mbfl_filt_conv_ucs4_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_ucs4be_wchar(
+pub fn mbfl_filt_conv_ucs4be_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     if (*filter).status == 0 as ::core::ffi::c_int {
         (*filter).status = 1 as ::core::ffi::c_int;
@@ -438,11 +441,13 @@ pub unsafe fn mbfl_filt_conv_ucs4be_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_wchar_ucs4be(
+pub fn mbfl_filt_conv_wchar_ucs4be(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c != MBFL_BAD_INPUT {
         if Some(
             (*filter)
@@ -495,11 +500,13 @@ pub unsafe fn mbfl_filt_conv_wchar_ucs4be(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_ucs4le_wchar(
+pub fn mbfl_filt_conv_ucs4le_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     if (*filter).status == 0 as ::core::ffi::c_int {
         (*filter).status = 1 as ::core::ffi::c_int;
@@ -529,11 +536,13 @@ pub unsafe fn mbfl_filt_conv_ucs4le_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfl_filt_conv_wchar_ucs4le(
+pub fn mbfl_filt_conv_wchar_ucs4le(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c != MBFL_BAD_INPUT {
         if Some(
             (*filter)
@@ -586,6 +595,7 @@ pub unsafe fn mbfl_filt_conv_wchar_ucs4le(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub(crate) unsafe fn mbfl_filt_conv_ucs4_wchar_flush(
     mut filter: *mut mbfl_convert_filter,

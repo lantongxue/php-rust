@@ -184,22 +184,25 @@ pub fn zif_mysqli_report(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-pub unsafe fn php_mysqli_report_error(
+pub fn php_mysqli_report_error(
     mut sqlstate: *const ::core::ffi::c_char,
     mut errorno: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     php_mysqli_throw_sql_exception(
         sqlstate as *mut ::core::ffi::c_char,
         errorno,
         b"%s\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         error,
     );
+    }
 }
-pub unsafe fn php_mysqli_report_index(
+pub fn php_mysqli_report_index(
     mut query: *const ::core::ffi::c_char,
     mut status: ::core::ffi::c_uint,
 ) {
+    unsafe {
     let mut index: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     if php_zend_type_core::flags_any_set(status, SERVER_QUERY_NO_GOOD_INDEX_USED as ::core::ffi::c_uint) {
         index = b"Bad index\0" as *const u8 as *const ::core::ffi::c_char;
@@ -216,6 +219,7 @@ pub unsafe fn php_mysqli_report_index(
         index,
         query,
     );
+    }
 }
 
 // Opaque forward declaration (c2rust emitted this as an extern type,

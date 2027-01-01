@@ -3184,7 +3184,8 @@ unsafe fn mbstring_internal_encoding_changed_hook() {
         _php_mb_ini_mbstring_http_input_set(encoding_1, strlen(encoding_1));
     }
 }
-pub unsafe fn zm_globals_ctor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
+pub fn zm_globals_ctor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
+    unsafe {
     (*mbstring_globals_0).language = mbfl_no_language_uni;
     (*mbstring_globals_0).internal_encoding = ::core::ptr::null::<mbfl_encoding>();
     (*mbstring_globals_0).current_internal_encoding = (*mbstring_globals_0).internal_encoding;
@@ -3226,6 +3227,7 @@ pub unsafe fn zm_globals_ctor_mbstring(mut mbstring_globals_0: *mut zend_mbstrin
     (*mbstring_globals_0).http_output_set = false;
     (*mbstring_globals_0).http_input_set = false;
     (*mbstring_globals_0).all_encodings_list = ::core::ptr::null_mut::<HashTable>();
+    }
 }
 unsafe fn zm_globals_dtor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
     if php_zend_type_core::ptr_is_present((*mbstring_globals_0).http_input_list.is_null()) {
@@ -3239,10 +3241,11 @@ unsafe fn zm_globals_dtor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_gl
     }
     php_mb_regex_globals_free((*mbstring_globals_0).mb_regex_globals as *mut zend_mb_regex_globals);
 }
-pub unsafe fn zm_startup_mbstring(
+pub fn zm_startup_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -3298,21 +3301,25 @@ pub unsafe fn zm_startup_mbstring(
     );
     init_convert_utf16();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_mbstring(
+pub fn zm_shutdown_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     zend_multibyte_restore_functions();
     zm_shutdown_mb_regex(type_0, module_number);
     php_internal_encoding_changed.set(None);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_mbstring(
+pub fn zm_activate_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*mbstring_globals.as_ptr()).current_internal_encoding = (*mbstring_globals.as_ptr()).internal_encoding;
     (*mbstring_globals.as_ptr()).current_http_output_encoding = (*mbstring_globals.as_ptr()).http_output_encoding;
     (*mbstring_globals.as_ptr()).current_filter_illegal_mode = (*mbstring_globals.as_ptr()).filter_illegal_mode;
@@ -3324,11 +3331,13 @@ pub unsafe fn zm_activate_mbstring(
         (*mbstring_globals.as_ptr()).internal_encoding as *const zend_encoding,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_mbstring(
+pub fn zm_deactivate_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*mbstring_globals.as_ptr()).current_detect_order_list.is_null()) {
         _efree((*mbstring_globals.as_ptr()).current_detect_order_list as *mut ::core::ffi::c_void);
         (*mbstring_globals.as_ptr()).current_detect_order_list =
@@ -3355,8 +3364,10 @@ pub unsafe fn zm_deactivate_mbstring(
     }
     zm_deactivate_mb_regex(type_0, module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_mbstring(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_mbstring(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -3401,6 +3412,7 @@ pub unsafe fn zm_info_mbstring(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     zm_info_mb_regex(zend_module);
     display_ini_entries(zend_module);
+    }
 }
 pub fn zif_mb_language(
     mut execute_data: *mut zend_execute_data,
@@ -8010,12 +8022,13 @@ fn php_mb_is_unsupported_no_encoding(mut no_enc: mbfl_no_encoding) -> bool {
         || no_enc as ::core::ffi::c_int >= mbfl_no_encoding_cp50220 as ::core::ffi::c_int
             && no_enc as ::core::ffi::c_int <= mbfl_no_encoding_cp50222 as ::core::ffi::c_int;
 }
-pub unsafe fn php_mb_convert_encoding_ex(
+pub fn php_mb_convert_encoding_ex(
     mut input: *const ::core::ffi::c_char,
     mut length: size_t,
     mut to_encoding: *const mbfl_encoding,
     mut from_encoding: *const mbfl_encoding,
 ) -> *mut zend_string {
+    unsafe {
     let mut num_errors: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut result: *mut zend_string = mb_fast_convert(
         input as *mut ::core::ffi::c_uchar,
@@ -8030,14 +8043,16 @@ pub unsafe fn php_mb_convert_encoding_ex(
         .illegalchars
         .wrapping_add(num_errors as size_t);
     return result;
+    }
 }
-pub unsafe fn php_mb_convert_encoding(
+pub fn php_mb_convert_encoding(
     mut input: *const ::core::ffi::c_char,
     mut length: size_t,
     mut to_encoding: *const mbfl_encoding,
     mut from_encodings: *mut *const mbfl_encoding,
     mut num_from_encodings: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut from_encoding: *const mbfl_encoding = ::core::ptr::null::<mbfl_encoding>();
     if php_zend_type_core::value_is_one(num_from_encodings) {
         from_encoding = *from_encodings;
@@ -8060,6 +8075,7 @@ pub unsafe fn php_mb_convert_encoding(
         }
     }
     return php_mb_convert_encoding_ex(input, length, to_encoding, from_encoding);
+    }
 }
 #[inline(always)]
 unsafe fn mb_check_stack_limit() -> bool {
@@ -8072,12 +8088,13 @@ unsafe fn mb_check_stack_limit() -> bool {
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-pub unsafe fn php_mb_convert_encoding_recursive(
+pub fn php_mb_convert_encoding_recursive(
     mut input: *mut HashTable,
     mut to_encoding: *const mbfl_encoding,
     mut from_encodings: *mut *const mbfl_encoding,
     mut num_from_encodings: size_t,
 ) -> *mut HashTable {
+    unsafe {
     let mut output: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut chash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut idx: zend_long = 0;
@@ -8316,6 +8333,7 @@ pub unsafe fn php_mb_convert_encoding_recursive(
         (*input).gc.u.type_info = php_zend_type_core::TypeInfo::new((*input).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
     }
     return output;
+    }
 }
 unsafe fn remove_non_encodings_from_elist(
     mut elist: *mut *const mbfl_encoding,
@@ -13836,11 +13854,12 @@ pub fn zif_mb_get_info(
     };
     }
 }
-pub unsafe fn php_mb_check_encoding(
+pub fn php_mb_check_encoding(
     mut input: *const ::core::ffi::c_char,
     mut length: size_t,
     mut encoding: *const mbfl_encoding,
 ) -> bool {
+    unsafe {
     let mut wchar_buf: [uint32_t; 128] = [0; 128];
     let mut in_0: *mut ::core::ffi::c_uchar = input as *mut ::core::ffi::c_uchar;
     let mut state: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
@@ -13878,6 +13897,7 @@ pub unsafe fn php_mb_check_encoding(
         }
     }
     return php_zend_type_core::value_is_nonzero(true_0);
+    }
 }
 // `zend_call_stack_position` failed to translate (Unimplemented builtin
 // `__builtin_frame_address`). Private stub, same as round 3's
@@ -15161,10 +15181,11 @@ unsafe fn php_mb_populate_current_detect_order_list() {
 unsafe fn php_mb_encoding_translation() -> ::core::ffi::c_int {
     return (*mbstring_globals.as_ptr()).encoding_translation as ::core::ffi::c_int;
 }
-pub unsafe fn php_mb_mbchar_bytes(
+pub fn php_mb_mbchar_bytes(
     mut s: *const ::core::ffi::c_char,
     mut enc: *const mbfl_encoding,
 ) -> size_t {
+    unsafe {
     if php_zend_type_core::ptr_is_present(enc.is_null()) {
         if php_zend_type_core::ptr_is_present((*enc).mblen_table.is_null()) {
             if php_zend_type_core::ptr_is_present(s.is_null()) {
@@ -15180,13 +15201,15 @@ pub unsafe fn php_mb_mbchar_bytes(
         }
     }
     return 1 as size_t;
+    }
 }
-pub unsafe fn php_mb_safe_strrchr(
+pub fn php_mb_safe_strrchr(
     mut s: *const ::core::ffi::c_char,
     mut c: ::core::ffi::c_uint,
     mut nbytes: size_t,
     mut enc: *const mbfl_encoding,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = s;
     let mut last: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if nbytes == -(1 as ::core::ffi::c_int) as size_t {
@@ -15224,14 +15247,16 @@ pub unsafe fn php_mb_safe_strrchr(
         }
     }
     return last;
+    }
 }
-pub unsafe fn php_mb_stripos(
+pub fn php_mb_stripos(
     mut mode: bool,
     mut haystack: *mut zend_string,
     mut needle: *mut zend_string,
     mut offset: zend_long,
     mut enc: *const mbfl_encoding,
 ) -> size_t {
+    unsafe {
     let mut haystack_conv: *mut zend_string = php_unicode_convert_case(
         PHP_UNICODE_CASE_FOLD_SIMPLE,
         &raw mut (*haystack).val as *mut ::core::ffi::c_char,
@@ -15260,6 +15285,7 @@ pub unsafe fn php_mb_stripos(
     zend_string_free(haystack_conv as *mut zend_string);
     zend_string_free(needle_conv as *mut zend_string);
     return n;
+    }
 }
 unsafe fn php_mb_gpc_get_detect_order(
     mut list: *mut *mut *const zend_encoding,
@@ -25434,7 +25460,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 66]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub unsafe fn register_mbstring_symbols(mut module_number: ::core::ffi::c_int) {
+pub fn register_mbstring_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_string_constant(
         b"MB_ONIGURUMA_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
@@ -25498,6 +25525,7 @@ pub unsafe fn register_mbstring_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
 static rare_codepoint_bitvec: php_zend_helpers::SyncStatic<[uint32_t; 2048]> = php_zend_helpers::SyncStatic([
     0xffffd9ff as ::core::ffi::c_uint,

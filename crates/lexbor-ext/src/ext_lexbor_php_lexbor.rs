@@ -319,10 +319,11 @@ unsafe fn zm_info_lexbor(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zm_startup_lexbor(
+pub fn zm_startup_lexbor(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     lexbor_memory_setup(
         Some(
             php_lexbor_malloc,
@@ -338,6 +339,7 @@ pub unsafe fn zm_startup_lexbor(
         Some(php_lexbor_free),
     );
     return SUCCESS;
+    }
 }
 pub static lexbor_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {

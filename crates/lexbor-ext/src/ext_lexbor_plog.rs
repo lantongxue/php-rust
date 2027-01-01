@@ -72,11 +72,12 @@ unsafe fn lexbor_plog_push(
 unsafe fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
     return lexbor_array_obj_length(&raw mut (*plog).list);
 }
-pub unsafe fn lexbor_plog_init(
+pub fn lexbor_plog_init(
     mut plog: *mut lexbor_plog_t,
     mut init_size: size_t,
     mut struct_size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     if php_zend_type_core::ptr_is_absent(plog.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
@@ -89,6 +90,7 @@ pub unsafe fn lexbor_plog_init(
         return status;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_plog_destroy(

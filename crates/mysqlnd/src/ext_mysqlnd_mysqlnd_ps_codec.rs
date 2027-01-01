@@ -921,13 +921,14 @@ unsafe fn ps_fetch_is_length_too_short(
     }
     return false_0 != 0;
 }
-pub unsafe fn ps_fetch_from_1_to_8_bytes(
+pub fn ps_fetch_from_1_to_8_bytes(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
     mut byte_count: ::core::ffi::c_uint,
 ) {
+    unsafe {
     if ps_fetch_is_packet_over_read_with_static_length(pack_len, row, byte_count)
     {
         return;
@@ -1329,6 +1330,7 @@ pub unsafe fn ps_fetch_from_1_to_8_bytes(
         (*__z_2).u1.type_info = IS_LONG as uint32_t;
     }
     *row = (*row).offset(byte_count as isize);
+    }
 }
 unsafe fn ps_fetch_null(
     mut zv: *mut zval,
@@ -1848,7 +1850,8 @@ unsafe fn ps_fetch_bit(
     }
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, length as ::core::ffi::c_uint);
 }
-pub unsafe fn _mysqlnd_init_ps_fetch_subsystem() {
+pub fn _mysqlnd_init_ps_fetch_subsystem() {
+    unsafe {
     memset(
         mysqlnd_ps_fetch_functions.as_ptr() as *mut st_mysqlnd_perm_bind
             as *mut ::core::ffi::c_void,
@@ -2087,6 +2090,7 @@ pub unsafe fn _mysqlnd_init_ps_fetch_subsystem() {
         MYSQLND_PS_SKIP_RESULT_STR;
     (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
+    }
 }
 unsafe fn mysqlnd_stmt_copy_it(
     mut copies: *mut *mut zval,
@@ -3422,12 +3426,13 @@ unsafe fn mysqlnd_stmt_execute_store_params(
     );
     return ret;
 }
-pub unsafe fn mysqlnd_stmt_execute_generate_request(
+pub fn mysqlnd_stmt_execute_generate_request(
     s: *mut MYSQLND_STMT,
     mut request: *mut *mut zend_uchar,
     mut request_len: *mut size_t,
     mut free_buffer: *mut bool,
 ) -> enum_func_status {
+    unsafe {
     let mut stmt: *mut MYSQLND_STMT_DATA = (*s).data;
     let mut p: *mut zend_uchar = (*stmt).execute_cmd_buffer.buffer;
     let mut cmd_buffer: *mut zend_uchar = (*stmt).execute_cmd_buffer.buffer;
@@ -3475,6 +3480,7 @@ pub unsafe fn mysqlnd_stmt_execute_generate_request(
         },
     );
     return ret;
+    }
 }
 pub const MAX_CHAR_BUF_LEN: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
 #[inline]

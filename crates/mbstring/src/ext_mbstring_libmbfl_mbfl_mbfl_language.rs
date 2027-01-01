@@ -144,9 +144,10 @@ static mbfl_language_ptr_table: php_zend_helpers::SyncStatic<[*const mbfl_langua
         ::core::ptr::null::<mbfl_language>(),
     ]
 });
-pub unsafe fn mbfl_name2language(
+pub fn mbfl_name2language(
     mut name: *const ::core::ffi::c_char,
 ) -> *const mbfl_language {
+    unsafe {
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();
     let mut i: ::core::ffi::c_int = 0;
     let mut j: ::core::ffi::c_int = 0;
@@ -198,6 +199,7 @@ pub unsafe fn mbfl_name2language(
         }
     }
     return ::core::ptr::null::<mbfl_language>();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_no2language(
@@ -219,9 +221,10 @@ pub unsafe extern "C" fn mbfl_no2language(
     }
     return ::core::ptr::null::<mbfl_language>();
 }
-pub unsafe fn mbfl_name2no_language(
+pub fn mbfl_name2no_language(
     mut name: *const ::core::ffi::c_char,
 ) -> mbfl_no_language {
+    unsafe {
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();
     language = mbfl_name2language(name);
     if php_zend_type_core::ptr_is_absent(language.is_null()) {
@@ -229,10 +232,12 @@ pub unsafe fn mbfl_name2no_language(
     } else {
         return (*language).no_language;
     };
+    }
 }
-pub unsafe fn mbfl_no_language2name(
+pub fn mbfl_no_language2name(
     mut no_language: mbfl_no_language,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();
     language = mbfl_no2language(no_language);
     if php_zend_type_core::ptr_is_absent(language.is_null()) {
@@ -240,5 +245,6 @@ pub unsafe fn mbfl_no_language2name(
     } else {
         return (*language).name;
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -179,10 +179,11 @@ pub static vtbl_uuencode_8bit: mbfl_convert_vtbl = {
     }
 };
 static uuenc_begin_text: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"begin \0" as *const u8 as *const ::core::ffi::c_char);
-pub unsafe fn mbfl_filt_conv_uudec(
+pub fn mbfl_filt_conv_uudec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     match (*filter).status {
         0 => {
@@ -309,6 +310,7 @@ pub unsafe fn mbfl_filt_conv_uudec(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn mb_uuencode_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,

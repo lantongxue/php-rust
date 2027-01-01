@@ -67,17 +67,20 @@ fn lexbor_dobject_allocated(dobject: &lexbor_dobject_t) -> size_t {
     return dobject.allocated;
 }
 
-pub unsafe fn lexbor_dobject_create() -> *mut lexbor_dobject_t {
+pub fn lexbor_dobject_create() -> *mut lexbor_dobject_t {
+    unsafe {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lexbor_dobject_t>() as size_t,
     ) as *mut lexbor_dobject_t;
+    }
 }
-pub unsafe fn lexbor_dobject_init(
+pub fn lexbor_dobject_init(
     mut dobject: *mut lexbor_dobject_t,
     mut chunk_size: size_t,
     mut struct_size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     if php_zend_type_core::ptr_is_absent(dobject.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
@@ -101,18 +104,22 @@ pub unsafe fn lexbor_dobject_init(
         return status;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lexbor_dobject_clean(mut dobject: *mut lexbor_dobject_t) {
+pub fn lexbor_dobject_clean(mut dobject: *mut lexbor_dobject_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(dobject.is_null()) {
         (*dobject).allocated = 0 as ::core::ffi::c_ulong as size_t;
         lexbor_mem_clean((*dobject).mem);
         lexbor_array_clean((*dobject).cache);
     }
+    }
 }
-pub unsafe fn lexbor_dobject_destroy(
+pub fn lexbor_dobject_destroy(
     mut dobject: *mut lexbor_dobject_t,
     mut destroy_self: bool,
 ) -> *mut lexbor_dobject_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(dobject.is_null()) {
         return ::core::ptr::null_mut::<lexbor_dobject_t>();
     }
@@ -122,10 +129,12 @@ pub unsafe fn lexbor_dobject_destroy(
         return lexbor_free(dobject as *mut ::core::ffi::c_void) as *mut lexbor_dobject_t;
     }
     return dobject;
+    }
 }
-pub unsafe fn lexbor_dobject_alloc(
+pub fn lexbor_dobject_alloc(
     mut dobject: *mut lexbor_dobject_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut data: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -139,6 +148,7 @@ pub unsafe fn lexbor_dobject_alloc(
     }
     (*dobject).allocated = (*dobject).allocated.wrapping_add(1);
     return data;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_calloc(

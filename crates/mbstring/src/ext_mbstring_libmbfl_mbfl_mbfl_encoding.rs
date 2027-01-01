@@ -791,15 +791,17 @@ pub unsafe extern "C" fn mbfl_no2encoding(
     }
     return ::core::ptr::null::<mbfl_encoding>();
 }
-pub unsafe fn mbfl_no_encoding2name(
+pub fn mbfl_no_encoding2name(
     mut no_encoding: mbfl_no_encoding,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut encoding: *const mbfl_encoding = mbfl_no2encoding(no_encoding);
     return if php_zend_type_core::ptr_is_present(encoding.is_null()) {
         (*encoding).name
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char
     };
+    }
 }
 #[no_mangle]
 pub extern "C" fn mbfl_get_supported_encodings() -> *mut *const mbfl_encoding {

@@ -588,11 +588,12 @@ unsafe fn lexbor_prettify(
     );
     return size.wrapping_add(length as size_t).wrapping_add(2 as size_t);
 }
-pub unsafe fn lexbor_dtoa(
+pub fn lexbor_dtoa(
     mut value: ::core::ffi::c_double,
     mut begin: *mut lxb_char_t,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     let mut dec_exp: ::core::ffi::c_int = 0;
     let mut minus: ::core::ffi::c_int = 0;
     let mut length: size_t = 0;
@@ -617,4 +618,5 @@ pub unsafe fn lexbor_dtoa(
     length = lexbor_grisu2(value, begin, end, &raw mut dec_exp);
     length = lexbor_prettify(begin, end, length, dec_exp);
     return (minus as size_t).wrapping_add(length);
+    }
 }

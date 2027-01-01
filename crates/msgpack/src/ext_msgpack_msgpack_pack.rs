@@ -558,9 +558,10 @@ unsafe fn msgpack_var_add(
     zend_hash_str_add(var_hash, p, len as size_t, &raw mut zv);
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn msgpack_serialize_var_init(
+pub fn msgpack_serialize_var_init(
     mut var_hash: *mut msgpack_serialize_data_t,
 ) {
+    unsafe {
     let mut var_hash_ptr: *mut *mut HashTable = var_hash as *mut *mut HashTable;
     if (*msgpack_globals.as_ptr()).serialize.level != 0 {
         *var_hash_ptr = (*msgpack_globals.as_ptr()).serialize.var_hash as *mut HashTable;
@@ -645,10 +646,12 @@ pub unsafe fn msgpack_serialize_var_init(
         (*msgpack_globals.as_ptr()).serialize.var_hash = *var_hash_ptr as *mut ::core::ffi::c_void;
     }
     (*msgpack_globals.as_ptr()).serialize.level = (*msgpack_globals.as_ptr()).serialize.level.wrapping_add(1);
+    }
 }
-pub unsafe fn msgpack_serialize_var_destroy(
+pub fn msgpack_serialize_var_destroy(
     mut var_hash: *mut msgpack_serialize_data_t,
 ) {
+    unsafe {
     let mut var_hash_ptr: *mut *mut HashTable = var_hash as *mut *mut HashTable;
     (*msgpack_globals.as_ptr()).serialize.level = (*msgpack_globals.as_ptr()).serialize.level.wrapping_sub(1);
     if (*msgpack_globals.as_ptr()).serialize.level == 0 {
@@ -730,6 +733,7 @@ pub unsafe fn msgpack_serialize_var_destroy(
         } else {
             _efree(*var_hash_ptr as *mut ::core::ffi::c_void);
         }
+    }
     }
 }
 #[inline]
@@ -1542,11 +1546,12 @@ unsafe fn msgpack_serialize_object(
     );
     zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
 }
-pub unsafe fn msgpack_serialize_zval(
+pub fn msgpack_serialize_zval(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut var_hash: *mut HashTable,
 ) {
+    unsafe {
     let mut val_noref: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut var_already: zend_long = 0;
     if zval_get_type(val) as ::core::ffi::c_int == IS_INDIRECT {
@@ -1657,6 +1662,7 @@ pub unsafe fn msgpack_serialize_zval(
             msgpack_pack_nil(buf);
         }
     };
+    }
 }
 #[inline]
 unsafe fn msgpack_pack_long(

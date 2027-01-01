@@ -1493,9 +1493,10 @@ pub static mysqlnd_mysqlnd_debug_methods: php_zend_helpers::SyncCell<st_mysqlnd_
 unsafe fn free_ptr(mut zv: *mut zval) {
     _efree((*zv).value.ptr);
 }
-pub unsafe fn mysqlnd_debug_init(
+pub fn mysqlnd_debug_init(
     mut skip_functions: *mut *const ::core::ffi::c_char,
 ) -> *mut MYSQLND_DEBUG {
+    unsafe {
     let mut ret: *mut MYSQLND_DEBUG = calloc(
         1 as size_t,
         ::core::mem::size_of::<MYSQLND_DEBUG>() as size_t,
@@ -1525,6 +1526,7 @@ pub unsafe fn mysqlnd_debug_init(
     (*ret).m = mysqlnd_mysqlnd_debug_methods.as_ptr();
     (*ret).skip_functions = skip_functions as *mut *const ::core::ffi::c_char;
     return ret;
+    }
 }
 pub fn mysqlnd_debug(mut mode: *const ::core::ffi::c_char) {}
 static mysqlnd_plugin_trace_log_plugin: php_zend_helpers::SyncCell<st_mysqlnd_plugin_trace_log> = php_zend_helpers::SyncCell::new({
@@ -1555,10 +1557,12 @@ static mysqlnd_plugin_trace_log_plugin: php_zend_helpers::SyncCell<st_mysqlnd_pl
         },
     }
 });
-pub unsafe fn mysqlnd_debug_trace_plugin_register() {
+pub fn mysqlnd_debug_trace_plugin_register() {
+    unsafe {
     mysqlnd_plugin_register_ex(
         mysqlnd_plugin_trace_log_plugin.as_ptr() as *mut st_mysqlnd_plugin_header,
     );
+    }
 }
 pub const PHP_VERSION_ID: ::core::ffi::c_int = 80514 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

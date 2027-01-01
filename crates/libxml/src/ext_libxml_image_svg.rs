@@ -379,10 +379,11 @@ unsafe fn php_libxml_parse_dimension(
     }
     return true_0 != 0;
 }
-pub unsafe fn php_libxml_svg_image_handle(
+pub fn php_libxml_svg_image_handle(
     mut stream: *mut php_stream,
     mut result: *mut *mut php_gfxinfo,
 ) -> zend_result {
+    unsafe {
     if _php_stream_seek(stream, 0 as zend_off_t, SEEK_SET) != 0 {
         return FAILURE;
     }
@@ -510,21 +511,26 @@ pub unsafe fn php_libxml_svg_image_handle(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
-pub unsafe fn php_libxml_svg_image_identify(
+pub fn php_libxml_svg_image_identify(
     mut stream: *mut php_stream,
 ) -> zend_result {
+    unsafe {
     return php_libxml_svg_image_handle(
         stream,
         ::core::ptr::null_mut::<*mut php_gfxinfo>(),
     );
+    }
 }
-pub unsafe fn php_libxml_svg_image_get_info(
+pub fn php_libxml_svg_image_get_info(
     mut stream: *mut php_stream,
 ) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut status: zend_result = php_libxml_svg_image_handle(stream, &raw mut result);
     return result;
+    }
 }
 static svg_image_handler: php_zend_helpers::SyncStatic<php_image_handler> = php_zend_helpers::SyncStatic({
     php_image_handler {
@@ -541,11 +547,15 @@ static svg_image_handler: php_zend_helpers::SyncStatic<php_image_handler> = php_
         ),
     }
 });
-pub unsafe fn php_libxml_register_image_svg_handler() {
+pub fn php_libxml_register_image_svg_handler() {
+    unsafe {
     svg_image_type_id.set(php_image_register_handler(&raw const svg_image_handler as *const _));
+    }
 }
-pub unsafe fn php_libxml_unregister_image_svg_handler() -> zend_result {
+pub fn php_libxml_unregister_image_svg_handler() -> zend_result {
+    unsafe {
     return php_image_unregister_handler(svg_image_type_id.get());
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -1005,18 +1005,21 @@ unsafe fn msgpack_unserialize_class(
     }
     return ce;
 }
-pub unsafe fn msgpack_unserialize_var_init(
+pub fn msgpack_unserialize_var_init(
     mut var_hashx: *mut msgpack_var_hash,
 ) {
+    unsafe {
     (*var_hashx).last = NULL_0;
     (*var_hashx).first = (*var_hashx).last;
     (*var_hashx).last_dtor = NULL_0;
     (*var_hashx).first_dtor = (*var_hashx).last_dtor;
+    }
 }
-pub unsafe fn msgpack_unserialize_var_destroy(
+pub fn msgpack_unserialize_var_destroy(
     mut var_hashx: *mut msgpack_var_hash,
     mut err: zend_bool,
 ) {
+    unsafe {
     let mut i: zend_long = 0;
     let mut next: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
@@ -1051,12 +1054,14 @@ pub unsafe fn msgpack_unserialize_var_destroy(
         _efree(var_hash as *mut ::core::ffi::c_void);
         var_hash = next as *mut var_entries;
     }
+    }
 }
-pub unsafe fn msgpack_unserialize_uint8(
+pub fn msgpack_unserialize_uint8(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint8_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1068,12 +1073,14 @@ pub unsafe fn msgpack_unserialize_uint8(
     (*__z).value.lval = data as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_uint16(
+pub fn msgpack_unserialize_uint16(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint16_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1085,12 +1092,14 @@ pub unsafe fn msgpack_unserialize_uint16(
     (*__z).value.lval = data as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_uint32(
+pub fn msgpack_unserialize_uint32(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint32_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1108,6 +1117,7 @@ pub unsafe fn msgpack_unserialize_uint32(
         (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline]
 unsafe fn print_u64_to_buf(
@@ -1126,11 +1136,12 @@ unsafe fn print_u64_to_buf(
     }
     return buf;
 }
-pub unsafe fn msgpack_unserialize_uint64(
+pub fn msgpack_unserialize_uint64(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint64_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1199,12 +1210,14 @@ pub unsafe fn msgpack_unserialize_uint64(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_int8(
+pub fn msgpack_unserialize_int8(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int8_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1216,12 +1229,14 @@ pub unsafe fn msgpack_unserialize_int8(
     (*__z).value.lval = data as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_int16(
+pub fn msgpack_unserialize_int16(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int16_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1233,12 +1248,14 @@ pub unsafe fn msgpack_unserialize_int16(
     (*__z).value.lval = data as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_int32(
+pub fn msgpack_unserialize_int32(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int32_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1250,12 +1267,14 @@ pub unsafe fn msgpack_unserialize_int32(
     (*__z).value.lval = data as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_int64(
+pub fn msgpack_unserialize_int64(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int64_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1267,12 +1286,14 @@ pub unsafe fn msgpack_unserialize_int64(
     (*__z).value.lval = data as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_float(
+pub fn msgpack_unserialize_float(
     mut unpack: *mut msgpack_unpack_data,
     mut data: ::core::ffi::c_float,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1284,12 +1305,14 @@ pub unsafe fn msgpack_unserialize_float(
     (*__z).value.dval = data as ::core::ffi::c_double;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_double(
+pub fn msgpack_unserialize_double(
     mut unpack: *mut msgpack_unpack_data,
     mut data: ::core::ffi::c_double,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1301,11 +1324,13 @@ pub unsafe fn msgpack_unserialize_double(
     (*__z).value.dval = data;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_nil(
+pub fn msgpack_unserialize_nil(
     mut unpack: *mut msgpack_unpack_data,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1315,11 +1340,13 @@ pub unsafe fn msgpack_unserialize_nil(
     }
     (**obj).u1.type_info = IS_NULL as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_true(
+pub fn msgpack_unserialize_true(
     mut unpack: *mut msgpack_unpack_data,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1333,11 +1360,13 @@ pub unsafe fn msgpack_unserialize_true(
         IS_FALSE
     }) as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_false(
+pub fn msgpack_unserialize_false(
     mut unpack: *mut msgpack_unpack_data,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1351,14 +1380,16 @@ pub unsafe fn msgpack_unserialize_false(
         IS_FALSE
     }) as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_str(
+pub fn msgpack_unserialize_str(
     mut unpack: *mut msgpack_unpack_data,
     mut base: *const ::core::ffi::c_char,
     mut data: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if len != 0 && data.is_null() || !(data.offset(len as isize) <= (*unpack).eof) {
         return MSGPACK_UNPACK_PARSE_ERROR as ::core::ffi::c_int;
     }
@@ -1385,14 +1416,16 @@ pub unsafe fn msgpack_unserialize_str(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_ext(
+pub fn msgpack_unserialize_ext(
     mut unpack: *mut msgpack_unpack_data,
     mut base: *const ::core::ffi::c_char,
     mut data: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if len != 0 && data.is_null() || !(data.offset(len as isize) <= (*unpack).eof) {
         return MSGPACK_UNPACK_PARSE_ERROR as ::core::ffi::c_int;
     }
@@ -1405,12 +1438,14 @@ pub unsafe fn msgpack_unserialize_ext(
     }
     (**obj).u1.type_info = IS_NULL as uint32_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_array(
+pub fn msgpack_unserialize_array(
     mut unpack: *mut msgpack_unpack_data,
     mut count: ::core::ffi::c_uint,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps <= 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1463,12 +1498,14 @@ pub unsafe fn msgpack_unserialize_array(
         (*unpack).stack[fresh1 as usize] = count as ::core::ffi::c_long;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_array_item(
+pub fn msgpack_unserialize_array_item(
     mut unpack: *mut msgpack_unpack_data,
     mut container: *mut *mut zval,
     mut obj: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut nval: *mut zval = ::core::ptr::null_mut::<zval>();
     if (*container).is_null()
         || zval_get_type(*container) as ::core::ffi::c_int != IS_ARRAY
@@ -1507,12 +1544,14 @@ pub unsafe fn msgpack_unserialize_array_item(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_map(
+pub fn msgpack_unserialize_map(
     mut unpack: *mut msgpack_unpack_data,
     mut count: ::core::ffi::c_uint,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*unpack).deps <= 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1549,13 +1588,15 @@ pub unsafe fn msgpack_unserialize_map(
         (**obj).u1.type_info = IS_NULL as uint32_t;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn msgpack_unserialize_map_item(
+pub fn msgpack_unserialize_map_item(
     mut unpack: *mut msgpack_unpack_data,
     mut container: *mut *mut zval,
     mut key: *mut zval,
     mut val: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut deps: ::core::ffi::c_long = 0;
     let mut nval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut container_val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2657,6 +2698,7 @@ pub unsafe fn msgpack_unserialize_map_item(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

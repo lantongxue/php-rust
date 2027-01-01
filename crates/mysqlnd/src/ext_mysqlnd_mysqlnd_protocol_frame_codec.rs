@@ -1848,14 +1848,16 @@ pub unsafe extern "C" fn mysqlnd_pfc_init(
         .expect("non-null function pointer")(persistent, stats, error_info);
     return pfc;
 }
-pub unsafe fn mysqlnd_pfc_free(
+pub fn mysqlnd_pfc_free(
     pfc: *mut MYSQLND_PFC,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_pfc_free\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(pfc.is_null()) {
         (*(*pfc).data).m.dtor.expect("non-null function pointer")(pfc, stats, error_info);
+    }
     }
 }
 pub const Z_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

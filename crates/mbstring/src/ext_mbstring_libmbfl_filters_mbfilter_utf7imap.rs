@@ -189,10 +189,11 @@ pub static vtbl_wchar_utf7imap: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-pub unsafe fn mbfl_filt_conv_utf7imap_wchar(
+pub fn mbfl_filt_conv_utf7imap_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     let mut n: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     if (*filter).status != 0 as ::core::ffi::c_int {
@@ -506,6 +507,7 @@ pub unsafe fn mbfl_filt_conv_utf7imap_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub(crate) unsafe fn mbfl_filt_conv_utf7imap_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
@@ -592,10 +594,11 @@ static mbfl_utf7imap_base64_table: [::core::ffi::c_uchar; 65] = [
     0x2c as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-pub unsafe fn mbfl_filt_conv_wchar_utf7imap(
+pub fn mbfl_filt_conv_wchar_utf7imap(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut s: ::core::ffi::c_int = 0;
     if c == '&' as i32 {
@@ -948,6 +951,7 @@ pub unsafe fn mbfl_filt_conv_wchar_utf7imap(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn mbfl_filt_conv_wchar_utf7imap_flush(
     mut filter: *mut mbfl_convert_filter,

@@ -26,20 +26,23 @@ pub const LXB_STATUS_ERROR_MEMORY_ALLOCATION: C2RustUnnamed = 2;
 pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const LXB_STATUS_OK: C2RustUnnamed = 0;
 pub type lexbor_str_t = php_lexbor_layout::LexborStr;
-pub unsafe fn lexbor_serialize_length_cb(
+pub fn lexbor_serialize_length_cb(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let ref mut fresh0 = *(ctx as *mut size_t);
     *fresh0 = (*fresh0).wrapping_add(length);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lexbor_serialize_copy_cb(
+pub fn lexbor_serialize_copy_cb(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut str: *mut lexbor_str_t = ctx as *mut lexbor_str_t;
     memcpy(
         (*str).data.offset((*str).length as isize) as *mut ::core::ffi::c_void,
@@ -48,4 +51,5 @@ pub unsafe fn lexbor_serialize_copy_cb(
     );
     (*str).length = (*str).length.wrapping_add(length);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }

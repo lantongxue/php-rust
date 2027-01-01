@@ -470,11 +470,12 @@ pub const PARSE_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PARSE_GET: ::core::ffi::c_int = 1;
 pub const PARSE_COOKIE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PARSE_STRING: ::core::ffi::c_int = 3;
-pub unsafe fn mbstr_treat_data(
+pub fn mbstr_treat_data(
     mut arg: ::core::ffi::c_int,
     mut str: *mut ::core::ffi::c_char,
     mut destArray: *mut zval,
 ) {
+    unsafe {
     let mut res: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut separator: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut c_var: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -641,6 +642,7 @@ pub unsafe fn mbstr_treat_data(
     }
     if php_zend_type_core::value_is_nonzero(free_buffer) {
         _efree(res as *mut ::core::ffi::c_void);
+    }
     }
 }
 #[no_mangle]
@@ -875,10 +877,11 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
     }
     return from_encoding;
 }
-pub unsafe fn php_mb_post_handler(
+pub fn php_mb_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut detected: *const mbfl_encoding = ::core::ptr::null::<mbfl_encoding>();
     let mut info: php_mb_encoding_handler_info_t = _php_mb_encoding_handler_info_t {
         separator: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -924,6 +927,7 @@ pub unsafe fn php_mb_post_handler(
     (*mbstring_globals.as_ptr()).http_input_identify = detected;
     if php_zend_type_core::ptr_is_present(detected.is_null()) {
         (*mbstring_globals.as_ptr()).http_input_identify_post = detected;
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

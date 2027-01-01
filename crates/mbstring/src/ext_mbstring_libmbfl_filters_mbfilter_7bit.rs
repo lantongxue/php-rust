@@ -181,10 +181,11 @@ pub static mbfl_encoding_7bit: php_zend_helpers::SyncStatic<mbfl_encoding> = php
         cut: None,
     }
 });
-pub unsafe fn mbfl_filt_conv_7bit_any(
+pub fn mbfl_filt_conv_7bit_any(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return Some(
         (*filter)
             .output_function
@@ -198,11 +199,13 @@ pub unsafe fn mbfl_filt_conv_7bit_any(
         },
         (*filter).data,
     );
+    }
 }
-pub unsafe fn mbfl_filt_conv_any_7bit(
+pub fn mbfl_filt_conv_any_7bit(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < 0x80 as ::core::ffi::c_int {
         if Some(
             (*filter)
@@ -218,6 +221,7 @@ pub unsafe fn mbfl_filt_conv_any_7bit(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub(crate) unsafe fn mb_7bit_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,

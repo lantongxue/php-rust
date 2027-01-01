@@ -228,11 +228,12 @@ unsafe fn mbfl_bisec_srch(
     }
     return -(1 as ::core::ffi::c_int);
 }
-pub unsafe fn mbfl_bisec_srch2(
+pub fn mbfl_bisec_srch2(
     mut w: ::core::ffi::c_int,
     mut tbl: *const ::core::ffi::c_ushort,
     mut n: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut l: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut r: ::core::ffi::c_int = n - 1 as ::core::ffi::c_int;
     while l <= r {
@@ -247,6 +248,7 @@ pub unsafe fn mbfl_bisec_srch2(
         }
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 unsafe fn mbfl_binary_search_paired_sorted_table(
     mut w: uint32_t,
@@ -1964,10 +1966,11 @@ fn convert_emoji_cp(mut cp: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
     return cp;
 }
-pub unsafe fn mbfilter_sjis_emoji_kddi2unicode(
+pub fn mbfilter_sjis_emoji_kddi2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if s >= mb_tbl_code2uni_kddi1_min && s <= mb_tbl_code2uni_kddi1_max {
         if s == 0x24c0 as ::core::ffi::c_int {
             *snd = (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
@@ -2040,6 +2043,7 @@ pub unsafe fn mbfilter_sjis_emoji_kddi2unicode(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn mbfl_filt_conv_2022jp_mobile_wchar(
     mut c: ::core::ffi::c_int,
@@ -13202,10 +13206,11 @@ unsafe fn mb_wchar_to_sjismac(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-pub unsafe fn mbfilter_sjis_emoji_docomo2unicode(
+pub fn mbfilter_sjis_emoji_docomo2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if s >= mb_tbl_code2uni_docomo1_min && s <= mb_tbl_code2uni_docomo1_max {
         if s >= (if false {
             0x296f as ::core::ffi::c_int
@@ -13238,11 +13243,13 @@ pub unsafe fn mbfilter_sjis_emoji_docomo2unicode(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfilter_sjis_emoji_sb2unicode(
+pub fn mbfilter_sjis_emoji_sb2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if s >= mb_tbl_code2uni_sb1_min && s <= mb_tbl_code2uni_sb1_max {
         if s == 0x2817 as ::core::ffi::c_int
             || s >= 0x2823 as ::core::ffi::c_int && s <= 0x282c as ::core::ffi::c_int
@@ -13279,12 +13286,14 @@ pub unsafe fn mbfilter_sjis_emoji_sb2unicode(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfilter_unicode2sjis_emoji_docomo(
+pub fn mbfilter_unicode2sjis_emoji_docomo(
     mut c: ::core::ffi::c_int,
     mut s1: *mut ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status == 1 as ::core::ffi::c_int {
         let mut c1: ::core::ffi::c_int = (*filter).cache;
         (*filter).status = 0 as ::core::ffi::c_int;
@@ -13352,12 +13361,14 @@ pub unsafe fn mbfilter_unicode2sjis_emoji_docomo(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfilter_unicode2sjis_emoji_kddi_sjis(
+pub fn mbfilter_unicode2sjis_emoji_kddi_sjis(
     mut c: ::core::ffi::c_int,
     mut s1: *mut ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status == 1 as ::core::ffi::c_int {
         let mut c1: ::core::ffi::c_int = (*filter).cache;
         (*filter).status = 0 as ::core::ffi::c_int;
@@ -13466,12 +13477,14 @@ pub unsafe fn mbfilter_unicode2sjis_emoji_kddi_sjis(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn mbfilter_unicode2sjis_emoji_sb(
+pub fn mbfilter_unicode2sjis_emoji_sb(
     mut c: ::core::ffi::c_int,
     mut s1: *mut ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status == 1 as ::core::ffi::c_int {
         let mut c1: ::core::ffi::c_int = (*filter).cache;
         (*filter).status = 0 as ::core::ffi::c_int;
@@ -13578,6 +13591,7 @@ pub unsafe fn mbfilter_unicode2sjis_emoji_sb(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn mbfl_filt_conv_sjis_mobile_wchar(
     mut c: ::core::ffi::c_int,

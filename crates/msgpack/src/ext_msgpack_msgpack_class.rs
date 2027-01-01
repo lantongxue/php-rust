@@ -2003,9 +2003,10 @@ static msgpack_unpacker_methods: php_zend_helpers::SyncCell<[zend_function_entry
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 8]);
-pub unsafe fn php_msgpack_base_new(
+pub fn php_msgpack_base_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_msgpack_base_t = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_msgpack_base_t>() as size_t)
@@ -2015,6 +2016,7 @@ pub unsafe fn php_msgpack_base_new(
     object_properties_init(&raw mut (*intern).object, ce);
     (*intern).object.handlers = msgpack_handlers.as_ptr();
     return &raw mut (*intern).object;
+    }
 }
 unsafe fn php_msgpack_base_free(mut object: *mut zend_object) {
     let mut intern: *mut php_msgpack_base_t = msgpack_base_fetch_object(object);
@@ -2023,9 +2025,10 @@ unsafe fn php_msgpack_base_free(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*intern).object);
 }
-pub unsafe fn php_msgpack_unpacker_new(
+pub fn php_msgpack_unpacker_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_msgpack_unpacker_t = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<php_msgpack_unpacker_t>() as size_t)
@@ -2035,6 +2038,7 @@ pub unsafe fn php_msgpack_unpacker_new(
     object_properties_init(&raw mut (*intern).object, ce);
     (*intern).object.handlers = msgpack_unpacker_handlers.as_ptr();
     return &raw mut (*intern).object;
+    }
 }
 unsafe fn php_msgpack_unpacker_free(mut object: *mut zend_object) {
     let mut intern: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(object);
@@ -2667,7 +2671,8 @@ fn zim_msgpack_unpacker_reset(
     msgpack_unserialize_init(&raw mut (*unpacker).mp);
     }
 }
-pub unsafe fn msgpack_init_class() {
+pub fn msgpack_init_class() {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2884,6 +2889,7 @@ pub unsafe fn msgpack_init_class() {
         php_msgpack_unpacker_free,
     );
     (*msgpack_unpacker_handlers.as_ptr()).clone_obj = None;
+    }
 }
 pub const MSGPACK_CLASS_OPT_PHPONLY: ::core::ffi::c_int = -(1001 as ::core::ffi::c_int);
 pub const MSGPACK_CLASS_OPT_ASSOC: ::core::ffi::c_int = -(1002 as ::core::ffi::c_int);

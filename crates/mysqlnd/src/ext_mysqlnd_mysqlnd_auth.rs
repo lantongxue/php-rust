@@ -798,7 +798,7 @@ pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
 pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static mysqlnd_old_passwd: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"mysqlnd cannot connect to MySQL 4.1+ using the old insecure authentication. Please use an administration tool to reset your password with the command SET PASSWORD = PASSWORD('your_existing_password'). This will store a new, and more secure, hash value in mysql.user. If this user is used in other scripts executed by PHP 5.2 or earlier you might need to remove the old-passwords flag from your my.cnf file\0"
     as *const u8 as *const ::core::ffi::c_char);
-pub unsafe fn mysqlnd_run_authentication(
+pub fn mysqlnd_run_authentication(
     conn: *mut MYSQLND_CONN_DATA,
     user: *const ::core::ffi::c_char,
     passwd: *const ::core::ffi::c_char,
@@ -813,6 +813,7 @@ pub unsafe fn mysqlnd_run_authentication(
     silent: bool,
     is_change_user: bool,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut ret: enum_func_status = FAIL;
     let mut first_call: bool = php_zend_type_core::value_is_nonzero(TRUE);
@@ -1075,6 +1076,7 @@ pub unsafe fn mysqlnd_run_authentication(
         );
     }
     return ret;
+    }
 }
 unsafe fn mysqlnd_switch_to_ssl_if_needed(
     conn: *mut MYSQLND_CONN_DATA,
@@ -1103,7 +1105,7 @@ unsafe fn mysqlnd_switch_to_ssl_if_needed(
     );
     return ret;
 }
-pub unsafe fn mysqlnd_connect_run_authentication(
+pub fn mysqlnd_connect_run_authentication(
     conn: *mut MYSQLND_CONN_DATA,
     user: *const ::core::ffi::c_char,
     passwd: *const ::core::ffi::c_char,
@@ -1117,6 +1119,7 @@ pub unsafe fn mysqlnd_connect_run_authentication(
     session_options: *const MYSQLND_SESSION_OPTIONS,
     mysql_flags: zend_ulong,
 ) -> enum_func_status {
+    unsafe {
     let mut ret: enum_func_status = FAIL;
     DBG_ENTER(b"mysqlnd_connect_run_authentication\0" as *const u8 as *const ::core::ffi::c_char);
     ret = mysqlnd_switch_to_ssl_if_needed(
@@ -1144,8 +1147,9 @@ pub unsafe fn mysqlnd_connect_run_authentication(
         );
     }
     return ret;
+    }
 }
-pub unsafe fn mysqlnd_auth_handshake(
+pub fn mysqlnd_auth_handshake(
     mut conn: *mut MYSQLND_CONN_DATA,
     user: *const ::core::ffi::c_char,
     passwd: *const ::core::ffi::c_char,
@@ -1167,6 +1171,7 @@ pub unsafe fn mysqlnd_auth_handshake(
     mut switch_to_auth_protocol_data: *mut *mut zend_uchar,
     switch_to_auth_protocol_data_len: *mut size_t,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut ret: enum_func_status = FAIL;
     let mut charset: *const MYSQLND_CHARSET = ::core::ptr::null::<MYSQLND_CHARSET>();
@@ -1499,8 +1504,9 @@ pub unsafe fn mysqlnd_auth_handshake(
         );
     }
     return ret;
+    }
 }
-pub unsafe fn mysqlnd_auth_change_user(
+pub fn mysqlnd_auth_change_user(
     conn: *mut MYSQLND_CONN_DATA,
     user: *const ::core::ffi::c_char,
     user_len: size_t,
@@ -1521,6 +1527,7 @@ pub unsafe fn mysqlnd_auth_change_user(
     mut switch_to_auth_protocol_data: *mut *mut zend_uchar,
     switch_to_auth_protocol_data_len: *mut size_t,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut ret: enum_func_status = FAIL;
     let mut old_cs: *const MYSQLND_CHARSET = (*conn).charset;
@@ -1951,6 +1958,7 @@ pub unsafe fn mysqlnd_auth_change_user(
         );
     }
     return ret;
+    }
 }
 unsafe fn php_mysqlnd_crypt(
     mut buffer: *mut zend_uchar,
@@ -1969,12 +1977,13 @@ unsafe fn php_mysqlnd_crypt(
         *fresh2 = (*fresh0 as ::core::ffi::c_int ^ *fresh1 as ::core::ffi::c_int) as zend_uchar;
     }
 }
-pub unsafe fn php_mysqlnd_scramble(
+pub fn php_mysqlnd_scramble(
     buffer: *mut zend_uchar,
     scramble: *const zend_uchar,
     password: *const zend_uchar,
     password_len: size_t,
 ) {
+    unsafe {
     let mut context: PHP_SHA1_CTX = PHP_SHA1_CTX {
         state: [0; 5],
         count: [0; 2],
@@ -2014,6 +2023,7 @@ pub unsafe fn php_mysqlnd_scramble(
         &raw mut sha1 as *mut zend_uchar as *const zend_uchar,
         SHA1_MAX_LENGTH as size_t,
     );
+    }
 }
 unsafe fn mysqlnd_native_auth_get_auth_data(
     mut self_0: *mut st_mysqlnd_authentication_plugin,
@@ -2140,13 +2150,15 @@ static mysqlnd_pam_authentication_plugin: php_zend_helpers::SyncCell<st_mysqlnd_
         },
     }
 });
-pub unsafe fn mysqlnd_register_builtin_authentication_plugins() {
+pub fn mysqlnd_register_builtin_authentication_plugins() {
+    unsafe {
     mysqlnd_plugin_register_ex(
         mysqlnd_native_auth_plugin.as_ptr() as *mut st_mysqlnd_plugin_header,
     );
     mysqlnd_plugin_register_ex(
         mysqlnd_pam_authentication_plugin.as_ptr() as *mut st_mysqlnd_plugin_header,
     );
+    }
 }
 use php_zend_helpers::mysqlnd_set_string;
 

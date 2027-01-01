@@ -212,15 +212,18 @@ static mysqlnd_registered_plugins: php_zend_helpers::SyncCell<HashTable> = php_z
     pDestructor: None,
 });
 static mysqlnd_plugins_counter: php_zend_helpers::SyncCell<::core::ffi::c_uint> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_uint);
-pub unsafe fn mysqlnd_plugin_subsystem_init() {
+pub fn mysqlnd_plugin_subsystem_init() {
+    unsafe {
     _zend_hash_init(
         mysqlnd_registered_plugins.as_ptr(),
         4 as uint32_t,
         None,
         true,
     );
+    }
 }
-pub unsafe fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::core::ffi::c_int {
+pub fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     let mut plugin_header: *mut st_mysqlnd_plugin_header =
         (*el).value.ptr as *mut st_mysqlnd_plugin_header;
     if (*plugin_header).m.plugin_shutdown.is_some() {
@@ -230,8 +233,10 @@ pub unsafe fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::core::ffi::c
             .expect("non-null function pointer")(plugin_header as *mut ::core::ffi::c_void);
     }
     return ZEND_HASH_APPLY_REMOVE;
+    }
 }
-pub unsafe fn mysqlnd_plugin_subsystem_end() {
+pub fn mysqlnd_plugin_subsystem_end() {
+    unsafe {
     zend_hash_apply(
         mysqlnd_registered_plugins.as_ptr(),
         Some(
@@ -239,6 +244,7 @@ pub unsafe fn mysqlnd_plugin_subsystem_end() {
         ),
     );
     zend_hash_destroy(mysqlnd_registered_plugins.as_ptr());
+    }
 }
 
 #[no_mangle]
@@ -270,20 +276,23 @@ pub unsafe extern "C" fn mysqlnd_plugin_register_ex(
     mysqlnd_plugins_counter.set((*mysqlnd_plugins_counter.as_ptr()).wrapping_add(1));
     return fresh0;
 }
-pub unsafe fn mysqlnd_plugin_find(
+pub fn mysqlnd_plugin_find(
     name: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut plugin: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     plugin = zend_hash_str_find_ptr(mysqlnd_registered_plugins.as_ptr(), name, strlen(name));
     if php_zend_type_core::ptr_is_present(plugin.is_null()) {
         return plugin;
     }
     return NULL_0;
+    }
 }
-pub unsafe fn mysqlnd_plugin_apply_with_argument(
+pub fn mysqlnd_plugin_apply_with_argument(
     mut apply_func: apply_func_arg_t,
     mut argument: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: ::core::ffi::c_int = 0;
     let mut __ht: *const HashTable = mysqlnd_registered_plugins.as_ptr();
@@ -317,6 +326,7 @@ pub unsafe fn mysqlnd_plugin_apply_with_argument(
             }
         }
         _p = _p.offset(1);
+    }
     }
 }
 #[no_mangle]

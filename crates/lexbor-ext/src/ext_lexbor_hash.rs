@@ -210,15 +210,18 @@ unsafe fn _lexbor_hash_entry_create(
     }
     return entry;
 }
-pub unsafe fn lexbor_hash_create() -> *mut lexbor_hash_t {
+pub fn lexbor_hash_create() -> *mut lexbor_hash_t {
+    unsafe {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_hash_t>() as size_t)
         as *mut lexbor_hash_t;
+    }
 }
-pub unsafe fn lexbor_hash_init(
+pub fn lexbor_hash_init(
     mut hash: *mut lexbor_hash_t,
     mut table_size: size_t,
     mut struct_size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut chunk_size: size_t = 0;
     if php_zend_type_core::ptr_is_absent(hash.is_null()) {
@@ -245,16 +248,20 @@ pub unsafe fn lexbor_hash_init(
     }
     (*hash).struct_size = struct_size;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lexbor_hash_clean(mut hash: *mut lexbor_hash_t) {
+pub fn lexbor_hash_clean(mut hash: *mut lexbor_hash_t) {
+    unsafe {
     lexbor_dobject_clean((*hash).entries);
     lexbor_mraw_clean((*hash).mraw);
     lexbor_hash_table_clean(hash);
+    }
 }
-pub unsafe fn lexbor_hash_destroy(
+pub fn lexbor_hash_destroy(
     mut hash: *mut lexbor_hash_t,
     mut destroy_obj: bool,
 ) -> *mut lexbor_hash_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(hash.is_null()) {
         return ::core::ptr::null_mut::<lexbor_hash_t>();
     }
@@ -265,6 +272,7 @@ pub unsafe fn lexbor_hash_destroy(
         return lexbor_free(hash as *mut ::core::ffi::c_void) as *mut lexbor_hash_t;
     }
     return hash;
+    }
 }
 #[no_mangle]
 pub unsafe fn lexbor_hash_insert(
@@ -322,13 +330,14 @@ pub unsafe fn lexbor_hash_search(
     );
 }
 
-pub unsafe fn lexbor_hash_search_by_hash_id(
+pub fn lexbor_hash_search_by_hash_id(
     mut hash: *mut lexbor_hash_t,
     mut hash_id: uint32_t,
     mut key: *const lxb_char_t,
     mut length: size_t,
     cmp_func: lexbor_hash_cmp_f,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut str: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut entry: *mut lexbor_hash_entry_t = ::core::ptr::null_mut::<
         lexbor_hash_entry_t,
@@ -347,11 +356,13 @@ pub unsafe fn lexbor_hash_search_by_hash_id(
         entry = (*entry).next;
     }
     return NULL;
+    }
 }
-pub unsafe fn lexbor_hash_make_id(
+pub fn lexbor_hash_make_id(
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> uint32_t {
+    unsafe {
     let mut i: size_t = 0;
     let mut hash_id: uint32_t = 0;
     hash_id = 0 as uint32_t;
@@ -366,11 +377,13 @@ pub unsafe fn lexbor_hash_make_id(
     hash_id ^= hash_id >> 11 as ::core::ffi::c_int;
     hash_id = hash_id.wrapping_add(hash_id << 15 as ::core::ffi::c_int);
     return hash_id;
+    }
 }
-pub unsafe fn lexbor_hash_make_id_lower(
+pub fn lexbor_hash_make_id_lower(
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> uint32_t {
+    unsafe {
     let mut i: size_t = 0;
     let mut hash_id: uint32_t = 0;
     hash_id = 0 as uint32_t;
@@ -389,11 +402,13 @@ pub unsafe fn lexbor_hash_make_id_lower(
     hash_id ^= hash_id >> 11 as ::core::ffi::c_int;
     hash_id = hash_id.wrapping_add(hash_id << 15 as ::core::ffi::c_int);
     return hash_id;
+    }
 }
-pub unsafe fn lexbor_hash_make_id_upper(
+pub fn lexbor_hash_make_id_upper(
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> uint32_t {
+    unsafe {
     let mut i: size_t = 0;
     let mut hash_id: uint32_t = 0;
     hash_id = 0 as uint32_t;
@@ -412,13 +427,15 @@ pub unsafe fn lexbor_hash_make_id_upper(
     hash_id ^= hash_id >> 11 as ::core::ffi::c_int;
     hash_id = hash_id.wrapping_add(hash_id << 15 as ::core::ffi::c_int);
     return hash_id;
+    }
 }
-pub unsafe fn lexbor_hash_copy(
+pub fn lexbor_hash_copy(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut to: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     if length <= LEXBOR_HASH_SHORT_SIZE as size_t {
         to = &raw mut (*entry).u.short_str as *mut lxb_char_t;
@@ -436,13 +453,15 @@ pub unsafe fn lexbor_hash_copy(
     memcpy(to as *mut ::core::ffi::c_void, key as *const ::core::ffi::c_void, length);
     *to.offset(length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lexbor_hash_copy_lower(
+pub fn lexbor_hash_copy_lower(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut to: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     if length <= LEXBOR_HASH_SHORT_SIZE as size_t {
         to = &raw mut (*entry).u.short_str as *mut lxb_char_t;
@@ -465,13 +484,15 @@ pub unsafe fn lexbor_hash_copy_lower(
     }
     *to.offset(length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lexbor_hash_copy_upper(
+pub fn lexbor_hash_copy_upper(
     mut hash: *mut lexbor_hash_t,
     mut entry: *mut lexbor_hash_entry_t,
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut to: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     if length <= LEXBOR_HASH_SHORT_SIZE as size_t {
         to = &raw mut (*entry).u.short_str as *mut lxb_char_t;
@@ -494,4 +515,5 @@ pub unsafe fn lexbor_hash_copy_upper(
     }
     *to.offset(length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
