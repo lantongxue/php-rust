@@ -23,7 +23,7 @@ fn main() {
     // re-MINIT must not skip re-initialisation, and the ext
     // MINITs restore their REGISTER_INI_ENTRIES/GINIT under
     // this flag (round 551 ini-surface restoration).
-    unsafe {
+    {
         php_c2rust::main_sapi::PHP_C2RUST_REAL_STARTUP.set(true);
     }
     php_c2rust_fpm::fpm_main::fpm_main_entry();

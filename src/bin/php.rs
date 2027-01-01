@@ -946,7 +946,7 @@ fn pending_missing_file(c: &ScanC) -> Option<String> {
 fn run_snippet(code: &str, ini: &[(String, String)], argv: &[String], filename: &str) -> ExitCode {
     let ini_refs: Vec<(&str, &str)> =
         ini.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
-    let (_out, rc) = unsafe { harness::run_script_named(code, filename, &ini_refs, argv) };
+    let (_out, rc) = { harness::run_script_named(code, filename, &ini_refs, argv) };
     ExitCode::from(rc as u8)
 }
 
@@ -955,7 +955,7 @@ fn run_snippet(code: &str, ini: &[(String, String)], argv: &[String], filename: 
 fn run_snippet_raw(code: &str, ini: &[(String, String)], argv: &[String], filename: &str) -> ExitCode {
     let ini_refs: Vec<(&str, &str)> =
         ini.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
-    let (_out, rc) = unsafe { harness::run_script_named_raw(code, filename, &ini_refs, argv) };
+    let (_out, rc) = { harness::run_script_named_raw(code, filename, &ini_refs, argv) };
     ExitCode::from(rc as u8)
 }
 
@@ -968,7 +968,7 @@ fn run_snippet_raw(code: &str, ini: &[(String, String)], argv: &[String], filena
 fn run_snippet_file(code: &str, ini: &[(String, String)], argv: &[String], filename: &str) -> ExitCode {
     let ini_refs: Vec<(&str, &str)> =
         ini.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
-    let (_out, rc) = unsafe { harness::run_script_file(code, filename, &ini_refs, argv, false, None) };
+    let (_out, rc) = { harness::run_script_file(code, filename, &ini_refs, argv, false, None) };
     ExitCode::from(rc as u8)
 }
 
@@ -1430,7 +1430,7 @@ fn main() -> ExitCode {
     let rc = main_inner();
     // Round 549: shared-module MSHUTDOWN at process exit
     // (C php_module_shutdown), after output printing.
-    unsafe { harness::shared_module_shutdown() };
+    { harness::shared_module_shutdown() };
     rc
 }
 
@@ -1775,7 +1775,7 @@ fn main_inner() -> ExitCode {
                 argv.extend_from_slice(&c.positionals);
             }
             let (_out, rc) =
-                unsafe { harness::lint_sources(&sources, &ini_refs(&ini), &argv) };
+                { harness::lint_sources(&sources, &ini_refs(&ini), &argv) };
             ExitCode::from(rc as u8)
         }
         Mode::Highlight => {
@@ -1906,7 +1906,7 @@ fn main_inner() -> ExitCode {
             // the display_ini_entries(NULL) branch).
             if kind == ReflKind::ExtInfo && what == "main" {
                 let (_out, rc) =
-                    unsafe { harness::print_ini_entries_main(&ini_refs(&ini), &argv) };
+                    { harness::print_ini_entries_main(&ini_refs(&ini), &argv) };
                 return ExitCode::from(rc as u8);
             }
             run_snippet(&reflection_snippet(kind, &what), &ini, &argv, &filename)
@@ -1930,7 +1930,7 @@ fn main_inner() -> ExitCode {
                     return startup_then_open_failed(&ini, &argv, f, &startup_done);
                 }
             }
-            let (_out, rc) = unsafe { harness::print_ini_diff(&ini_refs(&ini), &argv) };
+            let (_out, rc) = { harness::print_ini_diff(&ini_refs(&ini), &argv) };
             ExitCode::from(rc as u8)
         }
         Mode::Standard => {
@@ -1964,7 +1964,7 @@ fn main_inner() -> ExitCode {
                     argv.extend_from_slice(&c.positionals);
                     argv
                 };
-                let (_out, rc) = unsafe {
+                let (_out, rc) = {
                     harness::run_interactive_shell(&filename, &ini_refs(&ini), &argv)
                 };
                 return ExitCode::from(rc as u8);
@@ -1987,7 +1987,7 @@ fn main_inner() -> ExitCode {
                     let bytes = read_stdin_bytes();
                     let mut argv = vec!["Standard input code".to_string()];
                     argv.extend_from_slice(&c.positionals);
-                    let (_out, rc) = unsafe {
+                    let (_out, rc) = {
                         harness::run_script_stdin(&bytes, &ini_refs(&ini), &argv)
                     };
                     ExitCode::from(rc as u8)

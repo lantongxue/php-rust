@@ -439,7 +439,7 @@ pub fn zend_test_mm_custom_handlers_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    unsafe {
+    {
     if type_0 != MODULE_TEMPORARY {
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,

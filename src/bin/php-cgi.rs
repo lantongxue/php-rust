@@ -177,7 +177,7 @@ fn run_snippet(
     filename: &str,
 ) -> i32 {
     let refs = ini_refs(ini);
-    let (_out, rc) = unsafe { harness::run_script_named(code, filename, &refs, argv) };
+    let (_out, rc) = { harness::run_script_named(code, filename, &refs, argv) };
     rc
 }
 
@@ -255,13 +255,13 @@ impl Scan {
         opts: *const opt_struct,
         show_err: c_int,
     ) -> c_int {
-        unsafe {
+        {
         php_getopt(
             argc,
             argv,
             opts,
-            &raw mut self.optarg,
-            &raw mut self.optind,
+            &raw mut php_zend_helpers::ptr_mut(self).optarg,
+            &raw mut php_zend_helpers::ptr_mut(self).optind,
             show_err,
             1,
         )
@@ -284,7 +284,7 @@ fn main() -> ExitCode {
     let rc = main_inner();
     // Round 549: shared-module MSHUTDOWN at process exit
     // (C php_module_shutdown), after output printing.
-    unsafe { php_c2rust::harness::shared_module_shutdown() };
+    { php_c2rust::harness::shared_module_shutdown() };
     rc
 }
 
@@ -322,7 +322,7 @@ fn main_inner() -> ExitCode {
     // FastCGI stdin detection (cgi_main.c:1777): a listening
     // socket on stdin (mod_fastcgi style) means fastcgi mode
     // before any argument parsing; -b is then ignored.
-    let mut fastcgi = unsafe { php_c2rust::cgi::is_fastcgi() };
+    let mut fastcgi = { php_c2rust::cgi::is_fastcgi() };
     // CGI environment detection (cgi_main.c:1787-1797, only
     // when not fastcgi): any of SERVER_SOFTWARE / SERVER_NAME /
     // GATEWAY_INTERFACE / REQUEST_METHOD present.
@@ -342,20 +342,20 @@ fn main_inner() -> ExitCode {
     if !skip_getopt {
         let mut scan = Scan::new();
         loop {
-            let c = unsafe { scan.next(argc, argv_c, opts_c, 0) };
+            let c = { scan.next(argc, argv_c, opts_c, 0) };
             if c == -1 {
                 break;
             }
             match c as u8 as char {
-                'c' => ini_path = Some(unsafe { scan.optarg_string() }),
+                'c' => ini_path = Some({ scan.optarg_string() }),
                 'n' => no_ini = true,
-                'd' => ini_raw.push(unsafe { scan.optarg_string() }),
+                'd' => ini_raw.push({ scan.optarg_string() }),
                 // cgi_main.c:1845-1849: bindpath only when not
                 // already fastcgi (stdin socket).
                 'b' => {
                     if !fastcgi {
                         bindpath =
-                            Some(unsafe { scan.optarg_string() });
+                            Some({ scan.optarg_string() });
                     }
                 }
                 's' => behavior = BEHAVIOR_HIGHLIGHT,
@@ -393,8 +393,8 @@ fn main_inner() -> ExitCode {
     // force_redirect (cgi_main.c main): in CGI mode without
     // REDIRECT_STATUS (or the cgi.redirect_status_env variable)
     // the security alert prints with no headers, FAILURE.
-    if cgi_env && unsafe { php_c2rust::cgi::force_redirect() } {
-        let env_name = unsafe { php_c2rust::cgi::redirect_status_env() };
+    if cgi_env && { php_c2rust::cgi::force_redirect() } {
+        let env_name = { php_c2rust::cgi::redirect_status_env() };
         let present = if !env_name.is_null()
             && unsafe { *env_name } != 0
         {
@@ -429,7 +429,7 @@ fn main_inner() -> ExitCode {
         }
         let cpath = CString::new(bindpath.as_str())
             .unwrap_or_else(|_| CString::new("").unwrap());
-        fcgi_fd = unsafe {
+        fcgi_fd = {
             php_c2rust::main_fastcgi::fcgi_listen(cpath.as_ptr(), backlog)
         };
         if fcgi_fd < 0 {
@@ -438,10 +438,10 @@ fn main_inner() -> ExitCode {
             );
             return ExitCode::from(255);
         }
-        fastcgi = unsafe { php_c2rust::cgi::is_fastcgi() };
+        fastcgi = { php_c2rust::cgi::is_fastcgi() };
     }
 
-    unsafe {
+    {
         php_c2rust::cgi::install_import_env_override();
     }
 
@@ -474,7 +474,7 @@ fn main_inner() -> ExitCode {
     if !skip_getopt {
         let mut scan = Scan::new();
         loop {
-            let c = unsafe { scan.next(argc, argv_c, opts_c, 1) };
+            let c = { scan.next(argc, argv_c, opts_c, 1) };
             if c == -1 {
                 break;
             }
@@ -509,7 +509,7 @@ fn main_inner() -> ExitCode {
                     return ExitCode::SUCCESS;
                 }
                 'T' => {
-                    let arg = unsafe { scan.optarg_string() };
+                    let arg = { scan.optarg_string() };
                     let (warmup, repeats) = match arg.split_once(',') {
                         Some((w, r)) => (
                             w.trim().parse::<i64>().unwrap_or(0),
@@ -611,7 +611,7 @@ fn run_once(
     if !cgi_env && !skip_getopt {
         let mut scan = Scan::new();
         loop {
-            let c = unsafe { scan.next(argc, argv_c, opts_c, 0) };
+            let c = { scan.next(argc, argv_c, opts_c, 0) };
             if c == -1 {
                 break;
             }
@@ -627,7 +627,7 @@ fn run_once(
                         .compiler_options |= 1;
                 },
                 'f' => {
-                    script_file = Some(unsafe { scan.optarg_string() });
+                    script_file = Some({ scan.optarg_string() });
                     no_headers = true;
                 }
                 'i' => {
@@ -750,7 +750,7 @@ fn run_once(
             }];
             let refs = ini_refs(ini);
             let (_out, rc) =
-                unsafe { harness::lint_sources(&sources, &refs, &req_argv) };
+                { harness::lint_sources(&sources, &refs, &req_argv) };
             return Ok(rc);
         }
         let mut lint_rc = 0;
@@ -771,7 +771,7 @@ fn run_once(
             }];
             let refs = ini_refs(ini);
             let (_out, rc) =
-                unsafe { harness::lint_sources(&sources, &refs, &req_argv) };
+                { harness::lint_sources(&sources, &refs, &req_argv) };
             if rc != 0 {
                 lint_rc = rc;
             }
@@ -894,7 +894,7 @@ fn run_once(
                     let mut bytes = Vec::new();
                     let _ = std::io::stdin().read_to_end(&mut bytes);
                     let refs = ini_refs(ini);
-                    let (_out, rc) = unsafe {
+                    let (_out, rc) = {
                         harness::run_script_stdin(&bytes, &refs, &req_argv)
                     };
                     rc
@@ -919,8 +919,8 @@ fn open_failure(
     } else {
         (404, "No input file specified.\n")
     };
-    unsafe {
-        (*sapi_globals.as_ptr()).sapi_headers.http_response_code = code;
+    {
+        php_zend_helpers::ptr_mut(sapi_globals.as_ptr()).sapi_headers.http_response_code = code;
     }
     let snippet = format!("<?php echo {};", php_single_quote(msg));
     let _ = run_snippet(&snippet, ini, req_argv, "");
@@ -1006,7 +1006,7 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
             return FcgiSetup::Fail;
         }
     }
-    let request = unsafe {
+    let request = {
         fcgi::fcgi_init_request(
             fcgi_fd,
             None,
@@ -1268,7 +1268,7 @@ fn run_fcgi_once(behavior: u8, ini: &[(String, String)]) -> i32 {
             let refs = ini_refs(ini);
             match std::str::from_utf8(&bytes) {
                 Ok(code) => {
-                    let (_out, rc) = unsafe {
+                    let (_out, rc) = {
                         harness::run_script_file(
                             code,
                             &path,
@@ -1289,7 +1289,7 @@ fn run_fcgi_once(behavior: u8, ini: &[(String, String)]) -> i32 {
                             let _ = std::env::set_current_dir(dir);
                         }
                     }
-                    let (_out, rc) = unsafe {
+                    let (_out, rc) = {
                         harness::run_script_file_by_name(
                             &path, &refs, &[], None,
                         )
@@ -1320,8 +1320,8 @@ fn fcgi_open_failure(
         }
         _ => (404, "No input file specified.\n"),
     };
-    unsafe {
-        (*sapi_globals.as_ptr()).sapi_headers.http_response_code = code;
+    {
+        php_zend_helpers::ptr_mut(sapi_globals.as_ptr()).sapi_headers.http_response_code = code;
     }
     let snippet = format!("<?php echo {};", php_single_quote(msg));
     let _ = run_snippet(&snippet, ini, &[], "");

@@ -414,7 +414,7 @@ fn zend_reference_destroy(mut ref_0: *mut zend_reference) {
 fn zend_empty_destroy(mut ref_0: *mut zend_reference) {}
 #[no_mangle]
 pub extern "C" fn zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    unsafe {
+    {
     i_zval_ptr_dtor(zval_ptr as *mut zval);
     }
 }

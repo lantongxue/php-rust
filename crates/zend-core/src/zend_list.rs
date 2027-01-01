@@ -864,7 +864,7 @@ fn zend_clean_module_rsrc_dtors_cb(
     }
 }
 pub fn zend_clean_module_rsrc_dtors(mut module_number: ::core::ffi::c_int) {
-    unsafe {
+    {
     zend_hash_apply_with_argument(
         list_destructors.as_ptr(),
         Some(

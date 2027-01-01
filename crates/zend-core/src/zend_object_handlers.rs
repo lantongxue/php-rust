@@ -4132,7 +4132,7 @@ fn zend_get_user_call_function(
     mut ce: *mut zend_class_entry,
     mut method_name: *mut zend_string,
 ) -> *mut zend_function {
-    unsafe {
+    {
     return zend_get_call_trampoline_func(ce, method_name, false)
         as *mut zend_function;
     }
@@ -4596,7 +4596,7 @@ fn zend_get_user_callstatic_function(
     mut ce: *mut zend_class_entry,
     mut method_name: *mut zend_string,
 ) -> *mut zend_function {
-    unsafe {
+    {
     return zend_get_call_trampoline_func(ce, method_name, true)
         as *mut zend_function;
     }

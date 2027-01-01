@@ -21,7 +21,7 @@ fn main() {
     // Once guards that exist for the harness's per-request
     // re-MINIT must not skip re-initialisation across phpdbg's
     // cleaning-restart MSHUTDOWN+MINIT cycles.
-    unsafe {
+    {
         php_c2rust::main_sapi::PHP_C2RUST_REAL_STARTUP.set(true);
     }
     php_c2rust_phpdbg::phpdbg::phpdbg_main_entry();

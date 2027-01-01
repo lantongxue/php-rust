@@ -375,7 +375,7 @@ fn incomplete_class_unset_property(
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     throw_incomplete_class_error(
         object,
         b"modify a property\0" as *const u8 as *const ::core::ffi::c_char,

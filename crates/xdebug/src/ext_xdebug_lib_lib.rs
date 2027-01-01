@@ -1305,7 +1305,7 @@ pub fn xdebug_lib_start_with_trigger(
 pub fn xdebug_lib_start_if_mode_is_trigger(
     mut for_mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return is_mode_trigger_and_enabled(
         for_mode,
         1 as ::core::ffi::c_int,

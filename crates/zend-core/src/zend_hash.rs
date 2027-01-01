@@ -6294,7 +6294,7 @@ pub extern "C" fn zend_hash_add(
     mut key: *mut zend_string,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_add_or_update_i(ht, key, pData, HASH_ADD as uint32_t) as *mut zval;
     }
 }
@@ -6304,7 +6304,7 @@ pub extern "C" fn zend_hash_update(
     mut key: *mut zend_string,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_add_or_update_i(ht, key, pData, HASH_UPDATE as uint32_t) as *mut zval;
     }
 }
@@ -6313,7 +6313,7 @@ pub fn zend_hash_fupdate(
     mut key: *mut zend_string,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_add_or_update_i(ht, key, pData, (HASH_UPDATE | HASH_FALLIBLE) as uint32_t)
         as *mut zval;
     }
@@ -6323,7 +6323,7 @@ pub fn zend_hash_update_ind(
     mut key: *mut zend_string,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_add_or_update_i(
         ht,
         key,
@@ -6338,7 +6338,7 @@ pub extern "C" fn zend_hash_add_new(
     mut key: *mut zend_string,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_add_or_update_i(ht, key, pData, HASH_ADD_NEW as uint32_t) as *mut zval;
     }
 }
@@ -6347,7 +6347,7 @@ pub fn zend_hash_fadd_new(
     mut key: *mut zend_string,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_add_or_update_i(ht, key, pData, (HASH_ADD_NEW | HASH_FALLIBLE) as uint32_t)
         as *mut zval;
     }
@@ -6357,7 +6357,7 @@ pub extern "C" fn zend_hash_lookup(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_add_or_update_i(
         ht,
         key,
@@ -6701,7 +6701,7 @@ pub extern "C" fn zend_hash_index_add(
     mut h: zend_ulong,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_index_add_or_update_i(ht, h, pData, HASH_ADD as uint32_t) as *mut zval;
     }
 }
@@ -6711,7 +6711,7 @@ pub extern "C" fn zend_hash_index_add_new(
     mut h: zend_ulong,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_index_add_or_update_i(ht, h, pData, (HASH_ADD | HASH_ADD_NEW) as uint32_t)
         as *mut zval;
     }
@@ -6722,7 +6722,7 @@ pub extern "C" fn zend_hash_index_update(
     mut h: zend_ulong,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_index_add_or_update_i(ht, h, pData, HASH_UPDATE as uint32_t) as *mut zval;
     }
 }
@@ -6732,7 +6732,7 @@ pub extern "C" fn zend_hash_index_fupdate(
     mut h: zend_ulong,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_index_add_or_update_i(ht, h, pData, (HASH_UPDATE | HASH_FALLIBLE) as uint32_t)
         as *mut zval;
     }
@@ -6788,7 +6788,7 @@ pub extern "C" fn zend_hash_index_lookup(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
 ) -> *mut zval {
-    unsafe {
+    {
     return _zend_hash_index_add_or_update_i(
         ht,
         h,

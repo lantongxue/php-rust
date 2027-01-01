@@ -1620,7 +1620,7 @@ fn php_array_reverse_key_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_key_compare_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -1687,7 +1687,7 @@ fn php_array_reverse_key_compare_numeric_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_key_compare_numeric_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -1714,7 +1714,7 @@ fn php_array_reverse_key_compare_string_case_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_key_compare_string_case_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -1734,7 +1734,7 @@ fn php_array_reverse_key_compare_string_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_key_compare_string_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -1784,7 +1784,7 @@ fn php_array_reverse_key_compare_string_locale_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_key_compare_string_locale_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -1840,7 +1840,7 @@ fn php_array_reverse_data_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_data_compare_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -1849,7 +1849,7 @@ fn php_array_reverse_data_compare_numeric_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_data_compare_numeric_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -1905,7 +1905,7 @@ fn php_array_reverse_data_compare_string_case_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_data_compare_string_case_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -1932,7 +1932,7 @@ fn php_array_reverse_data_compare_string_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_data_compare_string_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -1963,7 +1963,7 @@ fn php_array_reverse_data_compare_string_locale_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_data_compare_string_locale_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -2020,7 +2020,7 @@ fn php_array_reverse_natural_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_natural_compare_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -2058,7 +2058,7 @@ fn php_array_reverse_natural_case_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return php_array_natural_case_compare_unstable(a, b) * -(1 as ::core::ffi::c_int);
     }
 }
@@ -19009,7 +19009,7 @@ fn zval_compare(
     mut first: *mut zval,
     mut second: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     return string_compare_function(first as *mut zval, second as *mut zval);
     }
 }
@@ -22317,7 +22317,7 @@ pub fn zif_array_sum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_array_binop(
         execute_data,
         return_value,
@@ -22331,7 +22331,7 @@ pub fn zif_array_product(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
+    {
     php_array_binop(
         execute_data,
         return_value,

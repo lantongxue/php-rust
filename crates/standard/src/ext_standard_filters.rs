@@ -478,7 +478,7 @@ fn strfilter_rot13_create(
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
-    unsafe {
+    {
     return _php_stream_filter_alloc(
         &raw const strfilter_rot13_ops as *const _,
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -575,7 +575,7 @@ fn strfilter_toupper_create(
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
-    unsafe {
+    {
     return _php_stream_filter_alloc(
         &raw const strfilter_toupper_ops as *const _,
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -588,7 +588,7 @@ fn strfilter_tolower_create(
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
-    unsafe {
+    {
     return _php_stream_filter_alloc(
         &raw const strfilter_tolower_ops as *const _,
         ::core::ptr::null_mut::<::core::ffi::c_void>(),

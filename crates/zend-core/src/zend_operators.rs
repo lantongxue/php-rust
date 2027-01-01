@@ -6382,7 +6382,7 @@ pub extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
 }
 #[no_mangle]
 pub extern "C" fn zend_is_true(mut op: *const zval) -> bool {
-    unsafe {
+    {
     return i_zend_is_true(op as *const zval);
     }
 }

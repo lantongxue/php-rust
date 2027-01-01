@@ -2322,7 +2322,7 @@ pub extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_function
     }
 }
 pub fn zend_register_standard_ini_entries() {
-    unsafe {
+    {
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
         0 as ::core::ffi::c_int,

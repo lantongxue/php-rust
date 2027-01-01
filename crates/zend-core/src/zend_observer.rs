@@ -378,7 +378,7 @@ pub static zend_observer_errors_observed: php_zend_helpers::SyncStatic<bool> = p
 pub static zend_observer_function_declared_observed: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 pub static zend_observer_class_linked_observed: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 pub fn zend_observer_fcall_register(mut init: zend_observer_fcall_init) {
-    unsafe {
+    {
     zend_llist_add_element(
         zend_observers_fcall_list.as_ptr(),
         &raw mut init as *const ::core::ffi::c_void,
@@ -1065,7 +1065,7 @@ pub fn _zend_observer_error_notify(
 pub fn zend_observer_fiber_init_register(
     mut handler: zend_observer_fiber_init_handler,
 ) {
-    unsafe {
+    {
     zend_llist_add_element(
         zend_observer_fiber_init.as_ptr(),
         &raw mut handler as *const ::core::ffi::c_void,
@@ -1075,7 +1075,7 @@ pub fn zend_observer_fiber_init_register(
 pub fn zend_observer_fiber_switch_register(
     mut handler: zend_observer_fiber_switch_handler,
 ) {
-    unsafe {
+    {
     zend_llist_add_element(
         zend_observer_fiber_switch.as_ptr(),
         &raw mut handler as *const ::core::ffi::c_void,
@@ -1085,7 +1085,7 @@ pub fn zend_observer_fiber_switch_register(
 pub fn zend_observer_fiber_destroy_register(
     mut handler: zend_observer_fiber_destroy_handler,
 ) {
-    unsafe {
+    {
     zend_llist_add_element(
         zend_observer_fiber_destroy.as_ptr(),
         &raw mut handler as *const ::core::ffi::c_void,

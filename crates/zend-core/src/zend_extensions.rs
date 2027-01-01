@@ -738,7 +738,7 @@ pub fn zend_get_internal_function_extension_handles(
     }
 }
 pub fn zend_internal_run_time_cache_reserved_size() -> size_t {
-    unsafe {
+    {
     return (zend_internal_function_extension_handles.get() as size_t)
         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t);
     }

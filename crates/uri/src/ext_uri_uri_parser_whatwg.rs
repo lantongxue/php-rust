@@ -1660,7 +1660,7 @@ fn php_uri_parser_whatwg_parse(
     mut errors: *mut zval,
     mut silent: bool,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
+    {
     return php_uri_parser_whatwg_parse_ex(
         uri_str,
         uri_str_len,

@@ -3491,7 +3491,7 @@ fn zend_concat_names(
     mut name2: *mut ::core::ffi::c_char,
     mut name2_len: size_t,
 ) -> *mut zend_string {
-    unsafe {
+    {
     return zend_string_concat3(
         name1,
         name1_len,

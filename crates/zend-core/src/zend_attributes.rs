@@ -2437,7 +2437,7 @@ pub fn zend_mark_internal_attribute(
 pub fn zend_internal_attribute_get(
     mut lcname: *mut zend_string,
 ) -> *mut zend_internal_attribute {
-    unsafe {
+    {
     return zend_hash_find_ptr(internal_attributes.as_ptr(), lcname as *mut zend_string)
         as *mut zend_internal_attribute;
     }

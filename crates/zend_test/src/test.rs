@@ -1243,7 +1243,7 @@ fn pass1(
     mut script: *mut zend_script,
     mut context: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     php_printf(b"pass1\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }
@@ -1251,7 +1251,7 @@ fn pass2(
     mut script: *mut zend_script,
     mut context: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
+    {
     php_printf(b"pass2\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }
