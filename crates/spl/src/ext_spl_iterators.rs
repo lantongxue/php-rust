@@ -2492,7 +2492,7 @@ unsafe fn spl_RecursiveIteratorIterator_new_ex(
         class_type,
     ) as *mut spl_recursive_it_object;
     if php_zend_type_core::value_is_nonzero(init_prefix) {
-        (*intern).prefix[0 as ::core::ffi::c_int as usize] = zend_empty_string as *mut zend_string;
+        (*intern).prefix[0 as ::core::ffi::c_int as usize] = zend_empty_string.get() as *mut zend_string;
         (*intern).prefix[1 as ::core::ffi::c_int as usize] = zend_string_init(
             b"| \0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"| \0" as *const u8 as *const ::core::ffi::c_char),
@@ -2513,8 +2513,8 @@ unsafe fn spl_RecursiveIteratorIterator_new_ex(
             strlen(b"\\-\0" as *const u8 as *const ::core::ffi::c_char),
             false,
         ) as *mut zend_string;
-        (*intern).prefix[5 as ::core::ffi::c_int as usize] = zend_empty_string as *mut zend_string;
-        (*intern).postfix[0 as ::core::ffi::c_int as usize] = zend_empty_string as *mut zend_string;
+        (*intern).prefix[5 as ::core::ffi::c_int as usize] = zend_empty_string.get() as *mut zend_string;
+        (*intern).postfix[0 as ::core::ffi::c_int as usize] = zend_empty_string.get() as *mut zend_string;
     }
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
@@ -2626,7 +2626,7 @@ unsafe fn spl_recursive_tree_iterator_get_entry(
         data = &raw mut (*(*data).value.ref_0).val as *mut zval;
     }
     if zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY {
-        return *zend_known_strings.offset(ZEND_STR_ARRAY_CAPITALIZED as ::core::ffi::c_int as isize)
+        return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARRAY_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string;
     }
     return zval_get_string(data as *mut zval);
@@ -5249,7 +5249,7 @@ pub unsafe fn zim_CachingIterator___toString(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;

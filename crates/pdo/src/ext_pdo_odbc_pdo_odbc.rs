@@ -539,7 +539,7 @@ pub unsafe fn zm_startup_pdo_odbc(
         php_pdo_get_dbh_ce(),
         b"ODBC_ATTR_USE_CURSOR_LIBRARY\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_ODBC_ATTR_USE_CURSOR_LIBRARY as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Odbc::ATTR_USE_CURSOR_LIBRARY instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -548,7 +548,7 @@ pub unsafe fn zm_startup_pdo_odbc(
         php_pdo_get_dbh_ce(),
         b"ODBC_ATTR_ASSUME_UTF8\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_ODBC_ATTR_ASSUME_UTF8 as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Odbc::ATTR_ASSUME_UTF8 instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -557,7 +557,7 @@ pub unsafe fn zm_startup_pdo_odbc(
         php_pdo_get_dbh_ce(),
         b"ODBC_SQL_USE_IF_NEEDED\0" as *const u8 as *const ::core::ffi::c_char,
         0 as ::core::ffi::c_ulong as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Odbc::SQL_USE_IF_NEEDED instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -566,7 +566,7 @@ pub unsafe fn zm_startup_pdo_odbc(
         php_pdo_get_dbh_ce(),
         b"ODBC_SQL_USE_DRIVER\0" as *const u8 as *const ::core::ffi::c_char,
         2 as ::core::ffi::c_ulong as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Odbc::SQL_USE_DRIVER instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -575,7 +575,7 @@ pub unsafe fn zm_startup_pdo_odbc(
         php_pdo_get_dbh_ce(),
         b"ODBC_SQL_USE_ODBC\0" as *const u8 as *const ::core::ffi::c_char,
         1 as ::core::ffi::c_ulong as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Odbc::SQL_USE_ODBC instead\0" as *const u8
             as *const ::core::ffi::c_char,

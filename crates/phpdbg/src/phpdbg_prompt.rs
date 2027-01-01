@@ -2560,7 +2560,7 @@ unsafe fn phpdbg_handle_exception() {
         zend_read_property_ex(
             zend_get_exception_base(ex),
             ex,
-            *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             true_0 != 0,
             &raw mut rv,
@@ -2570,7 +2570,7 @@ unsafe fn phpdbg_handle_exception() {
         zend_read_property_ex(
             zend_get_exception_base(ex),
             ex,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             true_0 != 0,
             &raw mut rv,
@@ -2578,7 +2578,7 @@ unsafe fn phpdbg_handle_exception() {
     );
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
-        msg = zend_empty_string as *mut zend_string;
+        msg = zend_empty_string.get() as *mut zend_string;
     } else {
         if (zval_get_type(&raw mut tmp) as ::core::ffi::c_int
             == 10 as ::core::ffi::c_int)
@@ -2598,7 +2598,7 @@ unsafe fn phpdbg_handle_exception() {
             zend_read_property_ex(
                 zend_get_exception_base(ex),
                 ex,
-                *zend_known_strings
+                *zend_known_strings.get()
                     .offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
                     as *mut zend_string,
                 true_0 != 0,
@@ -4387,7 +4387,7 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                             zend_read_property_ex(
                                 zend_get_exception_base(exception),
                                 exception,
-                                *zend_known_strings
+                                *zend_known_strings.get()
                                     .offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                                     as *mut zend_string,
                                 true_0 != 0,
@@ -4398,7 +4398,7 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                             zend_read_property_ex(
                                 zend_get_exception_base(exception),
                                 exception,
-                                *zend_known_strings
+                                *zend_known_strings.get()
                                     .offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                                     as *mut zend_string,
                                 true_0 != 0,
@@ -4409,7 +4409,7 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                             zend_read_property_ex(
                                 zend_get_exception_base(exception),
                                 exception,
-                                *zend_known_strings
+                                *zend_known_strings.get()
                                     .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                                     as *mut zend_string,
                                 true_0 != 0,

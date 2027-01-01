@@ -2990,7 +2990,7 @@ pub unsafe fn _php_math_longtobase(
     base: ::core::ffi::c_int,
 ) -> *mut zend_string {
     if !crate::math_core::base_valid(base as i64) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     let mut buf = [0u8; 64];
     let len = crate::math_core::long_to_base(arg as zend_ulong, base as u64, &mut buf);
@@ -3019,7 +3019,7 @@ pub unsafe fn _php_math_zvaltobase(
         && zval_get_type(arg) as ::core::ffi::c_int != IS_DOUBLE
         || !crate::math_core::base_valid(base as i64)
     {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     if zval_get_type(arg) as ::core::ffi::c_int == IS_DOUBLE {
         let fvalue: ::core::ffi::c_double = floor((*arg).value.dval);

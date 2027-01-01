@@ -1175,7 +1175,7 @@ unsafe fn browscap_entry_to_array(
         }
         zend_hash_add_new(
             ht,
-            *zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
     }
@@ -1231,7 +1231,7 @@ unsafe fn php_browscap_parser_cb(
                                 .wrapping_sub(1 as size_t),
                         ) == 0
                 {
-                    new_value = zend_one_char_string['1' as i32 as usize] as *mut zend_string;
+                    new_value = (*zend_one_char_string.as_ptr())['1' as i32 as usize] as *mut zend_string;
                 } else if (*(*arg2).value.str_0).len
                     == (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
                         .wrapping_sub(1 as usize)
@@ -1273,7 +1273,7 @@ unsafe fn php_browscap_parser_cb(
                                 .wrapping_sub(1 as size_t),
                         ) == 0
                 {
-                    new_value = zend_empty_string as *mut zend_string;
+                    new_value = zend_empty_string.get() as *mut zend_string;
                 } else {
                     new_value = browscap_intern_str(
                         ctx,
@@ -1282,15 +1282,15 @@ unsafe fn php_browscap_parser_cb(
                     );
                 }
                 if (*(*arg1).value.str_0).len
-                    == (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
+                    == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                         .len
                     && zend_binary_strcasecmp(
                         &raw mut (*(*arg1).value.str_0).val as *mut ::core::ffi::c_char,
                         (*(*arg1).value.str_0).len,
-                        &raw mut (**zend_known_strings
+                        &raw mut (**zend_known_strings.get()
                             .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                         .val as *mut ::core::ffi::c_char,
-                        (**zend_known_strings
+                        (**zend_known_strings.get()
                             .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                         .len,
                     ) == 0
@@ -2501,7 +2501,7 @@ pub unsafe fn zif_get_browser(
                 .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int
             == IS_ARRAY
             || zend_is_auto_global(
-                *zend_known_strings
+                *zend_known_strings.get()
                     .offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
                     as *mut zend_string,
             ) as ::core::ffi::c_int

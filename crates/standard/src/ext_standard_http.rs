@@ -651,7 +651,7 @@ pub unsafe fn php_url_encode_hash_ex(
     if php_zend_type_core::ptr_is_absent(arg_sep.is_null()) {
         arg_sep = core_globals.arg_separator.output;
         if php_zend_type_core::value_is_zero((*arg_sep).len) {
-            arg_sep = zend_one_char_string['&' as i32 as usize];
+            arg_sep = (*zend_one_char_string.as_ptr())['&' as i32 as usize];
         }
     }
     let mut __ht: *const HashTable = ht;

@@ -1145,7 +1145,7 @@ pub unsafe extern "C" fn pdo_parse_params(
         (*plc).len = s.cur.offset_from(s.tok) as ::core::ffi::c_long as size_t;
         if t == PDO_PARSER_ESCAPED_QUESTION as ptrdiff_t {
             (*plc).bindno = PDO_PARSER_BINDNO_ESCAPED_CHAR;
-            (*plc).quoted = zend_one_char_string['?' as i32 as usize] as *mut zend_string;
+            (*plc).quoted = (*zend_one_char_string.as_ptr())['?' as i32 as usize] as *mut zend_string;
             escapes += 1;
         } else {
             let fresh0 = bindno;
@@ -1325,7 +1325,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                                             false,
                                                         );
                                                         if php_zend_type_core::ptr_is_absent(buf.is_null()) {
-                                                            buf = zend_empty_string
+                                                            buf = zend_empty_string.get()
                                                                 as *mut zend_string;
                                                         }
                                                         (*plc).quoted = (*(*(*stmt).dbh).methods)
@@ -1386,11 +1386,9 @@ pub unsafe extern "C" fn pdo_parse_params(
                                                                     as ::core::ffi::c_int
                                                                     != 0
                                                                 {
-                                                                    zend_one_char_string
-                                                                        ['1' as i32 as usize]
+                                                                    (*zend_one_char_string.as_ptr())['1' as i32 as usize]
                                                                 } else {
-                                                                    zend_one_char_string
-                                                                        ['0' as i32 as usize]
+                                                                    (*zend_one_char_string.as_ptr())['0' as i32 as usize]
                                                                 })
                                                                     as *mut zend_string;
                                                         }
@@ -1400,7 +1398,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                                             );
                                                         }
                                                         0 => {
-                                                            (*plc).quoted = *zend_known_strings
+                                                            (*plc).quoted = *zend_known_strings.get()
                                                                 .offset(
                                                                     ZEND_STR_NULL
                                                                         as ::core::ffi::c_int
@@ -1868,7 +1866,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                         (*plc).bindno as zend_ulong,
                                         name_0 as *mut ::core::ffi::c_void,
                                     );
-                                    (*plc).quoted = zend_one_char_string['?' as i32 as usize]
+                                    (*plc).quoted = (*zend_one_char_string.as_ptr())['?' as i32 as usize]
                                         as *mut zend_string;
                                     newbuffer_len = newbuffer_len
                                         .wrapping_sub((*plc).len.wrapping_sub(1 as size_t));

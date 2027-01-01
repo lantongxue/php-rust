@@ -663,7 +663,7 @@ pub unsafe fn ps_read_files(
     }
     (*data).st_size = sbuf.st_size as size_t;
     if php_zend_type_core::value_is_zero(sbuf.st_size) {
-        *val = zend_empty_string as *mut zend_string;
+        *val = zend_empty_string.get() as *mut zend_string;
         return SUCCESS;
     }
     *val = zend_string_alloc(sbuf.st_size as size_t, false)
@@ -692,7 +692,7 @@ pub unsafe fn ps_read_files(
             );
         }
         zend_string_release_ex(*val, false);
-        *val = zend_empty_string as *mut zend_string;
+        *val = zend_empty_string.get() as *mut zend_string;
         return FAILURE;
     }
     *(&raw mut (**val).val as *mut ::core::ffi::c_char).offset((**val).len as isize) = '\0'

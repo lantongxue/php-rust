@@ -1037,7 +1037,7 @@ unsafe fn sodium_remove_param_values_from_backtrace(
     let mut trace: *mut zval = zend_read_property_ex(
         zend_get_exception_base(obj),
         obj,
-        *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         false_0 != 0,
         &raw mut rv,
@@ -1063,7 +1063,7 @@ unsafe fn sodium_remove_param_values_from_backtrace(
                 if zval_get_type(frame) as ::core::ffi::c_int == IS_ARRAY {
                     let mut args: *mut zval = zend_hash_find(
                         (*frame).value.arr,
-                        *zend_known_strings
+                        *zend_known_strings.get()
                             .offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
                     ) as *mut zval;
                     if php_zend_type_core::ptr_is_present(args.is_null()) {
@@ -21328,7 +21328,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21342,7 +21342,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21356,7 +21356,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21370,7 +21370,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21384,7 +21384,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21398,7 +21398,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21412,7 +21412,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21426,7 +21426,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21440,7 +21440,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21454,7 +21454,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21468,7 +21468,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21482,7 +21482,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21495,7 +21495,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21508,7 +21508,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21521,7 +21521,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21534,7 +21534,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21548,7 +21548,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21562,7 +21562,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21575,7 +21575,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21588,7 +21588,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21602,7 +21602,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21615,7 +21615,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21628,7 +21628,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21641,7 +21641,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21654,7 +21654,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21667,7 +21667,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21681,7 +21681,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21695,7 +21695,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21709,7 +21709,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21722,7 +21722,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21736,7 +21736,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21750,7 +21750,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21763,7 +21763,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21776,7 +21776,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21790,7 +21790,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21804,7 +21804,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21818,7 +21818,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21832,7 +21832,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21845,7 +21845,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21858,7 +21858,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21871,7 +21871,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21885,7 +21885,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21899,7 +21899,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21913,7 +21913,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21926,7 +21926,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21939,7 +21939,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21952,7 +21952,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21966,7 +21966,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21980,7 +21980,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -21993,7 +21993,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22006,7 +22006,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22020,7 +22020,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22034,7 +22034,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22047,7 +22047,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22060,7 +22060,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22073,7 +22073,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22087,7 +22087,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22101,7 +22101,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22115,7 +22115,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22129,7 +22129,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22143,7 +22143,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         3 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22156,7 +22156,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22169,7 +22169,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22182,7 +22182,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22195,7 +22195,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         1 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22208,7 +22208,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22221,7 +22221,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22234,7 +22234,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22247,7 +22247,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22260,7 +22260,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22273,7 +22273,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22286,7 +22286,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -22300,7 +22300,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,

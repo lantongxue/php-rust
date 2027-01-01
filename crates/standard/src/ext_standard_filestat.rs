@@ -2303,7 +2303,7 @@ pub unsafe fn php_stat(
             match crate::filestat_core::file_type_name((*stat_sb).st_mode as u32) {
                 Some("file") => {
                     let mut __z_12: *mut zval = return_value;
-                    let mut __s_4: *mut zend_string = *zend_known_strings
+                    let mut __s_4: *mut zend_string = *zend_known_strings.get()
                         .offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     (*__z_12).value.str_0 = __s_4 as *mut zend_string;

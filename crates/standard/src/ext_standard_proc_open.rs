@@ -1831,7 +1831,7 @@ unsafe fn set_proc_descriptor_from_array(
         );
     } else if zend_string_equals(
         ztype,
-        *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
     ) {
         zfile = get_string_parameter(
             ht,
@@ -1879,7 +1879,7 @@ unsafe fn set_proc_descriptor_from_array(
         }
     } else if zend_string_equals(
         ztype,
-        *zend_known_strings.offset(ZEND_STR_NULL_LOWERCASE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NULL_LOWERCASE as ::core::ffi::c_int as isize),
     ) {
         retval = set_proc_descriptor_to_blackhole(
             descriptors.offset(ndesc as isize) as *mut descriptorspec_item

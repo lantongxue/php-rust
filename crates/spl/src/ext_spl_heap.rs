@@ -1306,7 +1306,7 @@ unsafe fn spl_heap_object_new_ex(
         }
         (*intern).fptr_count = zend_hash_find_ptr(
             &raw mut (*class_type).function_table,
-            *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
         ) as *mut zend_function;
         if (*(*intern).fptr_count).common.scope == parent {
             (*intern).fptr_count = ::core::ptr::null_mut::<zend_function>();

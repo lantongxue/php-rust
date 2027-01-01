@@ -3977,7 +3977,7 @@ unsafe fn get_http_body(
         header_length = atoi(header);
         _efree(header as *mut ::core::ffi::c_void);
         if php_zend_type_core::value_is_zero(header_length) && php_zend_type_core::value_is_zero(header_chunked) {
-            return zend_empty_string as *mut zend_string;
+            return zend_empty_string.get() as *mut zend_string;
         }
     }
     if php_zend_type_core::value_is_nonzero(header_chunked) {
@@ -4103,7 +4103,7 @@ unsafe fn get_http_body(
             }
         }
         if php_zend_type_core::ptr_is_absent(http_buf.is_null()) {
-            return zend_empty_string as *mut zend_string;
+            return zend_empty_string.get() as *mut zend_string;
         }
     } else if php_zend_type_core::value_is_nonzero(header_length) {
         if header_length < 0 as ::core::ffi::c_int

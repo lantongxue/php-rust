@@ -1851,7 +1851,7 @@ unsafe fn register_class_SplFixedArray(
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -1859,7 +1859,7 @@ unsafe fn register_class_SplFixedArray(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -1873,7 +1873,7 @@ unsafe fn register_class_SplFixedArray(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func___wakeup_0_arg1_str: *mut zend_string = zend_string_init(
         b"this method is obsolete, as serialization hooks are provided by __unserialize() and __serialize()\0"
@@ -1900,7 +1900,7 @@ unsafe fn register_class_SplFixedArray(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -2265,7 +2265,7 @@ unsafe fn spl_fixedarray_object_new_ex(
     if (class_type != spl_ce_SplFixedArray.get()) {
         let mut fptr_count: *mut zend_function = zend_hash_find_ptr(
             &raw mut (*class_type).function_table,
-            *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
         ) as *mut zend_function;
         if (*fptr_count).common.scope == spl_ce_SplFixedArray.get() {
             fptr_count = ::core::ptr::null_mut::<zend_function>();

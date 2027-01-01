@@ -804,11 +804,11 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
     let mut argstmp: *mut zval = ::core::ptr::null_mut::<zval>();
     funcname = zend_hash_find(
         (*tmp).value.arr,
-        *zend_known_strings.offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
     ) as *mut zval;
     class = zend_hash_find(
         (*tmp).value.arr,
-        *zend_known_strings.offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(class.is_null()) {
         let mut __z: *mut zval = &raw mut class_zv;
@@ -819,13 +819,13 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
     } else {
         class = zend_hash_find(
             (*tmp).value.arr,
-            *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
         ) as *mut zval;
     }
     if php_zend_type_core::ptr_is_present(class.is_null()) {
         let mut type_0: *mut zval = zend_hash_find(
             (*tmp).value.arr,
-            *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
         ) as *mut zval;
         phpdbg_out_internal(
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -843,7 +843,7 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
     }
     args = zend_hash_find(
         (*tmp).value.arr,
-        *zend_known_strings.offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut func: *const zend_function = ::core::ptr::null::<zend_function>();
@@ -1084,18 +1084,18 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
             }
             file = zend_hash_find_ptr(
                 (*tmp).value.arr,
-                *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
             ) as *mut zend_string;
             let mut line_zv: *mut zval = zend_hash_find(
                 (*tmp).value.arr,
-                *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(line_zv.is_null()) {
                 line = (*line_zv).value.lval;
             }
             function_name = zend_hash_find(
                 (*tmp).value.arr,
-                *zend_known_strings
+                *zend_known_strings.get()
                     .offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
             ) as *mut zval;
         }

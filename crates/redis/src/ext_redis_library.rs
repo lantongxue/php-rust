@@ -5684,7 +5684,7 @@ unsafe fn redis_hello_response(
                 (*redis_sock).hello.server = if php_zend_type_core::ptr_is_present(zv.is_null()) {
                     zval_get_string(zv as *mut zval)
                 } else {
-                    zend_empty_string as *mut zend_string
+                    zend_empty_string.get() as *mut zend_string
                 };
             }
             if php_zend_type_core::ptr_is_present((*redis_sock).hello.version.is_null()) {
@@ -5699,7 +5699,7 @@ unsafe fn redis_hello_response(
             (*redis_sock).hello.version = if php_zend_type_core::ptr_is_present(zv.is_null()) {
                 zval_get_string(zv as *mut zval)
             } else {
-                zend_empty_string as *mut zend_string
+                zend_empty_string.get() as *mut zend_string
             };
             zval_ptr_dtor_nogc(&raw mut z_ret);
             if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
@@ -11235,7 +11235,7 @@ pub unsafe fn redis_unpack(
     }
     if srclen == 0 as ::core::ffi::c_int {
         let mut __z_1: *mut zval = zdst;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s as *mut zend_string;
         (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
         {

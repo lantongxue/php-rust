@@ -2637,7 +2637,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
                     as isize,
             ) as *mut zval,
     );
-    let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     (*php_soap_deref(
@@ -2701,7 +2701,7 @@ unsafe fn soap_fault_dtor_properties(mut obj: *mut zval) {
                     as isize,
             ) as *mut zval,
     );
-    let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
@@ -2725,7 +2725,7 @@ pub unsafe fn zim_SoapFault___construct(
     let mut fault_actor_len: size_t = 0 as size_t;
     let mut fault_code_len: size_t = 0 as size_t;
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut lang: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut lang: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut details: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut headerfault: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut this_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3119,7 +3119,7 @@ pub unsafe fn zim_SoapFault___toString(
     file = zend_read_property_ex(
         soap_fault_class_entry.get(),
         (*this_ptr).value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         true_0 != 0,
         &raw mut rv3,
@@ -3127,7 +3127,7 @@ pub unsafe fn zim_SoapFault___toString(
     line = zend_read_property_ex(
         soap_fault_class_entry.get(),
         (*this_ptr).value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         true_0 != 0,
         &raw mut rv4,
@@ -4134,7 +4134,7 @@ pub unsafe fn zim_SoapServer___construct(
         }
         tmp = zend_hash_find(
             ht,
-            *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize),
         ) as *mut zval;
         if php_zend_type_core::ptr_is_present(tmp.is_null())
             && (zval_get_type(tmp) as ::core::ffi::c_int == IS_TRUE
@@ -4686,7 +4686,7 @@ unsafe fn _soap_server_exception(
             &raw mut exception_object,
             ::core::ptr::null_mut::<soapHeader>(),
         );
-    } else if instanceof_function((*exception_object.value.obj).ce, zend_ce_error) {
+    } else if instanceof_function((*exception_object.value.obj).ce, zend_ce_error.get()) {
         if php_zend_type_core::value_is_nonzero((*service).send_errors) {
             let mut rv: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
@@ -4695,9 +4695,9 @@ unsafe fn _soap_server_exception(
             };
             let mut msg: *mut zend_string = zval_get_string(
                 zend_read_property_ex(
-                    zend_ce_error,
+                    zend_ce_error.get(),
                     exception_object.value.obj as *mut zend_object,
-                    *zend_known_strings
+                    *zend_known_strings.get()
                         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                         as *mut zend_string,
                     false_0 != 0,
@@ -4937,7 +4937,7 @@ pub unsafe fn zim_SoapServer_handle(
             let mut zf: *mut php_stream_filter = ::core::ptr::null_mut::<
                 php_stream_filter,
             >();
-            let mut server: *mut zend_string = *zend_known_strings
+            let mut server: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             zend_is_auto_global(server);
@@ -5978,7 +5978,7 @@ pub unsafe fn zim_SoapServer_fault(
     let mut actor_len: size_t = 0 as size_t;
     let mut details: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut lang: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut lang: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut service: soapServicePtr = ::core::ptr::null_mut::<_soapService>();
     let mut old_encoding: xmlCharEncodingHandlerPtr = ::core::ptr::null_mut::<
         xmlCharEncodingHandler,
@@ -6209,7 +6209,7 @@ unsafe fn soap_server_fault_ex(
     if (zval_get_type((&raw mut core_globals.http_globals as *mut zval)
             .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
         || zend_is_auto_global(
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
                 as *mut zend_string,
         ) as ::core::ffi::c_int != 0)
@@ -6983,7 +6983,7 @@ pub unsafe fn zim_SoapClient___construct(
             }
             tmp = zend_hash_find(
                 ht,
-                *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize),
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(tmp.is_null())
                 && (zval_get_type(tmp) as ::core::ffi::c_int == IS_TRUE
@@ -7394,7 +7394,7 @@ unsafe fn do_request(
         if php_zend_type_core::ptr_is_absent(action.is_null()) {
             let mut __z_1: *mut zval = (&raw mut params as *mut zval)
                 .offset(2 as ::core::ffi::c_int as isize) as *mut zval;
-            let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
@@ -7456,7 +7456,7 @@ unsafe fn do_request(
         );
         if zval_get_type(response) as ::core::ffi::c_int != IS_STRING {
             if !(php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
-                && instanceof_function((*(*executor_globals.as_ptr()).exception).ce, zend_ce_error)
+                && instanceof_function((*(*executor_globals.as_ptr()).exception).ce, zend_ce_error.get())
                     as ::core::ffi::c_int != 0)
             {
                 if zval_get_type((&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
@@ -8639,7 +8639,7 @@ pub unsafe fn zim_SoapClient___doRequest(
         ) != 0
         {
             let mut __z: *mut zval = return_value;
-            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             return;
@@ -9013,7 +9013,7 @@ unsafe fn set_soap_fault(
     zend_update_property_ex(
         zend_ce_exception,
         (*obj).value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
@@ -18186,7 +18186,7 @@ unsafe fn register_soap_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_const_SOAP_FUNCTIONS_ALL_0: *mut zend_attribute = zend_add_global_constant_attribute(
         const_SOAP_FUNCTIONS_ALL,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -18195,7 +18195,7 @@ unsafe fn register_soap_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -18208,7 +18208,7 @@ unsafe fn register_soap_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_SOAP_FUNCTIONS_ALL_0_arg1_str: *mut zend_string = zend_string_init(
         b"as enabling all functions is a possible security concern\0" as *const u8
@@ -18235,7 +18235,7 @@ unsafe fn register_soap_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class_Soap_Url() -> *mut zend_class_entry {
@@ -18964,7 +18964,7 @@ unsafe fn register_class_SoapHeader() -> *mut zend_class_entry {
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -19413,7 +19413,7 @@ unsafe fn register_class_SoapFault(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut property_lang_default_value;
-    let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     let mut property_lang_name: *mut zend_string = zend_string_init(
@@ -20213,7 +20213,7 @@ unsafe fn register_class_SoapClient() -> *mut zend_class_entry {
     property_trace_default_value.u1.type_info = IS_FALSE as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_trace_default_value,
         ZEND_ACC_PRIVATE,

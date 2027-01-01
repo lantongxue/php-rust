@@ -2300,7 +2300,7 @@ pub unsafe fn ps_read_redis(
     }
     (*pool).session_key_missing = resp_len < 0 as ::core::ffi::c_int;
     if (*pool).session_key_missing {
-        *val = zend_empty_string as *mut zend_string;
+        *val = zend_empty_string.get() as *mut zend_string;
     } else {
         compressed_free = session_uncompress_data(
             redis_sock,
@@ -3072,7 +3072,7 @@ pub unsafe fn ps_read_rediscluster(
     (*c).session_key_missing = (*reply).len
         == -(1 as ::core::ffi::c_int) as ::core::ffi::c_longlong;
     if (*c).session_key_missing {
-        *val = zend_empty_string as *mut zend_string;
+        *val = zend_empty_string.get() as *mut zend_string;
     } else {
         compressed_free = session_uncompress_data(
             (*c).flags,

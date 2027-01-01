@@ -946,7 +946,7 @@ unsafe fn phar_wrapper_open_url(
                     ::core::mem::size_of::<phar_entry_info>() as size_t,
                 ) as *mut phar_entry_info;
                 (*entry).set_is_temp_dir(1 as uint32_t as uint32_t);
-                (*entry).filename = zend_empty_string as *mut zend_string;
+                (*entry).filename = zend_empty_string.get() as *mut zend_string;
                 (*entry).phar = phar;
                 (*entry).offset_abs = 0 as zend_long;
                 (*entry).offset = (*entry).offset_abs;

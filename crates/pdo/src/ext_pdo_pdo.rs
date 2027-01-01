@@ -1300,7 +1300,7 @@ unsafe fn register_class_PDOException(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_code_default_value,
         ZEND_ACC_PROTECTED,

@@ -1569,7 +1569,7 @@ unsafe fn spl_filesystem_object_create_type(
             } else {
                 (*source).file_class
             };
-            let mut open_mode: *mut zend_string = zend_one_char_string['r' as i32 as usize];
+            let mut open_mode: *mut zend_string = (*zend_one_char_string.as_ptr())['r' as i32 as usize];
             let mut resource: *mut zval = ::core::ptr::null_mut::<zval>();
             if zend_parse_parameters(
                 num_args as uint32_t,
@@ -1699,7 +1699,7 @@ unsafe fn spl_filesystem_object_get_debug_info(
         }
     } else {
         let mut __z_0: *mut zval = &raw mut tmp;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
@@ -1782,7 +1782,7 @@ unsafe fn spl_filesystem_object_get_debug_info(
             }
         } else {
             let mut __z_5: *mut zval = &raw mut tmp;
-            let mut __s_5: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_5: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_5).value.str_0 = __s_5 as *mut zend_string;
             (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }
@@ -1815,7 +1815,7 @@ unsafe fn spl_filesystem_object_get_debug_info(
         );
         let mut __z_7: *mut zval = &raw mut tmp;
         let mut __s_7: *mut zend_string =
-            zend_one_char_string[(*intern).u.file.delimiter as zend_uchar as usize];
+            (*zend_one_char_string.as_ptr())[(*intern).u.file.delimiter as zend_uchar as usize];
         (*__z_7).value.str_0 = __s_7 as *mut zend_string;
         (*__z_7).u1.type_info =
             (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
@@ -1832,7 +1832,7 @@ unsafe fn spl_filesystem_object_get_debug_info(
         );
         let mut __z_8: *mut zval = &raw mut tmp;
         let mut __s_8: *mut zend_string =
-            zend_one_char_string[(*intern).u.file.enclosure as zend_uchar as usize];
+            (*zend_one_char_string.as_ptr())[(*intern).u.file.enclosure as zend_uchar as usize];
         (*__z_8).value.str_0 = __s_8 as *mut zend_string;
         (*__z_8).u1.type_info =
             (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_8).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
@@ -2224,7 +2224,7 @@ pub unsafe fn zim_SplFileInfo_getPath(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -2391,7 +2391,7 @@ pub unsafe fn zim_SplFileInfo_getExtension(
     } else {
         zend_string_release_ex(ret as *mut zend_string, false);
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -2453,7 +2453,7 @@ pub unsafe fn zim_DirectoryIterator_getExtension(
     } else {
         zend_string_release_ex(fname as *mut zend_string, false);
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -2587,7 +2587,7 @@ pub unsafe fn zim_SplFileInfo_getPathname(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -3930,7 +3930,7 @@ pub unsafe fn zim_RecursiveDirectoryIterator_getSubPath(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -4386,7 +4386,7 @@ unsafe fn spl_filesystem_file_read_ex(
         );
     }
     if php_zend_type_core::ptr_is_absent(buf.is_null()) {
-        (*intern).u.file.current_line = zend_empty_string as *mut zend_string;
+        (*intern).u.file.current_line = zend_empty_string.get() as *mut zend_string;
     } else {
         if !csv
             && (if (*intern).flags & 0x1 as zend_long != 0 {
@@ -4643,7 +4643,7 @@ pub unsafe fn zim_SplFileObject___construct(
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut file_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut open_mode: *mut zend_string = zend_one_char_string['r' as i32 as usize];
+    let mut open_mode: *mut zend_string = (*zend_one_char_string.as_ptr())['r' as i32 as usize];
     let mut stream_context: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut use_include_path: bool = false;
     let mut path_len: size_t = 0;
@@ -4771,7 +4771,7 @@ pub unsafe fn zim_SplTempFileObject___construct(
     if spl_filesystem_file_open(intern, false_0 != 0) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {
-        (*intern).path = zend_empty_string as *mut zend_string;
+        (*intern).path = zend_empty_string.get() as *mut zend_string;
     }
     zend_string_release(file_name as *mut zend_string);
     zend_restore_error_handling(&raw mut error_handling);
@@ -5607,7 +5607,7 @@ pub unsafe fn zim_SplFileObject_fgetc(
         (*intern).u.file.current_line_num += 1;
     }
     let mut __z: *mut zval = return_value;
-    let mut __s: *mut zend_string = zend_one_char_string[result as zend_uchar as usize];
+    let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())[result as zend_uchar as usize];
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
         (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
@@ -11254,7 +11254,7 @@ unsafe fn register_class_SplFileInfo(
                 (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             1 as uint32_t,
@@ -11264,7 +11264,7 @@ unsafe fn register_class_SplFileInfo(
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_2 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -11278,7 +11278,7 @@ unsafe fn register_class_SplFileInfo(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }

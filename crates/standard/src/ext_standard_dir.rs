@@ -2390,7 +2390,7 @@ unsafe fn register_class_Directory() -> *mut zend_class_entry {
     property_path_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_PATH as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PATH as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_path_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,

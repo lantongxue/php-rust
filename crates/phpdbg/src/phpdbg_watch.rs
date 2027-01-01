@@ -4455,7 +4455,7 @@ unsafe fn phpdbg_watchpoint_parse_symtables(
     {
         zend_hash_add(
             (*(*executor_globals.as_ptr()).current_execute_data).symbol_table as *mut HashTable,
-            *zend_known_strings.wrapping_offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).wrapping_offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
             &raw mut (*(*executor_globals.as_ptr()).current_execute_data).This,
         );
     }

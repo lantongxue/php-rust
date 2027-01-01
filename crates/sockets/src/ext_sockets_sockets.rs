@@ -3055,7 +3055,7 @@ pub unsafe fn zif_socket_read(
     } else if php_zend_type_core::value_is_zero(retval) {
         zend_string_efree(tmpbuf as *mut zend_string);
         let mut __z_2: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_2).value.str_0 = __s as *mut zend_string;
         (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;

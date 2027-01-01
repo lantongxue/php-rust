@@ -7,6 +7,10 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::zend_exceptions::zend_ce_error;
+use php_zend_core::zend_closures::zend_ce_closure;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::zend_separate_class_constants_table;
 use php_zend_core::zend_attributes::zend_attribute_attribute_get_flags;
 use php_zend_core::zend_attributes::zend_get_attribute_object;
@@ -131,8 +135,6 @@ extern "C" {
 
     static zend_empty_array: HashTable;
 
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
 
 
 
@@ -148,7 +150,6 @@ extern "C" {
 
 
     static mut zend_ce_exception: *mut zend_class_entry;
-    static mut zend_ce_error: *mut zend_class_entry;
     // Round 19: TypeError ce — ZPP type failures (and
     // zend_argument_type_error) throw it, not ReflectionException;
     // the hand-written ctors below passed reflection_exception_ptr.get().
@@ -2202,7 +2203,7 @@ unsafe fn _const_string(
     if zval_get_type(value) as ::core::ffi::c_int == IS_ARRAY {
         smart_str_append(
             str,
-            *zend_known_strings.offset(ZEND_STR_ARRAY_CAPITALIZED as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARRAY_CAPITALIZED as ::core::ffi::c_int as isize),
         );
     } else if zval_get_type(value) as ::core::ffi::c_int == IS_STRING {
         smart_str_append(str, (*value).value.str_0);
@@ -4445,7 +4446,7 @@ pub unsafe fn zim_Reflection_getModifierNames(
         if name == "static" {
             add_next_index_str(
                 return_value as *mut zval,
-                *zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)
                     as *mut zend_string,
             );
         } else {
@@ -6247,13 +6248,13 @@ pub unsafe fn zim_ReflectionParameter_getClass(
         let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         class_name = (*(*param).arg_info).type_0.ptr as *mut zend_string;
         if (*class_name).len
-            == (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
+            == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
             && zend_binary_strcasecmp(
                 &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                 (*class_name).len,
-                &raw mut (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
+                &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
                     .val as *mut ::core::ffi::c_char,
-                (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
+                (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
             ) == 0
         {
             ce = (*(*param).fptr).common.scope;
@@ -6267,14 +6268,14 @@ pub unsafe fn zim_ReflectionParameter_getClass(
                 return;
             }
         } else if (*class_name).len
-            == (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
+            == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
             && zend_binary_strcasecmp(
                 &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                 (*class_name).len,
-                &raw mut (**zend_known_strings
+                &raw mut (**zend_known_strings.get()
                     .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-                (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
+                (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
             ) == 0
         {
             ce = (*(*param).fptr).common.scope;
@@ -7054,7 +7055,7 @@ unsafe fn zend_named_reflection_type_to_string(
     mut type_0: zend_type,
 ) -> *mut zend_string {
     if type_0.type_mask & _ZEND_TYPE_ITERABLE_BIT as uint32_t != 0 as uint32_t {
-        let mut iterable: *mut zend_string = *zend_known_strings
+        let mut iterable: *mut zend_string = *zend_known_strings.get()
             .offset(ZEND_STR_ITERABLE as ::core::ffi::c_int as isize)
             as *mut zend_string;
         if php_zend_type_core::flags_any_set(type_0.type_mask, MAY_BE_NULL as uint32_t) {
@@ -7799,7 +7800,7 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getNamespaceName(
         == ZEND_ACC_CLOSURE as uint32_t
     {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -7823,7 +7824,7 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getNamespaceName(
         return;
     }
     let mut __z_1: *mut zval = return_value;
-    let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
@@ -13937,7 +13938,7 @@ pub unsafe fn zim_ReflectionClass_getNamespaceName(
         return;
     }
     let mut __z_0: *mut zval = return_value;
-    let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
@@ -16621,7 +16622,7 @@ pub unsafe fn zim_ReflectionProperty_getHooks(
         );
         zend_hash_update(
             (*return_value).value.arr as *mut HashTable,
-            *zend_known_strings.offset(ZEND_STR_GET as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_GET as ::core::ffi::c_int as isize),
             &raw mut hook_obj,
         );
     }
@@ -16646,7 +16647,7 @@ pub unsafe fn zim_ReflectionProperty_getHooks(
         );
         zend_hash_update(
             (*return_value).value.arr as *mut HashTable,
-            *zend_known_strings.offset(ZEND_STR_SET as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SET as ::core::ffi::c_int as isize),
             &raw mut hook_obj_0,
         );
     }
@@ -17972,7 +17973,7 @@ pub unsafe fn zim_ReflectionZendExtension_getVersion(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -18016,7 +18017,7 @@ pub unsafe fn zim_ReflectionZendExtension_getAuthor(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -18060,7 +18061,7 @@ pub unsafe fn zim_ReflectionZendExtension_getURL(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -18104,7 +18105,7 @@ pub unsafe fn zim_ReflectionZendExtension_getCopyright(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -18708,7 +18709,7 @@ pub unsafe fn zim_ReflectionAttribute_newInstance(
     }
     if !(*(*attr).data).validation_error.is_null() {
         zend_throw_exception(
-            zend_ce_error,
+            zend_ce_error.get(),
             &raw mut (*(*(*attr).data).validation_error).val as *mut ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -19605,12 +19606,12 @@ unsafe fn _reflection_write_property(
         != 0
         && (zend_string_equals(
             name,
-            *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
         ) as ::core::ffi::c_int
             != 0
             || zend_string_equals(
                 name,
-                *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
             ) as ::core::ffi::c_int
                 != 0)
     {
@@ -19834,7 +19835,7 @@ pub unsafe fn zim_ReflectionConstant_getNamespaceName(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -30827,7 +30828,7 @@ unsafe fn register_class_ReflectionFunctionAbstract(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -31029,7 +31030,7 @@ unsafe fn register_class_ReflectionFunction(
                 (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -31038,7 +31039,7 @@ unsafe fn register_class_ReflectionFunction(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -31052,7 +31053,7 @@ unsafe fn register_class_ReflectionFunction(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh13 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh13 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_isdisabled_0_arg1_str: *mut zend_string = zend_string_init(
         b"as ReflectionFunction can no longer be constructed for disabled functions\0" as *const u8
@@ -31080,7 +31081,7 @@ unsafe fn register_class_ReflectionFunction(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh14 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh14 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -31560,7 +31561,7 @@ unsafe fn register_class_ReflectionMethod(
     property_class_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_class_default_value,
         ZEND_ACC_PUBLIC,
@@ -31578,7 +31579,7 @@ unsafe fn register_class_ReflectionMethod(
                 (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -31587,7 +31588,7 @@ unsafe fn register_class_ReflectionMethod(
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_5).value.str_0 = __s as *mut zend_string;
@@ -31601,7 +31602,7 @@ unsafe fn register_class_ReflectionMethod(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh5 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh5 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_setaccessible_0_arg1_str: *mut zend_string = zend_string_init(
         b"as it has no effect since PHP 8.1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -31625,7 +31626,7 @@ unsafe fn register_class_ReflectionMethod(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh6 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh6 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -31951,7 +31952,7 @@ unsafe fn register_class_ReflectionClass(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -32602,7 +32603,7 @@ unsafe fn register_class_ReflectionProperty(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -32620,7 +32621,7 @@ unsafe fn register_class_ReflectionProperty(
     property_class_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_class_default_value,
         ZEND_ACC_PUBLIC,
@@ -32638,7 +32639,7 @@ unsafe fn register_class_ReflectionProperty(
                 (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -32647,7 +32648,7 @@ unsafe fn register_class_ReflectionProperty(
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_9).value.str_0 = __s as *mut zend_string;
@@ -32661,7 +32662,7 @@ unsafe fn register_class_ReflectionProperty(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_setaccessible_0_arg1_str: *mut zend_string = zend_string_init(
         b"as it has no effect since PHP 8.1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -32685,7 +32686,7 @@ unsafe fn register_class_ReflectionProperty(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh4 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh4 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -32958,7 +32959,7 @@ unsafe fn register_class_ReflectionClassConstant(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -32976,7 +32977,7 @@ unsafe fn register_class_ReflectionClassConstant(
     property_class_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_class_default_value,
         ZEND_ACC_PUBLIC,
@@ -33153,7 +33154,7 @@ unsafe fn register_class_ReflectionParameter(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -33170,7 +33171,7 @@ unsafe fn register_class_ReflectionParameter(
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -33178,7 +33179,7 @@ unsafe fn register_class_ReflectionParameter(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -33192,7 +33193,7 @@ unsafe fn register_class_ReflectionParameter(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh7 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh7 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_getclass_0_arg1_str: *mut zend_string = zend_string_init(
         b"use ReflectionParameter::getType() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -33219,7 +33220,7 @@ unsafe fn register_class_ReflectionParameter(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh8 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh8 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_isarray_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -33228,7 +33229,7 @@ unsafe fn register_class_ReflectionParameter(
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -33236,7 +33237,7 @@ unsafe fn register_class_ReflectionParameter(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
@@ -33250,7 +33251,7 @@ unsafe fn register_class_ReflectionParameter(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh9 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh9 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_2: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_func_isarray_0).args
         as *mut zend_attribute_arg)
@@ -33268,7 +33269,7 @@ unsafe fn register_class_ReflectionParameter(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh10 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh10 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_iscallable_0: *mut zend_attribute =
         zend_add_function_attribute(
@@ -33278,7 +33279,7 @@ unsafe fn register_class_ReflectionParameter(
                 (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -33287,7 +33288,7 @@ unsafe fn register_class_ReflectionParameter(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_3: *mut zend_string = *zend_known_strings
+    let mut __s_3: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
@@ -33301,7 +33302,7 @@ unsafe fn register_class_ReflectionParameter(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh11 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh11 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_4: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_func_iscallable_0).args
         as *mut zend_attribute_arg)
@@ -33319,7 +33320,7 @@ unsafe fn register_class_ReflectionParameter(
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh12 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh12 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }
@@ -34121,7 +34122,7 @@ unsafe fn register_class_ReflectionExtension(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -34298,7 +34299,7 @@ unsafe fn register_class_ReflectionZendExtension(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -34657,7 +34658,7 @@ unsafe fn register_class_ReflectionAttribute(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -35464,7 +35465,7 @@ unsafe fn register_class_ReflectionConstant(
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC,
@@ -36761,7 +36762,6 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // from C are noted in the fixup header (fixup-ext_reflection.py).
 // ---------------------------------------------------------------------------
 extern "C" {
-    static mut zend_ce_closure: *mut zend_class_entry;
 }
 
 #[inline]
@@ -36772,7 +36772,7 @@ unsafe fn is_closure_invoke(
     // php_reflection.c:196-199. lcname is already lowercased; the
     // zend_string_equals_literal(lcname, "__invoke") macro is a
     // length + memcmp compare.
-    ce == zend_ce_closure
+    ce == zend_ce_closure.get()
         && (*lcname).len == 8 as size_t
         && memcmp(
             &raw const (*lcname).val as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -37002,7 +37002,7 @@ unsafe fn instantiate_reflection_method(
     }
     intern = reflection_object_from_obj((*object).value.obj as *mut zend_object);
     lcname = zend_str_tolower_dup(method_name, method_name_len);
-    if ce == zend_ce_closure
+    if ce == zend_ce_closure.get()
         && php_zend_type_core::ptr_is_present(orig_obj.is_null())
         && method_name_len == 8 as size_t
         && memcmp(
@@ -37082,7 +37082,7 @@ pub unsafe fn zim_ReflectionFunction___construct(
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     object = &raw mut (*execute_data).This;
     intern = reflection_object_from_obj((*object).value.obj as *mut zend_object);
-    // Z_PARAM_OBJ_OF_CLASS_OR_STR(closure_obj, zend_ce_closure, fname)
+    // Z_PARAM_OBJ_OF_CLASS_OR_STR(closure_obj, zend_ce_closure.get(), fname)
     // via the format-string API ("z" + manual dispatch).
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -37096,7 +37096,7 @@ pub unsafe fn zim_ReflectionFunction___construct(
     }
     if zval_get_type(arg1) as ::core::ffi::c_int == IS_OBJECT {
         closure_obj = (*arg1).value.obj as *mut zend_object;
-        if (*closure_obj).ce != zend_ce_closure {
+        if (*closure_obj).ce != zend_ce_closure.get() {
             // Round 19: C parses this with Z_PARAM_OBJ_OF_CLASS_OR_STR
             // (ZPP), whose type failure is a TypeError — not the
             // ReflectionException the hand-write threw. Same below.
@@ -37246,7 +37246,7 @@ pub unsafe fn zim_ReflectionMethod_getClosure(
             );
             return;
         }
-        if (*(*obj).value.obj).ce == zend_ce_closure
+        if (*(*obj).value.obj).ce == zend_ce_closure.get()
             && php_zend_type_core::flags_any_set((*mptr).internal_function.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t)
         {
             // RETURN_OBJ_COPY(Z_OBJ_P(obj))
@@ -37325,7 +37325,7 @@ pub unsafe fn zim_ReflectionClass_getMethods(
         }
         _p = _p.offset(1);
     }
-    if instanceof_function(ce, zend_ce_closure) {
+    if instanceof_function(ce, zend_ce_closure.get()) {
         let mut has_obj: bool =
             zval_get_type(&raw mut (*intern).obj) as ::core::ffi::c_int != IS_UNDEF;
         let mut obj_tmp: zval = _zval_struct {
@@ -37511,7 +37511,7 @@ pub unsafe fn zim_ReflectionParameter___construct(
         }
         IS_OBJECT => {
             ce = (*(*reference).value.obj).ce;
-            if instanceof_function(ce, zend_ce_closure) {
+            if instanceof_function(ce, zend_ce_closure.get()) {
                 fptr = zend_get_closure_method_def(
                     (*reference).value.obj as *mut zend_object,
                 ) as *mut zend_function;
@@ -37520,7 +37520,7 @@ pub unsafe fn zim_ReflectionParameter___construct(
             } else if {
                 fptr = zend_hash_find_ptr(
                     &raw mut (*ce).function_table,
-                    *zend_known_strings.offset(
+                    *(*zend_known_strings.as_ptr()).offset(
                         ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize,
                     ),
                 ) as *mut zend_function;

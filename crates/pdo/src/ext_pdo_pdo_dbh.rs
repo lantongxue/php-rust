@@ -4197,7 +4197,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
             }) as uint32_t;
             let mut attr: *mut zend_attribute = zend_add_attribute(
                 &raw mut (*func_p).common.attributes,
-                *zend_known_strings
+                *zend_known_strings.get()
                     .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                     as *mut zend_string,
                 2 as uint32_t,
@@ -4208,12 +4208,12 @@ pub unsafe extern "C" fn pdo_hash_methods(
             let ref mut fresh0 = (*(&raw mut (*attr).args as *mut zend_attribute_arg)
                 .offset(0 as ::core::ffi::c_int as isize))
             .name;
-            *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+            *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             let mut __z: *mut zval = &raw mut (*(&raw mut (*attr).args as *mut zend_attribute_arg)
                 .offset(0 as ::core::ffi::c_int as isize))
             .value;
-            let mut __s: *mut zend_string = *zend_known_strings
+            let mut __s: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
@@ -4237,7 +4237,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
             let ref mut fresh1 = (*(&raw mut (*attr).args as *mut zend_attribute_arg)
                 .offset(1 as ::core::ffi::c_int as isize))
             .name;
-            *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+            *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             let mut __z_0: *mut zval = &raw mut (*(&raw mut (*attr).args
                 as *mut zend_attribute_arg)
@@ -8187,7 +8187,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -8199,7 +8199,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );

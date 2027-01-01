@@ -739,7 +739,7 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
     let mut attr: *mut zend_attribute = zend_add_class_constant_attribute(
         ce,
         constant,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         (1 as ::core::ffi::c_int
             + (message != NULL_0 as *const ::core::ffi::c_char) as ::core::ffi::c_int)
@@ -748,7 +748,7 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
     let ref mut fresh0 = (*(&raw mut (*attr).args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_0: *mut zval = &raw mut (*(&raw mut (*attr).args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
@@ -769,7 +769,7 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
         let ref mut fresh1 = (*(&raw mut (*attr).args as *mut zend_attribute_arg)
             .offset(1 as ::core::ffi::c_int as isize))
         .name;
-        *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string;
         let mut __z_1: *mut zval = &raw mut (*(&raw mut (*attr).args as *mut zend_attribute_arg)
             .offset(1 as ::core::ffi::c_int as isize))
@@ -1520,7 +1520,7 @@ pub unsafe fn zm_startup_pdo_sqlite(
         php_pdo_get_dbh_ce(),
         b"SQLITE_DETERMINISTIC\0" as *const u8 as *const ::core::ffi::c_char,
         0x800 as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Sqlite::DETERMINISTIC instead\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -1528,7 +1528,7 @@ pub unsafe fn zm_startup_pdo_sqlite(
         php_pdo_get_dbh_ce(),
         b"SQLITE_ATTR_OPEN_FLAGS\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_SQLITE_ATTR_OPEN_FLAGS as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Sqlite::ATTR_OPEN_FLAGS instead\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -1536,7 +1536,7 @@ pub unsafe fn zm_startup_pdo_sqlite(
         php_pdo_get_dbh_ce(),
         b"SQLITE_OPEN_READONLY\0" as *const u8 as *const ::core::ffi::c_char,
         0x1 as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Sqlite::OPEN_READONLY instead\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -1544,7 +1544,7 @@ pub unsafe fn zm_startup_pdo_sqlite(
         php_pdo_get_dbh_ce(),
         b"SQLITE_OPEN_READWRITE\0" as *const u8 as *const ::core::ffi::c_char,
         0x2 as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Sqlite::OPEN_READWRITE instead\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -1552,7 +1552,7 @@ pub unsafe fn zm_startup_pdo_sqlite(
         php_pdo_get_dbh_ce(),
         b"SQLITE_OPEN_CREATE\0" as *const u8 as *const ::core::ffi::c_char,
         0x4 as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Sqlite::OPEN_CREATE instead\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -1560,7 +1560,7 @@ pub unsafe fn zm_startup_pdo_sqlite(
         php_pdo_get_dbh_ce(),
         b"SQLITE_ATTR_READONLY_STATEMENT\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_SQLITE_ATTR_READONLY_STATEMENT as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Sqlite::ATTR_READONLY_STATEMENT instead\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -1569,7 +1569,7 @@ pub unsafe fn zm_startup_pdo_sqlite(
         php_pdo_get_dbh_ce(),
         b"SQLITE_ATTR_EXTENDED_RESULT_CODES\0" as *const u8 as *const ::core::ffi::c_char,
         PDO_SQLITE_ATTR_EXTENDED_RESULT_CODES as ::core::ffi::c_int as zend_long,
-        *zend_known_strings.offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
             as *mut zend_string,
         b"use Pdo\\Sqlite::ATTR_EXTENDED_RESULT_CODES instead\0" as *const u8
             as *const ::core::ffi::c_char,

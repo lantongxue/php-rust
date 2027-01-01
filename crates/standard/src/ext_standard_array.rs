@@ -2767,7 +2767,7 @@ pub unsafe fn zif_count(
             if instanceof_function((*zobj).ce, zend_ce_countable) {
                 let mut count_fn: *mut zend_function = zend_hash_find_ptr(
                     &raw mut (*(*zobj).ce).function_table,
-                    *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
                 ) as *mut zend_function;
                 zend_call_known_instance_method_with_0_params(count_fn, zobj, &raw mut retval);
                 if zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_UNDEF {
@@ -6718,7 +6718,7 @@ unsafe fn php_extract_ref_if_exists(
                                 ) {
                                     if zend_string_equals(
                                         var_name,
-                                        *zend_known_strings
+                                        *zend_known_strings.get()
                                             .offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                                     ) {
                                         zend_throw_error(
@@ -6987,7 +6987,7 @@ unsafe fn php_extract_if_exists(
                                 ) {
                                     if zend_string_equals(
                                         var_name,
-                                        *zend_known_strings
+                                        *zend_known_strings.get()
                                             .offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                                     ) {
                                         zend_throw_error(
@@ -7104,7 +7104,7 @@ unsafe fn php_extract_ref_overwrite(
                 {
                     if zend_string_equals(
                         var_name,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -7499,7 +7499,7 @@ unsafe fn php_extract_overwrite(
                 {
                     if zend_string_equals(
                         var_name,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -7831,7 +7831,7 @@ unsafe fn php_extract_ref_prefix_if_exists(
                             {
                                 if zend_string_equals(
                                     final_name.value.str_0,
-                                    *zend_known_strings
+                                    *zend_known_strings.get()
                                         .offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                                 ) {
                                     zend_throw_error(
@@ -8150,7 +8150,7 @@ unsafe fn php_extract_prefix_if_exists(
                             {
                                 if zend_string_equals(
                                     final_name.value.str_0,
-                                    *zend_known_strings
+                                    *zend_known_strings.get()
                                         .offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                                 ) {
                                     zend_throw_error(
@@ -8473,7 +8473,7 @@ unsafe fn php_extract_ref_prefix_same(
                         current_block_91 = 6483416627284290920;
                     } else if zend_string_equals(
                         var_name,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) {
                         current_block_91 = 14249887426237320457;
                     } else {
@@ -8647,7 +8647,7 @@ unsafe fn php_extract_ref_prefix_same(
                             {
                                 if zend_string_equals(
                                     final_name.value.str_0,
-                                    *zend_known_strings
+                                    *zend_known_strings.get()
                                         .offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                                 ) {
                                     zend_throw_error(
@@ -8958,7 +8958,7 @@ unsafe fn php_extract_prefix_same(
                         current_block_90 = 6483416627284290920;
                     } else if zend_string_equals(
                         var_name,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) {
                         current_block_90 = 7832008639696626189;
                     } else {
@@ -8993,7 +8993,7 @@ unsafe fn php_extract_prefix_same(
                             {
                                 if zend_string_equals(
                                     final_name.value.str_0,
-                                    *zend_known_strings
+                                    *zend_known_strings.get()
                                         .offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                                 ) {
                                     zend_throw_error(
@@ -9189,7 +9189,7 @@ unsafe fn php_extract_ref_prefix_all(
                     {
                         if zend_string_equals(
                             final_name.value.str_0,
-                            *zend_known_strings
+                            *zend_known_strings.get()
                                 .offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                         ) {
                             zend_throw_error(
@@ -9467,7 +9467,7 @@ unsafe fn php_extract_prefix_all(
                     {
                         if zend_string_equals(
                             final_name.value.str_0,
-                            *zend_known_strings
+                            *zend_known_strings.get()
                                 .offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                         ) {
                             zend_throw_error(
@@ -9629,7 +9629,7 @@ unsafe fn php_extract_ref_prefix_invalid(
                 if php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0
                     || zend_string_equals(
                         var_name,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) as ::core::ffi::c_int
                         != 0
                 {
@@ -9682,7 +9682,7 @@ unsafe fn php_extract_ref_prefix_invalid(
                 _ => {
                     if zend_string_equals(
                         final_name.value.str_0,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -9924,7 +9924,7 @@ unsafe fn php_extract_prefix_invalid(
                 if php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0
                     || zend_string_equals(
                         var_name,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) as ::core::ffi::c_int
                         != 0
                 {
@@ -9977,7 +9977,7 @@ unsafe fn php_extract_prefix_invalid(
                 _ => {
                     if zend_string_equals(
                         final_name.value.str_0,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -10109,7 +10109,7 @@ unsafe fn php_extract_ref_skip(
                 {
                     if !zend_string_equals(
                         var_name,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) {
                         orig_var = zend_hash_find_known_hash(symbol_table, var_name) as *mut zval;
                         if php_zend_type_core::ptr_is_present(orig_var.is_null()) {
@@ -10512,7 +10512,7 @@ unsafe fn php_extract_skip(
                 {
                     if !zend_string_equals(
                         var_name,
-                        *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
                     ) {
                         orig_var = zend_hash_find_known_hash(symbol_table, var_name) as *mut zval;
                         if php_zend_type_core::ptr_is_present(orig_var.is_null()) {
@@ -10921,7 +10921,7 @@ unsafe fn php_compact_var(
             );
         } else if zend_string_equals(
             (*entry).value.str_0,
-            *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
         ) {
             let mut object: *mut zend_object = zend_get_this_object(
                 (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
@@ -11939,7 +11939,7 @@ pub unsafe fn zif_range(
                     let mut __fill_idx: uint32_t = (*__fill_ht).nNumUsed;
                     while low as ::core::ffi::c_int >= high as ::core::ffi::c_int {
                         let mut __z_3: *mut zval = __fill_val;
-                        let mut __s: *mut zend_string = zend_one_char_string[low as usize];
+                        let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())[low as usize];
                         (*__z_3).value.str_0 = __s as *mut zend_string;
                         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                         __fill_val = __fill_val.offset(1);
@@ -12002,7 +12002,7 @@ pub unsafe fn zif_range(
                     let mut __fill_idx_0: uint32_t = (*__fill_ht_0).nNumUsed;
                     while low as ::core::ffi::c_int <= high as ::core::ffi::c_int {
                         let mut __z_5: *mut zval = __fill_val_0;
-                        let mut __s_0: *mut zend_string = zend_one_char_string[low as usize];
+                        let mut __s_0: *mut zend_string = (*zend_one_char_string.as_ptr())[low as usize];
                         (*__z_5).value.str_0 = __s_0 as *mut zend_string;
                         (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                         __fill_val_0 = __fill_val_0.offset(1);
@@ -12037,7 +12037,7 @@ pub unsafe fn zif_range(
                 (*__z_6).u1.type_info = IS_ARRAY_EX as uint32_t;
                 let mut _c: ::core::ffi::c_char = low as ::core::ffi::c_char;
                 let mut __z_7: *mut zval = &raw mut tmp;
-                let mut __s_1: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+                let mut __s_1: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
                 (*__z_7).value.str_0 = __s_1 as *mut zend_string;
                 (*__z_7).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 zend_hash_next_index_insert_new(
@@ -23988,7 +23988,7 @@ pub unsafe fn zif_array_key_exists(
                     as *const u8 as *const ::core::ffi::c_char,
             );
             (*return_value).u1.type_info =
-                (if php_zend_type_core::value_is_nonzero(zend_hash_exists(ht, zend_empty_string) as ::core::ffi::c_int) {
+                (if php_zend_type_core::value_is_nonzero(zend_hash_exists(ht, zend_empty_string.get()) as ::core::ffi::c_int) {
                     IS_TRUE
                 } else {
                     IS_FALSE

@@ -516,9 +516,9 @@ pub unsafe fn zif_readline_info(
             return_value,
             b"completion_append_character\0" as *const u8 as *const ::core::ffi::c_char,
             if rl_completion_append_character == 0 as ::core::ffi::c_int {
-                zend_empty_string as *mut zend_string
+                zend_empty_string.get() as *mut zend_string
             } else {
-                zend_one_char_string[rl_completion_append_character as usize]
+                (*zend_one_char_string.as_ptr())[rl_completion_append_character as usize]
             },
         );
         add_assoc_bool(
@@ -771,9 +771,9 @@ pub unsafe fn zif_readline_info(
         }
         let mut __z_8: *mut zval = return_value;
         let mut __s_2: *mut zend_string = if php_zend_type_core::value_is_zero(oldval) {
-            zend_empty_string as *mut zend_string
+            zend_empty_string.get() as *mut zend_string
         } else {
-            zend_one_char_string[oldval as usize]
+            (*zend_one_char_string.as_ptr())[oldval as usize]
         };
         (*__z_8).value.str_0 = __s_2 as *mut zend_string;
         (*__z_8).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;

@@ -1500,7 +1500,7 @@ pub unsafe fn zim_SQLite3_lastErrorMsg(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -1717,7 +1717,7 @@ pub unsafe fn zim_SQLite3_escapeString(
         }
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -1958,7 +1958,7 @@ unsafe fn sqlite_value_to_zval(
                     (*data).u1.type_info = IS_NULL as uint32_t;
                 } else {
                     let mut __z_2: *mut zval = data;
-                    let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                    let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 }

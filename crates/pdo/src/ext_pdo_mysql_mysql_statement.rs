@@ -1352,7 +1352,7 @@ unsafe fn pdo_mysql_stmt_param_hook(
                                 let mut __s: *mut zend_string = if php_zend_type_core::ptr_is_present(mem.is_null()) {
                                     mem
                                 } else {
-                                    zend_empty_string as *mut zend_string
+                                    zend_empty_string.get() as *mut zend_string
                                 };
                                 (*__z).value.str_0 = __s as *mut zend_string;
                                 (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)

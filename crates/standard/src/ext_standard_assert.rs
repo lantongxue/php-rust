@@ -1080,7 +1080,7 @@ pub unsafe fn zif_assert(
         let mut lineno: uint32_t = zend_get_executed_lineno();
         let mut filename: *mut zend_string = zend_get_executed_filename_ex();
         if php_zend_type_core::ptr_is_absent(filename.is_null()) {
-            filename = *zend_known_strings
+            filename = *zend_known_strings.get()
                 .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }

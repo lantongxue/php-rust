@@ -2533,7 +2533,7 @@ pub unsafe fn zm_startup_basic(
     register_basic_functions_symbols(module_number);
     php_ce_incomplete_class.set(register_class___PHP_Incomplete_Class());
     php_register_incomplete_class_handlers();
-    assertion_error_ce.set(register_class_AssertionError(zend_ce_error));
+    assertion_error_ce.set(register_class_AssertionError(zend_ce_error.get()));
     rounding_mode_ce.set(register_class_RoundingMode());
     if zm_startup_var(type_0, module_number) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
@@ -3810,7 +3810,7 @@ pub unsafe fn zif_getopt(
             as *mut zval) as ::core::ffi::c_int
         == IS_ARRAY
         || zend_is_auto_global(
-            *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
                 as *mut zend_string,
         ) as ::core::ffi::c_int
             != 0)
@@ -3819,13 +3819,13 @@ pub unsafe fn zif_getopt(
                 core_globals.http_globals[3 as ::core::ffi::c_int as usize]
                     .value
                     .arr,
-                *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
                 true,
             ) as *mut zval;
             php_zend_type_core::ptr_is_present(args.is_null()) || {
                 args = zend_hash_find_ex_ind(
                     &raw mut (*executor_globals.as_ptr()).symbol_table,
-                    *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
                     true,
                 ) as *mut zval;
                 php_zend_type_core::ptr_is_present(args.is_null())
@@ -4593,7 +4593,7 @@ unsafe fn add_config_entry(
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else if (*(*entry).value.str_0).len == 0 as size_t {
             let mut __z_0: *mut zval = &raw mut str_zv;
-            let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else if (*(*entry).value.str_0).len == 1 as size_t {
@@ -4601,7 +4601,7 @@ unsafe fn add_config_entry(
                 as *mut ::core::ffi::c_char)
                 .offset(0 as ::core::ffi::c_int as isize);
             let mut __z_1: *mut zval = &raw mut str_zv;
-            let mut __s_1: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+            let mut __s_1: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else if php_zend_type_core::flags_are_clear(zval_gc_flags((*(*entry).value.str_0).gc.u.type_info), GC_PERSISTENT as uint32_t)
@@ -4790,7 +4790,7 @@ pub unsafe fn zif_get_cfg_var(
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else if (*(*retval).value.str_0).len == 0 as size_t {
             let mut __z_2: *mut zval = return_value;
-            let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_2).value.str_0 = __s_0 as *mut zend_string;
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else if (*(*retval).value.str_0).len == 1 as size_t {
@@ -4798,7 +4798,7 @@ pub unsafe fn zif_get_cfg_var(
                 as *mut ::core::ffi::c_char)
                 .offset(0 as ::core::ffi::c_int as isize);
             let mut __z_3: *mut zval = return_value;
-            let mut __s_1: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+            let mut __s_1: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
             (*__z_3).value.str_0 = __s_1 as *mut zend_string;
             (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else if php_zend_type_core::flags_are_clear(zval_gc_flags((*(*retval).value.str_0).gc.u.type_info), GC_PERSISTENT as uint32_t)
@@ -5124,7 +5124,7 @@ pub unsafe fn zif_error_get_last(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
         zend_hash_update(
             (*return_value).value.arr as *mut HashTable,
-            *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
         let mut __z_1: *mut zval = &raw mut tmp;
@@ -5138,7 +5138,7 @@ pub unsafe fn zif_error_get_last(
         }
         zend_hash_update(
             (*return_value).value.arr as *mut HashTable,
-            *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
         let mut __z_2: *mut zval = &raw mut tmp;
@@ -5152,7 +5152,7 @@ pub unsafe fn zif_error_get_last(
         }
         zend_hash_update(
             (*return_value).value.arr as *mut HashTable,
-            *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
         let mut __z_3: *mut zval = &raw mut tmp;
@@ -5160,7 +5160,7 @@ pub unsafe fn zif_error_get_last(
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
         zend_hash_update(
             (*return_value).value.arr as *mut HashTable,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
         if !(zval_get_type(&raw mut (*executor_globals.as_ptr()).last_fatal_error_backtrace)
@@ -5178,7 +5178,7 @@ pub unsafe fn zif_error_get_last(
             }
             zend_hash_update(
                 (*return_value).value.arr as *mut HashTable,
-                *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
         }
@@ -6818,7 +6818,7 @@ pub unsafe fn zif_php_strip_whitespace(
         php_output_end();
         zend_destroy_file_handle((&raw mut file_handle) as *mut _);
         let mut __z_0: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -7119,14 +7119,14 @@ pub unsafe fn zif_ini_get(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else if php_zend_type_core::value_is_zero((*val).len) {
         let mut __z_1: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else if php_zend_type_core::value_is_one((*val).len) {
         let mut _c: ::core::ffi::c_char = *(&raw mut (*val).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize);
         let mut __z_2: *mut zval = return_value;
-        let mut __s_1: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+        let mut __s_1: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
         (*__z_2).value.str_0 = __s_1 as *mut zend_string;
         (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else if php_zend_type_core::flags_are_clear(zval_gc_flags((*val).gc.u.type_info), GC_PERSISTENT as uint32_t) {
@@ -7503,14 +7503,14 @@ pub unsafe fn zif_ini_set(
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else if php_zend_type_core::value_is_zero((*val).len) {
             let mut __z_2: *mut zval = return_value;
-            let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_2).value.str_0 = __s_0 as *mut zend_string;
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else if php_zend_type_core::value_is_one((*val).len) {
             let mut _c: ::core::ffi::c_char = *(&raw mut (*val).val as *mut ::core::ffi::c_char)
                 .offset(0 as ::core::ffi::c_int as isize);
             let mut __z_3: *mut zval = return_value;
-            let mut __s_1: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+            let mut __s_1: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
             (*__z_3).value.str_0 = __s_1 as *mut zend_string;
             (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else if php_zend_type_core::flags_are_clear(zval_gc_flags((*val).gc.u.type_info), GC_PERSISTENT as uint32_t) {
@@ -59522,7 +59522,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -59533,7 +59533,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings.offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
     );
@@ -59541,7 +59541,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_2 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -59555,7 +59555,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_strptime_0_arg1_str: *mut zend_string = zend_string_init(
         b"use date_parse_from_format() (for locale-independent parsing), or IntlDateFormatter::parse() (for locale-dependent parsing) instead\0"
@@ -59582,7 +59582,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_assert_options_0: *mut zend_attribute =
         zend_add_function_attribute(
@@ -59592,7 +59592,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
                 (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             1 as uint32_t,
@@ -59601,7 +59601,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_3 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
@@ -59615,7 +59615,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_utf8_encode_0: *mut zend_attribute =
         zend_add_function_attribute(
@@ -59625,7 +59625,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -59635,7 +59635,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_2: *mut zend_string = *zend_known_strings
+    let mut __s_2: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_2 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
@@ -59649,7 +59649,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_utf8_encode_0_arg1_str: *mut zend_string = zend_string_init(
         b"visit the php.net documentation for various alternatives\0" as *const u8
@@ -59678,7 +59678,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh4 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh4 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_utf8_decode_0: *mut zend_attribute =
         zend_add_function_attribute(
@@ -59688,7 +59688,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -59698,7 +59698,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_4: *mut zend_string = *zend_known_strings
+    let mut __s_4: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_2 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_4).value.str_0 = __s_4 as *mut zend_string;
@@ -59712,7 +59712,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh5 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh5 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_5: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_func_utf8_decode_0).args
@@ -59731,7 +59731,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh6 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh6 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
@@ -59741,7 +59741,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -59753,7 +59753,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -59765,7 +59765,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
                 (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -59775,7 +59775,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_6: *mut zend_string = *zend_known_strings
+    let mut __s_6: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
@@ -59789,7 +59789,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh7 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh7 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_socket_set_timeout_0_arg1_str: *mut zend_string =
         zend_string_init(
@@ -59816,12 +59816,12 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh8 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh8 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_ASSERT_ACTIVE_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_ASSERT_ACTIVE,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -59830,7 +59830,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_8: *mut zend_string = *zend_known_strings
+    let mut __s_8: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_3 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_8).value.str_0 = __s_8 as *mut zend_string;
@@ -59844,7 +59844,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh9 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh9 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_ASSERT_ACTIVE_0_arg1_str: *mut zend_string = zend_string_init(
         b"as assert_options() is deprecated\0" as *const u8 as *const ::core::ffi::c_char,
@@ -59868,12 +59868,12 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh10 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh10 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_ASSERT_CALLBACK_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_ASSERT_CALLBACK,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -59883,7 +59883,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_10: *mut zend_string = *zend_known_strings
+    let mut __s_10: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_3 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_10).value.str_0 = __s_10 as *mut zend_string;
@@ -59897,7 +59897,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh11 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh11 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_11: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_ASSERT_CALLBACK_0).args
@@ -59916,12 +59916,12 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh12 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh12 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_ASSERT_BAIL_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_ASSERT_BAIL,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -59930,7 +59930,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s_12: *mut zend_string = *zend_known_strings
+    let mut __s_12: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_3 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_12).value.str_0 = __s_12 as *mut zend_string;
@@ -59944,7 +59944,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh13 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh13 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_13: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_const_ASSERT_BAIL_0)
         .args as *mut zend_attribute_arg)
@@ -59962,12 +59962,12 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh14 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh14 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_ASSERT_WARNING_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_ASSERT_WARNING,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -59977,7 +59977,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_14: *mut zend_string = *zend_known_strings
+    let mut __s_14: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_3 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_14).value.str_0 = __s_14 as *mut zend_string;
@@ -59991,7 +59991,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh15 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh15 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_15: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_ASSERT_WARNING_0).args
@@ -60010,12 +60010,12 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh16 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh16 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_ASSERT_EXCEPTION_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_ASSERT_EXCEPTION,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -60025,7 +60025,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_16: *mut zend_string = *zend_known_strings
+    let mut __s_16: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_3 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_16).value.str_0 = __s_16 as *mut zend_string;
@@ -60039,7 +60039,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh17 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh17 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_17: *mut zval =
         &raw mut (*(&raw mut (*attribute_Deprecated_const_ASSERT_EXCEPTION_0).args
@@ -60058,7 +60058,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh18 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh18 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 pub unsafe fn register_class___PHP_Incomplete_Class() -> *mut zend_class_entry {

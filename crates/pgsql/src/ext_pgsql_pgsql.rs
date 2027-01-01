@@ -3495,7 +3495,7 @@ unsafe fn php_pgsql_get_link_info(
         return;
     } else {
         let mut __z_4: *mut zval = return_value;
-        let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_4).value.str_0 = __s_1 as *mut zend_string;
         (*__z_4).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -5785,7 +5785,7 @@ pub unsafe fn zif_pg_last_notice(
                 notice = zend_hash_get_current_data(notices) as *mut zval;
                 if php_zend_type_core::ptr_is_absent(notice.is_null()) {
                     let mut __z_1: *mut zval = return_value;
-                    let mut __s: *mut zend_string = zend_empty_string
+                    let mut __s: *mut zend_string = zend_empty_string.get()
                         as *mut zend_string;
                     (*__z_1).value.str_0 = __s as *mut zend_string;
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -5803,7 +5803,7 @@ pub unsafe fn zif_pg_last_notice(
                 return;
             } else {
                 let mut __z_2: *mut zval = return_value;
-                let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_2).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 return;
@@ -5889,7 +5889,7 @@ unsafe fn get_field_name(
         if php_zend_type_core::ptr_is_present(result.is_null()) {
             PQclear(result);
         }
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     let mut num_rows: ::core::ffi::c_int = PQntuples(result);
     let mut oid_offset: ::core::ffi::c_int = PQfnumber(
@@ -12508,7 +12508,7 @@ pub unsafe fn zif_pg_copy_to(
     }
     pgsql = (*link).conn;
     if php_zend_type_core::ptr_is_absent(pg_delimiter.is_null()) {
-        pg_delimiter = zend_one_char_string['\t' as i32 as usize] as *mut zend_string;
+        pg_delimiter = (*zend_one_char_string.as_ptr())['\t' as i32 as usize] as *mut zend_string;
     } else if php_zend_type_core::value_is_not_one((*pg_delimiter).len) {
         zend_argument_value_error(
             3 as uint32_t,
@@ -12917,7 +12917,7 @@ pub unsafe fn zif_pg_copy_from(
     }
     pgsql = (*link).conn;
     if php_zend_type_core::ptr_is_absent(pg_delimiter.is_null()) {
-        pg_delimiter = zend_one_char_string['\t' as i32 as usize] as *mut zend_string;
+        pg_delimiter = (*zend_one_char_string.as_ptr())['\t' as i32 as usize] as *mut zend_string;
     } else if php_zend_type_core::value_is_not_one((*pg_delimiter).len) {
         zend_argument_value_error(
             4 as uint32_t,
@@ -17413,11 +17413,11 @@ unsafe fn php_pgsql_get_data_type(
 ) -> php_pgsql_data_type {
     if zend_string_equals(
         type_name as *const zend_string,
-        *zend_known_strings.offset(ZEND_STR_BOOL as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_BOOL as ::core::ffi::c_int as isize),
     ) as ::core::ffi::c_int != 0
         || zend_string_equals(
             type_name as *const zend_string,
-            *zend_known_strings.offset(ZEND_STR_BOOLEAN as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_BOOLEAN as ::core::ffi::c_int as isize),
         ) as ::core::ffi::c_int != 0
     {
         return PG_BOOL;
@@ -18052,7 +18052,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_1: *mut zval = &raw mut new_val;
-                                let mut __s: *mut zend_string = *zend_known_strings
+                                let mut __s: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_1).value.str_0 = __s as *mut zend_string;
@@ -18275,7 +18275,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_8: *mut zval = &raw mut new_val;
-                            let mut __s_6: *mut zend_string = *zend_known_strings
+                            let mut __s_6: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_8).value.str_0 = __s_6 as *mut zend_string;
@@ -18338,7 +18338,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_9: *mut zval = &raw mut new_val;
-                                let mut __s_7: *mut zend_string = *zend_known_strings
+                                let mut __s_7: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_9).value.str_0 = __s_7 as *mut zend_string;
@@ -18381,7 +18381,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_13: *mut zval = &raw mut new_val;
-                            let mut __s_9: *mut zend_string = *zend_known_strings
+                            let mut __s_9: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_13).value.str_0 = __s_9 as *mut zend_string;
@@ -18444,7 +18444,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_14: *mut zval = &raw mut new_val;
-                                let mut __s_10: *mut zend_string = *zend_known_strings
+                                let mut __s_10: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_14).value.str_0 = __s_10 as *mut zend_string;
@@ -18509,7 +18509,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_19: *mut zval = &raw mut new_val;
-                            let mut __s_13: *mut zend_string = *zend_known_strings
+                            let mut __s_13: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_19).value.str_0 = __s_13 as *mut zend_string;
@@ -18580,7 +18580,7 @@ pub unsafe fn php_pgsql_convert(
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 if php_zend_type_core::flags_any_set(opt, PGSQL_CONV_FORCE_NULL as zend_ulong) {
                                     let mut __z_20: *mut zval = &raw mut new_val;
-                                    let mut __s_14: *mut zend_string = *zend_known_strings
+                                    let mut __s_14: *mut zend_string = *zend_known_strings.get()
                                         .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                         as *mut zend_string;
                                     (*__z_20).value.str_0 = __s_14 as *mut zend_string;
@@ -18670,7 +18670,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_25: *mut zval = &raw mut new_val;
-                            let mut __s_18: *mut zend_string = *zend_known_strings
+                            let mut __s_18: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_25).value.str_0 = __s_18 as *mut zend_string;
@@ -18745,7 +18745,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_26: *mut zval = &raw mut new_val;
-                                let mut __s_19: *mut zend_string = *zend_known_strings
+                                let mut __s_19: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_26).value.str_0 = __s_19 as *mut zend_string;
@@ -18789,7 +18789,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_30: *mut zval = &raw mut new_val;
-                            let mut __s_21: *mut zend_string = *zend_known_strings
+                            let mut __s_21: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_30).value.str_0 = __s_21 as *mut zend_string;
@@ -18851,7 +18851,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_31: *mut zval = &raw mut new_val;
-                                let mut __s_22: *mut zend_string = *zend_known_strings
+                                let mut __s_22: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_31).value.str_0 = __s_22 as *mut zend_string;
@@ -18891,7 +18891,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_33: *mut zval = &raw mut new_val;
-                            let mut __s_24: *mut zend_string = *zend_known_strings
+                            let mut __s_24: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_33).value.str_0 = __s_24 as *mut zend_string;
@@ -18964,7 +18964,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_34: *mut zval = &raw mut new_val;
-                                let mut __s_25: *mut zend_string = *zend_known_strings
+                                let mut __s_25: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_34).value.str_0 = __s_25 as *mut zend_string;
@@ -19024,7 +19024,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_37: *mut zval = &raw mut new_val;
-                            let mut __s_28: *mut zend_string = *zend_known_strings
+                            let mut __s_28: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_37).value.str_0 = __s_28 as *mut zend_string;
@@ -19087,7 +19087,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_38: *mut zval = &raw mut new_val;
-                                let mut __s_29: *mut zend_string = *zend_known_strings
+                                let mut __s_29: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_38).value.str_0 = __s_29 as *mut zend_string;
@@ -19123,7 +19123,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_40: *mut zval = &raw mut new_val;
-                            let mut __s_31: *mut zend_string = *zend_known_strings
+                            let mut __s_31: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_40).value.str_0 = __s_31 as *mut zend_string;
@@ -19186,7 +19186,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_41: *mut zval = &raw mut new_val;
-                                let mut __s_32: *mut zend_string = *zend_known_strings
+                                let mut __s_32: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_41).value.str_0 = __s_32 as *mut zend_string;
@@ -19222,7 +19222,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_43: *mut zval = &raw mut new_val;
-                            let mut __s_34: *mut zend_string = *zend_known_strings
+                            let mut __s_34: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_43).value.str_0 = __s_34 as *mut zend_string;
@@ -19285,7 +19285,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_44: *mut zval = &raw mut new_val;
-                                let mut __s_35: *mut zend_string = *zend_known_strings
+                                let mut __s_35: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_44).value.str_0 = __s_35 as *mut zend_string;
@@ -19321,7 +19321,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_46: *mut zval = &raw mut new_val;
-                            let mut __s_37: *mut zend_string = *zend_known_strings
+                            let mut __s_37: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_46).value.str_0 = __s_37 as *mut zend_string;
@@ -19384,7 +19384,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_47: *mut zval = &raw mut new_val;
-                                let mut __s_38: *mut zend_string = *zend_known_strings
+                                let mut __s_38: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_47).value.str_0 = __s_38 as *mut zend_string;
@@ -19476,7 +19476,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_51: *mut zval = &raw mut new_val;
-                            let mut __s_41: *mut zend_string = *zend_known_strings
+                            let mut __s_41: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_51).value.str_0 = __s_41 as *mut zend_string;
@@ -19539,7 +19539,7 @@ pub unsafe fn php_pgsql_convert(
                         IS_STRING => {
                             if (*(*val).value.str_0).len == 0 as size_t {
                                 let mut __z_52: *mut zval = &raw mut new_val;
-                                let mut __s_42: *mut zend_string = *zend_known_strings
+                                let mut __s_42: *mut zend_string = *zend_known_strings.get()
                                     .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                     as *mut zend_string;
                                 (*__z_52).value.str_0 = __s_42 as *mut zend_string;
@@ -19575,7 +19575,7 @@ pub unsafe fn php_pgsql_convert(
                         }
                         IS_NULL => {
                             let mut __z_54: *mut zval = &raw mut new_val;
-                            let mut __s_44: *mut zend_string = *zend_known_strings
+                            let mut __s_44: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z_54).value.str_0 = __s_44 as *mut zend_string;
@@ -34354,7 +34354,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34363,7 +34363,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34376,7 +34376,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh11 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh11 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_errormessage_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_last_error() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34401,7 +34401,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh12 = *zend_known_strings
+    *fresh12 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_numrows_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34410,7 +34410,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34419,7 +34419,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34432,7 +34432,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh13 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh13 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_numrows_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_num_rows() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34457,7 +34457,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh14 = *zend_known_strings
+    *fresh14 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_numfields_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34466,7 +34466,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34475,7 +34475,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_3: *mut zend_string = *zend_known_strings
+    let mut __s_3: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34488,7 +34488,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh15 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh15 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_numfields_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_num_fields() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34513,7 +34513,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh16 = *zend_known_strings
+    *fresh16 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_cmdtuples_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34522,7 +34522,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34531,7 +34531,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_5: *mut zend_string = *zend_known_strings
+    let mut __s_5: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
     (*__z_5).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34544,7 +34544,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh17 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh17 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_cmdtuples_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_affected_rows() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34570,7 +34570,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh18 = *zend_known_strings
+    *fresh18 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldname_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34579,7 +34579,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34588,7 +34588,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_7: *mut zend_string = *zend_known_strings
+    let mut __s_7: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
     (*__z_7).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34601,7 +34601,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh19 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh19 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldname_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_field_name() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34626,7 +34626,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh20 = *zend_known_strings
+    *fresh20 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldsize_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34635,7 +34635,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34644,7 +34644,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_9: *mut zend_string = *zend_known_strings
+    let mut __s_9: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
     (*__z_9).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_9).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34657,7 +34657,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh21 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh21 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldsize_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_field_size() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34682,7 +34682,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh22 = *zend_known_strings
+    *fresh22 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldtype_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34691,7 +34691,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34700,7 +34700,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_11: *mut zend_string = *zend_known_strings
+    let mut __s_11: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_11).value.str_0 = __s_11 as *mut zend_string;
     (*__z_11).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_11).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34713,7 +34713,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh23 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh23 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldtype_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_field_type() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34738,7 +34738,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh24 = *zend_known_strings
+    *fresh24 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldnum_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34747,7 +34747,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34756,7 +34756,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_13: *mut zend_string = *zend_known_strings
+    let mut __s_13: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_13).value.str_0 = __s_13 as *mut zend_string;
     (*__z_13).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_13).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34769,7 +34769,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh25 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh25 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldnum_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_field_num() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34794,7 +34794,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh26 = *zend_known_strings
+    *fresh26 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_result_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34803,7 +34803,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34812,7 +34812,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_15: *mut zend_string = *zend_known_strings
+    let mut __s_15: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_15).value.str_0 = __s_15 as *mut zend_string;
     (*__z_15).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_15).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34825,7 +34825,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh27 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh27 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_result_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_fetch_result() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34850,7 +34850,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh28 = *zend_known_strings
+    *fresh28 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldprtlen_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34859,7 +34859,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34868,7 +34868,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_17: *mut zend_string = *zend_known_strings
+    let mut __s_17: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_17).value.str_0 = __s_17 as *mut zend_string;
     (*__z_17).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_17).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34881,7 +34881,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh29 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh29 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldprtlen_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_field_prtlen() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34906,7 +34906,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh30 = *zend_known_strings
+    *fresh30 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldisnull_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34915,7 +34915,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34924,7 +34924,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_19: *mut zend_string = *zend_known_strings
+    let mut __s_19: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_19).value.str_0 = __s_19 as *mut zend_string;
     (*__z_19).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_19).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34937,7 +34937,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh31 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh31 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_fieldisnull_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_field_is_null() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -34963,7 +34963,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh32 = *zend_known_strings
+    *fresh32 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_freeresult_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -34972,7 +34972,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -34981,7 +34981,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_21: *mut zend_string = *zend_known_strings
+    let mut __s_21: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_21).value.str_0 = __s_21 as *mut zend_string;
     (*__z_21).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_21).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -34994,7 +34994,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh33 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh33 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_freeresult_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_free_result() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35019,7 +35019,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh34 = *zend_known_strings
+    *fresh34 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_getlastoid_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35028,7 +35028,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35037,7 +35037,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_23: *mut zend_string = *zend_known_strings
+    let mut __s_23: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_23).value.str_0 = __s_23 as *mut zend_string;
     (*__z_23).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_23).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35050,7 +35050,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh35 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh35 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_getlastoid_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_last_oid() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35075,7 +35075,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh36 = *zend_known_strings
+    *fresh36 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_locreate_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35084,7 +35084,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35093,7 +35093,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_25: *mut zend_string = *zend_known_strings
+    let mut __s_25: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_25).value.str_0 = __s_25 as *mut zend_string;
     (*__z_25).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_25).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35106,7 +35106,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh37 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh37 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_locreate_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_lo_create() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35131,7 +35131,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh38 = *zend_known_strings
+    *fresh38 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_lounlink_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35140,7 +35140,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35149,7 +35149,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_27: *mut zend_string = *zend_known_strings
+    let mut __s_27: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_27).value.str_0 = __s_27 as *mut zend_string;
     (*__z_27).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_27).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35162,7 +35162,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh39 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh39 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_lounlink_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_lo_unlink() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35187,7 +35187,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh40 = *zend_known_strings
+    *fresh40 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loopen_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35196,7 +35196,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35205,7 +35205,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_29: *mut zend_string = *zend_known_strings
+    let mut __s_29: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_29).value.str_0 = __s_29 as *mut zend_string;
     (*__z_29).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_29).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35218,7 +35218,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh41 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh41 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loopen_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_lo_open() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35241,7 +35241,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh42 = *zend_known_strings
+    *fresh42 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loclose_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35250,7 +35250,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35259,7 +35259,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_31: *mut zend_string = *zend_known_strings
+    let mut __s_31: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_31).value.str_0 = __s_31 as *mut zend_string;
     (*__z_31).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_31).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35272,7 +35272,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh43 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh43 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loclose_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_lo_close() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35297,7 +35297,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh44 = *zend_known_strings
+    *fresh44 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loread_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35306,7 +35306,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35315,7 +35315,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_33: *mut zend_string = *zend_known_strings
+    let mut __s_33: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_33).value.str_0 = __s_33 as *mut zend_string;
     (*__z_33).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_33).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35328,7 +35328,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh45 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh45 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loread_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_lo_read() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35351,7 +35351,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh46 = *zend_known_strings
+    *fresh46 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_lowrite_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35360,7 +35360,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35369,7 +35369,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_35: *mut zend_string = *zend_known_strings
+    let mut __s_35: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_35).value.str_0 = __s_35 as *mut zend_string;
     (*__z_35).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_35).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35382,7 +35382,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh47 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh47 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_lowrite_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_lo_write() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35407,7 +35407,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh48 = *zend_known_strings
+    *fresh48 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loreadall_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35416,7 +35416,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35425,7 +35425,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_37: *mut zend_string = *zend_known_strings
+    let mut __s_37: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_37).value.str_0 = __s_37 as *mut zend_string;
     (*__z_37).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_37).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35438,7 +35438,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh49 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh49 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loreadall_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_lo_read_all() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35463,7 +35463,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh50 = *zend_known_strings
+    *fresh50 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loimport_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35472,7 +35472,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35481,7 +35481,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_39: *mut zend_string = *zend_known_strings
+    let mut __s_39: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_39).value.str_0 = __s_39 as *mut zend_string;
     (*__z_39).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_39).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35494,7 +35494,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh51 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh51 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loimport_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_lo_import() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35519,7 +35519,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh52 = *zend_known_strings
+    *fresh52 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loexport_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35528,7 +35528,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35537,7 +35537,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_41: *mut zend_string = *zend_known_strings
+    let mut __s_41: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_41).value.str_0 = __s_41 as *mut zend_string;
     (*__z_41).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_41).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35550,7 +35550,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh53 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh53 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_loexport_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_lo_export() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35575,7 +35575,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh54 = *zend_known_strings
+    *fresh54 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_setclientencoding_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35584,7 +35584,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35593,7 +35593,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_43: *mut zend_string = *zend_known_strings
+    let mut __s_43: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_43).value.str_0 = __s_43 as *mut zend_string;
     (*__z_43).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_43).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35606,7 +35606,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh55 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh55 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_setclientencoding_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_set_client_encoding() instead\0" as *const u8
@@ -35633,7 +35633,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh56 = *zend_known_strings
+    *fresh56 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_pg_clientencoding_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -35642,7 +35642,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35651,7 +35651,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_45: *mut zend_string = *zend_known_strings
+    let mut __s_45: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_45).value.str_0 = __s_45 as *mut zend_string;
     (*__z_45).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_45).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35664,7 +35664,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh57 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh57 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_pg_clientencoding_0_arg1_str: *mut zend_string = zend_string_init(
         b"use pg_client_encoding() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -35690,7 +35690,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh58 = *zend_known_strings
+    *fresh58 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
@@ -35700,14 +35700,14 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
     let mut attribute_Deprecated_const_PGSQL_LIBPQ_VERSION_STR_0: *mut zend_attribute = zend_add_global_constant_attribute(
         const_PGSQL_LIBPQ_VERSION_STR,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -35716,7 +35716,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_47: *mut zend_string = *zend_known_strings
+    let mut __s_47: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_47).value.str_0 = __s_47 as *mut zend_string;
     (*__z_47).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_47).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -35729,7 +35729,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh59 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh59 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_PGSQL_LIBPQ_VERSION_STR_0_arg1_str: *mut zend_string = zend_string_init(
         b"as it is the same as PGSQL_LIBPQ_VERSION\0" as *const u8
@@ -35756,7 +35756,7 @@ unsafe fn register_pgsql_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh60 = *zend_known_strings
+    *fresh60 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
 }
 unsafe fn register_class_PgSql_Connection() -> *mut zend_class_entry {

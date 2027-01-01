@@ -768,7 +768,7 @@ unsafe fn pdo_sqlite_stmt_param_hook(
                                 let mut __s: *mut zend_string = if php_zend_type_core::ptr_is_present(mem.is_null()) {
                                     mem
                                 } else {
-                                    zend_empty_string as *mut zend_string
+                                    zend_empty_string.get() as *mut zend_string
                                 };
                                 (*__z).value.str_0 = __s as *mut zend_string;
                                 (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -1086,7 +1086,7 @@ unsafe fn pdo_sqlite_stmt_col_meta(
             add_assoc_str(
                 return_value,
                 b"native_type\0" as *const u8 as *const ::core::ffi::c_char,
-                *zend_known_strings.offset(ZEND_STR_NULL_LOWERCASE as ::core::ffi::c_int as isize)
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NULL_LOWERCASE as ::core::ffi::c_int as isize)
                     as *mut zend_string,
             );
             add_assoc_long(
@@ -1100,7 +1100,7 @@ unsafe fn pdo_sqlite_stmt_col_meta(
             add_assoc_str(
                 return_value,
                 b"native_type\0" as *const u8 as *const ::core::ffi::c_char,
-                *zend_known_strings.offset(ZEND_STR_DOUBLE as ::core::ffi::c_int as isize)
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_DOUBLE as ::core::ffi::c_int as isize)
                     as *mut zend_string,
             );
             add_assoc_long(
@@ -1124,7 +1124,7 @@ unsafe fn pdo_sqlite_stmt_col_meta(
             add_assoc_str(
                 return_value,
                 b"native_type\0" as *const u8 as *const ::core::ffi::c_char,
-                *zend_known_strings.offset(ZEND_STR_INTEGER as ::core::ffi::c_int as isize)
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_INTEGER as ::core::ffi::c_int as isize)
                     as *mut zend_string,
             );
             add_assoc_long(
@@ -1143,7 +1143,7 @@ unsafe fn pdo_sqlite_stmt_col_meta(
             add_assoc_str(
                 return_value,
                 b"native_type\0" as *const u8 as *const ::core::ffi::c_char,
-                *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
                     as *mut zend_string,
             );
             add_assoc_long(

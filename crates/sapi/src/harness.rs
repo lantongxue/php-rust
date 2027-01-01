@@ -5815,7 +5815,7 @@ pub unsafe fn request_startup() {
     // wrappers need it: `php_stream_get_uri_parser`
     // (main/streams.c) calls `php_uri_get_parser(NULL)` on every
     // URL open, and without the MINIT that is a gen-shim abort.
-    // Needs zend_ce_exception / zend_ce_error (registered above)
+    // Needs zend_ce_exception / zend_ce_error.get() (registered above)
     // and EG(current_module) (set above). The whatwg RINIT is not
     // called — it only initialises per-request whatwg state, and
     // the stream stack uses the php_parse_url parser. Round 16:
@@ -6148,7 +6148,7 @@ pub unsafe fn request_startup() {
     // per request like the date/hash classes (the class table is
     // rebuilt per request; the handler-struct setup inside is
     // idempotent). They need EG(current_module) (set above) and
-    // zend_ce_exception/zend_ce_error (registered above). The
+    // zend_ce_exception/zend_ce_error.get() (registered above). The
     // classes + MT_RAND_MT19937/MT_RAND_PHP constants + RINIT
     // moved to after pdo_sqlite in round 46 (C's sorted order
     // has random after pdo_sqlite); the table runs in phase 1 above
@@ -6293,7 +6293,7 @@ pub unsafe fn request_startup() {
     // already registers per request below — a second call
     // would duplicate every constant), so the class is
     // registered directly here, right after the default-classes
-    // sequence that provides its parent zend_ce_error. Without
+    // sequence that provides its parent (*zend_ce_error.as_ptr()). Without
     // it `catch (AssertionError $e)` never matches and
     // assert(false) is an uncaught fatal.
     // (register_class_AssertionError made pub in
@@ -6312,7 +6312,7 @@ pub unsafe fn request_startup() {
     // the throw used a NULL ce.)
     if !fast_request {
     ast::assertion_error_ce.set(std::mem::transmute(bf::register_class_AssertionError(
-            std::mem::transmute(ex::zend_ce_error),
+            std::mem::transmute(ex::zend_ce_error.get()),
         )));
     }
     // Round 17: RoundingMode enum (`register_class_RoundingMode`,
@@ -6342,7 +6342,7 @@ pub unsafe fn request_startup() {
     // `zend_register_functions` before any method is processed
     // (bisected 2026-12-02: the crash was in
     // `register_class_php_user_filter`, not in the property
-    // declarations or `zend_empty_string`).
+    // declarations or `zend_empty_string.get()`).
     // PER REQUEST, not Once: php_init_stream_wrappers re-inits
     // the filters hash every request, so the standard-filter
     // factories must be re-registered each time; the dtors

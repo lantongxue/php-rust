@@ -903,7 +903,7 @@ unsafe fn php_fsockopen_stream(
             4079266766334011328 => {
                 zval_ptr_safe_dtor(_zv_7 as *mut zval);
                 let mut __z_7: *mut zval = _zv_7;
-                let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_7).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_7).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }

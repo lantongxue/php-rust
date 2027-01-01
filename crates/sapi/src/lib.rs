@@ -31,7 +31,7 @@ pub mod zend_alloc_shim_generated;
 /// before any allocation. It mirrors the C engine calling
 /// `start_memory_manager()` during startup (Zend/zend_alloc.c). It also
 /// runs `zend_interned_strings_init()` (Zend/zend_string.c), which builds
-/// the interned `zend_empty_string`, the 256 one-char strings and the
+/// the interned `zend_empty_string.get()`, the 256 one-char strings and the
 /// known-strings table that `zend_long_to_str` / `zend_double_to_str` /
 /// `zval_get_string_func` read — without it those return null pointers.
 /// The lock is required because Rust runs a test binary's tests on

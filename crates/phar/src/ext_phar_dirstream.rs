@@ -1016,7 +1016,7 @@ pub unsafe fn phar_wrapper_open_dir(
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         _efree(error as *mut ::core::ffi::c_void);
     }
-    if zend_string_equals((*resource).path, zend_one_char_string['/' as i32 as usize]) {
+    if zend_string_equals((*resource).path, (*zend_one_char_string.as_ptr())['/' as i32 as usize]) {
         php_url_free(resource);
         return phar_make_dirstream(
             b"/\0" as *const u8 as *const ::core::ffi::c_char,

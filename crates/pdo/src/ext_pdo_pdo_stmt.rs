@@ -1772,7 +1772,7 @@ unsafe fn fetch_value(
                 if zval_get_type(dest) as ::core::ffi::c_int == IS_FALSE {
                     zval_ptr_dtor_nogc(dest as *mut zval);
                     let mut __z: *mut zval = dest;
-                    let mut __s: *mut zend_string = zend_one_char_string['0' as i32 as usize];
+                    let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())['0' as i32 as usize];
                     (*__z).value.str_0 = __s as *mut zend_string;
                     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else if zval_get_type(dest) as ::core::ffi::c_int == IS_RESOURCE {
@@ -1791,7 +1791,7 @@ unsafe fn fetch_value(
                     zval_ptr_dtor_nogc(dest as *mut zval);
                     if php_zend_type_core::ptr_is_absent(str.is_null()) {
                         let mut __z_0: *mut zval = dest;
-                        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     } else {
@@ -1833,7 +1833,7 @@ unsafe fn fetch_value(
             == PDO_NULL_TO_STRING as ::core::ffi::c_int
     {
         let mut __z_3: *mut zval = dest;
-        let mut __s_2: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_2: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_3).value.str_0 = __s_2 as *mut zend_string;
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }

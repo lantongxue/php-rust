@@ -1971,7 +1971,7 @@ unsafe fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals)
 pub unsafe fn random_register_classes() {
     random_ce_Random_Engine.set(register_class_Random_Engine());
     random_ce_Random_CryptoSafeEngine.set(register_class_Random_CryptoSafeEngine(random_ce_Random_Engine.get()));
-    random_ce_Random_RandomError.set(register_class_Random_RandomError(zend_ce_error));
+    random_ce_Random_RandomError.set(register_class_Random_RandomError(zend_ce_error.get()));
     random_ce_Random_BrokenRandomEngineError =
         register_class_Random_BrokenRandomEngineError(random_ce_Random_RandomError.get());
     random_ce_Random_RandomException = register_class_Random_RandomException(zend_ce_exception);
@@ -4389,7 +4389,7 @@ pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) as *mut zend_function,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -4398,7 +4398,7 @@ pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -4412,7 +4412,7 @@ pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh6 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh6 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_lcg_value_0_arg1_str: *mut zend_string = zend_string_init(
         b"use \\Random\\Randomizer::getFloat() instead\0" as *const u8
@@ -4440,12 +4440,12 @@ pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh7 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh7 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MT_RAND_PHP_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_MT_RAND_PHP,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -4455,7 +4455,7 @@ pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_3 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
@@ -4469,7 +4469,7 @@ pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh8 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh8 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_MT_RAND_PHP_0_arg1_str: *mut zend_string = zend_string_init(
         b"as it uses a biased non-standard variant of Mt19937\0" as *const u8
@@ -4498,7 +4498,7 @@ pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh9 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh9 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class_Random_Engine_Mt19937(

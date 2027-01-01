@@ -865,7 +865,7 @@ pub unsafe fn php_exec(
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             } else {
                 let mut __z_0: *mut zval = return_value;
-                let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }
@@ -1126,7 +1126,7 @@ pub unsafe fn php_escape_shell_cmd(
                 as *const ::core::ffi::c_char,
             cmd_max_len,
         );
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     let mut cmd: *mut zend_string =
         zend_string_safe_alloc(2 as size_t, l, 0 as size_t, false)
@@ -1150,7 +1150,7 @@ pub unsafe fn php_escape_shell_cmd(
             cmd_max_len,
         );
         zend_string_release_ex(cmd as *mut zend_string, false);
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     if estimate.wrapping_sub(y as uint64_t) > 4096 as uint64_t {
         cmd = zend_string_truncate(cmd as *mut zend_string, y, false)
@@ -1175,7 +1175,7 @@ pub unsafe fn php_escape_shell_arg(
                 as *const ::core::ffi::c_char,
             cmd_max_len,
         );
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     let mut cmd: *mut zend_string =
         zend_string_safe_alloc(4 as size_t, l, 2 as size_t, false)
@@ -1199,7 +1199,7 @@ pub unsafe fn php_escape_shell_arg(
             cmd_max_len,
         );
         zend_string_release_ex(cmd as *mut zend_string, false);
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     if estimate.wrapping_sub(y as uint64_t) > 4096 as uint64_t {
         cmd = zend_string_truncate(cmd as *mut zend_string, y, false)
@@ -1287,7 +1287,7 @@ pub unsafe fn zif_escapeshellcmd(
             }) as uint32_t;
     } else {
         let mut __z_1: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     };

@@ -1969,7 +1969,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
     }
     replaced = zend_string_falloc(maxlen, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(replaced.is_null()) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     len = 0 as size_t;
     cursor = 0 as size_t;
@@ -1992,7 +1992,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
             ) as *mut zend_string;
             if php_zend_type_core::ptr_is_absent(new_replaced.is_null()) {
                 zend_string_release(replaced as *mut zend_string);
-                return zend_empty_string as *mut zend_string;
+                return zend_empty_string.get() as *mut zend_string;
             }
             replaced = new_replaced;
             maxlen = maxlen.wrapping_add(128 as size_t);
@@ -2011,7 +2011,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
                 len = len.wrapping_add(replacement_len);
             } else {
                 zend_string_efree(replaced as *mut zend_string);
-                return zend_empty_string as *mut zend_string;
+                return zend_empty_string.get() as *mut zend_string;
             }
         } else {
             mbsequence = old.offset(cursor_before as isize) as *const ::core::ffi::c_uchar;
@@ -2446,7 +2446,7 @@ unsafe fn php_html_entities(
     }
     if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_3: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_3).value.str_0 = __s as *mut zend_string;
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;

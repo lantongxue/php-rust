@@ -2326,7 +2326,7 @@ unsafe fn sxe_xmlNodeListGetString(
         ) as *mut zend_string;
         xmlFree.expect("non-null function pointer")(tmp as *mut ::core::ffi::c_void);
     } else {
-        res = zend_empty_string as *mut zend_string;
+        res = zend_empty_string.get() as *mut zend_string;
     }
     return res;
 }
@@ -3760,7 +3760,7 @@ pub unsafe fn zim_SimpleXMLElement_getName(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -4198,7 +4198,7 @@ pub unsafe fn zim_SimpleXMLElement___toString(
     {
         zval_ptr_dtor(return_value as *mut zval);
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -4615,7 +4615,7 @@ unsafe fn php_sxe_find_fptr_count(
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         let mut fptr_count: *mut zend_function = zend_hash_find_ptr(
             &raw mut (*ce).function_table,
-            *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
         ) as *mut zend_function;
         if (*fptr_count).common.scope != ce_SimpleXMLElement.get() {
             return fptr_count;
@@ -4655,7 +4655,7 @@ pub unsafe fn zif_simplexml_load_file(
     >();
     let mut filename_len: size_t = 0;
     let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
-    let mut ns: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut ns: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut options: zend_long = 0 as zend_long;
     let mut ce: *mut zend_class_entry = ce_SimpleXMLElement.get();
     let mut fptr_count: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -4756,7 +4756,7 @@ pub unsafe fn zif_simplexml_load_string(
     >();
     let mut data_len: size_t = 0;
     let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
-    let mut ns: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut ns: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut options: zend_long = 0 as zend_long;
     let mut ce: *mut zend_class_entry = ce_SimpleXMLElement.get();
     let mut fptr_count: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -4877,7 +4877,7 @@ pub unsafe fn zim_SimpleXMLElement___construct(
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut ns: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut ns: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut data_len: size_t = 0;
     let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
     let mut options: zend_long = 0 as zend_long;

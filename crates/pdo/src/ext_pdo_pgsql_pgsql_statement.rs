@@ -1293,7 +1293,7 @@ unsafe fn pgsql_stmt_param_hook(
                                     }) as uint32_t;
                                 } else {
                                     let mut __z_0: *mut zval = parameter;
-                                    let mut __s_0: *mut zend_string = zend_empty_string
+                                    let mut __s_0: *mut zend_string = zend_empty_string.get()
                                         as *mut zend_string;
                                     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;

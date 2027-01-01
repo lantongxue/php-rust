@@ -1223,7 +1223,7 @@ pub unsafe fn zif_stream_socket_client(
             13675415059418534261 => {
                 zval_ptr_safe_dtor(_zv_6 as *mut zval);
                 let mut __z_6: *mut zval = _zv_6;
-                let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_6).value.str_0 = __s as *mut zend_string;
                 (*__z_6).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }
@@ -1617,7 +1617,7 @@ pub unsafe fn zif_stream_socket_server(
             3572425641708775291 => {
                 zval_ptr_safe_dtor(_zv_5 as *mut zval);
                 let mut __z_5: *mut zval = _zv_5;
-                let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_5).value.str_0 = __s as *mut zend_string;
                 (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }
@@ -2801,7 +2801,7 @@ pub unsafe fn zif_stream_get_contents(
         return;
     } else {
         let mut __z_3: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_3).value.str_0 = __s_0 as *mut zend_string;
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;

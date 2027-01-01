@@ -1635,7 +1635,7 @@ pub unsafe fn zim_Phar_running(
     fname = zend_get_executed_filename_ex();
     if php_zend_type_core::ptr_is_absent(fname.is_null()) {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -1683,7 +1683,7 @@ pub unsafe fn zim_Phar_running(
         }
     }
     let mut __z_2: *mut zval = return_value;
-    let mut __s_2: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_2: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_2).value.str_0 = __s_2 as *mut zend_string;
     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
@@ -4605,7 +4605,7 @@ pub unsafe fn zim_Phar_buildFromIterator(
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut base: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut base: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut pass: _phar_t = _phar_t {
         p: ::core::ptr::null_mut::<phar_archive_object>(),
         c: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -8778,7 +8778,7 @@ pub unsafe fn zim_Phar_getStub(
             len = (*stub).uncompressed_filesize as size_t;
         } else {
             let mut __z: *mut zval = return_value;
-            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             return;
@@ -11051,7 +11051,7 @@ pub unsafe fn zim_PharFileInfo_getContent(
         return;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;

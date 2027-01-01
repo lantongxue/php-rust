@@ -3055,7 +3055,7 @@ unsafe fn to_zval_string(
         }
     } else {
         let mut __z_3: *mut zval = ret;
-        let mut __s_3: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_3: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_3).value.str_0 = __s_3 as *mut zend_string;
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
@@ -3161,7 +3161,7 @@ unsafe fn to_zval_stringr(
         }
     } else {
         let mut __z_3: *mut zval = ret;
-        let mut __s_3: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_3: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_3).value.str_0 = __s_3 as *mut zend_string;
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
@@ -3267,7 +3267,7 @@ unsafe fn to_zval_stringc(
         }
     } else {
         let mut __z_3: *mut zval = ret;
-        let mut __s_3: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_3: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_3).value.str_0 = __s_3 as *mut zend_string;
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
@@ -3355,7 +3355,7 @@ unsafe fn to_zval_base64(
         }
     } else {
         let mut __z_1: *mut zval = ret;
-        let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
@@ -3485,7 +3485,7 @@ unsafe fn to_zval_hexbin(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
         let mut __z_0: *mut zval = ret;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
@@ -3503,7 +3503,7 @@ unsafe fn get_serialization_string_from_zval(
                         b"Non-backed enums have no default serialization\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                    return zend_empty_string as *mut zend_string;
+                    return zend_empty_string.get() as *mut zend_string;
                 } else {
                     let mut value: *mut zval = zend_enum_fetch_case_value(&mut *((*data).value.obj as *mut zend_object));
                     return zval_get_string_func(value as *mut zval);

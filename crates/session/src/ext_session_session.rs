@@ -1923,7 +1923,7 @@ unsafe fn php_session_save_current_state(mut write: ::core::ffi::c_int) {
                         )(
                         &raw mut (*ps_globals.as_ptr()).mod_data,
                         (*ps_globals.as_ptr()).id,
-                        zend_empty_string as *mut zend_string,
+                        zend_empty_string.get() as *mut zend_string,
                         (*ps_globals.as_ptr()).gc_maxlifetime,
                     );
                 }
@@ -5072,7 +5072,7 @@ pub unsafe fn php_session_reset_id() -> zend_result {
     } else if php_zend_type_core::ptr_is_present(sid.is_null()) {
         zval_ptr_dtor(sid as *mut zval);
         let mut __z_0: *mut zval = sid;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
@@ -5098,7 +5098,7 @@ pub unsafe fn php_session_reset_id() -> zend_result {
         ) as *mut zend_string;
         let mut deprecation_attrib: *mut zend_attribute = zend_add_attribute(
             &raw mut (*new_sid_constant).attributes,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -5110,7 +5110,7 @@ pub unsafe fn php_session_reset_id() -> zend_result {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
             .value;
-        let mut __s_1: *mut zend_string = *zend_known_strings
+        let mut __s_1: *mut zend_string = *zend_known_strings.get()
             .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize) as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -5123,7 +5123,7 @@ pub unsafe fn php_session_reset_id() -> zend_result {
             as *mut zend_attribute_arg)
             .offset(0 as ::core::ffi::c_int as isize))
             .name;
-        *fresh0 = *zend_known_strings
+        *fresh0 = *zend_known_strings.get()
             .offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize) as *mut zend_string;
         let mut __z_2: *mut zval = &raw mut (*(&raw mut (*deprecation_attrib).args
             as *mut zend_attribute_arg)
@@ -5141,7 +5141,7 @@ pub unsafe fn php_session_reset_id() -> zend_result {
             as *mut zend_attribute_arg)
             .offset(1 as ::core::ffi::c_int as isize))
             .name;
-        *fresh1 = *zend_known_strings
+        *fresh1 = *zend_known_strings.get()
             .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     }
     apply_trans_sid = false;
@@ -6185,22 +6185,22 @@ pub unsafe fn zif_session_module_name(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     if php_zend_type_core::ptr_is_present(name.is_null()) {
         if (*name).len
-            == (**zend_known_strings
+            == (**zend_known_strings.get()
                 .offset(ZEND_STR_USER as ::core::ffi::c_int as isize))
                 .len
             && zend_binary_strcasecmp(
                 &raw mut (*name).val as *mut ::core::ffi::c_char,
                 (*name).len,
-                &raw mut (**zend_known_strings
+                &raw mut (**zend_known_strings.get()
                     .offset(ZEND_STR_USER as ::core::ffi::c_int as isize))
                     .val as *mut ::core::ffi::c_char,
-                (**zend_known_strings
+                (**zend_known_strings.get()
                     .offset(ZEND_STR_USER as ::core::ffi::c_int as isize))
                     .len,
             ) == 0
@@ -6275,7 +6275,7 @@ unsafe fn set_user_save_handler_ini() {
         strlen(b"session.save_handler\0" as *const u8 as *const ::core::ffi::c_char),
         false,
     ) as *mut zend_string;
-    ini_val = *zend_known_strings.offset(ZEND_STR_USER as ::core::ffi::c_int as isize)
+    ini_val = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USER as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*ps_globals.as_ptr()).set_handler = true;
     zend_alter_ini_entry(ini_name, ini_val, PHP_INI_USER, PHP_INI_STAGE_RUNTIME);
@@ -7166,7 +7166,7 @@ pub unsafe fn zif_session_id(
         }
     } else {
         let mut __z_1: *mut zval = return_value;
-        let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
@@ -7265,7 +7265,7 @@ pub unsafe fn zif_session_regenerate_id(
                 )(
                 &raw mut (*ps_globals.as_ptr()).mod_data,
                 (*ps_globals.as_ptr()).id,
-                zend_empty_string as *mut zend_string,
+                zend_empty_string.get() as *mut zend_string,
                 (*ps_globals.as_ptr()).gc_maxlifetime,
             );
         }

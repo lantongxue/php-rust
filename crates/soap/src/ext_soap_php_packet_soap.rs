@@ -842,7 +842,7 @@ pub unsafe fn parse_packet_soap(
         let mut faultcode: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
-        let mut lang: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut lang: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         let mut faultstring: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut faultactor: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut details: zval = _zval_struct {
