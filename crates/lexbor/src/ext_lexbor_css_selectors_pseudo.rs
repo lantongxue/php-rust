@@ -2378,10 +2378,11 @@ static lxb_css_selectors_pseudo_element_function_shs: php_zend_helpers::SyncStat
         next: 0 as size_t,
     },
 ]);
-pub unsafe fn lxb_css_selector_pseudo_class_by_name(
+pub fn lxb_css_selector_pseudo_class_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_selectors_pseudo_data_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = lexbor_shs_entry_get_lower_static(
         &raw const lxb_css_selectors_pseudo_class_shs as *const lexbor_shs_entry_t,
@@ -2392,6 +2393,7 @@ pub unsafe fn lxb_css_selector_pseudo_class_by_name(
         return ::core::ptr::null::<lxb_css_selectors_pseudo_data_t>();
     }
     return (*entry).value as *const lxb_css_selectors_pseudo_data_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_pseudo_class_function_by_name(
@@ -2418,10 +2420,11 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_class_function_by_id(
         as *const lxb_css_selectors_pseudo_data_func_t)
         .wrapping_offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
 }
-pub unsafe fn lxb_css_selector_pseudo_element_by_name(
+pub fn lxb_css_selector_pseudo_element_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_selectors_pseudo_data_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = lexbor_shs_entry_get_lower_static(
         &raw const lxb_css_selectors_pseudo_element_shs as *const lexbor_shs_entry_t,
@@ -2432,6 +2435,7 @@ pub unsafe fn lxb_css_selector_pseudo_element_by_name(
         return ::core::ptr::null::<lxb_css_selectors_pseudo_data_t>();
     }
     return (*entry).value as *const lxb_css_selectors_pseudo_data_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_pseudo_element_function_by_name(
@@ -2472,14 +2476,16 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_function_by_id(
         as *const lxb_css_selectors_pseudo_data_func_t)
         .wrapping_offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
 }
-pub unsafe fn lxb_css_selector_pseudo_function_can_empty(
+pub fn lxb_css_selector_pseudo_function_can_empty(
     mut id: ::core::ffi::c_uint,
     mut is_class: bool,
 ) -> bool {
+    unsafe {
     if is_class {
         return lxb_css_selectors_pseudo_data_pseudo_class_function[id as usize].empty;
     }
     return lxb_css_selectors_pseudo_data_pseudo_element_function[id as usize].empty;
+    }
 }
 fn run_static_initializers() {
 }

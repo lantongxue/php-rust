@@ -370,11 +370,12 @@ unsafe fn php_dom_iterator_get_nnmap(
     );
     return (*nnmap).ptr as *mut dom_nnodemap_object;
 }
-pub unsafe fn create_notation(
+pub fn create_notation(
     mut name: *const xmlChar,
     mut ExternalID: *const xmlChar,
     mut SystemID: *const xmlChar,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ret: xmlEntityPtr = xmlMalloc
         .expect(
             "non-null function pointer",
@@ -389,11 +390,13 @@ pub unsafe fn create_notation(
     (*ret).ExternalID = xmlStrdup(ExternalID);
     (*ret).SystemID = xmlStrdup(SystemID);
     return ret as xmlNodePtr;
+    }
 }
-pub unsafe fn php_dom_libxml_hash_iter(
+pub fn php_dom_libxml_hash_iter(
     mut ht: *mut xmlHashTable,
     mut index: ::core::ffi::c_int,
 ) -> *mut xmlNode {
+    unsafe {
     let mut htsize: ::core::ffi::c_int = 0;
     htsize = xmlHashSize(ht as xmlHashTablePtr);
     if htsize > 0 as ::core::ffi::c_int && index < htsize {
@@ -417,6 +420,7 @@ pub unsafe fn php_dom_libxml_hash_iter(
     } else {
         return ::core::ptr::null_mut::<xmlNode>()
     };
+    }
 }
 unsafe fn php_dom_iterator_dtor(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
@@ -433,9 +437,10 @@ unsafe fn php_dom_iterator_valid(
         return FAILURE
     };
 }
-pub unsafe fn php_dom_iterator_current_data(
+pub fn php_dom_iterator_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
+    unsafe {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
     return if zval_get_type(&raw mut (*iterator).curobj) as ::core::ffi::c_int == IS_NULL
     {
@@ -443,6 +448,7 @@ pub unsafe fn php_dom_iterator_current_data(
     } else {
         &raw mut (*iterator).curobj
     };
+    }
 }
 unsafe fn php_dom_iterator_current_key(
     mut iter: *mut zend_object_iterator,
@@ -569,11 +575,12 @@ static php_dom_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_iterator
         get_gc: None,
     }
 });
-pub unsafe fn php_dom_get_iterator(
+pub fn php_dom_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
+    unsafe {
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut objmap: *mut dom_nnodemap_object = ::core::ptr::null_mut::<
         dom_nnodemap_object,
@@ -684,6 +691,7 @@ pub unsafe fn php_dom_get_iterator(
         &raw mut (*iterator).curobj,
     );
     return &raw mut (*iterator).intern;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

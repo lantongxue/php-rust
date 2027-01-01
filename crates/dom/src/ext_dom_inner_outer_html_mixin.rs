@@ -1218,10 +1218,11 @@ unsafe fn dom_element_html_fragment_serialize(
         return smart_str_extract(&raw mut str);
     };
 }
-pub unsafe fn dom_element_inner_html_read(
+pub fn dom_element_inner_html_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut node: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(node.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1244,6 +1245,7 @@ pub unsafe fn dom_element_inner_html_read(
         IS_STRING_EX
     }) as uint32_t;
     return SUCCESS;
+    }
 }
 unsafe fn dom_html_fragment_lexbor_parse(
     mut document: *mut lxb_html_document_t,
@@ -1671,17 +1673,20 @@ unsafe fn dom_parse_fragment_ex(
         )
     };
 }
-pub unsafe fn dom_parse_fragment(
+pub fn dom_parse_fragment(
     mut obj: *mut dom_object,
     mut context_node: xmlNodePtr,
     mut input: *const zend_string,
 ) -> xmlNodePtr {
+    unsafe {
     return dom_parse_fragment_ex(obj, context_node, input, false_0 != 0);
+    }
 }
-pub unsafe fn dom_element_inner_html_write(
+pub fn dom_element_inner_html_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut context_node: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(context_node.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1727,11 +1732,13 @@ pub unsafe fn dom_element_inner_html_write(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
-pub unsafe fn dom_element_outer_html_read(
+pub fn dom_element_outer_html_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut this: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(this.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1787,11 +1794,13 @@ pub unsafe fn dom_element_outer_html_read(
         IS_STRING_EX
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_element_outer_html_write(
+pub fn dom_element_outer_html_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut this: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(this.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1857,6 +1866,7 @@ pub unsafe fn dom_element_outer_html_write(
         xmlFreeNode(parent);
     }
     return SUCCESS;
+    }
 }
 pub const LXB_ENCODING_REPLACEMENT_BYTES: *mut lxb_char_t = b"\xEF\xBF\xBD\0"
     as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;

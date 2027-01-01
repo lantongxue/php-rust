@@ -578,20 +578,23 @@ unsafe fn dom_quirks_opt(
     }
     return options;
 }
-pub unsafe fn dom_query_selector_find_single_callback(
+pub fn dom_query_selector_find_single_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut result: *mut xmlNodePtr = ctx as *mut xmlNodePtr;
     *result = node as xmlNodePtr;
     return LXB_STATUS_STOP as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn dom_query_selector_find_array_callback(
+pub fn dom_query_selector_find_array_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut qsa_ctx: *mut dom_query_selector_all_ctx = ctx
         as *mut dom_query_selector_all_ctx;
     let mut object: zval = _zval_struct {
@@ -602,12 +605,14 @@ pub unsafe fn dom_query_selector_find_array_callback(
     php_dom_create_object(node as xmlNodePtr, &raw mut object, (*qsa_ctx).intern);
     zend_hash_next_index_insert_new((*qsa_ctx).list, &raw mut object);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn dom_query_selector_find_matches_callback(
+pub fn dom_query_selector_find_matches_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut matches_ctx: *mut dom_query_selector_matches_ctx = ctx
         as *mut dom_query_selector_matches_ctx;
     if node == (*matches_ctx).reference {
@@ -615,6 +620,7 @@ pub unsafe fn dom_query_selector_find_matches_callback(
         return LXB_STATUS_STOP as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 unsafe fn dom_parse_selector(
     mut parser: *mut lxb_css_parser_t,
@@ -971,12 +977,13 @@ unsafe fn dom_query_closest(
     dom_selector_cleanup(&raw mut parser, &raw mut selectors, list);
     return ret;
 }
-pub unsafe fn dom_parent_node_query_selector(
+pub fn dom_parent_node_query_selector(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
     mut return_value: *mut zval,
     mut selectors_str: *const zend_string,
 ) {
+    unsafe {
     let mut result: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     if dom_query_selector_common(
         thisp as *const xmlNode,
@@ -995,13 +1002,15 @@ pub unsafe fn dom_parent_node_query_selector(
     } else {
         php_dom_create_object(result, return_value, intern);
     };
+    }
 }
-pub unsafe fn dom_parent_node_query_selector_all(
+pub fn dom_parent_node_query_selector_all(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
     mut return_value: *mut zval,
     mut selectors_str: *const zend_string,
 ) {
+    unsafe {
     let mut list: *mut HashTable = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
@@ -1040,13 +1049,15 @@ pub unsafe fn dom_parent_node_query_selector_all(
         (*mapptr).release_array = true_0 != 0;
         (*mapptr).handler = &raw const php_dom_obj_map_nodeset;
     };
+    }
 }
-pub unsafe fn dom_element_matches(
+pub fn dom_element_matches(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
     mut return_value: *mut zval,
     mut selectors_str: *const zend_string,
 ) {
+    unsafe {
     let mut ctx: dom_query_selector_matches_ctx = dom_query_selector_matches_ctx {
         reference: thisp as *const xmlNode,
         result: false_0 != 0,
@@ -1067,13 +1078,15 @@ pub unsafe fn dom_element_matches(
         }) as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn dom_element_closest(
+pub fn dom_element_closest(
     mut thisp: xmlNodePtr,
     mut intern: *mut dom_object,
     mut return_value: *mut zval,
     mut selectors_str: *const zend_string,
 ) {
+    unsafe {
     let mut result: *const xmlNode = dom_query_closest(
         thisp as *const xmlNode,
         intern,
@@ -1081,6 +1094,7 @@ pub unsafe fn dom_element_closest(
     );
     if php_zend_type_core::ptr_is_present(result.is_null()) {
         php_dom_create_object(result as xmlNodePtr, return_value, intern);
+    }
     }
 }
 use php_lexbor_helpers::lexbor_array_obj_get;

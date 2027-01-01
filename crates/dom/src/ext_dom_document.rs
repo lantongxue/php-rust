@@ -985,10 +985,11 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe fn dom_document_doctype_read(
+pub fn dom_document_doctype_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -997,18 +998,22 @@ pub unsafe fn dom_document_doctype_read(
     let mut dtdptr: xmlDtdPtr = xmlGetIntSubset(docp as *const xmlDoc);
     php_dom_create_nullable_object(dtdptr as xmlNodePtr, retval, obj);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_implementation_read(
+pub fn dom_document_implementation_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     php_dom_create_implementation(retval, false_0 != 0);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_document_element_read(
+pub fn dom_document_document_element_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1017,11 +1022,13 @@ pub unsafe fn dom_document_document_element_read(
     let mut root: xmlNodePtr = xmlDocGetRootElement(docp as *const xmlDoc);
     php_dom_create_nullable_object(root, retval, obj);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_encoding_read(
+pub fn dom_document_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1043,11 +1050,13 @@ pub unsafe fn dom_document_encoding_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_actual_encoding_read(
+pub fn dom_document_actual_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
@@ -1061,11 +1070,13 @@ pub unsafe fn dom_document_actual_encoding_read(
         }
     }
     return dom_document_encoding_read(obj, retval);
+    }
 }
-pub unsafe fn dom_document_encoding_write(
+pub fn dom_document_encoding_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut str: *const zend_string = ::core::ptr::null::<zend_string>();
     let mut handler: xmlCharEncodingHandlerPtr = ::core::ptr::null_mut::<
         xmlCharEncodingHandler,
@@ -1098,11 +1109,13 @@ pub unsafe fn dom_document_encoding_write(
         b"Invalid document encoding\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAILURE;
+    }
 }
-pub unsafe fn dom_document_standalone_read(
+pub fn dom_document_standalone_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1114,11 +1127,13 @@ pub unsafe fn dom_document_standalone_read(
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_standalone_write(
+pub fn dom_document_standalone_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1127,11 +1142,13 @@ pub unsafe fn dom_document_standalone_write(
     (*docp).standalone = (zval_get_type(newval) as ::core::ffi::c_int == IS_TRUE)
         as ::core::ffi::c_int;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_version_read(
+pub fn dom_document_version_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1153,11 +1170,13 @@ pub unsafe fn dom_document_version_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_version_write(
+pub fn dom_document_version_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1200,11 +1219,13 @@ pub unsafe fn dom_document_version_write(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *const xmlChar,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_strict_error_checking_read(
+pub fn dom_document_strict_error_checking_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
         (*obj).document,
     );
@@ -1214,21 +1235,25 @@ pub unsafe fn dom_document_strict_error_checking_read(
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_strict_error_checking_write(
+pub fn dom_document_strict_error_checking_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
         let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
         (*doc_prop).stricterror = zend_is_true(newval);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_format_output_read(
+pub fn dom_document_format_output_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
         (*obj).document,
     );
@@ -1238,21 +1263,25 @@ pub unsafe fn dom_document_format_output_read(
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_format_output_write(
+pub fn dom_document_format_output_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
         let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
         (*doc_prop).formatoutput = zend_is_true(newval);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_validate_on_parse_read(
+pub fn dom_document_validate_on_parse_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
         (*obj).document,
     );
@@ -1262,21 +1291,25 @@ pub unsafe fn dom_document_validate_on_parse_read(
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_validate_on_parse_write(
+pub fn dom_document_validate_on_parse_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
         let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
         (*doc_prop).validateonparse = zend_is_true(newval);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_resolve_externals_read(
+pub fn dom_document_resolve_externals_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
         (*obj).document,
     );
@@ -1287,21 +1320,25 @@ pub unsafe fn dom_document_resolve_externals_read(
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_resolve_externals_write(
+pub fn dom_document_resolve_externals_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
         let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
         (*doc_prop).resolveexternals = zend_is_true(newval);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_preserve_whitespace_read(
+pub fn dom_document_preserve_whitespace_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
         (*obj).document,
     );
@@ -1313,21 +1350,25 @@ pub unsafe fn dom_document_preserve_whitespace_read(
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_preserve_whitespace_write(
+pub fn dom_document_preserve_whitespace_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
         let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
         (*doc_prop).preservewhitespace = zend_is_true(newval);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_recover_read(
+pub fn dom_document_recover_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
         (*obj).document,
     );
@@ -1337,21 +1378,25 @@ pub unsafe fn dom_document_recover_read(
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_recover_write(
+pub fn dom_document_recover_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
         let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
         (*doc_prop).recover = zend_is_true(newval);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_substitute_entities_read(
+pub fn dom_document_substitute_entities_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut doc_prop: *const libxml_doc_props = dom_get_doc_props_read_only(
         (*obj).document,
     );
@@ -1363,21 +1408,25 @@ pub unsafe fn dom_document_substitute_entities_read(
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_substitute_entities_write(
+pub fn dom_document_substitute_entities_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*obj).document.is_null()) {
         let mut doc_prop: dom_doc_propsptr = dom_get_doc_props((*obj).document);
         (*doc_prop).substituteentities = zend_is_true(newval);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_document_uri_read(
+pub fn dom_document_document_uri_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1409,11 +1458,13 @@ pub unsafe fn dom_document_document_uri_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_document_uri_write(
+pub fn dom_document_document_uri_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1436,11 +1487,13 @@ pub unsafe fn dom_document_document_uri_write(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *const xmlChar,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_document_config_read(
+pub fn dom_document_config_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
@@ -1455,6 +1508,7 @@ pub unsafe fn dom_document_config_read(
     }
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
+    }
 }
 pub fn zim_DOMDocument_createElement(
     mut execute_data: *mut zend_execute_data,
@@ -3104,11 +3158,12 @@ unsafe fn libxml_fixup_name_and_content_outer(
         }
     }
 }
-pub unsafe fn php_dom_adopt_node(
+pub fn php_dom_adopt_node(
     mut nodep: xmlNodePtr,
     mut dom_object_new_document: *mut dom_object,
     mut new_document: xmlDocPtr,
 ) -> bool {
+    unsafe {
     let mut old_doc: xmlDocPtr = (*nodep).doc as xmlDocPtr;
     php_libxml_invalidate_node_list_cache_from_doc(old_doc);
     if old_doc != new_document {
@@ -3157,6 +3212,7 @@ pub unsafe fn php_dom_adopt_node(
         xmlUnlinkNode(nodep);
     }
     return true_0 != 0;
+    }
 }
 unsafe fn dom_document_adopt_node(
     mut execute_data: *mut zend_execute_data,
@@ -3354,11 +3410,12 @@ pub fn zim_DOMDocument___construct(
     );
     }
 }
-pub unsafe fn dom_get_valid_file_path(
+pub fn dom_get_valid_file_path(
     mut source: *const ::core::ffi::c_char,
     mut resolved_path: *mut ::core::ffi::c_char,
     mut resolved_path_len: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut uri: *mut xmlURI = ::core::ptr::null_mut::<xmlURI>();
     let mut escsource: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut file_dest: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -3406,8 +3463,9 @@ pub unsafe fn dom_get_valid_file_path(
     }
     xmlFreeURI(uri as xmlURIPtr);
     return file_dest;
+    }
 }
-pub unsafe fn dom_document_parser(
+pub fn dom_document_parser(
     mut id: *mut zval,
     mut mode: dom_load_mode,
     mut source: *const ::core::ffi::c_char,
@@ -3415,6 +3473,7 @@ pub unsafe fn dom_document_parser(
     mut options: size_t,
     mut encoding: xmlCharEncodingHandlerPtr,
 ) -> xmlDocPtr {
+    unsafe {
     let mut ret: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
     let mut ctxt: xmlParserCtxtPtr = ::core::ptr::null_mut::<xmlParserCtxt>();
     let mut validate: ::core::ffi::c_int = 0;
@@ -3569,6 +3628,7 @@ pub unsafe fn dom_document_parser(
     }
     xmlFreeParserCtxt(ctxt);
     return ret;
+    }
 }
 unsafe fn php_dom_finish_loading_document(
     mut this: *mut zval,

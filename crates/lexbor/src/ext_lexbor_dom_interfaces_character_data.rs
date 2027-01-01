@@ -124,9 +124,10 @@ use php_lexbor_helpers::lxb_dom_document_owner;
 
 
 
-pub unsafe fn lxb_dom_character_data_interface_destroy(
+pub fn lxb_dom_character_data_interface_destroy(
     mut character_data: *mut lxb_dom_character_data_t,
 ) -> *mut lxb_dom_character_data_t {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     let mut data: lexbor_str_t = lexbor_str_t {
@@ -139,11 +140,13 @@ pub unsafe fn lxb_dom_character_data_interface_destroy(
     lxb_dom_node_interface_destroy(node);
     lexbor_str_destroy(&raw mut data, (*doc).text, false_0 != 0);
     return ::core::ptr::null_mut::<lxb_dom_character_data_t>();
+    }
 }
-pub unsafe fn lxb_dom_character_data_interface_copy(
+pub fn lxb_dom_character_data_interface_copy(
     mut dst: *mut lxb_dom_character_data_t,
     mut src: *const lxb_dom_character_data_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     status = lxb_dom_node_interface_copy(
         &raw mut (*dst).node,
@@ -164,6 +167,7 @@ pub unsafe fn lxb_dom_character_data_interface_copy(
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_character_data_replace(

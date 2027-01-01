@@ -45,9 +45,10 @@ use php_zend_helpers::zend_string_truncate;
 
 pub static ascii_whitespace: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"\t\n\x0C\r \0"
     as *const u8 as *const ::core::ffi::c_char);
-pub unsafe fn dom_strip_and_collapse_ascii_whitespace(
+pub fn dom_strip_and_collapse_ascii_whitespace(
     mut input: *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     if input == zend_empty_string.get() {
         return input;
     }
@@ -86,6 +87,7 @@ pub unsafe fn dom_strip_and_collapse_ascii_whitespace(
         zend_string_forget_hash_val(input as *mut zend_string);
         return input;
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

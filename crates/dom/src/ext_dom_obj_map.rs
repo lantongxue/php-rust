@@ -894,9 +894,10 @@ unsafe fn dom_map_get_null_item(
 ) {
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-pub unsafe fn php_dom_get_nodelist_length(
+pub fn php_dom_get_nodelist_length(
     mut obj: *mut dom_object,
 ) -> zend_long {
+    unsafe {
     let mut objmap: *mut dom_nnodemap_object = (*obj).ptr as *mut dom_nnodemap_object;
     if (*(*objmap).handler).use_cache {
         let mut nodep: xmlNodePtr = dom_object_get_node((*objmap).baseobj);
@@ -925,8 +926,9 @@ pub unsafe fn php_dom_get_nodelist_length(
         (*objmap).cached_length = count;
     }
     return count;
+    }
 }
-pub unsafe fn php_dom_create_obj_map(
+pub fn php_dom_create_obj_map(
     mut basenode: *mut dom_object,
     mut intern: *mut dom_object,
     mut ht: xmlHashTablePtr,
@@ -934,6 +936,7 @@ pub unsafe fn php_dom_create_obj_map(
     mut ns: *mut zend_string,
     mut handler: *const php_dom_obj_map_handler,
 ) {
+    unsafe {
     let mut mapptr: *mut dom_nnodemap_object = (*intern).ptr as *mut dom_nnodemap_object;
     zend_gc_addref(&mut (*basenode).std.gc);
     let mut doc: xmlDocPtr = (if php_zend_type_core::ptr_is_present((*basenode).document.is_null()) {
@@ -990,12 +993,14 @@ pub unsafe fn php_dom_create_obj_map(
             (*mapptr).release_ns = true_0 != 0;
         }
     }
+    }
 }
-pub unsafe fn php_dom_obj_map_get_item_into_zval(
+pub fn php_dom_obj_map_get_item_into_zval(
     mut objmap: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(objmap.is_null()) {
         (*(*objmap).handler)
             .get_item
@@ -1006,13 +1011,15 @@ pub unsafe fn php_dom_obj_map_get_item_into_zval(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn php_dom_obj_map_get_ns_named_item_into_zval(
+pub fn php_dom_obj_map_get_ns_named_item_into_zval(
     mut objmap: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut itemnode: xmlNodePtr = (*(*objmap).handler)
         .get_ns_named_item
         .expect(
@@ -1024,6 +1031,7 @@ pub unsafe fn php_dom_obj_map_get_ns_named_item_into_zval(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
 unsafe fn dom_map_get_ns_named_item_entity(
     mut map: *mut dom_nnodemap_object,

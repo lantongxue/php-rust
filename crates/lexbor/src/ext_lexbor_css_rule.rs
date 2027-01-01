@@ -584,10 +584,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe fn lxb_css_rule_destroy(
+pub fn lxb_css_rule_destroy(
     mut rule: *mut lxb_css_rule_t,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     match (*rule).type_0 as ::core::ffi::c_uint {
         2 => {
             return lxb_css_rule_list_destroy(
@@ -627,12 +628,14 @@ pub unsafe fn lxb_css_rule_destroy(
         _ => {}
     }
     return NULL;
+    }
 }
-pub unsafe fn lxb_css_rule_serialize(
+pub fn lxb_css_rule_serialize(
     mut rule: *const lxb_css_rule_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     match (*rule).type_0 as ::core::ffi::c_uint {
         2 => {
             return lxb_css_rule_list_serialize(rule as *mut lxb_css_rule_list_t, cb, ctx);
@@ -669,12 +672,14 @@ pub unsafe fn lxb_css_rule_serialize(
         1 | 0 | _ => {}
     }
     return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
-pub unsafe fn lxb_css_rule_list_destroy(
+pub fn lxb_css_rule_list_destroy(
     mut list: *mut lxb_css_rule_list_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_list_t {
+    unsafe {
     let mut rule: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
     let mut next: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
     let mut parent: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
@@ -798,6 +803,7 @@ pub unsafe fn lxb_css_rule_list_destroy(
     (*list).first = ::core::ptr::null_mut::<lxb_css_rule_t>();
     (*list).last = ::core::ptr::null_mut::<lxb_css_rule_t>();
     return list;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_list_serialize(
@@ -874,11 +880,12 @@ pub unsafe extern "C" fn lxb_css_rule_at_destroy(
     }
     return at;
 }
-pub unsafe fn lxb_css_rule_at_serialize(
+pub fn lxb_css_rule_at_serialize(
     mut at: *const lxb_css_rule_at_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut undef: *const lxb_css_at_rule__undef_t = ::core::ptr::null::<
         lxb_css_at_rule__undef_t,
@@ -937,6 +944,7 @@ pub unsafe fn lxb_css_rule_at_serialize(
         }
     }
     return (*data).serialize.expect("non-null function pointer")((*at).u.user, cb, ctx);
+    }
 }
 
 #[no_mangle]
@@ -957,11 +965,12 @@ pub unsafe extern "C" fn lxb_css_rule_style_destroy(
     }
     return style;
 }
-pub unsafe fn lxb_css_rule_style_serialize(
+pub fn lxb_css_rule_style_serialize(
     mut style: *const lxb_css_rule_style_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     static lc_str: [lxb_char_t; 3] = { const __S: &[u8; 3] = b" {\0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     static rc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
@@ -1035,11 +1044,13 @@ pub unsafe fn lxb_css_rule_style_serialize(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_css_rule_bad_style_destroy(
+pub fn lxb_css_rule_bad_style_destroy(
     mut bad: *mut lxb_css_rule_bad_style_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_bad_style_t {
+    unsafe {
     let mut memory: *mut lxb_css_memory_t = (*(bad as *mut lxb_css_rule_t)).memory;
     lexbor_str_destroy(&raw mut (*bad).selectors, (*memory).mraw, false_0 != 0);
     (*bad).declarations = lxb_css_rule_declaration_list_destroy(
@@ -1052,12 +1063,14 @@ pub unsafe fn lxb_css_rule_bad_style_destroy(
             as *mut lxb_css_rule_bad_style_t;
     }
     return bad;
+    }
 }
-pub unsafe fn lxb_css_rule_bad_style_serialize(
+pub fn lxb_css_rule_bad_style_serialize(
     mut bad: *const lxb_css_rule_bad_style_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     static lc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"{\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     static rc_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"}\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
@@ -1098,11 +1111,13 @@ pub unsafe fn lxb_css_rule_bad_style_serialize(
         );
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_css_rule_declaration_list_destroy(
+pub fn lxb_css_rule_declaration_list_destroy(
     mut list: *mut lxb_css_rule_declaration_list_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_declaration_list_t {
+    unsafe {
     let mut declr: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
     let mut next: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
     if php_zend_type_core::ptr_is_absent(list.is_null()) {
@@ -1123,12 +1138,14 @@ pub unsafe fn lxb_css_rule_declaration_list_destroy(
     (*list).first = ::core::ptr::null_mut::<lxb_css_rule_t>();
     (*list).last = ::core::ptr::null_mut::<lxb_css_rule_t>();
     return list;
+    }
 }
-pub unsafe fn lxb_css_rule_declaration_list_serialize(
+pub fn lxb_css_rule_declaration_list_serialize(
     mut list: *const lxb_css_rule_declaration_list_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut declr: *const lxb_css_rule_t = ::core::ptr::null::<lxb_css_rule_t>();
     static sm_str: [lxb_char_t; 3] = { const __S: &[u8; 3] = b"; \0"; let mut __a = [0 as lxb_char_t; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
@@ -1161,6 +1178,7 @@ pub unsafe fn lxb_css_rule_declaration_list_serialize(
         declr = (*declr).next;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_declaration_destroy(
@@ -1182,11 +1200,12 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_destroy(
     }
     return declr;
 }
-pub unsafe fn lxb_css_rule_declaration_serialize(
+pub fn lxb_css_rule_declaration_serialize(
     mut declaration: *const lxb_css_rule_declaration_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut data: *const lxb_css_entry_data_t = ::core::ptr::null::<
         lxb_css_entry_data_t,
@@ -1303,5 +1322,6 @@ pub unsafe fn lxb_css_rule_declaration_serialize(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 

@@ -351,10 +351,11 @@ pub fn zim_DOMAttr___construct(
     );
     }
 }
-pub unsafe fn dom_attr_name_read(
+pub fn dom_attr_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut attrp: xmlAttrPtr = dom_object_get_node(obj) as xmlAttrPtr;
     if php_zend_type_core::ptr_is_absent(attrp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -382,18 +383,22 @@ pub unsafe fn dom_attr_name_read(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_attr_specified_read(
+pub fn dom_attr_specified_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     (*retval).u1.type_info = IS_TRUE as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_attr_value_will_change(
+pub fn dom_attr_value_will_change(
     mut obj: *mut dom_object,
     mut attrp: xmlAttrPtr,
 ) {
+    unsafe {
     if (*attrp).atype as ::core::ffi::c_uint
         == XML_ATTRIBUTE_ID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -401,11 +406,13 @@ pub unsafe fn dom_attr_value_will_change(
         (*attrp).atype = XML_ATTRIBUTE_ID;
     }
     dom_mark_ids_modified((*obj).document);
+    }
 }
-pub unsafe fn dom_attr_value_read(
+pub fn dom_attr_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut attrp: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(attrp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -413,11 +420,13 @@ pub unsafe fn dom_attr_value_read(
     }
     php_dom_get_content_into_zval(attrp as *const xmlNode, retval, false_0 != 0);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_attr_value_write(
+pub fn dom_attr_value_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut attrp: xmlAttrPtr = dom_object_get_node(obj) as xmlAttrPtr;
     if php_zend_type_core::ptr_is_absent(attrp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -441,11 +450,13 @@ pub unsafe fn dom_attr_value_write(
         );
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_attr_owner_element_read(
+pub fn dom_attr_owner_element_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -454,13 +465,16 @@ pub unsafe fn dom_attr_owner_element_read(
     let mut nodeparent: xmlNodePtr = (*nodep).parent as xmlNodePtr;
     php_dom_create_nullable_object(nodeparent, retval, obj);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_attr_schema_type_info_read(
+pub fn dom_attr_schema_type_info_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
+    }
 }
 pub fn zim_DOMAttr_isId(
     mut execute_data: *mut zend_execute_data,
@@ -494,10 +508,11 @@ pub fn zim_DOMAttr_isId(
     }) as uint32_t;
     }
 }
-pub unsafe fn dom_compare_value(
+pub fn dom_compare_value(
     mut attr: *const xmlAttr,
     mut value: *const xmlChar,
 ) -> bool {
+    unsafe {
     let mut should_free: bool = false;
     let mut attr_value: *mut xmlChar = php_libxml_attr_value(attr, &raw mut should_free);
     let mut result: bool = xmlStrEqual(attr_value, value) != 0;
@@ -506,6 +521,7 @@ pub unsafe fn dom_compare_value(
             .expect("non-null function pointer")(attr_value as *mut ::core::ffi::c_void);
     }
     return result;
+    }
 }
 use php_dom_helpers::dom_minimum_modification_nr_since_parsing;
 

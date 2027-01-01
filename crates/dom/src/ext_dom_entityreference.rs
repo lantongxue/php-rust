@@ -316,9 +316,10 @@ pub fn zim_DOMEntityReference___construct(
     );
     }
 }
-pub unsafe fn dom_entity_reference_fetch_and_sync_declaration(
+pub fn dom_entity_reference_fetch_and_sync_declaration(
     mut reference: xmlNodePtr,
 ) -> xmlEntityPtr {
+    unsafe {
     let mut entity: xmlEntityPtr = xmlGetDocEntity((*reference).doc, (*reference).name);
     (*reference).children = entity as xmlNodePtr as *mut _xmlNode;
     (*reference).last = entity as xmlNodePtr as *mut _xmlNode;
@@ -328,11 +329,13 @@ pub unsafe fn dom_entity_reference_fetch_and_sync_declaration(
         ::core::ptr::null_mut::<xmlChar>()
     };
     return entity;
+    }
 }
-pub unsafe fn dom_entity_reference_child_read(
+pub fn dom_entity_reference_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -343,11 +346,13 @@ pub unsafe fn dom_entity_reference_child_read(
     );
     php_dom_create_nullable_object(entity as xmlNodePtr, retval, obj);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_entity_reference_text_content_read(
+pub fn dom_entity_reference_text_content_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -355,11 +360,13 @@ pub unsafe fn dom_entity_reference_text_content_read(
     }
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_node_text_content_read(obj, retval);
+    }
 }
-pub unsafe fn dom_entity_reference_child_nodes_read(
+pub fn dom_entity_reference_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -367,11 +374,13 @@ pub unsafe fn dom_entity_reference_child_nodes_read(
     }
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_node_child_nodes_read(obj, retval);
+    }
 }
-pub unsafe fn dom_modern_entity_reference_child_nodes_read(
+pub fn dom_modern_entity_reference_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -379,6 +388,7 @@ pub unsafe fn dom_modern_entity_reference_child_nodes_read(
     }
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_modern_node_child_nodes_read(obj, retval);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

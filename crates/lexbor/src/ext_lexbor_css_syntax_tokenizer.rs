@@ -1210,15 +1210,18 @@ static lxb_css_syntax_state_res_map: php_zend_helpers::SyncStatic<[lxb_css_synta
     ]
 });
 static lxb_css_syntax_tokenizer_important: [lxb_char_t; 10] = { const __S: &[u8; 10] = b"important\0"; let mut __a = [0 as lxb_char_t; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-pub unsafe fn lxb_css_syntax_tokenizer_create() -> *mut lxb_css_syntax_tokenizer_t {
+pub fn lxb_css_syntax_tokenizer_create() -> *mut lxb_css_syntax_tokenizer_t {
+    unsafe {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_syntax_tokenizer_t>() as size_t,
     ) as *mut lxb_css_syntax_tokenizer_t;
+    }
 }
-pub unsafe fn lxb_css_syntax_tokenizer_init(
+pub fn lxb_css_syntax_tokenizer_init(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     static tmp_size: ::core::ffi::c_uint = 1024 as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
@@ -1262,10 +1265,12 @@ pub unsafe fn lxb_css_syntax_tokenizer_init(
     (*tkz).opt = LXB_CSS_SYNTAX_TOKENIZER_OPT_UNDEF as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_css_syntax_tokenizer_clean(
+pub fn lxb_css_syntax_tokenizer_clean(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
+    unsafe {
     lexbor_mraw_clean((*tkz).mraw);
     lexbor_array_obj_clean((*tkz).parse_errors);
     lexbor_dobject_clean((*tkz).tokens);
@@ -1278,10 +1283,12 @@ pub unsafe fn lxb_css_syntax_tokenizer_clean(
     (*tkz).offset = 0 as size_t;
     (*tkz).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_css_syntax_tokenizer_destroy(
+pub fn lxb_css_syntax_tokenizer_destroy(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_tokenizer_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(tkz.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_syntax_tokenizer_t>();
     }
@@ -1296,10 +1303,12 @@ pub unsafe fn lxb_css_syntax_tokenizer_destroy(
     }
     return lexbor_free(tkz as *mut ::core::ffi::c_void)
         as *mut lxb_css_syntax_tokenizer_t;
+    }
 }
-pub unsafe fn lxb_css_syntax_tokenizer_token(
+pub fn lxb_css_syntax_tokenizer_token(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_token_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_t,
@@ -1352,10 +1361,12 @@ pub unsafe fn lxb_css_syntax_tokenizer_token(
         }
     }
     return token;
+    }
 }
-pub unsafe fn lxb_css_syntax_tokenizer_lookup_colon(
+pub fn lxb_css_syntax_tokenizer_lookup_colon(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> bool {
+    unsafe {
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<
@@ -1391,12 +1402,14 @@ pub unsafe fn lxb_css_syntax_tokenizer_lookup_colon(
         }
     }
     return false_0 != 0;
+    }
 }
-pub unsafe fn lxb_css_syntax_tokenizer_lookup_important(
+pub fn lxb_css_syntax_tokenizer_lookup_important(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut stop: lxb_css_syntax_token_type_t,
     stop_ch: lxb_char_t,
 ) -> bool {
+    unsafe {
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<
@@ -1442,6 +1455,7 @@ pub unsafe fn lxb_css_syntax_tokenizer_lookup_important(
         return lxb_css_syntax_tokenizer_lookup_important_end(tkz, p, end, stop_ch);
     }
     return lxb_css_syntax_tokenizer_lookup_important_ch(tkz, p, end, stop_ch);
+    }
 }
 unsafe fn lxb_css_syntax_tokenizer_lookup_important_ch(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
@@ -1480,11 +1494,12 @@ unsafe fn lxb_css_syntax_tokenizer_lookup_important_end(
     }
     return true_0 != 0;
 }
-pub unsafe fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
+pub fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut stop: lxb_css_syntax_token_type_t,
     stop_ch: lxb_char_t,
 ) -> bool {
+    unsafe {
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_t,
     >();
@@ -1532,6 +1547,7 @@ pub unsafe fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
         }
     }
     return false_0 != 0;
+    }
 }
 
 fn run_static_initializers() {

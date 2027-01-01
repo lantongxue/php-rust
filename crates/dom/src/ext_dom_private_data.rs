@@ -313,23 +313,27 @@ unsafe extern "C" fn php_dom_libxml_private_data_ns_hook(
         node as *const xmlNode,
     );
 }
-pub unsafe fn php_dom_libxml_private_data_header(
+pub fn php_dom_libxml_private_data_header(
     mut private_data: *mut php_dom_private_data,
 ) -> *mut php_libxml_private_data_header {
+    unsafe {
     return if php_zend_type_core::ptr_is_absent(private_data.is_null()) {
         ::core::ptr::null_mut::<php_libxml_private_data_header>()
     } else {
         &raw mut (*private_data).header
     };
+    }
 }
-pub unsafe fn php_dom_ns_mapper_from_private(
+pub fn php_dom_ns_mapper_from_private(
     mut private_data: *mut php_dom_private_data,
 ) -> *mut php_dom_libxml_ns_mapper {
+    unsafe {
     return if php_zend_type_core::ptr_is_absent(private_data.is_null()) {
         ::core::ptr::null_mut::<php_dom_libxml_ns_mapper>()
     } else {
         &raw mut (*private_data).ns_mapper
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_data {
@@ -460,9 +464,10 @@ pub unsafe extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_d
     (*private_data).template_fragments = ::core::ptr::null_mut::<HashTable>();
     return private_data;
 }
-pub unsafe fn php_dom_private_data_destroy(
+pub fn php_dom_private_data_destroy(
     mut data: *mut php_dom_private_data,
 ) {
+    unsafe {
     zend_hash_destroy(&raw mut (*data).ns_mapper.uri_to_prefix_map);
     if php_zend_type_core::ptr_is_present((*data).template_fragments.is_null()) {
         let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -569,11 +574,13 @@ pub unsafe fn php_dom_private_data_destroy(
         }
     }
     _efree(data as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn php_dom_remove_templated_content_in_subtree(
+pub fn php_dom_remove_templated_content_in_subtree(
     mut private_data: *mut php_dom_private_data,
     mut base: xmlNodePtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
         return;
     }
@@ -594,6 +601,7 @@ pub unsafe fn php_dom_remove_templated_content_in_subtree(
             );
         }
     }
+    }
 }
 unsafe fn php_dom_free_templated_content(
     mut private_data: *mut php_dom_private_data,
@@ -602,11 +610,12 @@ unsafe fn php_dom_free_templated_content(
     php_dom_remove_templated_content_in_subtree(private_data, base);
     xmlFreeNode(base);
 }
-pub unsafe fn php_dom_add_templated_content(
+pub fn php_dom_add_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,
     mut fragment: xmlNodePtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
         (*private_data).template_fragments = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -693,11 +702,13 @@ pub unsafe fn php_dom_add_templated_content(
             as zend_ulong,
         fragment as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn php_dom_retrieve_templated_content(
+pub fn php_dom_retrieve_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,
 ) -> xmlNodePtr {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
         return ::core::ptr::null_mut::<xmlNode>();
     }
@@ -706,11 +717,13 @@ pub unsafe fn php_dom_retrieve_templated_content(
         dom_mangle_pointer_for_key(template_node as *const ::core::ffi::c_void)
             as zend_ulong,
     ) as xmlNodePtr;
+    }
 }
-pub unsafe fn php_dom_ensure_templated_content(
+pub fn php_dom_ensure_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut result: xmlNodePtr = php_dom_retrieve_templated_content(
         private_data,
         template_node as *const xmlNode,
@@ -728,11 +741,13 @@ pub unsafe fn php_dom_ensure_templated_content(
         }
     }
     return result;
+    }
 }
-pub unsafe fn php_dom_remove_templated_content(
+pub fn php_dom_remove_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*private_data).template_fragments.is_null()) {
         let mut zv: *mut zval = zend_hash_index_find(
             (*private_data).template_fragments,
@@ -746,12 +761,14 @@ pub unsafe fn php_dom_remove_templated_content(
             php_dom_free_templated_content(private_data, node);
         }
     }
+    }
 }
 
-pub unsafe fn dom_add_element_ns_hook(
+pub fn dom_add_element_ns_hook(
     mut private_data: *mut php_dom_private_data,
     mut element: xmlNodePtr,
 ) {
+    unsafe {
     let mut ns: xmlNsPtr = (if true {
         __zend_malloc(::core::mem::size_of::<xmlNs>() as size_t)
     } else if false {
@@ -835,6 +852,7 @@ pub unsafe fn dom_add_element_ns_hook(
         as *mut ::core::ffi::c_void;
     (*element).ns = ns as *mut xmlNs;
     php_libxml_set_old_ns((*element).doc as xmlDocPtr, ns);
+    }
 }
 #[inline(always)]
 fn dom_mangle_pointer_for_key(

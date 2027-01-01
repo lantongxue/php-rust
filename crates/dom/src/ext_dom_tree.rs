@@ -309,19 +309,22 @@ use php_dom_helpers::php_dom_obj_from_obj;
 use php_dom_helpers::php_dom_follow_spec_doc_ref;
 #[no_mangle]
 
-pub unsafe fn dom_parent_node_children(
+pub fn dom_parent_node_children(
     mut obj: *mut dom_object,
 ) -> *mut zval {
+    unsafe {
     return dom_get_prop_checked_offset(
         obj,
         0 as uint32_t,
         b"children\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn dom_parent_node_children_read(
+pub fn dom_parent_node_children_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut cached_children: *mut zval = dom_parent_node_children(obj);
     if zval_get_type(cached_children) as ::core::ffi::c_int == IS_UNDEF {
         object_init_ex(cached_children, dom_html_collection_class_entry.get());
@@ -343,11 +346,13 @@ pub unsafe fn dom_parent_node_children_read(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_parent_node_first_element_child_read(
+pub fn dom_parent_node_first_element_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -362,11 +367,13 @@ pub unsafe fn dom_parent_node_first_element_child_read(
     }
     php_dom_create_nullable_object(first, retval, obj);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_parent_node_last_element_child_read(
+pub fn dom_parent_node_last_element_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -381,11 +388,13 @@ pub unsafe fn dom_parent_node_last_element_child_read(
     }
     php_dom_create_nullable_object(last, retval, obj);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_parent_node_child_element_count(
+pub fn dom_parent_node_child_element_count(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -405,6 +414,7 @@ pub unsafe fn dom_parent_node_child_element_count(
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
 unsafe fn dom_cannot_create_temp_nodes() {
     php_dom_throw_error_with_message(
@@ -514,11 +524,12 @@ unsafe fn dom_fragment_common_hierarchy_check_part(
     }
     return true_0 != 0;
 }
-pub unsafe fn php_dom_fragment_insertion_hierarchy_check_pre_insertion(
+pub fn php_dom_fragment_insertion_hierarchy_check_pre_insertion(
     mut parent: xmlNodePtr,
     mut node: xmlNodePtr,
     mut child: xmlNodePtr,
 ) -> bool {
+    unsafe {
     let mut seen_element: bool = false;
     if !dom_fragment_common_hierarchy_check_part(node, &raw mut seen_element) {
         return false_0 != 0;
@@ -549,12 +560,14 @@ pub unsafe fn php_dom_fragment_insertion_hierarchy_check_pre_insertion(
         }
     }
     return true_0 != 0;
+    }
 }
-pub unsafe fn php_dom_fragment_insertion_hierarchy_check_replace(
+pub fn php_dom_fragment_insertion_hierarchy_check_replace(
     mut parent: xmlNodePtr,
     mut node: xmlNodePtr,
     mut child: xmlNodePtr,
 ) -> bool {
+    unsafe {
     let mut seen_element: bool = false;
     if !dom_fragment_common_hierarchy_check_part(node, &raw mut seen_element) {
         return false_0 != 0;
@@ -587,10 +600,12 @@ pub unsafe fn php_dom_fragment_insertion_hierarchy_check_replace(
         }
     }
     return true_0 != 0;
+    }
 }
-pub unsafe fn php_dom_pre_insert_is_parent_invalid(
+pub fn php_dom_pre_insert_is_parent_invalid(
     mut parent: xmlNodePtr,
 ) -> bool {
+    unsafe {
     return (*parent).type_0 as ::core::ffi::c_uint
         != XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         && (*parent).type_0 as ::core::ffi::c_uint
@@ -599,6 +614,7 @@ pub unsafe fn php_dom_pre_insert_is_parent_invalid(
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         && (*parent).type_0 as ::core::ffi::c_uint
             != XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int as ::core::ffi::c_uint;
+    }
 }
 unsafe fn dom_is_pre_insert_valid_without_step_1(
     mut document: *mut php_libxml_ref_obj,
@@ -755,12 +771,13 @@ unsafe fn dom_free_node_after_zval_single_node_creation(
         child = next;
     }
 }
-pub unsafe fn dom_zvals_to_single_node(
+pub fn dom_zvals_to_single_node(
     mut document: *mut php_libxml_ref_obj,
     mut contextNode: *mut xmlNode,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
 ) -> *mut xmlNode {
+    unsafe {
     let mut current_block: u64;
     let mut documentNode: *mut xmlDoc = ::core::ptr::null_mut::<xmlDoc>();
     let mut newNode: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
@@ -862,6 +879,7 @@ pub unsafe fn dom_zvals_to_single_node(
             return ::core::ptr::null_mut::<xmlNode>();
         }
     };
+    }
 }
 unsafe fn dom_sanity_check_node_list_types(
     mut nodes: *mut zval,
@@ -1004,12 +1022,13 @@ unsafe fn dom_insert_node_list_unchecked(
         }
     };
 }
-pub unsafe fn php_dom_pre_insert(
+pub fn php_dom_pre_insert(
     mut document: *mut php_libxml_ref_obj,
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,
     mut insertion_point: xmlNodePtr,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(node.is_null()) {
         return false_0 != 0;
     }
@@ -1026,13 +1045,15 @@ pub unsafe fn php_dom_pre_insert(
         dom_insert_node_list_cleanup(node);
         return false_0 != 0;
     };
+    }
 }
-pub unsafe fn php_dom_pre_insert_is_valid_before_adopt(
+pub fn php_dom_pre_insert_is_valid_before_adopt(
     mut document: *mut php_libxml_ref_obj,
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,
     mut insertion_point: xmlNodePtr,
 ) -> bool {
+    unsafe {
     return dom_is_pre_insert_valid_without_step_1(
         document,
         parent,
@@ -1040,19 +1061,23 @@ pub unsafe fn php_dom_pre_insert_is_valid_before_adopt(
         insertion_point,
         (*node).doc as xmlDocPtr,
     );
+    }
 }
-pub unsafe fn php_dom_node_append(
+pub fn php_dom_node_append(
     mut document: *mut php_libxml_ref_obj,
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,
 ) {
+    unsafe {
     php_dom_pre_insert(document, node, parent, ::core::ptr::null_mut::<xmlNode>());
+    }
 }
-pub unsafe fn dom_parent_node_append(
+pub fn dom_parent_node_append(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
 ) {
+    unsafe {
     if (dom_sanity_check_node_list_types(
         nodes,
         nodesc,
@@ -1074,12 +1099,14 @@ pub unsafe fn dom_parent_node_append(
         return;
     }
     php_dom_node_append((*context).document, node, parentNode as xmlNodePtr);
+    }
 }
-pub unsafe fn dom_parent_node_prepend(
+pub fn dom_parent_node_prepend(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
 ) {
+    unsafe {
     let mut parentNode: *mut xmlNode = dom_object_get_node(context) as *mut xmlNode;
     if php_zend_type_core::ptr_is_absent((*parentNode).children.is_null()) {
         dom_parent_node_append(context, nodes, nodesc);
@@ -1110,12 +1137,14 @@ pub unsafe fn dom_parent_node_prepend(
         parentNode as xmlNodePtr,
         (*parentNode).children as xmlNodePtr,
     );
+    }
 }
-pub unsafe fn dom_parent_node_after(
+pub fn dom_parent_node_after(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
 ) {
+    unsafe {
     if (dom_sanity_check_node_list_types(
         nodes,
         nodesc,
@@ -1145,12 +1174,14 @@ pub unsafe fn dom_parent_node_after(
         nodesc,
     ) as xmlNodePtr;
     php_dom_pre_insert((*context).document, fragment, parentNode, viable_next_sibling);
+    }
 }
-pub unsafe fn dom_parent_node_before(
+pub fn dom_parent_node_before(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
 ) {
+    unsafe {
     if (dom_sanity_check_node_list_types(
         nodes,
         nodesc,
@@ -1190,6 +1221,7 @@ pub unsafe fn dom_parent_node_before(
         parentNode,
         viable_previous_sibling,
     );
+    }
 }
 unsafe fn dom_child_removal_preconditions(
     mut child: *const xmlNode,
@@ -1211,7 +1243,8 @@ unsafe fn dom_child_removal_preconditions(
     }
     return SUCCESS;
 }
-pub unsafe fn dom_child_node_remove(mut context: *mut dom_object) {
+pub fn dom_child_node_remove(mut context: *mut dom_object) {
+    unsafe {
     let mut child: *mut xmlNode = dom_object_get_node(context) as *mut xmlNode;
     if (dom_child_removal_preconditions(child, context) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int)
@@ -1220,12 +1253,14 @@ pub unsafe fn dom_child_node_remove(mut context: *mut dom_object) {
     }
     php_libxml_invalidate_node_list_cache((*context).document);
     xmlUnlinkNode(child as xmlNodePtr);
+    }
 }
-pub unsafe fn dom_child_replace_with(
+pub fn dom_child_replace_with(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
 ) {
+    unsafe {
     if (dom_sanity_check_node_list_types(
         nodes,
         nodesc,
@@ -1282,12 +1317,14 @@ pub unsafe fn dom_child_replace_with(
     } else {
         dom_insert_node_list_cleanup(node);
     };
+    }
 }
-pub unsafe fn dom_parent_node_replace_children(
+pub fn dom_parent_node_replace_children(
     mut context: *mut dom_object,
     mut nodes: *mut zval,
     mut nodesc: uint32_t,
 ) {
+    unsafe {
     if (dom_sanity_check_node_list_types(
         nodes,
         nodesc,
@@ -1325,6 +1362,7 @@ pub unsafe fn dom_parent_node_replace_children(
     } else {
         dom_insert_node_list_cleanup(node);
     };
+    }
 }
 use php_dom_helpers::dom_get_node_ce;
 

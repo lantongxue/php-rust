@@ -675,7 +675,7 @@ pub unsafe extern "C" fn lxb_dom_element_qualified_name_set(
     (*element).qualified_name = tag_data as lxb_tag_id_t as lxb_dom_attr_id_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_dom_element_create(
+pub fn lxb_dom_element_create(
     mut document: *mut lxb_dom_document_t,
     mut local_name: *const lxb_char_t,
     mut lname_len: size_t,
@@ -687,6 +687,7 @@ pub unsafe fn lxb_dom_element_create(
     mut is_len: size_t,
     mut sync_custom: bool,
 ) -> *mut lxb_dom_element_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut ns_data: *const lxb_ns_data_t = ::core::ptr::null::<lxb_ns_data_t>();
     let mut tag_data: *const lxb_tag_data_t = ::core::ptr::null::<lxb_tag_data_t>();
@@ -751,12 +752,15 @@ pub unsafe fn lxb_dom_element_create(
         (*element).custom_state = LXB_DOM_ELEMENT_CUSTOM_STATE_UNCUSTOMIZED;
     }
     return element;
+    }
 }
-pub unsafe fn lxb_dom_element_destroy(
+pub fn lxb_dom_element_destroy(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {
+    unsafe {
     return lxb_dom_document_destroy_interface(element as *mut ::core::ffi::c_void)
         as *mut lxb_dom_element_t;
+    }
 }
 
 
@@ -804,12 +808,14 @@ pub unsafe extern "C" fn lxb_dom_element_attr_append(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_dom_element_attr_remove(
+pub fn lxb_dom_element_attr_remove(
     mut element: *mut lxb_dom_element_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> lxb_status_t {
+    unsafe {
     lxb_dom_attr_remove(attr);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 #[no_mangle]
@@ -906,11 +912,12 @@ pub unsafe extern "C" fn lxb_dom_element_attr_is_exist(
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
 }
-pub unsafe fn lxb_dom_element_is_set(
+pub fn lxb_dom_element_is_set(
     mut element: *mut lxb_dom_element_t,
     mut is: *const lxb_char_t,
     mut is_len: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*element).is_value.is_null()) {
         (*element).is_value = lexbor_mraw_calloc(
             (*(*element).node.owner_document).mraw,
@@ -945,6 +952,7 @@ pub unsafe fn lxb_dom_element_is_set(
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 
@@ -969,10 +977,11 @@ pub unsafe extern "C" fn lxb_dom_element_qualified_name(
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
-pub unsafe fn lxb_dom_element_qualified_name_upper(
+pub fn lxb_dom_element_qualified_name_upper(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut data: *mut lxb_tag_data_t = ::core::ptr::null_mut::<lxb_tag_data_t>();
     if (*element).upper_name == LXB_TAG__UNDEF as ::core::ffi::c_int as lxb_dom_attr_id_t
     {
@@ -983,6 +992,7 @@ pub unsafe fn lxb_dom_element_qualified_name_upper(
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw mut (*data).entry);
+    }
 }
 unsafe fn lxb_dom_element_upper_update(
     mut element: *mut lxb_dom_element_t,

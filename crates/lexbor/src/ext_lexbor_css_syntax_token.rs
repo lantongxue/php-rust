@@ -284,11 +284,12 @@ pub unsafe fn lxb_css_syntax_token_consume(
     }
 }
 
-pub unsafe fn lxb_css_syntax_token_string_dup(
+pub fn lxb_css_syntax_token_string_dup(
     mut token: *mut lxb_css_syntax_token_string_t,
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut length: size_t = 0;
     length = (*token).length.wrapping_add(1 as size_t);
     if length > (*str).length {
@@ -311,11 +312,13 @@ pub unsafe fn lxb_css_syntax_token_string_dup(
     );
     (*str).length = (*token).length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_css_syntax_token_string_make(
+pub fn lxb_css_syntax_token_string_make(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut data: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut token_string: *mut lxb_css_syntax_token_string_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_string_t,
@@ -352,11 +355,13 @@ pub unsafe fn lxb_css_syntax_token_string_make(
     (*token_string).data = data;
     (*token).cloned = true_0 != 0;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_css_syntax_token_string_free(
+pub fn lxb_css_syntax_token_string_free(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
 ) {
+    unsafe {
     let mut token_string: *mut lxb_css_syntax_token_string_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_string_t,
     >();
@@ -374,6 +379,7 @@ pub unsafe fn lxb_css_syntax_token_string_free(
             (*tkz).mraw,
             (*token_string).data as *mut lxb_char_t as *mut ::core::ffi::c_void,
         );
+    }
     }
 }
 pub fn lxb_css_syntax_token_type_name_by_id(
@@ -495,11 +501,12 @@ pub fn lxb_css_syntax_token_type_name_by_id(
     };
 }
 
-pub unsafe fn lxb_css_syntax_token_serialize(
+pub fn lxb_css_syntax_token_serialize(
     mut token: *const lxb_css_syntax_token_t,
     mut cb: lxb_css_syntax_token_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut len: size_t = 0;
     let mut status: lxb_status_t = 0;
     let mut buf: [lxb_char_t; 128] = [0; 128];
@@ -951,12 +958,14 @@ pub unsafe fn lxb_css_syntax_token_serialize(
         }
         _ => return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t,
     };
+    }
 }
-pub unsafe fn lxb_css_syntax_token_serialize_str(
+pub fn lxb_css_syntax_token_serialize_str(
     mut token: *const lxb_css_syntax_token_t,
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut ctx: lxb_css_syntax_token_ctx_t = lxb_css_syntax_token_ctx_t {
         str_0: ::core::ptr::null_mut::<lexbor_str_t>(),
         mraw: ::core::ptr::null_mut::<lexbor_mraw_t>(),
@@ -978,6 +987,7 @@ pub unsafe fn lxb_css_syntax_token_serialize_str(
         ),
         &raw mut ctx as *mut ::core::ffi::c_void,
     );
+    }
 }
 unsafe fn lxb_css_syntax_token_str_cb(
     mut data: *const lxb_char_t,
@@ -993,10 +1003,11 @@ unsafe fn lxb_css_syntax_token_str_cb(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_syntax_token_serialize_char(
+pub fn lxb_css_syntax_token_serialize_char(
     mut token: *const lxb_css_syntax_token_t,
     mut out_length: *mut size_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     let mut length: size_t = 0 as size_t;
     let mut status: lxb_status_t = 0;
     let mut str: lexbor_str_t = lexbor_str_t {
@@ -1038,6 +1049,7 @@ pub unsafe fn lxb_css_syntax_token_serialize_char(
         *out_length = 0 as size_t;
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_error(

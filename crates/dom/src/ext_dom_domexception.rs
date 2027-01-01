@@ -180,11 +180,12 @@ pub const HIERARCHY_REQUEST_ERR: dom_exception_code = 3;
 pub const DOMSTRING_SIZE_ERR: dom_exception_code = 2;
 pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
-pub unsafe fn php_dom_throw_error_with_message(
+pub fn php_dom_throw_error_with_message(
     mut error_code: dom_exception_code,
     mut error_message: *const ::core::ffi::c_char,
     mut strict_error: bool,
 ) {
+    unsafe {
     if strict_error {
         zend_throw_exception(
             dom_domexception_class_entry.get(),
@@ -194,11 +195,13 @@ pub unsafe fn php_dom_throw_error_with_message(
     } else {
         php_libxml_issue_error(E_WARNING, error_message);
     };
+    }
 }
-pub unsafe fn php_dom_throw_error(
+pub fn php_dom_throw_error(
     mut error_code: dom_exception_code,
     mut strict_error: bool,
 ) {
+    unsafe {
     let mut error_message: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -272,6 +275,7 @@ pub unsafe fn php_dom_throw_error(
         }
     }
     php_dom_throw_error_with_message(error_code, error_message, strict_error);
+    }
 }
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_long;

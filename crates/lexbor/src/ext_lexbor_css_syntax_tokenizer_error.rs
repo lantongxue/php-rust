@@ -28,11 +28,12 @@ pub type lxb_css_syntax_tokenizer_error_t = php_lexbor_layout::LxbCssSyntaxToken
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub unsafe fn lxb_css_syntax_tokenizer_error_add(
+pub fn lxb_css_syntax_tokenizer_error_add(
     mut parse_errors: *mut lexbor_array_obj_t,
     mut pos: *const lxb_char_t,
     mut id: lxb_css_syntax_tokenizer_error_id_t,
 ) -> *mut lxb_css_syntax_tokenizer_error_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(parse_errors.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_syntax_tokenizer_error_t>();
     }
@@ -46,4 +47,5 @@ pub unsafe fn lxb_css_syntax_tokenizer_error_add(
     (*entry).id = id;
     (*entry).pos = pos;
     return entry;
+    }
 }

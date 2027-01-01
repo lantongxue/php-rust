@@ -1095,10 +1095,11 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_ATTRIBUTE;
     return attr;
 }
-pub unsafe fn lxb_dom_attr_interface_clone(
+pub fn lxb_dom_attr_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut attr: *const lxb_dom_attr_t,
 ) -> *mut lxb_dom_attr_t {
+    unsafe {
     let mut current_block: u64;
     let mut new: *mut lxb_dom_attr_t = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
@@ -1165,6 +1166,7 @@ pub unsafe fn lxb_dom_attr_interface_clone(
         _ => {}
     }
     return lxb_dom_attr_interface_destroy(new);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_interface_destroy(
@@ -1185,11 +1187,12 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_destroy(
 }
 
 
-pub unsafe fn lxb_dom_attr_set_value(
+pub fn lxb_dom_attr_set_value(
     mut attr: *mut lxb_dom_attr_t,
     mut value: *const lxb_char_t,
     mut value_len: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
         .owner_document;
@@ -1242,6 +1245,7 @@ pub unsafe fn lxb_dom_attr_set_value(
     *(*(*attr).value).data.wrapping_offset(value_len as isize) = 0 as lxb_char_t;
     (*(*attr).value).length = value_len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_set_value_wo_copy(
@@ -1287,10 +1291,11 @@ pub unsafe extern "C" fn lxb_dom_attr_clone_name_value(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_dom_attr_compare(
+pub fn lxb_dom_attr_compare(
     mut first: *mut lxb_dom_attr_t,
     mut second: *mut lxb_dom_attr_t,
 ) -> bool {
+    unsafe {
     if (*first).node.local_name == (*second).node.local_name
         && (*first).node.ns == (*second).node.ns
         && (*first).qualified_name == (*second).qualified_name
@@ -1313,8 +1318,10 @@ pub unsafe fn lxb_dom_attr_compare(
         }
     }
     return false_0 != 0;
+    }
 }
-pub unsafe fn lxb_dom_attr_remove(mut attr: *mut lxb_dom_attr_t) {
+pub fn lxb_dom_attr_remove(mut attr: *mut lxb_dom_attr_t) {
+    unsafe {
     let mut element: *mut lxb_dom_element_t = (*attr).owner;
     let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
         .owner_document;
@@ -1341,6 +1348,7 @@ pub unsafe fn lxb_dom_attr_remove(mut attr: *mut lxb_dom_attr_t) {
     (*attr).next = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     (*attr).prev = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     (*attr).owner = ::core::ptr::null_mut::<lxb_dom_element_t>();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_local_name_append(

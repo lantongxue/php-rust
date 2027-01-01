@@ -319,22 +319,26 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe fn php_dom_get_namednodemap_length(
+pub fn php_dom_get_namednodemap_length(
     mut obj: *mut dom_object,
 ) -> zend_long {
+    unsafe {
     let mut objmap: *mut dom_nnodemap_object = (*obj).ptr as *mut dom_nnodemap_object;
     return (*(*objmap).handler)
         .length
         .expect("non-null function pointer")(objmap as *mut dom_nnodemap_object);
+    }
 }
-pub unsafe fn dom_namednodemap_length_read(
+pub fn dom_namednodemap_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut __z: *mut zval = retval;
     (*__z).value.lval = php_dom_get_namednodemap_length(obj);
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
 pub fn zim_DOMNamedNodeMap_getNamedItem(
     mut execute_data: *mut zend_execute_data,

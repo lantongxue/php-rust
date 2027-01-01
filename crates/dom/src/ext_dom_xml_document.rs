@@ -541,10 +541,11 @@ unsafe fn check_options_validity(
     }
     return true_0 != 0;
 }
-pub unsafe fn dom_mark_namespaces_as_attributes_too(
+pub fn dom_mark_namespaces_as_attributes_too(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut doc: xmlDocPtr,
 ) {
+    unsafe {
     let mut node: xmlNodePtr = (*doc).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         if (*node).type_0 as ::core::ffi::c_uint
@@ -559,6 +560,7 @@ pub unsafe fn dom_mark_namespaces_as_attributes_too(
             node as *const xmlNode,
             ::core::ptr::null::<xmlNode>(),
         );
+    }
     }
 }
 pub fn zim_Dom_XMLDocument_createEmpty(
@@ -774,10 +776,11 @@ unsafe fn load_from_helper(
     dom_set_xml_class((*intern).document);
     dom_document_convert_to_modern((*intern).document, lxml_doc);
 }
-pub unsafe fn dom_document_convert_to_modern(
+pub fn dom_document_convert_to_modern(
     mut document: *mut php_libxml_ref_obj,
     mut lxml_doc: xmlDocPtr,
 ) {
+    unsafe {
     let mut private_data: *mut php_dom_private_data = php_dom_private_data_create()
         as *mut php_dom_private_data;
     let mut ns_mapper: *mut php_dom_libxml_ns_mapper = php_dom_ns_mapper_from_private(
@@ -787,6 +790,7 @@ pub unsafe fn dom_document_convert_to_modern(
         private_data as *mut php_dom_private_data,
     ) as *mut php_libxml_private_data_header;
     dom_mark_namespaces_as_attributes_too(ns_mapper, lxml_doc);
+    }
 }
 pub fn zim_Dom_XMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
@@ -977,9 +981,11 @@ static php_new_dom_default_document_handlers: php_zend_helpers::SyncStatic<php_l
         ),
     }
 });
-pub unsafe fn dom_set_xml_class(mut document: *mut php_libxml_ref_obj) {
+pub fn dom_set_xml_class(mut document: *mut php_libxml_ref_obj) {
+    unsafe {
     (*document).set_class_type(PHP_LIBXML_CLASS_MODERN as php_libxml_class_type);
     (*document).handlers = &raw const php_new_dom_default_document_handlers as *const _;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

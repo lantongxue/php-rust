@@ -230,9 +230,10 @@ pub unsafe fn lxb_dom_interface_clone(
         }
     };
 }
-pub unsafe fn lxb_dom_interface_destroy(
+pub fn lxb_dom_interface_destroy(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(intrfc.is_null()) {
         return NULL as *mut ::core::ffi::c_void;
     }
@@ -281,4 +282,5 @@ pub unsafe fn lxb_dom_interface_destroy(
             ) as *mut ::core::ffi::c_void;
         }
     };
+    }
 }

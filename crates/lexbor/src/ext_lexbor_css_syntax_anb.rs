@@ -283,11 +283,12 @@ fn lxb_css_syntax_anb_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 
-pub unsafe fn lxb_css_syntax_anb_handler(
+pub fn lxb_css_syntax_anb_handler(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut anb: *mut lxb_css_syntax_anb_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut data: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut ident: *mut lxb_css_syntax_token_ident_t = ::core::ptr::null_mut::<
@@ -365,6 +366,7 @@ pub unsafe fn lxb_css_syntax_anb_handler(
     }
     data = data.offset(1);
     return lxb_css_syntax_anb_state_ident_data(parser, anb, token, data, end);
+    }
 }
 unsafe fn lxb_css_syntax_anb_state_ident(
     mut parser: *mut lxb_css_parser_t,
@@ -579,11 +581,12 @@ unsafe fn lxb_css_syntax_anb_state_ident_data(
     lxb_css_syntax_parser_consume(parser);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_syntax_anb_serialize(
+pub fn lxb_css_syntax_anb_serialize(
     mut anb: *mut lxb_css_syntax_anb_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut buf: [lxb_char_t; 128] = [0; 128];
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut end: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
@@ -684,6 +687,7 @@ pub unsafe fn lxb_css_syntax_anb_serialize(
         p.offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long as size_t,
         ctx,
     );
+    }
 }
 
 pub const __LONG_MAX__: ::core::ffi::c_long = ::core::ffi::c_long::MAX;

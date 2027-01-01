@@ -324,12 +324,13 @@ static lxb_css_syntax_str_ws: php_zend_helpers::SyncStatic<lexbor_str_t> = php_z
         length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     });
-pub unsafe fn lxb_css_syntax_parse_list_rules(
+pub fn lxb_css_syntax_parse_list_rules(
     mut parser: *mut lxb_css_parser_t,
     mut cb: *const lxb_css_syntax_cb_list_rules_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_css_rule_list_t {
+    unsafe {
     let mut list: *mut lxb_css_rule_list_t = ::core::ptr::null_mut::<
         lxb_css_rule_list_t,
     >();
@@ -371,6 +372,7 @@ pub unsafe fn lxb_css_syntax_parse_list_rules(
     }
     (*parser).stage = LXB_CSS_PARSER_END;
     return ::core::ptr::null_mut::<lxb_css_rule_list_t>();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_parse_declarations(
@@ -482,10 +484,11 @@ pub unsafe extern "C" fn lxb_css_syntax_stack_expand(
     (*parser).rules = p.offset(cur_len as isize);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_syntax_codepoint_to_ascii(
+pub fn lxb_css_syntax_codepoint_to_ascii(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut cp: lxb_codepoint_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(cp) || cp > 0x10ffff as lxb_codepoint_t
         || cp >= 0xd800 as lxb_codepoint_t && cp <= 0xdfff as lxb_codepoint_t
     {
@@ -532,14 +535,16 @@ pub unsafe fn lxb_css_syntax_codepoint_to_ascii(
         (*tkz).pos = (*tkz).pos.offset(4 as ::core::ffi::c_int as isize);
     }
     *(*tkz).pos = '\0' as i32 as lxb_char_t;
+    }
 }
 
-pub unsafe fn lxb_css_syntax_string_serialize(
+pub fn lxb_css_syntax_string_serialize(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut ch: lxb_char_t = 0;
     let mut status: lxb_status_t = 0;
     let mut hex_map: *mut *const ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -681,13 +686,15 @@ pub unsafe fn lxb_css_syntax_string_serialize(
         return status;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_css_syntax_ident_or_string_serialize(
+pub fn lxb_css_syntax_ident_or_string_serialize(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     p = data;
@@ -702,6 +709,7 @@ pub unsafe fn lxb_css_syntax_ident_or_string_serialize(
         }
     }
     return cb.expect("non-null function pointer")(data, length, ctx);
+    }
 }
 fn run_static_initializers() {
 }

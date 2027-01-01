@@ -359,10 +359,11 @@ use php_zend_helpers::smart_str_appendl;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe fn dom_documenttype_name_read(
+pub fn dom_documenttype_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
     if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -382,11 +383,13 @@ pub unsafe fn dom_documenttype_name_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_documenttype_entities_read(
+pub fn dom_documenttype_entities_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
     if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -411,11 +414,13 @@ pub unsafe fn dom_documenttype_entities_read(
         &raw const php_dom_obj_map_entities,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_documenttype_notations_read(
+pub fn dom_documenttype_notations_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
     if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -440,11 +445,13 @@ pub unsafe fn dom_documenttype_notations_read(
         &raw const php_dom_obj_map_notations,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_documenttype_public_id_read(
+pub fn dom_documenttype_public_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
     if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -468,11 +475,13 @@ pub unsafe fn dom_documenttype_public_id_read(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_documenttype_system_id_read(
+pub fn dom_documenttype_system_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
     if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -496,11 +505,13 @@ pub unsafe fn dom_documenttype_system_id_read(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_documenttype_internal_subset_read(
+pub fn dom_documenttype_internal_subset_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut dtdptr: xmlDtdPtr = dom_object_get_node(obj) as xmlDtdPtr;
     if php_zend_type_core::ptr_is_absent(dtdptr.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -552,6 +563,7 @@ pub unsafe fn dom_documenttype_internal_subset_read(
     }
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
+    }
 }
 #[inline(always)]
 fn dom_get_dtd_namednodemap_ce(

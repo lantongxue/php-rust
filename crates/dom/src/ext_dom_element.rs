@@ -816,10 +816,11 @@ pub fn zim_DOMElement___construct(
     );
     }
 }
-pub unsafe fn dom_element_tag_name_read(
+pub fn dom_element_tag_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -837,6 +838,7 @@ pub unsafe fn dom_element_tag_name_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
 unsafe fn dom_element_reflected_attribute_read(
     mut obj: *mut dom_object,
@@ -890,20 +892,23 @@ unsafe fn dom_element_reflected_attribute_write(
             as *const xmlChar,
     );
 }
-pub unsafe fn dom_element_class_name_read(
+pub fn dom_element_class_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     return dom_element_reflected_attribute_read(
         obj,
         retval,
         b"class\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn dom_element_class_name_write(
+pub fn dom_element_class_name_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if !dom_element_reflected_attribute_write(
             obj,
             newval,
@@ -914,28 +919,34 @@ pub unsafe fn dom_element_class_name_write(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
-pub unsafe fn dom_get_prop_checked_offset(
+pub fn dom_get_prop_checked_offset(
     mut obj: *mut dom_object,
     mut offset: uint32_t,
     mut name: *const ::core::ffi::c_char,
 ) -> *mut zval {
+    unsafe {
     return (&raw mut (*obj).std.properties_table as *mut zval).offset(offset as isize)
         as *mut zval;
+    }
 }
-pub unsafe fn dom_element_class_list_zval(
+pub fn dom_element_class_list_zval(
     mut obj: *mut dom_object,
 ) -> *mut zval {
+    unsafe {
     return dom_get_prop_checked_offset(
         obj,
         1 as uint32_t,
         b"classList\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn dom_element_class_list_read(
+pub fn dom_element_class_list_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut cached_token_list: *mut zval = dom_element_class_list_zval(obj);
     if zval_get_type(cached_token_list) as ::core::ffi::c_int == IS_UNDEF {
         object_init_ex(cached_token_list, dom_token_list_class_entry.get());
@@ -948,21 +959,25 @@ pub unsafe fn dom_element_class_list_read(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_element_id_read(
+pub fn dom_element_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     return dom_element_reflected_attribute_read(
         obj,
         retval,
         b"id\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn dom_element_id_write(
+pub fn dom_element_id_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut attr: xmlAttrPtr = dom_element_reflected_attribute_write(
         obj,
         newval,
@@ -973,13 +988,16 @@ pub unsafe fn dom_element_id_write(
     }
     php_set_attribute_id(attr, true_0 != 0, (*obj).document);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_element_schema_type_info_read(
+pub fn dom_element_schema_type_info_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
+    }
 }
 unsafe fn dom_get_attribute_or_nsdecl(
     mut intern: *mut dom_object,
@@ -5240,10 +5258,11 @@ pub fn zim_Dom_Element_closest(
     dom_element_closest(thisp, intern, return_value, selectors_str);
     }
 }
-pub unsafe fn dom_modern_element_substituted_node_value_read(
+pub fn dom_modern_element_substituted_node_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -5266,11 +5285,13 @@ pub unsafe fn dom_modern_element_substituted_node_value_read(
         xmlFree.expect("non-null function pointer")(content as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_modern_element_substituted_node_value_write(
+pub fn dom_modern_element_substituted_node_value_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -5285,6 +5306,7 @@ pub unsafe fn dom_modern_element_substituted_node_value_write(
         (*(*newval).value.str_0).len as ::core::ffi::c_int,
     );
     return SUCCESS;
+    }
 }
 unsafe fn dom_element_get_in_scope_namespace_info(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,

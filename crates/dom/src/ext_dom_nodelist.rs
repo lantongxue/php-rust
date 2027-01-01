@@ -354,24 +354,28 @@ use php_zend_helpers::zend_dval_to_lval_safe;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe fn dom_nodelist_iter_start_first_child(
+pub fn dom_nodelist_iter_start_first_child(
     mut nodep: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     if (*nodep).type_0 as ::core::ffi::c_uint
         == XML_ENTITY_REF_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         dom_entity_reference_fetch_and_sync_declaration(nodep);
     }
     return (*nodep).children as xmlNodePtr;
+    }
 }
-pub unsafe fn dom_nodelist_length_read(
+pub fn dom_nodelist_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut __z: *mut zval = retval;
     (*__z).value.lval = php_dom_get_nodelist_length(obj);
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
 pub fn zim_DOMNodeList_count(
     mut execute_data: *mut zend_execute_data,
@@ -525,12 +529,13 @@ pub unsafe extern "C" fn dom_modern_nodelist_get_index(
     }
     return ret;
 }
-pub unsafe fn dom_modern_nodelist_read_dimension(
+pub fn dom_modern_nodelist_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -554,12 +559,14 @@ pub unsafe fn dom_modern_nodelist_read_dimension(
         rv,
     );
     return rv;
+    }
 }
-pub unsafe fn dom_modern_nodelist_has_dimension(
+pub fn dom_modern_nodelist_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     ({
         let mut __x: ::core::ffi::c_int = check_empty as ::core::ffi::c_int;
     });
@@ -576,6 +583,7 @@ pub unsafe fn dom_modern_nodelist_has_dimension(
         && index.c2rust_unnamed.lval
             < php_dom_get_nodelist_length(php_dom_obj_from_obj(object)))
         as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -1645,10 +1645,11 @@ static lxb_css_unit_duration_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry
             next: 0 as size_t,
         },
     ]);
-pub unsafe fn lxb_css_unit_absolute_relative_by_name(
+pub fn lxb_css_unit_absolute_relative_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_data_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = lexbor_shs_entry_get_lower_static(
         &raw const lxb_css_unit_absolute_relative_shs as *const lexbor_shs_entry_t,
@@ -1659,13 +1660,15 @@ pub unsafe fn lxb_css_unit_absolute_relative_by_name(
         return ::core::ptr::null::<lxb_css_data_t>();
     }
     return (*entry).value as *const lxb_css_data_t;
+    }
 }
 
 
-pub unsafe fn lxb_css_unit_angle_by_name(
+pub fn lxb_css_unit_angle_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_data_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = lexbor_shs_entry_get_lower_static(
         &raw const lxb_css_unit_angle_shs as *const lexbor_shs_entry_t,
@@ -1676,15 +1679,18 @@ pub unsafe fn lxb_css_unit_angle_by_name(
         return ::core::ptr::null::<lxb_css_data_t>();
     }
     return (*entry).value as *const lxb_css_data_t;
+    }
 }
 
 
 
-pub unsafe fn lxb_css_unit_by_id(
+pub fn lxb_css_unit_by_id(
     mut id: lxb_css_type_t,
 ) -> *const lxb_css_data_t {
+    unsafe {
     return (&raw const lxb_css_unit_data as *const lxb_css_data_t).wrapping_offset(id as isize)
         as *const lxb_css_data_t;
+    }
 }
 fn run_static_initializers() {
 }

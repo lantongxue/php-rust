@@ -309,10 +309,11 @@ unsafe fn dom_convert_number_unsigned(
     }
     return true_0 != 0;
 }
-pub unsafe fn dom_characterdata_data_read(
+pub fn dom_characterdata_data_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -320,11 +321,13 @@ pub unsafe fn dom_characterdata_data_read(
     }
     php_dom_get_content_into_zval(nodep as *const xmlNode, retval, false_0 != 0);
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_characterdata_data_write(
+pub fn dom_characterdata_data_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -337,11 +340,13 @@ pub unsafe fn dom_characterdata_data_write(
         (*str).len as ::core::ffi::c_int,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_characterdata_length_read(
+pub fn dom_characterdata_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -355,6 +360,7 @@ pub unsafe fn dom_characterdata_length_read(
     (*__z).value.lval = length as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
 pub fn zim_DOMCharacterData_substringData(
     mut execute_data: *mut zend_execute_data,

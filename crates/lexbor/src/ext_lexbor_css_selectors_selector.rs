@@ -1186,9 +1186,10 @@ pub unsafe extern "C" fn lxb_css_selector_destroy(
         lexbor_dobject_free((*memory).objs, selector as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn lxb_css_selector_destroy_chain(
+pub fn lxb_css_selector_destroy_chain(
     mut selector: *mut lxb_css_selector_t,
 ) {
+    unsafe {
     let mut next: *mut lxb_css_selector_t = ::core::ptr::null_mut::<
         lxb_css_selector_t,
     >();
@@ -1197,8 +1198,10 @@ pub unsafe fn lxb_css_selector_destroy_chain(
         lxb_css_selector_destroy(selector);
         selector = next;
     }
+    }
 }
-pub unsafe fn lxb_css_selector_remove(mut selector: *mut lxb_css_selector_t) {
+pub fn lxb_css_selector_remove(mut selector: *mut lxb_css_selector_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*selector).next.is_null()) {
         (*(*selector).next).prev = (*selector).prev;
     }
@@ -1210,6 +1213,7 @@ pub unsafe fn lxb_css_selector_remove(mut selector: *mut lxb_css_selector_t) {
     }
     if (*(*selector).list).last == selector {
         (*(*selector).list).last = (*selector).prev;
+    }
     }
 }
 #[no_mangle]
@@ -1226,26 +1230,30 @@ pub unsafe extern "C" fn lxb_css_selector_list_create(
     (*list).memory = mem;
     return list;
 }
-pub unsafe fn lxb_css_selector_list_remove(
+pub fn lxb_css_selector_list_remove(
     mut list: *mut lxb_css_selector_list_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*list).next.is_null()) {
         (*(*list).next).prev = (*list).prev;
     }
     if php_zend_type_core::ptr_is_present((*list).prev.is_null()) {
         (*(*list).prev).next = (*list).next;
     }
+    }
 }
-pub unsafe fn lxb_css_selector_list_selectors_remove(
+pub fn lxb_css_selector_list_selectors_remove(
     mut selectors: *mut lxb_css_selectors_t,
     mut list: *mut lxb_css_selector_list_t,
 ) {
+    unsafe {
     lxb_css_selector_list_remove(list);
     if (*selectors).list == list {
         (*selectors).list = (*list).next;
     }
     if (*selectors).list_last == list {
         (*selectors).list_last = (*list).prev;
+    }
     }
 }
 #[no_mangle]
@@ -1359,19 +1367,22 @@ fn lxb_css_selector_destroy_pseudo_element_function(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
 ) {}
-pub unsafe fn lxb_css_selector_serialize(
+pub fn lxb_css_selector_serialize(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_selector_serialize_map[(*selector).type_0 as usize]
         .expect("non-null function pointer")(selector, cb, ctx);
+    }
 }
-pub unsafe fn lxb_css_selector_serialize_chain(
+pub fn lxb_css_selector_serialize_chain(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut length: size_t = 0;
     let mut data: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut status: lxb_status_t = 0;
@@ -1450,15 +1461,17 @@ pub unsafe fn lxb_css_selector_serialize_chain(
         selector = (*selector).next;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 
 
-pub unsafe fn lxb_css_selector_serialize_list_chain(
+pub fn lxb_css_selector_serialize_list_chain(
     mut list: *mut lxb_css_selector_list_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     if php_zend_type_core::ptr_is_absent(list.is_null()) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -1487,6 +1500,7 @@ pub unsafe fn lxb_css_selector_serialize_list_chain(
         list = (*list).next;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 fn lxb_css_selector_serialize_undef(
@@ -2017,11 +2031,12 @@ unsafe fn lxb_css_selector_serialize_pseudo_single(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_selector_serialize_anb_of(
+pub fn lxb_css_selector_serialize_anb_of(
     mut anbof: *mut lxb_css_selector_anb_of_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     static of: [lxb_char_t; 5] = { const __S: &[u8; 5] = b" of \0"; let mut __a = [0 as lxb_char_t; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
     status = lxb_css_syntax_anb_serialize(&raw mut (*anbof).anb, cb, ctx);
@@ -2044,11 +2059,13 @@ pub unsafe fn lxb_css_selector_serialize_anb_of(
         return lxb_css_selector_serialize_list_chain((*anbof).of, cb, ctx);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_css_selector_combinator(
+pub fn lxb_css_selector_combinator(
     mut selector: *mut lxb_css_selector_t,
     mut out_length: *mut size_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     match (*selector).combinator as ::core::ffi::c_uint {
         0 => {
             if php_zend_type_core::ptr_is_present(out_length.is_null()) {
@@ -2093,27 +2110,32 @@ pub unsafe fn lxb_css_selector_combinator(
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
     };
+    }
 }
 
-pub unsafe fn lxb_css_selector_append_next(
+pub fn lxb_css_selector_append_next(
     mut dist: *mut lxb_css_selector_t,
     mut src: *mut lxb_css_selector_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*dist).next.is_null()) {
         (*(*dist).next).prev = src;
     }
     (*src).prev = dist;
     (*src).next = (*dist).next;
     (*dist).next = src;
+    }
 }
-pub unsafe fn lxb_css_selector_list_append_next(
+pub fn lxb_css_selector_list_append_next(
     mut dist: *mut lxb_css_selector_list_t,
     mut src: *mut lxb_css_selector_list_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*dist).next.is_null()) {
         (*(*dist).next).prev = src;
     }
     (*src).prev = dist;
     (*src).next = (*dist).next;
     (*dist).next = src;
+    }
 }

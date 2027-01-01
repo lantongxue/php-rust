@@ -558,9 +558,10 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_html_ns(
         *php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token,
     );
 }
-pub unsafe fn php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns(
+pub fn php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
 ) -> xmlNsPtr {
+    unsafe {
     return php_dom_libxml_ns_mapper_ensure_cached_ns(
         mapper,
         &raw mut (*mapper).prefixless_xmlns_ns,
@@ -569,6 +570,7 @@ pub unsafe fn php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns(
             .wrapping_sub(1 as size_t),
         *php_dom_ns_is_xmlns_magic_token as *const php_dom_ns_magic_token,
     );
+    }
 }
 unsafe fn dom_create_owned_ns(
     mut prefix: *mut zend_string,
@@ -657,11 +659,12 @@ unsafe fn dom_create_owned_ns(
     (*ns).href = &raw mut (*uri).val as *mut ::core::ffi::c_char as *mut xmlChar;
     return ns;
 }
-pub unsafe fn php_dom_libxml_ns_mapper_get_ns(
+pub fn php_dom_libxml_ns_mapper_get_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut prefix: *mut zend_string,
     mut uri: *mut zend_string,
 ) -> xmlNsPtr {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         uri = zend_empty_string.get() as *mut zend_string;
     }
@@ -690,6 +693,7 @@ pub unsafe fn php_dom_libxml_ns_mapper_get_ns(
     new_zv.u1.type_info = IS_PTR as uint32_t;
     zend_hash_add_new(prefix_map, prefix as *mut zend_string, &raw mut new_zv);
     return ns;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
@@ -824,10 +828,11 @@ pub unsafe fn php_dom_ns_compat_mark_attribute(
     }
     return xmlSetNsProp(node, xmlns_ns, name, (*ns).href);
 }
-pub unsafe fn php_dom_ns_compat_mark_attribute_list(
+pub fn php_dom_ns_compat_mark_attribute_list(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*node).nsDef.is_null()) {
         return;
     }
@@ -855,11 +860,13 @@ pub unsafe fn php_dom_ns_compat_mark_attribute_list(
         (*node).properties = attr as *mut _xmlAttr;
     }
     (*node).nsDef = ::core::ptr::null_mut::<xmlNs>();
+    }
 }
-pub unsafe fn php_dom_ns_is_fast_ex(
+pub fn php_dom_ns_is_fast_ex(
     mut ns: xmlNsPtr,
     mut magic_token: *const php_dom_ns_magic_token,
 ) -> bool {
+    unsafe {
     if (*ns)._private == magic_token as *mut ::core::ffi::c_void {
         return true_0 != 0
     } else if php_zend_type_core::ptr_is_present((*ns)._private.is_null())
@@ -875,6 +882,7 @@ pub unsafe fn php_dom_ns_is_fast_ex(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_ns_is_fast(
@@ -887,9 +895,10 @@ pub unsafe extern "C" fn php_dom_ns_is_fast(
     }
     return false_0 != 0;
 }
-pub unsafe fn php_dom_ns_is_html_and_document_is_html(
+pub fn php_dom_ns_is_html_and_document_is_html(
     mut nodep: *const xmlNode,
 ) -> bool {
+    unsafe {
     return php_zend_type_core::ptr_is_present((*nodep).doc.is_null())
         && (*(*nodep).doc).type_0 as ::core::ffi::c_uint
             == XML_HTML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -897,10 +906,12 @@ pub unsafe fn php_dom_ns_is_html_and_document_is_html(
             nodep,
             *php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token,
         ) as ::core::ffi::c_int != 0;
+    }
 }
-pub unsafe fn php_dom_reconcile_attribute_namespace_after_insertion(
+pub fn php_dom_reconcile_attribute_namespace_after_insertion(
     mut attrp: xmlAttrPtr,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*attrp).ns.is_null()) {
         let mut nodep: xmlNodePtr = (*attrp).parent as xmlNodePtr;
         let mut matching_ns: xmlNsPtr = xmlSearchNs(
@@ -915,6 +926,7 @@ pub unsafe fn php_dom_reconcile_attribute_namespace_after_insertion(
         } else if !(*(*attrp).ns).prefix.is_null() {
             xmlReconciliateNs((*nodep).doc as xmlDocPtr, nodep);
         }
+    }
     }
 }
 #[inline(always)]
@@ -977,10 +989,11 @@ unsafe fn php_dom_libxml_reconcile_modern_single_element_node(
         attr = (*attr).next as xmlAttrPtr;
     }
 }
-pub unsafe fn php_dom_libxml_reconcile_modern(
+pub fn php_dom_libxml_reconcile_modern(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
 ) {
+    unsafe {
     if (*node).type_0 as ::core::ffi::c_uint
         == XML_ATTRIBUTE_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1052,6 +1065,7 @@ pub unsafe fn php_dom_libxml_reconcile_modern(
         );
     }
     zend_hash_destroy(&raw mut ctx.old_ns_to_new_ns_ptr);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_get_in_scope_ns(
@@ -1178,9 +1192,10 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns(
     zend_hash_destroy(&raw mut tmp_prefix_to_ns_table);
     return in_scope_ns;
 }
-pub unsafe fn php_dom_get_in_scope_ns_legacy(
+pub fn php_dom_get_in_scope_ns_legacy(
     mut node: *const xmlNode,
 ) -> php_dom_in_scope_ns {
+    unsafe {
     let mut in_scope_ns: php_dom_in_scope_ns = php_dom_in_scope_ns {
         list: ::core::ptr::null_mut::<xmlNsPtr>(),
         count: 0,
@@ -1195,10 +1210,12 @@ pub unsafe fn php_dom_get_in_scope_ns_legacy(
         }
     }
     return in_scope_ns;
+    }
 }
-pub unsafe fn php_dom_in_scope_ns_destroy(
+pub fn php_dom_in_scope_ns_destroy(
     mut in_scope_ns: *mut php_dom_in_scope_ns,
 ) {
+    unsafe {
     if (*in_scope_ns).origin_is_ns_compat {
         _efree((*in_scope_ns).list as *mut ::core::ffi::c_void);
     } else {
@@ -1207,6 +1224,7 @@ pub unsafe fn php_dom_in_scope_ns_destroy(
                 "non-null function pointer",
             )((*in_scope_ns).list as *mut ::core::ffi::c_void);
     };
+    }
 }
 unsafe fn dom_alloc_ns_decl(
     mut links: *mut HashTable,
@@ -1343,10 +1361,11 @@ unsafe fn dom_relink_ns_decls_element(
         }
     }
 }
-pub unsafe fn dom_relink_ns_decls(
+pub fn dom_relink_ns_decls(
     mut links: *mut HashTable,
     mut root: xmlNodePtr,
 ) {
+    unsafe {
     dom_relink_ns_decls_element(links, root);
     let mut base: xmlNodePtr = root;
     let mut node: xmlNodePtr = (*base).children as xmlNodePtr;
@@ -1357,8 +1376,10 @@ pub unsafe fn dom_relink_ns_decls(
             base as *const xmlNode,
         );
     }
+    }
 }
-pub unsafe fn dom_unlink_ns_decls(mut links: *mut HashTable) {
+pub fn dom_unlink_ns_decls(mut links: *mut HashTable) {
+    unsafe {
     let mut __ht: *const HashTable = links;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
@@ -1408,6 +1429,7 @@ pub unsafe fn dom_unlink_ns_decls(mut links: *mut HashTable) {
             }
         }
         _p = _p.offset(1);
+    }
     }
 }
 pub const DOM_XHTML_NS_URI: [::core::ffi::c_char; 29] = { const __S: &[u8; 29] = b"http://www.w3.org/1999/xhtml\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

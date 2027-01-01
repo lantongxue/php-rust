@@ -523,12 +523,13 @@ pub fn zim_Dom_HTMLCollection_namedItem(
     );
     }
 }
-pub unsafe fn dom_html_collection_read_dimension(
+pub fn dom_html_collection_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -556,12 +557,14 @@ pub unsafe fn dom_html_collection_read_dimension(
         );
     }
     return rv;
+    }
 }
-pub unsafe fn dom_html_collection_has_dimension(
+pub fn dom_html_collection_has_dimension(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     ({
         let mut __x: ::core::ffi::c_int = check_empty as ::core::ffi::c_int;
     });
@@ -583,12 +586,14 @@ pub unsafe fn dom_html_collection_has_dimension(
                 < php_dom_get_nodelist_length(php_dom_obj_from_obj(object)))
             as ::core::ffi::c_int
     };
+    }
 }
-pub unsafe fn dom_html_collection_get_gc(
+pub fn dom_html_collection_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut objmap: *mut dom_nnodemap_object = (*php_dom_obj_from_obj(object)).ptr
         as *mut dom_nnodemap_object;
     if php_zend_type_core::ptr_is_present((*objmap).baseobj.is_null()) {
@@ -605,6 +610,7 @@ pub unsafe fn dom_html_collection_get_gc(
     } else {
         return zend_std_get_gc(object, table as *mut *mut zval, n)
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

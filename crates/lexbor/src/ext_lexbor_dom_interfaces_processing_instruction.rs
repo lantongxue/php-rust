@@ -117,9 +117,10 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_dom_document_owner;
 
 
-pub unsafe fn lxb_dom_processing_instruction_interface_create(
+pub fn lxb_dom_processing_instruction_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_processing_instruction_t {
+    unsafe {
     let mut element: *mut lxb_dom_processing_instruction_t = ::core::ptr::null_mut::<
         lxb_dom_processing_instruction_t,
     >();
@@ -134,6 +135,7 @@ pub unsafe fn lxb_dom_processing_instruction_interface_create(
     (*node).owner_document = lxb_dom_document_owner(document);
     (*node).type_0 = LXB_DOM_NODE_TYPE_PROCESSING_INSTRUCTION;
     return element;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_clone(
@@ -171,10 +173,11 @@ pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_destroy(
     lexbor_str_destroy(&raw mut target, text, false_0 != 0);
     return ::core::ptr::null_mut::<lxb_dom_processing_instruction_t>();
 }
-pub unsafe fn lxb_dom_processing_instruction_copy(
+pub fn lxb_dom_processing_instruction_copy(
     mut dst: *mut lxb_dom_processing_instruction_t,
     mut src: *const lxb_dom_processing_instruction_t,
 ) -> lxb_status_t {
+    unsafe {
     (*dst).target.length = 0 as size_t;
     if lexbor_str_copy(
             &raw mut (*dst).target,
@@ -189,5 +192,6 @@ pub unsafe fn lxb_dom_processing_instruction_copy(
         &raw mut (*dst).char_data,
         &raw const (*src).char_data,
     );
+    }
 }
 

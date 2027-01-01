@@ -327,10 +327,11 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-pub unsafe fn dom_entity_public_id_read(
+pub fn dom_entity_public_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -354,11 +355,13 @@ pub unsafe fn dom_entity_public_id_read(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_entity_system_id_read(
+pub fn dom_entity_system_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -382,11 +385,13 @@ pub unsafe fn dom_entity_system_id_read(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_entity_notation_name_read(
+pub fn dom_entity_notation_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut nodep: xmlEntityPtr = dom_object_get_node(obj) as xmlEntityPtr;
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -415,11 +420,13 @@ pub unsafe fn dom_entity_notation_name_read(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_entity_actual_encoding_read(
+pub fn dom_entity_actual_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
@@ -434,11 +441,13 @@ pub unsafe fn dom_entity_actual_encoding_read(
     }
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_entity_encoding_read(
+pub fn dom_entity_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
@@ -453,11 +462,13 @@ pub unsafe fn dom_entity_encoding_read(
     }
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn dom_entity_version_read(
+pub fn dom_entity_version_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
@@ -472,6 +483,7 @@ pub unsafe fn dom_entity_version_read(
     }
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
+    }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

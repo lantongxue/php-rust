@@ -1265,10 +1265,11 @@ pub unsafe extern "C" fn dom_html5_serialize(
     }
     return dom_html5_serialize_node(ctx, children as *const xmlNode, node);
 }
-pub unsafe fn dom_html5_serialize_outer(
+pub fn dom_html5_serialize_outer(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     if (*node).type_0 as ::core::ffi::c_uint
         == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*node).type_0 as ::core::ffi::c_uint
@@ -1294,6 +1295,7 @@ pub unsafe fn dom_html5_serialize_outer(
         *fresh1 = old_next as *mut _xmlNode;
         return result;
     };
+    }
 }
 #[inline(always)]
 pub(crate) unsafe fn dom_local_name_compare_ex(

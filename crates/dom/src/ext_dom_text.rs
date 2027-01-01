@@ -367,10 +367,11 @@ pub fn zim_DOMText___construct(
     );
     }
 }
-pub unsafe fn dom_text_whole_text_read(
+pub fn dom_text_whole_text_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut node: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(node.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -412,6 +413,7 @@ pub unsafe fn dom_text_whole_text_read(
         IS_STRING_EX
     }) as uint32_t;
     return SUCCESS;
+    }
 }
 pub fn zim_DOMText_splitText(
     mut execute_data: *mut zend_execute_data,

@@ -490,7 +490,8 @@ pub unsafe extern "C" fn lxb_css_parser_init(
 }
 
 
-pub unsafe fn lxb_css_parser_clean(mut parser: *mut lxb_css_parser_t) {
+pub fn lxb_css_parser_clean(mut parser: *mut lxb_css_parser_t) {
+    unsafe {
     lxb_css_syntax_tokenizer_clean((*parser).tkz);
     lxb_css_log_clean((*parser).log);
     (*parser).rules = (*parser).rules_begin;
@@ -500,6 +501,7 @@ pub unsafe fn lxb_css_parser_clean(mut parser: *mut lxb_css_parser_t) {
     (*parser).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     (*parser).str_0.length = 0 as size_t;
     (*parser).fake_null = false_0 != 0;
+    }
 }
 
 #[no_mangle]
@@ -539,12 +541,13 @@ pub unsafe extern "C" fn lxb_css_parser_destroy(
     }
     return parser;
 }
-pub unsafe fn lxb_css_parser_states_push(
+pub fn lxb_css_parser_states_push(
     mut parser: *mut lxb_css_parser_t,
     mut state: lxb_css_parser_state_f,
     mut ctx: *mut ::core::ffi::c_void,
     mut root: bool,
 ) -> *mut lxb_css_parser_state_t {
+    unsafe {
     let mut current_block: u64;
     let mut length: size_t = 0;
     let mut cur_length: size_t = 0;
@@ -587,6 +590,7 @@ pub unsafe fn lxb_css_parser_states_push(
     (*states).context = ctx;
     (*states).root = root;
     return states;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_css_parser_states_next(
@@ -692,10 +696,11 @@ pub unsafe extern "C" fn lxb_css_parser_unexpected_status(
     (*(*parser).rules).failed = true_0 != 0;
     return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_parser_unexpected_data(
+pub fn lxb_css_parser_unexpected_data(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
 ) -> bool {
+    unsafe {
     static selectors: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Selectors\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     (*parser).status = LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
         as lxb_status_t;
@@ -709,6 +714,7 @@ pub unsafe fn lxb_css_parser_unexpected_data(
         return lxb_css_parser_memory_fail(parser);
     }
     return true_0 != 0;
+    }
 }
 
 #[no_mangle]

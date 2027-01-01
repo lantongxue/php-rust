@@ -236,16 +236,19 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
-pub unsafe fn lxb_css_memory_create() -> *mut lxb_css_memory_t {
+pub fn lxb_css_memory_create() -> *mut lxb_css_memory_t {
+    unsafe {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_memory_t>() as size_t,
     ) as *mut lxb_css_memory_t;
+    }
 }
-pub unsafe fn lxb_css_memory_init(
+pub fn lxb_css_memory_init(
     mut memory: *mut lxb_css_memory_t,
     mut prepare_count: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut status: lxb_status_t = 0;
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
@@ -308,12 +311,14 @@ pub unsafe fn lxb_css_memory_init(
     }
     lxb_css_memory_destroy(memory, false_0 != 0);
     return status;
+    }
 }
 
-pub unsafe fn lxb_css_memory_destroy(
+pub fn lxb_css_memory_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_memory_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_memory_t>();
     }
@@ -330,6 +335,7 @@ pub unsafe fn lxb_css_memory_destroy(
         return lexbor_free(memory as *mut ::core::ffi::c_void) as *mut lxb_css_memory_t;
     }
     return memory;
+    }
 }
 
 
@@ -362,12 +368,13 @@ pub unsafe extern "C" fn lxb_css_make_data(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 
-pub unsafe fn lxb_css_serialize_str_handler(
+pub fn lxb_css_serialize_str_handler(
     mut style: *const ::core::ffi::c_void,
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
     mut cb: lxb_css_style_serialize_f,
 ) -> lxb_status_t {
+    unsafe {
     let mut ctx: lxb_css_str_ctx_t = lxb_css_str_ctx_t {
         str_0: ::core::ptr::null_mut::<lexbor_str_t>(),
         mraw: ::core::ptr::null_mut::<lexbor_mraw_t>(),
@@ -392,6 +399,7 @@ pub unsafe fn lxb_css_serialize_str_handler(
         ),
         &raw mut ctx as *mut ::core::ffi::c_void,
     );
+    }
 }
 unsafe fn lxb_css_str_cb(
     mut data: *const lxb_char_t,

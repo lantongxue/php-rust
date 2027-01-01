@@ -280,15 +280,18 @@ static lxb_css_selectors_complex_list_cb: php_zend_helpers::SyncStatic<lxb_css_s
 
 
 
-pub unsafe fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t {
+pub fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t {
+    unsafe {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_selectors_t>() as size_t,
     ) as *mut lxb_css_selectors_t;
+    }
 }
-pub unsafe fn lxb_css_selectors_init(
+pub fn lxb_css_selectors_init(
     mut selectors: *mut lxb_css_selectors_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(selectors.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
@@ -301,6 +304,7 @@ pub unsafe fn lxb_css_selectors_init(
     (*selectors).err_in_function = false_0 != 0;
     (*selectors).failed = false_0 != 0;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
 pub unsafe fn lxb_css_selectors_clean(
@@ -317,10 +321,11 @@ pub unsafe fn lxb_css_selectors_clean(
         (*selectors).failed = false_0 != 0;
     }
 }
-pub unsafe fn lxb_css_selectors_destroy(
+pub fn lxb_css_selectors_destroy(
     mut selectors: *mut lxb_css_selectors_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_selectors_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(selectors.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_selectors_t>();
     }
@@ -329,6 +334,7 @@ pub unsafe fn lxb_css_selectors_destroy(
             as *mut lxb_css_selectors_t;
     }
     return selectors;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_parse(

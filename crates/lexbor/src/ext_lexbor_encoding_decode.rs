@@ -5858,10 +5858,11 @@ pub unsafe extern "C" fn lxb_encoding_decode_valid_utf_8_single(
     }
     return cp;
 }
-pub unsafe fn lxb_encoding_decode_valid_utf_8_single_reverse(
+pub fn lxb_encoding_decode_valid_utf_8_single_reverse(
     mut end: *mut *const lxb_char_t,
     mut begin: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_char_t = *end;
     while p > begin {
@@ -5956,6 +5957,7 @@ pub unsafe fn lxb_encoding_decode_valid_utf_8_single_reverse(
     }
     *end = p;
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
+    }
 }
 #[no_mangle]
 pub extern "C" fn lxb_encoding_decode_utf_8_length(

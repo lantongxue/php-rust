@@ -1017,10 +1017,11 @@ unsafe fn lxb_html_encoding_meta_entry(
     return lexbor_array_obj_get(&raw mut (*em).result, idx)
         as *mut lxb_html_encoding_entry_t;
 }
-pub unsafe fn dom_modern_document_implementation_read(
+pub fn dom_modern_document_implementation_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut cached_implementation: *mut zval = dom_get_prop_checked_offset(
         obj,
         1 as uint32_t,
@@ -1036,6 +1037,7 @@ pub unsafe fn dom_modern_document_implementation_read(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return SUCCESS;
+    }
 }
 unsafe fn dom_decoding_encoding_ctx_init(
     mut ctx: *mut dom_decoding_encoding_ctx,
@@ -3384,10 +3386,11 @@ pub fn zim_Dom_HTMLDocument_saveHtml(
     }) as uint32_t;
     }
 }
-pub unsafe fn dom_html_document_encoding_write(
+pub fn dom_html_document_encoding_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -3411,6 +3414,7 @@ pub unsafe fn dom_html_document_encoding_write(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 unsafe fn dom_html_document_element_read_raw(
     mut docp: *const xmlDoc,
@@ -3442,11 +3446,12 @@ unsafe fn dom_html_document_element_read_raw(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-pub unsafe fn dom_html_document_element_read_helper(
+pub fn dom_html_document_element_read_helper(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
     mut accept: php_zend_layout::OptRustFn1<*const xmlChar, bool>,
 ) -> zend_result {
+    unsafe {
     let mut docp: *const xmlDoc = dom_object_get_node(obj) as *const xmlDoc;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -3458,6 +3463,7 @@ pub unsafe fn dom_html_document_element_read_helper(
     ) as *const xmlNode;
     php_dom_create_nullable_object(element as xmlNodePtr, retval, obj);
     return SUCCESS;
+    }
 }
 unsafe fn dom_accept_body_name(mut name: *const xmlChar) -> bool {
     return xmlStrEqual(
@@ -3475,30 +3481,35 @@ unsafe fn dom_accept_head_name(mut name: *const xmlChar) -> bool {
         b"head\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
     ) != 0;
 }
-pub unsafe fn dom_html_document_body_read(
+pub fn dom_html_document_body_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     return dom_html_document_element_read_helper(
         obj,
         retval,
         Some(dom_accept_body_name),
     );
+    }
 }
-pub unsafe fn dom_html_document_head_read(
+pub fn dom_html_document_head_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     return dom_html_document_element_read_helper(
         obj,
         retval,
         Some(dom_accept_head_name),
     );
+    }
 }
-pub unsafe fn dom_html_document_body_write(
+pub fn dom_html_document_body_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -3557,6 +3568,7 @@ pub unsafe fn dom_html_document_body_write(
         true_0 != 0,
     );
     return FAILURE;
+    }
 }
 unsafe fn dom_get_child_text_content(
     mut node: *const xmlNode,
@@ -3623,10 +3635,11 @@ unsafe fn dom_get_svg_title_element(mut svg: xmlNodePtr) -> xmlNodePtr {
     }
     return cur;
 }
-pub unsafe fn dom_html_document_title_read(
+pub fn dom_html_document_title_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: *const xmlDoc = dom_object_get_node(obj) as *const xmlDoc;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -3671,6 +3684,7 @@ pub unsafe fn dom_html_document_title_read(
         IS_STRING_EX
     }) as uint32_t;
     return SUCCESS;
+    }
 }
 unsafe fn dom_string_replace_all(
     mut docp: xmlDocPtr,
@@ -3684,10 +3698,11 @@ unsafe fn dom_string_replace_all(
     ) as *mut xmlNode;
     xmlAddChild(element, text as xmlNodePtr);
 }
-pub unsafe fn dom_html_document_title_write(
+pub fn dom_html_document_title_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut docp: xmlDocPtr = dom_object_get_node(obj) as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -3781,6 +3796,7 @@ pub unsafe fn dom_html_document_title_write(
         dom_string_replace_all(docp as xmlDocPtr, element_0, newval);
     }
     return SUCCESS;
+    }
 }
 pub const LXB_ENCODING_REPLACEMENT_BYTES: *mut lxb_char_t = b"\xEF\xBF\xBD\0"
     as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
