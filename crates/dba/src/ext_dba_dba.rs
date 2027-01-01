@@ -761,7 +761,7 @@ unsafe fn php_dba_make_key(mut key: *const HashTable) -> *mut zend_string {
     zend_string_release_ex(name_str as *mut zend_string, false_0 != 0);
     return key_str;
 }
-static mut handler: [dba_handler; 12] = {
+static handler: php_zend_helpers::SyncCell<[dba_handler; 12]> = php_zend_helpers::SyncCell::new({
     [
         dba_handler {
             name: b"gdbm\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1269,7 +1269,7 @@ static mut handler: [dba_handler; 12] = {
             info: None,
         },
     ]
-};
+});
 static le_pdb: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static dba_connection_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -1476,7 +1476,7 @@ unsafe fn OnUpdateDefaultHandler(
         (*dba_globals.as_ptr()).default_hptr = ::core::ptr::null::<dba_handler>();
         return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     }
-    hptr = &raw const handler as *const dba_handler;
+    hptr = (handler.as_ptr() as *const _) as *const dba_handler;
     while php_zend_type_core::ptr_is_present((*hptr).name.is_null())
         && strcasecmp(
             (*hptr).name,
@@ -1614,7 +1614,7 @@ pub unsafe fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    let mut hptr: *const dba_handler = &raw const handler as *const dba_handler;
+    let mut hptr: *const dba_handler = (handler.as_ptr() as *const _) as *const dba_handler;
     while php_zend_type_core::ptr_is_present((*hptr).name.is_null()) {
         smart_str_appends(&raw mut handlers, (*hptr).name);
         smart_str_appendc(&raw mut handlers, ' ' as i32 as ::core::ffi::c_char);
@@ -2096,7 +2096,7 @@ unsafe fn php_dba_open(
             return;
         }
     } else {
-        hptr = &raw const handler as *const dba_handler;
+        hptr = (handler.as_ptr() as *const _) as *const dba_handler;
         while php_zend_type_core::ptr_is_present((*hptr).name.is_null())
             && strcasecmp(
                 (*hptr).name,
@@ -3719,7 +3719,7 @@ pub unsafe fn zif_dba_handlers(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut hptr: *const dba_handler = &raw const handler as *const dba_handler;
+    let mut hptr: *const dba_handler = (handler.as_ptr() as *const _) as *const dba_handler;
     while php_zend_type_core::ptr_is_present((*hptr).name.is_null()) {
         if full_info {
             let mut str: *mut ::core::ffi::c_char = (*hptr)

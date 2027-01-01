@@ -1485,18 +1485,18 @@ unsafe fn zend_verify_enum_magic_methods(mut ce: *const zend_class_entry) {
             b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    static mut forbidden_methods: [*const ::core::ffi::c_char; 3] = [
+    static forbidden_methods: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncCell::new([
         b"__sleep\0" as *const u8 as *const ::core::ffi::c_char,
         b"__wakeup\0" as *const u8 as *const ::core::ffi::c_char,
         b"__set_state\0" as *const u8 as *const ::core::ffi::c_char,
-    ];
+    ]);
     let mut forbidden_methods_length: uint32_t =
         (::core::mem::size_of::<[*const ::core::ffi::c_char; 3]>() as usize)
             .wrapping_div(::core::mem::size_of::<*const ::core::ffi::c_char>() as usize)
             as uint32_t;
     let mut i: uint32_t = 0 as uint32_t;
     while i < forbidden_methods_length {
-        let mut forbidden_method: *const ::core::ffi::c_char = forbidden_methods[i as usize];
+        let mut forbidden_method: *const ::core::ffi::c_char = (*forbidden_methods.as_ptr())[i as usize];
         if zend_hash_str_exists(
             &raw const (*ce).function_table,
             forbidden_method,

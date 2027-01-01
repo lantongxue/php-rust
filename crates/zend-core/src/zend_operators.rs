@@ -6282,15 +6282,15 @@ pub unsafe fn zend_update_current_locale() {
         (*compiler_globals.as_ptr()).ascii_compatible_locale = false;
         if crate::zend_type_core::ptr_is_present(charmap.is_null()) {
             let mut len: size_t = strlen(charmap);
-            static mut ascii_compatible_charmaps: [*const ::core::ffi::c_char; 3] = [
+            static ascii_compatible_charmaps: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncCell::new([
                 b"utf-8\0" as *const u8 as *const ::core::ffi::c_char,
                 b"utf8\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null::<::core::ffi::c_char>(),
-            ];
+            ]);
             let mut p: *mut *const ::core::ffi::c_char = ::core::ptr::null_mut::<
                 *const ::core::ffi::c_char,
             >();
-            p = &raw mut ascii_compatible_charmaps as *mut *const ::core::ffi::c_char;
+            p = ascii_compatible_charmaps.as_ptr() as *mut *const ::core::ffi::c_char;
             while crate::zend_type_core::ptr_is_present((*p).is_null()) {
                 if zend_binary_strcasecmp(charmap, len, *p, strlen(*p))
                     == 0 as ::core::ffi::c_int

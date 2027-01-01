@@ -56,7 +56,7 @@ static select_module: php_zend_helpers::SyncCell<fpm_event_module_s> = php_zend_
         ),
     }
 });
-static mut fds: fd_set = fd_set { fds_bits: [0; 16] };
+static fds: php_zend_helpers::SyncCell<fd_set> = php_zend_helpers::SyncCell::new(fd_set { fds_bits: [0; 16] });
 pub fn fpm_event_select_module() -> *mut fpm_event_module_s {
     return select_module.as_ptr();
 }
@@ -64,7 +64,7 @@ unsafe fn fpm_event_select_init(
     mut max: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut __i: ::core::ffi::c_uint = 0;
-    let mut __arr: *mut fd_set = &raw mut fds;
+    let mut __arr: *mut fd_set = fds.as_ptr();
     __i = 0 as ::core::ffi::c_uint;
     while (__i as usize)
         < (::core::mem::size_of::<fd_set>() as usize)
@@ -83,7 +83,7 @@ unsafe fn fpm_event_select_wait(
     let mut q: *mut fpm_event_queue_s = ::core::ptr::null_mut::<fpm_event_queue_s>();
     let mut current_fds: fd_set = fd_set { fds_bits: [0; 16] };
     let mut t: timeval = timeval { tv_sec: 0, tv_usec: 0 };
-    current_fds = fds;
+    current_fds = fds.get();
     t.tv_sec = timeout.wrapping_div(1000 as ::core::ffi::c_ulong) as __time_t;
     t.tv_usec = timeout
         .wrapping_rem(1000 as ::core::ffi::c_ulong)
@@ -140,11 +140,11 @@ unsafe fn fpm_event_select_add(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if !(fds.fds_bits[((*ev).fd / __NFDBITS) as usize]
+    if !((*fds.as_ptr()).fds_bits[((*ev).fd / __NFDBITS) as usize]
         & ((1 as ::core::ffi::c_ulong) << (*ev).fd % __NFDBITS) as __fd_mask
         != 0 as __fd_mask)
     {
-        fds.fds_bits[((*ev).fd / __NFDBITS) as usize]
+        (*fds.as_ptr()).fds_bits[((*ev).fd / __NFDBITS) as usize]
             |= ((1 as ::core::ffi::c_ulong) << (*ev).fd % __NFDBITS) as __fd_mask;
         (*ev).index = (*ev).fd;
     }
@@ -153,11 +153,11 @@ unsafe fn fpm_event_select_add(
 unsafe fn fpm_event_select_remove(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
-    if fds.fds_bits[((*ev).fd / __NFDBITS) as usize]
+    if (*fds.as_ptr()).fds_bits[((*ev).fd / __NFDBITS) as usize]
         & ((1 as ::core::ffi::c_ulong) << (*ev).fd % __NFDBITS) as __fd_mask
         != 0 as __fd_mask
     {
-        fds.fds_bits[((*ev).fd / __NFDBITS) as usize]
+        (*fds.as_ptr()).fds_bits[((*ev).fd / __NFDBITS) as usize]
             &= !(((1 as ::core::ffi::c_ulong) << (*ev).fd % __NFDBITS) as __fd_mask);
         (*ev).index = -(1 as ::core::ffi::c_int);
     }

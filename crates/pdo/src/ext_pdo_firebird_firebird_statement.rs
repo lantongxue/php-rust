@@ -978,9 +978,9 @@ unsafe fn pdo_firebird_stmt_execute(
     let mut S: *mut pdo_firebird_stmt = (*stmt).driver_data as *mut pdo_firebird_stmt;
     let mut H: *mut pdo_firebird_db_handle = (*S).H;
     let mut affected_rows: zend_ulong = 0 as zend_ulong;
-    static mut info_count: [::core::ffi::c_char; 1] = [
+    static info_count: php_zend_helpers::SyncCell<[::core::ffi::c_char; 1]> = php_zend_helpers::SyncCell::new([
         isc_info_sql_records as ::core::ffi::c_char,
-    ];
+    ]);
     let mut result: [::core::ffi::c_char; 64] = [0; 64];
     if !((*(&raw mut (*S).name as *mut ::core::ffi::c_char) as ::core::ffi::c_int != 0
         || php_zend_type_core::value_is_nonzero((*S).cursor_open() as ::core::ffi::c_int))
@@ -1059,7 +1059,7 @@ unsafe fn pdo_firebird_stmt_execute(
                             &raw mut (*S).stmt,
                             ::core::mem::size_of::<[::core::ffi::c_char; 1]>()
                                 as ::core::ffi::c_short,
-                            &raw mut info_count as *mut ::core::ffi::c_char,
+                            info_count.as_ptr() as *mut ::core::ffi::c_char,
                             ::core::mem::size_of::<[::core::ffi::c_char; 64]>()
                                 as ::core::ffi::c_short,
                             &raw mut result as *mut ISC_SCHAR,
@@ -1553,7 +1553,7 @@ unsafe fn pdo_firebird_stmt_get_col(
     if *(*var).sqlind as ::core::ffi::c_int == -(1 as ::core::ffi::c_int) {
         (*result).u1.type_info = IS_NULL as uint32_t;
     } else if ((*var).sqlscale as ::core::ffi::c_int) < 0 as ::core::ffi::c_int {
-        static mut scales: [ISC_INT64; 19] = [
+        static scales: php_zend_helpers::SyncCell<[ISC_INT64; 19]> = php_zend_helpers::SyncCell::new([
             1 as ::core::ffi::c_int as ISC_INT64,
             10 as ::core::ffi::c_int as ISC_INT64,
             100 as ::core::ffi::c_int as ISC_INT64,
@@ -1573,9 +1573,9 @@ unsafe fn pdo_firebird_stmt_get_col(
             10000000000000000 as ::core::ffi::c_long as ISC_INT64,
             100000000000000000 as ::core::ffi::c_long as ISC_INT64,
             1000000000000000000 as ::core::ffi::c_long as ISC_INT64,
-        ];
+        ]);
         let mut n: ISC_INT64 = 0;
-        let mut f: ISC_INT64 = scales[-((*var).sqlscale as ::core::ffi::c_int) as usize];
+        let mut f: ISC_INT64 = (*scales.as_ptr())[-((*var).sqlscale as ::core::ffi::c_int) as usize];
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         match (*var).sqltype as ::core::ffi::c_int & !(1 as ::core::ffi::c_int) {
             SQL_SHORT => {

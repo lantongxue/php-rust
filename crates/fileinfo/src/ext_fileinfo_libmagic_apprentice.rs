@@ -1167,12 +1167,12 @@ unsafe fn get_standard_integer_type(
     return type_0;
 }
 unsafe fn init_file_tables() {
-    static mut done: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+    static done: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
     let mut p: *const type_tbl_s = ::core::ptr::null::<type_tbl_s>();
-    if php_zend_type_core::value_is_nonzero(done) {
+    if php_zend_type_core::value_is_nonzero(done.get()) {
         return;
     }
-    done += 1;
+    done.set(done.get() + (1));
     p = &raw const type_tbl.0 as *const type_tbl_s;
     while php_zend_type_core::value_is_nonzero((*p).len) {
         file_names.get()[(*p).type_0 as usize] = &raw const (*p).name

@@ -3714,8 +3714,7 @@ pub unsafe fn zend_get_call_trampoline_func(
     } else {
         (*ce).__call as *mut zend_function
     };
-    static mut dummy: *const ::core::ffi::c_void =
-        { 2 as ::core::ffi::c_int as intptr_t as *mut ::core::ffi::c_void };
+    static dummy: php_zend_helpers::SyncCell<*const ::core::ffi::c_void> = php_zend_helpers::SyncCell::new({ 2 as ::core::ffi::c_int as intptr_t as *mut ::core::ffi::c_void });
     static mut arg_info: [zend_arg_info; 1] = [_zend_arg_info {
         name: ::core::ptr::null::<zend_string>() as *mut zend_string,
         type_0: zend_type {
@@ -3751,7 +3750,7 @@ pub unsafe fn zend_get_call_trampoline_func(
         (*func).fn_flags |= ZEND_ACC_STATIC as uint32_t;
     }
     (*func).opcodes = &raw mut (*executor_globals.as_ptr()).call_trampoline_op;
-    (*func).run_time_cache__ptr = dummy as *mut *mut ::core::ffi::c_void;
+    (*func).run_time_cache__ptr = dummy.get() as *mut *mut ::core::ffi::c_void;
     (*func).scope = (*fbc).common.scope;
     (*func).last_var = 0 as ::core::ffi::c_int;
     let mut min_T: uint32_t = (2 as ::core::ffi::c_int

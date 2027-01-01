@@ -161871,7 +161871,7 @@ pub unsafe extern "C" fn php_rust_interrupt_helper(
     // halt trampoline, user handlers) keep the HYBRID jump entry
     // with rsp at the red zone base, exactly as before. Every
     // slot imm64 is non-null (zend_vm_init table has no None
-    // entries; invalid specs point at ZEND_NULL_HANDLER), so no
+    // entries; invalid specs.get() point at ZEND_NULL_HANDLER), so no
     // null check here. r13 caches the slot range size beside
     // rbx; both reload on the trampoline magic exit. rsp is
     // 16-aligned at the red zone base, so the direct call needs
@@ -176163,7 +176163,7 @@ pub unsafe fn zend_vm_init() {
         ]
     };
     static handlers: php_zend_helpers::SyncStatic<*const zend_vm_opcode_handler_t> = php_zend_helpers::SyncStatic({ &raw const funcs as *const zend_vm_opcode_handler_t });
-    static mut specs: [uint32_t; 256] = [
+    static specs: php_zend_helpers::SyncCell<[uint32_t; 256]> = php_zend_helpers::SyncCell::new([
         0 as ::core::ffi::c_int as uint32_t,
         (1 as ::core::ffi::c_int | SPEC_RULE_OP1 | SPEC_RULE_OP2) as uint32_t,
         (26 as ::core::ffi::c_int | SPEC_RULE_OP1 | SPEC_RULE_OP2) as uint32_t,
@@ -176440,13 +176440,13 @@ pub unsafe fn zend_vm_init() {
         3493 as ::core::ffi::c_int as uint32_t,
         3493 as ::core::ffi::c_int as uint32_t,
         3493 as ::core::ffi::c_int as uint32_t,
-    ];
+    ]);
     let _ = handlers;
     zend_vm_init_hybrid_trampolines(
         &raw const funcs as *const zend_vm_opcode_handler_func_t,
         zend_handlers_count as usize,
     );
-    zend_spec_handlers.set(&raw const specs as *const uint32_t);
+    zend_spec_handlers.set((specs.as_ptr() as *const _) as *const uint32_t);
 }
 static zend_handlers_table: php_zend_helpers::SyncCell<*mut HashTable> = php_zend_helpers::SyncCell::new(::core::ptr::null::<HashTable>() as *mut HashTable);
 pub unsafe fn zend_vm_dtor() {

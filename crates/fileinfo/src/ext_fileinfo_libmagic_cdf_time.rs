@@ -112,7 +112,7 @@ pub unsafe fn cdf_timestamp_to_timespec(
         tm_gmtoff: 0,
         tm_zone: ::core::ptr::null::<::core::ffi::c_char>(),
     };
-    static mut UTC: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"UTC\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+    static UTC: php_zend_helpers::SyncCell<[::core::ffi::c_char; 4]> = php_zend_helpers::SyncCell::new({ const __S: &[u8; 4] = b"UTC\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a });
     let mut rdays: ::core::ffi::c_int = 0;
     (*ts).tv_nsec = (t % CDF_TIME_PREC as cdf_timestamp_t * 100 as cdf_timestamp_t)
         as __syscall_slong_t;
@@ -133,7 +133,7 @@ pub unsafe fn cdf_timestamp_to_timespec(
     tm.tm_yday = 0 as ::core::ffi::c_int;
     tm.tm_isdst = 0 as ::core::ffi::c_int;
     tm.tm_gmtoff = 0 as ::core::ffi::c_long;
-    tm.tm_zone = &raw mut UTC as *mut ::core::ffi::c_char;
+    tm.tm_zone = UTC.as_ptr() as *mut ::core::ffi::c_char;
     tm.tm_year -= 1900 as ::core::ffi::c_int;
     (*ts).tv_sec = mktime(&raw mut tm) as __time_t;
     if (*ts).tv_sec == -(1 as ::core::ffi::c_int) as __time_t {

@@ -88,7 +88,7 @@ pub unsafe fn php_getopt(
     mut arg_start: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     static optchr: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
-    static mut dash: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+    static dash: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
     static prev_optarg: php_zend_helpers::SyncCell<*mut *mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<*mut ::core::ffi::c_char>() as *mut *mut ::core::ffi::c_char);
     php_optidx.set(-(1 as ::core::ffi::c_int));
     if php_zend_type_core::ptr_is_present(optarg.is_null()) {
@@ -96,7 +96,7 @@ pub unsafe fn php_getopt(
     }
     if php_zend_type_core::ptr_is_present((*prev_optarg.as_ptr()).is_null()) && prev_optarg.get() != optarg {
         optchr.set(0 as ::core::ffi::c_int);
-        dash = 0 as ::core::ffi::c_int;
+        dash.set(0 as ::core::ffi::c_int);
     }
     prev_optarg.set(optarg);
     if *optind >= argc {
@@ -112,7 +112,7 @@ pub unsafe fn php_getopt(
             0
         },
     );
-    if php_zend_type_core::value_is_zero(dash)
+    if php_zend_type_core::value_is_zero(dash.get())
         && arg_kind == crate::main_core::ArgKind::Stop
     {
         return -(1 as ::core::ffi::c_int);
@@ -166,17 +166,17 @@ pub unsafe fn php_getopt(
             }
         }
         optchr.set(0 as ::core::ffi::c_int);
-        dash = 0 as ::core::ffi::c_int;
+        dash.set(0 as ::core::ffi::c_int);
         arg_start += strlen((*opts.offset(php_optidx.get() as isize)).opt_name) as ::core::ffi::c_int;
     } else {
-        if php_zend_type_core::value_is_zero(dash) {
-            dash = 1 as ::core::ffi::c_int;
+        if php_zend_type_core::value_is_zero(dash.get()) {
+            dash.set(1 as ::core::ffi::c_int);
             optchr.set(1 as ::core::ffi::c_int);
         }
         if *(*argv.offset(*optind as isize)).offset(optchr.get() as isize) as ::core::ffi::c_int
             == ':' as i32
         {
-            dash = 0 as ::core::ffi::c_int;
+            dash.set(0 as ::core::ffi::c_int);
             *optind += 1;
             return php_opt_error(
                 argc,
@@ -199,7 +199,7 @@ pub unsafe fn php_getopt(
                     .offset((optchr.get() + 1 as ::core::ffi::c_int) as isize)
                     == 0
                 {
-                    dash = 0 as ::core::ffi::c_int;
+                    dash.set(0 as ::core::ffi::c_int);
                     *optind += 1;
                 } else {
                     optchr.set(optchr.get() + (1));
@@ -215,7 +215,7 @@ pub unsafe fn php_getopt(
         }
     }
     if (*opts.offset(php_optidx.get() as isize)).need_param != 0 {
-        dash = 0 as ::core::ffi::c_int;
+        dash.set(0 as ::core::ffi::c_int);
         if *(*argv.offset(*optind as isize)).offset(arg_start as isize) == 0 {
             *optind += 1;
             if *optind == argc {
@@ -259,7 +259,7 @@ pub unsafe fn php_getopt(
             if *(*argv.offset(*optind as isize)).offset((optchr.get() + 1 as ::core::ffi::c_int) as isize)
                 == 0
             {
-                dash = 0 as ::core::ffi::c_int;
+                dash.set(0 as ::core::ffi::c_int);
                 *optind += 1;
             } else {
                 optchr.set(optchr.get() + (1));

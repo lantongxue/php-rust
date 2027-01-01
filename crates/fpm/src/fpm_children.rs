@@ -116,7 +116,7 @@ pub const FPM_EV_READ: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const FPM_EV_EDGE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 static last_faults: php_zend_helpers::SyncCell<*mut time_t> = php_zend_helpers::SyncCell::new(::core::ptr::null::<time_t>() as *mut time_t);
-static mut fault: ::core::ffi::c_int = 0;
+static fault: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 unsafe fn fpm_children_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
@@ -437,11 +437,11 @@ pub unsafe fn fpm_children_bury() {
                 let mut now: time_t = tv1.tv_sec as time_t;
                 let mut restart_condition: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
                 let mut i: ::core::ffi::c_int = 0;
-                let fresh0 = fault;
-                fault = fault + 1;
+                let fresh0 = fault.get();
+                fault.set(fault.get() + 1);
                 *(*last_faults.as_ptr()).offset(fresh0 as isize) = now;
-                if fault == (*fpm_global_config.as_ptr()).emergency_restart_threshold {
-                    fault = 0 as ::core::ffi::c_int;
+                if fault.get() == (*fpm_global_config.as_ptr()).emergency_restart_threshold {
+                    fault.set(0 as ::core::ffi::c_int);
                 }
                 i = 0 as ::core::ffi::c_int;
                 while i < (*fpm_global_config.as_ptr()).emergency_restart_threshold {
@@ -568,7 +568,7 @@ pub unsafe extern "C" fn fpm_children_make(
     let mut pid: pid_t = 0;
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     let mut max: ::core::ffi::c_int = 0;
-    static mut warned: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+    static warned: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
     if (*(*wp).config).pm == PM_STYLE_DYNAMIC as ::core::ffi::c_int {
         if php_zend_type_core::value_is_zero(in_event_loop) {
             max = (*(*wp).config).pm_start_servers;
@@ -588,7 +588,7 @@ pub unsafe extern "C" fn fpm_children_make(
         && ((*fpm_global_config.as_ptr()).process_max < 1 as ::core::ffi::c_int
             || (*fpm_globals.as_ptr()).running_children < (*fpm_global_config.as_ptr()).process_max)
     {
-        warned = 0 as ::core::ffi::c_int;
+        warned.set(0 as ::core::ffi::c_int);
         child = fpm_resources_prepare(wp);
         if php_zend_type_core::ptr_is_absent(child.is_null()) {
             return 2 as ::core::ffi::c_int;
@@ -661,11 +661,11 @@ pub unsafe extern "C" fn fpm_children_make(
             }
         }
     }
-    if php_zend_type_core::value_is_zero(warned) && (*fpm_global_config.as_ptr()).process_max > 0 as ::core::ffi::c_int
+    if php_zend_type_core::value_is_zero(warned.get()) && (*fpm_global_config.as_ptr()).process_max > 0 as ::core::ffi::c_int
         && (*fpm_globals.as_ptr()).running_children >= (*fpm_global_config.as_ptr()).process_max
     {
         if (*wp).running_children < max {
-            warned = 1 as ::core::ffi::c_int;
+            warned.set(1 as ::core::ffi::c_int);
             zlog_ex(
                 b"fpm_children_make\0" as *const u8 as *const ::core::ffi::c_char,
                 495 as ::core::ffi::c_int,

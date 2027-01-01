@@ -5841,14 +5841,14 @@ unsafe fn lxb_url_ipv4_parse(
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut begin: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut type_0: lxb_url_error_type_t = LXB_URL_ERROR_TYPE_DOMAIN_TO_ASCII;
-    static mut st: [uint64_t; 6] = [
+    static st: php_zend_helpers::SyncCell<[uint64_t; 6]> = php_zend_helpers::SyncCell::new([
         0 as ::core::ffi::c_int as uint64_t,
         256 as ::core::ffi::c_int as uint64_t,
         65536 as ::core::ffi::c_int as uint64_t,
         16777216 as ::core::ffi::c_int as uint64_t,
         1u64 << 32,
         0 as ::core::ffi::c_int as uint64_t,
-    ];
+    ]);
     if data >= end {
         return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
@@ -5931,7 +5931,7 @@ unsafe fn lxb_url_ipv4_parse(
                             as lxb_status_t;
                     }
                     if parts[i as usize]
-                        >= st[(5 as ::core::ffi::c_uint).wrapping_sub(i) as usize]
+                        >= (*st.as_ptr())[(5 as ::core::ffi::c_uint).wrapping_sub(i) as usize]
                     {
                         return LXB_STATUS_ERROR_OVERFLOW as ::core::ffi::c_int
                             as lxb_status_t;
@@ -5949,7 +5949,7 @@ unsafe fn lxb_url_ipv4_parse(
                             .wrapping_add(
                                 parts[j as usize]
                                     .wrapping_mul(
-                                        st[(3 as ::core::ffi::c_uint)
+                                        (*st.as_ptr())[(3 as ::core::ffi::c_uint)
                                             .wrapping_sub(j.wrapping_sub(1 as ::core::ffi::c_uint))
                                             as usize],
                                     ),
