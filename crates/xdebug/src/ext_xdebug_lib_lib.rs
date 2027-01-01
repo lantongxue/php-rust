@@ -1426,11 +1426,9 @@ pub extern "C" fn xdebug_lib_set_active_symbol_table(
     php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.active_symbol_table = symbol_table;
 }
 pub fn xdebug_lib_has_active_data() -> ::core::ffi::c_int {
-    unsafe {
-    return php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.active_execute_data.is_null())
+    return php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_execute_data.is_null())
         as ::core::ffi::c_int;
     }
-}
 pub fn xdebug_lib_has_active_function() -> ::core::ffi::c_int {
     unsafe {
     return php_zend_type_core::ptr_is_present((*(*xdebug_globals.as_ptr()).globals.library.active_execute_data).func.is_null())
@@ -1438,17 +1436,13 @@ pub fn xdebug_lib_has_active_function() -> ::core::ffi::c_int {
     }
 }
 pub fn xdebug_lib_has_active_object() -> ::core::ffi::c_int {
-    unsafe {
-    return php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.active_object.is_null()) as ::core::ffi::c_int;
+    return php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_object.is_null()) as ::core::ffi::c_int;
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_lib_has_active_symbol_table() -> ::core::ffi::c_int {
-    unsafe {
-    return php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.active_symbol_table.is_null())
+    return php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_symbol_table.is_null())
         as ::core::ffi::c_int;
     }
-}
 pub fn xdebug_lib_get_active_data() -> *mut zend_execute_data {
     return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_execute_data;
 }
@@ -1470,14 +1464,12 @@ pub fn xdebug_lib_get_active_object() -> *mut zval {
 pub fn xdebug_isset_opcode_handler(
     mut opcode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return xdebug_set_in_ex(
-        (*xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
+        php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
         opcode as ::core::ffi::c_uint,
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn xdebug_set_opcode_handler(
     mut opcode: ::core::ffi::c_int,
     mut handler: user_opcode_handler_t,

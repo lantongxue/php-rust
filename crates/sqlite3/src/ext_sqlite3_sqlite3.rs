@@ -5490,12 +5490,10 @@ fn php_sqlite3_gc_buffer_add_fcc(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut fcc: *mut zend_fcall_info_cache,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*fcc).function_handler.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(fcc).function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, fcc);
     }
     }
-}
 fn php_sqlite3_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,

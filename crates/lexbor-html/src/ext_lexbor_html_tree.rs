@@ -1499,13 +1499,11 @@ fn lxb_html_tree_insertion_mode(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> lxb_status_t {
-    unsafe {
     while lxb_html_tree_construction_dispatcher(tree, token) as ::core::ffi::c_int
         == false_0
     {}
-    return (*tree).status;
+    return php_zend_helpers::ptr_ref(tree).status;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_html_tree_appropriate_place_inserting_node(
     mut tree: *mut lxb_html_tree_t,

@@ -534,12 +534,10 @@ pub fn zend_register_extension(
     }
 }
 fn zend_extension_shutdown(mut extension: *mut zend_extension) {
-    unsafe {
-    if (*extension).shutdown.is_some() {
-        (*extension).shutdown.expect("non-null function pointer")(extension);
+    if php_zend_helpers::ptr_ref(extension).shutdown.is_some() {
+        php_zend_helpers::ptr_ref(extension).shutdown.expect("non-null function pointer")(extension);
     }
     }
-}
 fn zend_extension_startup(
     mut extension: *mut zend_extension,
 ) -> ::core::ffi::c_int {

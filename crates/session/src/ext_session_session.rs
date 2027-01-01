@@ -8410,10 +8410,8 @@ pub fn zm_activate_session(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    return php_rinit_session((*ps_globals.as_ptr()).auto_start);
+    return php_rinit_session(php_zend_helpers::ptr_ref(ps_globals.as_ptr()).auto_start);
     }
-}
 pub fn zm_deactivate_session(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

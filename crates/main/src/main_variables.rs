@@ -9844,10 +9844,8 @@ fn _php_import_environment_variables(mut array_ptr: *mut zval) {
     }
 }
 fn _php_load_environment_variables(mut array_ptr: *mut zval) {
-    unsafe {
-    (*php_import_environment_variables.as_ptr()).expect("non-null function pointer")(array_ptr);
+    php_zend_helpers::ptr_ref(php_import_environment_variables.as_ptr()).expect("non-null function pointer")(array_ptr);
     }
-}
 pub fn php_build_argv(
     mut s: *const ::core::ffi::c_char,
     mut track_vars_array: *mut zval,

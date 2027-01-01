@@ -331,16 +331,14 @@ pub fn lexbor_hash_search(
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return lexbor_hash_search_by_hash_id(
         hash,
-        (*search).hash.expect("non-null function pointer")(key, length),
+        php_zend_helpers::ptr_ref(search).hash.expect("non-null function pointer")(key, length),
         key,
         length,
-        (*search).cmp,
+        php_zend_helpers::ptr_ref(search).cmp,
     );
     }
-}
 
 pub fn lexbor_hash_search_by_hash_id(
     mut hash: *mut lexbor_hash_t,

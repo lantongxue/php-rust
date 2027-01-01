@@ -3783,17 +3783,15 @@ fn _ssa_op1_def_info(
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
 ) -> uint32_t {
-    unsafe {
     return get_ssa_var_info(
         ssa,
-        if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
-            (*ssa_op).op1_def
+        if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(ssa).var_info.is_null()) {
+            php_zend_helpers::ptr_ref(ssa_op).op1_def
         } else {
             -(1 as ::core::ffi::c_int)
         },
     );
     }
-}
 #[inline(always)]
 fn _ssa_result_def_info(
     mut op_array: *const zend_op_array,
@@ -3801,17 +3799,15 @@ fn _ssa_result_def_info(
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
 ) -> uint32_t {
-    unsafe {
     return get_ssa_var_info(
         ssa,
-        if crate::zend_type_core::ptr_is_present((*ssa).var_info.is_null()) {
-            (*ssa_op).result_def
+        if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(ssa).var_info.is_null()) {
+            php_zend_helpers::ptr_ref(ssa_op).result_def
         } else {
             -(1 as ::core::ffi::c_int)
         },
     );
     }
-}
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

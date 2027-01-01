@@ -454,18 +454,16 @@ fn dom_is_node_in_list(
 fn dom_doc_from_context_node(
     mut contextNode: xmlNodePtr,
 ) -> xmlDocPtr {
-    unsafe {
-    if (*contextNode).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_ref(contextNode).type_0 as ::core::ffi::c_uint
         == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*contextNode).type_0 as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_ref(contextNode).type_0 as ::core::ffi::c_uint
             == XML_HTML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return contextNode as xmlDocPtr
     } else {
-        return (*contextNode).doc as xmlDocPtr
+        return php_zend_helpers::ptr_ref(contextNode).doc as xmlDocPtr
     };
     }
-}
 fn dom_add_child_without_merging(
     mut parent: xmlNodePtr,
     mut child: xmlNodePtr,

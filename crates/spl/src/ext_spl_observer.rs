@@ -891,12 +891,10 @@ fn spl_object_storage_free_hash(
     mut intern: *mut spl_SplObjectStorage,
     mut key: *mut zend_hash_key,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*key).key.is_null()) {
-        zend_string_release_ex((*key).key, false);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(key).key.is_null()) {
+        zend_string_release_ex(php_zend_helpers::ptr_ref(key).key, false);
     }
     }
-}
 fn spl_object_storage_dtor(mut element: *mut zval) {
     unsafe {
     let mut el: *mut spl_SplObjectStorageElement =

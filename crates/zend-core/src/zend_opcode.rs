@@ -2098,10 +2098,8 @@ fn cmp_live_range(
     mut a: *const zend_live_range,
     mut b: *const zend_live_range,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return (*a).start.wrapping_sub((*b).start) as ::core::ffi::c_int;
+    return php_zend_helpers::ptr_ref(a).start.wrapping_sub(php_zend_helpers::ptr_ref(b).start) as ::core::ffi::c_int;
     }
-}
 fn swap_live_range(mut a: *mut zend_live_range, mut b: *mut zend_live_range) {
     unsafe {
     let mut tmp: uint32_t = 0;

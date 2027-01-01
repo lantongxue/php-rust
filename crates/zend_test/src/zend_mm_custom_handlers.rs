@@ -376,12 +376,10 @@ pub fn zend_test_mm_custom_handlers_rshutdown() {
     zend_test_mm_custom_handlers_shutdown();
     }
 pub fn zend_test_mm_custom_handlers_rinit() {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).zend_mm_custom_handlers_enabled) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_ref(zend_test_globals.as_ptr()).zend_mm_custom_handlers_enabled) {
         zend_test_mm_custom_handlers_init();
     }
     }
-}
 fn OnUpdateZendTestMMCustomHandlersEnabled(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,

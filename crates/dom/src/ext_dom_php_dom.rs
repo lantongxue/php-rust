@@ -2265,21 +2265,17 @@ static dom_xpath_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend
     pDestructor: None,
 });
 pub fn dom_node_is_read_only(mut node: *const xmlNode) -> bool {
-    unsafe {
-    match (*node).type_0 as ::core::ffi::c_uint {
+    match php_zend_helpers::ptr_ref(node).type_0 as ::core::ffi::c_uint {
         5 | 6 | 10 | 12 | 14 | 15 | 16 | 17 | 18 => return true_0 != 0,
-        _ => return php_zend_type_core::ptr_is_absent((*node).doc.is_null()),
+        _ => return php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_ref(node).doc.is_null()),
     };
     }
-}
 pub fn dom_node_children_valid(mut node: *const xmlNode) -> bool {
-    unsafe {
-    match (*node).type_0 as ::core::ffi::c_uint {
+    match php_zend_helpers::ptr_ref(node).type_0 as ::core::ffi::c_uint {
         10 | 14 | 7 | 8 | 3 | 4 | 12 => return false_0 != 0,
         _ => return true_0 != 0,
     };
     }
-}
 static default_doc_props: php_zend_helpers::SyncStatic<libxml_doc_props> = php_zend_helpers::SyncStatic(_libxml_doc_props {
     classmap: ::core::ptr::null::<HashTable>() as *mut HashTable,
     formatoutput: false_0 != 0,
@@ -3127,10 +3123,8 @@ pub fn php_dom_update_document_after_clone(
     mut clone: *mut dom_object,
     mut cloned_node: xmlNodePtr,
 ) {
-    unsafe {
-    dom_copy_document_ref((*original).document, (*clone).document);
+    dom_copy_document_ref(php_zend_helpers::ptr_ref(original).document, php_zend_helpers::ptr_ref(clone).document);
     }
-}
 fn dom_update_refcount_after_clone(
     mut original: *mut dom_object,
     mut original_node: xmlNodePtr,

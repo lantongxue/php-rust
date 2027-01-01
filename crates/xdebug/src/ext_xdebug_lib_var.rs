@@ -771,10 +771,8 @@ pub fn xdebug_get_zval(
     mut node_type: ::core::ffi::c_int,
     mut node: *const znode_op,
 ) -> *mut zval {
-    unsafe {
-    return xdebug_get_zval_with_opline(zdata, (*zdata).opline, node_type, node);
+    return xdebug_get_zval_with_opline(zdata, php_zend_helpers::ptr_ref(zdata).opline, node_type, node);
     }
-}
 pub const XF_ST_ROOT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XF_ST_ARRAY_INDEX_NUM: ::core::ffi::c_int = 1;
 pub const XF_ST_ARRAY_INDEX_ASSOC: ::core::ffi::c_int = 2;

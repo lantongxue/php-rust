@@ -739,10 +739,8 @@ fn lxb_html_tree_acknowledge_token_self_closing(
 }
 #[inline]
 fn lxb_html_tree_is_fragment(mut tree: *mut lxb_html_tree_t) -> bool {
-    unsafe {
-    return php_zend_type_core::ptr_is_present((*tree).fragment.is_null());
+    return php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(tree).fragment.is_null());
     }
-}
 #[inline]
 fn lxb_html_tree_is_fragment_element(
     mut tree: *mut lxb_html_tree_t,

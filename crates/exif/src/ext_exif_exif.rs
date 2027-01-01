@@ -6113,7 +6113,6 @@ fn exif_iif_add_tag(
     mut value: *mut ::core::ffi::c_void,
     mut value_len: size_t,
 ) {
-    unsafe {
     exif_iif_add_value(
         image_info,
         section_index,
@@ -6123,10 +6122,9 @@ fn exif_iif_add_tag(
         length,
         value,
         value_len,
-        (*image_info).motorola_intel,
+        php_zend_helpers::ptr_ref(image_info).motorola_intel,
     );
     }
-}
 fn exif_iif_add_int(
     mut image_info: *mut image_info_type,
     mut section_index: ::core::ffi::c_int,

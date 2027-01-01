@@ -5899,99 +5899,85 @@ pub extern "C" fn lxb_css_value_length_percentage_sr(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*lp).type_0 {
-        20 | 264 => return lxb_css_value_length_sr(&raw const (*lp).u.length, cb, ctx),
-        21 => return lxb_css_value_percentage_sr(&raw const (*lp).u.percentage, cb, ctx),
+    match php_zend_helpers::ptr_ref(lp).type_0 {
+        20 | 264 => return lxb_css_value_length_sr(&raw const php_zend_helpers::ptr_ref(lp).u.length, cb, ctx),
+        21 => return lxb_css_value_percentage_sr(&raw const php_zend_helpers::ptr_ref(lp).u.percentage, cb, ctx),
         0 => {}
-        _ => return lxb_css_value_serialize((*lp).type_0, cb, ctx),
+        _ => return lxb_css_value_serialize(php_zend_helpers::ptr_ref(lp).type_0, cb, ctx),
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_value_number_length_sr(
     mut nl: *const lxb_css_value_number_length_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*nl).type_0 {
-        20 | 264 => return lxb_css_value_length_sr(&raw const (*nl).u.length, cb, ctx),
-        _ => return lxb_css_value_serialize((*nl).type_0, cb, ctx),
+    match php_zend_helpers::ptr_ref(nl).type_0 {
+        20 | 264 => return lxb_css_value_length_sr(&raw const php_zend_helpers::ptr_ref(nl).u.length, cb, ctx),
+        _ => return lxb_css_value_serialize(php_zend_helpers::ptr_ref(nl).type_0, cb, ctx),
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_value_number_percentage_sr(
     mut np: *const lxb_css_value_number_percentage_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*np).type_0 {
-        264 => return lxb_css_value_number_sr(&raw const (*np).u.number, cb, ctx),
-        21 => return lxb_css_value_percentage_sr(&raw const (*np).u.percentage, cb, ctx),
+    match php_zend_helpers::ptr_ref(np).type_0 {
+        264 => return lxb_css_value_number_sr(&raw const php_zend_helpers::ptr_ref(np).u.number, cb, ctx),
+        21 => return lxb_css_value_percentage_sr(&raw const php_zend_helpers::ptr_ref(np).u.percentage, cb, ctx),
         0 => {}
-        _ => return lxb_css_value_serialize((*np).type_0, cb, ctx),
+        _ => return lxb_css_value_serialize(php_zend_helpers::ptr_ref(np).type_0, cb, ctx),
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lxb_css_value_length_type_sr(
     mut lt: *const lxb_css_value_length_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*lt).type_0 {
-        20 | 264 => return lxb_css_value_length_sr(&raw const (*lt).length, cb, ctx),
+    match php_zend_helpers::ptr_ref(lt).type_0 {
+        20 | 264 => return lxb_css_value_length_sr(&raw const php_zend_helpers::ptr_ref(lt).length, cb, ctx),
         0 => {}
-        _ => return lxb_css_value_serialize((*lt).type_0, cb, ctx),
+        _ => return lxb_css_value_serialize(php_zend_helpers::ptr_ref(lt).type_0, cb, ctx),
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lxb_css_value_percentage_type_sr(
     mut pt: *const lxb_css_value_percentage_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*pt).type_0 {
-        21 => return lxb_css_value_percentage_sr(&raw const (*pt).percentage, cb, ctx),
+    match php_zend_helpers::ptr_ref(pt).type_0 {
+        21 => return lxb_css_value_percentage_sr(&raw const php_zend_helpers::ptr_ref(pt).percentage, cb, ctx),
         0 => {}
-        _ => return lxb_css_value_serialize((*pt).type_0, cb, ctx),
+        _ => return lxb_css_value_serialize(php_zend_helpers::ptr_ref(pt).type_0, cb, ctx),
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_value_number_type_sr(
     mut num: *const lxb_css_value_number_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*num).type_0 {
-        264 => return lxb_css_value_number_sr(&raw const (*num).number, cb, ctx),
-        _ => return lxb_css_value_serialize((*num).type_0, cb, ctx),
+    match php_zend_helpers::ptr_ref(num).type_0 {
+        264 => return lxb_css_value_number_sr(&raw const php_zend_helpers::ptr_ref(num).number, cb, ctx),
+        _ => return lxb_css_value_serialize(php_zend_helpers::ptr_ref(num).type_0, cb, ctx),
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_value_integer_type_sr(
     mut num: *const lxb_css_value_integer_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*num).type_0 {
-        273 => return lxb_css_value_integer_sr(&raw const (*num).integer, cb, ctx),
-        _ => return lxb_css_value_serialize((*num).type_0, cb, ctx),
+    match php_zend_helpers::ptr_ref(num).type_0 {
+        273 => return lxb_css_value_integer_sr(&raw const php_zend_helpers::ptr_ref(num).integer, cb, ctx),
+        _ => return lxb_css_value_serialize(php_zend_helpers::ptr_ref(num).type_0, cb, ctx),
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_value_length_percentage_type_sr(
     mut lpt: *const lxb_css_value_length_percentage_type_t,
@@ -6013,15 +5999,13 @@ pub extern "C" fn lxb_css_value_number_length_percentage_type_sr(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*nlp).type_0 {
-        264 => return lxb_css_value_number_sr(&raw const (*nlp).u.number, cb, ctx),
-        20 => return lxb_css_value_length_sr(&raw const (*nlp).u.length, cb, ctx),
-        21 => return lxb_css_value_percentage_sr(&raw const (*nlp).u.percentage, cb, ctx),
-        _ => return lxb_css_value_serialize((*nlp).type_0, cb, ctx),
+    match php_zend_helpers::ptr_ref(nlp).type_0 {
+        264 => return lxb_css_value_number_sr(&raw const php_zend_helpers::ptr_ref(nlp).u.number, cb, ctx),
+        20 => return lxb_css_value_length_sr(&raw const php_zend_helpers::ptr_ref(nlp).u.length, cb, ctx),
+        21 => return lxb_css_value_percentage_sr(&raw const php_zend_helpers::ptr_ref(nlp).u.percentage, cb, ctx),
+        _ => return lxb_css_value_serialize(php_zend_helpers::ptr_ref(nlp).type_0, cb, ctx),
     };
     }
-}
 pub fn lxb_css_value_angle_sr(
     mut angle: *const lxb_css_value_angle_t,
     mut cb: lexbor_serialize_cb_f,
@@ -6053,16 +6037,14 @@ pub fn lxb_css_value_hue_sr(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    match (*hue).type_0 {
-        264 => return lxb_css_value_number_sr(&raw const (*hue).u.number, cb, ctx),
-        316 => return lxb_css_value_angle_sr(&raw const (*hue).u.angle, cb, ctx),
+    match php_zend_helpers::ptr_ref(hue).type_0 {
+        264 => return lxb_css_value_number_sr(&raw const php_zend_helpers::ptr_ref(hue).u.number, cb, ctx),
+        316 => return lxb_css_value_angle_sr(&raw const php_zend_helpers::ptr_ref(hue).u.angle, cb, ctx),
         0 => {}
-        _ => return lxb_css_value_serialize((*hue).type_0, cb, ctx),
+        _ => return lxb_css_value_serialize(php_zend_helpers::ptr_ref(hue).type_0, cb, ctx),
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 fn lxb_css_value_color_hex_sr(
     mut hex: *const lxb_css_value_color_hex_t,
     mut cb: lexbor_serialize_cb_f,

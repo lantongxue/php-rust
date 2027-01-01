@@ -1849,10 +1849,8 @@ fn zend_mm_decode_free_slot(
     mut heap: *mut zend_mm_heap,
     mut slot: *mut zend_mm_free_slot,
 ) -> *mut zend_mm_free_slot {
-    unsafe {
-    return zend_mm_decode_free_slot_key((*heap).shadow_key, slot);
+    return zend_mm_decode_free_slot_key(php_zend_helpers::ptr_ref(heap).shadow_key, slot);
     }
-}
 #[inline(always)]
 fn zend_mm_set_next_free_slot(
     mut heap: *mut zend_mm_heap,
@@ -4692,10 +4690,8 @@ pub fn _erealloc2(
 pub fn _zend_mem_block_size(
     mut ptr: *mut ::core::ffi::c_void,
 ) -> size_t {
-    unsafe {
-    return _zend_mm_block_size((*alloc_globals.as_ptr()).mm_heap, ptr);
+    return _zend_mm_block_size(php_zend_helpers::ptr_ref(alloc_globals.as_ptr()).mm_heap, ptr);
     }
-}
 #[no_mangle]
 pub extern "C" fn _safe_emalloc(
     mut nmemb: size_t,
@@ -5172,10 +5168,8 @@ pub fn shutdown_memory_manager(
     mut silent: bool,
     mut full_shutdown: bool,
 ) {
-    unsafe {
-    zend_mm_shutdown((*alloc_globals.as_ptr()).mm_heap, full_shutdown, silent);
+    zend_mm_shutdown(php_zend_helpers::ptr_ref(alloc_globals.as_ptr()).mm_heap, full_shutdown, silent);
     }
-}
 /// Round 506: the cached-chunk trimming half of
 /// zend_mm_shutdown (Zend/zend_alloc.c:2663-2672), without
 /// reclaiming active allocations: update the average chunk
@@ -5235,10 +5229,8 @@ pub fn zend_mm_force_memory_limit(memory_limit: usize) {
     }
 }
 pub fn refresh_memory_manager() {
-    unsafe {
-    zend_mm_refresh_key_child((*alloc_globals.as_ptr()).mm_heap);
+    zend_mm_refresh_key_child(php_zend_helpers::ptr_ref(alloc_globals.as_ptr()).mm_heap);
     }
-}
 fn zend_out_of_memory() -> ! {
     unsafe {
     fprintf(stderr, b"Out of memory\n\0" as *const u8 as *const ::core::ffi::c_char);

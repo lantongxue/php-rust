@@ -109,12 +109,10 @@ pub fn xdebug_llist_empty(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    while xdebug_llist_count(l) > 0 as size_t && php_zend_type_core::ptr_is_present((*l).tail.is_null()) {
-        xdebug_llist_remove(l, (*l).tail, user);
+    while xdebug_llist_count(l) > 0 as size_t && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(l).tail.is_null()) {
+        xdebug_llist_remove(l, php_zend_helpers::ptr_ref(l).tail, user);
     }
     }
-}
 pub fn xdebug_llist_destroy(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,

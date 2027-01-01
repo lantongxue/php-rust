@@ -241,8 +241,7 @@ fn mb_utf16be_to_wchar(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    unsafe {
-    return (*utf16be_to_wchar_ptr.as_ptr()).expect("non-null function pointer")(
+    return php_zend_helpers::ptr_ref(utf16be_to_wchar_ptr.as_ptr()).expect("non-null function pointer")(
         in_0,
         in_len,
         buf,
@@ -250,7 +249,6 @@ fn mb_utf16be_to_wchar(
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
     }
-}
 fn mb_wchar_to_utf16be(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -268,8 +266,7 @@ fn mb_utf16le_to_wchar(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    unsafe {
-    return (*utf16le_to_wchar_ptr.as_ptr()).expect("non-null function pointer")(
+    return php_zend_helpers::ptr_ref(utf16le_to_wchar_ptr.as_ptr()).expect("non-null function pointer")(
         in_0,
         in_len,
         buf,
@@ -277,7 +274,6 @@ fn mb_utf16le_to_wchar(
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
     }
-}
 fn mb_wchar_to_utf16le(
     mut in_0: *mut uint32_t,
     mut len: size_t,

@@ -1643,16 +1643,14 @@ fn mysqlnd_mysqlnd_result_buffered_fetch_lengths_pub(
 fn mysqlnd_mysqlnd_result_unbuffered_fetch_lengths_pub(
     result: *const MYSQLND_RES_UNBUFFERED,
 ) -> *const size_t {
-    unsafe {
-    return if php_zend_type_core::ptr_is_present((*result).last_row_buffer.ptr.is_null())
-        || php_zend_type_core::value_is_nonzero((*result).eof_reached as ::core::ffi::c_int)
+    return if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(result).last_row_buffer.ptr.is_null())
+        || php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_ref(result).eof_reached as ::core::ffi::c_int)
     {
-        (*result).lengths
+        php_zend_helpers::ptr_ref(result).lengths
     } else {
         ::core::ptr::null_mut::<size_t>()
     };
     }
-}
 fn mysqlnd_mysqlnd_res_fetch_lengths_pub(
     result: *const MYSQLND_RES,
 ) -> *const size_t {
@@ -2550,14 +2548,12 @@ fn mysqlnd_mysqlnd_result_buffered_data_seek_pub(
 fn mysqlnd_mysqlnd_result_unbuffered_num_rows_pub(
     result: *const MYSQLND_RES_UNBUFFERED,
 ) -> uint64_t {
-    unsafe {
-    return if php_zend_type_core::value_is_nonzero((*result).eof_reached as ::core::ffi::c_int) {
-        (*result).row_count
+    return if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_ref(result).eof_reached as ::core::ffi::c_int) {
+        php_zend_helpers::ptr_ref(result).row_count
     } else {
         0 as uint64_t
     };
     }
-}
 fn mysqlnd_mysqlnd_result_buffered_num_rows_pub(
     result: *const MYSQLND_RES_BUFFERED,
 ) -> uint64_t {

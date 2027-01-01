@@ -1292,12 +1292,10 @@ pub extern "C" fn lxb_css_selector_list_destroy_chain(
 pub extern "C" fn lxb_css_selector_list_destroy_memory(
     mut list: *mut lxb_css_selector_list_t,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(list.is_null()) {
-        lxb_css_memory_destroy((*list).memory, true_0 != 0);
+        lxb_css_memory_destroy(php_zend_helpers::ptr_ref(list).memory, true_0 != 0);
     }
     }
-}
 fn lxb_css_selector_destroy_undef(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
@@ -1392,11 +1390,9 @@ pub fn lxb_css_selector_serialize(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
-    return lxb_selector_serialize_map[(*selector).type_0 as usize]
+    return lxb_selector_serialize_map[php_zend_helpers::ptr_ref(selector).type_0 as usize]
         .expect("non-null function pointer")(selector, cb, ctx);
     }
-}
 pub fn lxb_css_selector_serialize_chain(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,

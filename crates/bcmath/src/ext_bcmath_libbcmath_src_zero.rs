@@ -39,8 +39,6 @@ pub fn bc_is_zero_for_scale(
     }
 }
 pub fn bc_is_zero(mut num: bc_num) -> bool {
-    unsafe {
-    return bc_is_zero_for_scale(num, (*num).n_scale);
+    return bc_is_zero_for_scale(num, php_zend_helpers::ptr_ref(num).n_scale);
     }
-}
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

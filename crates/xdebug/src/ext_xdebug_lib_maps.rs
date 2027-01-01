@@ -634,32 +634,28 @@ pub fn xdebug_path_maps_local_to_remote(
     mut remote_path: *mut *mut xdebug_str,
     mut remote_line: *mut size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return local_to_remote(
-        (*xdebug_globals.as_ptr()).globals.library.path_mapping_information,
+        php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.path_mapping_information,
         local_path,
         local_line,
         remote_path,
         remote_line,
     );
     }
-}
 pub fn xdebug_path_maps_remote_to_local(
     mut remote_path: *const ::core::ffi::c_char,
     mut remote_line: size_t,
     mut local_path: *mut *mut xdebug_str,
     mut local_line: *mut size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return remote_to_local(
-        (*xdebug_globals.as_ptr()).globals.library.path_mapping_information,
+        php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.path_mapping_information,
         remote_path,
         remote_line,
         local_path,
         local_line,
     );
     }
-}
 pub const PHP_GLOB_NOMATCH: ::core::ffi::c_int = -3;
 pub const XLOG_WARN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const XLOG_INFO: ::core::ffi::c_int = 7 as ::core::ffi::c_int;

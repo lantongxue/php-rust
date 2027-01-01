@@ -990,19 +990,15 @@ pub static zend_execute_ex: php_zend_helpers::SyncCell<php_zend_layout::OptRustF
 pub static zend_execute_internal: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>> = php_zend_helpers::SyncCell::new(None);
 pub static zend_autoload: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
 fn zend_extension_activator(mut extension: *mut zend_extension) {
-    unsafe {
-    if (*extension).activate.is_some() {
-        (*extension).activate.expect("non-null function pointer")();
+    if php_zend_helpers::ptr_ref(extension).activate.is_some() {
+        php_zend_helpers::ptr_ref(extension).activate.expect("non-null function pointer")();
     }
     }
-}
 fn zend_extension_deactivator(mut extension: *mut zend_extension) {
-    unsafe {
-    if (*extension).deactivate.is_some() {
-        (*extension).deactivate.expect("non-null function pointer")();
+    if php_zend_helpers::ptr_ref(extension).deactivate.is_some() {
+        php_zend_helpers::ptr_ref(extension).deactivate.expect("non-null function pointer")();
     }
     }
-}
 fn clean_non_persistent_constant_full(mut zv: *mut zval) -> ::core::ffi::c_int {
     unsafe {
     let mut c: *mut zend_constant = (*zv).value.ptr as *mut zend_constant;

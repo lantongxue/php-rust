@@ -846,10 +846,8 @@ static CLI_SERVER_GLOBALS: php_zend_helpers::SyncCell<CliServerGlobals> = php_ze
 /// CLI_SERVER_G(color) is on AND stdout is a tty —
 /// sapi/cli/php_cli_server.c:1208).
 pub fn cli_server_color() -> bool {
-    unsafe {
-    (*CLI_SERVER_GLOBALS.as_ptr()).color
+    php_zend_helpers::ptr_ref(CLI_SERVER_GLOBALS.as_ptr()).color
     }
-}
 
 /// Round 35: the cli_server ini table (sapi/cli/php_cli_server.c:469-471):
 /// one boolean entry, cli_server.color, default "0" (Off),

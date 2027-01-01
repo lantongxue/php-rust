@@ -1799,10 +1799,8 @@ pub extern "C" fn cluster_dist_add_key(
 }
 #[no_mangle]
 pub extern "C" fn cluster_multi_free(mut mc: *mut clusterMultiCmd) {
-    unsafe {
-    redis_cmd_free((*mc).cmd);
+    redis_cmd_free(php_zend_helpers::ptr_ref(mc).cmd);
     }
-}
 #[no_mangle]
 pub extern "C" fn cluster_multi_add(
     mut mc: *mut clusterMultiCmd,

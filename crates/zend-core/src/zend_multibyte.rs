@@ -498,14 +498,12 @@ pub fn zend_multibyte_restore_functions() {
     multibyte_functions.set(multibyte_functions_dummy.get());
     }
 pub fn zend_multibyte_get_functions() -> *const zend_multibyte_functions {
-    unsafe {
-    return if crate::zend_type_core::ptr_is_present((*multibyte_functions.as_ptr()).provider_name.is_null()) {
+    return if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(multibyte_functions.as_ptr()).provider_name.is_null()) {
         multibyte_functions.as_ptr()
     } else {
         ::core::ptr::null_mut::<zend_multibyte_functions>()
     };
     }
-}
 pub fn zend_multibyte_fetch_encoding(
     mut name: *const ::core::ffi::c_char,
 ) -> *const zend_encoding {

@@ -83,10 +83,8 @@ pub(crate) fn fpm_array_item(
 fn fpm_array_item_last(
     mut a: *mut fpm_array_s,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return fpm_array_item(a, (*a).used.wrapping_sub(1 as size_t) as ::core::ffi::c_uint);
+    return fpm_array_item(a, php_zend_helpers::ptr_ref(a).used.wrapping_sub(1 as size_t) as ::core::ffi::c_uint);
     }
-}
 #[inline]
 pub(crate) fn fpm_array_push(
     mut a: *mut fpm_array_s,

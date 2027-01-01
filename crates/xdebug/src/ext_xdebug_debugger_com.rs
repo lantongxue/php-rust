@@ -1500,12 +1500,10 @@ fn xdebug_init_debugger() {
     }
 }
 pub fn xdebug_abort_debugger() {
-    unsafe {
-    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
+    if php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         xdebug_mark_debug_connection_not_active();
     }
     }
-}
 pub fn xdebug_restart_debugger() {
     xdebug_abort_debugger();
     xdebug_init_debugger();

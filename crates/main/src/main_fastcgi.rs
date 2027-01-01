@@ -2021,10 +2021,8 @@ pub extern "C" fn fcgi_close(
 pub extern "C" fn fcgi_is_closed(
     mut req: *mut fcgi_request,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return ((*req).fd < 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
+    return (php_zend_helpers::ptr_ref(req).fd < 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
     }
-}
 fn fcgi_is_allowed() -> ::core::ffi::c_int {
     unsafe {
     let mut i: ::core::ffi::c_int = 0;
@@ -2446,10 +2444,8 @@ pub extern "C" fn fcgi_finish_request(
     }
 }
 pub fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
-    unsafe {
-    return (php_zend_type_core::ptr_is_present(req.is_null()) && php_zend_type_core::value_is_nonzero((*req).has_env)) as ::core::ffi::c_int;
+    return (php_zend_type_core::ptr_is_present(req.is_null()) && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_ref(req).has_env)) as ::core::ffi::c_int;
     }
-}
 #[no_mangle]
 pub extern "C" fn fcgi_getenv(
     mut req: *mut fcgi_request,

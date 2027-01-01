@@ -652,10 +652,8 @@ fn lexbor_array_obj_length(array: &lexbor_array_obj_t) -> size_t {
 }
 #[inline]
 fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
-    unsafe {
-    return lexbor_array_obj_length(&(*plog).list);
+    return lexbor_array_obj_length(&php_zend_helpers::ptr_ref(plog).list);
     }
-}
 static lexbor_mraw: php_zend_helpers::SyncCell<lexbor_mraw_t> = php_zend_helpers::SyncCell::new(lexbor_mraw_t {
     mem: ::core::ptr::null::<lexbor_mem_t>() as *mut lexbor_mem_t,
     cache: ::core::ptr::null::<lexbor_bst_t>() as *mut lexbor_bst_t,
@@ -1071,11 +1069,9 @@ fn php_uri_parser_whatwg_scheme_write(
     }
 }
 fn includes_credentials(mut lexbor_uri: *const lxb_url_t) -> bool {
-    unsafe {
-    return php_zend_type_core::value_is_positive((*lexbor_uri).username.length)
-        || php_zend_type_core::value_is_positive((*lexbor_uri).password.length);
+    return php_zend_type_core::value_is_positive(php_zend_helpers::ptr_ref(lexbor_uri).username.length)
+        || php_zend_type_core::value_is_positive(php_zend_helpers::ptr_ref(lexbor_uri).password.length);
     }
-}
 fn php_uri_parser_whatwg_username_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,

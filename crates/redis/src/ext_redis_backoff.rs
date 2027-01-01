@@ -140,8 +140,6 @@ pub fn redis_backoff_compute(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
-    unsafe {
-    return redis_backoff_algorithms[(*self_0).algorithm as usize]
+    return redis_backoff_algorithms[php_zend_helpers::ptr_ref(self_0).algorithm as usize]
         .expect("non-null function pointer")(self_0, retry_index);
     }
-}

@@ -1466,10 +1466,8 @@ pub fn zlog_stream_close(mut stream: *mut zlog_stream) -> zlog_bool {
 pub fn zlog_stream_is_over_limit(
     mut stream: *mut zlog_stream,
 ) -> zlog_bool {
-    unsafe {
-    return (*stream).over_limit() as zlog_bool;
+    return php_zend_helpers::ptr_ref(stream).over_limit() as zlog_bool;
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

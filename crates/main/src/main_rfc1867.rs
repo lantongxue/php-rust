@@ -896,11 +896,9 @@ fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
     }
 }
 fn multipart_buffer_eof(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
-    unsafe {
-    return ((*self_0).bytes_in_buffer == 0 as ::core::ffi::c_int
+    return (php_zend_helpers::ptr_ref(self_0).bytes_in_buffer == 0 as ::core::ffi::c_int
         && fill_buffer(self_0) < 1 as ::core::ffi::c_int) as ::core::ffi::c_int;
     }
-}
 fn multipart_buffer_new(
     mut boundary: *mut ::core::ffi::c_char,
     mut boundary_len: ::core::ffi::c_int,

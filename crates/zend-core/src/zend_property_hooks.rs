@@ -338,10 +338,8 @@ use php_zend_helpers::zend_hash_has_more_elements_ex;
 
 #[inline(always)]
 fn zend_hash_has_more_elements(mut ht: *const HashTable) -> zend_result {
-    unsafe {
-    return zend_hash_has_more_elements_ex(ht, &raw const (*ht).nInternalPointer);
+    return zend_hash_has_more_elements_ex(ht, &raw const php_zend_helpers::ptr_ref(ht).nInternalPointer);
     }
-}
 use php_zend_helpers::zend_hash_move_forward;
 
 use php_zend_helpers::zend_hash_get_current_data;

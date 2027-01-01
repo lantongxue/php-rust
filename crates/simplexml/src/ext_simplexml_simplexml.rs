@@ -805,9 +805,8 @@ fn php_sxe_get_first_node_non_destructive(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
 ) -> xmlNodePtr {
-    unsafe {
     if php_zend_type_core::ptr_is_present(sxe.is_null())
-        && (*sxe).iter.type_0 as ::core::ffi::c_uint
+        && php_zend_helpers::ptr_ref(sxe).iter.type_0 as ::core::ffi::c_uint
             != SXE_ITER_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return php_sxe_reset_iterator_no_clear_iter_data(sxe, false_0)
@@ -815,7 +814,6 @@ fn php_sxe_get_first_node_non_destructive(
         return node
     };
     }
-}
 #[inline]
 fn match_ns(
     mut node: xmlNodePtr,

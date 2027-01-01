@@ -415,10 +415,8 @@ use php_zend_helpers::zend_hash_has_more_elements_ex;
 fn zend_hash_has_more_elements(
     mut ht: *const HashTable,
 ) -> zend_result {
-    unsafe {
-    return zend_hash_has_more_elements_ex(ht, &raw const (*ht).nInternalPointer);
+    return zend_hash_has_more_elements_ex(ht, &raw const php_zend_helpers::ptr_ref(ht).nInternalPointer);
     }
-}
 use php_zend_helpers::zend_hash_move_forward;
 
 #[inline(always)]
@@ -427,15 +425,13 @@ fn zend_hash_get_current_key(
     mut str_index: *mut *mut zend_string,
     mut num_index: *mut zend_ulong,
 ) -> zend_hash_key_type {
-    unsafe {
     return zend_hash_get_current_key_ex(
         ht,
         str_index,
         num_index,
-        &raw const (*ht).nInternalPointer,
+        &raw const php_zend_helpers::ptr_ref(ht).nInternalPointer,
     );
     }
-}
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
 use php_zend_helpers::zend_hash_get_current_data_ptr_ex;

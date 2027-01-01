@@ -337,14 +337,12 @@ pub extern "C" fn php_get_stream_filters_hash_global() -> *mut HashTable {
     return stream_filters_hash.as_ptr();
 }
 pub fn _php_get_stream_filters_hash() -> *mut HashTable {
-    unsafe {
-    return if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_filters.is_null()) {
-        (*file_globals.as_ptr()).stream_filters
+    return if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(file_globals.as_ptr()).stream_filters.is_null()) {
+        php_zend_helpers::ptr_ref(file_globals.as_ptr()).stream_filters
     } else {
         stream_filters_hash.as_ptr()
     };
     }
-}
 pub fn php_stream_filter_register_factory(
     mut filterpattern: *const ::core::ffi::c_char,
     mut factory: *const php_stream_filter_factory,

@@ -363,10 +363,8 @@ pub fn err_ptr(intern: &mut intl_object_layout) -> *mut intl_error_layout {
     &raw mut (*intern).err
 }
 pub fn err_code(intern: *mut intl_object_layout) -> UErrorCode {
-    unsafe {
-    (*intern).err.code
+    php_zend_helpers::ptr_ref(intern).err.code
     }
-}
 pub fn err_code_ptr(intern: &mut intl_object_layout) -> *mut UErrorCode {
     &raw mut (*intern).err.code
 }

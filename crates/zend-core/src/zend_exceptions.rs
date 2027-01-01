@@ -839,14 +839,12 @@ fn zend_implement_throwable(
 }
 #[inline]
 fn i_get_exception_base(mut object: *const zend_object) -> *mut zend_class_entry {
-    unsafe {
-    return if crate::zend_type_core::value_is_nonzero(instanceof_function((*object).ce, zend_ce_exception.get()) as ::core::ffi::c_int) {
+    return if crate::zend_type_core::value_is_nonzero(instanceof_function(php_zend_helpers::ptr_ref(object).ce, zend_ce_exception.get()) as ::core::ffi::c_int) {
         zend_ce_exception.get()
     } else {
         zend_ce_error.get()
     };
     }
-}
 pub fn zend_get_exception_base(
     mut object: *const zend_object,
 ) -> *mut zend_class_entry {
@@ -2947,15 +2945,11 @@ pub fn zend_throw_graceful_exit() {
     }
 }
 pub fn zend_is_unwind_exit(mut ex: *const zend_object) -> bool {
-    unsafe {
-    return crate::zend_type_core::is_unwind_exit_ce((*ex).ce == zend_ce_unwind_exit.as_ptr());
+    return crate::zend_type_core::is_unwind_exit_ce(php_zend_helpers::ptr_ref(ex).ce == zend_ce_unwind_exit.as_ptr());
     }
-}
 pub fn zend_is_graceful_exit(mut ex: *const zend_object) -> bool {
-    unsafe {
-    return crate::zend_type_core::is_graceful_exit_ce((*ex).ce == zend_ce_graceful_exit.as_ptr());
+    return crate::zend_type_core::is_graceful_exit_ce(php_zend_helpers::ptr_ref(ex).ce == zend_ce_graceful_exit.as_ptr());
     }
-}
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static arginfo_class_Throwable_getMessage: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {

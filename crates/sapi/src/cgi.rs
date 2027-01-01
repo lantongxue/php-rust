@@ -331,20 +331,14 @@ pub fn sapi_fcgi_read_cookies() -> *mut c_char {
 }
 
 pub fn check_shebang_line() -> bool {
-    unsafe {
-    (*CGI_GLOBALS.as_ptr()).check_shebang_line
+    php_zend_helpers::ptr_ref(CGI_GLOBALS.as_ptr()).check_shebang_line
     }
-}
 pub fn force_redirect() -> bool {
-    unsafe {
-    (*CGI_GLOBALS.as_ptr()).force_redirect
+    php_zend_helpers::ptr_ref(CGI_GLOBALS.as_ptr()).force_redirect
     }
-}
 pub fn redirect_status_env() -> *mut c_char {
-    unsafe {
-    (*CGI_GLOBALS.as_ptr()).redirect_status_env
+    php_zend_helpers::ptr_ref(CGI_GLOBALS.as_ptr()).redirect_status_env
     }
-}
 
 /// PHPWRITE_H (main/php_output.h:159): unbuffered output write.
 fn phpwrite_h(bytes: &[u8]) {

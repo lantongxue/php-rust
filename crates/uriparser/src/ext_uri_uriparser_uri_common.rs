@@ -606,12 +606,10 @@ pub fn uriHexToLetterExA(
     return crate::uriparser_core::hex_to_letter(value, uppercase == URI_TRUE);
 }
 pub fn uriHasHostA(mut uri: *const UriUriA) -> UriBool {
-    unsafe {
     return (php_zend_type_core::ptr_is_present(uri.is_null())
-        && (php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null())
-            || php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()))) as ::core::ffi::c_int;
+        && (php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(uri).hostData.ip4.is_null())
+            || php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(uri).hostData.ip6.is_null()))) as ::core::ffi::c_int;
     }
-}
 pub fn uriCopyPathA(
     mut dest: *mut UriUriA,
     mut source: *const UriUriA,
@@ -1446,12 +1444,10 @@ pub fn uriHexToLetterExW(
     };
     }
 pub fn uriHasHostW(mut uri: *const UriUriW) -> UriBool {
-    unsafe {
     return (php_zend_type_core::ptr_is_present(uri.is_null())
-        && (php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null())
-            || php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()))) as ::core::ffi::c_int;
+        && (php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(uri).hostData.ip4.is_null())
+            || php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(uri).hostData.ip6.is_null()))) as ::core::ffi::c_int;
     }
-}
 pub fn uriCopyPathW(
     mut dest: *mut UriUriW,
     mut source: *const UriUriW,

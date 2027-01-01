@@ -2629,12 +2629,10 @@ pub extern "C" fn zend_message_dispatcher(
     mut message: zend_long,
     mut data: *const ::core::ffi::c_void,
 ) {
-    unsafe {
-    if (*zend_message_dispatcher_p.as_ptr()).is_some() {
-        (*zend_message_dispatcher_p.as_ptr()).expect("non-null function pointer")(message, data);
+    if php_zend_helpers::ptr_ref(zend_message_dispatcher_p.as_ptr()).is_some() {
+        php_zend_helpers::ptr_ref(zend_message_dispatcher_p.as_ptr()).expect("non-null function pointer")(message, data);
     }
     }
-}
 pub fn zend_get_configuration_directive(mut name: *mut zend_string) -> *mut zval {
     unsafe {
     if (*zend_get_configuration_directive_p.as_ptr()).is_some() {

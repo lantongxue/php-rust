@@ -116,17 +116,15 @@ fn find_local_line_number_from_ranges(
     mut local_path: *mut *mut xdebug_str,
     mut local_line: *mut size_t,
 ) -> bool {
-    unsafe {
     return do_local_binary_search(
         line_ranges,
         0 as ::core::ffi::c_int,
-        (*line_ranges).count.wrapping_sub(1 as size_t) as ::core::ffi::c_int,
+        php_zend_helpers::ptr_ref(line_ranges).count.wrapping_sub(1 as size_t) as ::core::ffi::c_int,
         remote_line,
         local_path,
         local_line,
     );
     }
-}
 pub fn remote_to_local(
     mut maps: *mut xdebug_path_maps,
     mut remote_path: *const ::core::ffi::c_char,
@@ -308,17 +306,15 @@ fn find_remote_line_number_from_ranges(
     mut remote_path: *mut *mut xdebug_str,
     mut remote_line: *mut size_t,
 ) -> bool {
-    unsafe {
     return do_remote_binary_search(
         line_ranges,
         0 as ::core::ffi::c_int,
-        (*line_ranges).count.wrapping_sub(1 as size_t) as ::core::ffi::c_int,
+        php_zend_helpers::ptr_ref(line_ranges).count.wrapping_sub(1 as size_t) as ::core::ffi::c_int,
         local_line,
         remote_path,
         remote_line,
     );
     }
-}
 pub fn local_to_remote(
     mut maps: *mut xdebug_path_maps,
     mut local_path: *const ::core::ffi::c_char,
