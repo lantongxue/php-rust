@@ -428,10 +428,11 @@ use php_lexbor_helpers::lexbor_array_obj_get;
 use php_lexbor_helpers::lexbor_array_obj_length;
 #[no_mangle]
 
-pub unsafe fn lxb_html_tree_insertion_mode_in_table_text(
+pub fn lxb_html_tree_insertion_mode_in_table_text(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut text: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     let mut pt_list: *mut lexbor_array_obj_t = (*tree).pending_table.text_list;
@@ -513,6 +514,7 @@ pub unsafe fn lxb_html_tree_insertion_mode_in_table_text(
     }
     (*tree).mode = (*tree).original_mode;
     return false_0 != 0;
+    }
 }
 unsafe fn lxb_html_tree_insertion_mode_in_table_text_erase(
     mut tree: *mut lxb_html_tree_t,

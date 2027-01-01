@@ -948,10 +948,11 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_end_of_file(
 ) -> bool {
     return lxb_html_tree_insertion_mode_in_body(tree, token);
 }
-pub unsafe fn lxb_html_tree_insertion_mode_in_table_anything_else(
+pub fn lxb_html_tree_insertion_mode_in_table_anything_else(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     (*tree).foster_parenting = true_0 != 0;
     lxb_html_tree_insertion_mode_in_body(tree, token);
     if (*tree).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -959,6 +960,7 @@ pub unsafe fn lxb_html_tree_insertion_mode_in_table_anything_else(
     }
     (*tree).foster_parenting = false_0 != 0;
     return true_0 != 0;
+    }
 }
 #[inline]
 unsafe fn lxb_html_tree_insertion_mode_in_table_anything_else_closed(

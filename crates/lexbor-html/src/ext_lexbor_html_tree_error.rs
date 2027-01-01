@@ -334,11 +334,12 @@ static errors: php_zend_helpers::SyncStatic<[lexbor_str_t; 42]> = php_zend_helpe
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub unsafe fn lxb_html_tree_error_add(
+pub fn lxb_html_tree_error_add(
     mut parse_errors: *mut lexbor_array_obj_t,
     mut token: *mut lxb_html_token_t,
     mut id: lxb_html_tree_error_id_t,
 ) -> *mut lxb_html_tree_error_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(parse_errors.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_tree_error_t>();
     }
@@ -353,6 +354,7 @@ pub unsafe fn lxb_html_tree_error_add(
     (*entry).length = (*token).end.offset_from((*token).begin) as ::core::ffi::c_long
         as size_t;
     return entry;
+    }
 }
 
 fn run_static_initializers() {

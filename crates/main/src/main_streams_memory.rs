@@ -803,10 +803,11 @@ pub unsafe extern "C" fn _php_stream_memory_create(
     (*stream).flags |= PHP_STREAM_FLAG_NO_BUFFER as uint32_t;
     return stream;
 }
-pub unsafe fn _php_stream_memory_open(
+pub fn _php_stream_memory_open(
     mut mode: ::core::ffi::c_int,
     mut buf: *mut zend_string,
 ) -> *mut php_stream {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut ms: *mut php_stream_memory_data = ::core::ptr::null_mut::<php_stream_memory_data>();
     stream = _php_stream_memory_create(mode);
@@ -815,12 +816,15 @@ pub unsafe fn _php_stream_memory_open(
         (*ms).data = zend_string_copy(buf as *mut zend_string) as *mut zend_string;
     }
     return stream;
+    }
 }
-pub unsafe fn _php_stream_memory_get_buffer(
+pub fn _php_stream_memory_get_buffer(
     mut stream: *mut php_stream,
 ) -> *mut zend_string {
+    unsafe {
     let mut ms: *mut php_stream_memory_data = (*stream).abstract_0 as *mut php_stream_memory_data;
     return (*ms).data;
+    }
 }
 unsafe fn php_stream_temp_write(
     mut stream: *mut php_stream,

@@ -72,19 +72,22 @@ pub struct phpdbg_btree_position {
     pub cur: zend_ulong,
     pub end: zend_ulong,
 }
-pub unsafe fn phpdbg_btree_init(
+pub fn phpdbg_btree_init(
     mut tree: *mut phpdbg_btree,
     mut depth: zend_ulong,
 ) {
+    unsafe {
     (*tree).depth = depth;
     (*tree).branch = ::core::ptr::null_mut::<phpdbg_btree_branch>();
     (*tree).persistent = false;
     (*tree).count = 0 as zend_ulong;
+    }
 }
-pub unsafe fn phpdbg_btree_find(
+pub fn phpdbg_btree_find(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,
 ) -> *mut phpdbg_btree_result {
+    unsafe {
     let mut branch: *mut phpdbg_btree_branch = (*tree).branch;
     let mut i: ::core::ffi::c_int = (*tree).depth.wrapping_sub(1 as zend_ulong)
         as ::core::ffi::c_int;
@@ -113,11 +116,13 @@ pub unsafe fn phpdbg_btree_find(
         }
     }
     return &raw mut (*branch).result;
+    }
 }
-pub unsafe fn phpdbg_btree_find_closest(
+pub fn phpdbg_btree_find_closest(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,
 ) -> *mut phpdbg_btree_result {
+    unsafe {
     let mut branch: *mut phpdbg_btree_branch = (*tree).branch;
     let mut i: ::core::ffi::c_int = (*tree).depth.wrapping_sub(1 as zend_ulong)
         as ::core::ffi::c_int;
@@ -194,6 +199,7 @@ pub unsafe fn phpdbg_btree_find_closest(
         }
     }
     return &raw mut (*branch).result;
+    }
 }
 #[no_mangle]
 pub extern "C" fn phpdbg_btree_find_between(
@@ -225,12 +231,13 @@ pub unsafe extern "C" fn phpdbg_btree_next(
     (*pos).cur = (*result).idx.wrapping_sub(1 as zend_ulong);
     return result;
 }
-pub unsafe fn phpdbg_btree_insert_or_update(
+pub fn phpdbg_btree_insert_or_update(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,
     mut ptr: *mut ::core::ffi::c_void,
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = (*tree).depth.wrapping_sub(1 as zend_ulong)
         as ::core::ffi::c_int;
     let mut branch: *mut *mut phpdbg_btree_branch = &raw mut (*tree).branch;
@@ -461,11 +468,13 @@ pub unsafe fn phpdbg_btree_insert_or_update(
     (**branch).result.idx = idx;
     (**branch).result.ptr = ptr;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_btree_delete(
+pub fn phpdbg_btree_delete(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,
 ) -> ::core::ffi::c_int {
+    unsafe {
     // Round 550 hand fix: c2rust mistranslated the C goto
     // do-while (phpdbg_btree.c:185-203), decrementing i before
     // the body. The C code itself starts at i = depth and
@@ -592,12 +601,14 @@ pub unsafe fn phpdbg_btree_delete(
         >();
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_btree_clean_recursive(
+pub fn phpdbg_btree_clean_recursive(
     mut branch: *mut phpdbg_btree_branch,
     mut depth: zend_ulong,
     mut persistent: bool,
 ) {
+    unsafe {
     let mut start: *mut phpdbg_btree_branch = branch;
     loop {
         let fresh0 = depth;
@@ -621,18 +632,22 @@ pub unsafe fn phpdbg_btree_clean_recursive(
     } else {
         _efree(start as *mut ::core::ffi::c_void);
     };
+    }
 }
-pub unsafe fn phpdbg_btree_clean(mut tree: *mut phpdbg_btree) {
+pub fn phpdbg_btree_clean(mut tree: *mut phpdbg_btree) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*tree).branch.is_null()) {
         phpdbg_btree_clean_recursive((*tree).branch, (*tree).depth, (*tree).persistent);
         (*tree).branch = ::core::ptr::null_mut::<phpdbg_btree_branch>();
         (*tree).count = 0 as zend_ulong;
     }
+    }
 }
-pub unsafe fn phpdbg_btree_branch_dump(
+pub fn phpdbg_btree_branch_dump(
     mut branch: *mut phpdbg_btree_branch,
     mut depth: zend_ulong,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(branch.is_null()) {
         let fresh9 = depth;
         depth = depth.wrapping_sub(1);
@@ -653,6 +668,7 @@ pub unsafe fn phpdbg_btree_branch_dump(
                 (*branch).result.ptr,
             );
         }
+    }
     }
 }
 

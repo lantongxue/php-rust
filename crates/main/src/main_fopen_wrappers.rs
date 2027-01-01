@@ -444,7 +444,7 @@ pub const PHP_INI_STAGE_STARTUP: ::core::ffi::c_int = ZEND_INI_STAGE_STARTUP;
 pub const PHP_INI_STAGE_SHUTDOWN: ::core::ffi::c_int = ZEND_INI_STAGE_SHUTDOWN;
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const PHP_INI_STAGE_DEACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_DEACTIVATE;
-pub unsafe fn OnUpdateBaseDir(
+pub fn OnUpdateBaseDir(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -452,6 +452,7 @@ pub unsafe fn OnUpdateBaseDir(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut *mut ::core::ffi::c_char = (mh_arg2 as *mut ::core::ffi::c_char)
         .offset(mh_arg1 as size_t as isize)
         as *mut *mut ::core::ffi::c_char;
@@ -524,11 +525,13 @@ pub unsafe fn OnUpdateBaseDir(
     (*core_globals.as_ptr()).open_basedir_modified = true_0 != 0;
     zend_string_release(tmp as *mut zend_string);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_check_specific_open_basedir(
+pub fn php_check_specific_open_basedir(
     mut basedir: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut resolved_name: [::core::ffi::c_char; 4097] = [0; 4097];
     let mut resolved_basedir: [::core::ffi::c_char; 4097] = [0; 4097];
     let mut local_open_basedir: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -678,16 +681,20 @@ pub unsafe fn php_check_specific_open_basedir(
     } else {
         return -(1 as ::core::ffi::c_int);
     };
+    }
 }
-pub unsafe fn php_check_open_basedir(
+pub fn php_check_open_basedir(
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return php_check_open_basedir_ex(path, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn php_check_open_basedir_ex(
+pub fn php_check_open_basedir_ex(
     mut path: *const ::core::ffi::c_char,
     mut warn: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
     {
         let mut pathbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -734,6 +741,7 @@ pub unsafe fn php_check_open_basedir_ex(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn php_fopen_and_set_opened_path(
     mut path: *const ::core::ffi::c_char,
@@ -763,9 +771,10 @@ unsafe fn php_fopen_and_set_opened_path(
     }
     return fp;
 }
-pub unsafe fn php_fopen_primary_script(
+pub fn php_fopen_primary_script(
     mut file_handle: *mut zend_file_handle,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut path_info: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut resolved_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -906,6 +915,7 @@ pub unsafe fn php_fopen_primary_script(
     }
     (*core_globals.as_ptr()).display_errors = orig_display_errors as uint8_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 unsafe fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_string {
     let mut realpath: *mut ::core::ffi::c_char =
@@ -919,11 +929,12 @@ unsafe fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_s
     _efree(realpath as *mut ::core::ffi::c_void);
     return realpath_str;
 }
-pub unsafe fn php_resolve_path(
+pub fn php_resolve_path(
     mut filename: *const ::core::ffi::c_char,
     mut filename_length: size_t,
     mut path: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     let mut resolved_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut trypath: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut ptr: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -1249,13 +1260,15 @@ pub unsafe fn php_resolve_path(
         }
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
-pub unsafe fn php_fopen_with_path(
+pub fn php_fopen_with_path(
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
     mut opened_path: *mut *mut zend_string,
 ) -> *mut FILE {
+    unsafe {
     let mut pathbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1599,10 +1612,12 @@ pub unsafe fn php_fopen_with_path(
     }
     _efree(pathbuf as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<FILE>();
+    }
 }
-pub unsafe fn php_strip_url_passwd(
+pub fn php_strip_url_passwd(
     mut url: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut url_start: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if php_zend_type_core::ptr_is_absent(url.is_null()) {
@@ -1642,6 +1657,7 @@ pub unsafe fn php_strip_url_passwd(
         p = p.offset(1);
     }
     return url;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn expand_filepath(
@@ -1670,13 +1686,14 @@ pub unsafe extern "C" fn expand_filepath_ex(
         CWD_FILEPATH,
     );
 }
-pub unsafe fn expand_filepath_with_mode(
+pub fn expand_filepath_with_mode(
     mut filepath: *const ::core::ffi::c_char,
     mut real_path: *mut ::core::ffi::c_char,
     mut relative_to: *const ::core::ffi::c_char,
     mut relative_to_len: size_t,
     mut realpath_mode: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut new_state: cwd_state = _cwd_state {
         cwd: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         cwd_length: 0,
@@ -1760,6 +1777,7 @@ pub unsafe fn expand_filepath_with_mode(
     }
     _efree(new_state.cwd as *mut ::core::ffi::c_void);
     return real_path;
+    }
 }
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const DEFAULT_DIR_SEPARATOR: ::core::ffi::c_int = ':' as i32;

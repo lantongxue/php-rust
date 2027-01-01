@@ -716,37 +716,45 @@ pub unsafe extern "C" fn lxb_html_tokenizer_destroy(
     (*tkz).parse_errors = lexbor_array_obj_destroy((*tkz).parse_errors, true_0 != 0);
     return lexbor_free(tkz as *mut ::core::ffi::c_void) as *mut lxb_html_tokenizer_t;
 }
-pub unsafe fn lxb_html_tokenizer_tags_make(
+pub fn lxb_html_tokenizer_tags_make(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut table_size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     (*tkz).tags = lexbor_hash_create();
     return lexbor_hash_init(
         (*tkz).tags,
         table_size,
         ::core::mem::size_of::<lxb_tag_data_t>() as size_t,
     );
+    }
 }
-pub unsafe fn lxb_html_tokenizer_tags_destroy(
+pub fn lxb_html_tokenizer_tags_destroy(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) {
+    unsafe {
     (*tkz).tags = lexbor_hash_destroy((*tkz).tags, true_0 != 0);
+    }
 }
-pub unsafe fn lxb_html_tokenizer_attrs_make(
+pub fn lxb_html_tokenizer_attrs_make(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut table_size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     (*tkz).attrs = lexbor_hash_create();
     return lexbor_hash_init(
         (*tkz).attrs,
         table_size,
         ::core::mem::size_of::<lxb_dom_attr_data_t>() as size_t,
     );
+    }
 }
-pub unsafe fn lxb_html_tokenizer_attrs_destroy(
+pub fn lxb_html_tokenizer_attrs_destroy(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) {
+    unsafe {
     (*tkz).attrs = lexbor_hash_destroy((*tkz).attrs, true_0 != 0);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_begin(

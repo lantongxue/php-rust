@@ -9,10 +9,11 @@ pub type _zend_string = php_zend_layout::ZendString;
 pub type zend_refcounted_h = _zend_refcounted_h;
 pub type _zend_refcounted_h = php_zend_layout::ZendRefcountedH;
 pub type C2RustUnnamed = php_zend_layout::GcHeaderU;
-pub unsafe fn php_safe_bcmp(
+pub fn php_safe_bcmp(
     mut a: *const zend_string,
     mut b: *const zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return crate::main_core::safe_bcmp(
         ::core::slice::from_raw_parts(
             &raw const (*a).val as *const ::core::ffi::c_char as *const u8,
@@ -23,4 +24,5 @@ pub unsafe fn php_safe_bcmp(
             (*b).len,
         ),
     );
+    }
 }

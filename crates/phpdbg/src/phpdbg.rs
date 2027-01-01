@@ -2863,7 +2863,8 @@ unsafe fn phpdbg_stdiop_write(
         .php_stdiop_write
         .expect("non-null function pointer")(stream, buf, count);
 }
-pub unsafe fn phpdbg_register_file_handles() {
+pub fn phpdbg_register_file_handles() {
+    unsafe {
     let mut zin: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2996,6 +2997,7 @@ pub unsafe fn phpdbg_register_file_handles() {
     ) as *mut zend_string;
     zend_hash_del((*executor_globals.as_ptr()).zend_constants, ec.name as *mut zend_string);
     zend_register_constant(&raw mut ec);
+    }
 }
 static phpdbg_sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zend_helpers::SyncCell::new({
     _sapi_module_struct {
@@ -3300,26 +3302,32 @@ unsafe fn phpdbg_signal_handler(
 unsafe extern "C" fn phpdbg_sighup_handler(mut sig: ::core::ffi::c_int) -> ! {
     exit(0 as ::core::ffi::c_int);
 }
-pub unsafe fn phpdbg_malloc_wrapper(
+pub fn phpdbg_malloc_wrapper(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return _zend_mm_alloc(zend_mm_get_heap(), size);
+    }
 }
-pub unsafe fn phpdbg_free_wrapper(mut p: *mut ::core::ffi::c_void) {
+pub fn phpdbg_free_wrapper(mut p: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut heap: *mut zend_mm_heap = zend_mm_get_heap();
     if !((heap == p as *mut zend_mm_heap))
     {
         phpdbg_watch_efree(p);
         _zend_mm_free(heap, p);
     }
+    }
 }
-pub unsafe fn phpdbg_realloc_wrapper(
+pub fn phpdbg_realloc_wrapper(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return _zend_mm_realloc(zend_mm_get_heap(), ptr, size);
+    }
 }
-pub unsafe fn phpdbg_stream_url_wrap_php(
+pub fn phpdbg_stream_url_wrap_php(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -3327,6 +3335,7 @@ pub unsafe fn phpdbg_stream_url_wrap_php(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     if strncasecmp(
         path,
         b"php://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3354,6 +3363,7 @@ pub unsafe fn phpdbg_stream_url_wrap_php(
         .expect(
             "non-null function pointer",
         )(wrapper, path, mode, options, opened_path, context);
+    }
 }
 unsafe fn main_0(
     mut argc: ::core::ffi::c_int,

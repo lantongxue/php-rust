@@ -597,9 +597,10 @@ unsafe fn phpdbg_append_individual_arg(
     smart_str_appends(s, arg_print);
     _efree(arg_print as *mut ::core::ffi::c_void);
 }
-pub unsafe fn phpdbg_compile_stackframe(
+pub fn phpdbg_compile_stackframe(
     mut ex: *mut zend_execute_data,
 ) -> *mut zend_string {
+    unsafe {
     let mut s: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -660,8 +661,10 @@ pub unsafe fn phpdbg_compile_stackframe(
     }
     smart_str_0(&raw mut s);
     return s.s;
+    }
 }
-pub unsafe fn phpdbg_print_cur_frame_info() {
+pub fn phpdbg_print_cur_frame_info() {
+    unsafe {
     let mut file_chr: *const ::core::ffi::c_char = zend_get_executed_filename();
     let mut file: *mut zend_string = zend_string_init(
         file_chr,
@@ -675,8 +678,10 @@ pub unsafe fn phpdbg_print_cur_frame_info() {
         zend_get_executed_lineno(),
     );
     _efree(file as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn phpdbg_restore_frame() {
+pub fn phpdbg_restore_frame() {
+    unsafe {
     if (*phpdbg_globals.as_ptr()).frame.num == 0 as ::core::ffi::c_int {
         return;
     }
@@ -691,8 +696,10 @@ pub unsafe fn phpdbg_restore_frame() {
     (*phpdbg_globals.as_ptr()).frame.num = 0 as ::core::ffi::c_int;
     (*executor_globals.as_ptr()).current_execute_data = (*phpdbg_globals.as_ptr()).frame.execute_data
         as *mut _zend_execute_data;
+    }
 }
-pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
+pub fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
+    unsafe {
     let mut execute_data: *mut zend_execute_data = if php_zend_type_core::value_is_nonzero((*phpdbg_globals.as_ptr()).frame.num) {
         (*phpdbg_globals.as_ptr()).frame.execute_data
     } else {
@@ -791,6 +798,7 @@ pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
     }
     (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout_0;
     phpdbg_print_cur_frame_info();
+    }
 }
 unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
     let mut funcname: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -963,7 +971,8 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         b")\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
+pub fn phpdbg_dump_backtrace(mut num: size_t) {
+    unsafe {
     let mut zbacktrace: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1122,8 +1131,10 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
     zval_ptr_dtor_nogc(&raw mut zbacktrace);
     php_output_deactivate();
     *output_globals_ptr = original_output_globals;
+    }
 }
-pub unsafe fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
+pub fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
+    unsafe {
     let mut s: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (*executor_globals.as_ptr()).current_execute_data == (*gen).execute_data {
         return;
@@ -1153,6 +1164,7 @@ pub unsafe fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
     );
     zend_string_release(s as *mut zend_string);
     phpdbg_print_cur_frame_info();
+    }
 }
 use php_zend_helpers::smart_str_falloc;
 

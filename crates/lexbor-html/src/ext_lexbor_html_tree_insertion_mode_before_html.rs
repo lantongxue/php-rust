@@ -491,15 +491,17 @@ unsafe fn lxb_html_tree_open_elements_push(
 ) -> lxb_status_t {
     return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
 }
-pub unsafe fn lxb_html_tree_insertion_mode_before_html(
+pub fn lxb_html_tree_insertion_mode_before_html(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
         return lxb_html_tree_insertion_mode_before_html_closed(tree, token);
     }
     return lxb_html_tree_insertion_mode_before_html_open(tree, token);
+    }
 }
 unsafe fn lxb_html_tree_insertion_mode_before_html_open(
     mut tree: *mut lxb_html_tree_t,

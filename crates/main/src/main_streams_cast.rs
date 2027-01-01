@@ -369,10 +369,11 @@ static stream_cookie_functions: php_zend_helpers::SyncStatic<cookie_io_functions
         ),
     }
 });
-pub unsafe fn php_stream_mode_sanitize_fdopen_fopencookie(
+pub fn php_stream_mode_sanitize_fdopen_fopencookie(
     mut stream: *mut php_stream,
     mut result: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut cur_mode: *const ::core::ffi::c_char =
         &raw mut (*stream).mode as *mut ::core::ffi::c_char;
     let mut has_plus: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -413,13 +414,15 @@ pub unsafe fn php_stream_mode_sanitize_fdopen_fopencookie(
         *result.offset(fresh5 as isize) = '+' as i32 as ::core::ffi::c_char;
     }
     *result.offset(res_curs as isize) = '\0' as i32 as ::core::ffi::c_char;
+    }
 }
-pub unsafe fn _php_stream_cast(
+pub fn _php_stream_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
     mut show_err: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut flags: ::core::ffi::c_int =
         (castas as ::core::ffi::c_uint & PHP_STREAM_CAST_MASK) as ::core::ffi::c_int;
     castas = (castas as ::core::ffi::c_uint & !PHP_STREAM_CAST_MASK) as ::core::ffi::c_int;
@@ -536,13 +539,15 @@ pub unsafe fn _php_stream_cast(
         );
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn _php_stream_open_wrapper_as_file(
+pub fn _php_stream_open_wrapper_as_file(
     mut path: *mut ::core::ffi::c_char,
     mut mode: *mut ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut opened_path: *mut *mut zend_string,
 ) -> *mut FILE {
+    unsafe {
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     stream = _php_stream_open_wrapper_ex(
@@ -573,12 +578,14 @@ pub unsafe fn _php_stream_open_wrapper_as_file(
         return ::core::ptr::null_mut::<FILE>();
     }
     return fp;
+    }
 }
-pub unsafe fn _php_stream_make_seekable(
+pub fn _php_stream_make_seekable(
     mut origstream: *mut php_stream,
     mut newstream: *mut *mut php_stream,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_make_seekable_status {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(newstream.is_null()) {
         return PHP_STREAM_FAILED;
     }
@@ -616,6 +623,7 @@ pub unsafe fn _php_stream_make_seekable(
     _php_stream_free(origstream, PHP_STREAM_FREE_CLOSE);
     _php_stream_seek(*newstream, 0 as zend_off_t, 0 as ::core::ffi::c_int);
     return PHP_STREAM_RELEASED;
+    }
 }
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

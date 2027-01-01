@@ -559,10 +559,11 @@ unsafe fn stream_wrapper_dtor(mut rsrc: *mut zend_resource) {
     _efree((*uwrap).protoname as *mut ::core::ffi::c_void);
     _efree(uwrap as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zm_startup_user_streams(
+pub fn zm_startup_user_streams(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     le_protocols.set(zend_register_list_destructors_ex(
         Some(stream_wrapper_dtor),
         None,
@@ -574,6 +575,7 @@ pub unsafe fn zm_startup_user_streams(
     }
     register_userspace_symbols(module_number);
     return SUCCESS;
+    }
 }
 unsafe fn user_stream_create_object(
     mut uwrap: *mut php_user_stream_wrapper,

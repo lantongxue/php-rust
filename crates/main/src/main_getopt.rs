@@ -78,7 +78,7 @@ unsafe fn php_opt_error(
     return PHP_GETOPT_INVALID_ARG;
 }
 pub static php_optidx: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
-pub unsafe fn php_getopt(
+pub fn php_getopt(
     mut argc: ::core::ffi::c_int,
     mut argv: *const *mut ::core::ffi::c_char,
     mut opts: *const opt_struct,
@@ -87,6 +87,7 @@ pub unsafe fn php_getopt(
     mut show_err: ::core::ffi::c_int,
     mut arg_start: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     static optchr: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
     static dash: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
     static prev_optarg: php_zend_helpers::SyncCell<*mut *mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<*mut ::core::ffi::c_char>() as *mut *mut ::core::ffi::c_char);
@@ -269,5 +270,6 @@ pub unsafe fn php_getopt(
         }
         return (*opts.offset(php_optidx.get() as isize)).opt_char as ::core::ffi::c_int;
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

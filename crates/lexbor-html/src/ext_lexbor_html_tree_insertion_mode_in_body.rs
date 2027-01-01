@@ -773,10 +773,11 @@ unsafe fn lxb_html_tree_active_formatting_push_marker(
         lxb_html_tree_active_formatting_marker() as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe fn lxb_html_tree_insertion_mode_in_body_skip_new_line(
+pub fn lxb_html_tree_insertion_mode_in_body_skip_new_line(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     (*tree).mode = (*tree).original_mode;
     if (*token).tag_id != LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t {
         return false_0 != 0;
@@ -789,11 +790,13 @@ pub unsafe fn lxb_html_tree_insertion_mode_in_body_skip_new_line(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
-pub unsafe fn lxb_html_tree_insertion_mode_in_body_skip_new_line_textarea(
+pub fn lxb_html_tree_insertion_mode_in_body_skip_new_line_textarea(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     (*tree).mode = (*tree).original_mode;
     if (*token).tag_id != LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t {
         return false_0 != 0;
@@ -806,6 +809,7 @@ pub unsafe fn lxb_html_tree_insertion_mode_in_body_skip_new_line_textarea(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 #[inline]
 unsafe fn lxb_html_tree_insertion_mode_in_body_text(

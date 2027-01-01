@@ -675,9 +675,10 @@ pub static phpdbg_info_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t;
             flags: false,
         },
     ]);
-pub unsafe fn phpdbg_do_info_break(
+pub fn phpdbg_do_info_break(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     phpdbg_print_breakpoints(PHPDBG_BREAK_FILE as zend_ulong);
     phpdbg_print_breakpoints(PHPDBG_BREAK_SYM as zend_ulong);
     phpdbg_print_breakpoints(PHPDBG_BREAK_METHOD as zend_ulong);
@@ -688,10 +689,12 @@ pub unsafe fn phpdbg_do_info_break(
     phpdbg_print_breakpoints(PHPDBG_BREAK_COND as zend_ulong);
     phpdbg_print_breakpoints(PHPDBG_BREAK_OPCODE as zend_ulong);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_info_files(
+pub fn phpdbg_do_info_files(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut __orig_bailout: *mut sigjmp_buf = (*phpdbg_globals.as_ptr()).sigsegv_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -769,10 +772,12 @@ pub unsafe fn phpdbg_do_info_files(
     }
     (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout_0;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_info_error(
+pub fn phpdbg_do_info_error(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_message.is_null()) {
         let mut __orig_bailout: *mut sigjmp_buf = (*phpdbg_globals.as_ptr()).sigsegv_bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -811,10 +816,12 @@ pub unsafe fn phpdbg_do_info_error(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_info_constants(
+pub fn phpdbg_do_info_constants(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut consts: HashTable = _zend_array {
         gc: _zend_refcounted_h {
             refcount: 0,
@@ -1109,6 +1116,7 @@ pub unsafe fn phpdbg_do_info_constants(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 unsafe fn phpdbg_arm_auto_global(mut ptrzv: *mut zval) -> ::core::ffi::c_int {
     let mut auto_global: *mut zend_auto_global = (*ptrzv).value.ptr
@@ -1690,19 +1698,24 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
     zend_hash_destroy(&raw mut vars);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn phpdbg_do_info_vars(
+pub fn phpdbg_do_info_vars(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return phpdbg_print_symbols(false);
+    }
 }
-pub unsafe fn phpdbg_do_info_globals(
+pub fn phpdbg_do_info_globals(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return phpdbg_print_symbols(true);
+    }
 }
-pub unsafe fn phpdbg_do_info_literal(
+pub fn phpdbg_do_info_literal(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut in_executor: bool = php_zend_type_core::value_is_nonzero((*phpdbg_globals.as_ptr()).in_execution as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
         && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null());
@@ -1785,10 +1798,12 @@ pub unsafe fn phpdbg_do_info_literal(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_info_memory(
+pub fn phpdbg_do_info_memory(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut used: size_t = 0;
     let mut real: size_t = 0;
     let mut peak_used: size_t = 0;
@@ -1860,6 +1875,7 @@ pub unsafe fn phpdbg_do_info_memory(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 #[inline]
 unsafe fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
@@ -1893,9 +1909,10 @@ unsafe fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
         zend_hash_num_elements(&(*ce).function_table),
     );
 }
-pub unsafe fn phpdbg_do_info_classes(
+pub fn phpdbg_do_info_classes(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut classes: HashTable = _zend_array {
         gc: _zend_refcounted_h {
@@ -2043,10 +2060,12 @@ pub unsafe fn phpdbg_do_info_classes(
     }
     zend_hash_destroy(&raw mut classes);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_info_funcs(
+pub fn phpdbg_do_info_funcs(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zf: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut functions: HashTable = _zend_array {
         gc: _zend_refcounted_h {
@@ -2182,6 +2201,7 @@ pub unsafe fn phpdbg_do_info_funcs(
     }
     zend_hash_destroy(&raw mut functions);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

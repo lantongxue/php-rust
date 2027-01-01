@@ -141,9 +141,10 @@ use php_lexbor_helpers::lxb_html_document_original_ref;
 use php_zend_helpers::sys::{memcpy};
 #[no_mangle]
 
-pub unsafe fn lxb_html_title_element_interface_create(
+pub fn lxb_html_title_element_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_title_element_t {
+    unsafe {
     let mut element: *mut lxb_html_title_element_t = ::core::ptr::null_mut::<
         lxb_html_title_element_t,
     >();
@@ -158,6 +159,7 @@ pub unsafe fn lxb_html_title_element_interface_create(
     (*node).owner_document = lxb_html_document_original_ref(document);
     (*node).type_0 = LXB_DOM_NODE_TYPE_ELEMENT;
     return element;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_title_element_interface_destroy(
@@ -174,10 +176,11 @@ pub unsafe extern "C" fn lxb_html_title_element_interface_destroy(
     }
     return ::core::ptr::null_mut::<lxb_html_title_element_t>();
 }
-pub unsafe fn lxb_html_title_element_text(
+pub fn lxb_html_title_element_text(
     mut title: *mut lxb_html_title_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut text: *mut lxb_dom_text_t = ::core::ptr::null_mut::<lxb_dom_text_t>();
     if !(*(title as *mut lxb_dom_node_t)).first_child.is_null() {
         if !((*(*(title as *mut lxb_dom_node_t)).first_child).type_0
@@ -196,5 +199,6 @@ pub unsafe fn lxb_html_title_element_text(
         *len = 0 as size_t;
     }
     return ::core::ptr::null::<lxb_char_t>();
+    }
 }
 

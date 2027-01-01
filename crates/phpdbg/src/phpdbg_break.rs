@@ -95,17 +95,21 @@ pub static phpdbg_break_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t
             flags: false,
         },
     ]);
-pub unsafe fn phpdbg_do_break_at(
+pub fn phpdbg_do_break_at(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     phpdbg_set_breakpoint_at(param);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_break_del(
+pub fn phpdbg_do_break_del(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     phpdbg_delete_breakpoint((*param).num as zend_ulong);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

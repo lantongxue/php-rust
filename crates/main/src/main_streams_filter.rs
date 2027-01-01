@@ -343,10 +343,11 @@ pub unsafe fn _php_get_stream_filters_hash() -> *mut HashTable {
         stream_filters_hash.as_ptr()
     };
 }
-pub unsafe fn php_stream_filter_register_factory(
+pub fn php_stream_filter_register_factory(
     mut filterpattern: *const ::core::ffi::c_char,
     mut factory: *const php_stream_filter_factory,
 ) -> zend_result {
+    unsafe {
     let mut ret: zend_result = SUCCESS;
     let mut str: *mut zend_string = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         filterpattern,
@@ -366,20 +367,24 @@ pub unsafe fn php_stream_filter_register_factory(
     }) as zend_result;
     zend_string_release_ex(str as *mut zend_string, true_0 != 0);
     return ret;
+    }
 }
-pub unsafe fn php_stream_filter_unregister_factory(
+pub fn php_stream_filter_unregister_factory(
     mut filterpattern: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     return zend_hash_str_del(
         stream_filters_hash.as_ptr(),
         filterpattern,
         strlen(filterpattern),
     );
+    }
 }
-pub unsafe fn php_stream_filter_register_factory_volatile(
+pub fn php_stream_filter_register_factory_volatile(
     mut filterpattern: *mut zend_string,
     mut factory: *const php_stream_filter_factory,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*file_globals.as_ptr()).stream_filters.is_null()) {
         (*file_globals.as_ptr()).stream_filters = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -473,14 +478,16 @@ pub unsafe fn php_stream_filter_register_factory_volatile(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
-pub unsafe fn php_stream_bucket_new(
+pub fn php_stream_bucket_new(
     mut stream: *const php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,
     mut own_buf: uint8_t,
     mut buf_persistent: uint8_t,
 ) -> *mut php_stream_bucket {
+    unsafe {
     let mut is_persistent: bool = (*stream).is_persistent() != 0;
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     bucket = (if php_zend_type_core::value_is_nonzero(is_persistent as ::core::ffi::c_int) {
@@ -644,10 +651,12 @@ pub unsafe fn php_stream_bucket_new(
     (*bucket).refcount = 1 as ::core::ffi::c_int;
     (*bucket).brigade = ::core::ptr::null_mut::<php_stream_bucket_brigade>();
     return bucket;
+    }
 }
-pub unsafe fn php_stream_bucket_make_writeable(
+pub fn php_stream_bucket_make_writeable(
     mut bucket: *mut php_stream_bucket,
 ) -> *mut php_stream_bucket {
+    unsafe {
     let mut retval: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     php_stream_bucket_unlink(bucket);
     if (*bucket).refcount == 1 as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero((*bucket).own_buf as ::core::ffi::c_int)
@@ -810,9 +819,11 @@ pub unsafe fn php_stream_bucket_make_writeable(
     (*retval).own_buf = true_0 != 0;
     php_stream_bucket_delref(bucket);
     return retval;
+    }
 }
 
-pub unsafe fn php_stream_bucket_delref(mut bucket: *mut php_stream_bucket) {
+pub fn php_stream_bucket_delref(mut bucket: *mut php_stream_bucket) {
+    unsafe {
     (*bucket).refcount -= 1;
     if (*bucket).refcount == 0 as ::core::ffi::c_int {
         if (*bucket).own_buf {
@@ -828,11 +839,13 @@ pub unsafe fn php_stream_bucket_delref(mut bucket: *mut php_stream_bucket) {
             _efree(bucket as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
-pub unsafe fn php_stream_bucket_prepend(
+pub fn php_stream_bucket_prepend(
     mut brigade: *mut php_stream_bucket_brigade,
     mut bucket: *mut php_stream_bucket,
 ) {
+    unsafe {
     (*bucket).next = (*brigade).head;
     (*bucket).prev = ::core::ptr::null_mut::<php_stream_bucket>();
     if php_zend_type_core::ptr_is_present((*brigade).head.is_null()) {
@@ -842,11 +855,13 @@ pub unsafe fn php_stream_bucket_prepend(
     }
     (*brigade).head = bucket;
     (*bucket).brigade = brigade;
+    }
 }
-pub unsafe fn php_stream_bucket_append(
+pub fn php_stream_bucket_append(
     mut brigade: *mut php_stream_bucket_brigade,
     mut bucket: *mut php_stream_bucket,
 ) {
+    unsafe {
     if (*brigade).tail == bucket {
         return;
     }
@@ -859,8 +874,10 @@ pub unsafe fn php_stream_bucket_append(
     }
     (*brigade).tail = bucket;
     (*bucket).brigade = brigade;
+    }
 }
-pub unsafe fn php_stream_bucket_unlink(mut bucket: *mut php_stream_bucket) {
+pub fn php_stream_bucket_unlink(mut bucket: *mut php_stream_bucket) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*bucket).prev.is_null()) {
         (*(*bucket).prev).next = (*bucket).next;
     } else if php_zend_type_core::ptr_is_present((*bucket).brigade.is_null()) {
@@ -874,6 +891,7 @@ pub unsafe fn php_stream_bucket_unlink(mut bucket: *mut php_stream_bucket) {
     (*bucket).brigade = ::core::ptr::null_mut::<php_stream_bucket_brigade>();
     (*bucket).prev = ::core::ptr::null_mut::<php_stream_bucket>();
     (*bucket).next = (*bucket).prev;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_stream_filter_create(
@@ -953,11 +971,12 @@ pub unsafe extern "C" fn php_stream_filter_create(
     }
     return filter;
 }
-pub unsafe fn _php_stream_filter_alloc(
+pub fn _php_stream_filter_alloc(
     mut fops: *const php_stream_filter_ops,
     mut abstract_0: *mut ::core::ffi::c_void,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     let mut filter: *mut php_stream_filter = ::core::ptr::null_mut::<php_stream_filter>();
     filter = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<php_stream_filter>() as size_t)
@@ -1039,8 +1058,10 @@ pub unsafe fn _php_stream_filter_alloc(
     (*filter).abstract_0.value.ptr = abstract_0;
     (*filter).is_persistent = persistent as ::core::ffi::c_int;
     return filter;
+    }
 }
-pub unsafe fn php_stream_filter_free(mut filter: *mut php_stream_filter) {
+pub fn php_stream_filter_free(mut filter: *mut php_stream_filter) {
+    unsafe {
     if (*(*filter).fops).dtor.is_some() {
         (*(*filter).fops).dtor.expect("non-null function pointer")(filter);
     }
@@ -1049,11 +1070,13 @@ pub unsafe fn php_stream_filter_free(mut filter: *mut php_stream_filter) {
     } else {
         _efree(filter as *mut ::core::ffi::c_void);
     };
+    }
 }
-pub unsafe fn php_stream_filter_prepend_ex(
+pub fn php_stream_filter_prepend_ex(
     mut chain: *mut php_stream_filter_chain,
     mut filter: *mut php_stream_filter,
 ) {
+    unsafe {
     (*filter).next = (*chain).head;
     (*filter).prev = ::core::ptr::null_mut::<php_stream_filter>();
     if php_zend_type_core::ptr_is_present((*chain).head.is_null()) {
@@ -1063,12 +1086,14 @@ pub unsafe fn php_stream_filter_prepend_ex(
     }
     (*chain).head = filter;
     (*filter).chain = chain;
+    }
 }
 
-pub unsafe fn php_stream_filter_append_ex(
+pub fn php_stream_filter_append_ex(
     mut chain: *mut php_stream_filter_chain,
     mut filter: *mut php_stream_filter,
 ) -> zend_result {
+    unsafe {
     let mut stream: *mut php_stream = (*chain).stream;
     (*filter).prev = (*chain).tail;
     (*filter).next = ::core::ptr::null_mut::<php_stream_filter>();
@@ -1191,6 +1216,7 @@ pub unsafe fn php_stream_filter_append_ex(
         }
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_stream_filter_append(
@@ -1209,10 +1235,11 @@ pub unsafe extern "C" fn _php_stream_filter_append(
         }
     }
 }
-pub unsafe fn _php_stream_filter_flush(
+pub fn _php_stream_filter_flush(
     mut filter: *mut php_stream_filter,
     mut finish: bool,
 ) -> zend_result {
+    unsafe {
     let mut brig_a: php_stream_bucket_brigade = _php_stream_bucket_brigade {
         head: ::core::ptr::null_mut::<php_stream_bucket>(),
         tail: ::core::ptr::null_mut::<php_stream_bucket>(),
@@ -1359,11 +1386,13 @@ pub unsafe fn _php_stream_filter_flush(
         }
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_stream_filter_remove(
+pub fn php_stream_filter_remove(
     mut filter: *mut php_stream_filter,
     mut call_dtor: bool,
 ) -> *mut php_stream_filter {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*filter).prev.is_null()) {
         (*(*filter).prev).next = (*filter).next;
     } else {
@@ -1382,6 +1411,7 @@ pub unsafe fn php_stream_filter_remove(
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
     return filter;
+    }
 }
 pub const PHP_STREAM_FLAG_NO_READ_FILTER_REMOVE: ::core::ffi::c_int = 0x800 as ::core::ffi::c_int;
 pub const PHP_STREAM_FLAG_NO_WRITE_FILTER_REMOVE: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;

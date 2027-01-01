@@ -704,7 +704,8 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
     );
     _efree(new as *mut ::core::ffi::c_void);
 }
-pub unsafe fn summary_print(cmd: *const phpdbg_command_t) {
+pub fn summary_print(cmd: *const phpdbg_command_t) {
+    unsafe {
     let mut summary: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -719,6 +720,7 @@ pub unsafe fn summary_print(cmd: *const phpdbg_command_t) {
     );
     pretty_print(summary);
     _efree(summary as *mut ::core::ffi::c_void);
+    }
 }
 unsafe fn get_help(
     key: *const ::core::ffi::c_char,
@@ -768,7 +770,8 @@ unsafe fn get_command(
     }
     return num_matches as ::core::ffi::c_int;
 }
-pub unsafe fn phpdbg_do_help_cmd(mut type_0: *const ::core::ffi::c_char) {
+pub fn phpdbg_do_help_cmd(mut type_0: *const ::core::ffi::c_char) {
+    unsafe {
     let mut help: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -797,10 +800,12 @@ pub unsafe fn phpdbg_do_help_cmd(mut type_0: *const ::core::ffi::c_char) {
         return;
     }
     pretty_print(help);
+    }
 }
-pub unsafe fn phpdbg_do_help(
+pub fn phpdbg_do_help(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut cmd: *const phpdbg_command_t = ::core::ptr::null::<phpdbg_command_t>();
     let mut n: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent(param.is_null())
@@ -876,10 +881,12 @@ pub unsafe fn phpdbg_do_help(
         }
     }
     return FAILURE as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_help_aliases(
+pub fn phpdbg_do_help_aliases(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c: *const phpdbg_command_t = ::core::ptr::null::<phpdbg_command_t>();
     let mut c_sub: *const phpdbg_command_t = ::core::ptr::null::<phpdbg_command_t>();
     let mut len: ::core::ffi::c_int = 0;
@@ -962,6 +969,7 @@ pub unsafe fn phpdbg_do_help_aliases(
     }
     pretty_print(get_help(b"aliases!\0" as *const u8 as *const ::core::ffi::c_char));
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub static phpdbg_help_text: php_zend_helpers::SyncStatic<[phpdbg_help_text_t; 32]> = php_zend_helpers::SyncStatic([
     _phpdbg_help_text_t {

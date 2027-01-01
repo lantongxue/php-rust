@@ -806,10 +806,11 @@ pub unsafe extern "C" fn phpdbg_stack_separate(mut param: *mut phpdbg_param_t) {
     (*param).next = stack;
     (*stack).top = (*param).top;
 }
-pub unsafe fn phpdbg_stack_verify(
+pub fn phpdbg_stack_verify(
     mut command: *const phpdbg_command_t,
     mut stack: *mut *mut phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present(command.is_null()) {
         let mut buffer: [::core::ffi::c_char; 128] = [
             0 as ::core::ffi::c_int as ::core::ffi::c_char,
@@ -1344,12 +1345,14 @@ pub unsafe fn phpdbg_stack_verify(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_stack_resolve(
+pub fn phpdbg_stack_resolve(
     mut commands: *const phpdbg_command_t,
     mut parent: *const phpdbg_command_t,
     mut top: *mut *mut phpdbg_param_t,
 ) -> *const phpdbg_command_t {
+    unsafe {
     let mut command: *const phpdbg_command_t = commands;
     let mut name: *mut phpdbg_param_t = *top;
     let mut matched: [*const phpdbg_command_t; 3] = [
@@ -2002,6 +2005,7 @@ pub unsafe fn phpdbg_stack_resolve(
     } else {
         return command
     };
+    }
 }
 unsafe fn phpdbg_internal_stack_execute(
     mut stack: *mut phpdbg_param_t,
@@ -2124,9 +2128,10 @@ pub unsafe extern "C" fn phpdbg_stack_execute(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn phpdbg_read_input(
+pub fn phpdbg_read_input(
     mut buffered: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2179,6 +2184,7 @@ pub unsafe fn phpdbg_read_input(
         buffer = _estrdup((*phpdbg_globals.as_ptr()).buffer);
     }
     return buffer;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_destroy_input(mut input: *mut *mut ::core::ffi::c_char) {

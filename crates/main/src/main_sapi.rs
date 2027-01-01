@@ -54,19 +54,24 @@ unsafe fn sapi_globals_dtor(globals: *mut sapi_globals_struct) {
 // main/SAPI.c:68-103 (sapi_startup / sapi_shutdown; NTS, so
 // reentrancy_startup/shutdown are the php_reentrancy.h no-op
 // macros and there is no TSRM/win32 part).
-pub unsafe fn sapi_startup(sf: *mut sapi_module_struct) {
+pub fn sapi_startup(sf: *mut sapi_module_struct) {
+    unsafe {
     (*sf).ini_entries = std::ptr::null_mut();
     sapi_module.set(*sf);
     sapi_globals_ctor(sapi_globals.as_ptr());
+    }
 }
 
-pub unsafe fn sapi_shutdown() {
+pub fn sapi_shutdown() {
+    unsafe {
     sapi_globals_dtor(sapi_globals.as_ptr());
+    }
 }
 
 // main/SAPI.c:502-572 (sapi_deactivate_module /
 // sapi_deactivate_destroy / sapi_deactivate).
-pub unsafe fn sapi_deactivate_module() {
+pub fn sapi_deactivate_module() {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     zend_llist_destroy(&raw mut (*sg).sapi_headers.headers as *mut php_zend_layout::ZendLlist);
     if php_zend_type_core::ptr_is_present((*sg).request_info.request_body.is_null()) {
@@ -104,9 +109,11 @@ pub unsafe fn sapi_deactivate_module() {
     if let Some(deactivate) = (*sapi_module.as_ptr()).deactivate {
         deactivate();
     }
+    }
 }
 
-pub unsafe fn sapi_deactivate_destroy() {
+pub fn sapi_deactivate_destroy() {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     if php_zend_type_core::ptr_is_present((*sg).rfc1867_uploaded_files.is_null()) {
         destroy_uploaded_files_hash();
@@ -124,15 +131,19 @@ pub unsafe fn sapi_deactivate_destroy() {
     (*sg).headers_sent = 0;
     (*sg).request_info.headers_read = false;
     (*sg).global_request_time = 0.0;
+    }
 }
 
-pub unsafe fn sapi_deactivate() {
+pub fn sapi_deactivate() {
+    unsafe {
     sapi_deactivate_module();
     sapi_deactivate_destroy();
+    }
 }
 
 // main/SAPI.c:565-572 (sapi_initialize_empty_request).
-pub unsafe fn sapi_initialize_empty_request() {
+pub fn sapi_initialize_empty_request() {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     (*sg).server_context = std::ptr::null_mut();
     (*sg).request_info.request_method = std::ptr::null_mut();
@@ -140,6 +151,7 @@ pub unsafe fn sapi_initialize_empty_request() {
     (*sg).request_info.auth_user = std::ptr::null_mut();
     (*sg).request_info.auth_password = std::ptr::null_mut();
     (*sg).request_info.content_type_dup = std::ptr::null_mut();
+    }
 }
 
 // main/php_ini_builder.c (82 lines) hand-translated whole:
@@ -189,13 +201,14 @@ pub unsafe extern "C" fn php_ini_builder_unquoted(
     (*b).length += 1;
 }
 
-pub unsafe fn php_ini_builder_quoted(
+pub fn php_ini_builder_quoted(
     b: *mut php_ini_builder,
     name: *const c_char,
     name_length: usize,
     value: *const c_char,
     value_length: usize,
 ) {
+    unsafe {
     php_ini_builder_realloc(b, name_length + 2 + value_length + 2);
     std::ptr::copy_nonoverlapping(name, (*b).value.add((*b).length), name_length);
     (*b).length += name_length;
@@ -209,6 +222,7 @@ pub unsafe fn php_ini_builder_quoted(
     (*b).length += 1;
     *(*b).value.add((*b).length) = b'\n' as c_char;
     (*b).length += 1;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const c_char) {
@@ -259,13 +273,14 @@ pub static PHP_C2RUST_REAL_STARTUP: php_zend_helpers::SyncCell<bool> = php_zend_
 // called it). Hand-translated faithfully: HTTP_* vars become
 // Title-Case-Dashed header names, CONTENT_TYPE/LENGTH map to
 // Content-Type/Content-Length, everything else is dropped.
-pub unsafe fn sapi_add_request_header(
+pub fn sapi_add_request_header(
     var: *const c_char,
     var_len: u32,
     val: *mut c_char,
     val_len: u32,
     arg: *mut c_void,
 ) {
+    unsafe {
     let return_value = arg as *mut zval;
     let mut buf: *mut c_char = std::ptr::null_mut();
     let mut var = var;
@@ -334,5 +349,6 @@ pub unsafe fn sapi_add_request_header(
     );
     if php_zend_type_core::ptr_is_present(buf.is_null()) {
         libc::free(buf as *mut c_void);
+    }
     }
 }

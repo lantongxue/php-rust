@@ -505,10 +505,11 @@ pub const PHP_STREAM_META_OWNER: ::core::ffi::c_int = 3;
 pub const PHP_STREAM_META_GROUP_NAME: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const PHP_STREAM_META_GROUP: ::core::ffi::c_int = 5;
 pub const PHP_STREAM_META_ACCESS: ::core::ffi::c_int = 6;
-pub unsafe fn php_stream_parse_fopen_modes(
+pub fn php_stream_parse_fopen_modes(
     mut mode: *const ::core::ffi::c_char,
     mut open_flags: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut flags: ::core::ffi::c_int = 0;
     match *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int {
         114 => {
@@ -543,6 +544,7 @@ pub unsafe fn php_stream_parse_fopen_modes(
     }
     *open_flags = flags;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 unsafe fn do_fstat(
     mut d: *mut php_stdio_stream_data,
@@ -756,11 +758,12 @@ unsafe fn _php_stream_fopen_from_file_int(
         mode,
     );
 }
-pub unsafe fn _php_stream_fopen_temporary_file(
+pub fn _php_stream_fopen_temporary_file(
     mut dir: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_ptr: *mut *mut zend_string,
 ) -> *mut php_stream {
+    unsafe {
     let mut opened_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut fd: ::core::ffi::c_int = 0;
     fd = php_open_temporary_fd(dir, pfx, &raw mut opened_path);
@@ -795,15 +798,18 @@ pub unsafe fn _php_stream_fopen_temporary_file(
         return ::core::ptr::null_mut::<php_stream>();
     }
     return ::core::ptr::null_mut::<php_stream>();
+    }
 }
-pub unsafe fn _php_stream_fopen_tmpfile(
+pub fn _php_stream_fopen_tmpfile(
     mut dummy: ::core::ffi::c_int,
 ) -> *mut php_stream {
+    unsafe {
     return _php_stream_fopen_temporary_file(
         ::core::ptr::null::<::core::ffi::c_char>(),
         b"php\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null_mut::<*mut zend_string>(),
     );
+    }
 }
 unsafe fn detect_is_seekable(mut self_0: *mut php_stdio_stream_data) {
     if (*self_0).fd >= 0 as ::core::ffi::c_int
@@ -1684,12 +1690,13 @@ unsafe fn php_plain_files_dir_opener(
     }
     return stream;
 }
-pub unsafe fn _php_stream_fopen(
+pub fn _php_stream_fopen(
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut opened_path: *mut *mut zend_string,
     mut options: ::core::ffi::c_int,
 ) -> *mut php_stream {
+    unsafe {
     let mut realpath: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut open_flags: ::core::ffi::c_int = 0;
     let mut fd: ::core::ffi::c_int = 0;
@@ -1807,6 +1814,7 @@ pub unsafe fn _php_stream_fopen(
         _efree(persistent_id as *mut ::core::ffi::c_void);
     }
     return ::core::ptr::null_mut::<php_stream>();
+    }
 }
 unsafe fn php_plain_files_stream_opener(
     mut wrapper: *mut php_stream_wrapper,

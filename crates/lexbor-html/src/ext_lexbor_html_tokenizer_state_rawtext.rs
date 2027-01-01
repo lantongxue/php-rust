@@ -408,11 +408,12 @@ pub(crate) unsafe fn lxb_html_tokenizer_temp_append(
         .offset(size as isize);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_html_tokenizer_state_rawtext_before(
+pub fn lxb_html_tokenizer_state_rawtext_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if (*tkz).is_eof as ::core::ffi::c_int == false_0 {
         (*tkz).pos = (*tkz).start;
         (*(*tkz).token).begin = data;
@@ -424,6 +425,7 @@ pub unsafe fn lxb_html_tokenizer_state_rawtext_before(
            ,
     );
     return data;
+    }
 }
 unsafe extern "C" fn lxb_html_tokenizer_state_rawtext(
     mut tkz: *mut lxb_html_tokenizer_t,

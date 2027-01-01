@@ -790,10 +790,11 @@ static lxb_html_tree_insertion_mode_initial_doctype_lim_pub_start: php_zend_help
         len: 36 as size_t,
     },
 ]);
-pub unsafe fn lxb_html_tree_insertion_mode_initial(
+pub fn lxb_html_tree_insertion_mode_initial(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     's_85: {
         match (*token).tag_id {
             4 => {
@@ -842,6 +843,7 @@ pub unsafe fn lxb_html_tree_insertion_mode_initial(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 unsafe fn lxb_html_tree_insertion_mode_initial_doctype(
     mut tree: *mut lxb_html_tree_t,

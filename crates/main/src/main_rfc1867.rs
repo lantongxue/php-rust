@@ -729,7 +729,8 @@ unsafe fn free_filename(mut el: *mut zval) {
     let mut filename: *mut zend_string = (*el).value.str_0 as *mut zend_string;
     zend_string_release_ex(filename as *mut zend_string, false);
 }
-pub unsafe fn destroy_uploaded_files_hash() {
+pub fn destroy_uploaded_files_hash() {
+    unsafe {
     let mut el: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = (*sapi_globals.as_ptr()).rfc1867_uploaded_files;
     let mut _p: *mut Bucket = (*__ht)
@@ -830,6 +831,7 @@ pub unsafe fn destroy_uploaded_files_hash() {
         _efree((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
     }
     (*sapi_globals.as_ptr()).rfc1867_uploaded_files = ::core::ptr::null_mut::<HashTable>();
+    }
 }
 pub const FILLUNIT: ::core::ffi::c_int = 1024 as ::core::ffi::c_int * 5 as ::core::ffi::c_int;
 unsafe fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
@@ -1477,10 +1479,11 @@ unsafe fn multipart_buffer_read_body(
     *len = total_bytes;
     return out;
 }
-pub unsafe fn rfc1867_post_handler(
+pub fn rfc1867_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut boundary: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -3153,8 +3156,9 @@ pub unsafe fn rfc1867_post_handler(
     if php_zend_type_core::ptr_is_present(mbuff.is_null()) {
         _efree(mbuff as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn php_rfc1867_set_multibyte_callbacks(
+pub fn php_rfc1867_set_multibyte_callbacks(
     mut encoding_translation: php_rfc1867_encoding_translation_t,
     mut get_detect_order: php_rfc1867_get_detect_order_t,
     mut set_input_encoding: php_rfc1867_set_input_encoding_t,
@@ -3162,12 +3166,14 @@ pub unsafe fn php_rfc1867_set_multibyte_callbacks(
     mut getword_conf: php_rfc1867_getword_conf_t,
     mut basename: php_rfc1867_basename_t,
 ) {
+    unsafe {
     php_rfc1867_encoding_translation.set(encoding_translation);
     php_rfc1867_get_detect_order.set(get_detect_order);
     php_rfc1867_set_input_encoding.set(set_input_encoding);
     php_rfc1867_getword.set(getword);
     php_rfc1867_getword_conf.set(getword_conf);
     php_rfc1867_basename.set(basename);
+    }
 }
 use php_zend_helpers::smart_string_alloc;
 

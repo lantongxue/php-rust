@@ -172,10 +172,12 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 use php_lexbor_helpers::lxb_html_token_clean;
 
 
-pub unsafe fn lxb_html_token_create(
+pub fn lxb_html_token_create(
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_t {
+    unsafe {
     return lexbor_dobject_calloc(dobj) as *mut lxb_html_token_t;
+    }
 }
 
 #[no_mangle]
@@ -197,10 +199,11 @@ pub unsafe extern "C" fn lxb_html_token_attr_append(
     (*token).attr_last = attr;
     return attr;
 }
-pub unsafe fn lxb_html_token_attr_remove(
+pub fn lxb_html_token_attr_remove(
     mut token: *mut lxb_html_token_t,
     mut attr: *mut lxb_html_token_attr_t,
 ) {
+    unsafe {
     if (*token).attr_first == attr {
         (*token).attr_first = (*attr).next;
     }
@@ -215,14 +218,17 @@ pub unsafe fn lxb_html_token_attr_remove(
     }
     (*attr).next = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     (*attr).prev = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
+    }
 }
-pub unsafe fn lxb_html_token_attr_delete(
+pub fn lxb_html_token_attr_delete(
     mut token: *mut lxb_html_token_t,
     mut attr: *mut lxb_html_token_attr_t,
     mut dobj: *mut lexbor_dobject_t,
 ) {
+    unsafe {
     lxb_html_token_attr_remove(token, attr);
     lxb_html_token_attr_destroy(attr, dobj);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_token_make_text(

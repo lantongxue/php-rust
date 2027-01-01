@@ -358,13 +358,14 @@ pub const S_NULL: [::core::ffi::c_char; 7] =
 pub const S_NULL_LEN: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const FLOAT_DIGITS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const EXPONENT_LENGTH: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-pub unsafe fn ap_php_conv_10(
+pub fn ap_php_conv_10(
     mut num: int64_t,
     mut is_unsigned: bool,
     mut is_negative: *mut bool,
     mut buf_end: *mut ::core::ffi::c_char,
     mut len: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut p: *mut ::core::ffi::c_char = buf_end;
     let mut magnitude: uint64_t = 0;
     if is_unsigned {
@@ -392,9 +393,10 @@ pub unsafe fn ap_php_conv_10(
     }
     *len = buf_end.offset_from(p) as ::core::ffi::c_long as size_t;
     return p;
+    }
 }
 pub const NDIG: ::core::ffi::c_int = 320 as ::core::ffi::c_int;
-pub unsafe fn php_conv_fp(
+pub fn php_conv_fp(
     mut format: ::core::ffi::c_char,
     mut num: ::core::ffi::c_double,
     mut add_dp: bool,
@@ -404,6 +406,7 @@ pub unsafe fn php_conv_fp(
     mut buf: *mut ::core::ffi::c_char,
     mut len: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut s: *mut ::core::ffi::c_char = buf;
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p_orig: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -568,14 +571,16 @@ pub unsafe fn php_conv_fp(
     *len = s.offset_from(buf) as ::core::ffi::c_long as size_t;
     free(p_orig as *mut ::core::ffi::c_void);
     return buf;
+    }
 }
-pub unsafe fn ap_php_conv_p2(
+pub fn ap_php_conv_p2(
     mut num: uint64_t,
     mut nbits: ::core::ffi::c_int,
     mut format: ::core::ffi::c_char,
     mut buf_end: *mut ::core::ffi::c_char,
     mut len: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut mask: ::core::ffi::c_int =
         ((1 as ::core::ffi::c_int) << nbits) - 1 as ::core::ffi::c_int;
     let mut p: *mut ::core::ffi::c_char = buf_end;
@@ -596,6 +601,7 @@ pub unsafe fn ap_php_conv_p2(
     }
     *len = buf_end.offset_from(p) as ::core::ffi::c_long as size_t;
     return p;
+    }
 }
 pub const NUM_BUF_SIZE: ::core::ffi::c_int = 2048 as ::core::ffi::c_int;
 unsafe fn format_converter(
@@ -2287,16 +2293,18 @@ pub unsafe extern "C" fn ap_php_snprintf(
     cc = strx_printv(buf, len, format, ap.as_va_list());
     return cc as ::core::ffi::c_int;
 }
-pub unsafe fn ap_php_vsnprintf(
+pub fn ap_php_vsnprintf(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut format: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ap = VaListImpl::from_va_list(ap);
 
     let mut cc: size_t = strx_printv(buf, len, format, ap.as_va_list());
     return cc as ::core::ffi::c_int;
+    }
 }
 
 

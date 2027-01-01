@@ -785,7 +785,8 @@ unsafe fn phpdbg_opline_breaks_dtor(mut data: *mut zval) {
     }
     _efree(bp as *mut ::core::ffi::c_void);
 }
-pub unsafe fn phpdbg_reset_breakpoints() {
+pub fn phpdbg_reset_breakpoints() {
+    unsafe {
     let mut table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut __ht: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
         .offset(10 as ::core::ffi::c_int as isize) as *mut HashTable;
@@ -835,17 +836,21 @@ pub unsafe fn phpdbg_reset_breakpoints() {
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
+    }
 }
-pub unsafe fn phpdbg_export_breakpoints(mut handle: *mut FILE) {
+pub fn phpdbg_export_breakpoints(mut handle: *mut FILE) {
+    unsafe {
     let mut string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
     phpdbg_export_breakpoints_to_string(&raw mut string);
     fputs(string, handle);
+    }
 }
-pub unsafe fn phpdbg_export_breakpoints_to_string(
+pub fn phpdbg_export_breakpoints_to_string(
     mut str: *mut *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut id: zend_ulong = 0 as zend_ulong;
     *str = b"\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -2389,12 +2394,14 @@ pub unsafe fn phpdbg_export_breakpoints_to_string(
     if php_zend_type_core::ptr_is_present((*str).is_null()) && *(*str).offset(0 as ::core::ffi::c_int as isize) == 0 {
         *str = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn phpdbg_set_breakpoint_file(
+pub fn phpdbg_set_breakpoint_file(
     mut path: *const ::core::ffi::c_char,
     mut path_len: size_t,
     mut line_num: zend_ulong,
 ) {
+    unsafe {
     let mut ssb: php_stream_statbuf = _php_stream_statbuf {
         sb: stat {
             st_dev: 0,
@@ -2610,13 +2617,15 @@ pub unsafe fn phpdbg_set_breakpoint_file(
         );
     }
     zend_string_release(path_str as *mut zend_string);
+    }
 }
-pub unsafe fn phpdbg_resolve_pending_file_break_ex(
+pub fn phpdbg_resolve_pending_file_break_ex(
     mut file: *const ::core::ffi::c_char,
     mut filelen: uint32_t,
     mut cur: *mut zend_string,
     mut fileht: *mut HashTable,
 ) -> *mut HashTable {
+    unsafe {
     if ((*cur).len < filelen as size_t
         && (*file
             .offset(
@@ -2743,11 +2752,13 @@ pub unsafe fn phpdbg_resolve_pending_file_break_ex(
         return master;
     }
     return ::core::ptr::null_mut::<HashTable>();
+    }
 }
 pub const WIN32_PATH_CHECK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe fn phpdbg_resolve_pending_file_break(
+pub fn phpdbg_resolve_pending_file_break(
     mut file: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut fileht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut filelen: uint32_t = strlen(file) as uint32_t;
     let mut cur: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2775,6 +2786,7 @@ pub unsafe fn phpdbg_resolve_pending_file_break(
             phpdbg_resolve_pending_file_break_ex(file, filelen, cur, fileht);
         }
         _p = _p.offset(1);
+    }
     }
 }
 #[no_mangle]
@@ -2847,10 +2859,11 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_symbol(
     }
     _efree(lcname as *mut ::core::ffi::c_void);
 }
-pub unsafe fn phpdbg_set_breakpoint_method(
+pub fn phpdbg_set_breakpoint_method(
     mut class_name: *const ::core::ffi::c_char,
     mut func_name: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut class_breaks: HashTable = _zend_array {
         gc: _zend_refcounted_h {
             refcount: 0,
@@ -2968,8 +2981,10 @@ pub unsafe fn phpdbg_set_breakpoint_method(
     }
     _efree(func_lcname as *mut ::core::ffi::c_void);
     _efree(class_lcname as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn phpdbg_set_breakpoint_opline(mut opline: zend_ulong) {
+pub fn phpdbg_set_breakpoint_opline(mut opline: zend_ulong) {
+    unsafe {
     if !zend_hash_index_exists(
         (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
@@ -3027,11 +3042,13 @@ pub unsafe fn phpdbg_set_breakpoint_opline(mut opline: zend_ulong) {
             opline,
         );
     };
+    }
 }
-pub unsafe fn phpdbg_resolve_op_array_break(
+pub fn phpdbg_resolve_op_array_break(
     mut brake: *mut phpdbg_breakopline_t,
     mut op_array: *mut zend_op_array,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut opline_break: phpdbg_breakline_t = _phpdbg_breakline_t {
         id: 0,
         type_0: 0,
@@ -3101,10 +3118,12 @@ pub unsafe fn phpdbg_resolve_op_array_break(
         ::core::mem::size_of::<phpdbg_breakline_t>() as size_t,
     );
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_resolve_op_array_breaks(
+pub fn phpdbg_resolve_op_array_breaks(
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     let mut func_table: *mut HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
         .offset(PHPDBG_BREAK_FUNCTION_OPLINE as isize) as *mut HashTable;
     let mut oplines_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -3207,10 +3226,12 @@ pub unsafe fn phpdbg_resolve_op_array_breaks(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn phpdbg_resolve_opline_break(
+pub fn phpdbg_resolve_opline_break(
     mut new_break: *mut phpdbg_breakopline_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut func_table: *mut HashTable = (*executor_globals.as_ptr()).function_table;
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if php_zend_type_core::ptr_is_absent((*new_break).func_name.is_null()) {
@@ -3325,12 +3346,14 @@ pub unsafe fn phpdbg_resolve_opline_break(
         return 2 as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_set_breakpoint_method_opline(
+pub fn phpdbg_set_breakpoint_method_opline(
     mut class: *const ::core::ffi::c_char,
     mut method: *const ::core::ffi::c_char,
     mut opline: zend_ulong,
 ) {
+    unsafe {
     let mut new_break: phpdbg_breakopline_t = _phpdbg_breakopline_t {
         id: 0,
         type_0: 0,
@@ -3510,11 +3533,13 @@ pub unsafe fn phpdbg_set_breakpoint_method_opline(
         &raw mut new_break as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<phpdbg_breakopline_t>() as size_t,
     );
+    }
 }
-pub unsafe fn phpdbg_set_breakpoint_function_opline(
+pub fn phpdbg_set_breakpoint_function_opline(
     mut function: *const ::core::ffi::c_char,
     mut opline: zend_ulong,
 ) {
+    unsafe {
     let mut new_break: phpdbg_breakopline_t = _phpdbg_breakopline_t {
         id: 0,
         type_0: 0,
@@ -3641,11 +3666,13 @@ pub unsafe fn phpdbg_set_breakpoint_function_opline(
         &raw mut new_break as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<phpdbg_breakopline_t>() as size_t,
     );
+    }
 }
-pub unsafe fn phpdbg_set_breakpoint_file_opline(
+pub fn phpdbg_set_breakpoint_file_opline(
     mut file: *const ::core::ffi::c_char,
     mut opline: zend_ulong,
 ) {
+    unsafe {
     let mut new_break: phpdbg_breakopline_t = _phpdbg_breakopline_t {
         id: 0,
         type_0: 0,
@@ -3772,6 +3799,7 @@ pub unsafe fn phpdbg_set_breakpoint_file_opline(
         &raw mut new_break as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<phpdbg_breakopline_t>() as size_t,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_set_breakpoint_opcode(
@@ -3835,9 +3863,10 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_opcode(
             .offset(6 as ::core::ffi::c_int as isize) as *mut HashTable,
     );
 }
-pub unsafe fn phpdbg_set_breakpoint_opline_ex(
+pub fn phpdbg_set_breakpoint_opline_ex(
     mut opline: phpdbg_opline_ptr_t,
 ) {
+    unsafe {
     if !zend_hash_index_exists(
         (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
@@ -3895,6 +3924,7 @@ pub unsafe fn phpdbg_set_breakpoint_opline_ex(
             opline as zend_ulong,
         );
     };
+    }
 }
 #[inline]
 unsafe fn phpdbg_create_conditional_break(
@@ -4054,10 +4084,11 @@ unsafe fn phpdbg_create_conditional_break(
     }
     (*compiler_globals.as_ptr()).compiler_options = cops;
 }
-pub unsafe fn phpdbg_set_breakpoint_expression(
+pub fn phpdbg_set_breakpoint_expression(
     mut expr: *const ::core::ffi::c_char,
     mut expr_len: size_t,
 ) {
+    unsafe {
     let mut expr_hash: zend_ulong = zend_hash_func(expr, expr_len);
     let mut new_break: phpdbg_breakcond_t = _phpdbg_breakcond_t {
         id: 0,
@@ -4107,6 +4138,7 @@ pub unsafe fn phpdbg_set_breakpoint_expression(
             expr,
         );
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_set_breakpoint_at(mut param: *const phpdbg_param_t) {
@@ -4492,9 +4524,10 @@ unsafe fn phpdbg_find_conditional_breakpoint(
         ::core::ptr::null_mut::<phpdbg_breakbase_t>()
     };
 }
-pub unsafe fn phpdbg_find_breakpoint(
+pub fn phpdbg_find_breakpoint(
     mut execute_data: *mut zend_execute_data,
 ) -> *mut phpdbg_breakbase_t {
+    unsafe {
     let mut current_block: u64;
     let mut base: *mut phpdbg_breakbase_t = ::core::ptr::null_mut::<
         phpdbg_breakbase_t,
@@ -4573,8 +4606,10 @@ pub unsafe fn phpdbg_find_breakpoint(
         return ::core::ptr::null_mut::<phpdbg_breakbase_t>();
     }
     return base;
+    }
 }
-pub unsafe fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
+pub fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
+    unsafe {
     let mut table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut brake: *mut phpdbg_breakbase_t = ::core::ptr::null_mut::<
         phpdbg_breakbase_t,
@@ -4676,6 +4711,7 @@ pub unsafe fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
             num,
         );
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_clear_breakpoints() {
@@ -4727,16 +4763,19 @@ pub unsafe extern "C" fn phpdbg_clear_breakpoints() {
         & !PHPDBG_BP_MASK) as uint64_t;
     (*phpdbg_globals.as_ptr()).bp_count = 0 as ::core::ffi::c_int;
 }
-pub unsafe fn phpdbg_hit_breakpoint(
+pub fn phpdbg_hit_breakpoint(
     mut brake: *mut phpdbg_breakbase_t,
     mut output: bool,
 ) {
+    unsafe {
     (*brake).hits = (*brake).hits.wrapping_add(1);
     if output {
         phpdbg_print_breakpoint(brake);
     }
+    }
 }
-pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
+pub fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
+    unsafe {
     let mut current_block: u64;
     if php_zend_type_core::ptr_is_absent(brake.is_null()) {
         current_block = 10754443327276485677;
@@ -6110,30 +6149,40 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
         }
         _ => {}
     };
+    }
 }
-pub unsafe fn phpdbg_enable_breakpoint(mut id: zend_ulong) {
+pub fn phpdbg_enable_breakpoint(mut id: zend_ulong) {
+    unsafe {
     let mut brake: *mut phpdbg_breakbase_t = phpdbg_find_breakbase(id);
     if php_zend_type_core::ptr_is_present(brake.is_null()) {
         (*brake).disabled = false;
     }
+    }
 }
-pub unsafe fn phpdbg_disable_breakpoint(mut id: zend_ulong) {
+pub fn phpdbg_disable_breakpoint(mut id: zend_ulong) {
+    unsafe {
     let mut brake: *mut phpdbg_breakbase_t = phpdbg_find_breakbase(id);
     if php_zend_type_core::ptr_is_present(brake.is_null()) {
         (*brake).disabled = true;
     }
+    }
 }
-pub unsafe fn phpdbg_enable_breakpoints() {
+pub fn phpdbg_enable_breakpoints() {
+    unsafe {
     (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         | PHPDBG_IS_BP_ENABLED) as uint64_t;
+    }
 }
-pub unsafe fn phpdbg_disable_breakpoints() {
+pub fn phpdbg_disable_breakpoints() {
+    unsafe {
     (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         & !PHPDBG_IS_BP_ENABLED) as uint64_t;
+    }
 }
-pub unsafe fn phpdbg_find_breakbase(
+pub fn phpdbg_find_breakbase(
     mut id: zend_ulong,
 ) -> *mut phpdbg_breakbase_t {
+    unsafe {
     let mut table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut strkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut numkey: zend_ulong = 0;
@@ -6143,13 +6192,15 @@ pub unsafe fn phpdbg_find_breakbase(
         &raw mut numkey,
         &raw mut strkey,
     );
+    }
 }
-pub unsafe fn phpdbg_find_breakbase_ex(
+pub fn phpdbg_find_breakbase_ex(
     mut id: zend_ulong,
     mut table: *mut *mut HashTable,
     mut numkey: *mut zend_ulong,
     mut strkey: *mut *mut zend_string,
 ) -> *mut phpdbg_breakbase_t {
+    unsafe {
     *table = zend_hash_index_find_ptr(
         (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
             as *mut HashTable,
@@ -6207,8 +6258,10 @@ pub unsafe fn phpdbg_find_breakbase_ex(
         }
     }
     return ::core::ptr::null_mut::<phpdbg_breakbase_t>();
+    }
 }
-pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
+pub fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
+    unsafe {
     let mut current_block: u64;
     match type_0 {
         2 => {
@@ -7174,6 +7227,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
         }
         _ => {}
     };
+    }
 }
 pub const PHPDBG_HAS_FILE_BP: ::core::ffi::c_ulonglong = (1 as ::core::ffi::c_ulonglong)
     << 1 as ::core::ffi::c_int;

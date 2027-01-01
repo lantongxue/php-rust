@@ -283,10 +283,11 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 pub const STREAM_DISABLE_OPEN_BASEDIR: ::core::ffi::c_int = 0x400 as ::core::ffi::c_int;
-pub unsafe fn _php_glob_stream_get_path(
+pub fn _php_glob_stream_get_path(
     mut stream: *mut php_stream,
     mut plen: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
     if php_zend_type_core::ptr_is_present(pglob.is_null()) && php_zend_type_core::ptr_is_present((*pglob).path.is_null()) {
         if php_zend_type_core::ptr_is_present(plen.is_null()) {
@@ -299,6 +300,7 @@ pub unsafe fn _php_glob_stream_get_path(
         }
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     };
+    }
 }
 
 #[inline]
@@ -311,10 +313,11 @@ fn php_glob_stream_get_result_count(
         (*pglob).glob.gl_pathc
     }) as ::core::ffi::c_int;
 }
-pub unsafe fn _php_glob_stream_get_count(
+pub fn _php_glob_stream_get_count(
     mut stream: *mut php_stream,
     mut pflags: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
     if php_zend_type_core::ptr_is_present(pglob.is_null()) {
         if php_zend_type_core::ptr_is_present(pflags.is_null()) {
@@ -327,6 +330,7 @@ pub unsafe fn _php_glob_stream_get_count(
         }
         return 0 as ::core::ffi::c_int;
     };
+    }
 }
 unsafe fn php_glob_stream_path_split(
     mut pglob: *mut glob_s_t,

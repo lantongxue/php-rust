@@ -569,10 +569,11 @@ unsafe fn lxb_html_tree_insertion_mode_in_cell_anything_else_closed(
 ) -> bool {
     return lxb_html_tree_insertion_mode_in_cell_anything_else(tree, token);
 }
-pub unsafe fn lxb_html_tree_insertion_mode_in_cell(
+pub fn lxb_html_tree_insertion_mode_in_cell(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
         match (*token).tag_id {
@@ -599,4 +600,5 @@ pub unsafe fn lxb_html_tree_insertion_mode_in_cell(
         }
         _ => return lxb_html_tree_insertion_mode_in_cell_anything_else(tree, token),
     };
+    }
 }

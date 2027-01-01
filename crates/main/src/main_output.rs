@@ -669,7 +669,8 @@ unsafe fn reverse_conflict_dtor(mut zv: *mut zval) {
     let mut ht: *mut HashTable = (*zv).value.ptr as *mut HashTable;
     zend_hash_destroy(ht);
 }
-pub unsafe fn php_output_startup() {
+pub fn php_output_startup() {
+    unsafe {
     php_output_init_globals(output_globals.as_ptr());
     _zend_hash_init(
         php_output_handler_aliases.as_ptr(),
@@ -693,8 +694,10 @@ pub unsafe fn php_output_startup() {
         php_output_stdout,
     )
        );
+    }
 }
-pub unsafe fn php_output_shutdown() {
+pub fn php_output_shutdown() {
+    unsafe {
     php_output_direct.set(Some(
         php_output_stderr,
     )
@@ -702,8 +705,10 @@ pub unsafe fn php_output_shutdown() {
     zend_hash_destroy(php_output_handler_aliases.as_ptr());
     zend_hash_destroy(php_output_handler_conflicts.as_ptr());
     zend_hash_destroy(php_output_handler_reverse_conflicts.as_ptr());
+    }
 }
-pub unsafe fn php_output_activate() -> ::core::ffi::c_int {
+pub fn php_output_activate() -> ::core::ffi::c_int {
+    unsafe {
     memset(
         output_globals.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -715,8 +720,10 @@ pub unsafe fn php_output_activate() -> ::core::ffi::c_int {
     );
     (*output_globals.as_ptr()).flags |= PHP_OUTPUT_ACTIVATED;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_output_deactivate() {
+pub fn php_output_deactivate() {
+    unsafe {
     let mut handler: *mut *mut php_output_handler =
         ::core::ptr::null_mut::<*mut php_output_handler>();
     if php_zend_type_core::flags_any_set((*output_globals.as_ptr()).flags, PHP_OUTPUT_ACTIVATED) {
@@ -742,6 +749,7 @@ pub unsafe fn php_output_deactivate() {
         zend_string_release((*output_globals.as_ptr()).output_start_filename as *mut zend_string);
         (*output_globals.as_ptr()).output_start_filename = ::core::ptr::null_mut::<zend_string>();
     }
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_output_set_status(mut status: ::core::ffi::c_int) {
@@ -762,14 +770,16 @@ pub unsafe fn php_output_get_status() -> ::core::ffi::c_int {
         }))
         & 0xff as ::core::ffi::c_int;
 }
-pub unsafe fn php_output_write_unbuffered(
+pub fn php_output_write_unbuffered(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     if php_zend_type_core::flags_any_set((*output_globals.as_ptr()).flags, PHP_OUTPUT_ACTIVATED) {
         return (*sapi_module.as_ptr()).ub_write.expect("non-null function pointer")(str, len);
     }
     return (*php_output_direct.as_ptr()).expect("non-null function pointer")(str, len);
+    }
 }
 #[no_mangle]
 pub unsafe fn php_output_write(
@@ -785,7 +795,8 @@ pub unsafe fn php_output_write(
     }
     return (*php_output_direct.as_ptr()).expect("non-null function pointer")(str, len);
 }
-pub unsafe fn php_output_flush() -> zend_result {
+pub fn php_output_flush() -> zend_result {
+    unsafe {
     let mut context: php_output_context = _php_output_context {
         op: 0,
         in_0: _php_output_buffer {
@@ -820,9 +831,11 @@ pub unsafe fn php_output_flush() -> zend_result {
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 
-pub unsafe fn php_output_clean() -> zend_result {
+pub fn php_output_clean() -> zend_result {
+    unsafe {
     let mut context: php_output_context = _php_output_context {
         op: 0,
         in_0: _php_output_buffer {
@@ -849,13 +862,16 @@ pub unsafe fn php_output_clean() -> zend_result {
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 
-pub unsafe fn php_output_end() -> zend_result {
+pub fn php_output_end() -> zend_result {
+    unsafe {
     if php_output_stack_pop(PHP_OUTPUT_POP_TRY) != 0 {
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_output_end_all() {
@@ -867,19 +883,24 @@ pub unsafe fn php_output_discard() -> zend_result {
     }
     return FAILURE;
 }
-pub unsafe fn php_output_discard_all() {
+pub fn php_output_discard_all() {
+    unsafe {
     while php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {
         php_output_stack_pop(PHP_OUTPUT_POP_DISCARD | PHP_OUTPUT_POP_FORCE);
     }
+    }
 }
-pub unsafe fn php_output_get_level() -> ::core::ffi::c_int {
+pub fn php_output_get_level() -> ::core::ffi::c_int {
+    unsafe {
     return if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {
         zend_stack_count(&raw mut (*output_globals.as_ptr()).handlers)
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-pub unsafe fn php_output_get_contents(mut p: *mut zval) -> zend_result {
+pub fn php_output_get_contents(mut p: *mut zval) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {
         if php_zend_type_core::value_is_nonzero((*(*output_globals.as_ptr()).active).buffer.used) {
             let mut __z: *mut zval = p;
@@ -901,8 +922,10 @@ pub unsafe fn php_output_get_contents(mut p: *mut zval) -> zend_result {
         (*p).u1.type_info = IS_NULL as uint32_t;
         return FAILURE;
     };
+    }
 }
-pub unsafe fn php_output_get_length(mut p: *mut zval) -> zend_result {
+pub fn php_output_get_length(mut p: *mut zval) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {
         let mut __z: *mut zval = p;
         (*__z).value.lval = (*(*output_globals.as_ptr()).active).buffer.used as zend_long;
@@ -912,9 +935,11 @@ pub unsafe fn php_output_get_length(mut p: *mut zval) -> zend_result {
         (*p).u1.type_info = IS_NULL as uint32_t;
         return FAILURE;
     };
+    }
 }
 
-pub unsafe fn php_output_start_default() -> zend_result {
+pub fn php_output_start_default() -> zend_result {
+    unsafe {
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     handler = php_output_handler_create_internal(
         &raw const php_output_default_handler_name as *const ::core::ffi::c_char,
@@ -931,13 +956,15 @@ pub unsafe fn php_output_start_default() -> zend_result {
     }
     php_output_handler_free(&raw mut handler);
     return FAILURE;
+    }
 }
 
-pub unsafe fn php_output_start_user(
+pub fn php_output_start_user(
     mut output_handler: *mut zval,
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     if php_zend_type_core::ptr_is_present(output_handler.is_null()) {
         handler = php_output_handler_create_user(output_handler, chunk_size, flags);
@@ -959,14 +986,16 @@ pub unsafe fn php_output_start_user(
     }
     php_output_handler_free(&raw mut handler);
     return FAILURE;
+    }
 }
-pub unsafe fn php_output_start_internal(
+pub fn php_output_start_internal(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut output_handler: php_output_handler_func_t,
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     handler = php_output_handler_create_internal(
         name,
@@ -990,12 +1019,14 @@ pub unsafe fn php_output_start_internal(
     }
     php_output_handler_free(&raw mut handler);
     return FAILURE;
+    }
 }
-pub unsafe fn php_output_handler_create_user(
+pub fn php_output_handler_create_user(
     mut output_handler: *mut zval,
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> *mut php_output_handler {
+    unsafe {
     let mut handler_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
@@ -1094,14 +1125,16 @@ pub unsafe fn php_output_handler_create_user(
         _ => {}
     }
     return handler;
+    }
 }
-pub unsafe fn php_output_handler_create_internal(
+pub fn php_output_handler_create_internal(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut output_handler: php_output_handler_context_func_t,
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> *mut php_output_handler {
+    unsafe {
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     let mut str: *mut zend_string =
         zend_string_init(name, name_len, false) as *mut zend_string;
@@ -1113,21 +1146,25 @@ pub unsafe fn php_output_handler_create_internal(
     (*handler).func.internal = output_handler;
     zend_string_release_ex(str as *mut zend_string, false);
     return handler;
+    }
 }
-pub unsafe fn php_output_handler_set_context(
+pub fn php_output_handler_set_context(
     mut handler: *mut php_output_handler,
     mut opaq: *mut ::core::ffi::c_void,
     mut dtor: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
 ) {
+    unsafe {
     if (*handler).dtor.is_some() && php_zend_type_core::ptr_is_present((*handler).opaq.is_null()) {
         (*handler).dtor.expect("non-null function pointer")((*handler).opaq);
     }
     (*handler).dtor = dtor;
     (*handler).opaq = opaq;
+    }
 }
-pub unsafe fn php_output_handler_start(
+pub fn php_output_handler_start(
     mut handler: *mut php_output_handler,
 ) -> zend_result {
+    unsafe {
     let mut rconflicts: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut conflict: php_output_handler_conflict_check_t = None;
     if php_zend_type_core::flags_are_clear((*output_globals.as_ptr()).flags, PHP_OUTPUT_ACTIVATED) {
@@ -1196,11 +1233,13 @@ pub unsafe fn php_output_handler_start(
     );
     (*output_globals.as_ptr()).active = handler;
     return SUCCESS;
+    }
 }
-pub unsafe fn php_output_handler_started(
+pub fn php_output_handler_started(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> bool {
+    unsafe {
     let mut handlers: *mut *mut php_output_handler =
         ::core::ptr::null_mut::<*mut php_output_handler>();
     let mut i: ::core::ffi::c_int = 0;
@@ -1217,13 +1256,15 @@ pub unsafe fn php_output_handler_started(
         }
     }
     return false_0 != 0;
+    }
 }
-pub unsafe fn php_output_handler_conflict(
+pub fn php_output_handler_conflict(
     mut handler_new: *const ::core::ffi::c_char,
     mut handler_new_len: size_t,
     mut handler_set: *const ::core::ffi::c_char,
     mut handler_set_len: size_t,
 ) -> bool {
+    unsafe {
     if php_output_handler_started(handler_set, handler_set_len) {
         if handler_new_len != handler_set_len
             || memcmp(
@@ -1252,12 +1293,14 @@ pub unsafe fn php_output_handler_conflict(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
-pub unsafe fn php_output_handler_conflict_register(
+pub fn php_output_handler_conflict_register(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut check_func: php_output_handler_conflict_check_t,
 ) -> zend_result {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_module.is_null()) {
         zend_error_noreturn(
@@ -1280,21 +1323,25 @@ pub unsafe fn php_output_handler_conflict_register(
     );
     zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS;
+    }
 }
 
-pub unsafe fn php_output_handler_alias(
+pub fn php_output_handler_alias(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> php_output_handler_alias_ctor_t {
+    unsafe {
     return ::core::mem::transmute::<*mut ::core::ffi::c_void, php_output_handler_alias_ctor_t>(
         zend_hash_str_find_ptr(php_output_handler_aliases.as_ptr(), name, name_len),
     );
+    }
 }
-pub unsafe fn php_output_handler_alias_register(
+pub fn php_output_handler_alias_register(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut func: php_output_handler_alias_ctor_t,
 ) -> zend_result {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_module.is_null()) {
         zend_error_noreturn(
@@ -1315,11 +1362,13 @@ pub unsafe fn php_output_handler_alias_register(
     );
     zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS;
+    }
 }
-pub unsafe fn php_output_handler_hook(
+pub fn php_output_handler_hook(
     mut type_0: php_output_handler_hook_t,
     mut arg: *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).running.is_null()) {
         match type_0 as ::core::ffi::c_uint {
             0 => {
@@ -1348,8 +1397,10 @@ pub unsafe fn php_output_handler_hook(
         }
     }
     return FAILURE;
+    }
 }
-pub unsafe fn php_output_handler_dtor(mut handler: *mut php_output_handler) {
+pub fn php_output_handler_dtor(mut handler: *mut php_output_handler) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*handler).name.is_null()) {
         zend_string_release_ex(
             (*handler).name as *mut zend_string,
@@ -1371,31 +1422,40 @@ pub unsafe fn php_output_handler_dtor(mut handler: *mut php_output_handler) {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_output_handler>() as size_t,
     );
+    }
 }
-pub unsafe fn php_output_handler_free(mut h: *mut *mut php_output_handler) {
+pub fn php_output_handler_free(mut h: *mut *mut php_output_handler) {
+    unsafe {
     let mut handler: *mut php_output_handler = *h;
     if php_zend_type_core::ptr_is_present(handler.is_null()) {
         *h = ::core::ptr::null_mut::<php_output_handler>();
         php_output_handler_dtor(handler);
         _efree(handler as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn php_output_set_implicit_flush(mut flush: ::core::ffi::c_int) {
+pub fn php_output_set_implicit_flush(mut flush: ::core::ffi::c_int) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(flush) {
         (*output_globals.as_ptr()).flags |= PHP_OUTPUT_IMPLICITFLUSH;
     } else {
         (*output_globals.as_ptr()).flags &= !PHP_OUTPUT_IMPLICITFLUSH;
     };
+    }
 }
-pub unsafe fn php_output_get_start_filename() -> *const ::core::ffi::c_char {
+pub fn php_output_get_start_filename() -> *const ::core::ffi::c_char {
+    unsafe {
     return if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).output_start_filename.is_null()) {
         &raw mut (*(*output_globals.as_ptr()).output_start_filename).val as *mut ::core::ffi::c_char
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
+    }
 }
-pub unsafe fn php_output_get_start_lineno() -> ::core::ffi::c_int {
+pub fn php_output_get_start_lineno() -> ::core::ffi::c_int {
+    unsafe {
     return (*output_globals.as_ptr()).output_start_lineno;
+    }
 }
 #[inline]
 unsafe fn php_output_lock_error(mut op: ::core::ffi::c_int) -> bool {

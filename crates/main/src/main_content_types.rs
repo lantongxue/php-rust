@@ -277,7 +277,8 @@ static php_post_entries: php_zend_helpers::SyncStatic<[sapi_post_entry; 3]> = ph
             post_handler: None,
         },
     ]);
-pub unsafe fn php_default_post_reader() {
+pub fn php_default_post_reader() {
+    unsafe {
     if strcmp(
         (*sapi_globals.as_ptr()).request_info.request_method,
         b"POST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -287,8 +288,10 @@ pub unsafe fn php_default_post_reader() {
             sapi_read_standard_form_data();
         }
     }
+    }
 }
-pub unsafe fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
+pub fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
+    unsafe {
     sapi_register_default_post_reader(Some(
         php_default_post_reader,
     ));
@@ -304,10 +307,13 @@ pub unsafe fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
         None,
     );
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_setup_sapi_content_types() -> ::core::ffi::c_int {
+pub fn php_setup_sapi_content_types() -> ::core::ffi::c_int {
+    unsafe {
     sapi_register_post_entries(&raw const php_post_entries.0 as *const sapi_post_entry);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub const MULTIPART_CONTENT_TYPE: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"multipart/form-data\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DEFAULT_POST_CONTENT_TYPE: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"application/x-www-form-urlencoded\0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

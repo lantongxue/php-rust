@@ -467,13 +467,15 @@ pub unsafe fn php_stream_xport_register(
     zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn php_stream_xport_unregister(
+pub fn php_stream_xport_unregister(
     mut protocol: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return zend_hash_str_del(xport_hash.as_ptr(), protocol, strlen(protocol))
         as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn _php_stream_xport_create(
+pub fn _php_stream_xport_create(
     mut name: *const ::core::ffi::c_char,
     mut namelen: size_t,
     mut options: ::core::ffi::c_int,
@@ -484,6 +486,7 @@ pub unsafe fn _php_stream_xport_create(
     mut error_string: *mut *mut zend_string,
     mut error_code: *mut ::core::ffi::c_int,
 ) -> *mut php_stream {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut factory: php_stream_transport_factory = None;
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -783,13 +786,15 @@ pub unsafe fn _php_stream_xport_create(
         }
     }
     return stream;
+    }
 }
-pub unsafe fn php_stream_xport_bind(
+pub fn php_stream_xport_bind(
     mut stream: *mut php_stream,
     mut name: *const ::core::ffi::c_char,
     mut namelen: size_t,
     mut error_text: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_param = _php_stream_xport_param {
         op: STREAM_XPORT_OP_BIND,
         want_addr_want_textaddr_want_errortext_how: [0; 1],
@@ -844,8 +849,9 @@ pub unsafe fn php_stream_xport_bind(
         return param.outputs.returncode;
     }
     return ret;
+    }
 }
-pub unsafe fn php_stream_xport_connect(
+pub fn php_stream_xport_connect(
     mut stream: *mut php_stream,
     mut name: *const ::core::ffi::c_char,
     mut namelen: size_t,
@@ -854,6 +860,7 @@ pub unsafe fn php_stream_xport_connect(
     mut error_text: *mut *mut zend_string,
     mut error_code: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_param = _php_stream_xport_param {
         op: STREAM_XPORT_OP_BIND,
         want_addr_want_textaddr_want_errortext_how: [0; 1],
@@ -916,12 +923,14 @@ pub unsafe fn php_stream_xport_connect(
         return param.outputs.returncode;
     }
     return ret;
+    }
 }
-pub unsafe fn php_stream_xport_listen(
+pub fn php_stream_xport_listen(
     mut stream: *mut php_stream,
     mut backlog: ::core::ffi::c_int,
     mut error_text: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_param = _php_stream_xport_param {
         op: STREAM_XPORT_OP_BIND,
         want_addr_want_textaddr_want_errortext_how: [0; 1],
@@ -975,8 +984,9 @@ pub unsafe fn php_stream_xport_listen(
         return param.outputs.returncode;
     }
     return ret;
+    }
 }
-pub unsafe fn php_stream_xport_accept(
+pub fn php_stream_xport_accept(
     mut stream: *mut php_stream,
     mut client: *mut *mut php_stream,
     mut textaddr: *mut *mut zend_string,
@@ -985,6 +995,7 @@ pub unsafe fn php_stream_xport_accept(
     mut timeout: *mut timeval,
     mut error_text: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_param = _php_stream_xport_param {
         op: STREAM_XPORT_OP_BIND,
         want_addr_want_textaddr_want_errortext_how: [0; 1],
@@ -1060,14 +1071,16 @@ pub unsafe fn php_stream_xport_accept(
         return param.outputs.returncode;
     }
     return ret;
+    }
 }
-pub unsafe fn php_stream_xport_get_name(
+pub fn php_stream_xport_get_name(
     mut stream: *mut php_stream,
     mut want_peer: ::core::ffi::c_int,
     mut textaddr: *mut *mut zend_string,
     mut addr: *mut *mut ::core::ffi::c_void,
     mut addrlen: *mut socklen_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_param = _php_stream_xport_param {
         op: STREAM_XPORT_OP_BIND,
         want_addr_want_textaddr_want_errortext_how: [0; 1],
@@ -1135,12 +1148,14 @@ pub unsafe fn php_stream_xport_get_name(
         return param.outputs.returncode;
     }
     return ret;
+    }
 }
-pub unsafe fn php_stream_xport_crypto_setup(
+pub fn php_stream_xport_crypto_setup(
     mut stream: *mut php_stream,
     mut crypto_method: php_stream_xport_crypt_method_t,
     mut session_stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_crypto_param = _php_stream_xport_crypto_param {
         inputs: C2RustUnnamed_21 {
             session: ::core::ptr::null_mut::<php_stream>(),
@@ -1174,11 +1189,13 @@ pub unsafe fn php_stream_xport_crypto_setup(
         b"This stream does not support SSL/crypto\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return ret;
+    }
 }
-pub unsafe fn php_stream_xport_crypto_enable(
+pub fn php_stream_xport_crypto_enable(
     mut stream: *mut php_stream,
     mut activate: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_crypto_param = _php_stream_xport_crypto_param {
         inputs: C2RustUnnamed_21 {
             session: ::core::ptr::null_mut::<php_stream>(),
@@ -1211,8 +1228,9 @@ pub unsafe fn php_stream_xport_crypto_enable(
         b"This stream does not support SSL/crypto\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return ret;
+    }
 }
-pub unsafe fn php_stream_xport_recvfrom(
+pub fn php_stream_xport_recvfrom(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,
@@ -1221,6 +1239,7 @@ pub unsafe fn php_stream_xport_recvfrom(
     mut addrlen: *mut socklen_t,
     mut textaddr: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_param = _php_stream_xport_param {
         op: STREAM_XPORT_OP_BIND,
         want_addr_want_textaddr_want_errortext_how: [0; 1],
@@ -1292,8 +1311,9 @@ pub unsafe fn php_stream_xport_recvfrom(
     } else {
         -(1 as ::core::ffi::c_int)
     };
+    }
 }
-pub unsafe fn php_stream_xport_sendto(
+pub fn php_stream_xport_sendto(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut buflen: size_t,
@@ -1301,6 +1321,7 @@ pub unsafe fn php_stream_xport_sendto(
     mut addr: *mut ::core::ffi::c_void,
     mut addrlen: socklen_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_param = _php_stream_xport_param {
         op: STREAM_XPORT_OP_BIND,
         want_addr_want_textaddr_want_errortext_how: [0; 1],
@@ -1367,11 +1388,13 @@ pub unsafe fn php_stream_xport_sendto(
         return param.outputs.returncode;
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn php_stream_xport_shutdown(
+pub fn php_stream_xport_shutdown(
     mut stream: *mut php_stream,
     mut how: stream_shutdown_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut param: php_stream_xport_param = _php_stream_xport_param {
         op: STREAM_XPORT_OP_BIND,
         want_addr_want_textaddr_want_errortext_how: [0; 1],
@@ -1415,6 +1438,7 @@ pub unsafe fn php_stream_xport_shutdown(
         return param.outputs.returncode;
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

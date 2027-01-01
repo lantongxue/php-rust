@@ -805,11 +805,15 @@ unsafe fn fcgi_setup_signals() {
     }
 }
 
-pub unsafe fn fcgi_in_shutdown() -> ::core::ffi::c_int {
+pub fn fcgi_in_shutdown() -> ::core::ffi::c_int {
+    unsafe {
     return in_shutdown.get();
+    }
 }
-pub unsafe fn fcgi_terminate() {
+pub fn fcgi_terminate() {
+    unsafe {
     in_shutdown.set(1 as ::core::ffi::c_int);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_request_set_keep(
@@ -835,7 +839,8 @@ pub unsafe extern "C" fn fcgi_log_default(
     ap = crate::zend_API::VaListImpl::from_va_list(args.clone());
     vfprintf(stderr, format, ap.as_va_list());
 }
-pub unsafe fn fcgi_init() -> ::core::ffi::c_int {
+pub fn fcgi_init() -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_zero(is_initialized.get()) {
         let mut sa: sa_t = _sa_t {
             sa: sockaddr {
@@ -877,17 +882,22 @@ pub unsafe fn fcgi_init() -> ::core::ffi::c_int {
         }
     }
     return is_fastcgi.get();
+    }
 }
-pub unsafe fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
+pub fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_zero(is_initialized.get()) { return fcgi_init() } else { return is_fastcgi.get() };
+    }
 }
-pub unsafe fn fcgi_shutdown() {
+pub fn fcgi_shutdown() {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(is_initialized.get()) {
         zend_hash_destroy(fcgi_mgmt_vars.as_ptr());
     }
     is_fastcgi.set(0 as ::core::ffi::c_int);
     if php_zend_type_core::ptr_is_present((*allowed_clients.as_ptr()).is_null()) {
         free(allowed_clients.get() as *mut ::core::ffi::c_void);
+    }
     }
 }
 unsafe fn is_port_number(
@@ -903,10 +913,11 @@ unsafe fn is_port_number(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn fcgi_listen(
+pub fn fcgi_listen(
     mut path: *const ::core::ffi::c_char,
     mut backlog: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut tcp: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut host: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -1143,8 +1154,10 @@ pub unsafe fn fcgi_listen(
     is_fastcgi.set(1 as ::core::ffi::c_int);
     fcgi_setup_signals();
     return listen_socket;
+    }
 }
-pub unsafe fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
+pub fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
+    unsafe {
     let mut cur: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1216,6 +1229,7 @@ pub unsafe fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
                     as *const ::core::ffi::c_char,
             );
         }
+    }
     }
 }
 fn fcgi_hook_dummy() {}
@@ -2381,8 +2395,10 @@ pub unsafe extern "C" fn fcgi_finish_request(
     }
     return ret;
 }
-pub unsafe fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
+pub fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
+    unsafe {
     return (php_zend_type_core::ptr_is_present(req.is_null()) && php_zend_type_core::value_is_nonzero((*req).has_env)) as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_getenv(
@@ -2434,12 +2450,13 @@ pub unsafe extern "C" fn fcgi_quick_getenv(
         &raw mut val_len,
     );
 }
-pub unsafe fn fcgi_putenv(
+pub fn fcgi_putenv(
     mut req: *mut fcgi_request,
     mut var: *mut ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_int,
     mut val: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(req.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -2493,6 +2510,7 @@ pub unsafe fn fcgi_putenv(
             strlen(val) as ::core::ffi::c_uint,
         )
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_quick_putenv(
@@ -2556,14 +2574,17 @@ pub unsafe fn fcgi_set_mgmt_var(
     zend_hash_add(fcgi_mgmt_vars.as_ptr(), key as *mut zend_string, &raw mut zvalue);
     zend_string_release_ex(key as *mut zend_string, true);
 }
-pub unsafe fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
+pub fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
+    unsafe {
     if true {
         free((*zv).value.str_0 as *mut ::core::ffi::c_void);
     } else {
         _efree((*zv).value.str_0 as *mut ::core::ffi::c_void);
     };
+    }
 }
-pub unsafe fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char {
+pub fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char {
+    unsafe {
     static mut str: [::core::ffi::c_char; 46] = [0; 46];
     if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_INET {
         return inet_ntop(
@@ -2602,6 +2623,7 @@ pub unsafe fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char {
         );
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

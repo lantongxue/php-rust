@@ -417,7 +417,8 @@ unsafe fn php_do_open_temporary_file(
     _efree(random_prefix as *mut ::core::ffi::c_void);
     return fd;
 }
-pub unsafe fn php_get_temporary_directory() -> *const ::core::ffi::c_char {
+pub fn php_get_temporary_directory() -> *const ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).php_sys_temp_dir.is_null()) {
         return (*core_globals.as_ptr()).php_sys_temp_dir;
     }
@@ -458,13 +459,15 @@ pub unsafe fn php_get_temporary_directory() -> *const ::core::ffi::c_char {
     }
     (*core_globals.as_ptr()).php_sys_temp_dir = _estrdup(b"/tmp\0" as *const u8 as *const ::core::ffi::c_char);
     return (*core_globals.as_ptr()).php_sys_temp_dir;
+    }
 }
-pub unsafe fn php_open_temporary_fd_ex(
+pub fn php_open_temporary_fd_ex(
     mut dir: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_p: *mut *mut zend_string,
     mut flags: uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fd: ::core::ffi::c_int = 0;
     let mut temp_dir: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     if php_zend_type_core::ptr_is_absent(pfx.is_null()) {
@@ -503,19 +506,23 @@ pub unsafe fn php_open_temporary_fd_ex(
     } else {
         return -(1 as ::core::ffi::c_int);
     };
+    }
 }
-pub unsafe fn php_open_temporary_fd(
+pub fn php_open_temporary_fd(
     mut dir: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_p: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return php_open_temporary_fd_ex(dir, pfx, opened_path_p, PHP_TMP_FILE_DEFAULT as uint32_t);
+    }
 }
-pub unsafe fn php_open_temporary_file(
+pub fn php_open_temporary_file(
     mut dir: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_p: *mut *mut zend_string,
 ) -> *mut FILE {
+    unsafe {
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut fd: ::core::ffi::c_int = php_open_temporary_fd(dir, pfx, opened_path_p);
     if fd == -(1 as ::core::ffi::c_int) {
@@ -526,6 +533,7 @@ pub unsafe fn php_open_temporary_file(
         close(fd);
     }
     return fp;
+    }
 }
 use php_zend_helpers::php_random_bytes_silent;
 

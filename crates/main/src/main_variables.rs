@@ -676,19 +676,22 @@ use php_zend_helpers::smart_str_appendl;
 
 pub static php_import_environment_variables: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zval, ()>> = php_zend_helpers::SyncCell::new({ Some(_php_import_environment_variables) });
 pub static php_load_environment_variables: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zval, ()>> = php_zend_helpers::SyncCell::new({ Some(_php_load_environment_variables) });
-pub unsafe fn php_register_variable(
+pub fn php_register_variable(
     mut var: *const ::core::ffi::c_char,
     mut strval: *const ::core::ffi::c_char,
     mut track_vars_array: *mut zval,
 ) {
+    unsafe {
     php_register_variable_safe(var, strval, strlen(strval), track_vars_array);
+    }
 }
-pub unsafe fn php_register_variable_safe(
+pub fn php_register_variable_safe(
     mut var: *const ::core::ffi::c_char,
     mut strval: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut track_vars_array: *mut zval,
 ) {
+    unsafe {
     let mut new_entry: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -704,6 +707,7 @@ pub unsafe fn php_register_variable_safe(
             IS_STRING_EX
         }) as uint32_t;
     php_register_variable_ex(var, &raw mut new_entry, track_vars_array);
+    }
 }
 #[inline(always)]
 unsafe fn php_register_variable_quick(
@@ -762,11 +766,12 @@ unsafe fn php_is_forbidden_variable_name(
     }
     return false_0 != 0;
 }
-pub unsafe fn php_register_variable_ex(
+pub fn php_register_variable_ex(
     mut var_name: *const ::core::ffi::c_char,
     mut val: *mut zval,
     mut track_vars_array: *mut zval,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut ip: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1140,6 +1145,7 @@ pub unsafe fn php_register_variable_ex(
     if use_heap {
         _efree(var_orig as *mut ::core::ffi::c_void);
     }
+    }
 }
 unsafe fn add_post_var(
     mut arr: *mut zval,
@@ -1273,10 +1279,11 @@ unsafe fn add_post_vars(
     return SUCCESS;
 }
 pub const SAPI_POST_HANDLER_BUFSIZ: ::core::ffi::c_int = BUFSIZ;
-pub unsafe fn php_std_post_handler(
+pub fn php_std_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut arr: *mut zval = arg as *mut zval;
     let mut s: *mut php_stream = (*sapi_globals.as_ptr()).request_info.request_body as *mut php_stream;
     let mut post_data: post_var_data_t = post_var_data {
@@ -9523,24 +9530,28 @@ pub unsafe fn php_std_post_handler(
             smart_str_free(&raw mut post_data.str_0);
         }
     }
+    }
 }
-pub unsafe fn php_default_input_filter(
+pub fn php_default_input_filter(
     mut arg: ::core::ffi::c_int,
     mut var: *const ::core::ffi::c_char,
     mut val: *mut *mut ::core::ffi::c_char,
     mut val_len: size_t,
     mut new_val_len: *mut size_t,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if php_zend_type_core::ptr_is_present(new_val_len.is_null()) {
         *new_val_len = val_len;
     }
     return 1 as ::core::ffi::c_uint;
+    }
 }
-pub unsafe fn php_default_treat_data(
+pub fn php_default_treat_data(
     mut arg: ::core::ffi::c_int,
     mut str: *mut ::core::ffi::c_char,
     mut destArray: *mut zval,
 ) {
+    unsafe {
     let mut res: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut var: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut val: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -9745,6 +9756,7 @@ pub unsafe fn php_default_treat_data(
     if php_zend_type_core::value_is_nonzero(free_buffer) {
         _efree(res as *mut ::core::ffi::c_void);
     }
+    }
 }
 #[inline(always)]
 unsafe fn valid_environment_name(
@@ -9810,10 +9822,11 @@ unsafe fn _php_import_environment_variables(mut array_ptr: *mut zval) {
 unsafe fn _php_load_environment_variables(mut array_ptr: *mut zval) {
     (*php_import_environment_variables.as_ptr()).expect("non-null function pointer")(array_ptr);
 }
-pub unsafe fn php_build_argv(
+pub fn php_build_argv(
     mut s: *const ::core::ffi::c_char,
     mut track_vars_array: *mut zval,
 ) {
+    unsafe {
     let mut arr: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9926,6 +9939,7 @@ pub unsafe fn php_build_argv(
         );
     }
     zval_ptr_dtor_nogc(&raw mut arr);
+    }
 }
 #[inline]
 unsafe fn php_register_server_variables() {
@@ -10125,7 +10139,8 @@ unsafe fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mut HashTable
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe fn php_hash_environment() -> zend_result {
+pub fn php_hash_environment() -> zend_result {
+    unsafe {
     memset(
         &raw mut (*core_globals.as_ptr()).http_globals as *mut zval as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -10137,6 +10152,7 @@ pub unsafe fn php_hash_environment() -> zend_result {
     );
     zend_activate_auto_globals();
     return SUCCESS;
+    }
 }
 unsafe fn php_auto_globals_create_get(mut name: *mut zend_string) -> bool {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).variables_order.is_null())
@@ -10545,7 +10561,8 @@ unsafe fn php_auto_globals_create_request(mut name: *mut zend_string) -> bool {
     );
     return false_0 != 0;
 }
-pub unsafe fn php_startup_auto_globals() {
+pub fn php_startup_auto_globals() {
+    unsafe {
     zend_register_auto_global(
         (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"_GET\0" as *const u8 as *const ::core::ffi::c_char,
@@ -10605,6 +10622,7 @@ pub unsafe fn php_startup_auto_globals() {
         false,
         Some(php_auto_globals_create_files),
     );
+    }
 }
 pub const PARSE_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PARSE_GET: ::core::ffi::c_int = 1;

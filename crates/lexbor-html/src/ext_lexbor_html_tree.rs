@@ -1652,12 +1652,13 @@ pub unsafe extern "C" fn lxb_html_tree_append_attributes(
     }
     return LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_html_tree_append_attributes_from_element(
+pub fn lxb_html_tree_append_attributes_from_element(
     mut tree: *mut lxb_html_tree_t,
     mut element: *mut lxb_dom_element_t,
     mut from: *mut lxb_dom_element_t,
     mut ns: lxb_ns_id_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut attr: *mut lxb_dom_attr_t = (*from).first_attr;
     let mut new_attr: *mut lxb_dom_attr_t = ::core::ptr::null_mut::<lxb_dom_attr_t>();
@@ -1684,12 +1685,14 @@ pub unsafe fn lxb_html_tree_append_attributes_from_element(
         attr = (*attr).next;
     }
     return LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_html_tree_adjust_mathml_attributes(
+pub fn lxb_html_tree_adjust_mathml_attributes(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut attrs: *mut lexbor_hash_t = ::core::ptr::null_mut::<lexbor_hash_t>();
     let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
         lxb_dom_attr_data_t,
@@ -1715,12 +1718,14 @@ pub unsafe fn lxb_html_tree_adjust_mathml_attributes(
         (*attr).qualified_name = (*data).attr_id;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_html_tree_adjust_svg_attributes(
+pub fn lxb_html_tree_adjust_svg_attributes(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut attrs: *mut lexbor_hash_t = ::core::ptr::null_mut::<lexbor_hash_t>();
     let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
         lxb_dom_attr_data_t,
@@ -1761,12 +1766,14 @@ pub unsafe fn lxb_html_tree_adjust_svg_attributes(
         i = i.wrapping_add(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lxb_html_tree_adjust_foreign_attributes(
+pub fn lxb_html_tree_adjust_foreign_attributes(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut lname_length: size_t = 0;
     let mut attrs: *mut lexbor_hash_t = ::core::ptr::null_mut::<lexbor_hash_t>();
     let mut prefix: *mut lexbor_hash_t = ::core::ptr::null_mut::<lexbor_hash_t>();
@@ -1841,6 +1848,7 @@ pub unsafe fn lxb_html_tree_adjust_foreign_attributes(
         i = i.wrapping_add(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_insert_character(
