@@ -731,7 +731,7 @@ unsafe fn free_filename(mut el: *mut zval) {
 }
 pub unsafe fn destroy_uploaded_files_hash() {
     let mut el: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut __ht: *const HashTable = sapi_globals.rfc1867_uploaded_files;
+    let mut __ht: *const HashTable = (*sapi_globals.as_ptr()).rfc1867_uploaded_files;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -753,83 +753,83 @@ pub unsafe fn destroy_uploaded_files_hash() {
         }
         _p = _p.offset(1);
     }
-    zend_hash_destroy(sapi_globals.rfc1867_uploaded_files);
+    zend_hash_destroy((*sapi_globals.as_ptr()).rfc1867_uploaded_files);
     if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
-            _efree_8(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_8((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
-            _efree_16(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_16((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 24 as usize {
-            _efree_24(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_24((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 32 as usize {
-            _efree_32(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_32((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 40 as usize {
-            _efree_40(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_40((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 48 as usize {
-            _efree_48(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_48((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 56 as usize {
-            _efree_56(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_56((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 64 as usize {
-            _efree_64(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_64((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 80 as usize {
-            _efree_80(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_80((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 96 as usize {
-            _efree_96(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_96((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 112 as usize {
-            _efree_112(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_112((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 128 as usize {
-            _efree_128(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_128((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 160 as usize {
-            _efree_160(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_160((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 192 as usize {
-            _efree_192(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_192((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 224 as usize {
-            _efree_224(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_224((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 256 as usize {
-            _efree_256(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_256((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 320 as usize {
-            _efree_320(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_320((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 384 as usize {
-            _efree_384(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_384((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 448 as usize {
-            _efree_448(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_448((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 512 as usize {
-            _efree_512(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_512((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 640 as usize {
-            _efree_640(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_640((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 768 as usize {
-            _efree_768(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_768((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 896 as usize {
-            _efree_896(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_896((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1024 as usize {
-            _efree_1024(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_1024((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1280 as usize {
-            _efree_1280(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_1280((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1536 as usize {
-            _efree_1536(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_1536((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1792 as usize {
-            _efree_1792(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_1792((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 2048 as usize {
-            _efree_2048(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_2048((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 2560 as usize {
-            _efree_2560(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_2560((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 3072 as usize {
-            _efree_3072(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+            _efree_3072((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= ZEND_MM_MAX_LARGE_SIZE {
             _efree_large(
-                sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void,
+                (*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<HashTable>() as size_t,
             );
         } else {
             _efree_huge(
-                sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void,
+                (*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<HashTable>() as size_t,
             );
         }
     } else {
-        _efree(sapi_globals.rfc1867_uploaded_files as *mut ::core::ffi::c_void);
+        _efree((*sapi_globals.as_ptr()).rfc1867_uploaded_files as *mut ::core::ffi::c_void);
     }
-    sapi_globals.rfc1867_uploaded_files = ::core::ptr::null_mut::<HashTable>();
+    (*sapi_globals.as_ptr()).rfc1867_uploaded_files = ::core::ptr::null_mut::<HashTable>();
 }
 pub const FILLUNIT: ::core::ffi::c_int = 1024 as ::core::ffi::c_int * 5 as ::core::ffi::c_int;
 unsafe fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
@@ -846,18 +846,18 @@ unsafe fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
         );
     }
     (*self_0).buf_begin = (*self_0).buffer;
-    let mut post_max_size: zend_long = if sapi_globals.request_parse_body_context.options_cache
+    let mut post_max_size: zend_long = if (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
         [REQUEST_PARSE_BODY_OPTION_post_max_size as ::core::ffi::c_int as usize]
         .set as ::core::ffi::c_int
         != 0
     {
-        sapi_globals.request_parse_body_context.options_cache
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
             [REQUEST_PARSE_BODY_OPTION_post_max_size as ::core::ffi::c_int as usize]
             .value
     } else {
-        sapi_globals.post_max_size
+        (*sapi_globals.as_ptr()).post_max_size
     };
-    if php_zend_type_core::value_is_positive(post_max_size) && sapi_globals.read_post_bytes > post_max_size {
+    if php_zend_type_core::value_is_positive(post_max_size) && (*sapi_globals.as_ptr()).read_post_bytes > post_max_size {
         return 0 as ::core::ffi::c_int;
     }
     bytes_to_read = (*self_0).bufsize - (*self_0).bytes_in_buffer;
@@ -865,13 +865,13 @@ unsafe fn fill_buffer(mut self_0: *mut multipart_buffer) -> ::core::ffi::c_int {
         let mut buf: *mut ::core::ffi::c_char =
             (*self_0).buffer.offset((*self_0).bytes_in_buffer as isize);
         actual_read =
-            sapi_module.read_post.expect("non-null function pointer")(buf, bytes_to_read as size_t)
+            (*sapi_module.as_ptr()).read_post.expect("non-null function pointer")(buf, bytes_to_read as size_t)
                 as ::core::ffi::c_int;
         if !(actual_read > 0 as ::core::ffi::c_int) {
             break;
         }
         (*self_0).bytes_in_buffer += actual_read;
-        sapi_globals.read_post_bytes += actual_read as int64_t;
+        (*sapi_globals.as_ptr()).read_post_bytes += actual_read as int64_t;
         total_read += actual_read;
         bytes_to_read -= actual_read;
     }
@@ -1500,7 +1500,7 @@ pub unsafe fn rfc1867_post_handler(
     let mut anonymous_index: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut mbuff: *mut multipart_buffer = ::core::ptr::null_mut::<multipart_buffer>();
     let mut array_ptr: *mut zval = arg as *mut zval;
-    let mut throw_exceptions: bool = sapi_globals.request_parse_body_context.throw_exceptions;
+    let mut throw_exceptions: bool = (*sapi_globals.as_ptr()).request_parse_body_context.throw_exceptions;
     let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut header: zend_llist = _zend_llist {
         head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
@@ -1513,12 +1513,12 @@ pub unsafe fn rfc1867_post_handler(
     };
     let mut event_extra_data: *mut ::core::ffi::c_void = NULL_1;
     let mut llen: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-    let mut upload_cnt: zend_long = if sapi_globals.request_parse_body_context.options_cache
+    let mut upload_cnt: zend_long = if (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
         [REQUEST_PARSE_BODY_OPTION_max_file_uploads as ::core::ffi::c_int as usize]
         .set as ::core::ffi::c_int
         != 0
     {
-        sapi_globals.request_parse_body_context.options_cache
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
             [REQUEST_PARSE_BODY_OPTION_max_file_uploads as ::core::ffi::c_int as usize]
             .value
     } else {
@@ -1528,12 +1528,12 @@ pub unsafe fn rfc1867_post_handler(
             0 as ::core::ffi::c_int,
         )
     };
-    let mut body_parts_cnt: zend_long = if sapi_globals.request_parse_body_context.options_cache
+    let mut body_parts_cnt: zend_long = if (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
         [REQUEST_PARSE_BODY_OPTION_max_multipart_body_parts as ::core::ffi::c_int as usize]
         .set as ::core::ffi::c_int
         != 0
     {
-        sapi_globals.request_parse_body_context.options_cache
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
             [REQUEST_PARSE_BODY_OPTION_max_multipart_body_parts as ::core::ffi::c_int as usize]
             .value
     } else {
@@ -1543,35 +1543,35 @@ pub unsafe fn rfc1867_post_handler(
             0 as ::core::ffi::c_int,
         )
     };
-    let mut post_max_size: zend_long = if sapi_globals.request_parse_body_context.options_cache
+    let mut post_max_size: zend_long = if (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
         [REQUEST_PARSE_BODY_OPTION_post_max_size as ::core::ffi::c_int as usize]
         .set as ::core::ffi::c_int
         != 0
     {
-        sapi_globals.request_parse_body_context.options_cache
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
             [REQUEST_PARSE_BODY_OPTION_post_max_size as ::core::ffi::c_int as usize]
             .value
     } else {
-        sapi_globals.post_max_size
+        (*sapi_globals.as_ptr()).post_max_size
     };
-    let mut max_input_vars: zend_long = if sapi_globals.request_parse_body_context.options_cache
+    let mut max_input_vars: zend_long = if (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
         [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
         .set as ::core::ffi::c_int
         != 0
     {
-        sapi_globals.request_parse_body_context.options_cache
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
             [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
             .value
     } else {
         (*core_globals.as_ptr()).max_input_vars
     };
-    let mut upload_max_filesize: zend_long = if sapi_globals
+    let mut upload_max_filesize: zend_long = if sapi_globals.get()
         .request_parse_body_context
         .options_cache[REQUEST_PARSE_BODY_OPTION_upload_max_filesize as ::core::ffi::c_int as usize]
         .set as ::core::ffi::c_int
         != 0
     {
-        sapi_globals.request_parse_body_context.options_cache
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
             [REQUEST_PARSE_BODY_OPTION_upload_max_filesize as ::core::ffi::c_int as usize]
             .value
     } else {
@@ -1602,14 +1602,14 @@ pub unsafe fn rfc1867_post_handler(
                ,
         );
     }
-    if php_zend_type_core::value_is_positive(post_max_size) && sapi_globals.request_info.content_length > post_max_size {
+    if php_zend_type_core::value_is_positive(post_max_size) && (*sapi_globals.as_ptr()).request_info.content_length > post_max_size {
         if throw_exceptions {
             zend_throw_exception_ex(
                 zend_ce_request_parse_body_exception.get(),
                 0 as zend_long,
                 b"POST Content-Length of %ld bytes exceeds the limit of %ld bytes\0" as *const u8
                     as *const ::core::ffi::c_char,
-                sapi_globals.request_info.content_length,
+                (*sapi_globals.as_ptr()).request_info.content_length,
                 post_max_size,
             );
         } else {
@@ -1618,7 +1618,7 @@ pub unsafe fn rfc1867_post_handler(
                 E_WARNING,
                 b"POST Content-Length of %ld bytes exceeds the limit of %ld bytes\0" as *const u8
                     as *const ::core::ffi::c_char,
-                sapi_globals.request_info.content_length,
+                (*sapi_globals.as_ptr()).request_info.content_length,
                 post_max_size,
             );
         }
@@ -1705,7 +1705,7 @@ pub unsafe fn rfc1867_post_handler(
             b"\r\n--\0" as *const u8 as *const ::core::ffi::c_char,
         ))
     {
-        sapi_module.sapi_error.expect("non-null function pointer")(
+        (*sapi_module.as_ptr()).sapi_error.expect("non-null function pointer")(
             E_WARNING,
             b"Boundary too large in multipart/form-data POST data\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1719,8 +1719,8 @@ pub unsafe fn rfc1867_post_handler(
         None,
         false,
     );
-    if php_zend_type_core::ptr_is_absent(sapi_globals.rfc1867_uploaded_files.is_null()) {
-        sapi_globals.rfc1867_uploaded_files = (if false {
+    if php_zend_type_core::ptr_is_absent((*sapi_globals.as_ptr()).rfc1867_uploaded_files.is_null()) {
+        (*sapi_globals.as_ptr()).rfc1867_uploaded_files = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -1790,7 +1790,7 @@ pub unsafe fn rfc1867_post_handler(
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
         _zend_hash_init(
-            sapi_globals.rfc1867_uploaded_files,
+            (*sapi_globals.as_ptr()).rfc1867_uploaded_files,
             8 as uint32_t,
             Some(free_filename),
             false,
@@ -1827,7 +1827,7 @@ pub unsafe fn rfc1867_post_handler(
     );
     if (*php_rfc1867_callback.as_ptr()).is_some() {
         let mut event_start: multipart_event_start = _multipart_event_start { content_length: 0 };
-        event_start.content_length = sapi_globals.request_info.content_length as size_t;
+        event_start.content_length = (*sapi_globals.as_ptr()).request_info.content_length as size_t;
         if (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
             MULTIPART_EVENT_START as ::core::ffi::c_uint,
             &raw mut event_start as *mut ::core::ffi::c_void,
@@ -1849,8 +1849,8 @@ pub unsafe fn rfc1867_post_handler(
     loop {
         match current_block {
             3918111823007403713 => {
-                if php_zend_type_core::value_is_positive(post_max_size) && sapi_globals.read_post_bytes > post_max_size {
-                    sapi_module.sapi_error.expect("non-null function pointer")(
+                if php_zend_type_core::value_is_positive(post_max_size) && (*sapi_globals.as_ptr()).read_post_bytes > post_max_size {
+                    (*sapi_module.as_ptr()).sapi_error.expect("non-null function pointer")(
                         E_WARNING,
                         b"Actual POST length does not match Content-Length, and exceeds %ld bytes\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -2105,7 +2105,7 @@ pub unsafe fn rfc1867_post_handler(
                             }
                             count += 1;
                             if count <= max_input_vars
-                                && sapi_module.input_filter.expect("non-null function pointer")(
+                                && (*sapi_module.as_ptr()).input_filter.expect("non-null function pointer")(
                                     PARSE_POST,
                                     param,
                                     &raw mut value,
@@ -2140,7 +2140,7 @@ pub unsafe fn rfc1867_post_handler(
                                             };
                                         let mut newlength: size_t = new_val_len;
                                         event_formdata.post_bytes_processed =
-                                            sapi_globals.read_post_bytes as size_t;
+                                            (*sapi_globals.as_ptr()).read_post_bytes as size_t;
                                         event_formdata.name = param;
                                         event_formdata.value = &raw mut value;
                                         event_formdata.length = new_val_len;
@@ -2217,7 +2217,7 @@ pub unsafe fn rfc1867_post_handler(
                                             newlength: ::core::ptr::null_mut::<size_t>(),
                                         };
                                     event_formdata_0.post_bytes_processed =
-                                        sapi_globals.read_post_bytes as size_t;
+                                        (*sapi_globals.as_ptr()).read_post_bytes as size_t;
                                     event_formdata_0.name = param;
                                     event_formdata_0.value = &raw mut value;
                                     event_formdata_0.length = value_len;
@@ -2441,7 +2441,7 @@ pub unsafe fn rfc1867_post_handler(
                                         ),
                                     };
                                 event_file_start.post_bytes_processed =
-                                    sapi_globals.read_post_bytes as size_t;
+                                    (*sapi_globals.as_ptr()).read_post_bytes as size_t;
                                 event_file_start.name = param;
                                 event_file_start.filename = &raw mut filename;
                                 if (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
@@ -2529,7 +2529,7 @@ pub unsafe fn rfc1867_post_handler(
                                                 newlength: ::core::ptr::null_mut::<size_t>(),
                                             };
                                         event_file_data.post_bytes_processed =
-                                            sapi_globals.read_post_bytes as size_t;
+                                            (*sapi_globals.as_ptr()).read_post_bytes as size_t;
                                         event_file_data.offset = offset;
                                         event_file_data.data =
                                             &raw mut buff as *mut ::core::ffi::c_char;
@@ -2611,7 +2611,7 @@ pub unsafe fn rfc1867_post_handler(
                                             cancel_upload: 0,
                                         };
                                     event_file_end.post_bytes_processed =
-                                        sapi_globals.read_post_bytes as size_t;
+                                        (*sapi_globals.as_ptr()).read_post_bytes as size_t;
                                     event_file_end.temp_filename = if php_zend_type_core::ptr_is_present(temp_filename.is_null()) {
                                         &raw mut (*temp_filename).val as *mut ::core::ffi::c_char
                                     } else {
@@ -2653,7 +2653,7 @@ pub unsafe fn rfc1867_post_handler(
                                     temp_filename = ::core::ptr::null_mut::<zend_string>();
                                 } else {
                                     zend_hash_add_ptr(
-                                        sapi_globals.rfc1867_uploaded_files,
+                                        (*sapi_globals.as_ptr()).rfc1867_uploaded_files,
                                         temp_filename as *mut zend_string,
                                         temp_filename as *mut ::core::ffi::c_void,
                                     );
@@ -3123,7 +3123,7 @@ pub unsafe fn rfc1867_post_handler(
         let mut event_end: multipart_event_end = _multipart_event_end {
             post_bytes_processed: 0,
         };
-        event_end.post_bytes_processed = sapi_globals.read_post_bytes as size_t;
+        event_end.post_bytes_processed = (*sapi_globals.as_ptr()).read_post_bytes as size_t;
         (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
             MULTIPART_EVENT_END as ::core::ffi::c_uint,
             &raw mut event_end as *mut ::core::ffi::c_void,

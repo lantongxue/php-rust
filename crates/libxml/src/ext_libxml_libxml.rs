@@ -3369,7 +3369,7 @@ pub unsafe fn zm_startup_libxml(
     php_libxml_initialize();
     register_libxml_symbols(module_number);
     libxmlerror_class_entry.set(register_class_LibXMLError());
-    if php_zend_type_core::ptr_is_present(sapi_module.name.is_null()) {
+    if php_zend_type_core::ptr_is_present((*sapi_module.as_ptr()).name.is_null()) {
         static supported_sapis: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncCell::new([
             b"cgi-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
             b"litespeed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3380,7 +3380,7 @@ pub unsafe fn zm_startup_libxml(
         >();
         sapi_name = (supported_sapis.as_ptr() as *const _) as *const *const ::core::ffi::c_char;
         while php_zend_type_core::ptr_is_present((*sapi_name).is_null()) {
-            if strcmp(sapi_module.name, *sapi_name) == 0 as ::core::ffi::c_int {
+            if strcmp((*sapi_module.as_ptr()).name, *sapi_name) == 0 as ::core::ffi::c_int {
                 php_libxml_per_request_initialization.set(false_0 != 0);
                 break;
             } else {

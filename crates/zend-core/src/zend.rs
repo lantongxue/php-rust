@@ -1,3 +1,4 @@
+use crate::zend_gc::gc_collect_cycles;
 use crate::zend_exceptions::zend_ce_value_error;
 use crate::zend_exceptions::zend_ce_type_error;
 use crate::zend_exceptions::zend_throw_exception_hook;
@@ -103,9 +104,9 @@ use crate::zend_alloc::start_memory_manager;
 pub static zend_flf_capacity: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0); // pure-Rust line round 174: moved from zend_alloc_shim_generated
 pub static zend_flf_count: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 #[no_mangle]
-pub static mut zend_flf_functions: *mut *mut zend_function = ::core::ptr::null_mut();
+pub static zend_flf_functions: php_zend_helpers::SyncCell<*mut *mut zend_function> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 #[no_mangle]
-pub static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void = ::core::ptr::null_mut();
+pub static zend_flf_handlers: php_zend_helpers::SyncCell<*mut *mut ::core::ffi::c_void> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 use crate::zend_attributes::zend_attributes_shutdown;
 use crate::zend_builtin_functions::zend_startup_builtin_functions;
 use crate::zend_call_stack::zend_call_stack_init;
@@ -206,7 +207,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
-    static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
     fn gc_enable(enable: bool) -> bool;
     fn gc_enabled() -> bool;
     static zend_empty_array: HashTable;
@@ -982,15 +982,15 @@ pub static mut zend_printf: Option<
 #[no_mangle]
 pub static zend_write: php_zend_helpers::SyncCell<zend_write_func_t> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
-pub static mut zend_fopen: php_zend_layout::OptRustFn2<*mut zend_string, *mut *mut zend_string, *mut FILE> = None;
+pub static zend_fopen: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_string, *mut *mut zend_string, *mut FILE>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static zend_stream_open_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
-pub static mut zend_ticks_function: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
+pub static zend_ticks_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static zend_interrupt_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
-pub static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = Some(zend_error_cb_default);
+pub static zend_error_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(Some(zend_error_cb_default));
 #[no_mangle]
 pub static mut zend_printf_to_smart_string: Option<
     unsafe extern "C" fn(*mut smart_string, *const ::core::ffi::c_char, ::core::ffi::VaList) -> (),
@@ -1007,7 +1007,7 @@ pub static zend_post_shutdown_cb: php_zend_helpers::SyncCell<php_zend_layout::Op
 pub static zend_accel_schedule_restart_hook: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
 pub static zend_random_bytes: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
-pub static mut zend_random_bytes_insecure: php_zend_layout::OptRustFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()> = Some(zend_random_bytes_insecure_impl);
+pub static zend_random_bytes_insecure: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()>> = php_zend_helpers::SyncCell::new(Some(zend_random_bytes_insecure_impl));
 pub static zend_on_timeout: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>> = php_zend_helpers::SyncCell::new(None);
 // Round 18: made pub — the harness wires this to
 // php_message_handler_for_zend (the zend_startup equivalent,
@@ -2148,27 +2148,27 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     
     zend_cpu_startup();
     zend_random_bytes.set((*utility_functions).random_bytes_function);
-    zend_random_bytes_insecure = (*utility_functions).random_bytes_insecure_function;
+    zend_random_bytes_insecure.set((*utility_functions).random_bytes_insecure_function);
     start_memory_manager();
     virtual_cwd_startup();
     zend_startup_hrtime();
     zend_startup_extensions_mechanism();
-    zend_error_cb = php_zend_helpers::transmute_const((*utility_functions).error_function);
+    zend_error_cb.set(php_zend_helpers::transmute_const((*utility_functions).error_function));
     zend_printf = (*utility_functions).printf_function;
     zend_write.set(php_zend_helpers::transmute_const((*utility_functions).write_function));
-    zend_fopen = (*utility_functions).fopen_function;
-    if zend_fopen.is_none() {
-        zend_fopen = Some(
+    zend_fopen.set((*utility_functions).fopen_function);
+    if (*zend_fopen.as_ptr()).is_none() {
+        zend_fopen.set(Some(
             zend_fopen_wrapper
                ,
         )
-           ;
+           );
     }
     zend_stream_open_function.set((*utility_functions).stream_open_function);
     zend_message_dispatcher_p.set((*utility_functions).message_handler);
     zend_get_configuration_directive_p.set((*utility_functions).get_configuration_directive
        );
-    zend_ticks_function = (*utility_functions).ticks_function;
+    zend_ticks_function.set((*utility_functions).ticks_function);
     zend_on_timeout.set((*utility_functions).on_timeout);
     zend_printf_to_smart_string = (*utility_functions).printf_to_smart_string_function;
     zend_printf_to_smart_str = (*utility_functions).printf_to_smart_str_function;
@@ -2189,8 +2189,8 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     )
        );
     zend_throw_exception_hook.set(None);
-    gc_collect_cycles = Some(zend_gc_collect_cycles)
-       ;
+    gc_collect_cycles.set(Some(zend_gc_collect_cycles)
+       );
     zend_vm_init();
     zend_version_info.set(strdup(ZEND_CORE_VERSION_INFO.as_ptr()));
     zend_version_info_length.set((::core::mem::size_of::<[::core::ffi::c_char; 58]>() as usize)
@@ -2332,10 +2332,10 @@ pub unsafe fn zend_shutdown() {
     zend_hash_graceful_reverse_destroy((*compiler_globals.as_ptr()).class_table);
     zend_flf_capacity.set(0 as size_t);
     zend_flf_count.set(0 as size_t);
-    free(zend_flf_functions as *mut ::core::ffi::c_void);
-    free(zend_flf_handlers as *mut ::core::ffi::c_void);
-    zend_flf_functions = ::core::ptr::null_mut::<*mut zend_function>();
-    zend_flf_handlers = ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
+    free(zend_flf_functions.get() as *mut ::core::ffi::c_void);
+    free(zend_flf_handlers.get() as *mut ::core::ffi::c_void);
+    zend_flf_functions.set(::core::ptr::null_mut::<*mut zend_function>());
+    zend_flf_handlers.set(::core::ptr::null_mut::<*mut ::core::ffi::c_void>());
     zend_hash_destroy((*compiler_globals.as_ptr()).auto_globals);
     free((*compiler_globals.as_ptr()).auto_globals as *mut ::core::ffi::c_void);
     zend_shutdown_extensions();
@@ -2781,7 +2781,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
         type_0,
         (*executor_globals.as_ptr()).error_handling as ::core::ffi::c_int,
     ) {
-        zend_error_cb.expect("non-null function pointer")(
+        (*zend_error_cb.as_ptr()).expect("non-null function pointer")(
             orig_type,
             error_filename,
             error_lineno,
@@ -2790,7 +2790,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
     } else {
         match crate::zend_type_core::error_bypasses_user_handler(type_0) {
             true => {
-                zend_error_cb.expect("non-null function pointer")(
+                (*zend_error_cb.as_ptr()).expect("non-null function pointer")(
                     orig_type,
                     error_filename,
                     error_lineno,
@@ -2896,7 +2896,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                         if crate::zend_type_core::error_handler_fell_through(
                             zval_get_type(&raw const retval) as ::core::ffi::c_int,
                         ) {
-                            zend_error_cb.expect("non-null function pointer")(
+                            (*zend_error_cb.as_ptr()).expect("non-null function pointer")(
                                 orig_type,
                                 error_filename,
                                 error_lineno,
@@ -2908,7 +2908,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                 } else if crate::zend_type_core::error_handler_failed_cb(
                     crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()),
                 ) {
-                    zend_error_cb.expect("non-null function pointer")(
+                    (*zend_error_cb.as_ptr()).expect("non-null function pointer")(
                         orig_type,
                         error_filename,
                         error_lineno,
@@ -4153,10 +4153,10 @@ pub unsafe fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
     (*type_name).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*type_name).gc.u.type_info).with_bits_set((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
 }
 
-// The C engine sets zend_random_bytes_insecure during zend_startup from
+// The C engine sets zend_random_bytes_insecure.get() during zend_startup from
 // the SAPI's utility functions; no SAPI is linked yet, so this
 // /dev/urandom implementation is wired directly (see the initializer of
-// zend_random_bytes_insecure above). zend_mm_init_key() calls it when
+// zend_random_bytes_insecure.get() above). zend_mm_init_key() calls it when
 // the MM starts.
 unsafe fn zend_random_bytes_insecure_impl(
     _state: *mut zend_random_bytes_insecure_state,

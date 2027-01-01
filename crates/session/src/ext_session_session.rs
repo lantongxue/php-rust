@@ -2096,7 +2096,7 @@ unsafe fn OnUpdateSaveHandler(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2164,7 +2164,7 @@ unsafe fn OnUpdateSerializer(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2224,7 +2224,7 @@ unsafe fn OnUpdateSaveDir(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2297,7 +2297,7 @@ unsafe fn OnUpdateName(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2369,7 +2369,7 @@ unsafe fn OnUpdateCookieLifetime(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2424,7 +2424,7 @@ unsafe fn OnUpdateSessionLong(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2464,7 +2464,7 @@ unsafe fn OnUpdateSessionStr(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2504,7 +2504,7 @@ unsafe fn OnUpdateSessionBool(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2548,7 +2548,7 @@ unsafe fn OnUpdateSidLength(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2617,7 +2617,7 @@ unsafe fn OnUpdateSidBits(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2682,7 +2682,7 @@ unsafe fn OnUpdateSessionGcProbability(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2735,7 +2735,7 @@ unsafe fn OnUpdateSessionDivisor(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2828,7 +2828,7 @@ unsafe fn OnUpdateUseOnlyCookies(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2879,7 +2879,7 @@ unsafe fn OnUpdateUseTransSid(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -2930,7 +2930,7 @@ unsafe fn OnUpdateRefererCheck(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && stage != ZEND_INI_STAGE_DEACTIVATE
     {
         php_session_headers_already_sent_error(
@@ -4488,7 +4488,7 @@ unsafe fn last_modified() {
         __glibc_reserved: [0; 3],
     };
     let mut buf: [::core::ffi::c_char; 513] = [0; 513];
-    path = sapi_globals.request_info.path_translated;
+    path = (*sapi_globals.as_ptr()).request_info.path_translated;
     if php_zend_type_core::ptr_is_present(path.is_null()) {
         if stat(path, &raw mut sb) == -(1 as ::core::ffi::c_int) {
             return;
@@ -4658,7 +4658,7 @@ unsafe fn php_session_cache_limiter() -> ::core::ffi::c_int {
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent) {
         php_session_abort();
         php_session_headers_already_sent_error(
             E_WARNING,
@@ -4718,7 +4718,7 @@ unsafe fn php_session_send_cookie() -> zend_result {
     };
     let mut date_fmt: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut e_id: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session cookie cannot be sent after headers have already been sent\0"
@@ -4934,7 +4934,7 @@ unsafe fn php_can_change_session_setting(
         );
         return false_0 != 0;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
         && (!check_cookies || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_cookies as ::core::ffi::c_int))
     {
         let mut error_msg_0: [::core::ffi::c_char; 256] = [0; 256];
@@ -5609,7 +5609,7 @@ pub unsafe fn zif_session_set_cookie_params(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session cookie parameters cannot be changed after headers have already been sent\0"
@@ -6256,7 +6256,7 @@ unsafe fn can_session_handler_be_changed() -> bool {
         );
         return false_0 != 0;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session save handler cannot be changed after headers have already been sent\0"
@@ -7205,7 +7205,7 @@ pub unsafe fn zif_session_regenerate_id(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session ID cannot be regenerated after headers have already been sent\0"
@@ -7578,7 +7578,7 @@ pub unsafe fn zif_session_cache_limiter(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_present(limiter.is_null()) && php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int) {
+    if php_zend_type_core::ptr_is_present(limiter.is_null()) && php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session cache limiter cannot be changed after headers have already been sent\0"
@@ -7639,7 +7639,7 @@ pub unsafe fn zif_session_cache_expire(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     }
-    if !expires_is_null && php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int) {
+    if !expires_is_null && php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session cache expiration cannot be changed after headers have already been sent\0"
@@ -7785,7 +7785,7 @@ pub unsafe fn zif_session_start(
         return;
     }
     if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_cookies as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
     {
         php_session_headers_already_sent_error(
             E_WARNING,
@@ -8548,7 +8548,7 @@ unsafe fn php_session_rfc1867_early_find_sid(
     mut progress: *mut php_session_rfc1867_progress,
 ) {
     if (*ps_globals.as_ptr()).use_cookies {
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -8565,7 +8565,7 @@ unsafe fn php_session_rfc1867_early_find_sid(
     if (*ps_globals.as_ptr()).use_only_cookies {
         return;
     }
-    sapi_module
+    sapi_module.get()
         .treat_data
         .expect(
             "non-null function pointer",

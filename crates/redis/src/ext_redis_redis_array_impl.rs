@@ -933,7 +933,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -967,7 +967,7 @@ pub unsafe extern "C" fn ra_load_array(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -999,7 +999,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_1: *mut zval = &raw mut z_tmp;
         (*__z_1).value.arr = __arr_1 as *mut zend_array;
         (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1033,7 +1033,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_2: *mut zval = &raw mut z_tmp;
         (*__z_2).value.arr = __arr_2 as *mut zend_array;
         (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1067,7 +1067,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_3: *mut zval = &raw mut z_tmp;
         (*__z_3).value.arr = __arr_3 as *mut zend_array;
         (*__z_3).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1094,7 +1094,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_4: *mut zval = &raw mut z_tmp;
         (*__z_4).value.arr = __arr_4 as *mut zend_array;
         (*__z_4).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1126,7 +1126,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_5: *mut zval = &raw mut z_tmp;
         (*__z_5).value.arr = __arr_5 as *mut zend_array;
         (*__z_5).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1158,7 +1158,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_6: *mut zval = &raw mut z_tmp;
         (*__z_6).value.arr = __arr_6 as *mut zend_array;
         (*__z_6).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1190,7 +1190,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_7: *mut zval = &raw mut z_tmp;
         (*__z_7).value.arr = __arr_7 as *mut zend_array;
         (*__z_7).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1222,7 +1222,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_8: *mut zval = &raw mut z_tmp;
         (*__z_8).value.arr = __arr_8 as *mut zend_array;
         (*__z_8).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1254,7 +1254,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_9: *mut zval = &raw mut z_tmp;
         (*__z_9).value.arr = __arr_9 as *mut zend_array;
         (*__z_9).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1286,7 +1286,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_10: *mut zval = &raw mut z_tmp;
         (*__z_10).value.arr = __arr_10 as *mut zend_array;
         (*__z_10).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1318,7 +1318,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_11: *mut zval = &raw mut z_tmp;
         (*__z_11).value.arr = __arr_11 as *mut zend_array;
         (*__z_11).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -1354,7 +1354,7 @@ pub unsafe extern "C" fn ra_load_array(
         let mut __z_12: *mut zval = &raw mut z_tmp;
         (*__z_12).value.arr = __arr_12 as *mut zend_array;
         (*__z_12).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",

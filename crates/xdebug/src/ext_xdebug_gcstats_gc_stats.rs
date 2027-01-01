@@ -815,13 +815,13 @@ pub unsafe fn xdebug_init_gc_stats_globals(
     (*xg).active = false;
 }
 pub unsafe fn xdebug_gcstats_minit() {
-    xdebug_old_gc_collect_cycles.set(gc_collect_cycles);
-    gc_collect_cycles = Some(
+    xdebug_old_gc_collect_cycles.set(gc_collect_cycles.get());
+    gc_collect_cycles.set(Some(
         xdebug_gc_collect_cycles,
-    );
+    ));
 }
 pub unsafe fn xdebug_gcstats_mshutdown() {
-    gc_collect_cycles = xdebug_old_gc_collect_cycles.get();
+    gc_collect_cycles.set(xdebug_old_gc_collect_cycles.get());
 }
 pub unsafe fn xdebug_gcstats_rinit() {
     xdebug_init_gc_stats_globals(&raw mut (*xdebug_globals.as_ptr()).globals.gc_stats);

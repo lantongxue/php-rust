@@ -1440,9 +1440,9 @@ unsafe fn zm_shutdown_phpdbg(
         (*phpdbg_globals.as_ptr()).oplog_list = ::core::ptr::null_mut::<phpdbg_oplog_list>();
     }
     fflush(stdout);
-    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.argv0.is_null()) {
-        free(sapi_globals.request_info.argv0 as *mut ::core::ffi::c_void);
-        sapi_globals.request_info.argv0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.argv0.is_null()) {
+        free((*sapi_globals.as_ptr()).request_info.argv0 as *mut ::core::ffi::c_void);
+        (*sapi_globals.as_ptr()).request_info.argv0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return SUCCESS;
 }
@@ -2653,7 +2653,7 @@ unsafe fn php_sapi_phpdbg_register_vars(mut track_vars_array: *mut zval) {
         .expect("non-null function pointer")(track_vars_array as *mut zval);
     if php_zend_type_core::ptr_is_present((*phpdbg_globals.as_ptr()).exec.is_null()) {
         len = (*phpdbg_globals.as_ptr()).exec_len;
-        if sapi_module
+        if sapi_module.get()
             .input_filter
             .expect(
                 "non-null function pointer",
@@ -2671,7 +2671,7 @@ unsafe fn php_sapi_phpdbg_register_vars(mut track_vars_array: *mut zval) {
                 track_vars_array as *mut zval,
             );
         }
-        if sapi_module
+        if sapi_module.get()
             .input_filter
             .expect(
                 "non-null function pointer",
@@ -2689,7 +2689,7 @@ unsafe fn php_sapi_phpdbg_register_vars(mut track_vars_array: *mut zval) {
                 track_vars_array as *mut zval,
             );
         }
-        if sapi_module
+        if sapi_module.get()
             .input_filter
             .expect(
                 "non-null function pointer",
@@ -2707,7 +2707,7 @@ unsafe fn php_sapi_phpdbg_register_vars(mut track_vars_array: *mut zval) {
                 track_vars_array as *mut zval,
             );
         }
-        if sapi_module
+        if sapi_module.get()
             .input_filter
             .expect(
                 "non-null function pointer",
@@ -2727,7 +2727,7 @@ unsafe fn php_sapi_phpdbg_register_vars(mut track_vars_array: *mut zval) {
         }
     }
     len = 0 as size_t;
-    if sapi_module
+    if sapi_module.get()
         .input_filter
         .expect(
             "non-null function pointer",
@@ -3756,213 +3756,213 @@ unsafe fn main_0(
                 }
                 php_output_activate();
                 php_output_deactivate();
-                if php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.mimetype.is_null()) {
+                if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).sapi_headers.mimetype.is_null()) {
                     _efree(
-                        sapi_globals.sapi_headers.mimetype as *mut ::core::ffi::c_void,
+                        (*sapi_globals.as_ptr()).sapi_headers.mimetype as *mut ::core::ffi::c_void,
                     );
-                    sapi_globals.sapi_headers.mimetype = ::core::ptr::null_mut::<
+                    (*sapi_globals.as_ptr()).sapi_headers.mimetype = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,
                     >();
                 }
                 php_output_activate();
                 let mut i: ::core::ffi::c_int = 0;
-                sapi_globals.request_info.argc = argc - php_optind
+                (*sapi_globals.as_ptr()).request_info.argc = argc - php_optind
                     + 1 as ::core::ffi::c_int;
-                sapi_globals.request_info.argv = (if false {
-                    if (sapi_globals.request_info.argc as usize)
+                (*sapi_globals.as_ptr()).request_info.argv = (if false {
+                    if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 8 as usize
                     {
                         _emalloc_8()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 16 as usize
                     {
                         _emalloc_16()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 24 as usize
                     {
                         _emalloc_24()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 32 as usize
                     {
                         _emalloc_32()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 40 as usize
                     {
                         _emalloc_40()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 48 as usize
                     {
                         _emalloc_48()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 56 as usize
                     {
                         _emalloc_56()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 64 as usize
                     {
                         _emalloc_64()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 80 as usize
                     {
                         _emalloc_80()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 96 as usize
                     {
                         _emalloc_96()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 112 as usize
                     {
                         _emalloc_112()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 128 as usize
                     {
                         _emalloc_128()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 160 as usize
                     {
                         _emalloc_160()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 192 as usize
                     {
                         _emalloc_192()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 224 as usize
                     {
                         _emalloc_224()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 256 as usize
                     {
                         _emalloc_256()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 320 as usize
                     {
                         _emalloc_320()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 384 as usize
                     {
                         _emalloc_384()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 448 as usize
                     {
                         _emalloc_448()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 512 as usize
                     {
                         _emalloc_512()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 640 as usize
                     {
                         _emalloc_640()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 768 as usize
                     {
                         _emalloc_768()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 896 as usize
                     {
                         _emalloc_896()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 1024 as usize
                     {
                         _emalloc_1024()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 1280 as usize
                     {
                         _emalloc_1280()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 1536 as usize
                     {
                         _emalloc_1536()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 1792 as usize
                     {
                         _emalloc_1792()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 2048 as usize
                     {
                         _emalloc_2048()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 2560 as usize
                     {
                         _emalloc_2560()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= 3072 as usize
                     {
                         _emalloc_3072()
-                    } else if (sapi_globals.request_info.argc as usize)
+                    } else if ((*sapi_globals.as_ptr()).request_info.argc as usize)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize,
                         ) <= ZEND_MM_MAX_LARGE_SIZE
                     {
                         _emalloc_large(
-                            (sapi_globals.request_info.argc as size_t)
+                            ((*sapi_globals.as_ptr()).request_info.argc as size_t)
                                 .wrapping_mul(
                                     ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
                                 ),
                         )
                     } else {
                         _emalloc_huge(
-                            (sapi_globals.request_info.argc as size_t)
+                            ((*sapi_globals.as_ptr()).request_info.argc as size_t)
                                 .wrapping_mul(
                                     ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
                                 ),
@@ -3970,19 +3970,19 @@ unsafe fn main_0(
                     }
                 } else {
                     _emalloc(
-                        (sapi_globals.request_info.argc as size_t)
+                        ((*sapi_globals.as_ptr()).request_info.argc as size_t)
                             .wrapping_mul(
                                 ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
                             ),
                     )
                 }) as *mut *mut ::core::ffi::c_char;
-                i = sapi_globals.request_info.argc;
+                i = (*sapi_globals.as_ptr()).request_info.argc;
                 loop {
                     i -= 1;
                     if !(php_zend_type_core::value_is_nonzero(i)) {
                         break;
                     }
-                    let ref mut fresh1 = *sapi_globals
+                    let ref mut fresh1 = *sapi_globals.get()
                         .request_info
                         .argv
                         .offset(i as isize);
@@ -3990,7 +3990,7 @@ unsafe fn main_0(
                         *argv.offset((php_optind - 1 as ::core::ffi::c_int + i) as isize),
                     );
                 }
-                let ref mut fresh2 = *sapi_globals
+                let ref mut fresh2 = *sapi_globals.get()
                     .request_info
                     .argv
                     .offset(0 as ::core::ffi::c_int as isize);
@@ -4402,7 +4402,7 @@ unsafe fn main_0(
                     cleaning = -(1 as ::core::ffi::c_int) as ::core::ffi::c_long;
                 }
                 let mut i_0: ::core::ffi::c_int = 0;
-                i_0 = sapi_globals.request_info.argc;
+                i_0 = (*sapi_globals.as_ptr()).request_info.argc;
                 loop {
                     let fresh3 = i_0;
                     i_0 = i_0 - 1;
@@ -4410,11 +4410,11 @@ unsafe fn main_0(
                         break;
                     }
                     _efree(
-                        *sapi_globals.request_info.argv.offset(i_0 as isize)
+                        *(*sapi_globals.as_ptr()).request_info.argv.offset(i_0 as isize)
                             as *mut ::core::ffi::c_void,
                     );
                 }
-                _efree(sapi_globals.request_info.argv as *mut ::core::ffi::c_void);
+                _efree((*sapi_globals.as_ptr()).request_info.argv as *mut ::core::ffi::c_void);
                 php_ini_builder_deinit(&raw mut ini_builder);
                 if php_zend_type_core::ptr_is_present(ini_override.is_null()) {
                     free(ini_override as *mut ::core::ffi::c_void);

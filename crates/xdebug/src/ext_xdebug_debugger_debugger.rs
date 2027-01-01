@@ -665,14 +665,14 @@ pub unsafe fn xdebug_init_debugger_globals(
     (*xg).remote_connection_pid = 0 as zend_ulong;
     (*xg).breakpoints_allowed = 0 as ::core::ffi::c_int != 0;
     (*xg).suppress_return_value_step = 0 as ::core::ffi::c_int != 0;
-    if sapi_module.ub_write
+    if (*sapi_module.as_ptr()).ub_write
         != Some(
             xdebug_ub_write
                ,
         )
     {
-        xdebug_orig_ub_write.set(sapi_module.ub_write);
-        sapi_module.ub_write = Some(
+        xdebug_orig_ub_write.set((*sapi_module.as_ptr()).ub_write);
+        (*sapi_module.as_ptr()).ub_write = Some(
             xdebug_ub_write
                ,
         );
@@ -1865,15 +1865,15 @@ unsafe fn xdebug_ub_write(
 }
 unsafe fn xdebug_hook_output_handlers() {
     if xdebug_orig_ub_write.get().is_none() {
-        xdebug_orig_ub_write.set(sapi_module.ub_write);
-        sapi_module.ub_write = Some(
+        xdebug_orig_ub_write.set((*sapi_module.as_ptr()).ub_write);
+        (*sapi_module.as_ptr()).ub_write = Some(
             xdebug_ub_write
                ,
         );
     }
 }
 unsafe fn xdebug_unhook_output_handlers() {
-    sapi_module.ub_write = xdebug_orig_ub_write.get();
+    (*sapi_module.as_ptr()).ub_write = xdebug_orig_ub_write.get();
     xdebug_orig_ub_write.set(None);
 }
 pub unsafe fn xdebug_debugger_zend_startup() {
@@ -1931,7 +1931,7 @@ pub unsafe fn xdebug_debugger_rinit() {
                 (*core_globals.as_ptr()).http_globals[0 as ::core::ffi::c_int as usize].value.arr,
                 stop_no_exec as *mut zend_string,
             )
-            .is_null()) && sapi_globals.headers_sent == 0
+            .is_null()) && (*sapi_globals.as_ptr()).headers_sent == 0
     {
         xdebug_setcookie(
             b"XDEBUG_SESSION\0" as *const u8 as *const ::core::ffi::c_char,

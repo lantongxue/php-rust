@@ -382,7 +382,7 @@ unsafe fn fpm_php_trace_dump(
     );
     if 0 as ::core::ffi::c_int
         > fpm_trace_get_long(
-            &raw mut sapi_globals.request_info.path_translated as ::core::ffi::c_long,
+            &raw mut (*sapi_globals.as_ptr()).request_info.path_translated as ::core::ffi::c_long,
             &raw mut l,
         )
     {

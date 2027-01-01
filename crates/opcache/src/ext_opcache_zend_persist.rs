@@ -4876,7 +4876,7 @@ unsafe fn zend_accel_persist_link_func_info(
             if php_zend_type_core::ptr_is_present(jit_extension.is_null()) {
                 let mut pinfo: *mut *mut zend_func_info = (&raw mut (*op_array).reserved
                     as *mut *mut ::core::ffi::c_void)
-                    .offset(zend_func_info_rid as isize)
+                    .offset(zend_func_info_rid.get() as isize)
                     as *mut *mut ::core::ffi::c_void
                     as *mut *mut zend_func_info;
                 *pinfo = jit_extension as *mut zend_func_info;

@@ -3748,7 +3748,7 @@ unsafe fn php_url_scanner_reset_var_impl(
             (*name).len,
             0 as ::core::ffi::c_int,
             ENT_QUOTES | ENT_SUBSTITUTE,
-            sapi_globals.default_charset,
+            (*sapi_globals.as_ptr()).default_charset,
             false,
             true,
         );

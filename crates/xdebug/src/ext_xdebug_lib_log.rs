@@ -622,7 +622,7 @@ unsafe fn xdebug_diagnostic_log(
     {
         return;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_nonzero((*sapi_module.as_ptr()).phpinfo_as_text) {
         xdebug_str_add(
             (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             xdebug_channel_name[channel as usize],
@@ -932,7 +932,7 @@ unsafe extern "C" fn xdebug_info_printf(
     return written as ::core::ffi::c_int;
 }
 unsafe fn print_logo() {
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         let mut __str: *const ::core::ffi::c_char = b"<tr><td colspan=\"2\" class=\"l\">\0"
             as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str, strlen(__str));
@@ -953,7 +953,7 @@ unsafe fn print_feature_row(
     mut flag: ::core::ffi::c_int,
     mut doc_name: *const ::core::ffi::c_char,
 ) {
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         let mut __str: *const ::core::ffi::c_char = b"<tr>\0" as *const u8
             as *const ::core::ffi::c_char;
         php_output_write(__str, strlen(__str));
@@ -1013,7 +1013,7 @@ pub unsafe fn xdebug_print_info() {
         b"Version\0" as *const u8 as *const ::core::ffi::c_char,
         XDEBUG_VERSION.as_ptr(),
     );
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         xdebug_info_printf(
             b"<tr><td colspan='2' style='background-color: white; text-align: center'>%s</td></tr>\n\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -1028,7 +1028,7 @@ pub unsafe fn xdebug_print_info() {
     }
     php_info_print_table_end();
     php_info_print_table_start();
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_print_table_colspan_header(
             3 as ::core::ffi::c_int,
             (if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.library.mode_from_environment) {
@@ -1051,7 +1051,7 @@ pub unsafe fn xdebug_print_info() {
             }) as *mut ::core::ffi::c_char,
         );
     }
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_print_table_header(
             3 as ::core::ffi::c_int,
             b"Feature\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1244,8 +1244,8 @@ unsafe fn php_ini_displayer_cb(
                 display_string = &raw mut (*(*ini_entry).orig_value).val
                     as *mut ::core::ffi::c_char;
                 display_string_length = (*(*ini_entry).orig_value).len;
-                esc_html = (php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text)) as ::core::ffi::c_int;
-            } else if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+                esc_html = (php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text)) as ::core::ffi::c_int;
+            } else if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
                 display_string = b"<i>no value</i>\0" as *const u8
                     as *const ::core::ffi::c_char;
                 display_string_length = (::core::mem::size_of::<
@@ -1267,8 +1267,8 @@ unsafe fn php_ini_displayer_cb(
             display_string = &raw mut (*(*ini_entry).value).val
                 as *mut ::core::ffi::c_char;
             display_string_length = (*(*ini_entry).value).len;
-            esc_html = (php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text)) as ::core::ffi::c_int;
-        } else if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+            esc_html = (php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text)) as ::core::ffi::c_int;
+        } else if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
             display_string = b"<i>no value</i>\0" as *const u8
                 as *const ::core::ffi::c_char;
             display_string_length = (::core::mem::size_of::<[::core::ffi::c_char; 16]>()
@@ -1335,7 +1335,7 @@ unsafe fn xdebug_print_settings() {
     }
     module_number = (*module).module_number;
     php_info_print_table_start();
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_print_table_header(
             4 as ::core::ffi::c_int,
             b"Directive\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1375,7 +1375,7 @@ unsafe fn xdebug_print_settings() {
                         16 as size_t,
                     ) == 0 as ::core::ffi::c_int)
                 {
-                    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+                    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
                         let mut __str: *const ::core::ffi::c_char = b"<tr>\0"
                             as *const u8 as *const ::core::ffi::c_char;
                         php_output_write(__str, strlen(__str));
@@ -1501,7 +1501,7 @@ unsafe fn xdebug_print_settings() {
     php_info_print_table_end();
 }
 unsafe fn print_html_header() {
-    if php_zend_type_core::value_is_nonzero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_nonzero((*sapi_module.as_ptr()).phpinfo_as_text) {
         return;
     }
     let mut __str: *const ::core::ffi::c_char = b"<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"DTD/xhtml1-transitional.dtd\">\n\0"
@@ -1602,7 +1602,7 @@ unsafe fn print_html_header() {
     php_output_write(__str_30, strlen(__str_30));
 }
 unsafe fn print_html_footer() {
-    if php_zend_type_core::value_is_nonzero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_nonzero((*sapi_module.as_ptr()).phpinfo_as_text) {
         return;
     }
     php_output_write(
@@ -1612,7 +1612,7 @@ unsafe fn print_html_footer() {
 }
 unsafe fn print_diagnostic_log() {
     php_info_print_table_start();
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_print_table_colspan_header(
             3 as ::core::ffi::c_int,
             b"Diagnostic Log\0" as *const u8 as *const ::core::ffi::c_char
@@ -1628,7 +1628,7 @@ unsafe fn print_diagnostic_log() {
     if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer.is_null())
         && php_zend_type_core::value_is_nonzero((*(*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer).l)
     {
-        if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+        if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
             let mut __str: *const ::core::ffi::c_char = b"<tr class=\"h\"><th colspan=\"2\">Message</th><th>Docs</th></tr>\n\0"
                 as *const u8 as *const ::core::ffi::c_char;
             php_output_write(__str, strlen(__str));
@@ -1637,7 +1637,7 @@ unsafe fn print_diagnostic_log() {
             (*(*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer).d,
             (*(*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer).l,
         );
-    } else if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    } else if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         let mut __str_0: *const ::core::ffi::c_char = b"<tr><td class=\"v\" colspan=\"3\">No messages</td></tr>\n\0"
             as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str_0, strlen(__str_0));
@@ -1663,7 +1663,7 @@ unsafe fn print_profile_information() {
     }
     file_name = xdebug_get_profiler_filename();
     php_info_print_table_start();
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         let mut __str: *const ::core::ffi::c_char = b"<tr class=\"h\"><th colspan=\"2\">Profiler</th><th>Docs</th></tr>\n\0"
             as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str, strlen(__str));
@@ -1724,7 +1724,7 @@ unsafe fn print_step_debug_information() {
     is_active = (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
         as ::core::ffi::c_int;
     php_info_print_table_start();
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         let mut __str: *const ::core::ffi::c_char = b"<tr class=\"h\"><th colspan=\"2\">Step Debugging</th><th>Docs</th></tr>\n\0"
             as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str, strlen(__str));
@@ -2029,7 +2029,7 @@ unsafe fn print_trace_information() {
     }
     file_name = xdebug_get_trace_filename();
     php_info_print_table_start();
-    if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         let mut __str: *const ::core::ffi::c_char = b"<tr class=\"h\"><th colspan=\"2\">Function Tracing</th><th>Docs</th></tr>\n\0"
             as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str, strlen(__str));

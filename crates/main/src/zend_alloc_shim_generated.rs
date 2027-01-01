@@ -1,5 +1,5 @@
-//! Extern declarations for the #[no_mangle] sapi_globals /
-//! sapi_module statics defined by the main crate's generated
+//! Extern declarations for the #[no_mangle] sapi_globals.get() /
+//! sapi_module.get() statics defined by the main crate's generated
 //! shim, so main_sapi keeps its
 //! `crate::zend_alloc_shim_generated::` path after the move
 //! out of the main crate (pure-Rust line round 12).

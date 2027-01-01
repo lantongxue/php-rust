@@ -8294,7 +8294,7 @@ pub unsafe fn zm_info_phar(mut zend_module: *mut zend_module_entry) {
     let mut __str: *const ::core::ffi::c_char = b"Phar based on pear/PHP_Archive, original concept by Davey Shafik.\0"
         as *const u8 as *const ::core::ffi::c_char;
     php_output_write(__str, strlen(__str));
-    let mut __str_0: *const ::core::ffi::c_char = if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    let mut __str_0: *const ::core::ffi::c_char = if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         b"<br />\0" as *const u8 as *const ::core::ffi::c_char
     } else {
         b"\n\0" as *const u8 as *const ::core::ffi::c_char
@@ -8303,7 +8303,7 @@ pub unsafe fn zm_info_phar(mut zend_module: *mut zend_module_entry) {
     let mut __str_1: *const ::core::ffi::c_char = b"Phar fully realized by Gregory Beaver and Marcus Boerger.\0"
         as *const u8 as *const ::core::ffi::c_char;
     php_output_write(__str_1, strlen(__str_1));
-    let mut __str_2: *const ::core::ffi::c_char = if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
+    let mut __str_2: *const ::core::ffi::c_char = if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         b"<br />\0" as *const u8 as *const ::core::ffi::c_char
     } else {
         b"\n\0" as *const u8 as *const ::core::ffi::c_char

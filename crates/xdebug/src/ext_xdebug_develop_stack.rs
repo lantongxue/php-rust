@@ -2870,8 +2870,8 @@ pub unsafe fn xdebug_develop_error_cb(
         5117554757328760060 => {
             (*executor_globals.as_ptr()).exit_status = 255 as ::core::ffi::c_int;
             if php_get_module_initialized() {
-                if (*core_globals.as_ptr()).display_errors == 0 && sapi_globals.headers_sent == 0
-                    && sapi_globals.sapi_headers.http_response_code
+                if (*core_globals.as_ptr()).display_errors == 0 && (*sapi_globals.as_ptr()).headers_sent == 0
+                    && (*sapi_globals.as_ptr()).sapi_headers.http_response_code
                         == 200 as ::core::ffi::c_int
                 {
                     let mut ctr: sapi_header_line = sapi_header_line {

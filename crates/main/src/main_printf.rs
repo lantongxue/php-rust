@@ -74,7 +74,7 @@ pub unsafe extern "C" fn php_printf_unchecked(
 // (Round 9) The hand-written `php_output_write` /
 // `php_output_write_unbuffered` that used to live here were deleted:
 // main/output.c is now translated (src/main_output.rs) and the
-// harness wires its direct-write path to the capture (sapi_module.
+// harness wires its direct-write path to the capture ((*sapi_module.as_ptr()).
 // ub_write = capture; see the test harness), so the real
 // implementations take over. `php_printf` / `php_printf_unchecked`
 // above stay hand-written: main/main.c's c2rust versions are not

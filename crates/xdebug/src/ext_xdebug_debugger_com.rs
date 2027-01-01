@@ -1630,7 +1630,7 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
                     .wrapping_sub(1 as size_t),
             ) as *mut zval;
             !dummy.is_null()
-        }) && sapi_globals.headers_sent == 0
+        }) && (*sapi_globals.as_ptr()).headers_sent == 0
     {
         xdebug_log_ex(
             2 as ::core::ffi::c_int,
@@ -1676,7 +1676,7 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
                 dummy_env,
             );
             xdebug_update_ide_key(dummy_env);
-            if sapi_globals.headers_sent == 0 {
+            if (*sapi_globals.as_ptr()).headers_sent == 0 {
                 xdebug_setcookie(
                     b"XDEBUG_SESSION\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
@@ -1707,7 +1707,7 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
             );
             if !xdebug_globals.globals.debugger.ide_key.is_null()
                 && *xdebug_globals.globals.debugger.ide_key as ::core::ffi::c_int != 0
-                && sapi_globals.headers_sent == 0
+                && (*sapi_globals.as_ptr()).headers_sent == 0
             {
                 xdebug_setcookie(
                     b"XDEBUG_SESSION\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1755,7 +1755,7 @@ unsafe fn xdebug_handle_stop_session() {
                 (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                     .wrapping_sub(1 as size_t),
             )
-            .is_null()) && sapi_globals.headers_sent == 0
+            .is_null()) && (*sapi_globals.as_ptr()).headers_sent == 0
     {
         xdebug_setcookie(
             b"XDEBUG_SESSION\0" as *const u8 as *const ::core::ffi::c_char,

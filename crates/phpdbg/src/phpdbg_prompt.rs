@@ -2031,7 +2031,7 @@ pub unsafe fn phpdbg_do_exec(
                            ,
                     ),
                 );
-                *sapi_globals.request_info.argv = _estrndup(
+                *(*sapi_globals.as_ptr()).request_info.argv = _estrndup(
                     (*phpdbg_globals.as_ptr()).exec,
                     (*phpdbg_globals.as_ptr()).exec_len,
                 );
@@ -3203,31 +3203,31 @@ pub unsafe fn phpdbg_do_run(
                     }
                     *end.offset(1 as ::core::ffi::c_int as isize) = last_byte;
                     let ref mut fresh12 = *argv.offset(0 as ::core::ffi::c_int as isize);
-                    *fresh12 = *sapi_globals
+                    *fresh12 = *sapi_globals.get()
                         .request_info
                         .argv
                         .offset(0 as ::core::ffi::c_int as isize);
-                    i = sapi_globals.request_info.argc;
+                    i = (*sapi_globals.as_ptr()).request_info.argc;
                     loop {
                         i -= 1;
                         if !(php_zend_type_core::value_is_nonzero(i)) {
                             break;
                         }
                         _efree(
-                            *sapi_globals.request_info.argv.offset(i as isize)
+                            *(*sapi_globals.as_ptr()).request_info.argv.offset(i as isize)
                                 as *mut ::core::ffi::c_void,
                         );
                     }
-                    _efree(sapi_globals.request_info.argv as *mut ::core::ffi::c_void);
+                    _efree((*sapi_globals.as_ptr()).request_info.argv as *mut ::core::ffi::c_void);
                     argc += 1;
-                    sapi_globals.request_info.argv = _erealloc(
+                    (*sapi_globals.as_ptr()).request_info.argv = _erealloc(
                         argv as *mut ::core::ffi::c_void,
                         (argc as size_t)
                             .wrapping_mul(
                                 ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
                             ),
                     ) as *mut *mut ::core::ffi::c_char;
-                    sapi_globals.request_info.argc = argc;
+                    (*sapi_globals.as_ptr()).request_info.argc = argc;
                     php_build_argv(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)

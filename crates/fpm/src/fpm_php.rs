@@ -519,27 +519,27 @@ unsafe fn fpm_php_set_allowed_clients(
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_script_filename() -> *mut ::core::ffi::c_char {
-    return sapi_globals.request_info.path_translated;
+    return (*sapi_globals.as_ptr()).request_info.path_translated;
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_request_uri() -> *mut ::core::ffi::c_char {
-    return sapi_globals.request_info.request_uri;
+    return (*sapi_globals.as_ptr()).request_info.request_uri;
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_request_method() -> *mut ::core::ffi::c_char {
-    return sapi_globals.request_info.request_method as *mut ::core::ffi::c_char;
+    return (*sapi_globals.as_ptr()).request_info.request_method as *mut ::core::ffi::c_char;
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_query_string() -> *mut ::core::ffi::c_char {
-    return sapi_globals.request_info.query_string;
+    return (*sapi_globals.as_ptr()).request_info.query_string;
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_auth_user() -> *mut ::core::ffi::c_char {
-    return sapi_globals.request_info.auth_user;
+    return (*sapi_globals.as_ptr()).request_info.auth_user;
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_content_length() -> size_t {
-    return sapi_globals.request_info.content_length as size_t;
+    return (*sapi_globals.as_ptr()).request_info.content_length as size_t;
 }
 unsafe fn fpm_php_cleanup(
     mut which: ::core::ffi::c_int,

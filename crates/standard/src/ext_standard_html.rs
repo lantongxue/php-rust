@@ -492,13 +492,13 @@ unsafe fn get_default_charset() -> *mut ::core::ffi::c_char {
             != 0
     {
         return (*core_globals.as_ptr()).internal_encoding;
-    } else if php_zend_type_core::ptr_is_present(sapi_globals.default_charset.is_null())
-        && *sapi_globals
+    } else if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).default_charset.is_null())
+        && *sapi_globals.get()
             .default_charset
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != 0
     {
-        return sapi_globals.default_charset;
+        return (*sapi_globals.as_ptr()).default_charset;
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }

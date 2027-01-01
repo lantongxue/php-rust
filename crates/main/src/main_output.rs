@@ -647,7 +647,7 @@ pub static php_output_direct: php_zend_helpers::SyncCell<php_zend_layout::OptRus
     Some(php_output_stderr)
 });
 unsafe fn php_output_header() {
-    if php_zend_type_core::value_is_zero(sapi_globals.headers_sent) {
+    if php_zend_type_core::value_is_zero((*sapi_globals.as_ptr()).headers_sent) {
         if php_zend_type_core::ptr_is_absent((*output_globals.as_ptr()).output_start_filename.is_null()) {
             if zend_is_compiling() {
                 (*output_globals.as_ptr()).output_start_filename = zend_get_compiled_filename();
@@ -768,7 +768,7 @@ pub unsafe fn php_output_write_unbuffered(
     mut len: size_t,
 ) -> size_t {
     if php_zend_type_core::flags_any_set((*output_globals.as_ptr()).flags, PHP_OUTPUT_ACTIVATED) {
-        return sapi_module.ub_write.expect("non-null function pointer")(str, len);
+        return (*sapi_module.as_ptr()).ub_write.expect("non-null function pointer")(str, len);
     }
     return (*php_output_direct.as_ptr()).expect("non-null function pointer")(str, len);
 }
@@ -1901,7 +1901,7 @@ unsafe fn php_output_op(
     if php_zend_type_core::ptr_is_present(context.out.data.is_null()) && php_zend_type_core::value_is_nonzero(context.out.used) {
         php_output_header();
         if php_zend_type_core::flags_are_clear((*output_globals.as_ptr()).flags, PHP_OUTPUT_DISABLED) {
-            sapi_module.ub_write.expect("non-null function pointer")(
+            (*sapi_module.as_ptr()).ub_write.expect("non-null function pointer")(
                 context.out.data,
                 context.out.used,
             );

@@ -979,27 +979,27 @@ unsafe fn php_iconv_output_handler(
             return FAILURE;
         }
         let mut mimetype_len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-        if php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.mimetype.is_null())
+        if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).sapi_headers.mimetype.is_null())
             && strncasecmp(
-                sapi_globals.sapi_headers.mimetype,
+                (*sapi_globals.as_ptr()).sapi_headers.mimetype,
                 b"text/\0" as *const u8 as *const ::core::ffi::c_char,
                 5 as size_t,
             ) == 0
         {
             let mut s: *const ::core::ffi::c_char = strchr(
-                sapi_globals.sapi_headers.mimetype,
+                (*sapi_globals.as_ptr()).sapi_headers.mimetype,
                 ';' as i32,
             );
             if php_zend_type_core::ptr_is_absent(s.is_null()) {
-                mimetype = sapi_globals.sapi_headers.mimetype;
+                mimetype = (*sapi_globals.as_ptr()).sapi_headers.mimetype;
             } else {
-                mimetype = sapi_globals.sapi_headers.mimetype;
-                mimetype_len = s.offset_from(sapi_globals.sapi_headers.mimetype)
+                mimetype = (*sapi_globals.as_ptr()).sapi_headers.mimetype;
+                mimetype_len = s.offset_from((*sapi_globals.as_ptr()).sapi_headers.mimetype)
                     as ::core::ffi::c_long as ::core::ffi::c_int;
             }
-        } else if php_zend_type_core::value_is_nonzero(sapi_globals.sapi_headers.send_default_content_type) {
-            mimetype = (if php_zend_type_core::ptr_is_present(sapi_globals.default_mimetype.is_null()) {
-                sapi_globals.default_mimetype as *const ::core::ffi::c_char
+        } else if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).sapi_headers.send_default_content_type) {
+            mimetype = (if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).default_mimetype.is_null()) {
+                (*sapi_globals.as_ptr()).default_mimetype as *const ::core::ffi::c_char
             } else {
                 SAPI_DEFAULT_MIMETYPE.as_ptr()
             }) as *mut ::core::ffi::c_char;
@@ -1054,7 +1054,7 @@ unsafe fn php_iconv_output_handler(
                         true,
                     )
             {
-                sapi_globals.sapi_headers.send_default_content_type = 0
+                (*sapi_globals.as_ptr()).sapi_headers.send_default_content_type = 0
                     as ::core::ffi::c_uchar;
                 php_output_handler_hook(PHP_OUTPUT_HANDLER_HOOK_IMMUTABLE, NULL_0);
             }

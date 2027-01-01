@@ -726,7 +726,7 @@ pub unsafe extern "C" fn fpm_log_write(
                     }
                     if !test {
                         let mut env: *mut ::core::ffi::c_char = fcgi_getenv(
-                            sapi_globals.server_context as *mut fcgi_request,
+                            (*sapi_globals.as_ptr()).server_context as *mut fcgi_request,
                             &raw mut format as *mut ::core::ffi::c_char,
                             strlen(&raw mut format as *mut ::core::ffi::c_char)
                                 as ::core::ffi::c_int,
@@ -885,8 +885,7 @@ pub unsafe extern "C" fn fpm_log_write(
                         let mut pos: zend_llist_position = ::core::ptr::null_mut::<
                             zend_llist_element,
                         >();
-                        let mut sapi_headers: *mut sapi_headers_struct = &raw mut sapi_globals
-                            .sapi_headers;
+                        let mut sapi_headers: *mut sapi_headers_struct = &raw mut (*sapi_globals.as_ptr()).sapi_headers;
                         let mut format_len: size_t = strlen(
                             &raw mut format as *mut ::core::ffi::c_char,
                         );
@@ -1022,7 +1021,7 @@ pub unsafe extern "C" fn fpm_log_write(
                         zlog_stream_format(
                             stream,
                             b"%d\0" as *const u8 as *const ::core::ffi::c_char,
-                            sapi_globals.sapi_headers.http_response_code,
+                            (*sapi_globals.as_ptr()).sapi_headers.http_response_code,
                         );
                     }
                 }
@@ -1196,12 +1195,12 @@ unsafe fn fpm_access_log_suppress(
     {
         return 0 as ::core::ffi::c_int;
     }
-    if sapi_globals.sapi_headers.http_response_code < 200 as ::core::ffi::c_int
-        || sapi_globals.sapi_headers.http_response_code > 299 as ::core::ffi::c_int
+    if (*sapi_globals.as_ptr()).sapi_headers.http_response_code < 200 as ::core::ffi::c_int
+        || (*sapi_globals.as_ptr()).sapi_headers.http_response_code > 299 as ::core::ffi::c_int
     {
         return 0 as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_positive(sapi_globals.request_info.content_length) {
+    if php_zend_type_core::value_is_positive((*sapi_globals.as_ptr()).request_info.content_length) {
         return 0 as ::core::ffi::c_int;
     }
     let mut kv: *mut key_value_s = fpm_access_suppress_paths.get();

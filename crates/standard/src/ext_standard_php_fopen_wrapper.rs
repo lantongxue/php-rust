@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_helpers::sys::{stdin, stdout, stderr};
@@ -130,7 +131,6 @@ extern "C" {
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    static mut sapi_globals: sapi_globals_struct;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -495,8 +495,8 @@ unsafe fn php_stream_input_read(
 ) -> ssize_t {
     let mut input: *mut php_stream_input_t = (*stream).abstract_0 as *mut php_stream_input_t;
     let mut read: ssize_t = 0;
-    if php_zend_type_core::value_is_zero(sapi_globals.post_read)
-        && sapi_globals.read_post_bytes
+    if php_zend_type_core::value_is_zero((*sapi_globals.as_ptr()).post_read)
+        && (*sapi_globals.as_ptr()).read_post_bytes
             < ((*input).position as size_t).wrapping_add(count) as int64_t
     {
         let mut read_bytes: size_t = sapi_read_post_block(buf, count);
@@ -712,7 +712,7 @@ unsafe fn php_stream_url_wrap_php(
             1 as size_t,
             ::core::mem::size_of::<php_stream_input_t>() as size_t,
         ) as *mut php_stream_input_t;
-        (*input).body = sapi_globals.request_info.request_body as *mut php_stream;
+        (*input).body = (*sapi_globals.as_ptr()).request_info.request_body as *mut php_stream;
         if php_zend_type_core::ptr_is_present((*input).body.is_null()) {
             _php_stream_seek((*input).body, 0 as zend_off_t, SEEK_SET);
         } else {
@@ -721,7 +721,7 @@ unsafe fn php_stream_url_wrap_php(
                 0x4000 as size_t,
                 (*core_globals.as_ptr()).upload_tmp_dir,
             );
-            sapi_globals.request_info.request_body = (*input).body as *mut _php_stream;
+            (*sapi_globals.as_ptr()).request_info.request_body = (*input).body as *mut _;
         }
         return _php_stream_alloc(
             &raw const php_stream_input_ops as *const _,
@@ -743,7 +743,7 @@ unsafe fn php_stream_url_wrap_php(
             return ::core::ptr::null_mut::<php_stream>();
         }
         if strcmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
         {
@@ -760,7 +760,7 @@ unsafe fn php_stream_url_wrap_php(
         }
     } else if strcasecmp(path, b"stdout\0" as *const u8 as *const ::core::ffi::c_char) == 0 {
         if strcmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
         {
@@ -779,7 +779,7 @@ unsafe fn php_stream_url_wrap_php(
         }
     } else if strcasecmp(path, b"stderr\0" as *const u8 as *const ::core::ffi::c_char) == 0 {
         if strcmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
         {
@@ -807,7 +807,7 @@ unsafe fn php_stream_url_wrap_php(
         let mut fildes_ori: zend_long = 0;
         let mut dtablesize: ::core::ffi::c_int = 0;
         if strcmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) != 0
         {

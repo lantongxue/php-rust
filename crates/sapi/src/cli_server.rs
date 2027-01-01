@@ -1420,7 +1420,7 @@ fn log_line(msg: &str) {
 /// (sapi/cli/php_cli_server.c:800) — the cli-server SAPI's
 /// log_message: the server log write (sapi_cli_server_log_write,
 /// php_cli_server.c:771: "[date] msg", log level 3, always on at
-/// the default level). Wired as sapi_module.log_message in server
+/// the default level). Wired as (*sapi_module.as_ptr()).log_message in server
 /// mode (see the SAPI wiring in harness.rs); the CLI keeps
 /// sapi_cli_log_message's bare eprintln. php_log_err_with_severity
 /// calls it when error_log is unset, so -S log lines (startup
@@ -3587,7 +3587,7 @@ fn build_server_vars(
     // strchr so nothing registers — all reproduced by the
     // translated function itself).
     unsafe {
-        let ri = &crate::zend_alloc_shim_generated::sapi_globals.request_info;
+        let ri = &(*crate::zend_alloc_shim_generated::sapi_globals.as_ptr()).request_info;
         let auth_str = |p: *const std::ffi::c_char| -> Option<String> {
             if crate::zend_type_core::ptr_is_absent(p.is_null()) {
                 None
@@ -3715,7 +3715,7 @@ pub fn server_ub_write(bytes: &[u8]) -> bool {
 }
 
 /// Round 506: sapi_cli_server_send_headers
-/// (php_cli_server.c:551-589), wired as sapi_module.send_headers
+/// (php_cli_server.c:551-589), wired as (*sapi_module.as_ptr()).send_headers
 /// in server mode (harness.rs). Writes the status line +
 /// essential headers + stored header lines to the current
 /// client socket; returns SAPI_HEADER_SENT_SUCCESSFULLY (1),
@@ -3737,7 +3737,7 @@ pub unsafe fn sapi_cli_server_send_headers(
         Some(c) => c,
         None => return 1,
     };
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).request_info.no_headers || client.headers_written {
         return 1;
     }
@@ -4019,7 +4019,7 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
                 // translated function only sets auth_password when
                 // it is non-empty), and a non-Basic/Digest request
                 // after a Basic one must show nothing.
-                let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+                let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
                 (*sg).request_info.auth_user = ::core::ptr::null_mut();
                 (*sg).request_info.auth_password = ::core::ptr::null_mut();
                 (*sg).request_info.auth_digest = ::core::ptr::null_mut();

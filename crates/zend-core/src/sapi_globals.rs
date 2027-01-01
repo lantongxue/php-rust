@@ -29,9 +29,9 @@ pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBody
 pub type sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_module_struct = php_zend_layout::SapiModuleStruct<zval, HashTable, zend_stat_t, sapi_header_struct, sapi_header_op_enum, sapi_headers_struct, zend_result, uid_t, gid_t, zend_function_entry>;
 #[no_mangle]
-pub static mut sapi_globals: sapi_globals_struct = unsafe { ::core::mem::zeroed() };
+pub static sapi_globals: php_zend_helpers::SyncCell<sapi_globals_struct> = php_zend_helpers::SyncCell::new(unsafe { ::core::mem::zeroed() });
 #[no_mangle]
-pub static mut sapi_module: sapi_module_struct = unsafe { ::core::mem::zeroed() };
+pub static sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zend_helpers::SyncCell::new(unsafe { ::core::mem::zeroed() });
 pub type php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub static core_globals: php_zend_helpers::SyncCell<php_core_globals> = php_zend_helpers::SyncCell::new(unsafe { ::core::mem::zeroed() });
 pub type _php_stream_context = php_zend_layout::PhpStreamContext<zval, zend_resource, ssize_t>;

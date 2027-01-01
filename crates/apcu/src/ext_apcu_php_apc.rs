@@ -1181,7 +1181,7 @@ pub unsafe fn zm_startup_apcu(
     apc_lock_init();
     apc_mutex_init();
     if !(*apcu_globals.as_ptr()).enable_cli
-        && strcmp(sapi_module.name, b"cli\0" as *const u8 as *const ::core::ffi::c_char)
+        && strcmp((*sapi_module.as_ptr()).name, b"cli\0" as *const u8 as *const ::core::ffi::c_char)
             == 0
     {
         (*apcu_globals.as_ptr()).enabled = false;

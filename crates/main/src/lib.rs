@@ -6,7 +6,7 @@
 //! still contain translated unsafe FFI code, quarantined to
 //! this crate; native dependency: none (libc only).
 //! `crate::zend_API::VaListImpl` resolves to the local valist
-//! copy; sapi_globals/sapi_module to extern declarations of
+//! copy; sapi_globals.get()/sapi_module.get() to extern declarations of
 //! the main crate's #[no_mangle] statics. The main crate
 //! re-exports the modules so existing paths keep working and
 //! main-line merges stay small.

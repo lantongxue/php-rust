@@ -4521,34 +4521,34 @@ pub unsafe fn zif_mb_output_handler(
     if php_zend_type_core::flags_any_set(arg_status, PHP_OUTPUT_HANDLER_START as zend_long) {
         let mut free_mimetype: bool = php_zend_type_core::value_is_nonzero(false_0);
         let mut mimetype: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        if php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.mimetype.is_null())
+        if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).sapi_headers.mimetype.is_null())
             && php_zend_type_core::ptr_is_present((*mbstring_globals.as_ptr()).http_output_conv_mimetypes.is_null())
             && _php_mb_match_regex(
                 (*mbstring_globals.as_ptr()).http_output_conv_mimetypes,
-                sapi_globals.sapi_headers.mimetype,
-                strlen(sapi_globals.sapi_headers.mimetype),
+                (*sapi_globals.as_ptr()).sapi_headers.mimetype,
+                strlen((*sapi_globals.as_ptr()).sapi_headers.mimetype),
             ) != 0
         {
             let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-            s = strchr(sapi_globals.sapi_headers.mimetype, ';' as i32);
+            s = strchr((*sapi_globals.as_ptr()).sapi_headers.mimetype, ';' as i32);
             if php_zend_type_core::ptr_is_absent(s.is_null()) {
-                mimetype = _estrdup(sapi_globals.sapi_headers.mimetype);
+                mimetype = _estrdup((*sapi_globals.as_ptr()).sapi_headers.mimetype);
             } else {
                 mimetype = _estrndup(
-                    sapi_globals.sapi_headers.mimetype,
-                    s.offset_from(sapi_globals.sapi_headers.mimetype) as ::core::ffi::c_long
+                    (*sapi_globals.as_ptr()).sapi_headers.mimetype,
+                    s.offset_from((*sapi_globals.as_ptr()).sapi_headers.mimetype) as ::core::ffi::c_long
                         as size_t,
                 );
             }
             free_mimetype = php_zend_type_core::value_is_nonzero(true_0);
-        } else if php_zend_type_core::value_is_nonzero(sapi_globals.sapi_headers.send_default_content_type) {
-            mimetype = (if php_zend_type_core::ptr_is_present(sapi_globals.default_mimetype.is_null()) {
-                sapi_globals.default_mimetype as *const ::core::ffi::c_char
+        } else if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).sapi_headers.send_default_content_type) {
+            mimetype = (if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).default_mimetype.is_null()) {
+                (*sapi_globals.as_ptr()).default_mimetype as *const ::core::ffi::c_char
             } else {
                 SAPI_DEFAULT_MIMETYPE.as_ptr()
             }) as *mut ::core::ffi::c_char;
         }
-        if php_zend_type_core::value_is_nonzero(sapi_globals.sapi_headers.send_default_content_type as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).sapi_headers.send_default_content_type as ::core::ffi::c_int)
             || php_zend_type_core::value_is_nonzero(free_mimetype as ::core::ffi::c_int)
         {
             let mut charset: *const ::core::ffi::c_char = (*encoding).mime_name;
@@ -4577,7 +4577,7 @@ pub unsafe fn zif_mb_output_handler(
                         true,
                     ) != FAILURE as ::core::ffi::c_int
                     {
-                        sapi_globals.sapi_headers.send_default_content_type =
+                        (*sapi_globals.as_ptr()).sapi_headers.send_default_content_type =
                             0 as ::core::ffi::c_uchar;
                     }
                 }

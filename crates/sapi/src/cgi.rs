@@ -262,7 +262,7 @@ pub unsafe fn sapi_fcgi_read_post(
     buffer: *mut c_char,
     count_bytes: usize,
 ) -> usize {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     let request =
         (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
     let remaining =
@@ -292,7 +292,7 @@ pub unsafe fn sapi_fcgi_getenv(
     name: *const c_char,
     name_len: usize,
 ) -> *mut c_char {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     let request =
         (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
     let ret = crate::main_fastcgi::fcgi_getenv(
@@ -308,7 +308,7 @@ pub unsafe fn sapi_fcgi_getenv(
 
 /// sapi_fcgi_read_cookies (cgi_main.c:648-653).
 pub unsafe fn sapi_fcgi_read_cookies() -> *mut c_char {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     let request =
         (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
     crate::main_fastcgi::fcgi_getenv(
@@ -404,7 +404,7 @@ const SAPI_CGI_MAX_HEADER_LENGTH: usize = 1024;
 pub unsafe fn sapi_cgi_send_headers(
     sapi_headers: *mut sapi_headers_struct,
 ) -> c_int {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     let mut ignore_status = false;
     let mut response_status = (*sg).sapi_headers.http_response_code;
 
@@ -560,7 +560,7 @@ pub unsafe fn sapi_cgi_read_post(
     buffer: *mut c_char,
     count_bytes: usize,
 ) -> usize {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     let remaining =
         ((*sg).request_info.content_length - (*sg).read_post_bytes)
             as usize;
@@ -621,7 +621,7 @@ pub unsafe fn sapi_cgi_log_message(
         return;
     }
     if is_fastcgi() && (*CGI_GLOBALS.as_ptr()).fcgi_logging {
-        let sg = &raw mut sapi_globals;
+        let sg = sapi_globals.as_ptr();
         let request = (*sg).server_context
             as *mut crate::main_fastcgi::fcgi_request;
         if crate::zend_type_core::ptr_is_present(request.is_null()) {
@@ -704,7 +704,7 @@ unsafe fn cgi_import_environment_variables(
     // cgi_main.c:684-687: the FastCGI params load on top of the
     // regular environment import.
     if is_fastcgi() {
-        let sg = &raw mut sapi_globals;
+        let sg = sapi_globals.as_ptr();
         let request = (*sg).server_context
             as *mut crate::main_fastcgi::fcgi_request;
         crate::main_fastcgi::fcgi_loadenv(
@@ -738,7 +738,7 @@ unsafe fn cgi_php_load_env_var(
     } else {
         5
     };
-    let module = &raw mut sapi_module;
+    let module = sapi_module.as_ptr();
     let mut val_ptr = val;
     let mut new_val_len: usize = 0;
     let pass = match (*module).input_filter {
@@ -784,8 +784,8 @@ pub unsafe fn sapi_cgi_register_variables(
     {
         import_env(std::mem::transmute(track_vars_array));
     }
-    let sg = &raw mut sapi_globals;
-    let module = &raw mut sapi_module;
+    let sg = sapi_globals.as_ptr();
+    let module = sapi_module.as_ptr();
     let php_self: Vec<u8> = if (*CGI_GLOBALS.as_ptr()).fix_pathinfo {
         let script_name = (*sg).request_info.request_uri;
         // cgi_main.c:706-712: PATH_INFO from the FastCGI params
@@ -970,7 +970,7 @@ unsafe fn php_cgi_ini_activate_user_config(
 /// per-dir config and .user.ini activation. FAILURE (-1) when
 /// path_translated is NULL (sapi_activate ignores the result).
 pub unsafe fn sapi_cgi_activate() -> c_int {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     if crate::zend_type_core::ptr_is_absent((*sg).request_info.path_translated.is_null()) {
         return -1;
     }
@@ -1064,7 +1064,7 @@ pub unsafe fn sapi_cgi_activate() -> c_int {
 /// this at request end through sapi_deactivate_module, like
 /// C's php_request_shutdown.
 pub unsafe fn sapi_cgi_deactivate() -> c_int {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     if (*sg).sapi_started {
         if is_fastcgi() {
             if !FCGI_PARENT.get()
@@ -1168,7 +1168,7 @@ unsafe fn putenv_c(
 pub unsafe fn init_request_info(
     request: *mut crate::main_fastcgi::fcgi_request,
 ) {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     let has_env =
         crate::main_fastcgi::fcgi_has_env(request) != 0;
     let env_script_filename =
@@ -1516,7 +1516,7 @@ pub unsafe fn zif_apache_request_headers_cgi(
         crate::zend_hash::_zend_new_array(0) as *mut crate::zend::zend_array;
     (*return_value).u1.type_info = crate::zend_API::IS_ARRAY_EX as u32;
     if is_fastcgi() {
-        let sg = &raw mut sapi_globals;
+        let sg = sapi_globals.as_ptr();
         let request = (*sg).server_context
             as *mut crate::main_fastcgi::fcgi_request;
         crate::main_fastcgi::fcgi_loadenv(

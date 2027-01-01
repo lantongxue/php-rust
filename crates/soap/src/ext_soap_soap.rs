@@ -1991,7 +1991,7 @@ pub unsafe fn zm_shutdown_soap(
             break;
         }
     }
-    zend_error_cb = old_error_handler.get();
+    zend_error_cb.set(old_error_handler.get());
     zend_hash_destroy(php_soap_defEnc.as_ptr());
     zend_hash_destroy(php_soap_defEncIndex.as_ptr());
     zend_hash_destroy(php_soap_defEncNs.as_ptr());
@@ -2144,7 +2144,7 @@ pub unsafe fn zm_startup_soap(
     );
     register_soap_symbols(module_number);
     // Round 531: see above; in CLI mode the harness resets
-    // zend_error_cb to cli_error_cb before each request, so the
+    // zend_error_cb.get() to cli_error_cb before each request, so the
     // capture re-runs and old stays the CLI handler like C's
     // php_error_cb.
     // Round 610: never capture Xdebug's error cb. Xdebug's
@@ -2154,18 +2154,18 @@ pub unsafe fn zm_startup_soap(
     // soap -> xdebug -> develop -> soap loop (stack overflow
     // on the second request of a lib-test process). C runs
     // MINIT once, before Xdebug's RINIT ever installs its cb.
-    if zend_error_cb.map(|f| f as usize)
+    if (*zend_error_cb.as_ptr()).map(|f| f as usize)
         != Some(soap_error_handler as usize)
-        && zend_error_cb.map(|f| f as usize)
+        && (*zend_error_cb.as_ptr()).map(|f| f as usize)
             != (*xdebug_new_error_cb.as_ptr()).map(|f| f as usize)
     {
-        old_error_handler.set(zend_error_cb);
+        old_error_handler.set(zend_error_cb.get());
     }
-    zend_error_cb = Some(
+    zend_error_cb.set(Some(
         soap_error_handler
            ,
     )
-       ;
+       );
     // Round 531: persistent interned "en", created once (C MINIT
     // runs once; re-creating per request would leak/replace it).
     // Round 550: under the real startup path (phpdbg cleaning
@@ -4837,13 +4837,13 @@ pub unsafe fn zim_SoapServer_handle(
             ::core::ptr::null_mut::<zend_string>(),
         );
     }
-    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.request_method.is_null())
+    if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.request_method.is_null())
         && strcmp(
-            sapi_globals.request_info.request_method,
+            (*sapi_globals.as_ptr()).request_info.request_method,
             b"GET\0" as *const u8 as *const ::core::ffi::c_char,
-        ) == 0 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present(sapi_globals.request_info.query_string.is_null())
+        ) == 0 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.query_string.is_null())
         && strcasecmp(
-            sapi_globals.request_info.query_string,
+            (*sapi_globals.as_ptr()).request_info.query_string,
             b"wsdl\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0 as ::core::ffi::c_int
     {
@@ -4923,10 +4923,10 @@ pub unsafe fn zim_SoapServer_handle(
         );
     }
     if php_zend_type_core::ptr_is_absent(arg.is_null()) {
-        if php_zend_type_core::ptr_is_present(sapi_globals.request_info.request_body.is_null())
+        if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.request_body.is_null())
             && 0 as ::core::ffi::c_int
                 == _php_stream_seek(
-                    sapi_globals.request_info.request_body as *mut php_stream,
+                    (*sapi_globals.as_ptr()).request_info.request_body as *mut php_stream,
                     0 as zend_off_t,
                     SEEK_SET,
                 )
@@ -5012,7 +5012,7 @@ pub unsafe fn zim_SoapServer_handle(
                         zend_array_destroy(filter_params.value.arr as *mut HashTable);
                         if php_zend_type_core::ptr_is_present(zf.is_null()) {
                             _php_stream_filter_append(
-                                &raw mut (*sapi_globals.request_info.request_body)
+                                &raw mut (*(*sapi_globals.as_ptr()).request_info.request_body)
                                     .readfilters,
                                 zf,
                             );
@@ -6361,8 +6361,8 @@ unsafe fn soap_real_error_handler(
     _old_in_compilation = (*compiler_globals.as_ptr()).in_compilation;
     _old_current_execute_data = (*executor_globals.as_ptr()).current_execute_data
         as *mut zend_execute_data;
-    _old_http_response_code = sapi_globals.sapi_headers.http_response_code;
-    _old_http_status_line = sapi_globals.sapi_headers.http_status_line;
+    _old_http_response_code = (*sapi_globals.as_ptr()).sapi_headers.http_response_code;
+    _old_http_status_line = (*sapi_globals.as_ptr()).sapi_headers.http_status_line;
     if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).error_object.value.obj.is_null())
         && instanceof_function(
             (*(*soap_globals.as_ptr()).error_object.value.obj).ce,
@@ -6491,7 +6491,7 @@ unsafe fn soap_real_error_handler(
             fault_0 = 1 as ::core::ffi::c_int;
         }
         (*core_globals.as_ptr()).display_errors = 0 as uint8_t;
-        sapi_globals.sapi_headers.http_status_line = ::core::ptr::null_mut::<
+        (*sapi_globals.as_ptr()).sapi_headers.http_status_line = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
         let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
@@ -6509,8 +6509,8 @@ unsafe fn soap_real_error_handler(
                 .expect(
                     "non-null function pointer",
                 )(error_num, error_filename, error_lineno, message);
-            if php_zend_type_core::ptr_is_absent(sapi_globals.sapi_headers.http_status_line.is_null()) {
-                sapi_globals.sapi_headers.http_status_line = _old_http_status_line;
+            if php_zend_type_core::ptr_is_absent((*sapi_globals.as_ptr()).sapi_headers.http_status_line.is_null()) {
+                (*sapi_globals.as_ptr()).sapi_headers.http_status_line = _old_http_status_line;
             } else if php_zend_type_core::ptr_is_present(_old_http_status_line.is_null()) {
                 _efree(_old_http_status_line as *mut ::core::ffi::c_void);
             }
@@ -6519,14 +6519,14 @@ unsafe fn soap_real_error_handler(
             (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
             (*executor_globals.as_ptr()).current_execute_data = _old_current_execute_data
                 as *mut _zend_execute_data;
-            if php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.http_status_line.is_null()) {
+            if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).sapi_headers.http_status_line.is_null()) {
                 _efree(
-                    sapi_globals.sapi_headers.http_status_line
+                    (*sapi_globals.as_ptr()).sapi_headers.http_status_line
                         as *mut ::core::ffi::c_void,
                 );
             }
-            sapi_globals.sapi_headers.http_status_line = _old_http_status_line;
-            sapi_globals.sapi_headers.http_response_code = _old_http_response_code;
+            (*sapi_globals.as_ptr()).sapi_headers.http_status_line = _old_http_status_line;
+            (*sapi_globals.as_ptr()).sapi_headers.http_response_code = _old_http_response_code;
         }
         (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         (*core_globals.as_ptr()).display_errors = old as uint8_t;

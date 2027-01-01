@@ -3484,7 +3484,7 @@ unsafe fn sccp_visit_instr(
                     ::core::ptr::null_mut::<zval>(),
                 ];
                 let mut func: *mut zend_function =
-                    *zend_flf_functions.offset((*opline).extended_value as isize);
+                    *(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize);
                 let mut num_args: uint32_t =
                     ((*opline).opcode as ::core::ffi::c_int - ZEND_FRAMELESS_ICALL_0) as uint32_t;
                 let mut current_block_1171: u64;

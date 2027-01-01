@@ -1966,7 +1966,7 @@ pub unsafe fn zim_Phar_webPhar(
     let mut not_cgi: ::core::ffi::c_int = 0;
     let mut phar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     let mut info: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
-    let mut sapi_mod_name_len: size_t = strlen(sapi_module.name);
+    let mut sapi_mod_name_len: size_t = strlen((*sapi_module.as_ptr()).name);
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"|s!s!s!af!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1998,34 +1998,34 @@ pub unsafe fn zim_Phar_webPhar(
         }
         return;
     }
-    if !(php_zend_type_core::ptr_is_present(sapi_globals.request_info.request_method.is_null())
-        && php_zend_type_core::ptr_is_present(sapi_globals.request_info.request_uri.is_null())
+    if !(php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.request_method.is_null())
+        && php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.request_uri.is_null())
         && (strcmp(
-            sapi_globals.request_info.request_method,
+            (*sapi_globals.as_ptr()).request_info.request_method,
             b"GET\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
             || strcmp(
-                sapi_globals.request_info.request_method,
+                (*sapi_globals.as_ptr()).request_info.request_method,
                 b"POST\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0
             || strcmp(
-                sapi_globals.request_info.request_method,
+                (*sapi_globals.as_ptr()).request_info.request_method,
                 b"DELETE\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0
             || strcmp(
-                sapi_globals.request_info.request_method,
+                (*sapi_globals.as_ptr()).request_info.request_method,
                 b"HEAD\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0
             || strcmp(
-                sapi_globals.request_info.request_method,
+                (*sapi_globals.as_ptr()).request_info.request_method,
                 b"OPTIONS\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0
             || strcmp(
-                sapi_globals.request_info.request_method,
+                (*sapi_globals.as_ptr()).request_info.request_method,
                 b"PATCH\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0
             || strcmp(
-                sapi_globals.request_info.request_method,
+                (*sapi_globals.as_ptr()).request_info.request_method,
                 b"PUT\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0))
     {
@@ -2048,7 +2048,7 @@ pub unsafe fn zim_Phar_webPhar(
         == (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
             .wrapping_sub(1 as usize)
         && strncmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"cgi-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -2057,7 +2057,7 @@ pub unsafe fn zim_Phar_webPhar(
             == (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
                 .wrapping_sub(1 as usize)
             && strncmp(
-                sapi_module.name,
+                (*sapi_module.as_ptr()).name,
                 b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -2066,7 +2066,7 @@ pub unsafe fn zim_Phar_webPhar(
             == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
                 .wrapping_sub(1 as usize)
             && strncmp(
-                sapi_module.name,
+                (*sapi_module.as_ptr()).name,
                 b"cgi\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -2075,7 +2075,7 @@ pub unsafe fn zim_Phar_webPhar(
             == (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
                 .wrapping_sub(1 as usize)
             && strncmp(
-                sapi_module.name,
+                (*sapi_module.as_ptr()).name,
                 b"litespeed\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -2423,7 +2423,7 @@ pub unsafe fn zim_Phar_webPhar(
             }
         }
     } else {
-        path_info = sapi_globals.request_info.request_uri;
+        path_info = (*sapi_globals.as_ptr()).request_info.request_uri;
         pt = strstr(path_info, basename);
         if php_zend_type_core::ptr_is_absent(pt.is_null()) {
             current_block = 2942604368452602584;

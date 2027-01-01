@@ -15902,7 +15902,7 @@ pub unsafe fn zm_startup_ffi(
     // ffi.enable, ffi.preload) registers Once in the harness
     // INI_INIT, like the other extensions.
     (*ffi_globals.as_ptr()).is_cli = strcmp(
-        sapi_module.name,
+        (*sapi_module.as_ptr()).name,
         b"cli\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int;
     zend_ffi_exception_ce.set(register_class_FFI_Exception(zend_ce_error.get()));

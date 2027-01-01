@@ -1,3 +1,4 @@
+use php_zend_core::zend::zend_error_cb;
 use php_zend_core::zend_exceptions::zend_throw_exception_hook;
 use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_closures::zend_ce_closure;
@@ -124,7 +125,6 @@ extern "C" {
         lineno: ::core::ffi::c_int,
     );
     fn xdebug_control_socket_dispatch();
-    static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
@@ -1971,7 +1971,7 @@ unsafe fn xdebug_execute_internal_begin(
         );
     }
     if check_soap_call(fse, execute_data) != 0 {
-        (*fse).soap_error_cb = zend_error_cb;
+        (*fse).soap_error_cb = zend_error_cb.get();
         xdebug_base_use_original_error_cb();
     }
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
@@ -2005,7 +2005,7 @@ unsafe fn xdebug_execute_internal_end(
         xdebug_profiler_execute_internal_end(fse);
     }
     if (*fse).soap_error_cb.is_some() {
-        zend_error_cb = (*fse).soap_error_cb;
+        zend_error_cb.set((*fse).soap_error_cb);
     }
     if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
@@ -2298,7 +2298,7 @@ pub unsafe fn xdebug_base_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    xdebug_old_error_cb.set(zend_error_cb);
+    xdebug_old_error_cb.set(zend_error_cb.get());
     xdebug_new_error_cb.set(Some(
         xdebug_error_cb
            ,
@@ -2534,10 +2534,10 @@ unsafe fn xdebug_error_cb(
     };
 }
 pub unsafe fn xdebug_base_use_original_error_cb() {
-    zend_error_cb = xdebug_old_error_cb.get();
+    zend_error_cb.set(xdebug_old_error_cb.get());
 }
 pub unsafe fn xdebug_base_use_xdebug_error_cb() {
-    zend_error_cb = xdebug_new_error_cb.get();
+    zend_error_cb.set(xdebug_new_error_cb.get());
 }
 unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
     let mut code: *mut zval = ::core::ptr::null_mut::<zval>();

@@ -560,14 +560,14 @@ pub unsafe fn mbstr_treat_data(
             return;
         }
         PARSE_GET => {
-            c_var = sapi_globals.request_info.query_string;
+            c_var = (*sapi_globals.as_ptr()).request_info.query_string;
             if php_zend_type_core::ptr_is_present(c_var.is_null()) && php_zend_type_core::value_is_nonzero(*c_var as ::core::ffi::c_int) {
                 res = _estrdup(c_var);
                 free_buffer = 1 as ::core::ffi::c_int;
             }
         }
         PARSE_COOKIE => {
-            c_var = sapi_globals.request_info.cookie_data;
+            c_var = (*sapi_globals.as_ptr()).request_info.cookie_data;
             if php_zend_type_core::ptr_is_present(c_var.is_null()) && php_zend_type_core::value_is_nonzero(*c_var as ::core::ffi::c_int) {
                 res = _estrdup(c_var);
                 free_buffer = 1 as ::core::ffi::c_int;
@@ -726,12 +726,12 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                         &raw mut strtok_buf,
                     );
                 }
-                max_input_vars = if sapi_globals.request_parse_body_context.options_cache
+                max_input_vars = if (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
                     [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
                     .set as ::core::ffi::c_int
                     != 0
                 {
-                    sapi_globals.request_parse_body_context.options_cache
+                    (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
                         [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
                         .value
                 } else {
@@ -814,7 +814,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                                 &raw mut (*converted_val).val as *mut ::core::ffi::c_char,
                                 (*converted_val).len,
                             );
-                            if sapi_module.input_filter.expect("non-null function pointer")(
+                            if (*sapi_module.as_ptr()).input_filter.expect("non-null function pointer")(
                                 (*info).data_type,
                                 &raw mut (*converted_var).val as *mut ::core::ffi::c_char,
                                 &raw mut val,
@@ -839,7 +839,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                                 *val_list.offset(n as isize),
                                 *len_list.offset(n as isize),
                             );
-                            if sapi_module.input_filter.expect("non-null function pointer")(
+                            if (*sapi_module.as_ptr()).input_filter.expect("non-null function pointer")(
                                 (*info).data_type,
                                 var,
                                 &raw mut val,
@@ -897,12 +897,12 @@ pub unsafe fn php_mb_post_handler(
     info.from_encodings = (*mbstring_globals.as_ptr()).http_input_list;
     info.num_from_encodings = (*mbstring_globals.as_ptr()).http_input_list_size;
     _php_stream_seek(
-        sapi_globals.request_info.request_body as *mut php_stream,
+        (*sapi_globals.as_ptr()).request_info.request_body as *mut php_stream,
         0 as zend_off_t,
         SEEK_SET,
     );
     post_data_str = _php_stream_copy_to_mem(
-        sapi_globals.request_info.request_body as *mut php_stream,
+        (*sapi_globals.as_ptr()).request_info.request_body as *mut php_stream,
         -(1 as ::core::ffi::c_int) as size_t,
         false,
     );

@@ -261,7 +261,7 @@ static OUTPUT_ACTIVE: std::sync::atomic::AtomicBool =
 /// the OUTPUT clear) for cli_mode only; the e2e tests keep the
 /// capturing mode, so their assertions are unaffected.
 fn output_write(bytes: &[u8]) {
-    // Round 552: under php-cgi FastCGI, sapi_module.ub_write is
+    // Round 552: under php-cgi FastCGI, (*sapi_module.as_ptr()).ub_write is
     // sapi_fcgi_ub_write (cgi_main.c:1862): every write while a
     // FastCGI request is in flight goes out as FCGI_STDOUT
     // records — including the request-tail writes after
@@ -1294,7 +1294,7 @@ unsafe fn cli_register_file_handles() {
 }
 
 /// Round 17: set the executable path for PHP_BINARY (sapi/cli/php.c
-/// do_cli sets sapi_module.executable_location = argv[0], and
+/// do_cli sets (*sapi_module.as_ptr()).executable_location = argv[0], and
 /// php_module_startup's php_binary_init resolves it into
 /// (*core_globals.as_ptr()).php_binary, from which register_main_symbols builds
 /// the PHP_BINARY constant per request). The harness never calls
@@ -1307,7 +1307,7 @@ unsafe fn cli_register_file_handles() {
 /// as in round 16.
 pub unsafe fn set_executable_location(path: &str) {
     let c = CString::new(path).unwrap().into_raw();
-    shim::sapi_module.executable_location = c;
+    (*shim::sapi_module.as_ptr()).executable_location = c;
     (*mm::core_globals.as_ptr()).php_binary = c;
 }
 
@@ -1316,11 +1316,11 @@ pub unsafe fn set_executable_location(path: &str) {
 /// `run_script_named`, so they are in place when `request_startup`
 /// runs `php_init_config` (once per process, before the ini tables
 /// are registered):
-/// - `set_ini_file`: `-c <path>` → `sapi_module.php_ini_path_override`
+/// - `set_ini_file`: `-c <path>` → `(*sapi_module.as_ptr()).php_ini_path_override`
 ///   (a file, or a directory to look for php.ini in, like C).
-/// - `set_no_ini`: `-n` → `sapi_module.php_ini_ignore = 1` (no
+/// - `set_no_ini`: `-n` → `(*sapi_module.as_ptr()).php_ini_ignore = 1` (no
 ///   php.ini file and no scan dir, like C).
-/// - `set_ini_entries`: the `sapi_module.ini_entries` buffer C builds
+/// - `set_ini_entries`: the `(*sapi_module.as_ptr()).ini_entries` buffer C builds
 ///   from HARDCODED_INI + the `-d` pairs (see `build_ini_entries`);
 ///   `php_init_config` parses it last into `configuration_hash.get()`, so
 ///   `-d` overrides php.ini, and `zend_register_ini_entries_ex`
@@ -1332,16 +1332,16 @@ pub unsafe fn set_executable_location(path: &str) {
 ///   to be found on the search path (none is, in this tree).
 pub unsafe fn set_ini_file(path: &str) {
     let c = CString::new(path).unwrap().into_raw();
-    shim::sapi_module.php_ini_path_override = c;
+    (*shim::sapi_module.as_ptr()).php_ini_path_override = c;
 }
 
 pub unsafe fn set_no_ini() {
-    shim::sapi_module.php_ini_ignore = 1;
+    (*shim::sapi_module.as_ptr()).php_ini_ignore = 1;
 }
 
 pub unsafe fn set_ini_entries(entries: &str) {
     let c = CString::new(entries).unwrap().into_raw();
-    shim::sapi_module.ini_entries = c;
+    (*shim::sapi_module.as_ptr()).ini_entries = c;
 }
 
 /// Round 19: format raw `-d` args the way C's `php_ini_builder_define`
@@ -1914,9 +1914,9 @@ pub unsafe fn request_startup() {
     // line or error_get_last().
     clear_last_error();
     // Round 16: the harness IS the CLI SAPI (the C oracle is
-    // sapi/cli/php) — set sapi_module.name up front, before anything
+    // sapi/cli/php) — set (*sapi_module.as_ptr()).name up front, before anything
     // reads it. `register_main_symbols` (below) registers PHP_SAPI
-    // from sapi_module.name and strlen(NULL) segfaults if this runs
+    // from (*sapi_module.as_ptr()).name and strlen(NULL) segfaults if this runs
     // later (it used to live in OUTPUT_INIT, after the constant
     // registrations). Idempotent; the zeroed static starts NULL.
     // Round 35: under -S the SAPI is the cli-server one, not the
@@ -1932,24 +1932,24 @@ pub unsafe fn request_startup() {
     // -S -i/-v/-m immediates (they run as the plain CLI), so the
     // branch is exact on both paths.
     if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
-        shim::sapi_module.name = b"cli-server\0".as_ptr() as *mut c_char;
-        shim::sapi_module.pretty_name = b"Built-in HTTP server\0".as_ptr() as *mut c_char;
-        shim::sapi_module.phpinfo_as_text = 0;
+        (*shim::sapi_module.as_ptr()).name = b"cli-server\0".as_ptr() as *mut c_char;
+        (*shim::sapi_module.as_ptr()).pretty_name = b"Built-in HTTP server\0".as_ptr() as *mut c_char;
+        (*shim::sapi_module.as_ptr()).phpinfo_as_text = 0;
     } else if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
         // Round 547: the CGI SAPI (sapi/cgi/cgi_main.c
         // sapi_cgi_module): name "cgi-fcgi", pretty "CGI/FastCGI",
         // HTML phpinfo (phpinfo_as_text stays 0).
-        shim::sapi_module.name = b"cgi-fcgi\0".as_ptr() as *mut c_char;
-        shim::sapi_module.pretty_name = b"CGI/FastCGI\0".as_ptr() as *mut c_char;
-        shim::sapi_module.phpinfo_as_text = 0;
+        (*shim::sapi_module.as_ptr()).name = b"cgi-fcgi\0".as_ptr() as *mut c_char;
+        (*shim::sapi_module.as_ptr()).pretty_name = b"CGI/FastCGI\0".as_ptr() as *mut c_char;
+        (*shim::sapi_module.as_ptr()).phpinfo_as_text = 0;
     } else {
-        shim::sapi_module.name = b"cli\0".as_ptr() as *mut c_char;
+        (*shim::sapi_module.as_ptr()).name = b"cli\0".as_ptr() as *mut c_char;
         // Round 19: the CLI's pretty name (sapi/cli/php_cli.c) — phpinfo()
         // prints it as the "Server API" row; with it NULL the row is missing.
-        shim::sapi_module.pretty_name = b"Command Line Interface\0".as_ptr() as *mut c_char;
+        (*shim::sapi_module.as_ptr()).pretty_name = b"Command Line Interface\0".as_ptr() as *mut c_char;
         // Round 17: phpinfo_as_text = 1 makes phpinfo() plain text like
         // the oracle CLI (php_cli.c:1336 — without it phpinfo() prints HTML).
-        shim::sapi_module.phpinfo_as_text = 1;
+        (*shim::sapi_module.as_ptr()).phpinfo_as_text = 1;
     }
     // Round 17: the rest of the CLI SAPI wiring (sapi/cli/php_cli.c).
     // The header_handler / send_headers are the CLI's own (the handler
@@ -1966,7 +1966,7 @@ pub unsafe fn request_startup() {
     // and Location / Content-Length / X-* headers would never reach
     // the client. (One-line conditional in request_startup; the
     // current_module reset at the end of this function is untouched.)
-    shim::sapi_module.header_handler = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    (*shim::sapi_module.as_ptr()).header_handler = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
         || CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
     {
         // Round 547: the CGI SAPI has no header handler either
@@ -1987,7 +1987,7 @@ pub unsafe fn request_startup() {
     // (begin_script_response); with none registered (static /
     // error dispatch never calls this) it reports success like
     // C's NULL-client branch.
-    shim::sapi_module.send_headers =
+    (*shim::sapi_module.as_ptr()).send_headers =
         if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
             Some(crate::cli_server::sapi_cli_server_send_headers)
         } else if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
@@ -2005,7 +2005,7 @@ pub unsafe fn request_startup() {
     // sent its headers — observable when a router flush()es and
     // then declines to a static file (the oracle sends the
     // router's header block first, probed).
-    shim::sapi_module.flush = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    (*shim::sapi_module.as_ptr()).flush = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
     {
         Some(crate::zend_alloc_shim::sapi_server_flush)
     } else if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
@@ -2022,7 +2022,7 @@ pub unsafe fn request_startup() {
     // Warning: ..." with no [date] prefix (round 66 gap); the
     // same switch covers request-time log lines (log_errors=1),
     // which C prefixes the same way.
-    shim::sapi_module.log_message = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    (*shim::sapi_module.as_ptr()).log_message = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
         Some(crate::cli_server::sapi_cli_server_log_message)
     } else if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
         // Round 547: sapi_cgi_log_message (cgi_main.c:755).
@@ -2041,7 +2041,7 @@ pub unsafe fn request_startup() {
     // is set before the first served request and never set for
     // the -S -i/-v/-m immediates (plain CLI), so the branch is
     // exact on both paths.
-    shim::sapi_module.register_server_variables = if SERVER_MODE
+    (*shim::sapi_module.as_ptr()).register_server_variables = if SERVER_MODE
         .load(std::sync::atomic::Ordering::SeqCst)
     {
         Some(crate::zend_alloc_shim::sapi_cli_server_register_variables)
@@ -2059,44 +2059,44 @@ pub unsafe fn request_startup() {
     // Explicitly cleared outside CGI mode so a lib-test process
     // can never inherit them.
     if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
-        shim::sapi_module.activate = Some(crate::cgi::sapi_cgi_activate);
-        shim::sapi_module.deactivate = Some(crate::cgi::sapi_cgi_deactivate);
+        (*shim::sapi_module.as_ptr()).activate = Some(crate::cgi::sapi_cgi_activate);
+        (*shim::sapi_module.as_ptr()).deactivate = Some(crate::cgi::sapi_cgi_deactivate);
         // Round 552: cgi_main.c:1860-1867 overrides flush /
         // read_post / getenv / read_cookies with the sapi_fcgi_*
         // arms when fastcgi || bindpath (ub_write is the harness
         // capture, routed to fcgi_write in output_write). The
-        // flush override lands on sapi_module.flush here because
+        // flush override lands on (*sapi_module.as_ptr()).flush here because
         // the generic CGI flush assignment above already ran.
         if FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
-            shim::sapi_module.flush =
+            (*shim::sapi_module.as_ptr()).flush =
                 Some(crate::cgi::sapi_fcgi_flush);
-            shim::sapi_module.getenv =
+            (*shim::sapi_module.as_ptr()).getenv =
                 Some(crate::cgi::sapi_fcgi_getenv);
-            shim::sapi_module.read_post =
+            (*shim::sapi_module.as_ptr()).read_post =
                 Some(crate::cgi::sapi_fcgi_read_post);
-            shim::sapi_module.read_cookies =
+            (*shim::sapi_module.as_ptr()).read_cookies =
                 Some(crate::cgi::sapi_fcgi_read_cookies);
         } else {
-            shim::sapi_module.getenv = Some(crate::cgi::sapi_cgi_getenv);
-            shim::sapi_module.read_post = Some(crate::cgi::sapi_cgi_read_post);
-            shim::sapi_module.read_cookies = Some(crate::cgi::sapi_cgi_read_cookies);
+            (*shim::sapi_module.as_ptr()).getenv = Some(crate::cgi::sapi_cgi_getenv);
+            (*shim::sapi_module.as_ptr()).read_post = Some(crate::cgi::sapi_cgi_read_post);
+            (*shim::sapi_module.as_ptr()).read_cookies = Some(crate::cgi::sapi_cgi_read_cookies);
         }
     } else if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
-        shim::sapi_module.activate = None;
-        shim::sapi_module.deactivate = None;
-        shim::sapi_module.getenv = None;
-        shim::sapi_module.read_post = None;
-        shim::sapi_module.read_cookies = None;
+        (*shim::sapi_module.as_ptr()).activate = None;
+        (*shim::sapi_module.as_ptr()).deactivate = None;
+        (*shim::sapi_module.as_ptr()).getenv = None;
+        (*shim::sapi_module.as_ptr()).read_post = None;
+        (*shim::sapi_module.as_ptr()).read_cookies = None;
     } else {
         // Server mode: read_post is set per request by
         // set_server_request (server_read_post over the socket
         // body) before run_script_file — do not clear it here
         // (round 547 first final run: 8 cli_server POST tests
         // saw empty $_POST).
-        shim::sapi_module.activate = None;
-        shim::sapi_module.deactivate = None;
-        shim::sapi_module.getenv = None;
-        shim::sapi_module.read_cookies = None;
+        (*shim::sapi_module.as_ptr()).activate = None;
+        (*shim::sapi_module.as_ptr()).deactivate = None;
+        (*shim::sapi_module.as_ptr()).getenv = None;
+        (*shim::sapi_module.as_ptr()).read_cookies = None;
     }
     // Round 17: reset EG(exit_status) per request. C zeroes the
     // executor globals at request start (init_executor); the
@@ -2324,7 +2324,7 @@ pub unsafe fn request_startup() {
     // that cannot unwind). Same class as the round-19
     // zend_printf_to_smart_str move: php_init_config needs the
     // pointer wired first. Faithful as-is: the CLI SAPI never
-    // sets sapi_module.getenv (php_cli.c:438), so the hand-written
+    // sets (*sapi_module.as_ptr()).getenv (php_cli.c:438), so the hand-written
     // sapi_getenv returns NULL and the libc `getenv` fallback in
     // zend_ini_get_var resolves the variable — exactly like the
     // oracle. Same signature, no transmute needed. Idempotent
@@ -2333,7 +2333,7 @@ pub unsafe fn request_startup() {
     // Round 30: the main constants (`register_main_symbols`,
     // main/main_arginfo.h — PHP_VERSION/PHP_EOL/PHP_INT_MAX/PHP_OS/
     // PHP_OUTPUT_HANDLER_*/UPLOAD_ERR_* and 73 in all, plus PHP_SAPI
-    // / PHP_BINARY from sapi_module.name / (*core_globals.as_ptr()).php_binary).
+    // / PHP_BINARY from (*sapi_module.as_ptr()).name / (*core_globals.as_ptr()).php_binary).
     // Moved up from the MINIT block below: in C, php_module_startup
     // calls register_main_symbols (main/main.c:2321) BEFORE
     // php_init_config (main/main.c:2327), so a bare main constant in
@@ -2341,7 +2341,7 @@ pub unsafe fn request_startup() {
     // -> "8.5.14-dev", `-d error_reporting=PHP_SAPI` -> "cli")
     // instead of staying literal. Per request like the basic/file
     // symbols (the constants table is rebuilt per request); the call
-    // needs only EG(zend_constants) (init'd above) + sapi_module.name
+    // needs only EG(zend_constants) (init'd above) + (*sapi_module.as_ptr()).name
     // (set to "cli" at the top of this function) + php_binary (set by
     // the CLI bin before the first request, NULL in lib tests — same
     // as before the move).
@@ -2361,11 +2361,11 @@ pub unsafe fn request_startup() {
     // diagnosis (HT_HASH_EX reading `((uint32_t*)NULL)[hash]`, wild
     // address 0xd2974ff0) still applies if the hash is never init'd.
     // Then it fills the hash, in C order: the php.ini file (`-c`
-    // override via `sapi_module.php_ini_path_override`, else the
+    // override via `(*sapi_module.as_ptr()).php_ini_path_override`, else the
     // PHPRC / "." / binary-dir / PHP_CONFIG_FILE_PATH search),
     // the `PHP_INI_SCAN_DIR` scan dir (in alphabetical order,
     // later files overriding earlier ones, building
-    // `php_ini_scanned_files.get()`), and finally `sapi_module.ini_entries`
+    // `php_ini_scanned_files.get()`), and finally `(*sapi_module.as_ptr()).ini_entries`
     // (HARDCODED_INI + `-d` pairs, so `-d` overrides php.ini) —
     // plus `cfg_file_path` and `php_ini_opened_path.get()`. MUST run
     // before INI_INIT below: `zend_register_ini_entries_ex` reads
@@ -2379,7 +2379,7 @@ pub unsafe fn request_startup() {
     // override / ignore / entries before the first request (see the
     // `set_ini_*` setters); the e2e tests never do, so here it runs
     // with NULLs and finds no php.ini on the search path.
-    // NOTE: `sapi_module.ini_defaults` (the CLI's display_errors=1)
+    // NOTE: `(*sapi_module.as_ptr()).ini_defaults` (the CLI's display_errors=1)
     // is deliberately NOT set: the runner always passes
     // `-d display_errors=1`, so it lands in `configuration_hash.get()`
     // via `ini_entries` anyway; a bare `php -n` would report
@@ -2430,7 +2430,7 @@ pub unsafe fn request_startup() {
     static KNOWN_POST_CONTENT_TYPES_INIT: Once = Once::new();
     KNOWN_POST_CONTENT_TYPES_INIT.call_once(|| {
         h::_zend_hash_init(
-            std::mem::transmute(&raw mut shim::sapi_globals.known_post_content_types),
+            std::mem::transmute(&raw mut (*shim::sapi_globals.as_ptr()).known_post_content_types),
             8,
             None,
             true,
@@ -2439,7 +2439,7 @@ pub unsafe fn request_startup() {
     // Round 9: output buffering (main/output.c). Mirror
     // php_module_startup (main/main.c:2255, 2275): php_output_startup()
     // once, then route echo through php_output_write. The SAPI write
-    // (sapi_module.ub_write) is the harness capture.
+    // ((*sapi_module.as_ptr()).ub_write) is the harness capture.
     // php_output_direct.get() is pointed at the capture too (it is the
     // fallback for unbuffered/disabled writes).
     // Round 52: this Once runs BEFORE INI_INIT, not after it. C's
@@ -2451,14 +2451,14 @@ pub unsafe fn request_startup() {
     // mo::php_output_write) sent startup warnings — the browscap
     // MINIT failure, the -d auto_detect_line_endings deprecation —
     // to real stderr instead of real stdout, failing the round-43
-    // browscap and round-50 server-stdout tests. (sapi_module.name
+    // browscap and round-50 server-stdout tests. ((*sapi_module.as_ptr()).name
     // is set at the top of request_startup — register_main_symbols
     // needs it before this Once runs — and register_main_symbols
     // is above.)
     static OUTPUT_INIT: Once = Once::new();
     OUTPUT_INIT.call_once(|| {
         mo::php_output_startup();
-        shim::sapi_module.ub_write = Some(capture_write);
+        (*shim::sapi_module.as_ptr()).ub_write = Some(capture_write);
         mo::php_output_direct.set(Some(capture_write));
     });
     static INI_INIT: std::sync::Once = std::sync::Once::new();
@@ -2491,7 +2491,7 @@ pub unsafe fn request_startup() {
         // protected, masking it. With zend.enable_gc=0 (Psalm's
         // restart dumps gc_disable()'s state into its tmp ini, so
         // the restarted process starts that way) buf stayed NULL
-        // with protected=false: gc_collect_cycles() -> gc_compact
+        // with protected=false: gc_collect_cycles.get()() -> gc_compact
         // set first_unused=1, and the next gc_possible_root wrote
         // the root into buf[1] of a perealloc(NULL, 0) allocation
         // — heap corruption (free(): invalid size, exit 6) in
@@ -3163,8 +3163,8 @@ pub unsafe fn request_startup() {
     // the default post reader via the (now hand-written)
     // sapi_register_* shims. Once: re-running would re-register
     // the post entries. Without it the first $_GET access panics:
-    // php_auto_globals_create_get calls sapi_module.treat_data,
-    // which is None in the zeroed sapi_module.
+    // php_auto_globals_create_get calls (*sapi_module.as_ptr()).treat_data,
+    // which is None in the zeroed (*sapi_module.as_ptr()).
     static SAPI_CONTENT_TYPES_INIT: Once = Once::new();
     SAPI_CONTENT_TYPES_INIT.call_once(|| {
         mct::php_startup_sapi_content_types();
@@ -5872,8 +5872,7 @@ pub unsafe fn request_startup() {
     // php_json_serializable_ce.get() (from the json MINIT above —
     // SplFixedArray's parent list needs it). The top-level
     // zm_startup_spl is NOT called (it would only re-run the
-    // sub-MINITs above); its one other job, `zend_autoload =
-    // spl_perform_autoload`, is done directly below so `new
+    // sub-MINITs above); its one other job, `zend_autoload = spl_perform_autoload`, is done directly below so `new
     // UndefinedClass` dispatches to the SPL autoloader (the two
     // `zend_string`/`zend_class_entry` types are layout-identical
     // but distinct per TU, so the fn pointer is transmuted).
@@ -5903,7 +5902,7 @@ pub unsafe fn request_startup() {
         *mut spl::_zend_string,
         *mut spl::_zend_string,
     ) -> *mut spl::_zend_class_entry = spl::spl_perform_autoload;
-    ea::zend_autoload = std::mem::transmute(Some(spl_autoload));
+    ea::zend_autoload.set(std::mem::transmute(Some(spl_autoload)));
     // Round 516: SPL RINIT (`zm_activate_spl`, ext/spl/php_spl.c:
     // spl_autoload_extensions/functions = NULL) — the harness
     // never ran it, and request_tail never ran the matching
@@ -6798,12 +6797,12 @@ pub unsafe fn request_startup() {
     // unregister ini) never called like gd/curl/session.
     set_current_module(std::mem::transmute(soap::soap_module_entry.as_ptr()));
     let result = if fast_request {
-        // Round 625: run_script_inner resets zend_error_cb to
+        // Round 625: run_script_inner resets zend_error_cb.get() to
         // cli_error_cb per request and the soap MINIT used to
         // reinstall soap_error_handler over it; with MINIT
         // skipped on fast requests, reinstall explicitly
         // (old_error_handler already captured cli_error_cb).
-        z::zend_error_cb = Some(std::mem::transmute(soap::soap_error_handler as usize));
+        z::zend_error_cb.set(Some(std::mem::transmute(soap::soap_error_handler as usize)));
         soap::SUCCESS
     } else { soap::zm_startup_soap(0, SOAP_MODULE_NUMBER) };
     assert_eq!(result, soap::SUCCESS);
@@ -7086,7 +7085,7 @@ pub unsafe fn request_startup() {
         xdebug_lib::xdebug_library_zend_startup();
         // Round 616: xdebug_zend_startup also runs
         // xdebug_debugger_zend_startup, which hooks
-        // sapi_module.ub_write for DBGp stdout stream
+        // (*sapi_module.as_ptr()).ub_write for DBGp stdout stream
         // redirection (debugger.c); without it the stdout
         // command had no effect (bug00790 et al).
         php_c2rust_xdebug::ext_xdebug_debugger_debugger::xdebug_debugger_zend_startup();
@@ -7262,7 +7261,7 @@ pub unsafe fn request_startup() {
         ::core::ffi::c_int,
     ) -> *mut s::zend_op_array = s::compile_file;
     c::zend_compile_file.set(Some(std::mem::transmute(compile_file_fn)));
-    // Round 16: wire `zend_fopen` to php_fopen_wrapper_for_zend
+    // Round 16: wire `zend_fopen.get()` to php_fopen_wrapper_for_zend
     // (main/main.c: php_module_startup sets it; the harness never
     // calls php_module_startup). Without it the first
     // include/require panics on the None expect in zend_stream_open.
@@ -7270,7 +7269,7 @@ pub unsafe fn request_startup() {
         *mut mm::zend_string,
         *mut *mut mm::zend_string,
     ) -> *mut mm::FILE = mm::php_fopen_wrapper_for_zend;
-    z::zend_fopen = Some(std::mem::transmute(fopen_fn));
+    z::zend_fopen.set(Some(std::mem::transmute(fopen_fn)));
     // Round 16: wire `zend_resolve_path.get()` to php_resolve_path_for_zend
     // (zend_startup takes it from the utility functions,
     // main/main.c:2285; the harness never calls zend_startup).
@@ -7318,7 +7317,7 @@ pub unsafe fn request_startup() {
             xdebug_base::xdebug_execute_ex as *const (),
         )));
     }
-    // Round 17: `gc_collect_cycles` (Zend/zend.c:1006, in
+    // Round 17: `gc_collect_cycles.get()` (Zend/zend.c:1006, in
     // zend_startup) — the harness never calls zend_startup, so the
     // pointer stayed None and gc_possible_root_when_full panicked
     // ("non-null function pointer") whenever the GC threshold was
@@ -7327,14 +7326,13 @@ pub unsafe fn request_startup() {
     // collection now happens — destructor ordering on cycles may
     // shift e2e outputs; the full suite will tell.
     // Round 614: xdebug gcstats MINIT (mode gcstats) already
-    // replaced gc_collect_cycles with its wrapper, capturing the
+    // replaced gc_collect_cycles.get() with its wrapper, capturing the
     // then-None pointer as xdebug_old_gc_collect_cycles.get(); in C
     // zend_startup wires the base pointer before extension
     // MINIT. Preserve the wrapper and give it the base pointer
     // instead of overwriting it (gcstats report rows were lost).
-    if crate::zend_gc::gc_collect_cycles.is_none() {
-        crate::zend_gc::gc_collect_cycles =
-            Some(crate::zend_gc::zend_gc_collect_cycles);
+    if (*crate::zend_gc::gc_collect_cycles.as_ptr()).is_none() {
+        crate::zend_gc::gc_collect_cycles.set(Some(crate::zend_gc::zend_gc_collect_cycles));
     } else if php_c2rust_xdebug::ext_xdebug_gcstats_gc_stats::xdebug_old_gc_collect_cycles.get()
         .is_none()
     {
@@ -7343,7 +7341,7 @@ pub unsafe fn request_startup() {
     // Round 14 (rest): mirror main/main.c `php_module_startup` for
     // ticks — `php_startup_ticks` (llist_init of PG(tick_functions),
     // Once: re-init would leak) and wire the executor's
-    // `zend_ticks_function` hook to the real `php_run_ticks` (the
+    // `zend_ticks_function.get()` hook to the real `php_run_ticks` (the
     // ZEND_TICKS opcode handler in zend_execute.rs calls it when
     // set; without this `declare(ticks=1)` silently never fires).
     // `php_deactivate_ticks` (llist_clean) runs at the end of
@@ -7353,7 +7351,7 @@ pub unsafe fn request_startup() {
         mt::php_startup_ticks();
     });
     let run_ticks_fn: unsafe fn(::core::ffi::c_int) = mt::php_run_ticks;
-    z::zend_ticks_function = Some(std::mem::transmute(run_ticks_fn));
+    z::zend_ticks_function.set(Some(std::mem::transmute(run_ticks_fn)));
     // Round 526: pcntl RINIT (zm_activate_pcntl), per request,
     // right after the ticks wiring: it registers
     // pcntl_signal_dispatch as a tick function (php_add_tick_
@@ -7388,7 +7386,7 @@ pub unsafe fn request_startup() {
     // `zend_message_dispatcher_p.get()` (zuf.message_handler =
     // php_message_handler_for_zend, main/main.c:2283). The harness
     // wired neither, so include/require and highlight_file opened
-    // streams through the zend_fopen fallback — which fails for
+    // streams through the zend_fopen.get() fallback — which fails for
     // fopencookie streams (fstat on fileno -1 makes
     // zend_stream_fixup fail silently: fopencookie include read
     // nothing) and for data: URLs in highlight_file — and the
@@ -8710,7 +8708,7 @@ unsafe fn cli_error_cb(
     // mode (php_get_display_errors_mode): 0 off, 1 stdout, 2 stderr
     // (PHP_DISPLAY_ERRORS_STDERR). The log line ("PHP {label}:  {msg}
     // in {file} on line {n}") goes through php_log_err_with_severity,
-    // which calls sapi_module.log_message (the CLI's eprintln) when
+    // which calls (*sapi_module.as_ptr()).log_message (the CLI's eprintln) when
     // error_log is unset — straight to real stderr, at error time,
     // NOT the capture: in the oracle the log line precedes the
     // script's stdout. (Only 1 test in the 8 .phpt extensions sets
@@ -9147,8 +9145,8 @@ unsafe fn cli_error_cb(
         // check below, exactly like C's tail.
         if mm::php_get_module_initialized()
             && crate::zend_type_core::value_is_zero(display_errors)
-            && shim::sapi_globals.headers_sent == 0
-            && shim::sapi_globals.sapi_headers.http_response_code == 200
+            && (*shim::sapi_globals.as_ptr()).headers_sent == 0
+            && (*shim::sapi_globals.as_ptr()).sapi_headers.http_response_code == 200
         {
             let line = b"HTTP/1.0 500 Internal Server Error";
             let mut ctr = crate::ext_standard_head::sapi_header_line {
@@ -9361,7 +9359,7 @@ fn ini_constant_string(name: &str) -> String {
 /// (Zend/zend_ini_parser.y:176): a configuration directive first,
 /// then the process environment (via zend_getenv.get(), then libc getenv),
 /// then the `:-` fallback, else "". In the harness zend_getenv is
-/// sapi_getenv, which returns NULL for the CLI SAPI (sapi_module.
+/// sapi_getenv, which returns NULL for the CLI SAPI ((*sapi_module.as_ptr()).
 /// getenv is never set — see its note), so the environment step goes
 /// straight to libc getenv, exactly like the oracle.
 fn ini_var_lookup(name: &str, fallback: Option<&str>) -> String {
@@ -11202,7 +11200,7 @@ unsafe fn run_script_inner(
     let _mm = crate::init_mm_for_tests();
     if cli_mode {
         // Route engine errors into the output capture (see cli_error_cb).
-        z::zend_error_cb = Some(cli_error_cb);
+        z::zend_error_cb.set(Some(cli_error_cb));
     }
     // Round 42: suppress the fatal backtrace for the startup
     // sequence below (see SUPPRESS_FATAL_BACKTRACE); cleared just
@@ -11362,8 +11360,8 @@ unsafe fn run_script_inner(
         *ARGV_VEC.lock().unwrap() = Some((ptr as usize, len, cap));
         (argc, ptr)
     };
-    shim::sapi_globals.request_info.argc = argc;
-    shim::sapi_globals.request_info.argv = argv_ptr;
+    (*shim::sapi_globals.as_ptr()).request_info.argc = argc;
+    (*shim::sapi_globals.as_ptr()).request_info.argv = argv_ptr;
     crate::zend_alloc_shim::CLI_PHP_SELF.set(tracked_cstring(
         &ARGV_CSTRINGS,
         CString::new(script_path).unwrap(),
@@ -11432,7 +11430,7 @@ unsafe fn run_script_inner(
                 .map(|p| p.to_string_lossy().into_owned())
                 .unwrap_or_else(|_| script_filename.to_string())
         };
-        shim::sapi_globals.request_info.path_translated = tracked_cstring(
+        (*shim::sapi_globals.as_ptr()).request_info.path_translated = tracked_cstring(
             &ARGV_CSTRINGS,
             CString::new(path_translated).unwrap(),
         );
@@ -11480,7 +11478,7 @@ unsafe fn run_script_inner(
             continue;
         }
         // Round 28: a pair NOT in configuration_hash.get() in the CLI /
-        // server path (sapi_module.ini_entries is set: set_ini_entries
+        // server path ((*sapi_module.as_ptr()).ini_entries is set: set_ini_entries
         // ran) went through the startup buffer but the parse stored
         // nothing for it — either its own parse failed, or an earlier
         // pair's failure swallowed it (an unclosed quote eats the rest
@@ -11491,7 +11489,7 @@ unsafe fn run_script_inner(
         // its previous value: skip. Only the lib-test path
         // (ini_entries NULL — the startup buffer never saw the pair)
         // uses the fallback.
-        if !in_config && crate::zend_type_core::ptr_is_present(shim::sapi_module.ini_entries.is_null()) {
+        if !in_config && crate::zend_type_core::ptr_is_present((*shim::sapi_module.as_ptr()).ini_entries.is_null()) {
             continue;
         }
         // Round 27: resolve_ini_value returns None when C's ini
@@ -11684,7 +11682,7 @@ unsafe fn run_script_inner(
     // block, so it never suppresses the header — the oracle sends
     // X-Powered-By for it, and now so does the harness (probed).
     if (*mm::core_globals.as_ptr()).expose_php
-        && shim::sapi_globals.headers_sent == 0
+        && (*shim::sapi_globals.as_ptr()).headers_sent == 0
         && !STARTUP_OUTPUT_SENT.load(std::sync::atomic::Ordering::SeqCst)
     {
         let version =
@@ -11713,8 +11711,8 @@ unsafe fn run_script_inner(
     if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
         && CGI_NO_HEADERS.load(std::sync::atomic::Ordering::SeqCst)
     {
-        shim::sapi_globals.headers_sent = 1;
-        shim::sapi_globals.request_info.no_headers = true;
+        (*shim::sapi_globals.as_ptr()).headers_sent = 1;
+        (*shim::sapi_globals.as_ptr()).request_info.no_headers = true;
     }
     // Round 37: mirror php_request_startup's output-handler startup
     // (main/main.c:1953-1963, translated in main_main.rs:6086): if the
@@ -11844,7 +11842,7 @@ unsafe fn run_script_inner(
     // after php_hash_environment and zend_activate_modules
     // (the RINIT block above).
     (*mm::core_globals.as_ptr()).modules_activated = true;
-    shim::sapi_globals.sapi_started = true;
+    (*shim::sapi_globals.as_ptr()).sapi_started = true;
     // Round 74: mirror do_cli's zend_is_auto_global($_SERVER)
     // (sapi/cli/php_cli.c:952) — C materializes $_SERVER in the
     // symbol table right after request startup, before dispatching
@@ -12169,7 +12167,7 @@ unsafe fn run_script_inner(
     // (prepend + router + append): any of them writing through
     // the SAPI — echo, a warning, flush() — sends the headers.
     ROUTER_HEADERS_SENT.store(
-        shim::sapi_globals.headers_sent != 0,
+        (*shim::sapi_globals.as_ptr()).headers_sent != 0,
         std::sync::atomic::Ordering::SeqCst,
     );
     let forced = if declined {
@@ -12227,7 +12225,7 @@ unsafe fn request_tail() {
     // SERVER_MODE: C's CLI has no such check, and the flag is
     // only read by sapi_send_headers.
     if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
-        let sg = &raw mut shim::sapi_globals;
+        let sg = shim::sapi_globals.as_ptr();
         if (*sg).sapi_headers.http_response_code == 304 {
             (*sg).sapi_headers.send_default_content_type = 0;
         }
@@ -12597,7 +12595,7 @@ unsafe fn request_tail() {
     // without a collect, closure<->object cycles (framework
     // container/router graphs) leaked ~160KB/request in
     // probes and Laravel ~239KB/request. C's non-fast path
-    // gc_collect_cycles()s at the same point of
+    // gc_collect_cycles.get()()s at the same point of
     // zend_shutdown_executor_values (debug builds).
     if long_lived_sapi() {
         crate::zend_gc::zend_gc_collect_cycles();
@@ -12832,7 +12830,7 @@ unsafe fn request_tail() {
 // ---------------------------------------------------------------------------
 
 /// Round 19: server mode for the built-in server. When on,
-/// request_startup wires NO header handler into sapi_module (C's
+/// request_startup wires NO header handler into sapi_module.get() (C's
 /// cli-server SAPI has none), so sapi_header_add_op stores every
 /// header in SG(sapi_headers) for the server to send; the CLI
 /// handler would free them instead. Only ever set by the server
@@ -12960,7 +12958,7 @@ pub unsafe fn module_startup_only() {
     // activate_interned_strings runs under the guard, in
     // run_script_inner's order (activation before module startup).
     let _mm = crate::init_mm_for_tests();
-    z::zend_error_cb = Some(cli_error_cb);
+    z::zend_error_cb.set(Some(cli_error_cb));
     SUPPRESS_FATAL_BACKTRACE.store(true, std::sync::atomic::Ordering::SeqCst);
     activate_interned_strings();
     // Round 68: install a bailout around the module-startup region
@@ -13236,7 +13234,7 @@ pub(crate) fn request_headers_orig_snapshot() -> Vec<(String, String)> {
 }
 
 /// Round 19: the request body for the server's
-/// `sapi_module.read_post` (main/SAPI.c: sapi_read_post_block reads
+/// `(*sapi_module.as_ptr()).read_post` (main/SAPI.c: sapi_read_post_block reads
 /// through it). One request at a time — the server is
 /// single-threaded and sequential — so a plain Mutex<(bytes,
 /// offset)> is enough. NOTE: this only takes effect once the
@@ -13283,7 +13281,7 @@ unsafe fn server_read_post(buf: *mut c_char, count: usize) -> usize {
 ///   (php_cli_server_request_startup), and the harness never
 ///   resets it — without this a 500 set by one request would leak
 ///   into the next request's response. And installs
-///   sapi_module.read_post for the body (see SERVER_BODY).
+///   (*sapi_module.as_ptr()).read_post for the body (see SERVER_BODY).
 /// Round 53: SG(request_info) fields are C strings — a NUL byte in
 /// one truncates it there (C stores pointers into length-tracked
 /// buffers, and every downstream use is strlen-based).
@@ -13312,7 +13310,7 @@ pub unsafe fn set_server_request(
 ) {
     // Round 625: free the previous request's CStrings.
     free_tracked_cstrings(&SERVER_CSTRINGS);
-    let ri = &raw mut shim::sapi_globals.request_info;
+    let ri = &raw mut (*shim::sapi_globals.as_ptr()).request_info;
     (*ri).request_method =
         tracked_cstring(&SERVER_CSTRINGS, cstr_trunc(method));
     (*ri).request_uri =
@@ -13335,20 +13333,20 @@ pub unsafe fn set_server_request(
     (*ri).headers_only = headers_only;
     // C's cli server resets the response code per request (see
     // above); the harness's sapi_activate leaves it alone.
-    shim::sapi_globals.sapi_headers.http_response_code = 200;
-    // The body for sapi_module.read_post (see SERVER_BODY).
+    (*shim::sapi_globals.as_ptr()).sapi_headers.http_response_code = 200;
+    // The body for (*sapi_module.as_ptr()).read_post (see SERVER_BODY).
     {
         let mut g = SERVER_BODY.lock().unwrap();
         *g = (body.to_vec(), 0);
     }
-    shim::sapi_module.read_post = Some(server_read_post);
+    (*shim::sapi_module.as_ptr()).read_post = Some(server_read_post);
     // Round 19: mark this a server request (SG(server_context)
     // non-NULL) so sapi_activate runs its POST branch (C's cli
     // server sets the server context; the plain CLI leaves it NULL).
     // The value is never dereferenced by the harness (sapi_flush only
     // passes it on when a flush fn is set, and none is).
     static SERVER_CONTEXT_SENTINEL: php_zend_helpers::SyncCell<u8> = php_zend_helpers::SyncCell::new(0);
-    shim::sapi_globals.server_context =
+    (*shim::sapi_globals.as_ptr()).server_context =
         SERVER_CONTEXT_SENTINEL.as_ptr() as *mut ::core::ffi::c_void;
 }
 
@@ -13391,7 +13389,7 @@ static SENT_STATUS_LINE: std::sync::Mutex<Option<String>> =
 /// taken yet this request. Called from the shim's
 /// sapi_send_headers just before it frees the line.
 pub(crate) unsafe fn snapshot_status_line() {
-    let sg = &raw mut shim::sapi_globals;
+    let sg = shim::sapi_globals.as_ptr();
     if crate::zend_type_core::ptr_is_absent((*sg).sapi_headers.http_status_line.is_null()) {
         return;
     }
@@ -13412,7 +13410,7 @@ pub unsafe fn server_status_line() -> Option<String> {
     if let Some(s) = SENT_STATUS_LINE.lock().unwrap().clone() {
         return Some(s);
     }
-    let sg = &raw mut shim::sapi_globals;
+    let sg = shim::sapi_globals.as_ptr();
     if crate::zend_type_core::ptr_is_absent((*sg).sapi_headers.http_status_line.is_null()) {
         return None;
     }
@@ -13454,7 +13452,7 @@ pub unsafe fn server_has_date_header() -> bool {
 /// sapi_activate re-inits it — so this must be called before the
 /// next request starts, which the server does.
 pub unsafe fn server_response_headers() -> (i32, Vec<(String, String)>) {
-    let sg = &raw mut shim::sapi_globals;
+    let sg = shim::sapi_globals.as_ptr();
     let code = (*sg).sapi_headers.http_response_code;
     // Walk the llist with the zend_llist.rs type (same transmute as
     // zend_alloc_shim.rs's sg_headers_llist); the element data is a
@@ -13491,7 +13489,7 @@ pub unsafe fn server_response_headers() -> (i32, Vec<(String, String)>) {
 /// own splitting: name to the first ':' with trailing spaces/tabs
 /// trimmed, value with leading spaces/tabs skipped (trailing kept).
 pub unsafe fn server_response_header_lines() -> Vec<String> {
-    let sg = &raw mut shim::sapi_globals;
+    let sg = shim::sapi_globals.as_ptr();
     let list = std::mem::transmute::<
         *mut crate::ext_opcache_zend_accelerator::zend_llist,
         *mut crate::zend_llist::zend_llist,

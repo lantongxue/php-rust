@@ -670,7 +670,7 @@ pub unsafe fn xdebug_profiler_init(
             &raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file,
             script_name,
         );
-        if sapi_globals.headers_sent == 0 {
+        if (*sapi_globals.as_ptr()).headers_sent == 0 {
             let mut ctr: sapi_header_line = sapi_header_line {
                 line: ::core::ptr::null::<::core::ffi::c_char>(),
                 line_len: 0,

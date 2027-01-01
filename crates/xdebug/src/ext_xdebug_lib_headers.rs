@@ -392,15 +392,15 @@ pub unsafe fn xdebug_lib_zend_startup_overload_sapi_headers() {
     if xdebug_orig_header_handler.get().is_some() {
         return;
     }
-    xdebug_orig_header_handler.set(sapi_module.header_handler);
-    sapi_module.header_handler = Some(
+    xdebug_orig_header_handler.set((*sapi_module.as_ptr()).header_handler);
+    (*sapi_module.as_ptr()).header_handler = Some(
         xdebug_header_handler
            ,
     )
        ;
 }
 pub unsafe fn xdebug_lib_zend_shutdown_restore_sapi_headers() {
-    sapi_module.header_handler = xdebug_orig_header_handler.get();
+    (*sapi_module.as_ptr()).header_handler = xdebug_orig_header_handler.get();
     xdebug_orig_header_handler.set(None);
 }
 pub unsafe fn zif_xdebug_get_headers(

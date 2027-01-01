@@ -744,7 +744,7 @@ unsafe fn zend_ssa_remove_nops(
         0 as ::core::ffi::c_int,
         (::core::mem::size_of::<uint32_t>() as size_t).wrapping_mul((*op_array).last as size_t),
     );
-    func_info = (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+    func_info = (*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
     if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
         let mut call_info: *mut *mut zend_call_info = &raw mut (*func_info).callee_info;
         while crate::zend_type_core::ptr_is_present((*call_info).is_null()) {
@@ -1156,7 +1156,7 @@ pub unsafe fn zend_dfa_optimize_calls(
     mut ssa: *mut zend_ssa,
 ) -> ::core::ffi::c_int {
     let mut func_info: *mut zend_func_info =
-        (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+        (*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
     let mut removed_ops: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if crate::zend_type_core::ptr_is_present((*func_info).callee_info.is_null()) {
         let mut call_info: *mut zend_call_info = (*func_info).callee_info;
@@ -6597,7 +6597,7 @@ pub unsafe fn zend_dfa_optimize_op_array(
             if zend_dfa_optimize_jmps(op_array, ssa) != 0 {
                 remove_nops = 1 as ::core::ffi::c_int;
             }
-            if !((*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info).is_null()
+            if !((*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info).is_null()
             {
                 if zend_dfa_optimize_calls(op_array, ssa) != 0 {
                     remove_nops = 1 as ::core::ffi::c_int;

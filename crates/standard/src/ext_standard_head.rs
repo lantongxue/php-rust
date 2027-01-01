@@ -714,7 +714,7 @@ pub unsafe fn zif_header_remove(
 #[no_mangle]
 pub unsafe extern "C" fn php_header() -> bool {
     if sapi_send_headers() == FAILURE as ::core::ffi::c_int
-        || php_zend_type_core::value_is_nonzero(sapi_globals.request_info.headers_only as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).request_info.headers_only as ::core::ffi::c_int)
     {
         return php_zend_type_core::value_is_nonzero(false_0);
     } else {
@@ -1509,7 +1509,7 @@ pub unsafe fn zif_headers_sent(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent) {
         line = php_output_get_start_lineno();
         file = php_output_get_start_filename();
     }
@@ -1616,7 +1616,7 @@ pub unsafe fn zif_headers_sent(
         }
         _ => {}
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
@@ -1657,7 +1657,7 @@ pub unsafe fn zif_headers_list(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_llist_apply_with_argument(
-        &raw mut sapi_globals.sapi_headers.headers,
+        &raw mut (*sapi_globals.as_ptr()).sapi_headers.headers,
         Some(
             php_head_apply_header_list_to_hash
                ,
@@ -1735,8 +1735,8 @@ pub unsafe fn zif_http_response_code(
         return;
     }
     if php_zend_type_core::value_is_nonzero(response_code) {
-        if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
-            && !sapi_globals.request_info.no_headers
+        if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
+            && !(*sapi_globals.as_ptr()).request_info.no_headers
         {
             let mut output_start_filename: *const ::core::ffi::c_char =
                 php_output_get_start_filename();
@@ -1761,7 +1761,7 @@ pub unsafe fn zif_http_response_code(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        if php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.http_status_line.is_null()) {
+        if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).sapi_headers.http_status_line.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -1770,8 +1770,8 @@ pub unsafe fn zif_http_response_code(
             );
         }
         let mut old_response_code: zend_long = 0;
-        old_response_code = sapi_globals.sapi_headers.http_response_code as zend_long;
-        sapi_globals.sapi_headers.http_response_code = response_code as ::core::ffi::c_int;
+        old_response_code = (*sapi_globals.as_ptr()).sapi_headers.http_response_code as zend_long;
+        (*sapi_globals.as_ptr()).sapi_headers.http_response_code = response_code as ::core::ffi::c_int;
         if php_zend_type_core::value_is_nonzero(old_response_code) {
             let mut __z_0: *mut zval = return_value;
             (*__z_0).value.lval = old_response_code;
@@ -1781,12 +1781,12 @@ pub unsafe fn zif_http_response_code(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
-    if php_zend_type_core::value_is_zero(sapi_globals.sapi_headers.http_response_code) {
+    if php_zend_type_core::value_is_zero((*sapi_globals.as_ptr()).sapi_headers.http_response_code) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     let mut __z_1: *mut zval = return_value;
-    (*__z_1).value.lval = sapi_globals.sapi_headers.http_response_code as zend_long;
+    (*__z_1).value.lval = (*sapi_globals.as_ptr()).sapi_headers.http_response_code as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
 pub const SAPI_HEADER_ADD_0: ::core::ffi::c_int =

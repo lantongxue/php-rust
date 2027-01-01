@@ -53,13 +53,13 @@ extern "C" {
 // ---------------------------------------------------------------------------
 // `sapi_flush` (main/SAPI.c:1024, round 12) — FAITHFUL, hand-written.
 //
-// The C is 8 lines: if `sapi_module.flush` is set, call it with
+// The C is 8 lines: if `(*sapi_module.as_ptr()).flush` is set, call it with
 // SG(server_context) and return SUCCESS (0); else return FAILURE
 // (-1; ZEND_RESULT_CODE, not 1). The whole SAPI.c TU (1,182 lines)
 // is not translated — this one function is all the harness path
 // needs (ext/standard/exec.c's handle_line calls it when output is
 // unbuffered, i.e. system()/passthru() with ob level < 1), and it
-// reads the real `sapi_module` / `sapi_globals` zeroed statics from
+// reads the real `sapi_module.get()` / `sapi_globals.get()` zeroed statics from
 // the generated shim, so the behaviour is exactly the C behaviour
 // for the harness state (flush unset -> FAILURE, which the exec.c
 // caller ignores). gen-shim.py removes this automatically if SAPI.c
@@ -69,8 +69,8 @@ extern "C" {
 #[no_mangle]
 pub unsafe extern "C" fn sapi_flush() -> ::core::ffi::c_int {
     // SUCCESS = 0, FAILURE = -1 (Zend/zend_types.h ZEND_RESULT_CODE).
-    if let Some(flush) = crate::zend_alloc_shim_generated::sapi_module.flush {
-        flush(crate::zend_alloc_shim_generated::sapi_globals.server_context);
+    if let Some(flush) = (*crate::zend_alloc_shim_generated::sapi_module.as_ptr()).flush {
+        flush((*crate::zend_alloc_shim_generated::sapi_globals.as_ptr()).server_context);
         0
     } else {
         -1
@@ -131,7 +131,7 @@ unsafe fn sapi_free_header_llist(data: *mut ::core::ffi::c_void) {
 /// `sapi_update_response_code` (main/SAPI.c:590): no-op if the code did
 /// not change; else free the status line and set the new code.
 unsafe fn sapi_update_response_code(ncode: ::core::ffi::c_int) {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_headers.http_response_code == ncode {
         return;
     }
@@ -168,7 +168,7 @@ unsafe fn sapi_apply_default_charset(
     mimetype: *mut *mut ::core::ffi::c_char,
     len: usize,
 ) -> usize {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     let charset: *const ::core::ffi::c_char = if crate::zend_type_core::ptr_is_present((*sg).default_charset.is_null()) {
         (*sg).default_charset
     } else {
@@ -212,7 +212,7 @@ unsafe fn sapi_apply_default_charset(
 /// SAPI defaults ("text/html" / "UTF-8"). Only the prefix_len=0 form
 /// is used here (sapi_send_headers calls it with 0).
 unsafe fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::c_char {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     let mimetype: *const ::core::ffi::c_char = if crate::zend_type_core::ptr_is_present((*sg).default_mimetype.is_null()) {
         (*sg).default_mimetype
     } else {
@@ -297,7 +297,7 @@ unsafe fn sapi_remove_header(
 /// The SG headers list as the zend_llist.rs type (the SG copy lives in
 /// the ext_opcache module; the two structs are layout-identical).
 unsafe fn sg_headers_llist() -> *mut crate::zend_llist::zend_llist {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     std::mem::transmute::<
         *mut crate::ext_opcache_zend_accelerator::zend_llist,
         *mut crate::zend_llist::zend_llist,
@@ -312,11 +312,11 @@ unsafe fn sapi_header_add_op(
     op: crate::ext_standard_head::sapi_header_op_enum,
     sapi_header: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
 ) {
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let store = match (*module).header_handler {
         None => true,
         Some(handler) => {
-            let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+            let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
             (crate::ext_standard_head::SAPI_HEADER_ADD as ::core::ffi::c_int
                 & handler(sapi_header, op, &raw mut (*sg).sapi_headers))
                 != 0
@@ -383,7 +383,7 @@ pub unsafe extern "C" fn sapi_header_op(
 ) -> ::core::ffi::c_int {
     // SUCCESS = 0, FAILURE = -1 (Zend/zend_types.h ZEND_RESULT_CODE).
     // Faithful port of main/SAPI.c sapi_header_op (SAPI.c:682-863).
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if crate::zend_type_core::value_is_nonzero((*sg).headers_sent) && !(*sg).request_info.no_headers {
         let filename = crate::main_output::php_output_get_start_filename();
         if crate::zend_type_core::ptr_is_absent(filename.is_null()) {
@@ -438,7 +438,7 @@ pub unsafe extern "C" fn sapi_header_op(
             http_response_code = (*p).c2rust_unnamed.response_code as ::core::ffi::c_int;
         }
     } else if op == crate::ext_standard_head::SAPI_HEADER_DELETE_ALL {
-        let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+        let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
         if let Some(handler) = (*module).header_handler {
             let mut sapi_header =
                 crate::ext_opcache_zend_accelerator::sapi_header_struct {
@@ -490,7 +490,7 @@ pub unsafe extern "C" fn sapi_header_op(
             );
             return -1;
         }
-        let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+        let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
         if let Some(handler) = (*module).header_handler {
             let mut sapi_header =
                 crate::ext_opcache_zend_accelerator::sapi_header_struct {
@@ -677,7 +677,7 @@ pub unsafe extern "C" fn sapi_header_op(
 // `sapi_send_headers` (main/SAPI.c:866, round 17) — FAITHFUL, hand-written.
 // See the section header above for why this exists. One deliberate
 // deviation: the SAPI_HEADER_DO_SEND fallback branch (sending the status
-// line + each header via sapi_module.send_header) is an abort — the
+// line + each header via (*sapi_module.as_ptr()).send_header) is an abort — the
 // harness always sets send_headers to the CLI no-op (which returns
 // SAPI_HEADER_SENT_SUCCESSFULLY), so C never reaches it here either.
 // Round 18: the header-callback branch is now faithful too
@@ -697,7 +697,7 @@ unsafe fn sapi_run_header_callback(
 ) {
     let mut fci: crate::zend_API::zend_fcall_info = { ::core::mem::zeroed() };
     let mut callback_error: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     let fcc_ptr = std::mem::transmute::<
         *mut crate::ext_opcache_zend_accelerator::zend_fcall_info_cache,
         *mut crate::zend_API::zend_fcall_info_cache,
@@ -740,8 +740,8 @@ unsafe fn sapi_run_header_callback(
 #[no_mangle]
 pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
     // SUCCESS = 0, FAILURE = -1.
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     if crate::zend_type_core::value_is_nonzero((*sg).headers_sent) || (*sg).request_info.no_headers {
         return 0;
     }
@@ -819,7 +819,7 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
         // send_header.
         2 => {
             eprintln!(
-                "php-c2rust shim: sapi_send_headers DO_SEND branch needs sapi_module.send_header"
+                "php-c2rust shim: sapi_send_headers DO_SEND branch needs (*sapi_module.as_ptr()).send_header"
             );
             ::std::process::abort();
         }
@@ -866,11 +866,11 @@ mod request_clock;
 
 #[no_mangle]
 pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).global_request_time != 0.0 {
         return (*sg).global_request_time;
     }
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let hook = (*module).get_request_time;
     if hook.is_none()
         || hook.expect("non-null function pointer")(
@@ -893,12 +893,12 @@ pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
 // previously registered header callback (dtor'd, like C's
 // ZVAL_UNDEF after the previous request's cleanup — the harness
 // never runs sapi_deactivate, so the dtor here is what releases
-// it). The trailing `sapi_module.activate` hook is not invoked:
+// it). The trailing `(*sapi_module.as_ptr()).activate` hook is not invoked:
 // the harness never sets it.
 // ---------------------------------------------------------------------------
 #[no_mangle]
 pub unsafe fn sapi_activate() {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     crate::zend_llist::zend_llist_init(
         sg_headers_llist(),
         ::core::mem::size_of::<crate::ext_opcache_zend_accelerator::sapi_header_struct>(),
@@ -945,7 +945,7 @@ pub unsafe fn sapi_activate() {
     // the default filter registers None). The harness version
     // runs it before the POST read below instead of after the
     // activate callback; nothing between reads the raw arrays.
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     if let Some(input_filter_init) = (*module).input_filter_init {
         input_filter_init();
     }
@@ -956,7 +956,7 @@ pub unsafe fn sapi_activate() {
     // server_context NULL and skips the whole block, like C.
     if crate::zend_type_core::ptr_is_present((*sg).server_context.is_null()) {
         // Round 551: main/SAPI.c sapi_activate calls
-        // sapi_module.pre_request_init before the POST data
+        // (*sapi_module.as_ptr()).pre_request_init before the POST data
         // read (SAPI.c:465) — FPM's per-host/per-dir/.user.ini
         // activation lives there, so post_max_size and
         // [PATH=] settings apply to this request. The harness
@@ -993,7 +993,7 @@ pub unsafe fn sapi_activate() {
 
 // ---------------------------------------------------------------------------
 // CLI SAPI handlers (sapi/cli/php_cli.c, round 17) — FAITHFUL, hand-written.
-// Wired into sapi_module by request_startup.
+// Wired into sapi_module.get() by request_startup.
 // ---------------------------------------------------------------------------
 
 /// `sapi_cli_header_handler` (php_cli.c:385): the CLI discards every
@@ -1019,7 +1019,7 @@ pub fn sapi_cli_send_headers(
 
 /// `sapi_cli_server_flush` (sapi/cli/php_cli_server.c:527, round
 /// 44) — the cli-server SAPI's flush function, wired as
-/// sapi_module.flush in server mode only (the plain CLI SAPI has
+/// (*sapi_module.as_ptr()).flush in server mode only (the plain CLI SAPI has
 /// no flush fn, so CLI flush() is a no-op there). C sends the
 /// response headers on the first flush if they have not been sent
 /// yet; the socket-validity/abort branch has no harness
@@ -1034,7 +1034,7 @@ pub fn sapi_cli_send_headers(
 pub unsafe fn sapi_server_flush(
     _server_context: *mut ::core::ffi::c_void,
 ) {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if crate::zend_type_core::value_is_zero((*sg).headers_sent) {
         sapi_send_headers();
         (*sg).headers_sent = 1;
@@ -1042,7 +1042,7 @@ pub unsafe fn sapi_server_flush(
 }
 
 /// `sapi_cli_log_message` (sapi/cli/php_cli.c): fprintf(stderr,
-/// "%s\n", message). Set as sapi_module.log_message so the log_errors
+/// "%s\n", message). Set as (*sapi_module.as_ptr()).log_message so the log_errors
 /// path (php_log_err_with_severity) has somewhere to go.
 pub unsafe fn sapi_cli_log_message(
     message: *const ::core::ffi::c_char,
@@ -1114,7 +1114,7 @@ unsafe fn register_one(
 pub unsafe fn sapi_cli_server_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let input_filter = (*module).input_filter;
     // Round 53: C registers the known vars length-aware and without
     // the input filter (sapi_cli_server_register_known_var_char/str
@@ -1195,7 +1195,7 @@ pub unsafe fn sapi_cli_register_variables(
     // PARSE_SERVER is 5 (main/php_variables.h:29); the translated
     // module only defines the POST/GET/COOKIE/STRING consts, so the
     // helper below spells it out.
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let input_filter = (*module).input_filter;
 
     register_one(
@@ -1237,7 +1237,7 @@ pub unsafe fn sapi_cli_register_variables(
 // these to install php_default_treat_data / php_default_input_filter /
 // the default post reader; without them the SAPI registration calls
 // are gen-shim abort stubs and the first $_GET access panics (the
-// harness's sapi_module is a zeroed static, so treat_data is None).
+// harness's sapi_module.get() is a zeroed static, so treat_data is None).
 // Each stores the passed function pointer, refusing only when a
 // request is already running (SG(sapi_started) &&
 // EG(current_execute_data)) — the harness never starts the SAPI, so
@@ -1247,7 +1247,7 @@ pub unsafe fn sapi_cli_register_variables(
 pub unsafe fn sapi_register_default_post_reader(
     default_post_reader: php_zend_layout::OptRustFn0<()>,
 ) -> ::core::ffi::c_int {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_started
         && !crate::zend_execute_API::executor_globals.get()
             .current_execute_data
@@ -1255,7 +1255,7 @@ pub unsafe fn sapi_register_default_post_reader(
     {
         return -1;
     }
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     (*module).default_post_reader = default_post_reader;
     0
 }
@@ -1264,7 +1264,7 @@ pub unsafe fn sapi_register_default_post_reader(
 pub unsafe fn sapi_register_treat_data(
     treat_data: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut crate::ext_opcache_zend_accelerator::zval, ()>,
 ) -> ::core::ffi::c_int {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_started
         && !crate::zend_execute_API::executor_globals.get()
             .current_execute_data
@@ -1272,7 +1272,7 @@ pub unsafe fn sapi_register_treat_data(
     {
         return -1;
     }
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     (*module).treat_data = treat_data;
     0
 }
@@ -1282,7 +1282,7 @@ pub unsafe fn sapi_register_input_filter(
     input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
     input_filter_init: php_zend_layout::OptRustFn0<::core::ffi::c_uint>,
 ) -> ::core::ffi::c_int {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_started
         && !crate::zend_execute_API::executor_globals.get()
             .current_execute_data
@@ -1290,7 +1290,7 @@ pub unsafe fn sapi_register_input_filter(
     {
         return -1;
     }
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     (*module).input_filter = input_filter;
     (*module).input_filter_init = input_filter_init;
     0
@@ -1316,7 +1316,7 @@ pub unsafe fn sapi_register_input_filter(
 /// $_POST is first built.
 #[no_mangle]
 pub unsafe extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if crate::zend_type_core::ptr_is_present((*sg).request_info.post_entry.is_null())
         && crate::zend_type_core::ptr_is_present((*sg).request_info.content_type_dup.is_null())
     {
@@ -1337,7 +1337,7 @@ pub unsafe extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
 }
 
 /// `sapi_read_post_block` (main/SAPI.c:236): read the next chunk of
-/// the request body through sapi_module.read_post (the server's
+/// the request body through (*sapi_module.as_ptr()).read_post (the server's
 /// SERVER_BODY reader; NULL for the plain CLI), tracking
 /// SG(read_post_bytes) and SG(post_read).
 #[no_mangle]
@@ -1345,8 +1345,8 @@ pub unsafe extern "C" fn sapi_read_post_block(
     buffer: *mut ::core::ffi::c_char,
     buflen: usize,
 ) -> usize {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let Some(read_post) = (*module).read_post else {
         return 0;
     };
@@ -1365,7 +1365,7 @@ pub unsafe extern "C" fn sapi_read_post_block(
 pub unsafe fn sapi_register_post_entry(
     post_entry: *const crate::main_content_types::sapi_post_entry,
 ) -> ::core::ffi::c_int {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     // C uses zend_hash_add_mem (SAPI.c:978): the entry is copied
     // into a malloc'd block the hash owns (sapi_globals_dtor's
     // _type_dtor frees it at sapi_shutdown). Round 550: storing
@@ -1423,7 +1423,7 @@ pub unsafe extern "C" fn sapi_register_post_entries(
 pub unsafe extern "C" fn sapi_unregister_post_entry(
     post_entry: *const crate::main_content_types::sapi_post_entry,
 ) {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_started
         && !crate::zend_execute_API::executor_globals.get()
             .current_execute_data
@@ -1445,8 +1445,8 @@ pub unsafe extern "C" fn sapi_unregister_post_entry(
 /// default reader alone (or warn when there is none).
 #[no_mangle]
 pub unsafe extern "C" fn sapi_read_post_data() {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let content_type = (*sg).request_info.content_type;
     if crate::zend_type_core::ptr_is_absent(content_type.is_null()) {
         return;
@@ -1472,7 +1472,7 @@ pub unsafe extern "C" fn sapi_read_post_data() {
     if crate::zend_type_core::ptr_is_present(found.is_null()) {
         // The stored pointer is a php_post_entries element (the
         // content-types module's copy); the opcache copy is
-        // layout-identical, so read it through the sapi_globals
+        // layout-identical, so read it through the sapi_globals.get()
         // type to call the reader without further transmutes.
         let entry = found as *mut crate::ext_opcache_zend_accelerator::sapi_post_entry;
         (*sg).request_info.post_entry = entry;
@@ -1480,7 +1480,7 @@ pub unsafe extern "C" fn sapi_read_post_data() {
     } else {
         (*sg).request_info.post_entry = ::core::ptr::null_mut();
         if (*module).default_post_reader.is_none() {
-            // C calls sapi_module.sapi_error (unset in the harness);
+            // C calls (*sapi_module.as_ptr()).sapi_error (unset in the harness);
             // the CLI equivalent is a plain warning.
             crate::zend::zend_error(
                 crate::zend::E_WARNING,
@@ -1508,8 +1508,8 @@ pub unsafe extern "C" fn sapi_read_post_data() {
 /// ini) with the C warnings.
 #[no_mangle]
 pub unsafe fn sapi_read_standard_form_data() {
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
+    let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     // REQUEST_PARSE_BODY_OPTION_GET(post_max_size, SG(post_max_size)):
     // the options cache is zeroed by sapi_activate, so the default
     // (the post_max_size ini, in SG(post_max_size)) applies.
@@ -1614,7 +1614,7 @@ pub unsafe extern "C" fn zif_header_register_callback(
         (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
         return;
     }
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).callback_func.u1.type_info != crate::zend::IS_UNDEF as u32 {
         crate::zend_variables::zval_ptr_dtor(std::mem::transmute::<
             *mut crate::ext_opcache_zend_accelerator::zval,
@@ -1647,7 +1647,7 @@ pub unsafe extern "C" fn zif_header_register_callback(
 
 // ---------------------------------------------------------------------------
 // The built-in server's additional functions (round 36) — FAITHFUL,
-// hand-written. C registers them via `sapi_module.additional_functions`
+// hand-written. C registers them via `(*sapi_module.as_ptr()).additional_functions`
 // (main/main.c:2400, under the standard module): the plain CLI gets
 // `dl` (already registered by the harness, round 13) +
 // cli_set/get_process_title (sapi/cli/php_cli.c:458), and the server
@@ -1826,7 +1826,7 @@ pub unsafe fn zif_apache_response_headers(
 // ---------------------------------------------------------------------------
 // `sapi_get_stat` (main/SAPI.c:1034, round 13) — FAITHFUL, hand-written.
 //
-// The C is 10 lines: if `sapi_module.get_stat` is set, call it;
+// The C is 10 lines: if `(*sapi_module.as_ptr()).get_stat` is set, call it;
 // else stat `SG(request_info).path_translated` into
 // `SG(global_stat)` (VCWD_STAT — plain stat(2) on Linux) and
 // return its address, or NULL if there is no path or the stat
@@ -1840,19 +1840,19 @@ pub unsafe fn zif_apache_response_headers(
 #[no_mangle]
 pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_functions::stat {
     // NOTE: the return type is the `stat` of the shim's own
-    // `sapi_globals` (ext_standard_basic_functions flavour);
+    // `sapi_globals.get()` (ext_standard_basic_functions flavour);
     // main_main.rs declares its own layout-identical `stat` for
     // the extern decl — same ABI, both plain pointers, the
     // usual per-TU duplicate-type situation (cf. the transmutes
     // in request_startup).
-    if let Some(get_stat) = crate::zend_alloc_shim_generated::sapi_module.get_stat {
-        // gen-shim resolves sapi_module to the ext_opcache_zend_accelerator
+    if let Some(get_stat) = (*crate::zend_alloc_shim_generated::sapi_module.as_ptr()).get_stat {
+        // gen-shim resolves sapi_module.get() to the ext_opcache_zend_accelerator
         // flavour of _sapi_module_struct (round 15); its `stat` is
         // layout-identical to the ext_standard flavour — plain pointer
         // cast, the usual per-TU duplicate-type situation.
         return get_stat() as *mut crate::ext_standard_basic_functions::stat;
     }
-    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     // Round 19: fall back to CLI_SCRIPT_FILENAME.get() (set by the harness in
     // run_script_inner for every request) when path_translated is NULL —
     // the harness compiles the main script from a string and never sets
@@ -2212,20 +2212,20 @@ pub unsafe extern "C" fn zend_jit_script(
 //
 // The C:
 //
-//   if (!sapi_module.getenv) return NULL;
+//   if (!(*sapi_module.as_ptr()).getenv) return NULL;
 //   if (!strncasecmp(name, "HTTP_PROXY", name_len)) return NULL;  // bug #72573
-//   tmp = sapi_module.getenv(name, name_len);
+//   tmp = (*sapi_module.as_ptr()).getenv(name, name_len);
 //   if (!tmp) return NULL;
 //   value = estrdup(tmp);
-//   if (sapi_module.input_filter)
-//       sapi_module.input_filter(PARSE_STRING, name, &value, strlen(value), NULL);
+//   if ((*sapi_module.as_ptr()).input_filter)
+//       (*sapi_module.as_ptr()).input_filter(PARSE_STRING, name, &value, strlen(value), NULL);
 //   return value;
 //
 // (The WIN32 cgi-fcgi free(tmp) branch is skipped: not Windows.)
 // The whole SAPI.c TU (1,182 lines) is not translated; this one function
 // is all the getenv() path needs (ext/standard/basic_functions.c
 // zif_getenv calls it first, then falls back to php_getenv / libc
-// getenv). The CLI SAPI never sets sapi_module.getenv (php_cli.c:
+// getenv). The CLI SAPI never sets (*sapi_module.as_ptr()).getenv (php_cli.c:
 // NULL), so in the harness this returns NULL and getenv() falls
 // through to php_getenv — exactly the oracle's CLI behaviour
 // (SKIP_SLOW_TESTS is read from the process environment).
@@ -2239,7 +2239,7 @@ pub unsafe fn sapi_getenv(
     name: *const ::core::ffi::c_char,
     name_len: usize,
 ) -> *mut ::core::ffi::c_char {
-    let sm = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let sm = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let Some(getenv_fn) = (*sm).getenv else {
         return ::core::ptr::null_mut();
     };

@@ -776,7 +776,7 @@ pub unsafe fn php_fopen_primary_script(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_file_handle>() as size_t,
     );
-    path_info = sapi_globals.request_info.request_uri;
+    path_info = (*sapi_globals.as_ptr()).request_info.request_uri;
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).user_dir.is_null())
         && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).user_dir as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(path_info.is_null())
@@ -816,10 +816,10 @@ pub unsafe fn php_fopen_primary_script(
                     PHP_DIR_SEPARATOR,
                     s.offset(1 as ::core::ffi::c_int as isize),
                 );
-            } else if php_zend_type_core::ptr_is_present(sapi_globals.request_info.path_translated.is_null()) {
+            } else if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.path_translated.is_null()) {
                 filename = zend_string_init(
-                    sapi_globals.request_info.path_translated,
-                    strlen(sapi_globals.request_info.path_translated),
+                    (*sapi_globals.as_ptr()).request_info.path_translated,
+                    strlen((*sapi_globals.as_ptr()).request_info.path_translated),
                     false,
                 ) as *mut zend_string;
             }
@@ -863,10 +863,10 @@ pub unsafe fn php_fopen_primary_script(
             path_len.wrapping_add(1 as size_t),
         );
         (*filename).len = length.wrapping_add(path_len);
-    } else if php_zend_type_core::ptr_is_present(sapi_globals.request_info.path_translated.is_null()) {
+    } else if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.path_translated.is_null()) {
         filename = zend_string_init(
-            sapi_globals.request_info.path_translated,
-            strlen(sapi_globals.request_info.path_translated),
+            (*sapi_globals.as_ptr()).request_info.path_translated,
+            strlen((*sapi_globals.as_ptr()).request_info.path_translated),
             false,
         ) as *mut zend_string;
     }
@@ -877,9 +877,9 @@ pub unsafe fn php_fopen_primary_script(
         if php_zend_type_core::ptr_is_present(filename.is_null()) {
             zend_string_release(filename as *mut zend_string);
         }
-        if php_zend_type_core::ptr_is_present(sapi_globals.request_info.path_translated.is_null()) {
-            _efree(sapi_globals.request_info.path_translated as *mut ::core::ffi::c_void);
-            sapi_globals.request_info.path_translated =
+        if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.path_translated.is_null()) {
+            _efree((*sapi_globals.as_ptr()).request_info.path_translated as *mut ::core::ffi::c_void);
+            (*sapi_globals.as_ptr()).request_info.path_translated =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
         return FAILURE as ::core::ffi::c_int;
@@ -897,9 +897,9 @@ pub unsafe fn php_fopen_primary_script(
     }
     if zend_stream_open(file_handle as *mut _) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
         (*core_globals.as_ptr()).display_errors = orig_display_errors as uint8_t;
-        if php_zend_type_core::ptr_is_present(sapi_globals.request_info.path_translated.is_null()) {
-            _efree(sapi_globals.request_info.path_translated as *mut ::core::ffi::c_void);
-            sapi_globals.request_info.path_translated =
+        if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.path_translated.is_null()) {
+            _efree((*sapi_globals.as_ptr()).request_info.path_translated as *mut ::core::ffi::c_void);
+            (*sapi_globals.as_ptr()).request_info.path_translated =
                 ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
         return FAILURE as ::core::ffi::c_int;
@@ -1691,7 +1691,7 @@ pub unsafe fn expand_filepath_with_mode(
     if *filepath.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32 {
         cwd[0 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
     } else {
-        let mut iam: *const ::core::ffi::c_char = sapi_globals.request_info.path_translated;
+        let mut iam: *const ::core::ffi::c_char = (*sapi_globals.as_ptr()).request_info.path_translated;
         let mut result: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         if php_zend_type_core::ptr_is_present(relative_to.is_null()) {
             if relative_to_len

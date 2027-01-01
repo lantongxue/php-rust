@@ -2227,7 +2227,7 @@ unsafe fn redis_cluster_load(
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_present(iptr.is_null()) {
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -2265,7 +2265,7 @@ unsafe fn redis_cluster_load(
         let mut __z_0: *mut zval = &raw mut z_tmp;
         (*__z_0).value.arr = __arr_0 as *mut zend_array;
         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -2292,7 +2292,7 @@ unsafe fn redis_cluster_load(
         let mut __z_1: *mut zval = &raw mut z_tmp;
         (*__z_1).value.arr = __arr_1 as *mut zend_array;
         (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -2319,7 +2319,7 @@ unsafe fn redis_cluster_load(
         let mut __z_2: *mut zval = &raw mut z_tmp;
         (*__z_2).value.arr = __arr_2 as *mut zend_array;
         (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",
@@ -2346,7 +2346,7 @@ unsafe fn redis_cluster_load(
         let mut __z_3: *mut zval = &raw mut z_tmp;
         (*__z_3).value.arr = __arr_3 as *mut zend_array;
         (*__z_3).u1.type_info = IS_ARRAY_EX as uint32_t;
-        sapi_module
+        sapi_module.get()
             .treat_data
             .expect(
                 "non-null function pointer",

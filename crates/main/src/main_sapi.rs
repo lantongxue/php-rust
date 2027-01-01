@@ -2,8 +2,8 @@
 //! main/internal_functions_cli.c pieces the phpdbg SAPI's real
 //! startup path needs, hand-translated faithfully from the C
 //! (the rest of SAPI.c was already hand-translated in
-//! zend_alloc_shim.rs in earlier rounds; sapi_globals and
-//! sapi_module statics live in zend_alloc_shim_generated.rs).
+//! zend_alloc_shim.rs in earlier rounds; sapi_globals.get() and
+//! sapi_module.get() statics live in zend_alloc_shim_generated.rs).
 //! Until this round php_register_internal_extensions and the
 //! sapi_deactivate family were gen-shim abort stubs, because
 //! the harness mirrors module startup by hand and never calls
@@ -56,18 +56,18 @@ unsafe fn sapi_globals_dtor(globals: *mut sapi_globals_struct) {
 // macros and there is no TSRM/win32 part).
 pub unsafe fn sapi_startup(sf: *mut sapi_module_struct) {
     (*sf).ini_entries = std::ptr::null_mut();
-    sapi_module = *sf;
-    sapi_globals_ctor(&raw mut sapi_globals);
+    sapi_module.set(*sf);
+    sapi_globals_ctor(sapi_globals.as_ptr());
 }
 
 pub unsafe fn sapi_shutdown() {
-    sapi_globals_dtor(&raw mut sapi_globals);
+    sapi_globals_dtor(sapi_globals.as_ptr());
 }
 
 // main/SAPI.c:502-572 (sapi_deactivate_module /
 // sapi_deactivate_destroy / sapi_deactivate).
 pub unsafe fn sapi_deactivate_module() {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     zend_llist_destroy(&raw mut (*sg).sapi_headers.headers as *mut php_zend_layout::ZendLlist);
     if php_zend_type_core::ptr_is_present((*sg).request_info.request_body.is_null()) {
         (*sg).request_info.request_body = std::ptr::null_mut();
@@ -101,13 +101,13 @@ pub unsafe fn sapi_deactivate_module() {
     if php_zend_type_core::ptr_is_present((*sg).request_info.current_user.is_null()) {
         efree((*sg).request_info.current_user as *mut c_void);
     }
-    if let Some(deactivate) = sapi_module.deactivate {
+    if let Some(deactivate) = (*sapi_module.as_ptr()).deactivate {
         deactivate();
     }
 }
 
 pub unsafe fn sapi_deactivate_destroy() {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     if php_zend_type_core::ptr_is_present((*sg).rfc1867_uploaded_files.is_null()) {
         destroy_uploaded_files_hash();
     }
@@ -133,7 +133,7 @@ pub unsafe fn sapi_deactivate() {
 
 // main/SAPI.c:565-572 (sapi_initialize_empty_request).
 pub unsafe fn sapi_initialize_empty_request() {
-    let sg = &raw mut sapi_globals;
+    let sg = sapi_globals.as_ptr();
     (*sg).server_context = std::ptr::null_mut();
     (*sg).request_info.request_method = std::ptr::null_mut();
     (*sg).request_info.auth_digest = std::ptr::null_mut();

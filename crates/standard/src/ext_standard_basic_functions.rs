@@ -5075,8 +5075,8 @@ pub unsafe fn _php_error_log_ex(
             }
         }
         4 => {
-            if sapi_module.log_message.is_some() {
-                sapi_module.log_message.expect("non-null function pointer")(
+            if (*sapi_module.as_ptr()).log_message.is_some() {
+                (*sapi_module.as_ptr()).log_message.expect("non-null function pointer")(
                     message,
                     -(1 as ::core::ffi::c_int),
                 );
@@ -8735,12 +8735,12 @@ pub unsafe fn zif_is_uploaded_file(
         }
         return;
     }
-    if php_zend_type_core::ptr_is_absent(sapi_globals.rfc1867_uploaded_files.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*sapi_globals.as_ptr()).rfc1867_uploaded_files.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     if zend_hash_exists(
-        sapi_globals.rfc1867_uploaded_files,
+        (*sapi_globals.as_ptr()).rfc1867_uploaded_files,
         path as *mut zend_string,
     ) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -8851,12 +8851,12 @@ pub unsafe fn zif_move_uploaded_file(
         }
         return;
     }
-    if php_zend_type_core::ptr_is_absent(sapi_globals.rfc1867_uploaded_files.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*sapi_globals.as_ptr()).rfc1867_uploaded_files.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     if !zend_hash_exists(
-        sapi_globals.rfc1867_uploaded_files,
+        (*sapi_globals.as_ptr()).rfc1867_uploaded_files,
         path as *mut zend_string,
     ) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -8898,7 +8898,7 @@ pub unsafe fn zif_move_uploaded_file(
     }
     if successful {
         zend_hash_del(
-            sapi_globals.rfc1867_uploaded_files,
+            (*sapi_globals.as_ptr()).rfc1867_uploaded_files,
             path as *mut zend_string,
         );
     } else {

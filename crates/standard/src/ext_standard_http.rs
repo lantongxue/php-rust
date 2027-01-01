@@ -1223,11 +1223,11 @@ unsafe fn cache_request_parse_body_option(
             );
             return FAILURE;
         }
-        sapi_globals.request_parse_body_context.options_cache[cache_offset as usize].set =
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache[cache_offset as usize].set =
             php_zend_type_core::value_is_nonzero(true_0);
-        sapi_globals.request_parse_body_context.options_cache[cache_offset as usize].value = result;
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache[cache_offset as usize].value = result;
     } else {
-        sapi_globals.request_parse_body_context.options_cache[cache_offset as usize].set =
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache[cache_offset as usize].set =
             php_zend_type_core::value_is_nonzero(false_0);
     }
     return SUCCESS;
@@ -1523,7 +1523,7 @@ pub unsafe fn zif_request_parse_body(
         }
         return;
     }
-    sapi_globals.request_parse_body_context.throw_exceptions = php_zend_type_core::value_is_nonzero(true_0);
+    (*sapi_globals.as_ptr()).request_parse_body_context.throw_exceptions = php_zend_type_core::value_is_nonzero(true_0);
     if php_zend_type_core::ptr_is_present(options.is_null()) {
         if cache_request_parse_body_options(options) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
@@ -1537,7 +1537,7 @@ pub unsafe fn zif_request_parse_body(
     }
     match current_block {
         17233182392562552756 => {
-            if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.content_type.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*sapi_globals.as_ptr()).request_info.content_type.is_null()) {
                 zend_throw_error(
                     zend_ce_request_parse_body_exception.get() as *mut zend_class_entry,
                     b"Request does not provide a content type\0" as *const u8
@@ -1545,12 +1545,12 @@ pub unsafe fn zif_request_parse_body(
                 );
             } else {
                 sapi_read_post_data();
-                if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.post_entry.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*sapi_globals.as_ptr()).request_info.post_entry.is_null()) {
                     zend_throw_error(
                         zend_ce_request_parse_body_exception.get() as *mut zend_class_entry,
                         b"Content-Type \"%s\" is not supported\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        sapi_globals.request_info.content_type,
+                        (*sapi_globals.as_ptr()).request_info.content_type,
                     );
                 } else {
                     post = _zval_struct {
@@ -1650,9 +1650,9 @@ pub unsafe fn zif_request_parse_body(
         }
         _ => {}
     }
-    sapi_globals.request_parse_body_context.throw_exceptions = php_zend_type_core::value_is_nonzero(false_0);
+    (*sapi_globals.as_ptr()).request_parse_body_context.throw_exceptions = php_zend_type_core::value_is_nonzero(false_0);
     memset(
-        &raw mut sapi_globals.request_parse_body_context.options_cache as *mut ::core::ffi::c_void,
+        &raw mut (*sapi_globals.as_ptr()).request_parse_body_context.options_cache as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<[C2RustUnnamed_15; 5]>() as size_t,
     );

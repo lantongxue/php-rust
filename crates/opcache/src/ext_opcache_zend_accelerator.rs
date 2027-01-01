@@ -2470,12 +2470,12 @@ pub unsafe extern "C" fn zend_get_file_handle_timestamp(
         },
         __glibc_reserved: [0; 3],
     };
-    if sapi_module.get_stat.is_some()
+    if (*sapi_module.as_ptr()).get_stat.is_some()
         && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null())
         && php_zend_type_core::value_is_nonzero((*file_handle).primary_script as ::core::ffi::c_int)
     {
         let mut tmpbuf: *mut zend_stat_t =
-            sapi_module.get_stat.expect("non-null function pointer")();
+            (*sapi_module.as_ptr()).get_stat.expect("non-null function pointer")();
         if php_zend_type_core::ptr_is_present(tmpbuf.is_null()) {
             if php_zend_type_core::ptr_is_present(size.is_null()) {
                 *size = (*tmpbuf).st_size as size_t;
@@ -5058,11 +5058,11 @@ unsafe fn zps_startup_failure(
 #[inline]
 unsafe fn accel_sapi_is_cli() -> bool {
     return strcmp(
-        sapi_module.name,
+        (*sapi_module.as_ptr()).name,
         b"cli\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int
         || strcmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"phpdbg\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0 as ::core::ffi::c_int;
 }
@@ -5497,19 +5497,19 @@ unsafe fn accel_startup(mut extension: *mut zend_extension) -> ::core::ffi::c_in
     zend_accel_register_ini_entries();
     if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.huge_code_pages as ::core::ffi::c_int)
         && (strcmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0 as ::core::ffi::c_int
             || strcmp(
-                sapi_module.name,
+                (*sapi_module.as_ptr()).name,
                 b"cli-server\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int
             || strcmp(
-                sapi_module.name,
+                (*sapi_module.as_ptr()).name,
                 b"cgi-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int
             || strcmp(
-                sapi_module.name,
+                (*sapi_module.as_ptr()).name,
                 b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int)
     {
@@ -6879,12 +6879,12 @@ unsafe fn preload_link() {
                                             (*ce).c2rust_unnamed.parent_name as *mut zend_string,
                                         );
                                     }
-                                    orig_error_cb.set(zend_error_cb);
-                                    zend_error_cb = Some(
+                                    orig_error_cb.set(zend_error_cb.get());
+                                    zend_error_cb.set(Some(
                                         preload_error_cb
                                            ,
                                     )
-                                       ;
+                                       );
                                     zend_begin_record_errors();
                                     (*compiler_globals.as_ptr()).in_compilation = true_0 != 0;
                                     (*compiler_globals.as_ptr()).compiled_filename = (*ce).info.user.filename;
@@ -6912,7 +6912,7 @@ unsafe fn preload_link() {
                                         php_zend_type_core::ptr_is_absent(ce.is_null());
                                         (*ce).ce_flags &= !temporary_flags;
                                         changed = true_0 != 0;
-                                        zend_error_cb = orig_error_cb.get();
+                                        zend_error_cb.set(orig_error_cb.get());
                                         zend_emit_recorded_errors();
                                     } else {
                                         (*executor_globals.as_ptr()).bailout = __orig_bailout;
@@ -6934,7 +6934,7 @@ unsafe fn preload_link() {
                                             &raw mut (*compiler_globals.as_ptr()).arena,
                                             checkpoint,
                                         );
-                                        zend_error_cb = orig_error_cb.get();
+                                        zend_error_cb.set(orig_error_cb.get());
                                         (*executor_globals.as_ptr()).record_errors = false_0 != 0;
                                         zend_hash_update_ptr(
                                             &raw mut errors,
@@ -8258,7 +8258,7 @@ unsafe fn preload_load(mut orig_map_ptr_static_last: size_t) {
 }
 unsafe fn zend_accel_clear_call_graph_ptrs(mut op_array: *mut zend_op_array) {
     let mut info: *mut zend_func_info =
-        (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+        (*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
     if php_zend_type_core::ptr_is_present(info.is_null()) {
         (*info).caller_info = ::core::ptr::null_mut::<zend_call_info>();
         (*info).callee_info = ::core::ptr::null_mut::<zend_call_info>();
@@ -8933,44 +8933,44 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
     let mut ret: zend_result = SUCCESS;
     let mut orig_error_reporting: ::core::ffi::c_int = 0;
     let mut orig_activate: php_zend_layout::OptRustFn0<::core::ffi::c_int> =
-        sapi_module.activate;
+        (*sapi_module.as_ptr()).activate;
     let mut orig_deactivate: php_zend_layout::OptRustFn0<::core::ffi::c_int> =
-        sapi_module.deactivate;
+        (*sapi_module.as_ptr()).deactivate;
     let mut orig_register_server_variables: php_zend_layout::OptRustFn1<*mut zval, ()> =
-        sapi_module.register_server_variables;
-    let mut orig_header_handler: php_zend_layout::OptRustFn3<*mut sapi_header_struct, sapi_header_op_enum, *mut sapi_headers_struct, ::core::ffi::c_int> = sapi_module.header_handler;
-    let mut orig_send_headers: php_zend_layout::OptRustFn1<*mut sapi_headers_struct, ::core::ffi::c_int> = sapi_module.send_headers;
-    let mut orig_send_header: php_zend_layout::OptRustFn2<*mut sapi_header_struct, *mut ::core::ffi::c_void, ()> = sapi_module.send_header;
-    let mut orig_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char> = sapi_module.getenv;
-    let mut orig_ub_write: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t> = sapi_module.ub_write;
+        (*sapi_module.as_ptr()).register_server_variables;
+    let mut orig_header_handler: php_zend_layout::OptRustFn3<*mut sapi_header_struct, sapi_header_op_enum, *mut sapi_headers_struct, ::core::ffi::c_int> = (*sapi_module.as_ptr()).header_handler;
+    let mut orig_send_headers: php_zend_layout::OptRustFn1<*mut sapi_headers_struct, ::core::ffi::c_int> = (*sapi_module.as_ptr()).send_headers;
+    let mut orig_send_header: php_zend_layout::OptRustFn2<*mut sapi_header_struct, *mut ::core::ffi::c_void, ()> = (*sapi_module.as_ptr()).send_header;
+    let mut orig_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char> = (*sapi_module.as_ptr()).getenv;
+    let mut orig_ub_write: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t> = (*sapi_module.as_ptr()).ub_write;
     let mut orig_flush: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()> =
-        sapi_module.flush;
+        (*sapi_module.as_ptr()).flush;
     let mut old_reset_signals: bool = (*zend_signal_globals.as_ptr()).reset;
     (*accel_globals.as_ptr()).preloading = true_0 != 0;
-    sapi_module.activate = None;
-    sapi_module.deactivate = None;
-    sapi_module.register_server_variables = None;
-    sapi_module.header_handler = Some(
+    (*sapi_module.as_ptr()).activate = None;
+    (*sapi_module.as_ptr()).deactivate = None;
+    (*sapi_module.as_ptr()).register_server_variables = None;
+    (*sapi_module.as_ptr()).header_handler = Some(
         preload_header_handler
            ,
     )
        ;
-    sapi_module.send_headers = Some(
+    (*sapi_module.as_ptr()).send_headers = Some(
         preload_send_headers
            ,
     )
        ;
-    sapi_module.send_header = Some(
+    (*sapi_module.as_ptr()).send_header = Some(
         preload_send_header
            ,
     )
        ;
-    sapi_module.getenv = None;
-    sapi_module.ub_write = Some(
+    (*sapi_module.as_ptr()).getenv = None;
+    (*sapi_module.as_ptr()).ub_write = Some(
         preload_ub_write,
     )
        ;
-    sapi_module.flush = Some(preload_flush)
+    (*sapi_module.as_ptr()).flush = Some(preload_flush)
        ;
     zend_interned_strings_switch_storage(true);
     (*zend_signal_globals.as_ptr()).reset = false_0 != 0;
@@ -8981,8 +8981,8 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
     (*executor_globals.as_ptr()).error_reporting = orig_error_reporting;
     if rc as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int {
         let mut orig_report_memleaks: bool = false;
-        sapi_globals.headers_sent = true_0 as ::core::ffi::c_uchar;
-        sapi_globals.request_info.no_headers = true_0 != 0;
+        (*sapi_globals.as_ptr()).headers_sent = true_0 as ::core::ffi::c_uchar;
+        (*sapi_globals.as_ptr()).request_info.no_headers = true_0 != 0;
         php_output_set_status(0 as ::core::ffi::c_int);
         (*accel_globals.as_ptr()).auto_globals_mask = 0 as ::core::ffi::c_int;
         (*accel_globals.as_ptr()).request_time = sapi_get_request_time() as time_t;
@@ -9011,15 +9011,15 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
         ret = FAILURE;
     }
     (*zend_signal_globals.as_ptr()).reset = old_reset_signals;
-    sapi_module.activate = orig_activate;
-    sapi_module.deactivate = orig_deactivate;
-    sapi_module.register_server_variables = orig_register_server_variables;
-    sapi_module.header_handler = orig_header_handler;
-    sapi_module.send_headers = orig_send_headers;
-    sapi_module.send_header = orig_send_header;
-    sapi_module.getenv = orig_getenv;
-    sapi_module.ub_write = orig_ub_write;
-    sapi_module.flush = orig_flush;
+    (*sapi_module.as_ptr()).activate = orig_activate;
+    (*sapi_module.as_ptr()).deactivate = orig_deactivate;
+    (*sapi_module.as_ptr()).register_server_variables = orig_register_server_variables;
+    (*sapi_module.as_ptr()).header_handler = orig_header_handler;
+    (*sapi_module.as_ptr()).send_headers = orig_send_headers;
+    (*sapi_module.as_ptr()).send_header = orig_send_header;
+    (*sapi_module.as_ptr()).getenv = orig_getenv;
+    (*sapi_module.as_ptr()).ub_write = orig_ub_write;
+    (*sapi_module.as_ptr()).flush = orig_flush;
     (*accel_globals.as_ptr()).preloading = false_0 != 0;
     sapi_activate();
     return ret;
@@ -9043,11 +9043,11 @@ unsafe fn accel_finish_startup_preload_subprocess(mut pid: *mut pid_t) -> zend_r
         || *(*accel_globals.as_ptr()).accel_directives.preload_user == 0
     {
         let mut sapi_requires_preload_user: bool = !(strcmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0 as ::core::ffi::c_int
             || strcmp(
-                sapi_module.name,
+                (*sapi_module.as_ptr()).name,
                 b"phpdbg\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int);
         if !sapi_requires_preload_user {

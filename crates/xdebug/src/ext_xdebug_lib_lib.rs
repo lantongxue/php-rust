@@ -558,8 +558,8 @@ pub unsafe fn xdebug_library_rinit() {
     >();
     if (*xdebug_globals.as_ptr()).settings.library.path_mapping {
         (*xdebug_globals.as_ptr()).globals.library.path_mapping_information = xdebug_path_maps_ctor();
-        if php_zend_type_core::ptr_is_present(sapi_globals.request_info.path_translated.is_null()) {
-            xdebug_path_maps_scan(sapi_globals.request_info.path_translated);
+        if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.path_translated.is_null()) {
+            xdebug_path_maps_scan((*sapi_globals.as_ptr()).request_info.path_translated);
         } else {
             let mut path: [::core::ffi::c_char; 4096] = [0; 4096];
             let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

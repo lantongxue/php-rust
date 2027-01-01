@@ -1197,7 +1197,7 @@ unsafe fn add_post_var(
     if php_zend_type_core::value_is_nonzero(vlen) {
         vlen = php_url_decode(val, vlen);
     }
-    if sapi_module.input_filter.expect("non-null function pointer")(
+    if (*sapi_module.as_ptr()).input_filter.expect("non-null function pointer")(
         PARSE_POST,
         (*var).ptr,
         &raw mut val,
@@ -1224,12 +1224,12 @@ unsafe fn add_post_vars(
     mut vars: *mut post_var_data_t,
     mut eof: bool,
 ) -> zend_result {
-    let mut max_vars: uint64_t = (if sapi_globals.request_parse_body_context.options_cache
+    let mut max_vars: uint64_t = (if (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
         [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
         .set as ::core::ffi::c_int
         != 0
     {
-        sapi_globals.request_parse_body_context.options_cache
+        (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
             [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
             .value
     } else {
@@ -1278,7 +1278,7 @@ pub unsafe fn php_std_post_handler(
     mut arg: *mut ::core::ffi::c_void,
 ) {
     let mut arr: *mut zval = arg as *mut zval;
-    let mut s: *mut php_stream = sapi_globals.request_info.request_body as *mut php_stream;
+    let mut s: *mut php_stream = (*sapi_globals.as_ptr()).request_info.request_body as *mut php_stream;
     let mut post_data: post_var_data_t = post_var_data {
         str_0: smart_str {
             s: ::core::ptr::null_mut::<zend_string>(),
@@ -9622,7 +9622,7 @@ pub unsafe fn php_default_treat_data(
         return;
     }
     if arg == PARSE_GET {
-        c_var = sapi_globals.request_info.query_string;
+        c_var = (*sapi_globals.as_ptr()).request_info.query_string;
         if php_zend_type_core::ptr_is_present(c_var.is_null()) && php_zend_type_core::value_is_nonzero(*c_var as ::core::ffi::c_int) {
             res = _estrdup(c_var);
             free_buffer = 1 as ::core::ffi::c_int;
@@ -9630,7 +9630,7 @@ pub unsafe fn php_default_treat_data(
             free_buffer = 0 as ::core::ffi::c_int;
         }
     } else if arg == PARSE_COOKIE {
-        c_var = sapi_globals.request_info.cookie_data;
+        c_var = (*sapi_globals.as_ptr()).request_info.cookie_data;
         if php_zend_type_core::ptr_is_present(c_var.is_null()) && php_zend_type_core::value_is_nonzero(*c_var as ::core::ffi::c_int) {
             res = _estrdup(c_var);
             free_buffer = 1 as ::core::ffi::c_int;
@@ -9681,12 +9681,12 @@ pub unsafe fn php_default_treat_data(
         }
         match current_block_93 {
             16108440464692313034 => {
-                max_input_vars = if sapi_globals.request_parse_body_context.options_cache
+                max_input_vars = if (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
                     [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
                     .set as ::core::ffi::c_int
                     != 0
                 {
-                    sapi_globals.request_parse_body_context.options_cache
+                    (*sapi_globals.as_ptr()).request_parse_body_context.options_cache
                         [REQUEST_PARSE_BODY_OPTION_max_input_vars as ::core::ffi::c_int as usize]
                         .value
                 } else {
@@ -9721,7 +9721,7 @@ pub unsafe fn php_default_treat_data(
                     if arg != PARSE_COOKIE {
                         php_url_decode(var, strlen(var));
                     }
-                    if sapi_module.input_filter.expect("non-null function pointer")(
+                    if (*sapi_module.as_ptr()).input_filter.expect("non-null function pointer")(
                         arg,
                         var,
                         &raw mut val,
@@ -9830,7 +9830,7 @@ pub unsafe fn php_build_argv(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if !(php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) || php_zend_type_core::ptr_is_present(track_vars_array.is_null())) {
+    if !(php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).request_info.argc) || php_zend_type_core::ptr_is_present(track_vars_array.is_null())) {
         return;
     }
     let mut __arr: *mut zend_array = if false {
@@ -9845,12 +9845,12 @@ pub unsafe fn php_build_argv(
     let mut __z: *mut zval = &raw mut arr;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).request_info.argc) {
         let mut i: ::core::ffi::c_int = 0;
         i = 0 as ::core::ffi::c_int;
-        while i < sapi_globals.request_info.argc {
+        while i < (*sapi_globals.as_ptr()).request_info.argc {
             let mut _s: *const ::core::ffi::c_char =
-                *sapi_globals.request_info.argv.offset(i as isize);
+                *(*sapi_globals.as_ptr()).request_info.argv.offset(i as isize);
             let mut __z_0: *mut zval = &raw mut tmp;
             let mut __s: *mut zend_string =
                 zend_string_init(_s, strlen(_s), false) as *mut zend_string;
@@ -9888,16 +9888,16 @@ pub unsafe fn php_build_argv(
             s = space.offset(1 as ::core::ffi::c_int as isize);
         }
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).request_info.argc) {
         let mut __z_2: *mut zval = &raw mut argc;
-        (*__z_2).value.lval = sapi_globals.request_info.argc as zend_long;
+        (*__z_2).value.lval = (*sapi_globals.as_ptr()).request_info.argc as zend_long;
         (*__z_2).u1.type_info = IS_LONG as uint32_t;
     } else {
         let mut __z_3: *mut zval = &raw mut argc;
         (*__z_3).value.lval = count as zend_long;
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
     }
-    if php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) {
+    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).request_info.argc) {
         zval_addref_p(&raw mut arr);
         zend_hash_update(
             &raw mut (*executor_globals.as_ptr()).symbol_table,
@@ -9950,14 +9950,14 @@ unsafe fn php_register_server_variables() {
     let mut __z: *mut zval = arr;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if sapi_module.register_server_variables.is_some() {
-        sapi_module
+    if (*sapi_module.as_ptr()).register_server_variables.is_some() {
+        sapi_module.get()
             .register_server_variables
             .expect("non-null function pointer")(arr);
     }
     ht = (*arr).value.arr as *mut HashTable;
-    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.auth_user.is_null()) {
-        let mut _s: *const ::core::ffi::c_char = sapi_globals.request_info.auth_user;
+    if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.auth_user.is_null()) {
+        let mut _s: *const ::core::ffi::c_char = (*sapi_globals.as_ptr()).request_info.auth_user;
         let mut __z_0: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string =
             zend_string_init(_s, strlen(_s), false) as *mut zend_string;
@@ -9971,8 +9971,8 @@ unsafe fn php_register_server_variables() {
             ht,
         );
     }
-    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.auth_password.is_null()) {
-        let mut _s_0: *const ::core::ffi::c_char = sapi_globals.request_info.auth_password;
+    if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.auth_password.is_null()) {
+        let mut _s_0: *const ::core::ffi::c_char = (*sapi_globals.as_ptr()).request_info.auth_password;
         let mut __z_1: *mut zval = &raw mut tmp;
         let mut __s_0: *mut zend_string =
             zend_string_init(_s_0, strlen(_s_0), false) as *mut zend_string;
@@ -9986,8 +9986,8 @@ unsafe fn php_register_server_variables() {
             ht,
         );
     }
-    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.auth_digest.is_null()) {
-        let mut _s_1: *const ::core::ffi::c_char = sapi_globals.request_info.auth_digest;
+    if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.auth_digest.is_null()) {
+        let mut _s_1: *const ::core::ffi::c_char = (*sapi_globals.as_ptr()).request_info.auth_digest;
         let mut __z_2: *mut zval = &raw mut tmp;
         let mut __s_1: *mut zend_string =
             zend_string_init(_s_1, strlen(_s_1), false) as *mut zend_string;
@@ -10143,7 +10143,7 @@ unsafe fn php_auto_globals_create_get(mut name: *mut zend_string) -> bool {
         && (!strchr((*core_globals.as_ptr()).variables_order, 'G' as i32).is_null()
             || !strchr((*core_globals.as_ptr()).variables_order, 'g' as i32).is_null())
     {
-        sapi_module.treat_data.expect("non-null function pointer")(
+        (*sapi_module.as_ptr()).treat_data.expect("non-null function pointer")(
             PARSE_GET,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<zval>(),
@@ -10183,14 +10183,14 @@ unsafe fn php_auto_globals_create_post(mut name: *mut zend_string) -> bool {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).variables_order.is_null())
         && (!strchr((*core_globals.as_ptr()).variables_order, 'P' as i32).is_null()
             || !strchr((*core_globals.as_ptr()).variables_order, 'p' as i32).is_null())
-        && php_zend_type_core::value_is_zero(sapi_globals.headers_sent)
-        && php_zend_type_core::ptr_is_present(sapi_globals.request_info.request_method.is_null())
+        && php_zend_type_core::value_is_zero((*sapi_globals.as_ptr()).headers_sent)
+        && php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.request_method.is_null())
         && strcasecmp(
-            sapi_globals.request_info.request_method,
+            (*sapi_globals.as_ptr()).request_info.request_method,
             b"POST\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
     {
-        sapi_module.treat_data.expect("non-null function pointer")(
+        (*sapi_module.as_ptr()).treat_data.expect("non-null function pointer")(
             PARSE_POST,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<zval>(),
@@ -10231,7 +10231,7 @@ unsafe fn php_auto_globals_create_cookie(mut name: *mut zend_string) -> bool {
         && (!strchr((*core_globals.as_ptr()).variables_order, 'C' as i32).is_null()
             || !strchr((*core_globals.as_ptr()).variables_order, 'c' as i32).is_null())
     {
-        sapi_module.treat_data.expect("non-null function pointer")(
+        (*sapi_module.as_ptr()).treat_data.expect("non-null function pointer")(
             PARSE_COOKIE,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<zval>(),
@@ -10341,7 +10341,7 @@ unsafe fn php_auto_globals_create_server(mut name: *mut zend_string) -> bool {
             || !strchr((*core_globals.as_ptr()).variables_order, 's' as i32).is_null())
     {
         php_register_server_variables();
-        if php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) {
+        if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).request_info.argc) {
             let mut argc: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut argv: *mut zval = ::core::ptr::null_mut::<zval>();
             argc = zend_hash_find_ex_ind(
@@ -10380,7 +10380,7 @@ unsafe fn php_auto_globals_create_server(mut name: *mut zend_string) -> bool {
                     as *const u8 as *const ::core::ffi::c_char,
             );
             php_build_argv(
-                sapi_globals.request_info.query_string,
+                (*sapi_globals.as_ptr()).request_info.query_string,
                 (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval).offset(TRACK_VARS_SERVER as isize)
                     as *mut zval,
             );
@@ -10580,7 +10580,7 @@ pub unsafe fn php_startup_auto_globals() {
         *(*zend_known_strings.as_ptr()).offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).auto_globals_jit as ::core::ffi::c_int)
-            && (php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) || !(*core_globals.as_ptr()).register_argc_argv),
+            && (php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).request_info.argc) || !(*core_globals.as_ptr()).register_argc_argv),
         Some(php_auto_globals_create_server),
     );
     zend_register_auto_global(

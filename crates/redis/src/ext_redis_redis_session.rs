@@ -1660,7 +1660,7 @@ pub unsafe fn ps_open_redis(
                             &raw mut (*(*url).query).val as *mut ::core::ffi::c_char,
                         );
                     }
-                    sapi_module
+                    sapi_module.get()
                         .treat_data
                         .expect(
                             "non-null function pointer",
@@ -2554,7 +2554,7 @@ pub unsafe fn ps_open_rediscluster(
     let mut __z: *mut zval = &raw mut z_conf;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    sapi_module
+    sapi_module.get()
         .treat_data
         .expect(
             "non-null function pointer",

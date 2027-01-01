@@ -12748,7 +12748,7 @@ pub unsafe fn zif_parse_str(
         return;
     }
     res = _estrndup(arg, arglen);
-    sapi_module.treat_data.expect("non-null function pointer")(PARSE_STRING, res, arrayArg);
+    (*sapi_module.as_ptr()).treat_data.expect("non-null function pointer")(PARSE_STRING, res, arrayArg);
 }
 
 

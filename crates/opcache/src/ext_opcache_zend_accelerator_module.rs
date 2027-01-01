@@ -1190,10 +1190,10 @@ unsafe fn validate_api_restriction() -> ::core::ffi::c_int {
         && php_zend_type_core::value_is_nonzero(*(*accel_globals.as_ptr()).accel_directives.restrict_api as ::core::ffi::c_int)
     {
         let mut len: size_t = strlen((*accel_globals.as_ptr()).accel_directives.restrict_api);
-        if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.path_translated.is_null())
-            || strlen(sapi_globals.request_info.path_translated) < len
+        if php_zend_type_core::ptr_is_absent((*sapi_globals.as_ptr()).request_info.path_translated.is_null())
+            || strlen((*sapi_globals.as_ptr()).request_info.path_translated) < len
             || memcmp(
-                sapi_globals.request_info.path_translated as *const ::core::ffi::c_void,
+                (*sapi_globals.as_ptr()).request_info.path_translated as *const ::core::ffi::c_void,
                 (*accel_globals.as_ptr()).accel_directives.restrict_api as *const ::core::ffi::c_void,
                 len,
             ) != 0 as ::core::ffi::c_int
@@ -1218,7 +1218,7 @@ unsafe fn OnUpdateMemoryConsumption(
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int) && stage != ZEND_INI_STAGE_STARTUP {
         if strcmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0 as ::core::ffi::c_int
         {
@@ -1270,7 +1270,7 @@ unsafe fn OnUpdateInternedStringsBuffer(
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int) && stage != ZEND_INI_STAGE_STARTUP {
         if strcmp(
-            sapi_module.name,
+            (*sapi_module.as_ptr()).name,
             b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0 as ::core::ffi::c_int
         {
@@ -1504,7 +1504,7 @@ unsafe fn OnEnable(
             }
             if stage == ZEND_INI_STAGE_ACTIVATE {
                 if strcmp(
-                    sapi_module.name,
+                    (*sapi_module.as_ptr()).name,
                     b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
                 ) == 0 as ::core::ffi::c_int
                 {
@@ -4776,13 +4776,13 @@ pub unsafe fn zif_opcache_jit_blacklist(
         // function is not on a hot trace; no function compiled by the
         // harness ever gets one (JIT never runs), so the call below
         // is only reached if that ever changes. ZEND_FUNC_INFO(op_array)
-        // = op_array->reserved[zend_func_info_rid]; the trace
+        // = op_array->reserved[zend_func_info_rid.get()]; the trace
         // extension starts with the zend_func_info whose flags word
         // is at offset 4 (ZEND_FUNC_JIT_ON_HOT_TRACE = 1<<16,
         // Zend/Optimizer/zend_func_info.h:41).
         let mut jit_ext: *mut ::core::ffi::c_void = ::core::ptr::null_mut();
-        if zend_func_info_rid >= 0 as ::core::ffi::c_int {
-            jit_ext = (*func).op_array.reserved[zend_func_info_rid as usize];
+        if zend_func_info_rid.get() >= 0 as ::core::ffi::c_int {
+            jit_ext = (*func).op_array.reserved[zend_func_info_rid.get() as usize];
         }
         if php_zend_type_core::ptr_is_present(jit_ext.is_null())
             && (*(jit_ext as *const ZendFuncInfoHead)).flags & (1 as uint32_t) << 16 != 0
