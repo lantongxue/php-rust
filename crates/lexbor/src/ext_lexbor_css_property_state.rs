@@ -3020,10 +3020,8 @@ pub fn lxb_css_property_state_height(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_width(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_box_sizing(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3057,19 +3055,15 @@ pub fn lxb_css_property_state_min_width(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_width(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_min_height(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_width(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_max_width(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3110,10 +3104,8 @@ pub fn lxb_css_property_state_max_height(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_max_width(parser, token, ctx);
     }
-}
 fn lxb_css_property_state_mp(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3598,82 +3590,64 @@ pub fn lxb_css_property_state_border_top(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_border(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_border_right(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_border(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_border_bottom(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_border(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_border_left(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_border(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_border_top_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_color(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_border_right_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_color(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_border_bottom_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_color(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_border_left_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_color(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_background_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_color(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3798,64 +3772,50 @@ pub fn lxb_css_property_state_right(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_top(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_bottom(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_top(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_left(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_top(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_inset_block_start(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_top(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_inset_inline_start(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_top(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_inset_block_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_top(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_inset_inline_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_top(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_text_transform(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4363,10 +4323,8 @@ pub fn lxb_css_property_state_word_wrap(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_overflow_wrap(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_word_spacing(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -4411,10 +4369,8 @@ pub fn lxb_css_property_state_letter_spacing(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_word_spacing(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_hanging_punctuation(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6194,28 +6150,22 @@ pub fn lxb_css_property_state_overflow_y(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_overflow_x(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_overflow_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_overflow_x(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_overflow_inline(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_overflow_x(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_text_overflow(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -6447,10 +6397,8 @@ pub fn lxb_css_property_state_text_decoration_color(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_property_state_color(parser, token, ctx);
     }
-}
 pub fn lxb_css_property_state_text_decoration(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

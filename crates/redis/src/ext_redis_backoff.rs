@@ -13,13 +13,11 @@ fn random_range(
     mut min: zend_ulong,
     mut max: zend_ulong,
 ) -> zend_ulong {
-    unsafe {
     if max < min {
         return php_mt_rand_range(max as zend_long, min as zend_long) as zend_ulong;
     }
     return php_mt_rand_range(min as zend_long, max as zend_long) as zend_ulong;
     }
-}
 fn redis_default_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,

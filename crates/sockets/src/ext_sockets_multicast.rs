@@ -853,7 +853,6 @@ pub fn php_mcast_join(
     mut group_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return _php_mcast_join_leave(
         sock,
         level,
@@ -863,7 +862,6 @@ pub fn php_mcast_join(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn php_mcast_leave(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -871,7 +869,6 @@ pub fn php_mcast_leave(
     mut group_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return _php_mcast_join_leave(
         sock,
         level,
@@ -881,7 +878,6 @@ pub fn php_mcast_leave(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn php_mcast_join_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -891,7 +887,6 @@ pub fn php_mcast_join_source(
     mut source_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return _php_mcast_source_op(
         sock,
         level,
@@ -903,7 +898,6 @@ pub fn php_mcast_join_source(
         JOIN_SOURCE,
     );
     }
-}
 pub fn php_mcast_leave_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -913,7 +907,6 @@ pub fn php_mcast_leave_source(
     mut source_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return _php_mcast_source_op(
         sock,
         level,
@@ -925,7 +918,6 @@ pub fn php_mcast_leave_source(
         LEAVE_SOURCE,
     );
     }
-}
 pub fn php_mcast_block_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -935,7 +927,6 @@ pub fn php_mcast_block_source(
     mut source_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return _php_mcast_source_op(
         sock,
         level,
@@ -947,7 +938,6 @@ pub fn php_mcast_block_source(
         BLOCK_SOURCE,
     );
     }
-}
 pub fn php_mcast_unblock_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -957,7 +947,6 @@ pub fn php_mcast_unblock_source(
     mut source_len: socklen_t,
     mut if_index: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return _php_mcast_source_op(
         sock,
         level,
@@ -969,7 +958,6 @@ pub fn php_mcast_unblock_source(
         UNBLOCK_SOURCE,
     );
     }
-}
 fn _php_mcast_join_leave(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,

@@ -1247,12 +1247,10 @@ fn zm_shutdown_mysqlnd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     mysqlnd_library_end();
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 static mysqlnd_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"standard\0" as *const u8 as *const ::core::ffi::c_char,

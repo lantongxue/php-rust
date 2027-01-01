@@ -5603,23 +5603,18 @@ pub fn zif_snmpget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, SNMP_VERSION_1);
     }
-}
 pub fn zif_snmpgetnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, SNMP_VERSION_1);
     }
-}
 pub fn zif_snmpwalk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(
         execute_data,
         return_value,
@@ -5627,23 +5622,18 @@ pub fn zif_snmpwalk(
         SNMP_VERSION_1,
     );
     }
-}
 pub fn zif_snmprealwalk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, SNMP_VERSION_1);
     }
-}
 pub fn zif_snmpset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, SNMP_VERSION_1);
     }
-}
 pub fn zif_snmp_get_quick_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5754,23 +5744,18 @@ pub fn zif_snmp2_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, SNMP_VERSION_2c);
     }
-}
 pub fn zif_snmp2_getnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, SNMP_VERSION_2c);
     }
-}
 pub fn zif_snmp2_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(
         execute_data,
         return_value,
@@ -5778,44 +5763,34 @@ pub fn zif_snmp2_walk(
         SNMP_VERSION_2c,
     );
     }
-}
 pub fn zif_snmp2_real_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, SNMP_VERSION_2c);
     }
-}
 pub fn zif_snmp2_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, SNMP_VERSION_2c);
     }
-}
 pub fn zif_snmp3_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, SNMP_VERSION_3);
     }
-}
 pub fn zif_snmp3_getnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, SNMP_VERSION_3);
     }
-}
 pub fn zif_snmp3_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(
         execute_data,
         return_value,
@@ -5823,23 +5798,18 @@ pub fn zif_snmp3_walk(
         SNMP_VERSION_3,
     );
     }
-}
 pub fn zif_snmp3_real_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, SNMP_VERSION_3);
     }
-}
 pub fn zif_snmp3_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, SNMP_VERSION_3);
     }
-}
 pub fn zif_snmp_set_valueretrieval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6026,34 +5996,26 @@ pub fn zim_SNMP_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, -(1 as ::core::ffi::c_int));
     }
-}
 pub fn zim_SNMP_getnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, -(1 as ::core::ffi::c_int));
     }
-}
 pub fn zim_SNMP_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, -(1 as ::core::ffi::c_int));
     }
-}
 pub fn zim_SNMP_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, -(1 as ::core::ffi::c_int));
     }
-}
 pub fn zim_SNMP_setSecurity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

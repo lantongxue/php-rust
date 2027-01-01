@@ -901,14 +901,12 @@ fn ps_fetch_is_packet_over_read_with_static_length(
     mut row: *mut *const zend_uchar,
     mut length: ::core::ffi::c_uint,
 ) -> bool {
-    unsafe {
     if pack_len > 0 as ::core::ffi::c_uint && length > pack_len {
         ps_fetch_over_read_error(row);
         return true_0 != 0;
     }
     return false_0 != 0;
     }
-}
 #[inline]
 fn ps_fetch_is_length_too_short(
     mut row: *mut *const zend_uchar,
@@ -1356,40 +1354,32 @@ fn ps_fetch_int8(
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
-    unsafe {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 1 as ::core::ffi::c_uint);
     }
-}
 fn ps_fetch_int16(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
-    unsafe {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 2 as ::core::ffi::c_uint);
     }
-}
 fn ps_fetch_int32(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
-    unsafe {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 4 as ::core::ffi::c_uint);
     }
-}
 fn ps_fetch_int64(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
-    unsafe {
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, 8 as ::core::ffi::c_uint);
     }
-}
 fn ps_fetch_float(
     mut zv: *mut zval,
     field: *const MYSQLND_FIELD,

@@ -15288,15 +15288,11 @@ fn delete_binding_ex(mut zv: *mut zval, mut persistent: bool) {
     }
 }
 fn delete_binding(mut zv: *mut zval) {
-    unsafe {
     delete_binding_ex(zv, false_0 != 0);
     }
-}
 fn delete_binding_persistent(mut zv: *mut zval) {
-    unsafe {
     delete_binding_ex(zv, true_0 != 0);
     }
-}
 fn delete_sdl_soap_binding_function_body(
     mut body: sdlSoapBindingFunctionBody,
     mut persistent: bool,
@@ -15396,15 +15392,11 @@ fn delete_function_ex(mut zv: *mut zval, mut persistent: bool) {
     }
 }
 fn delete_function(mut zv: *mut zval) {
-    unsafe {
     delete_function_ex(zv, false_0 != 0);
     }
-}
 fn delete_function_persistent(mut zv: *mut zval) {
-    unsafe {
     delete_function_ex(zv, true_0 != 0);
     }
-}
 fn delete_parameter_ex(mut zv: *mut zval, mut persistent: bool) {
     unsafe {
     let mut param: sdlParamPtr = (*zv).value.ptr as sdlParamPtr;
@@ -15423,15 +15415,11 @@ fn delete_parameter_ex(mut zv: *mut zval, mut persistent: bool) {
     }
 }
 fn delete_parameter(mut zv: *mut zval) {
-    unsafe {
     delete_parameter_ex(zv, false_0 != 0);
     }
-}
 fn delete_parameter_persistent(mut zv: *mut zval) {
-    unsafe {
     delete_parameter_ex(zv, true_0 != 0);
     }
-}
 fn delete_header_int_ex(
     mut hdr: sdlSoapBindingFunctionHeaderPtr,
     mut persistent: bool,
@@ -15467,10 +15455,8 @@ fn delete_header_int_ex(
     }
 }
 fn delete_header_int(mut hdr: sdlSoapBindingFunctionHeaderPtr) {
-    unsafe {
     delete_header_int_ex(hdr, false_0 != 0);
     }
-}
 fn delete_header(mut zv: *mut zval) {
     unsafe {
     let mut hdr: sdlSoapBindingFunctionHeaderPtr = (*zv).value.ptr
@@ -15527,15 +15513,11 @@ fn delete_fault_ex(mut zv: *mut zval, mut persistent: bool) {
     }
 }
 fn delete_fault(mut zv: *mut zval) {
-    unsafe {
     delete_fault_ex(zv, false_0 != 0);
     }
-}
 fn delete_fault_persistent(mut zv: *mut zval) {
-    unsafe {
     delete_fault_ex(zv, true_0 != 0);
     }
-}
 fn delete_document(mut zv: *mut zval) {
     unsafe {
     let mut doc: xmlDocPtr = (*zv).value.ptr as xmlDocPtr;

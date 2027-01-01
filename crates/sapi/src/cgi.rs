@@ -199,10 +199,8 @@ pub static FCGI_PARENT: php_zend_helpers::SyncCell<bool> = php_zend_helpers::Syn
 pub fn set_fcgi_request(
     req: *mut crate::main_fastcgi::fcgi_request,
 ) {
-    unsafe {
     FCGI_REQUEST.set(req);
     }
-}
 pub fn set_fcgi_parent(parent: bool) {
     unsafe {
     FCGI_PARENT.set(parent);
@@ -213,13 +211,9 @@ pub fn set_fcgi_parent(parent: bool) {
 /// startup exactly like cgi_main.c main, so the init (stdin
 /// probe + signal setup) has happened before any callback.
 pub fn is_fastcgi() -> bool {
-    unsafe {
     crate::main_fastcgi::fcgi_is_fastcgi() != 0
     }
-}
-fn fcgi_request() -> *mut crate::main_fastcgi::fcgi_request {
-    unsafe { FCGI_REQUEST.get() }
-}
+fn fcgi_request() -> *mut crate::main_fastcgi::fcgi_request { FCGI_REQUEST.get() }
 
 /// sapi_fcgi_ub_write (cgi_main.c:328-347): write the whole
 /// buffer as FCGI_STDOUT records; a failed write is an aborted

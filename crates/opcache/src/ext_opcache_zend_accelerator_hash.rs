@@ -192,10 +192,8 @@ fn zend_accel_hash_store_entry(
     mut ptr: *mut uintptr_t,
     mut value: *mut zend_accel_hash_entry,
 ) {
-    unsafe {
     zend_atomic_store_release_uintptr(ptr, value as uintptr_t);
     }
-}
 use php_zend_helpers::zend_accel_hash_load_data;
 
 #[inline(always)]
@@ -425,10 +423,8 @@ pub fn zend_accel_hash_find(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return zend_accel_hash_find_ex(accel_hash, key, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zend_accel_hash_find_entry(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,

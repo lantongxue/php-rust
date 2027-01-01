@@ -1198,10 +1198,8 @@ pub fn ir_bitset_in(mut set: *const ir_bitset_base_t, n: u32) -> bool {
     }
 }
 pub fn ir_bitset_malloc(n: u32) -> ir_bitset {
-    unsafe {
     ir_mem_calloc(ir_bitset_len(n) as usize, (IR_BITSET_BITS / 8) as usize) as ir_bitset
     }
-}
 pub fn ir_bitset_excl(set: ir_bitset, n: u32) {
     unsafe {
     *set.add((n / IR_BITSET_BITS) as usize) &= !(1u64 << (n % IR_BITSET_BITS));
@@ -2177,10 +2175,8 @@ pub fn ir_const_ex(
 }
 
 pub fn ir_const(ctx: *mut ir_ctx, val: ir_val, type_: u8) -> ir_ref {
-    unsafe {
     ir_const_ex(ctx, val, type_, ir_opt(type_ as u32, type_ as u32))
     }
-}
 
 macro_rules! ir_const_typed {
     ($name:ident, $t:ty, $ty:expr, $conv:expr) => {
@@ -2205,22 +2201,18 @@ ir_const_typed!(ir_const_double, f64, IR_DOUBLE, |c: f64| c.to_bits());
 
 
 pub fn ir_const_float(ctx: *mut ir_ctx, c: f32) -> ir_ref {
-    unsafe {
     // C: val.u32_hi = 0; val.f = c;
     let val = ir_val { u64_: c.to_bits() as u64 };
     ir_const(ctx, val, IR_FLOAT)
     }
-}
 
 pub fn ir_const_addr(ctx: *mut ir_ctx, c: usize) -> ir_ref {
-    unsafe {
     if php_zend_type_core::value_is_zero(c) {
         return IR_NULL;
     }
     let val = ir_val { u64_: c as u64 };
     ir_const(ctx, val, IR_ADDR)
     }
-}
 
 
 
@@ -2261,10 +2253,8 @@ pub fn ir_proto_2(
     t1: ir_type,
     t2: ir_type,
 ) -> ir_ref {
-    unsafe {
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2])
     }
-}
 
 
 
@@ -2291,25 +2281,19 @@ pub fn ir_emit(
     }
 }
 pub fn ir_emit0(ctx: *mut ir_ctx, opt: u32) -> ir_ref {
-    unsafe {
     ir_emit(ctx, opt, IR_UNUSED, IR_UNUSED, IR_UNUSED)
     }
-}
 pub fn ir_emit1(ctx: *mut ir_ctx, opt: u32, op1: ir_ref) -> ir_ref {
-    unsafe {
     ir_emit(ctx, opt, op1, IR_UNUSED, IR_UNUSED)
     }
-}
 pub fn ir_emit2(
     ctx: *mut ir_ctx,
     opt: u32,
     op1: ir_ref,
     op2: ir_ref,
 ) -> ir_ref {
-    unsafe {
     ir_emit(ctx, opt, op1, op2, IR_UNUSED)
     }
-}
 pub fn ir_emit3(
     ctx: *mut ir_ctx,
     opt: u32,
@@ -2317,10 +2301,8 @@ pub fn ir_emit3(
     op2: ir_ref,
     op3: ir_ref,
 ) -> ir_ref {
-    unsafe {
     ir_emit(ctx, opt, op1, op2, op3)
     }
-}
 
 /*** Var-input emit, operands, param/var/bind (ir.c:1106-1194) ***/
 
@@ -3156,7 +3138,6 @@ pub fn ir_find_aliasing_load(
     type_: ir_type,
     addr: ir_ref,
 ) -> ir_ref {
-    unsafe {
     ir_find_aliasing_load_i(
         ctx,
         ref_,
@@ -3165,7 +3146,6 @@ pub fn ir_find_aliasing_load(
         if php_zend_type_core::value_is_positive(addr) && addr < ref_ { addr } else { 1 },
     )
     }
-}
 
 pub fn ir_find_aliasing_vload_i(
     ctx: *const ir_ctx,
@@ -3247,10 +3227,8 @@ pub fn ir_find_aliasing_vload(
     type_: ir_type,
     var: ir_ref,
 ) -> ir_ref {
-    unsafe {
     ir_find_aliasing_vload_i(ctx, ref_, type_, var)
     }
-}
 
 pub fn ir_find_aliasing_store_i(
     ctx: *mut ir_ctx,
@@ -3352,7 +3330,6 @@ pub fn ir_find_aliasing_store(
     addr: ir_ref,
     val: ir_ref,
 ) -> ir_ref {
-    unsafe {
     ir_find_aliasing_store_i(
         ctx,
         ref_,
@@ -3361,7 +3338,6 @@ pub fn ir_find_aliasing_store(
         if php_zend_type_core::value_is_positive(addr) && addr < ref_ { addr } else { 1 },
     )
     }
-}
 
 pub fn ir_find_aliasing_vstore_i(
     ctx: *mut ir_ctx,
@@ -3448,10 +3424,8 @@ pub fn ir_find_aliasing_vstore(
     var: ir_ref,
     val: ir_ref,
 ) -> ir_ref {
-    unsafe {
     ir_find_aliasing_vstore_i(ctx, ref_, var, val)
     }
-}
 
 /*** Construction API (ir.c:2450-2882; _ir_DIV/_ir_MOD left
      with the folding engine) ***/
@@ -3695,7 +3669,6 @@ pub fn ir_check_dominating_predicates(
     ref_: ir_ref,
     condition: ir_ref,
 ) -> ir_ref {
-    unsafe {
     debug_assert!(!ir_is_const_ref(condition));
     ir_check_dominating_predicates_i(
         ctx,
@@ -3704,7 +3677,6 @@ pub fn ir_check_dominating_predicates(
         if condition < ref_ { condition } else { 1 },
     )
     }
-}
 
 #[export_name = "_ir_IF"]
 pub unsafe extern "C" fn _ir_if(ctx: *mut ir_ctx, mut condition: ir_ref) -> ir_ref {
@@ -5901,22 +5873,16 @@ pub fn ir_fold(
 }
 
 pub fn ir_fold0(ctx: *mut ir_ctx, opt: u32) -> ir_ref {
-    unsafe {
     ir_fold(ctx, opt, IR_UNUSED, IR_UNUSED, IR_UNUSED)
     }
-}
 
 pub fn ir_fold1(ctx: *mut ir_ctx, opt: u32, op1: ir_ref) -> ir_ref {
-    unsafe {
     ir_fold(ctx, opt, op1, IR_UNUSED, IR_UNUSED)
     }
-}
 
 pub fn ir_fold2(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref) -> ir_ref {
-    unsafe {
     ir_fold(ctx, opt, op1, op2, IR_UNUSED)
     }
-}
 
 pub fn ir_fold3(
     ctx: *mut ir_ctx,
@@ -5925,10 +5891,8 @@ pub fn ir_fold3(
     op2: ir_ref,
     op3: ir_ref,
 ) -> ir_ref {
-    unsafe {
     ir_fold(ctx, opt, op1, op2, op3)
     }
-}
 
 // The five ir_fold dependents left from stage 3:
 // _ir_DIV/_ir_MOD (ir.c:2468-2480), _ir_ADD_OFFSET

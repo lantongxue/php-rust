@@ -446,11 +446,9 @@ pub fn lxb_css_at_rule_namespace_block(
     mut ctx: *mut ::core::ffi::c_void,
     mut out_rule: *mut *mut ::core::ffi::c_void,
 ) -> *const lxb_css_syntax_cb_block_t {
-    unsafe {
     lxb_css_parser_failed_set(parser, true_0 != 0);
     return lxb_css_state_at_rule_block_begin(parser, token, ctx, out_rule);
     }
-}
 pub fn lxb_css_at_rule_namespace_prelude_failed(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

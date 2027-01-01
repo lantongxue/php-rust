@@ -748,19 +748,15 @@ fn zend_accel_function_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
-    unsafe {
     _zend_accel_function_hash_copy(target, source, false);
     }
-}
 #[inline(never)]
 fn zend_accel_function_hash_copy_notify(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
-    unsafe {
     _zend_accel_function_hash_copy(target, source, true);
     }
-}
 #[inline(always)]
 fn _zend_accel_class_hash_copy(
     mut target: *mut HashTable,
@@ -853,19 +849,15 @@ fn zend_accel_class_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
-    unsafe {
     _zend_accel_class_hash_copy(target, source, false);
     }
-}
 #[inline(never)]
 fn zend_accel_class_hash_copy_notify(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
-    unsafe {
     _zend_accel_class_hash_copy(target, source, true);
     }
-}
 pub fn zend_accel_build_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {

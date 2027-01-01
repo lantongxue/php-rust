@@ -538,16 +538,12 @@ use php_zend_helpers::zend_gc_delref;
 
 #[inline(always)]
 fn zend_llist_get_first(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
-    unsafe {
     return zend_llist_get_first_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
     }
-}
 #[inline(always)]
 fn zend_llist_get_next(mut l: *mut zend_llist) -> *mut ::core::ffi::c_void {
-    unsafe {
     return zend_llist_get_next_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
     }
-}
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -739,10 +735,8 @@ fn register_http_post_files_variable_ex(
     mut http_post_files: *mut zval,
     mut override_protection: bool,
 ) -> bool {
-    unsafe {
     return safe_php_register_variable_ex(var, val, http_post_files, override_protection);
     }
-}
 fn free_filename(mut el: *mut zval) {
     unsafe {
     let mut filename: *mut zend_string = (*el).value.str_0 as *mut zend_string;

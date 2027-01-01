@@ -1287,10 +1287,8 @@ fn sxe_dimension_read(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    unsafe {
     return sxe_prop_dim_read(object, offset, SXE_ACCESS_ATTRIBS, type_0, rv);
     }
-}
 fn change_node_zval(
     mut node: xmlNodePtr,
     mut value: *mut zend_string,
@@ -1814,7 +1812,6 @@ fn sxe_dimension_write(
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
-    unsafe {
     sxe_prop_dim_write(
         object,
         offset,
@@ -1823,7 +1820,6 @@ fn sxe_dimension_write(
         ::core::ptr::null_mut::<xmlNodePtr>(),
     );
     }
-}
 fn sxe_property_get_adr(
     mut object: *mut zend_object,
     mut zname: *mut zend_string,
@@ -2140,10 +2136,8 @@ fn sxe_dimension_exists(
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return sxe_prop_dim_exists(object, member, check_empty, SXE_ACCESS_ATTRIBS);
     }
-}
 fn sxe_prop_dim_delete(
     mut object: *mut zend_object,
     mut member: *mut zval,
@@ -2345,10 +2339,8 @@ fn sxe_dimension_delete(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
-    unsafe {
     sxe_prop_dim_delete(object, offset, SXE_ACCESS_ATTRIBS);
     }
-}
 #[inline]
 fn sxe_xmlNodeListGetString(
     mut doc: xmlDocPtr,
@@ -3013,10 +3005,8 @@ fn sxe_get_gc(
     }
 }
 fn sxe_get_properties(mut object: *mut zend_object) -> *mut HashTable {
-    unsafe {
     return sxe_get_prop_hash(object, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zim_SimpleXMLElement___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5478,10 +5468,8 @@ fn php_sxe_iterator_move_forward(mut iter: *mut zend_object_iterator) {
     }
 }
 pub fn php_sxe_rewind_iterator(mut sxe: *mut php_sxe_object) {
-    unsafe {
     php_sxe_reset_iterator(sxe);
     }
-}
 fn php_sxe_iterator_rewind(mut iter: *mut zend_object_iterator) {
     unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();

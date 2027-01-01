@@ -15024,7 +15024,6 @@ pub(crate) fn php_openssl_check_path(
     mut real_path: *mut ::core::ffi::c_char,
     mut arg_num: uint32_t,
 ) -> bool {
-    unsafe {
     return php_openssl_check_path_ex(
         file_path,
         file_path_len,
@@ -15035,7 +15034,6 @@ pub(crate) fn php_openssl_check_path(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
     }
-}
 #[inline]
 pub(crate) fn php_openssl_certificate_from_obj(
     mut obj: *mut zend_object,

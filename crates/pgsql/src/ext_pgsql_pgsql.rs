@@ -2881,10 +2881,8 @@ pub fn zif_pg_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_do_connect(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_pg_connect_poll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2994,10 +2992,8 @@ pub fn zif_pg_pconnect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_do_connect(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_pg_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3575,66 +3571,50 @@ pub fn zif_pg_dbname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_link_info(execute_data, return_value, PHP_PG_DBNAME);
     }
-}
 pub fn zif_pg_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_link_info(execute_data, return_value, PHP_PG_ERROR_MESSAGE);
     }
-}
 pub fn zif_pg_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_link_info(execute_data, return_value, PHP_PG_OPTIONS);
     }
-}
 pub fn zif_pg_port(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_link_info(execute_data, return_value, PHP_PG_PORT);
     }
-}
 pub fn zif_pg_tty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_link_info(execute_data, return_value, PHP_PG_TTY);
     }
-}
 pub fn zif_pg_host(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_link_info(execute_data, return_value, PHP_PG_HOST);
     }
-}
 pub fn zif_pg_version(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_link_info(execute_data, return_value, PHP_PG_VERSION);
     }
-}
 pub fn zif_pg_jit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_link_info(execute_data, return_value, PHP_PG_JIT);
     }
-}
 pub fn zif_pg_parameter_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5726,26 +5706,20 @@ pub fn zif_pg_num_rows(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_result_info(execute_data, return_value, PHP_PG_NUM_ROWS);
     }
-}
 pub fn zif_pg_num_fields(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_result_info(execute_data, return_value, PHP_PG_NUM_FIELDS);
     }
-}
 pub fn zif_pg_affected_rows(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_result_info(execute_data, return_value, PHP_PG_CMD_TUPLES);
     }
-}
 pub fn zif_pg_last_notice(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6532,34 +6506,26 @@ pub fn zif_pg_field_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_field_info(execute_data, return_value, PHP_PG_FIELD_NAME);
     }
-}
 pub fn zif_pg_field_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_field_info(execute_data, return_value, PHP_PG_FIELD_SIZE);
     }
-}
 pub fn zif_pg_field_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_field_info(execute_data, return_value, PHP_PG_FIELD_TYPE);
     }
-}
 pub fn zif_pg_field_type_oid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_get_field_info(execute_data, return_value, PHP_PG_FIELD_TYPE_OID);
     }
-}
 pub fn zif_pg_field_num(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7699,7 +7665,6 @@ pub fn zif_pg_fetch_row(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_fetch_hash(
         execute_data,
         return_value,
@@ -7707,7 +7672,6 @@ pub fn zif_pg_fetch_row(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_pg_fetch_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7729,7 +7693,6 @@ pub fn zif_pg_fetch_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_fetch_hash(
         execute_data,
         return_value,
@@ -7737,12 +7700,10 @@ pub fn zif_pg_fetch_array(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_pg_fetch_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_fetch_hash(
         execute_data,
         return_value,
@@ -7750,7 +7711,6 @@ pub fn zif_pg_fetch_object(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_pg_fetch_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8686,34 +8646,26 @@ pub fn zif_pg_field_prtlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_data_info(execute_data, return_value, PHP_PG_DATA_LENGTH, true_0 != 0);
     }
-}
 pub fn zif_pg_fieldprtlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_data_info(execute_data, return_value, PHP_PG_DATA_LENGTH, false_0 != 0);
     }
-}
 pub fn zif_pg_field_is_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_data_info(execute_data, return_value, PHP_PG_DATA_ISNULL, true_0 != 0);
     }
-}
 pub fn zif_pg_fieldisnull(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_data_info(execute_data, return_value, PHP_PG_DATA_ISNULL, false_0 != 0);
     }
-}
 pub fn zif_pg_free_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14278,18 +14230,14 @@ pub fn zif_pg_escape_literal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_escape_internal(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_pg_escape_identifier(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_escape_internal(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_pg_result_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15062,18 +15010,14 @@ pub fn zif_pg_cancel_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_do_async(execute_data, return_value, PHP_PG_ASYNC_REQUEST_CANCEL);
     }
-}
 pub fn zif_pg_connection_busy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_pgsql_do_async(execute_data, return_value, PHP_PG_ASYNC_IS_BUSY);
     }
-}
 fn _php_pgsql_link_has_results(mut pgsql: *mut PGconn) -> bool {
     unsafe {
     let mut result: *mut PGresult = ::core::ptr::null_mut::<PGresult>();

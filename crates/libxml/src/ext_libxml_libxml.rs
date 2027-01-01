@@ -1857,26 +1857,20 @@ use php_zend_helpers::zend_parse_arg_func;
 fn zend_llist_get_first(
     mut l: *mut zend_llist,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return zend_llist_get_first_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
     }
-}
 #[inline(always)]
 fn zend_llist_get_last(
     mut l: *mut zend_llist,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return zend_llist_get_last_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
     }
-}
 #[inline(always)]
 fn zend_llist_get_next(
     mut l: *mut zend_llist,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return zend_llist_get_next_ex(l, ::core::ptr::null_mut::<zend_llist_position>());
     }
-}
 use php_zend_helpers::zend_string_forget_hash_val;
 
 use php_zend_helpers::zend_string_addref;

@@ -790,11 +790,9 @@ pub fn zm_startup_posix(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     register_posix_symbols(module_number);
     return SUCCESS;
     }
-}
 pub fn zm_deactivate_posix(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

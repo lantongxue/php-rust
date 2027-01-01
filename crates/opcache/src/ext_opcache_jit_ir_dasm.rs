@@ -805,12 +805,10 @@ fn dasmq(cp: *mut *mut u8, x: u64) {
     }
 }
 fn dasma_(mut cp: *mut u8, x: isize) -> *mut u8 {
-    unsafe {
     // sizeof(ptrdiff_t) == 8
     dasmq(&mut cp, x as u64);
     cp
     }
-}
 
 /// Pass 3: Encode sections.
 pub fn dasm_encode(

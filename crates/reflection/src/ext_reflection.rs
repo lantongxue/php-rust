@@ -7287,11 +7287,9 @@ fn zend_named_reflection_type_to_string(
     }
 }
 fn zend_type_to_string_without_null(mut type_0: zend_type) -> *mut zend_string {
-    unsafe {
     type_0.type_mask &= !MAY_BE_NULL as uint32_t;
     return zend_named_reflection_type_to_string(type_0);
     }
-}
 pub fn zim_ReflectionType___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7454,7 +7452,6 @@ fn append_type(mut return_value: *mut zval, mut type_0: zend_type) {
     }
 }
 fn append_type_mask(mut return_value: *mut zval, mut type_mask: uint32_t) {
-    unsafe {
     append_type(
         return_value,
         zend_type {
@@ -7463,7 +7460,6 @@ fn append_type_mask(mut return_value: *mut zval, mut type_mask: uint32_t) {
         },
     );
     }
-}
 pub fn zim_ReflectionUnionType_getTypes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7624,18 +7620,14 @@ pub fn zim_ReflectionMethod___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     instantiate_reflection_method(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_ReflectionMethod_createFromMethodName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     instantiate_reflection_method(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_ReflectionMethod___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7900,90 +7892,68 @@ pub fn zim_ReflectionMethod_invoke(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_method_invoke(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zim_ReflectionMethod_invokeArgs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_method_invoke(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zim_ReflectionMethod_isFinal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_FINAL);
     }
-}
 pub fn zim_ReflectionMethod_isAbstract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_ABSTRACT);
     }
-}
 pub fn zim_ReflectionMethod_isPublic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_PUBLIC);
     }
-}
 pub fn zim_ReflectionMethod_isPrivate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_PRIVATE);
     }
-}
 pub fn zim_ReflectionMethod_isProtected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_PROTECTED);
     }
-}
 pub fn zim_ReflectionFunctionAbstract_isDeprecated(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_DEPRECATED);
     }
-}
 pub fn zim_ReflectionFunctionAbstract_isGenerator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_GENERATOR);
     }
-}
 pub fn zim_ReflectionFunctionAbstract_isVariadic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_VARIADIC);
     }
-}
 pub fn zim_ReflectionFunctionAbstract_isStatic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_STATIC);
     }
-}
 pub fn zim_ReflectionFunctionAbstract_inNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9011,34 +8981,26 @@ pub fn zim_ReflectionClassConstant_isPublic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_constant_check_flag(execute_data, return_value, ZEND_ACC_PUBLIC);
     }
-}
 pub fn zim_ReflectionClassConstant_isPrivate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_constant_check_flag(execute_data, return_value, ZEND_ACC_PRIVATE);
     }
-}
 pub fn zim_ReflectionClassConstant_isProtected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_constant_check_flag(execute_data, return_value, ZEND_ACC_PROTECTED);
     }
-}
 pub fn zim_ReflectionClassConstant_isFinal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_constant_check_flag(execute_data, return_value, ZEND_ACC_FINAL);
     }
-}
 pub fn zim_ReflectionClassConstant_getModifiers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9532,10 +9494,8 @@ pub fn zim_ReflectionClass___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_class_object_ctor(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 fn add_class_vars(
     mut ce: *mut zend_class_entry,
     mut statics: bool,
@@ -12235,54 +12195,42 @@ pub fn zim_ReflectionClass_isInterface(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_INTERFACE);
     }
-}
 pub fn zim_ReflectionClass_isTrait(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_TRAIT);
     }
-}
 pub fn zim_ReflectionClass_isEnum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_ENUM);
     }
-}
 pub fn zim_ReflectionClass_isFinal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_FINAL);
     }
-}
 pub fn zim_ReflectionClass_isReadOnly(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_READONLY_CLASS);
     }
-}
 pub fn zim_ReflectionClass_isAbstract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _class_check_flag(
         execute_data,
         return_value,
         ZEND_ACC_IMPLICIT_ABSTRACT_CLASS | ZEND_ACC_EXPLICIT_ABSTRACT_CLASS,
     );
     }
-}
 pub fn zim_ReflectionClass_getModifiers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14461,10 +14409,8 @@ pub fn zim_ReflectionObject___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_class_object_ctor(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zim_ReflectionProperty___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14928,74 +14874,56 @@ pub fn zim_ReflectionProperty_isPublic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PUBLIC);
     }
-}
 pub fn zim_ReflectionProperty_isPrivate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PRIVATE);
     }
-}
 pub fn zim_ReflectionProperty_isProtected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PROTECTED);
     }
-}
 pub fn zim_ReflectionProperty_isPrivateSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PRIVATE_SET);
     }
-}
 pub fn zim_ReflectionProperty_isProtectedSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PROTECTED_SET);
     }
-}
 pub fn zim_ReflectionProperty_isStatic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_STATIC);
     }
-}
 pub fn zim_ReflectionProperty_isReadOnly(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_READONLY);
     }
-}
 pub fn zim_ReflectionProperty_isAbstract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_ABSTRACT);
     }
-}
 pub fn zim_ReflectionProperty_isVirtual(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_VIRTUAL);
     }
-}
 fn _property_check_dynamic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15043,26 +14971,20 @@ pub fn zim_ReflectionProperty_isDefault(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_dynamic(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_ReflectionProperty_isDynamic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_dynamic(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_ReflectionProperty_isPromoted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PROMOTED);
     }
-}
 pub fn zim_ReflectionProperty_getModifiers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -17436,10 +17358,8 @@ pub fn zim_ReflectionProperty_isFinal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_FINAL);
     }
-}
 pub fn zim_ReflectionExtension___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -20771,18 +20691,14 @@ pub fn zim_ReflectionConstant_getExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_constant_find_ext(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_ReflectionConstant_getExtensionName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     reflection_constant_find_ext(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_ReflectionConstant_getAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

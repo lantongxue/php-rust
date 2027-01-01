@@ -412,15 +412,11 @@ fn op_flags(op: u8) -> u32 {
 /// ctx->vars (ir.h:688 union): ir_ref in the low 4 bytes
 /// of the data/control/vars slot, as ctx_control.
 fn ctx_vars(ctx: *const ir_ctx) -> ir_ref {
-    unsafe {
     ctx_control(ctx)
     }
-}
 fn set_ctx_vars(ctx: *mut ir_ctx, val: ir_ref) {
-    unsafe {
     set_ctx_control(ctx, val);
     }
-}
 /// ir_set_alocated_reg / ir_get_alocated_reg
 /// (ir_private.h:1418-1434; spelling as in C).
 fn ir_set_alocated_reg(ctx: *mut ir_ctx, ref_: ir_ref, op_num: i32, reg: i8) {
@@ -601,11 +597,9 @@ pub fn ir_call_proto(
 
 /// ir_rule (ir_emit.c:86-90).
 fn ir_rule(ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
-    unsafe {
     debug_assert!(!ir_is_const_ref(ref_));
     rule_of(ctx, ref_)
     }
-}
 
 /// ir_get_param_reg (ir_emit.c:98-147).
 pub fn ir_get_param_reg(ctx: *const ir_ctx, ref_: ir_ref) -> ir_reg {
@@ -3988,10 +3982,8 @@ fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
 
 /// ir_allocate_spill_slot (ir_ra.c:2661-2664).
 pub fn ir_allocate_spill_slot(ctx: *mut ir_ctx, type_: ir_type) -> i32 {
-    unsafe {
     ir_allocate_small_spill_slot(ctx, ir_type_size[type_ as usize] as usize)
     }
-}
 
 /// ir_allocate_big_spill_slot (ir_ra.c:2666-2686).
 fn ir_allocate_big_spill_slot(ctx: *mut ir_ctx, mut size: i32) -> i32 {

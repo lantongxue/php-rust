@@ -383,10 +383,8 @@ fn zend_vm_stack_free_call_frame_ex(call_info: u32, call: *mut zend_execute_data
 /// zend_vm_stack_free_call_frame (zend_execute.h:
 /// 431-434): ZEND_CALL_INFO(call) is This.u1.type_info.
 fn zend_vm_stack_free_call_frame(call: *mut zend_execute_data) {
-    unsafe {
     zend_vm_stack_free_call_frame_ex(ex_read_u32(call, EX_THIS_TYPE_INFO_OFFSET), call);
     }
-}
 
 /// ZEND_CLOSURE_OBJECT(func) (zend_closures.h:28-29):
 /// (zend_object*)((char*)func - sizeof(zend_object)).
@@ -534,7 +532,6 @@ pub fn zend_jit_leave_func_helper_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> VmRegs {
-    unsafe {
     // EX_CALL_INFO(): This.u1.type_info.
     let call_info: u32 = ex_read_u32(execute_data, EX_THIS_TYPE_INFO_OFFSET);
     if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_TOP) {
@@ -543,7 +540,6 @@ pub fn zend_jit_leave_func_helper_impl(
         zend_jit_leave_nested_func_helper_impl(execute_data, opline, call_info)
     }
     }
-}
 
 #[no_mangle]
 #[unsafe(naked)]
@@ -746,19 +742,15 @@ pub fn zend_jit_deprecated_helper_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> bool {
-    unsafe {
     deprecated_nodiscard_common(execute_data, opline, zend_deprecated_function)
     }
-}
 
 pub fn zend_jit_nodiscard_helper_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> bool {
-    unsafe {
     deprecated_nodiscard_common(execute_data, opline, zend_nodiscard_function)
     }
-}
 
 pub fn zend_jit_deprecated_nodiscard_helper_impl(
     execute_data: *mut zend_execute_data,
@@ -1512,7 +1504,6 @@ pub(crate) fn zend_jit_trace_record_fake_init_call(
     idx: c_int,
     is_megamorphic: u32,
 ) -> c_int {
-    unsafe {
     zend_jit_trace_record_fake_init_call_ex(
         call,
         trace_buffer,
@@ -1521,7 +1512,6 @@ pub(crate) fn zend_jit_trace_record_fake_init_call(
         0,
     )
     }
-}
 
 // zend_jit_vm_helpers.c:685-692 (static upstream).
 pub(crate) fn zend_jit_trace_subtrace(

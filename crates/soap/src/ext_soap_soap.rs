@@ -6419,10 +6419,8 @@ fn soap_server_fault_en(
     mut details: *mut zval,
     mut name: *mut zend_string,
 ) -> ! {
-    unsafe {
     soap_server_fault(code, string, actor, details, name, soap_lang_en.get());
     }
-}
 #[inline(never)]
 fn soap_real_error_handler(
     mut error_num: ::core::ffi::c_int,
@@ -9059,7 +9057,6 @@ fn add_soap_fault_ex_en(
     mut fault_actor: *mut ::core::ffi::c_char,
     mut fault_detail: *mut zval,
 ) {
-    unsafe {
     add_soap_fault_ex(
         fault,
         obj,
@@ -9070,7 +9067,6 @@ fn add_soap_fault_ex_en(
         soap_lang_en.get(),
     );
     }
-}
 pub fn add_soap_fault(
     mut obj: *mut zval,
     mut fault_code: *mut ::core::ffi::c_char,
@@ -9103,7 +9099,6 @@ fn add_soap_fault_en(
     mut fault_actor: *mut ::core::ffi::c_char,
     mut fault_detail: *mut zval,
 ) {
-    unsafe {
     add_soap_fault(
         obj,
         fault_code,
@@ -9113,7 +9108,6 @@ fn add_soap_fault_en(
         soap_lang_en.get(),
     );
     }
-}
 fn set_soap_fault(
     mut obj: *mut zval,
     mut fault_code_ns: *const ::core::ffi::c_char,

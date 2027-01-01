@@ -2909,11 +2909,9 @@ fn zm_startup_zend_accelerator(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     start_accel_extension();
     return SUCCESS;
     }
-}
 pub fn zend_accel_register_ini_entries() {
     unsafe {
     let mut module: *mut zend_module_entry = zend_hash_str_find_ptr_lc(
@@ -3010,12 +3008,10 @@ fn zm_shutdown_zend_accelerator(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     accel_shutdown();
     return SUCCESS;
     }
-}
 pub fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();

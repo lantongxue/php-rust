@@ -309,10 +309,8 @@ pub fn ir_rule(ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
 /// is the data/control/bb_start/vars union slot
 /// (ir.h:688), read through ctx_control.
 pub fn ir_in_same_block(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
-    unsafe {
     ref_ > ctx_control(ctx)
     }
-}
 
 /// ir_is_same_mem_var (ir_emit.c:190-205).
 pub fn ir_is_same_mem_var(ctx: *const ir_ctx, r1: ir_ref, offset: i32) -> bool {
@@ -3396,12 +3394,10 @@ pub fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
 
 /// ir_match_insn2 (ir_emit_x86.h:4756-4761).
 pub fn ir_match_insn2(ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
-    unsafe {
     if rule == IR_LEA_IB {
         ir_match_try_revert_lea_to_add(ctx, ref_);
     }
     }
-}
 
 // ---- Emit helpers (stage 8b chunk 3, round 569) ----
 // Faithful mechanical translation of the emit-helper
@@ -3470,11 +3466,9 @@ pub fn ir_ref_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
 
 /// ir_is_same_spill_slot (ir_emit_x86.h:4803-4807).
 pub fn ir_is_same_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref, mem: ir_mem) -> bool {
-    unsafe {
     let m: ir_mem = ir_ref_spill_slot(ctx, ref_);
     return ir_mem_val(m) == ir_mem_val(mem);
     }
-}
 
 /// ir_var_spill_slot (ir_emit_x86.h:4809-4817).
 pub fn ir_var_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
@@ -3910,14 +3904,12 @@ pub fn ir_emit_load_mem_fp(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, mem: i
 
 /// ir_emit_load_mem (ir_emit_x86.h:5350-5357).
 pub fn ir_emit_load_mem(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, mem: ir_mem) {
-    unsafe {
     if ir_is_type_int(type_ as u8) {
         ir_emit_load_mem_int(ctx, type_, reg, mem);
     } else {
         ir_emit_load_mem_fp(ctx, type_, reg, mem);
     }
     }
-}
 
 /// ir_local_offset (ir_emit_x86.h:5359-5368).
 pub fn ir_local_offset(ctx: *mut ir_ctx, insn: *mut ir_insn) -> i32 {
@@ -4487,22 +4479,18 @@ pub fn ir_emit_store_mem_fp_const(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem,
 
 /// ir_emit_store_mem (ir_emit_x86.h:6095-6102).
 pub fn ir_emit_store_mem(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, reg: ir_reg) {
-    unsafe {
     if ir_is_type_int(type_ as u8) {
         ir_emit_store_mem_int(ctx, type_, mem, reg);
     } else {
         ir_emit_store_mem_fp(ctx, type_, mem, reg);
     }
     }
-}
 
 /// ir_emit_store (ir_emit_x86.h:6104-6108).
 pub fn ir_emit_store(ctx: *mut ir_ctx, type_: ir_type, dst: ir_ref, reg: ir_reg) {
-    unsafe {
     debug_assert!(php_zend_type_core::value_is_nonnegative(dst));
     ir_emit_store_mem(ctx, type_, ir_ref_spill_slot(ctx, dst), reg);
     }
-}
 
 /// ir_emit_mov (ir_emit_x86.h:6110-6135).
 pub fn ir_emit_mov(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir_reg) {

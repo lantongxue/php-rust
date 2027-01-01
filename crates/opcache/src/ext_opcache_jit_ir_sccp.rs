@@ -2313,7 +2313,6 @@ fn ir_ext_ref(
     type_: ir_type,
     worklist: *mut ir_bitqueue,
 ) -> ir_ref {
-    unsafe {
     let optx = ir_optx(op as u32, type_ as u32, 1);
     if !is_const_ref(src_ref) {
         let ref_ = ir_iter_find_cse1(ctx, optx, src_ref);
@@ -2336,7 +2335,6 @@ fn ir_ext_ref(
     ir_bitqueue_add(worklist, ref_ as u32);
     ref_
     }
-}
 
 // _ir_estimated_control (ir_sccp.c:2036-2069).
 fn _ir_estimated_control(ctx: *const ir_ctx, val: ir_ref, loop_: ir_ref) -> u32 {
@@ -2374,10 +2372,8 @@ fn _ir_estimated_control(ctx: *const ir_ctx, val: ir_ref, loop_: ir_ref) -> u32 
 
 // ir_is_loop_invariant (ir_sccp.c:2071-2075).
 fn ir_is_loop_invariant(ctx: *const ir_ctx, ref_: ir_ref, loop_: ir_ref) -> bool {
-    unsafe {
     (_ir_estimated_control(ctx, ref_, loop_) as ir_ref) < loop_
     }
-}
 
 // ir_is_cheaper_ext (ir_sccp.c:2077-2115).
 fn ir_is_cheaper_ext(
@@ -3874,7 +3870,6 @@ fn ir_iter_optimize_induction_var(
     op_ref: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
-    unsafe {
     let mut ext_ref = ir_find_ext_use(ctx, phi_ref);
     if php_zend_type_core::value_is_zero(ext_ref) {
         ext_ref = ir_find_ext_use(ctx, op_ref);
@@ -3883,7 +3878,6 @@ fn ir_iter_optimize_induction_var(
         ir_try_promote_induction_var_ext(ctx, ext_ref, phi_ref, op_ref, worklist);
     }
     }
-}
 
 // ir_iter_optimize_loop (ir_sccp.c:3469-3500).
 fn ir_iter_optimize_loop(

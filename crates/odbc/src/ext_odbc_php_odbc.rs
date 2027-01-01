@@ -3926,10 +3926,8 @@ pub fn zif_odbc_fetch_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_odbc_fetch_hash(execute_data, return_value, ODBC_OBJECT);
     }
-}
 pub fn zif_odbc_fetch_into(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6802,18 +6800,14 @@ pub fn zif_odbc_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_odbc_lasterror(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_odbc_errormsg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_odbc_lasterror(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_odbc_setoption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

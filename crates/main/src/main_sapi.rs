@@ -71,10 +71,8 @@ pub fn sapi_startup(sf: *mut sapi_module_struct) {
 }
 
 pub fn sapi_shutdown() {
-    unsafe {
     sapi_globals_dtor(sapi_globals.as_ptr());
     }
-}
 
 // main/SAPI.c:502-572 (sapi_deactivate_module /
 // sapi_deactivate_destroy / sapi_deactivate).

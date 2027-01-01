@@ -2370,10 +2370,8 @@ pub fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {
 
 /* JMP target optimisation */
 pub fn ir_skip_empty_target_blocks(ctx: *const ir_ctx, b: u32) -> u32 {
-    unsafe {
     _ir_skip_empty_blocks(ctx, b)
     }
-}
 
 
 

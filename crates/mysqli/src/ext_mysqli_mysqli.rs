@@ -1636,10 +1636,8 @@ fn mysqli_link_free_storage(mut object: *mut zend_object) {
     }
 }
 fn mysqli_driver_free_storage(mut object: *mut zend_object) {
-    unsafe {
     mysqli_objects_free_storage(object);
     }
-}
 fn mysqli_stmt_free_storage(mut object: *mut zend_object) {
     unsafe {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);

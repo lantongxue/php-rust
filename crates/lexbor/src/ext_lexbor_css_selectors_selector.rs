@@ -1857,10 +1857,8 @@ fn lxb_css_selector_serialize_pseudo_class(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_selector_serialize_pseudo_single(selector, cb, ctx, true_0 != 0);
     }
-}
 fn lxb_css_selector_serialize_pseudo_class_function(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1992,10 +1990,8 @@ fn lxb_css_selector_serialize_pseudo_element(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_selector_serialize_pseudo_single(selector, cb, ctx, false_0 != 0);
     }
-}
 fn lxb_css_selector_serialize_pseudo_element_function(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,

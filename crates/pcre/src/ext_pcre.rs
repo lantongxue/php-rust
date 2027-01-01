@@ -3518,10 +3518,8 @@ pub fn zif_preg_match(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_pcre_match(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zflf_preg_match_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -3635,10 +3633,8 @@ pub fn zif_preg_match_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_pcre_match(execute_data, return_value, true_0 != 0);
     }
-}
 fn preg_get_backref(
     mut str: *mut *mut ::core::ffi::c_char,
     mut backref: *mut ::core::ffi::c_int,
@@ -5360,10 +5356,8 @@ pub fn zif_preg_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     preg_replace_common(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zflf_preg_replace_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -6258,10 +6252,8 @@ pub fn zif_preg_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     preg_replace_common(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zif_preg_split(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

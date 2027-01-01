@@ -10569,11 +10569,9 @@ fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
 /// The display name is the lossy decode; the compile step uses
 /// the raw bytes.
 fn execute_auto_file(path: &[u8], cli_mode: bool) -> (Option<i32>, bool, bool) {
-    unsafe {
     let name = String::from_utf8_lossy(path);
     eval_code_unit_full("", &name, cli_mode, false, None, Some(path), false)
     }
-}
 
 /// Round 43: VCWD_CHDIR_FILE(filename) — chdir to the directory
 /// holding `filename`, returning the previous cwd for the restore.
@@ -10610,7 +10608,6 @@ fn execute_with_auto_files(
     primary: impl FnOnce() -> (Option<i32>, bool, bool),
     cli_mode: bool,
 ) -> (Option<i32>, bool) {
-    unsafe {
     let (pre, app) = auto_prepend_append();
     let mut forced = None;
     if let Some(pre) = &pre {
@@ -10640,7 +10637,6 @@ fn execute_with_auto_files(
     }
     (forced, retval_is_false)
     }
-}
 
 /// Round 43: one php_execute_script_ex dispatch — the unit the
 /// Execute arm runs for a file-backed primary script: register
@@ -10679,7 +10675,6 @@ fn execute_file_script(
     // compile_string_path) — threaded from run_script_inner.
     after_open_tag: bool,
 ) -> (Option<i32>, bool) {
-    unsafe {
     register_primary_included_file(filename);
     let chdir_old = if chdir_to_script {
         chdir_to_script_dir(filename)
@@ -10697,7 +10692,6 @@ fn execute_file_script(
     }
     (forced, declined)
     }
-}
 
 /// Round 32: compile + optimize + execute ONE code string inside
 /// the current request, mirroring zend_eval_string_ex(code, NULL,
@@ -11056,10 +11050,8 @@ fn eval_code_unit(
     // compile_string_path) — true for raw -B/-R/-E code.
     after_open_tag: bool,
 ) -> Option<i32> {
-    unsafe {
     eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, None, after_open_tag).0
     }
-}
 
 /// Round 32: set $argn (the line, trailing \n/\r stripped) and
 /// $argi (the 1-based line index) in EG(symbol_table) for one

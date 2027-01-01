@@ -942,7 +942,6 @@ fn php_openssl_check_path(
     mut real_path: *mut ::core::ffi::c_char,
     mut arg_num: uint32_t,
 ) -> bool {
-    unsafe {
     return php_openssl_check_path_ex(
         file_path,
         file_path_len,
@@ -953,7 +952,6 @@ fn php_openssl_check_path(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
     }
-}
 #[inline]
 fn php_openssl_check_path_str_ex(
     mut file_path: *mut zend_string,
@@ -981,7 +979,6 @@ fn php_openssl_check_path_str(
     mut real_path: *mut ::core::ffi::c_char,
     mut arg_num: uint32_t,
 ) -> bool {
-    unsafe {
     return php_openssl_check_path_str_ex(
         file_path,
         real_path,
@@ -991,7 +988,6 @@ fn php_openssl_check_path_str(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
     }
-}
 #[inline]
 fn php_openssl_certificate_from_obj(
     mut obj: *mut zend_object,

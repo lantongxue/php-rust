@@ -480,7 +480,6 @@ fn lxb_css_syntax_state_start_ident_utf_8_80(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> bool {
-    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     cp = lxb_css_syntax_state_decode_utf_8_up_80(data, end);
     if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
@@ -488,7 +487,6 @@ fn lxb_css_syntax_state_start_ident_utf_8_80(
     }
     return lxb_css_syntax_state_non_ascii(cp);
     }
-}
 #[inline]
 fn lxb_css_syntax_string_realloc(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
@@ -1449,13 +1447,11 @@ pub fn lxb_css_syntax_state_rsolidus(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
     if lxb_css_syntax_state_valid_escape(data, end) {
         return lxb_css_syntax_state_ident_like(tkz, token, data, end);
     }
     return lxb_css_syntax_state_delim_set(token, data, '\\' as i32 as lxb_char_t);
     }
-}
 pub fn lxb_css_syntax_state_rs_bracket(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,

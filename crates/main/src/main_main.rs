@@ -2222,7 +2222,6 @@ fn OnChangeMailForceExtra(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_present(new_value.is_null()) && php_zend_type_core::value_is_nonzero(zend_str_has_nul_byte(new_value) as ::core::ffi::c_int) {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -2231,7 +2230,6 @@ fn OnChangeMailForceExtra(
     }
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"highlight.comment\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4950,10 +4948,8 @@ pub fn php_resolve_path_for_zend(mut filename: *mut zend_string) -> *mut zend_st
 fn php_get_configuration_directive_for_zend(
     mut name: *mut zend_string,
 ) -> *mut zval {
-    unsafe {
     return cfg_get_entry_ex(name);
     }
-}
 fn php_free_request_globals() {
     unsafe {
     clear_last_error();

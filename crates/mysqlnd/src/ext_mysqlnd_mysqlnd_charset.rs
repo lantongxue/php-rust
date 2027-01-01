@@ -764,7 +764,6 @@ fn mysqlnd_mbvalid_dispatch(
     start: *const ::core::ffi::c_char,
     end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
-    unsafe {
     match encoding as ::core::ffi::c_uint {
         0 => return check_null(start, end),
         1 => return check_mb_big5(start, end),
@@ -784,7 +783,6 @@ fn mysqlnd_mbvalid_dispatch(
         _ => return check_null(start, end),
     };
     }
-}
 pub static mysqlnd_charsets: php_zend_helpers::SyncStatic<[MYSQLND_CHARSET; 247]> = php_zend_helpers::SyncStatic([
     st_mysqlnd_charset {
         nr: 1 as ::core::ffi::c_uint,

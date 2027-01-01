@@ -2256,10 +2256,8 @@ fn lxb_url_query_copy(
     mut dst: *mut lexbor_str_t,
     mut dst_mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_url_str_copy(src, dst, dst_mraw);
     }
-}
 use self::lxb_url_query_copy as lxb_url_username_copy;
 use self::lxb_url_query_copy as lxb_url_password_copy;
 fn lxb_url_host_copy(
@@ -2426,10 +2424,8 @@ fn lxb_url_encoding_init(
     mut encoding: *const lxb_encoding_data_t,
     mut encode: *mut lxb_encoding_encode_t,
 ) {
-    unsafe {
     lxb_encoding_encode_init_single(encode, encoding);
     }
-}
 #[inline]
 fn lxb_url_output_encoding(
     mut encoding: lxb_encoding_t,

@@ -1872,18 +1872,14 @@ pub fn zif_mb_ereg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_mb_regex_ereg_exec(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_mb_eregi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_mb_regex_ereg_exec(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 fn _php_mb_regex_ereg_replace_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2185,7 +2181,6 @@ pub fn zif_mb_ereg_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_mb_regex_ereg_replace_exec(
         execute_data,
         return_value,
@@ -2193,12 +2188,10 @@ pub fn zif_mb_ereg_replace(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_mb_eregi_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_mb_regex_ereg_replace_exec(
         execute_data,
         return_value,
@@ -2206,12 +2199,10 @@ pub fn zif_mb_eregi_replace(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_mb_ereg_replace_callback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_mb_regex_ereg_replace_exec(
         execute_data,
         return_value,
@@ -2219,7 +2210,6 @@ pub fn zif_mb_ereg_replace_callback(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zif_mb_split(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2659,26 +2649,20 @@ pub fn zif_mb_ereg_search(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_mb_regex_ereg_search_exec(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_mb_ereg_search_pos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_mb_regex_ereg_search_exec(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_mb_ereg_search_regs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     _php_mb_regex_ereg_search_exec(execute_data, return_value, 2 as ::core::ffi::c_int);
     }
-}
 pub fn zif_mb_ereg_search_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

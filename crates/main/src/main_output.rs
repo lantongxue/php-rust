@@ -876,13 +876,11 @@ pub fn php_output_clean() -> zend_result {
 }
 
 pub fn php_output_end() -> zend_result {
-    unsafe {
     if php_output_stack_pop(PHP_OUTPUT_POP_TRY) != 0 {
         return SUCCESS;
     }
     return FAILURE;
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn php_output_end_all() {
     while php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) && php_output_stack_pop(PHP_OUTPUT_POP_FORCE) != 0 {}
@@ -2268,11 +2266,9 @@ fn php_output_handler_default_func(
     mut handler_context: *mut *mut ::core::ffi::c_void,
     mut output_context: *mut php_output_context,
 ) -> zend_result {
-    unsafe {
     php_output_context_pass(output_context);
     return SUCCESS;
     }
-}
 fn php_output_handler_devnull_func(
     mut handler_context: *mut *mut ::core::ffi::c_void,
     mut output_context: *mut php_output_context,

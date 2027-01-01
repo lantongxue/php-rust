@@ -581,7 +581,6 @@ fn php_unicode_tolower_simple(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
-    unsafe {
     code = php_unicode_tolower_raw(code, enc);
     if (code > 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -592,13 +591,11 @@ fn php_unicode_tolower_simple(
     }
     return code;
     }
-}
 #[inline]
 fn php_unicode_toupper_simple(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
-    unsafe {
     code = php_unicode_toupper_raw(code, enc);
     if (code > 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -609,13 +606,11 @@ fn php_unicode_toupper_simple(
     }
     return code;
     }
-}
 #[inline]
 fn php_unicode_totitle_simple(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
-    unsafe {
     code = php_unicode_totitle_raw(code, enc);
     if (code > 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -626,13 +621,11 @@ fn php_unicode_totitle_simple(
     }
     return code;
     }
-}
 #[inline]
 fn php_unicode_tofold_simple(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
-    unsafe {
     code = php_unicode_tofold_raw(code, enc);
     if (code > 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -643,7 +636,6 @@ fn php_unicode_tofold_simple(
     }
     return code;
     }
-}
 fn emit_special_casing_sequence(
     mut w: uint32_t,
     mut out: *mut uint32_t,

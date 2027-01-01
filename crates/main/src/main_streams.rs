@@ -2850,7 +2850,6 @@ pub fn _php_stream_sync(
     mut stream: *mut php_stream,
     mut data_only: bool,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut op: ::core::ffi::c_int = PHP_STREAM_SYNC_FSYNC;
     if data_only {
         op = PHP_STREAM_SYNC_FDSYNC;
@@ -2862,7 +2861,6 @@ pub fn _php_stream_sync(
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     );
     }
-}
 pub fn _php_stream_truncate_set_size(
     mut stream: *mut php_stream,
     mut newsize: size_t,

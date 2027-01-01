@@ -285,7 +285,6 @@ pub fn _php_stream_mmap_range(
     }
 }
 pub fn _php_stream_mmap_unmap(mut stream: *mut php_stream) -> ::core::ffi::c_int {
-    unsafe {
     return (_php_stream_set_option(
         stream,
         9 as ::core::ffi::c_int,
@@ -293,7 +292,6 @@ pub fn _php_stream_mmap_unmap(mut stream: *mut php_stream) -> ::core::ffi::c_int
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     ) == PHP_STREAM_OPTION_RETURN_OK) as ::core::ffi::c_int;
     }
-}
 pub fn _php_stream_mmap_unmap_ex(
     mut stream: *mut php_stream,
     mut readden: zend_off_t,

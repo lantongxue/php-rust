@@ -329,7 +329,6 @@ fn php_ecvt(
     mut decpt: *mut ::core::ffi::c_int,
     mut sign: *mut bool,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     return __cvt(
         value,
         ndigit,
@@ -339,7 +338,6 @@ fn php_ecvt(
         1 as ::core::ffi::c_int,
     );
     }
-}
 #[inline]
 fn php_fcvt(
     mut value: ::core::ffi::c_double,
@@ -347,7 +345,6 @@ fn php_fcvt(
     mut decpt: *mut ::core::ffi::c_int,
     mut sign: *mut bool,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     return __cvt(
         value,
         ndigit,
@@ -357,7 +354,6 @@ fn php_fcvt(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub const NUL: ::core::ffi::c_int = '\0' as i32;
 pub const S_NULL: [::core::ffi::c_char; 7] =
     { const __S: &[u8; 7] = b"(null)\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

@@ -594,10 +594,8 @@ fn php_random_int_throw(
     mut max: zend_long,
     mut result: *mut zend_long,
 ) -> zend_result {
-    unsafe {
     return php_random_int(min, max, result, true_0 != 0);
     }
-}
 pub static random_globals: php_zend_helpers::SyncCell<zend_random_globals> = php_zend_helpers::SyncCell::new(_zend_random_globals {
     combined_lcg_seeded: false,
     mt19937_seeded: false,
@@ -1039,7 +1037,6 @@ pub fn php_random_range(
     mut min: zend_long,
     mut max: zend_long,
 ) -> zend_long {
-    unsafe {
     let mut umax: zend_ulong = (max as zend_ulong).wrapping_sub(min as zend_ulong);
     if umax > UINT32_MAX as zend_ulong {
         return php_random_range64(engine, umax as uint64_t).wrapping_add(min as uint64_t)
@@ -1047,7 +1044,6 @@ pub fn php_random_range(
     }
     return php_random_range32(engine, umax as uint32_t) as zend_long + min;
     }
-}
 #[no_mangle]
 pub extern "C" fn php_random_default_algo() -> *const php_random_algo {
     return &raw const php_random_algo_mt19937;
@@ -2147,7 +2143,6 @@ pub fn zm_startup_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     random_register_classes();
     // NOTE (round 14): register_random_symbols() is NOT called
     // here — the harness calls it per request (same split as
@@ -2156,16 +2151,13 @@ pub fn zm_startup_random(
     // runs Once).
     return SUCCESS;
     }
-}
 pub fn zm_shutdown_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     php_random_csprng_shutdown();
     return SUCCESS;
     }
-}
 pub fn zm_activate_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

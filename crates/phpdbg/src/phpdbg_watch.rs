@@ -1312,16 +1312,12 @@ fn phpdbg_change_watchpoint_access(
 }
 #[inline]
 fn phpdbg_activate_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
-    unsafe {
     phpdbg_change_watchpoint_access(watch, PROT_READ);
     }
-}
 #[inline]
 fn phpdbg_deactivate_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
-    unsafe {
     phpdbg_change_watchpoint_access(watch, PROT_READ | PROT_WRITE);
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_watchpoint_segfault_handler(
     mut info: *mut siginfo_t,

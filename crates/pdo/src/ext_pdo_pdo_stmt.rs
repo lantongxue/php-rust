@@ -4069,18 +4069,14 @@ pub fn zim_PDOStatement_bindParam(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     register_bound_param(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zim_PDOStatement_bindColumn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     register_bound_param(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zim_PDOStatement_rowCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

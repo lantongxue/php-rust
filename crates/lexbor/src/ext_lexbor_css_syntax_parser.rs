@@ -3291,7 +3291,6 @@ fn lxb_css_syntax_parser_declaration_end(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
     return lxb_css_syntax_parser_declaration_end_handler(
         parser,
         token,
@@ -3299,7 +3298,6 @@ fn lxb_css_syntax_parser_declaration_end(
         false_0 != 0,
     );
     }
-}
 fn lxb_css_syntax_parser_declaration_end_handler(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3341,10 +3339,8 @@ fn lxb_css_syntax_parser_declarations_end(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
     return lxb_css_syntax_parser_declarations_end_h(parser, token, rule, false_0 != 0);
     }
-}
 fn lxb_css_syntax_parser_declarations_end_h(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

@@ -1703,17 +1703,13 @@ fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
 pub fn phpdbg_do_info_vars(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return phpdbg_print_symbols(false);
     }
-}
 pub fn phpdbg_do_info_globals(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return phpdbg_print_symbols(true);
     }
-}
 pub fn phpdbg_do_info_literal(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {

@@ -1512,11 +1512,9 @@ fn zm_deactivate_phpdbg(
     }
 }
 fn zm_post_zend_deactivate_phpdbg() -> zend_result {
-    unsafe {
     phpdbg_release_watch_elements();
     return SUCCESS;
     }
-}
 pub fn zif_phpdbg_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

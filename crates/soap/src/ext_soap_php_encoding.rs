@@ -5393,7 +5393,6 @@ fn to_zval_object(
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
-    unsafe {
     return to_zval_object_ex(
         ret,
         type_0,
@@ -5401,7 +5400,6 @@ fn to_zval_object(
         ::core::ptr::null_mut::<zend_class_entry>(),
     );
     }
-}
 fn model_to_xml_object(
     mut node: xmlNodePtr,
     mut model: sdlContentModelPtr,
@@ -7429,14 +7427,12 @@ fn get_soap_enc_attribute(
     mut props: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
 ) -> xmlAttrPtr {
-    unsafe {
     let mut res: xmlAttrPtr = get_soap_1_1_enc_attribute(props, name);
     if php_zend_type_core::ptr_is_absent(res.is_null()) {
         res = get_soap_1_2_enc_attribute(props, name);
     }
     return res;
     }
-}
 fn to_zval_array(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
@@ -9270,10 +9266,8 @@ fn to_zval_list(
     mut enc: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
-    unsafe {
     return to_zval_stringc(ret, enc, data);
     }
-}
 fn to_xml_list(
     mut enc: encodeTypePtr,
     mut data: *mut zval,
@@ -9529,10 +9523,8 @@ fn to_zval_union(
     mut enc: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
-    unsafe {
     return to_zval_list(ret, enc, data);
     }
-}
 use self::to_xml_list1 as to_xml_union;
 fn to_zval_any(
     mut ret: *mut zval,
