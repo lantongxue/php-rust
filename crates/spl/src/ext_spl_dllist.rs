@@ -1178,10 +1178,11 @@ unsafe fn spl_dllist_object_get_gc(
     zend_get_gc_buffer_use(gc_buffer, gc_data as *mut *mut zval, gc_data_count);
     return zend_std_get_properties(obj);
 }
-pub unsafe fn zim_SplDoublyLinkedList_push(
+pub fn zim_SplDoublyLinkedList_push(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     if zend_parse_parameters(
@@ -1195,11 +1196,13 @@ pub unsafe fn zim_SplDoublyLinkedList_push(
     }
     intern = spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_ptr_llist_push((*intern).llist, value);
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_unshift(
+pub fn zim_SplDoublyLinkedList_unshift(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     if zend_parse_parameters(
@@ -1213,11 +1216,13 @@ pub unsafe fn zim_SplDoublyLinkedList_unshift(
     }
     intern = spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_ptr_llist_unshift((*intern).llist, value);
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_pop(
+pub fn zim_SplDoublyLinkedList_pop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1241,11 +1246,13 @@ pub unsafe fn zim_SplDoublyLinkedList_pop(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_shift(
+pub fn zim_SplDoublyLinkedList_shift(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1269,11 +1276,13 @@ pub unsafe fn zim_SplDoublyLinkedList_shift(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_top(
+pub fn zim_SplDoublyLinkedList_top(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1318,11 +1327,13 @@ pub unsafe fn zim_SplDoublyLinkedList_top(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_bottom(
+pub fn zim_SplDoublyLinkedList_bottom(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1367,11 +1378,13 @@ pub unsafe fn zim_SplDoublyLinkedList_bottom(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_count(
+pub fn zim_SplDoublyLinkedList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut count: zend_long = 0;
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
@@ -1391,11 +1404,13 @@ pub unsafe fn zim_SplDoublyLinkedList_count(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_isEmpty(
+pub fn zim_SplDoublyLinkedList_isEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut count: zend_long = 0;
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1418,11 +1433,13 @@ pub unsafe fn zim_SplDoublyLinkedList_isEmpty(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_setIteratorMode(
+pub fn zim_SplDoublyLinkedList_setIteratorMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: zend_long = 0;
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     if zend_parse_parameters(
@@ -1453,11 +1470,13 @@ pub unsafe fn zim_SplDoublyLinkedList_setIteratorMode(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_getIteratorMode(
+pub fn zim_SplDoublyLinkedList_getIteratorMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1475,11 +1494,13 @@ pub unsafe fn zim_SplDoublyLinkedList_getIteratorMode(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_offsetExists(
+pub fn zim_SplDoublyLinkedList_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     let mut index: zend_long = 0;
     if zend_parse_parameters(
@@ -1498,11 +1519,13 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetExists(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_offsetGet(
+pub fn zim_SplDoublyLinkedList_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_long = 0;
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     let mut element: *mut spl_ptr_llist_element = ::core::ptr::null_mut::<spl_ptr_llist_element>();
@@ -1553,11 +1576,13 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetGet(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_offsetSet(
+pub fn zim_SplDoublyLinkedList_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_long = 0;
     let mut index_is_null: bool = true;
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1621,11 +1646,13 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetSet(
             return;
         }
     };
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_offsetUnset(
+pub fn zim_SplDoublyLinkedList_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_long = 0;
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     let mut element: *mut spl_ptr_llist_element = ::core::ptr::null_mut::<spl_ptr_llist_element>();
@@ -1687,6 +1714,7 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetUnset(
         );
         return;
     };
+    }
 }
 unsafe fn spl_dllist_it_dtor(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
@@ -1824,10 +1852,11 @@ unsafe fn spl_dllist_it_move_forward(mut iter: *mut zend_object_iterator) {
         (*iterator).flags,
     );
 }
-pub unsafe fn zim_SplDoublyLinkedList_key(
+pub fn zim_SplDoublyLinkedList_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1845,11 +1874,13 @@ pub unsafe fn zim_SplDoublyLinkedList_key(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).traverse_position as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_prev(
+pub fn zim_SplDoublyLinkedList_prev(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1870,11 +1901,13 @@ pub unsafe fn zim_SplDoublyLinkedList_prev(
         (*intern).llist,
         (*intern).flags ^ SPL_DLLIST_IT_LIFO,
     );
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_next(
+pub fn zim_SplDoublyLinkedList_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1895,11 +1928,13 @@ pub unsafe fn zim_SplDoublyLinkedList_next(
         (*intern).llist,
         (*intern).flags,
     );
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_valid(
+pub fn zim_SplDoublyLinkedList_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1919,11 +1954,13 @@ pub unsafe fn zim_SplDoublyLinkedList_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_rewind(
+pub fn zim_SplDoublyLinkedList_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1944,11 +1981,13 @@ pub unsafe fn zim_SplDoublyLinkedList_rewind(
         (*intern).llist,
         (*intern).flags,
     );
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_current(
+pub fn zim_SplDoublyLinkedList_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut element: *mut spl_ptr_llist_element = (*intern).traverse_pointer;
@@ -1992,11 +2031,13 @@ pub unsafe fn zim_SplDoublyLinkedList_current(
         (*_z1).u1.type_info = _t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_serialize(
+pub fn zim_SplDoublyLinkedList_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut buf: smart_str = smart_str {
@@ -2055,11 +2096,13 @@ pub unsafe fn zim_SplDoublyLinkedList_serialize(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_unserialize(
+pub fn zim_SplDoublyLinkedList_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
@@ -2143,11 +2186,13 @@ pub unsafe fn zim_SplDoublyLinkedList_unserialize(
         (p as *mut ::core::ffi::c_char).offset_from(buf) as ::core::ffi::c_long,
         buf_len,
     );
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList___serialize(
+pub fn zim_SplDoublyLinkedList___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut current: *mut spl_ptr_llist_element = (*(*intern).llist).head;
@@ -2213,11 +2258,13 @@ pub unsafe fn zim_SplDoublyLinkedList___serialize(
     (*__z_2).value.arr = __arr_1 as *mut zend_array;
     (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut tmp);
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList___unserialize(
+pub fn zim_SplDoublyLinkedList___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dllist_object =
         spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut data: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -2276,11 +2323,13 @@ pub unsafe fn zim_SplDoublyLinkedList___unserialize(
         &raw mut (*intern).std,
         (*members_zv).value.arr as *mut HashTable,
     );
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList_add(
+pub fn zim_SplDoublyLinkedList_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_dllist_object = ::core::ptr::null_mut::<spl_dllist_object>();
     let mut element: *mut spl_ptr_llist_element = ::core::ptr::null_mut::<spl_ptr_llist_element>();
@@ -2400,11 +2449,13 @@ pub unsafe fn zim_SplDoublyLinkedList_add(
         (*element).prev = elem as *mut _spl_ptr_llist_element;
         (*(*intern).llist).count += 1;
     };
+    }
 }
-pub unsafe fn zim_SplDoublyLinkedList___debugInfo(
+pub fn zim_SplDoublyLinkedList___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2423,6 +2474,7 @@ pub unsafe fn zim_SplDoublyLinkedList___debugInfo(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
 static spl_dllist_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {

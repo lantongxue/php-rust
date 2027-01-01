@@ -162,21 +162,24 @@ unsafe fn collator_ctor(execute_data: *mut zend_execute_data, return_value: *mut
 }
 #[no_mangle]
 
-pub unsafe fn zif_collator_create(
+pub fn zif_collator_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     object_init_ex(return_value, Collator_ce_ptr.get());
     if collator_ctor(execute_data, return_value) == FAILURE {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
     }
+    }
 }
 
-pub unsafe fn zim_Collator___construct(
+pub fn zim_Collator___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let globals = intl_globals.as_ptr() as *mut u8;
     let old_use_exception = *globals.add(56);
     let old_error_level = *(globals.add(48) as *const i64);
@@ -186,15 +189,17 @@ pub unsafe fn zim_Collator___construct(
     collator_ctor(execute_data, this);
     *globals.add(56) = old_use_exception;
     *(globals.add(48) as *mut i64) = old_error_level;
+    }
 }
 
 // ---- collator_compare.c ----
 #[no_mangle]
 
-pub unsafe fn zif_collator_compare(
+pub fn zif_collator_compare(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut str1: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut str2: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -280,15 +285,17 @@ pub unsafe fn zif_collator_compare(
         _efree(ustr2 as *mut ::core::ffi::c_void);
     }
     retval_long(&mut *(return_value), result as i64);
+    }
 }
 
 // ---- collator_attr.c ----
 #[no_mangle]
 
-pub unsafe fn zif_collator_get_attribute(
+pub fn zif_collator_get_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut attribute: i64 = 0;
     intl_error_reset(::core::ptr::null_mut());
@@ -316,13 +323,15 @@ pub unsafe fn zif_collator_get_attribute(
         return;
     }
     retval_long(&mut *(return_value), value as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_collator_set_attribute(
+pub fn zif_collator_set_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut attribute: i64 = 0;
     let mut value: i64 = 0;
@@ -353,13 +362,15 @@ pub unsafe fn zif_collator_set_attribute(
         return;
     }
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_collator_get_strength(
+pub fn zif_collator_get_strength(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_method_parameters(
@@ -377,13 +388,15 @@ pub unsafe fn zif_collator_get_strength(
         return;
     }
     retval_long(&mut *(return_value), ucol_getStrength((*co).handle as *const UCollator) as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_collator_set_strength(
+pub fn zif_collator_set_strength(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut strength: i64 = 0;
     intl_error_reset(::core::ptr::null_mut());
@@ -404,15 +417,17 @@ pub unsafe fn zif_collator_set_strength(
     }
     ucol_setStrength((*co).handle as *mut UCollator, strength as i32);
     retval_bool(&mut *(return_value), true);
+    }
 }
 
 // ---- collator_locale.c ----
 #[no_mangle]
 
-pub unsafe fn zif_collator_get_locale(
+pub fn zif_collator_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut type_: i64 = 0;
     intl_error_reset(::core::ptr::null_mut());
@@ -440,15 +455,17 @@ pub unsafe fn zif_collator_get_locale(
         return;
     }
     retval_stringl(return_value, locale_name, libc_strlen(locale_name));
+    }
 }
 
 // ---- collator_error.c ----
 #[no_mangle]
 
-pub unsafe fn zif_collator_get_error_code(
+pub fn zif_collator_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_method_parameters(
@@ -463,13 +480,15 @@ pub unsafe fn zif_collator_get_error_code(
     }
     let co = fetch_intl_object(object);
     retval_long(&mut *(return_value), err_code(co) as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_collator_get_error_message(
+pub fn zif_collator_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_method_parameters(
@@ -485,6 +504,7 @@ pub unsafe fn zif_collator_get_error_message(
     let co = fetch_intl_object(object);
     let message = intl_error_get_message(err_ptr(&mut *(co)));
     retval_str(return_value, message);
+    }
 }
 
 // ---- collator_is_numeric.c ----
@@ -1181,17 +1201,21 @@ unsafe fn collator_sort_internal(
 }
 #[no_mangle]
 
-pub unsafe fn zif_collator_sort(
+pub fn zif_collator_sort(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     collator_sort_internal(true, execute_data, return_value);
+    }
 }
-pub unsafe fn zif_collator_asort(
+pub fn zif_collator_asort(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     collator_sort_internal(false, execute_data, return_value);
+    }
 }
 
 #[repr(C)]
@@ -1217,10 +1241,11 @@ unsafe fn collator_sortkey_swap(
 }
 #[no_mangle]
 
-pub unsafe fn zif_collator_sort_with_sort_keys(
+pub fn zif_collator_sort_with_sort_keys(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     const DEF_SORT_KEYS_BUF_SIZE: u32 = 1048576;
     const DEF_SORT_KEYS_BUF_INCREMENT: u32 = 1048576;
     const DEF_SORT_KEYS_INDX_BUF_SIZE: u32 = 1048576;
@@ -1369,13 +1394,15 @@ pub unsafe fn zif_collator_sort_with_sort_keys(
     _efree(sort_key_indx_buf as *mut ::core::ffi::c_void);
     _efree(sort_key_buf as *mut ::core::ffi::c_void);
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_collator_get_sort_key(
+pub fn zif_collator_get_sort_key(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut str_: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut str_len: usize = 0;
@@ -1445,6 +1472,7 @@ pub unsafe fn zif_collator_get_sort_key(
     zstr_set_len(key_str, (key_len - 1) as usize);
     *zstr_val(key_str).add((key_len - 1) as usize) = 0;
     retval_str(return_value, key_str);
+    }
 }
 
 /// collator_object_destroy() (collator_class.c)

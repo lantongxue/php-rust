@@ -287,10 +287,11 @@ unsafe fn check_status_or_null(
 }
 #[no_mangle]
 
-pub unsafe fn zif_transliterator_create(
+pub fn zif_transliterator_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut str_id: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut str_id_len: usize = 0;
     let mut direction: i64 = TRANSLITERATOR_FORWARD;
@@ -309,13 +310,15 @@ pub unsafe fn zif_transliterator_create(
     if res == FAILURE {
         retval_null(&mut *(return_value));
     }
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_transliterator_create_from_rules(
+pub fn zif_transliterator_create_from_rules(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut str_rules: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut str_rules_len: usize = 0;
     let mut ustr_rules: *mut u16 = ::core::ptr::null_mut();
@@ -401,13 +404,15 @@ pub unsafe fn zif_transliterator_create_from_rules(
     }
     transliterator_object_construct(return_value, utrans, err_code_ptr(&mut *(to)));
     check_status_or_null(to, b"internal constructor call failed\0", return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_transliterator_create_inverse(
+pub fn zif_transliterator_create_inverse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_method_parameters(
@@ -439,13 +444,15 @@ pub unsafe fn zif_transliterator_create_inverse(
     }
     transliterator_object_construct(return_value, utrans, err_code_ptr(&mut *(to)));
     check_status_or_null(to, b"internal constructor call failed\0", return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_transliterator_list_ids(
+pub fn zif_transliterator_list_ids(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_parameters(
@@ -491,13 +498,15 @@ pub unsafe fn zif_transliterator_list_ids(
                 as *const ::core::ffi::c_char,
         );
     }
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_transliterator_transliterate(
+pub fn zif_transliterator_transliterate(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut str_: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut str_len: usize = 0;
     let mut ustr: *mut u16 = ::core::ptr::null_mut();
@@ -786,6 +795,7 @@ pub unsafe fn zif_transliterator_transliterate(
         }
     }
     zval_ptr_dtor(&raw mut tmp_object);
+    }
 }
 
 extern "C" {
@@ -804,23 +814,26 @@ unsafe fn instanceof_transliterator(mut ce: *mut zend_class_entry) -> bool {
     false
 }
 
-pub unsafe fn zim_Transliterator___construct(
+pub fn zim_Transliterator___construct(
     _execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception(
         ::core::ptr::null_mut(),
         b"An object of this type cannot be created with the new operator.\0".as_ptr()
             as *const ::core::ffi::c_char,
         0,
     );
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_transliterator_get_error_code(
+pub fn zif_transliterator_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_method_parameters(
@@ -835,13 +848,15 @@ pub unsafe fn zif_transliterator_get_error_code(
     }
     let to = fetch_intl_object(object);
     retval_long(&mut *(return_value), err_code(to) as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_transliterator_get_error_message(
+pub fn zif_transliterator_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_method_parameters(
@@ -857,6 +872,7 @@ pub unsafe fn zif_transliterator_get_error_message(
     let to = fetch_intl_object(object);
     let message = intl_error_get_message(err_ptr(&mut *(to)));
     retval_str(return_value, message);
+    }
 }
 
 // ---- arginfo (transliterator_arginfo.h + php_intl_arginfo.h) ----

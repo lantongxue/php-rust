@@ -1946,16 +1946,19 @@ unsafe fn spl_filesystem_object_construct(
     }
     zend_restore_error_handling(&raw mut error_handling);
 }
-pub unsafe fn zim_DirectoryIterator___construct(
+pub fn zim_DirectoryIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_filesystem_object_construct(execute_data, return_value, 0 as zend_long);
+    }
 }
-pub unsafe fn zim_DirectoryIterator_rewind(
+pub fn zim_DirectoryIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1980,11 +1983,13 @@ pub unsafe fn zim_DirectoryIterator_rewind(
     (*intern).u.dir.index = 0 as ::core::ffi::c_int;
     _php_stream_seek((*intern).u.dir.dirp, 0 as zend_off_t, SEEK_SET);
     spl_filesystem_dir_read(intern);
+    }
 }
-pub unsafe fn zim_DirectoryIterator_key(
+pub fn zim_DirectoryIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2009,11 +2014,13 @@ pub unsafe fn zim_DirectoryIterator_key(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).u.dir.index as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_DirectoryIterator_current(
+pub fn zim_DirectoryIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2043,11 +2050,13 @@ pub unsafe fn zim_DirectoryIterator_current(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_DirectoryIterator_next(
+pub fn zim_DirectoryIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut skip_dots: bool = if (*intern).flags & 0x1000 as zend_long != 0 {
@@ -2090,11 +2099,13 @@ pub unsafe fn zim_DirectoryIterator_next(
         zend_string_release((*intern).file_name as *mut zend_string);
         (*intern).file_name = ::core::ptr::null_mut::<zend_string>();
     }
+    }
 }
-pub unsafe fn zim_DirectoryIterator_seek(
+pub fn zim_DirectoryIterator_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut retval: zval = _zval_struct {
@@ -2156,11 +2167,13 @@ pub unsafe fn zim_DirectoryIterator_seek(
             ::core::ptr::null_mut::<zval>(),
         );
     }
+    }
 }
-pub unsafe fn zim_DirectoryIterator_valid(
+pub fn zim_DirectoryIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2190,11 +2203,13 @@ pub unsafe fn zim_DirectoryIterator_valid(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileInfo_getPath(
+pub fn zim_SplFileInfo_getPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2229,11 +2244,13 @@ pub unsafe fn zim_SplFileInfo_getPath(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SplFileInfo_getFilename(
+pub fn zim_SplFileInfo_getFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2282,11 +2299,13 @@ pub unsafe fn zim_SplFileInfo_getFilename(
     if php_zend_type_core::ptr_is_present(path.is_null()) {
         zend_string_release_ex(path as *mut zend_string, false_0 != 0);
     }
+    }
 }
-pub unsafe fn zim_DirectoryIterator_getFilename(
+pub fn zim_DirectoryIterator_getFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2315,11 +2334,13 @@ pub unsafe fn zim_DirectoryIterator_getFilename(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileInfo_getExtension(
+pub fn zim_SplFileInfo_getExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2396,11 +2417,13 @@ pub unsafe fn zim_SplFileInfo_getExtension(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_DirectoryIterator_getExtension(
+pub fn zim_DirectoryIterator_getExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -2458,11 +2481,13 @@ pub unsafe fn zim_DirectoryIterator_getExtension(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SplFileInfo_getBasename(
+pub fn zim_SplFileInfo_getBasename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2511,11 +2536,13 @@ pub unsafe fn zim_SplFileInfo_getBasename(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_DirectoryIterator_getBasename(
+pub fn zim_DirectoryIterator_getBasename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut suffix: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2553,11 +2580,13 @@ pub unsafe fn zim_DirectoryIterator_getBasename(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileInfo_getPathname(
+pub fn zim_SplFileInfo_getPathname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2592,11 +2621,13 @@ pub unsafe fn zim_SplFileInfo_getPathname(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_FilesystemIterator_key(
+pub fn zim_FilesystemIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2637,11 +2668,13 @@ pub unsafe fn zim_FilesystemIterator_key(
         }
         return;
     };
+    }
 }
-pub unsafe fn zim_FilesystemIterator_current(
+pub fn zim_FilesystemIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2693,11 +2726,13 @@ pub unsafe fn zim_FilesystemIterator_current(
         (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_DirectoryIterator_isDot(
+pub fn zim_DirectoryIterator_isDot(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2728,11 +2763,13 @@ pub unsafe fn zim_DirectoryIterator_isDot(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileInfo___construct(
+pub fn zim_SplFileInfo___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object = ::core::ptr::null_mut::<spl_filesystem_object>();
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -2746,11 +2783,13 @@ pub unsafe fn zim_SplFileInfo___construct(
     }
     intern = spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_filesystem_info_set_filename(intern, path);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getPerms(
+pub fn zim_SplFileInfo_getPerms(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -2781,11 +2820,13 @@ pub unsafe fn zim_SplFileInfo_getPerms(
     );
     php_stat((*intern).file_name, 0 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getInode(
+pub fn zim_SplFileInfo_getInode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -2816,11 +2857,13 @@ pub unsafe fn zim_SplFileInfo_getInode(
     );
     php_stat((*intern).file_name, 1 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getSize(
+pub fn zim_SplFileInfo_getSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -2851,11 +2894,13 @@ pub unsafe fn zim_SplFileInfo_getSize(
     );
     php_stat((*intern).file_name, 2 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getOwner(
+pub fn zim_SplFileInfo_getOwner(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -2886,11 +2931,13 @@ pub unsafe fn zim_SplFileInfo_getOwner(
     );
     php_stat((*intern).file_name, 3 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getGroup(
+pub fn zim_SplFileInfo_getGroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -2921,11 +2968,13 @@ pub unsafe fn zim_SplFileInfo_getGroup(
     );
     php_stat((*intern).file_name, 4 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getATime(
+pub fn zim_SplFileInfo_getATime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -2956,11 +3005,13 @@ pub unsafe fn zim_SplFileInfo_getATime(
     );
     php_stat((*intern).file_name, 5 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getMTime(
+pub fn zim_SplFileInfo_getMTime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -2991,11 +3042,13 @@ pub unsafe fn zim_SplFileInfo_getMTime(
     );
     php_stat((*intern).file_name, 6 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getCTime(
+pub fn zim_SplFileInfo_getCTime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -3026,11 +3079,13 @@ pub unsafe fn zim_SplFileInfo_getCTime(
     );
     php_stat((*intern).file_name, 7 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getType(
+pub fn zim_SplFileInfo_getType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -3061,11 +3116,13 @@ pub unsafe fn zim_SplFileInfo_getType(
     );
     php_stat((*intern).file_name, 8 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_isWritable(
+pub fn zim_SplFileInfo_isWritable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -3096,11 +3153,13 @@ pub unsafe fn zim_SplFileInfo_isWritable(
     );
     php_stat((*intern).file_name, 9 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_isReadable(
+pub fn zim_SplFileInfo_isReadable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -3131,11 +3190,13 @@ pub unsafe fn zim_SplFileInfo_isReadable(
     );
     php_stat((*intern).file_name, 10 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_isExecutable(
+pub fn zim_SplFileInfo_isExecutable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -3166,11 +3227,13 @@ pub unsafe fn zim_SplFileInfo_isExecutable(
     );
     php_stat((*intern).file_name, 11 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_isFile(
+pub fn zim_SplFileInfo_isFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -3201,11 +3264,13 @@ pub unsafe fn zim_SplFileInfo_isFile(
     );
     php_stat((*intern).file_name, 12 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_isDir(
+pub fn zim_SplFileInfo_isDir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -3236,11 +3301,13 @@ pub unsafe fn zim_SplFileInfo_isDir(
     );
     php_stat((*intern).file_name, 13 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_isLink(
+pub fn zim_SplFileInfo_isLink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -3271,11 +3338,13 @@ pub unsafe fn zim_SplFileInfo_isLink(
     );
     php_stat((*intern).file_name, 14 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileInfo_getLinkTarget(
+pub fn zim_SplFileInfo_getLinkTarget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ret: ssize_t = 0;
@@ -3359,11 +3428,13 @@ pub unsafe fn zim_SplFileInfo_getLinkTarget(
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_SplFileInfo_getRealPath(
+pub fn zim_SplFileInfo_getRealPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut buff: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -3414,11 +3485,13 @@ pub unsafe fn zim_SplFileInfo_getRealPath(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SplFileInfo_openFile(
+pub fn zim_SplFileInfo_openFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_filesystem_object_create_type(
@@ -3428,11 +3501,13 @@ pub unsafe fn zim_SplFileInfo_openFile(
         ::core::ptr::null_mut::<zend_class_entry>(),
         return_value,
     );
+    }
 }
-pub unsafe fn zim_SplFileInfo_setFileClass(
+pub fn zim_SplFileInfo_setFileClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ce: *mut zend_class_entry = spl_ce_SplFileObject.get();
@@ -3446,11 +3521,13 @@ pub unsafe fn zim_SplFileInfo_setFileClass(
         return;
     }
     (*intern).file_class = ce;
+    }
 }
-pub unsafe fn zim_SplFileInfo_setInfoClass(
+pub fn zim_SplFileInfo_setInfoClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ce: *mut zend_class_entry = spl_ce_SplFileInfo.get();
@@ -3464,11 +3541,13 @@ pub unsafe fn zim_SplFileInfo_setInfoClass(
         return;
     }
     (*intern).info_class = ce;
+    }
 }
-pub unsafe fn zim_SplFileInfo_getFileInfo(
+pub fn zim_SplFileInfo_getFileInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ce: *mut zend_class_entry = (*intern).info_class;
@@ -3488,11 +3567,13 @@ pub unsafe fn zim_SplFileInfo_getFileInfo(
         ce,
         return_value,
     );
+    }
 }
-pub unsafe fn zim_SplFileInfo_getPathInfo(
+pub fn zim_SplFileInfo_getPathInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -3532,11 +3613,13 @@ pub unsafe fn zim_SplFileInfo_getPathInfo(
         spl_filesystem_object_create_info(dpath, ce, return_value);
         zend_string_release(dpath as *mut zend_string);
     }
+    }
 }
-pub unsafe fn zim_SplFileInfo___debugInfo(
+pub fn zim_SplFileInfo___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3555,11 +3638,13 @@ pub unsafe fn zim_SplFileInfo___debugInfo(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileInfo__bad_state_ex(
+pub fn zim_SplFileInfo__bad_state_ex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3577,21 +3662,25 @@ pub unsafe fn zim_SplFileInfo__bad_state_ex(
         b"The parent constructor was not called: the object is in an invalid state\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_FilesystemIterator___construct(
+pub fn zim_FilesystemIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_filesystem_object_construct(
         execute_data,
         return_value,
         (DIT_CTOR_FLAGS | SPL_FILE_DIR_SKIPDOTS) as zend_long,
     );
+    }
 }
-pub unsafe fn zim_FilesystemIterator_rewind(
+pub fn zim_FilesystemIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut skip_dots: bool = if (*intern).flags & 0x1000 as zend_long != 0 {
@@ -3626,11 +3715,13 @@ pub unsafe fn zim_FilesystemIterator_rewind(
             break;
         }
     }
+    }
 }
-pub unsafe fn zim_FilesystemIterator_getFlags(
+pub fn zim_FilesystemIterator_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -3650,11 +3741,13 @@ pub unsafe fn zim_FilesystemIterator_getFlags(
         & (0xf00 as ::core::ffi::c_int | 0xf0 as ::core::ffi::c_int | 0x7000 as ::core::ffi::c_int)
             as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FilesystemIterator_setFlags(
+pub fn zim_FilesystemIterator_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut flags: zend_long = 0;
@@ -3674,11 +3767,13 @@ pub unsafe fn zim_FilesystemIterator_setFlags(
         | SPL_FILE_DIR_CURRENT_MODE_MASK
         | SPL_FILE_DIR_OTHERS_MASK) as zend_long
         & flags;
+    }
 }
-pub unsafe fn zim_RecursiveDirectoryIterator_hasChildren(
+pub fn zim_RecursiveDirectoryIterator_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut allow_links: bool = false;
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
@@ -3784,11 +3879,13 @@ pub unsafe fn zim_RecursiveDirectoryIterator_hasChildren(
             php_stat((*intern).file_name, FS_IS_DIR, return_value);
         }
     };
+    }
 }
-pub unsafe fn zim_RecursiveDirectoryIterator_getChildren(
+pub fn zim_RecursiveDirectoryIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut subdir: *mut spl_filesystem_object = ::core::ptr::null_mut::<spl_filesystem_object>();
@@ -3898,11 +3995,13 @@ pub unsafe fn zim_RecursiveDirectoryIterator_getChildren(
         (*subdir).file_class = (*intern).file_class;
         (*subdir).oth = (*intern).oth;
     }
+    }
 }
-pub unsafe fn zim_RecursiveDirectoryIterator_getSubPath(
+pub fn zim_RecursiveDirectoryIterator_getSubPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -3935,11 +4034,13 @@ pub unsafe fn zim_RecursiveDirectoryIterator_getSubPath(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_RecursiveDirectoryIterator_getSubPathname(
+pub fn zim_RecursiveDirectoryIterator_getSubPathname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut slash: ::core::ffi::c_char = (if if (*intern).flags & 0x2000 as zend_long != 0 {
@@ -3986,27 +4087,33 @@ pub unsafe fn zim_RecursiveDirectoryIterator_getSubPathname(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_RecursiveDirectoryIterator___construct(
+pub fn zim_RecursiveDirectoryIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_filesystem_object_construct(execute_data, return_value, DIT_CTOR_FLAGS as zend_long);
+    }
 }
-pub unsafe fn zim_GlobIterator___construct(
+pub fn zim_GlobIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_filesystem_object_construct(
         execute_data,
         return_value,
         (DIT_CTOR_FLAGS | DIT_CTOR_GLOB) as zend_long,
     );
+    }
 }
-pub unsafe fn zim_GlobIterator_count(
+pub fn zim_GlobIterator_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4035,6 +4142,7 @@ pub unsafe fn zim_GlobIterator_count(
             b"GlobIterator is not initialized\0" as *const u8 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 static spl_filesystem_dir_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
@@ -4636,10 +4744,11 @@ unsafe fn spl_filesystem_file_rewind(
         spl_filesystem_file_read_line(this_ptr, intern, true_0 != 0);
     }
 }
-pub unsafe fn zim_SplFileObject___construct(
+pub fn zim_SplFileObject___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut file_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4709,11 +4818,13 @@ pub unsafe fn zim_SplFileObject___construct(
         path_len,
         false,
     ) as *mut zend_string;
+    }
 }
-pub unsafe fn zim_SplTempFileObject___construct(
+pub fn zim_SplTempFileObject___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut file_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut max_memory: zend_long = PHP_STREAM_MAX_MEM as zend_long;
     let mut intern: *mut spl_filesystem_object =
@@ -4775,11 +4886,13 @@ pub unsafe fn zim_SplTempFileObject___construct(
     }
     zend_string_release(file_name as *mut zend_string);
     zend_restore_error_handling(&raw mut error_handling);
+    }
 }
-pub unsafe fn zim_SplFileObject_rewind(
+pub fn zim_SplFileObject_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4795,11 +4908,13 @@ pub unsafe fn zim_SplFileObject_rewind(
         return;
     }
     spl_filesystem_file_rewind(&raw mut (*execute_data).This, intern);
+    }
 }
-pub unsafe fn zim_SplFileObject_eof(
+pub fn zim_SplFileObject_eof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4827,11 +4942,13 @@ pub unsafe fn zim_SplFileObject_eof(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_valid(
+pub fn zim_SplFileObject_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4871,11 +4988,13 @@ pub unsafe fn zim_SplFileObject_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_fgets(
+pub fn zim_SplFileObject_fgets(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4912,11 +5031,13 @@ pub unsafe fn zim_SplFileObject_fgets(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_SplFileObject_current(
+pub fn zim_SplFileObject_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4977,11 +5098,13 @@ pub unsafe fn zim_SplFileObject_current(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_key(
+pub fn zim_SplFileObject_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4999,11 +5122,13 @@ pub unsafe fn zim_SplFileObject_key(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).u.file.current_line_num;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_next(
+pub fn zim_SplFileObject_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5035,11 +5160,13 @@ pub unsafe fn zim_SplFileObject_next(
         spl_filesystem_file_read_line(&raw mut (*execute_data).This, intern, true_0 != 0);
     }
     (*intern).u.file.current_line_num += 1;
+    }
 }
-pub unsafe fn zim_SplFileObject_setFlags(
+pub fn zim_SplFileObject_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if zend_parse_parameters(
@@ -5051,11 +5178,13 @@ pub unsafe fn zim_SplFileObject_setFlags(
     {
         return;
     }
+    }
 }
-pub unsafe fn zim_SplFileObject_getFlags(
+pub fn zim_SplFileObject_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5073,11 +5202,13 @@ pub unsafe fn zim_SplFileObject_getFlags(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).flags & 0xf as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_setMaxLineLen(
+pub fn zim_SplFileObject_setMaxLineLen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut max_len: zend_long = 0;
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
@@ -5098,11 +5229,13 @@ pub unsafe fn zim_SplFileObject_setMaxLineLen(
         return;
     }
     (*intern).u.file.max_line_len = max_len as size_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_getMaxLineLen(
+pub fn zim_SplFileObject_getMaxLineLen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5120,11 +5253,13 @@ pub unsafe fn zim_SplFileObject_getMaxLineLen(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).u.file.max_line_len as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_hasChildren(
+pub fn zim_SplFileObject_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5138,11 +5273,13 @@ pub unsafe fn zim_SplFileObject_hasChildren(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_getChildren(
+pub fn zim_SplFileObject_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5154,6 +5291,7 @@ pub unsafe fn zim_SplFileObject_getChildren(
     }) == FAILURE as ::core::ffi::c_int
     {
         return;
+    }
     }
 }
 unsafe fn spl_csv_enclosure_param_handling(
@@ -5179,10 +5317,11 @@ unsafe fn spl_csv_enclosure_param_handling(
         return php_csv_handle_escape_argument(escape_str, arg_num);
     };
 }
-pub unsafe fn zim_SplFileObject_fgetcsv(
+pub fn zim_SplFileObject_fgetcsv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut delimiter: ::core::ffi::c_char = (*intern).u.file.delimiter;
@@ -5250,11 +5389,13 @@ pub unsafe fn zim_SplFileObject_fgetcsv(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zim_SplFileObject_fputcsv(
+pub fn zim_SplFileObject_fputcsv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut delimiter: ::core::ffi::c_char = (*intern).u.file.delimiter;
@@ -5329,11 +5470,13 @@ pub unsafe fn zim_SplFileObject_fputcsv(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = ret;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_setCsvControl(
+pub fn zim_SplFileObject_setCsvControl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut delimiter: ::core::ffi::c_char = ',' as i32 as ::core::ffi::c_char;
@@ -5387,11 +5530,13 @@ pub unsafe fn zim_SplFileObject_setCsvControl(
     (*intern).u.file.delimiter = delimiter;
     (*intern).u.file.enclosure = enclosure;
     (*intern).u.file.escape = escape_char;
+    }
 }
-pub unsafe fn zim_SplFileObject_getCsvControl(
+pub fn zim_SplFileObject_getCsvControl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut delimiter: [::core::ffi::c_char; 2] = [0; 2];
@@ -5435,11 +5580,13 @@ pub unsafe fn zim_SplFileObject_getCsvControl(
     add_next_index_string(return_value, &raw mut delimiter as *mut ::core::ffi::c_char);
     add_next_index_string(return_value, &raw mut enclosure as *mut ::core::ffi::c_char);
     add_next_index_string(return_value, &raw mut escape as *mut ::core::ffi::c_char);
+    }
 }
-pub unsafe fn zim_SplFileObject_flock(
+pub fn zim_SplFileObject_flock(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut wouldblock: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5468,11 +5615,13 @@ pub unsafe fn zim_SplFileObject_flock(
         wouldblock,
         return_value,
     );
+    }
 }
-pub unsafe fn zim_SplFileObject_fflush(
+pub fn zim_SplFileObject_fflush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5500,11 +5649,13 @@ pub unsafe fn zim_SplFileObject_fflush(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_ftell(
+pub fn zim_SplFileObject_ftell(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ret: zend_long = 0;
@@ -5537,11 +5688,13 @@ pub unsafe fn zim_SplFileObject_ftell(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SplFileObject_fseek(
+pub fn zim_SplFileObject_fseek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut pos: zend_long = 0;
@@ -5571,11 +5724,13 @@ pub unsafe fn zim_SplFileObject_fseek(
         whence as ::core::ffi::c_int,
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_fgetc(
+pub fn zim_SplFileObject_fgetc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5615,11 +5770,13 @@ pub unsafe fn zim_SplFileObject_fgetc(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_fpassthru(
+pub fn zim_SplFileObject_fpassthru(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5644,11 +5801,13 @@ pub unsafe fn zim_SplFileObject_fpassthru(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = _php_stream_passthru((*intern).u.file.stream) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_fscanf(
+pub fn zim_SplFileObject_fscanf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num_varargs: uint32_t = 0 as uint32_t;
     let mut format_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut varargs: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5689,11 +5848,13 @@ pub unsafe fn zim_SplFileObject_fscanf(
         zend_wrong_param_count();
         return;
     }
+    }
 }
-pub unsafe fn zim_SplFileObject_fwrite(
+pub fn zim_SplFileObject_fwrite(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5833,11 +5994,13 @@ pub unsafe fn zim_SplFileObject_fwrite(
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.lval = written as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_fread(
+pub fn zim_SplFileObject_fread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut length: zend_long = 0 as zend_long;
@@ -5879,11 +6042,13 @@ pub unsafe fn zim_SplFileObject_fread(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_fstat(
+pub fn zim_SplFileObject_fstat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5906,11 +6071,13 @@ pub unsafe fn zim_SplFileObject_fstat(
         return;
     }
     php_fstat((*intern).u.file.stream, return_value);
+    }
 }
-pub unsafe fn zim_SplFileObject_ftruncate(
+pub fn zim_SplFileObject_ftruncate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut size: zend_long = 0;
@@ -5964,11 +6131,13 @@ pub unsafe fn zim_SplFileObject_ftruncate(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplFileObject_seek(
+pub fn zim_SplFileObject_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_filesystem_object =
         spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut line_pos: zend_long = 0;
@@ -6017,11 +6186,13 @@ pub unsafe fn zim_SplFileObject_seek(
         (*intern).u.file.current_line_num += 1;
         spl_filesystem_file_free_line(intern);
     }
+    }
 }
-pub unsafe fn zim_SplFileObject___toString(
+pub fn zim_SplFileObject___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -6062,6 +6233,7 @@ pub unsafe fn zim_SplFileObject___toString(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
 pub unsafe fn zm_startup_spl_directory(
     mut type_0: ::core::ffi::c_int,

@@ -435,10 +435,11 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-pub unsafe fn zif_intl_get_error_code(
+pub fn zif_intl_get_error_code(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -449,11 +450,13 @@ pub unsafe fn zif_intl_get_error_code(
     (*__z).value.lval = intl_error_get_code(::core::ptr::null_mut::<intl_error>())
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_intl_get_error_message(
+pub fn zif_intl_get_error_message(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -471,11 +474,13 @@ pub unsafe fn zif_intl_get_error_message(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_intl_is_failure(
+pub fn zif_intl_is_failure(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut err_code: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -553,11 +558,13 @@ pub unsafe fn zif_intl_is_failure(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_intl_error_name(
+pub fn zif_intl_error_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut err_code: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -641,6 +648,7 @@ pub unsafe fn zif_intl_error_name(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

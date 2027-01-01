@@ -594,21 +594,24 @@ unsafe fn datefmt_ctor(
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_create(
+pub fn zif_datefmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     object_init_ex(return_value, IntlDateFormatter_ce_ptr.get());
     if !datefmt_ctor(execute_data, return_value) {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
     }
+    }
 }
 
-pub unsafe fn zim_IntlDateFormatter___construct(
+pub fn zim_IntlDateFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let globals = crate::ext_intl_stage3_common::intl_globals.as_ptr() as *mut u8;
     let old_use_exceptions = *(globals.add(56) as *const bool);
     let old_error_level = *(globals.add(48) as *const i64);
@@ -618,6 +621,7 @@ pub unsafe fn zim_IntlDateFormatter___construct(
     datefmt_ctor(execute_data, this);
     *(globals.add(56) as *mut bool) = old_use_exceptions;
     *(globals.add(48) as *mut i64) = old_error_level;
+    }
 }
 
 // ---- attribute handlers ----
@@ -641,10 +645,11 @@ unsafe fn noarg_fetch(
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_datetype(
+pub fn zif_datefmt_get_datetype(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let dfo = noarg_fetch(execute_data);
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
@@ -657,13 +662,15 @@ pub unsafe fn zif_datefmt_get_datetype(
         return;
     }
     retval_long(&mut *(return_value), (*dfo).date_type as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_timetype(
+pub fn zif_datefmt_get_timetype(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let dfo = noarg_fetch(execute_data);
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
@@ -676,13 +683,15 @@ pub unsafe fn zif_datefmt_get_timetype(
         return;
     }
     retval_long(&mut *(return_value), (*dfo).time_type as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_pattern(
+pub fn zif_datefmt_get_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let dfo = noarg_fetch(execute_data);
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
@@ -713,13 +722,15 @@ pub unsafe fn zif_datefmt_get_pattern(
         retval_utf16(return_value, &buf[..n], &raw mut (*dfo).err);
         return;
     }
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_set_pattern(
+pub fn zif_datefmt_set_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut value_len: usize = 0;
@@ -758,13 +769,15 @@ pub unsafe fn zif_datefmt_set_pattern(
         return;
     }
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_locale(
+pub fn zif_datefmt_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut loc_type: i64 = 0; // ULOC_ACTUAL_LOCALE
     reset_global_error();
@@ -794,25 +807,29 @@ pub unsafe fn zif_datefmt_get_locale(
         return;
     }
     retval_stringl(return_value, loc, libc_strlen(loc));
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_is_lenient(
+pub fn zif_datefmt_is_lenient(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let dfo = noarg_fetch(execute_data);
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
     }
     retval_bool(&mut *(return_value), udat_isLenient((*dfo).udatf) != 0);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_set_lenient(
+pub fn zif_datefmt_set_lenient(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut is_lenient = false;
     reset_global_error();
@@ -832,13 +849,15 @@ pub unsafe fn zif_datefmt_set_lenient(
         return;
     }
     udat_setLenient((*dfo).udatf, is_lenient as i8);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_timezone_id(
+pub fn zif_datefmt_get_timezone_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let dfo = noarg_fetch(execute_data);
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
@@ -865,13 +884,15 @@ pub unsafe fn zif_datefmt_get_timezone_id(
         return;
     }
     retval_utf16(return_value, &u, &raw mut (*dfo).err);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_timezone(
+pub fn zif_datefmt_get_timezone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let dfo = noarg_fetch(execute_data);
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
@@ -883,6 +904,7 @@ pub unsafe fn zif_datefmt_get_timezone(
         cal_zone_id(cal as *mut UCalendar)
     };
     timezone_object_construct(id, return_value);
+    }
 }
 
 unsafe fn set_timezone_impl(
@@ -911,10 +933,11 @@ unsafe fn set_timezone_impl(
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_set_timezone(
+pub fn zif_datefmt_set_timezone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut timezone_z: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
@@ -937,12 +960,14 @@ pub unsafe fn zif_datefmt_set_timezone(
         return;
     };
     set_timezone_impl(dfo, tz_obj, tz_str, return_value);
+    }
 }
 
-pub unsafe fn zim_IntlDateFormatter_setTimeZone(
+pub fn zim_IntlDateFormatter_setTimeZone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut timezone_z: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_parameters(
@@ -962,13 +987,15 @@ pub unsafe fn zim_IntlDateFormatter_setTimeZone(
         return;
     };
     set_timezone_impl(dfo, tz_obj, tz_str, return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_calendar(
+pub fn zif_datefmt_get_calendar(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let dfo = noarg_fetch(execute_data);
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
@@ -978,13 +1005,15 @@ pub unsafe fn zif_datefmt_get_calendar(
         return;
     }
     retval_long(&mut *(return_value), (*dfo).calendar as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_calendar_object(
+pub fn zif_datefmt_get_calendar_object(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let dfo = noarg_fetch(execute_data);
     if php_zend_type_core::ptr_is_absent(dfo.is_null()) {
         return;
@@ -1006,13 +1035,15 @@ pub unsafe fn zif_datefmt_get_calendar_object(
         return;
     }
     calendar_object_create(return_value, clone);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_set_calendar(
+pub fn zif_datefmt_set_calendar(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     reset_global_error();
     let this = this_ptr(execute_data);
     let (object, calendar_z, pos) = if php_zend_type_core::ptr_is_present(this.is_null()) {
@@ -1081,6 +1112,7 @@ pub unsafe fn zif_datefmt_set_calendar(
     ucal_close(cal);
     (*dfo).calendar = cal_type as i32;
     retval_bool(&mut *(return_value), true);
+    }
 }
 
 // ---- format ----
@@ -1166,10 +1198,11 @@ unsafe fn arr_ele(
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_format(
+pub fn zif_datefmt_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut zarg: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
@@ -1238,6 +1271,7 @@ pub unsafe fn zif_datefmt_format(
         ts
     };
     internal_format(dfo, timestamp, return_value);
+    }
 }
 
 // ---- formatObject ----
@@ -1247,10 +1281,11 @@ fn valid_format_style(v: i64) -> bool {
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_format_object(
+pub fn zif_datefmt_format_object(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut format: *mut zval = ::core::ptr::null_mut();
     let mut locale_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -1512,6 +1547,7 @@ pub unsafe fn zif_datefmt_format_object(
         return;
     }
     retval_str(return_value, u8str);
+    }
 }
 
 // ---- parse ----
@@ -1727,17 +1763,20 @@ unsafe fn parse_common(
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_parse(
+pub fn zif_datefmt_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     parse_common(execute_data, return_value, false, false, None);
+    }
 }
 
-pub unsafe fn zim_IntlDateFormatter_parseToCalendar(
+pub fn zim_IntlDateFormatter_parseToCalendar(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     // Method-only; offset via zval_try_get_long semantics
     // (upstream dateformat_parse.c): numeric strings and
     // bools convert, non-numeric gives TypeError at argument
@@ -1771,6 +1810,7 @@ pub unsafe fn zim_IntlDateFormatter_parseToCalendar(
         }
     }
     parse_common(execute_data, return_value, true, false, offset_override);
+    }
 }
 
 unsafe fn internal_parse_to_localtime(
@@ -1868,20 +1908,23 @@ unsafe fn internal_parse_to_localtime(
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_localtime(
+pub fn zif_datefmt_localtime(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     parse_common(execute_data, return_value, false, true, None);
+    }
 }
 
 // ---- error code/message (no constructed check) ----
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_error_code(
+pub fn zif_datefmt_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(
@@ -1896,13 +1939,15 @@ pub unsafe fn zif_datefmt_get_error_code(
     }
     let dfo = dfo_fetch_no_reset(object);
     retval_long(&mut *(return_value), (*dfo).err.code as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_datefmt_get_error_message(
+pub fn zif_datefmt_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(
@@ -1918,4 +1963,5 @@ pub unsafe fn zif_datefmt_get_error_message(
     let dfo = dfo_fetch_no_reset(object);
     let message = intl_error_get_message(&raw mut (*dfo).err);
     retval_str(return_value, message);
+    }
 }

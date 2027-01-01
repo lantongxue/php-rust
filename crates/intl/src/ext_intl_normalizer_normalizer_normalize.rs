@@ -170,10 +170,11 @@ fn retval_bool(return_value: &mut zval, b: bool) {
 }
 
 /// PHP_FUNCTION(normalizer_normalize)
-pub unsafe fn zif_normalizer_normalize(
+pub fn zif_normalizer_normalize(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut input: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut form: i64 = NORMALIZER_DEFAULT;
     let mut input_len: usize = 0;
@@ -311,13 +312,15 @@ pub unsafe fn zif_normalizer_normalize(
         return;
     }
     retval_str(&mut *(return_value), &mut *(u8str));
+    }
 }
 
 /// PHP_FUNCTION(normalizer_is_normalized)
-pub unsafe fn zif_normalizer_is_normalized(
+pub fn zif_normalizer_is_normalized(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut input: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut form: i64 = NORMALIZER_DEFAULT;
     let mut input_len: usize = 0;
@@ -388,6 +391,7 @@ pub unsafe fn zif_normalizer_is_normalized(
         return;
     }
     retval_bool(&mut *(return_value), uret);
+    }
 }
 
 // ICU U8_NEXT (unicode/utf8.h): decode one code point at *offset,
@@ -440,10 +444,11 @@ unsafe fn u8_next(s: *const u8, offset: &mut i32, length: i32) -> i32 {
 }
 
 /// PHP_FUNCTION(normalizer_get_raw_decomposition)
-pub unsafe fn zif_normalizer_get_raw_decomposition(
+pub fn zif_normalizer_get_raw_decomposition(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut input: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut input_length: usize = 0;
     let mut form: i64 = NORMALIZER_DEFAULT;
@@ -507,4 +512,5 @@ pub unsafe fn zif_normalizer_get_raw_decomposition(
         &raw mut status,
     );
     retval_str(&mut *(return_value), &mut *(s));
+    }
 }

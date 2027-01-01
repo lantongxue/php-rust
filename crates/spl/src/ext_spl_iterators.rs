@@ -1938,10 +1938,11 @@ unsafe fn spl_recursive_it_it_construct(
         spl_RecursiveIteratorIterator_free_iterators(intern);
     }
 }
-pub unsafe fn zim_RecursiveIteratorIterator___construct(
+pub fn zim_RecursiveIteratorIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_recursive_it_it_construct(
         execute_data,
         return_value,
@@ -1949,11 +1950,13 @@ pub unsafe fn zim_RecursiveIteratorIterator___construct(
         zend_ce_iterator.get(),
         RIT_RecursiveIteratorIterator,
     );
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_rewind(
+pub fn zim_RecursiveIteratorIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1964,11 +1967,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_rewind(
         return;
     }
     spl_recursive_it_rewind_ex(object, &raw mut (*execute_data).This);
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_valid(
+pub fn zim_RecursiveIteratorIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1986,11 +1991,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_valid(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_key(
+pub fn zim_RecursiveIteratorIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut iterator: *mut zend_object_iterator = ::core::ptr::null_mut::<zend_object_iterator>();
@@ -2021,11 +2028,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_key(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_current(
+pub fn zim_RecursiveIteratorIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut iterator: *mut zend_object_iterator = ::core::ptr::null_mut::<zend_object_iterator>();
@@ -2073,11 +2082,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_current(
         (*_z1).u1.type_info = _t;
         return;
     }
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_next(
+pub fn zim_RecursiveIteratorIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2088,11 +2099,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_next(
         return;
     }
     spl_recursive_it_move_forward_ex(object, &raw mut (*execute_data).This);
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_getDepth(
+pub fn zim_RecursiveIteratorIterator_getDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2105,11 +2118,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_getDepth(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*object).level as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_getSubIterator(
+pub fn zim_RecursiveIteratorIterator_getSubIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut level: zend_long = 0;
@@ -2160,11 +2175,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_getSubIterator(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_getInnerIterator(
+pub fn zim_RecursiveIteratorIterator_getInnerIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut zobject: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2204,11 +2221,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_getInnerIterator(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_beginIteration(
+pub fn zim_RecursiveIteratorIterator_beginIteration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2216,11 +2235,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_beginIteration(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_endIteration(
+pub fn zim_RecursiveIteratorIterator_endIteration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2228,11 +2249,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_endIteration(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_callHasChildren(
+pub fn zim_RecursiveIteratorIterator_callHasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -2274,11 +2297,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_callHasChildren(
             return;
         }
     };
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_callGetChildren(
+pub fn zim_RecursiveIteratorIterator_callGetChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -2316,11 +2341,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_callGetChildren(
             return;
         }
     };
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_beginChildren(
+pub fn zim_RecursiveIteratorIterator_beginChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2328,11 +2355,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_beginChildren(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_endChildren(
+pub fn zim_RecursiveIteratorIterator_endChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2340,11 +2369,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_endChildren(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_nextElement(
+pub fn zim_RecursiveIteratorIterator_nextElement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2352,11 +2383,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_nextElement(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_setMaxDepth(
+pub fn zim_RecursiveIteratorIterator_setMaxDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut max_depth: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
@@ -2379,11 +2412,13 @@ pub unsafe fn zim_RecursiveIteratorIterator_setMaxDepth(
         max_depth = INT_MAX as zend_long;
     }
     (*object).max_depth = max_depth as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn zim_RecursiveIteratorIterator_getMaxDepth(
+pub fn zim_RecursiveIteratorIterator_getMaxDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2402,6 +2437,7 @@ pub unsafe fn zim_RecursiveIteratorIterator_getMaxDepth(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
 unsafe fn spl_recursive_it_get_method(
     mut zobject: *mut *mut zend_object,
@@ -2637,10 +2673,11 @@ unsafe fn spl_recursive_tree_iterator_get_postfix(
     return zend_string_copy((*object).postfix[0 as ::core::ffi::c_int as usize])
         as *mut zend_string;
 }
-pub unsafe fn zim_RecursiveTreeIterator___construct(
+pub fn zim_RecursiveTreeIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_recursive_it_it_construct(
         execute_data,
         return_value,
@@ -2648,11 +2685,13 @@ pub unsafe fn zim_RecursiveTreeIterator___construct(
         zend_ce_iterator.get(),
         RIT_RecursiveTreeIterator,
     );
+    }
 }
-pub unsafe fn zim_RecursiveTreeIterator_setPrefixPart(
+pub fn zim_RecursiveTreeIterator_setPrefixPart(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut part: zend_long = 0;
     let mut prefix: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut spl_recursive_it_object =
@@ -2678,11 +2717,13 @@ pub unsafe fn zim_RecursiveTreeIterator_setPrefixPart(
     zend_string_release((*object).prefix[part as usize]);
     (*object).prefix[part as usize] =
         zend_string_copy(prefix as *mut zend_string) as *mut zend_string;
+    }
 }
-pub unsafe fn zim_RecursiveTreeIterator_getPrefix(
+pub fn zim_RecursiveTreeIterator_getPrefix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2709,11 +2750,13 @@ pub unsafe fn zim_RecursiveTreeIterator_getPrefix(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_RecursiveTreeIterator_setPostfix(
+pub fn zim_RecursiveTreeIterator_setPostfix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut postfix: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2729,11 +2772,13 @@ pub unsafe fn zim_RecursiveTreeIterator_setPostfix(
     zend_string_release((*object).postfix[0 as ::core::ffi::c_int as usize]);
     (*object).postfix[0 as ::core::ffi::c_int as usize] =
         zend_string_copy(postfix as *mut zend_string) as *mut zend_string;
+    }
 }
-pub unsafe fn zim_RecursiveTreeIterator_getEntry(
+pub fn zim_RecursiveTreeIterator_getEntry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2765,11 +2810,13 @@ pub unsafe fn zim_RecursiveTreeIterator_getEntry(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_RecursiveTreeIterator_getPostfix(
+pub fn zim_RecursiveTreeIterator_getPostfix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2796,11 +2843,13 @@ pub unsafe fn zim_RecursiveTreeIterator_getPostfix(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_RecursiveTreeIterator_current(
+pub fn zim_RecursiveTreeIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2885,11 +2934,13 @@ pub unsafe fn zim_RecursiveTreeIterator_current(
     let mut __s: *mut zend_string = result;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_RecursiveTreeIterator_key(
+pub fn zim_RecursiveTreeIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut spl_recursive_it_object =
         spl_recursive_it_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut iterator: *mut zend_object_iterator = ::core::ptr::null_mut::<zend_object_iterator>();
@@ -2952,6 +3003,7 @@ pub unsafe fn zim_RecursiveTreeIterator_key(
     let mut __s: *mut zend_string = result;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 unsafe fn spl_dual_it_get_method(
     mut object: *mut *mut zend_object,
@@ -3278,10 +3330,11 @@ unsafe fn spl_dual_it_construct(
     ) as *mut zend_object_iterator;
     return intern;
 }
-pub unsafe fn zim_FilterIterator___construct(
+pub fn zim_FilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3289,11 +3342,13 @@ pub unsafe fn zim_FilterIterator___construct(
         zend_ce_iterator.get(),
         DIT_FilterIterator,
     );
+    }
 }
-pub unsafe fn zim_CallbackFilterIterator___construct(
+pub fn zim_CallbackFilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3301,11 +3356,13 @@ pub unsafe fn zim_CallbackFilterIterator___construct(
         zend_ce_iterator.get(),
         DIT_CallbackFilterIterator,
     );
+    }
 }
-pub unsafe fn zim_IteratorIterator_getInnerIterator(
+pub fn zim_IteratorIterator_getInnerIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3352,6 +3409,7 @@ pub unsafe fn zim_IteratorIterator_getInnerIterator(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
 #[inline]
 unsafe fn spl_dual_it_free(mut intern: *mut spl_dual_it_object) {
@@ -3487,10 +3545,11 @@ unsafe fn spl_dual_it_next(
     );
     (*intern).current.pos += 1;
 }
-pub unsafe fn zim_IteratorIterator_rewind(
+pub fn zim_IteratorIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3512,11 +3571,13 @@ pub unsafe fn zim_IteratorIterator_rewind(
     intern = it;
     spl_dual_it_rewind(intern);
     spl_dual_it_fetch(intern, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zim_IteratorIterator_valid(
+pub fn zim_IteratorIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3544,11 +3605,13 @@ pub unsafe fn zim_IteratorIterator_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_IteratorIterator_key(
+pub fn zim_IteratorIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3594,11 +3657,13 @@ pub unsafe fn zim_IteratorIterator_key(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_IteratorIterator_current(
+pub fn zim_IteratorIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3644,11 +3709,13 @@ pub unsafe fn zim_IteratorIterator_current(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_IteratorIterator_next(
+pub fn zim_IteratorIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3670,6 +3737,7 @@ pub unsafe fn zim_IteratorIterator_next(
     intern = it;
     spl_dual_it_next(intern, 1 as ::core::ffi::c_int);
     spl_dual_it_fetch(intern, 1 as ::core::ffi::c_int);
+    }
 }
 #[inline]
 unsafe fn spl_filter_it_fetch(
@@ -3722,10 +3790,11 @@ unsafe fn spl_filter_it_next(mut zthis: *mut zval, mut intern: *mut spl_dual_it_
     spl_dual_it_next(intern, 1 as ::core::ffi::c_int);
     spl_filter_it_fetch(zthis, intern);
 }
-pub unsafe fn zim_FilterIterator_rewind(
+pub fn zim_FilterIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3746,11 +3815,13 @@ pub unsafe fn zim_FilterIterator_rewind(
     }
     intern = it;
     spl_filter_it_rewind(&raw mut (*execute_data).This, intern);
+    }
 }
-pub unsafe fn zim_FilterIterator_next(
+pub fn zim_FilterIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3771,11 +3842,13 @@ pub unsafe fn zim_FilterIterator_next(
     }
     intern = it;
     spl_filter_it_next(&raw mut (*execute_data).This, intern);
+    }
 }
-pub unsafe fn zim_RecursiveCallbackFilterIterator___construct(
+pub fn zim_RecursiveCallbackFilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3783,11 +3856,13 @@ pub unsafe fn zim_RecursiveCallbackFilterIterator___construct(
         spl_ce_RecursiveIterator.get(),
         DIT_RecursiveCallbackFilterIterator,
     );
+    }
 }
-pub unsafe fn zim_RecursiveFilterIterator___construct(
+pub fn zim_RecursiveFilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3795,11 +3870,13 @@ pub unsafe fn zim_RecursiveFilterIterator___construct(
         spl_ce_RecursiveIterator.get(),
         DIT_RecursiveFilterIterator,
     );
+    }
 }
-pub unsafe fn zim_RecursiveFilterIterator_hasChildren(
+pub fn zim_RecursiveFilterIterator_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3826,11 +3903,13 @@ pub unsafe fn zim_RecursiveFilterIterator_hasChildren(
         b"haschildren\0" as *const u8 as *const ::core::ffi::c_char,
         return_value,
     );
+    }
 }
-pub unsafe fn zim_RecursiveFilterIterator_getChildren(
+pub fn zim_RecursiveFilterIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3876,11 +3955,13 @@ pub unsafe fn zim_RecursiveFilterIterator_getChildren(
     if is_initialized as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
         return;
     }
+    }
 }
-pub unsafe fn zim_RecursiveCallbackFilterIterator_getChildren(
+pub fn zim_RecursiveCallbackFilterIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -3937,11 +4018,13 @@ pub unsafe fn zim_RecursiveCallbackFilterIterator_getChildren(
     if is_initialized as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
         return;
     }
+    }
 }
-pub unsafe fn zim_ParentIterator___construct(
+pub fn zim_ParentIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3949,11 +4032,13 @@ pub unsafe fn zim_ParentIterator___construct(
         spl_ce_RecursiveIterator.get(),
         DIT_ParentIterator,
     );
+    }
 }
-pub unsafe fn zim_RegexIterator___construct(
+pub fn zim_RegexIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -3961,11 +4046,13 @@ pub unsafe fn zim_RegexIterator___construct(
         zend_ce_iterator.get(),
         DIT_RegexIterator,
     );
+    }
 }
-pub unsafe fn zim_CallbackFilterIterator_accept(
+pub fn zim_CallbackFilterIterator_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4031,11 +4118,13 @@ pub unsafe fn zim_CallbackFilterIterator_accept(
     } else if zval_get_type(return_value) as ::core::ffi::c_int == IS_REFERENCE {
         zend_unwrap_reference(return_value as *mut zval);
     }
+    }
 }
-pub unsafe fn zim_RegexIterator_accept(
+pub fn zim_RegexIterator_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut subject: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4215,11 +4304,13 @@ pub unsafe fn zim_RegexIterator_accept(
             }) as uint32_t;
     }
     zend_string_release_ex(subject as *mut zend_string, false_0 != 0);
+    }
 }
-pub unsafe fn zim_RegexIterator_getRegex(
+pub fn zim_RegexIterator_getRegex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4248,11 +4339,13 @@ pub unsafe fn zim_RegexIterator_getRegex(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_RegexIterator_getMode(
+pub fn zim_RegexIterator_getMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4275,11 +4368,13 @@ pub unsafe fn zim_RegexIterator_getMode(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).u.regex.mode as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_RegexIterator_setMode(
+pub fn zim_RegexIterator_setMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut mode: zend_long = 0;
     if zend_parse_parameters(
@@ -4311,11 +4406,13 @@ pub unsafe fn zim_RegexIterator_setMode(
     }
     intern = it;
     (*intern).u.regex.mode = mode as regex_mode;
+    }
 }
-pub unsafe fn zim_RegexIterator_getFlags(
+pub fn zim_RegexIterator_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4338,11 +4435,13 @@ pub unsafe fn zim_RegexIterator_getFlags(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).u.regex.flags;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_RegexIterator_setFlags(
+pub fn zim_RegexIterator_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut flags: zend_long = 0;
     if zend_parse_parameters(
@@ -4366,11 +4465,13 @@ pub unsafe fn zim_RegexIterator_setFlags(
     }
     intern = it;
     (*intern).u.regex.flags = flags;
+    }
 }
-pub unsafe fn zim_RegexIterator_getPregFlags(
+pub fn zim_RegexIterator_getPregFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4393,11 +4494,13 @@ pub unsafe fn zim_RegexIterator_getPregFlags(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).u.regex.preg_flags;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_RegexIterator_setPregFlags(
+pub fn zim_RegexIterator_setPregFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut preg_flags: zend_long = 0;
     if zend_parse_parameters(
@@ -4421,11 +4524,13 @@ pub unsafe fn zim_RegexIterator_setPregFlags(
     }
     intern = it;
     (*intern).u.regex.preg_flags = preg_flags;
+    }
 }
-pub unsafe fn zim_RecursiveRegexIterator___construct(
+pub fn zim_RecursiveRegexIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -4433,11 +4538,13 @@ pub unsafe fn zim_RecursiveRegexIterator___construct(
         spl_ce_RecursiveIterator.get(),
         DIT_RecursiveRegexIterator,
     );
+    }
 }
-pub unsafe fn zim_RecursiveRegexIterator_getChildren(
+pub fn zim_RecursiveRegexIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -4523,11 +4630,13 @@ pub unsafe fn zim_RecursiveRegexIterator_getChildren(
     if is_initialized as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
         return;
     }
+    }
 }
-pub unsafe fn zim_RecursiveRegexIterator_accept(
+pub fn zim_RecursiveRegexIterator_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4566,6 +4675,7 @@ pub unsafe fn zim_RecursiveRegexIterator_accept(
         b"accept\0" as *const u8 as *const ::core::ffi::c_char,
         return_value,
     );
+    }
 }
 unsafe fn spl_dual_it_free_storage(mut _object: *mut zend_object) {
     let mut object: *mut spl_dual_it_object = spl_dual_it_from_obj(_object);
@@ -4745,10 +4855,11 @@ unsafe fn spl_limit_it_seek(mut intern: *mut spl_dual_it_object, mut pos: zend_l
         }
     };
 }
-pub unsafe fn zim_LimitIterator___construct(
+pub fn zim_LimitIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -4756,11 +4867,13 @@ pub unsafe fn zim_LimitIterator___construct(
         zend_ce_iterator.get(),
         DIT_LimitIterator,
     );
+    }
 }
-pub unsafe fn zim_LimitIterator_rewind(
+pub fn zim_LimitIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4782,11 +4895,13 @@ pub unsafe fn zim_LimitIterator_rewind(
     intern = it;
     spl_dual_it_rewind(intern);
     spl_limit_it_seek(intern, (*intern).u.limit.offset);
+    }
 }
-pub unsafe fn zim_LimitIterator_valid(
+pub fn zim_LimitIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4816,11 +4931,13 @@ pub unsafe fn zim_LimitIterator_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_LimitIterator_next(
+pub fn zim_LimitIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4846,11 +4963,13 @@ pub unsafe fn zim_LimitIterator_next(
     {
         spl_dual_it_fetch(intern, 1 as ::core::ffi::c_int);
     }
+    }
 }
-pub unsafe fn zim_LimitIterator_seek(
+pub fn zim_LimitIterator_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut pos: zend_long = 0;
     if zend_parse_parameters(
@@ -4877,11 +4996,13 @@ pub unsafe fn zim_LimitIterator_seek(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).current.pos;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_LimitIterator_getPosition(
+pub fn zim_LimitIterator_getPosition(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4904,6 +5025,7 @@ pub unsafe fn zim_LimitIterator_getPosition(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).current.pos;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 #[inline]
 unsafe fn spl_caching_it_valid(
@@ -5042,10 +5164,11 @@ unsafe fn spl_caching_it_rewind(mut intern: *mut spl_dual_it_object) {
     zend_hash_clean((*intern).u.caching.zcache.value.arr as *mut HashTable);
     spl_caching_it_next(intern);
 }
-pub unsafe fn zim_CachingIterator___construct(
+pub fn zim_CachingIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -5053,11 +5176,13 @@ pub unsafe fn zim_CachingIterator___construct(
         zend_ce_iterator.get(),
         DIT_CachingIterator,
     );
+    }
 }
-pub unsafe fn zim_CachingIterator_rewind(
+pub fn zim_CachingIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5078,11 +5203,13 @@ pub unsafe fn zim_CachingIterator_rewind(
     }
     intern = it;
     spl_caching_it_rewind(intern);
+    }
 }
-pub unsafe fn zim_CachingIterator_valid(
+pub fn zim_CachingIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5108,11 +5235,13 @@ pub unsafe fn zim_CachingIterator_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_CachingIterator_next(
+pub fn zim_CachingIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5133,11 +5262,13 @@ pub unsafe fn zim_CachingIterator_next(
     }
     intern = it;
     spl_caching_it_next(intern);
+    }
 }
-pub unsafe fn zim_CachingIterator_hasNext(
+pub fn zim_CachingIterator_hasNext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5163,11 +5294,13 @@ pub unsafe fn zim_CachingIterator_hasNext(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_CachingIterator___toString(
+pub fn zim_CachingIterator___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5254,11 +5387,13 @@ pub unsafe fn zim_CachingIterator___toString(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_CachingIterator_offsetSet(
+pub fn zim_CachingIterator_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5303,11 +5438,13 @@ pub unsafe fn zim_CachingIterator_offsetSet(
         key as *mut zend_string,
         value as *mut zval,
     );
+    }
 }
-pub unsafe fn zim_CachingIterator_offsetGet(
+pub fn zim_CachingIterator_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5374,11 +5511,13 @@ pub unsafe fn zim_CachingIterator_offsetGet(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_CachingIterator_offsetUnset(
+pub fn zim_CachingIterator_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut it: *mut spl_dual_it_object =
@@ -5416,11 +5555,13 @@ pub unsafe fn zim_CachingIterator_offsetUnset(
         (*intern).u.caching.zcache.value.arr as *mut HashTable,
         key as *mut zend_string,
     );
+    }
 }
-pub unsafe fn zim_CachingIterator_offsetExists(
+pub fn zim_CachingIterator_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -5464,11 +5605,13 @@ pub unsafe fn zim_CachingIterator_offsetExists(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_CachingIterator_getCache(
+pub fn zim_CachingIterator_getCache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5508,11 +5651,13 @@ pub unsafe fn zim_CachingIterator_getCache(
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
     }
+    }
 }
-pub unsafe fn zim_CachingIterator_getFlags(
+pub fn zim_CachingIterator_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5535,11 +5680,13 @@ pub unsafe fn zim_CachingIterator_getFlags(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).u.caching.flags;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_CachingIterator_setFlags(
+pub fn zim_CachingIterator_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut flags: zend_long = 0;
     if zend_parse_parameters(
@@ -5603,11 +5750,13 @@ pub unsafe fn zim_CachingIterator_setFlags(
     (*intern).u.caching.flags = (*intern).u.caching.flags
         & !(CIT_PUBLIC as ::core::ffi::c_int) as zend_long
         | flags & CIT_PUBLIC as ::core::ffi::c_int as zend_long;
+    }
 }
-pub unsafe fn zim_CachingIterator_count(
+pub fn zim_CachingIterator_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5641,11 +5790,13 @@ pub unsafe fn zim_CachingIterator_count(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = zend_hash_num_elements(&*((*intern).u.caching.zcache.value.arr)) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_RecursiveCachingIterator___construct(
+pub fn zim_RecursiveCachingIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -5653,11 +5804,13 @@ pub unsafe fn zim_RecursiveCachingIterator___construct(
         spl_ce_RecursiveIterator.get(),
         DIT_RecursiveCachingIterator,
     );
+    }
 }
-pub unsafe fn zim_RecursiveCachingIterator_hasChildren(
+pub fn zim_RecursiveCachingIterator_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5685,11 +5838,13 @@ pub unsafe fn zim_RecursiveCachingIterator_hasChildren(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_RecursiveCachingIterator_getChildren(
+pub fn zim_RecursiveCachingIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5736,11 +5891,13 @@ pub unsafe fn zim_RecursiveCachingIterator_getChildren(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_IteratorIterator___construct(
+pub fn zim_IteratorIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -5748,11 +5905,13 @@ pub unsafe fn zim_IteratorIterator___construct(
         zend_ce_traversable.get(),
         DIT_IteratorIterator,
     );
+    }
 }
-pub unsafe fn zim_NoRewindIterator___construct(
+pub fn zim_NoRewindIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -5760,11 +5919,13 @@ pub unsafe fn zim_NoRewindIterator___construct(
         zend_ce_iterator.get(),
         DIT_NoRewindIterator,
     );
+    }
 }
-pub unsafe fn zim_NoRewindIterator_rewind(
+pub fn zim_NoRewindIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5772,11 +5933,13 @@ pub unsafe fn zim_NoRewindIterator_rewind(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_NoRewindIterator_valid(
+pub fn zim_NoRewindIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5807,11 +5970,13 @@ pub unsafe fn zim_NoRewindIterator_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_NoRewindIterator_key(
+pub fn zim_NoRewindIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5845,11 +6010,13 @@ pub unsafe fn zim_NoRewindIterator_key(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_NoRewindIterator_current(
+pub fn zim_NoRewindIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5898,11 +6065,13 @@ pub unsafe fn zim_NoRewindIterator_current(
         (*_z1).u1.type_info = _t;
         return;
     }
+    }
 }
-pub unsafe fn zim_NoRewindIterator_next(
+pub fn zim_NoRewindIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5927,11 +6096,13 @@ pub unsafe fn zim_NoRewindIterator_next(
         .expect("non-null function pointer")(
         (*intern).inner.iterator as *mut zend_object_iterator
     );
+    }
 }
-pub unsafe fn zim_InfiniteIterator___construct(
+pub fn zim_InfiniteIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -5939,11 +6110,13 @@ pub unsafe fn zim_InfiniteIterator___construct(
         zend_ce_iterator.get(),
         DIT_InfiniteIterator,
     );
+    }
 }
-pub unsafe fn zim_InfiniteIterator_next(
+pub fn zim_InfiniteIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5972,11 +6145,13 @@ pub unsafe fn zim_InfiniteIterator_next(
             spl_dual_it_fetch(intern, 0 as ::core::ffi::c_int);
         }
     };
+    }
 }
-pub unsafe fn zim_EmptyIterator_rewind(
+pub fn zim_EmptyIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5984,11 +6159,13 @@ pub unsafe fn zim_EmptyIterator_rewind(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_EmptyIterator_valid(
+pub fn zim_EmptyIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5997,11 +6174,13 @@ pub unsafe fn zim_EmptyIterator_valid(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_EmptyIterator_key(
+pub fn zim_EmptyIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -6014,11 +6193,13 @@ pub unsafe fn zim_EmptyIterator_key(
         b"Accessing the key of an EmptyIterator\0" as *const u8 as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
-pub unsafe fn zim_EmptyIterator_current(
+pub fn zim_EmptyIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -6031,17 +6212,20 @@ pub unsafe fn zim_EmptyIterator_current(
         b"Accessing the value of an EmptyIterator\0" as *const u8 as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
-pub unsafe fn zim_EmptyIterator_next(
+pub fn zim_EmptyIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         zend_wrong_parameters_none_error();
         return;
+    }
     }
 }
 unsafe fn spl_append_it_next_iterator(
@@ -6114,10 +6298,11 @@ unsafe fn spl_append_it_next(mut intern: *mut spl_dual_it_object) {
     }
     spl_append_it_fetch(intern);
 }
-pub unsafe fn zim_AppendIterator___construct(
+pub fn zim_AppendIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_dual_it_construct(
         execute_data,
         return_value,
@@ -6125,11 +6310,13 @@ pub unsafe fn zim_AppendIterator___construct(
         zend_ce_iterator.get(),
         DIT_AppendIterator,
     );
+    }
 }
-pub unsafe fn zim_AppendIterator_append(
+pub fn zim_AppendIterator_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut it: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -6194,11 +6381,13 @@ pub unsafe fn zim_AppendIterator_append(
         }
         spl_append_it_fetch(intern);
     }
+    }
 }
-pub unsafe fn zim_AppendIterator_current(
+pub fn zim_AppendIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -6245,11 +6434,13 @@ pub unsafe fn zim_AppendIterator_current(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_AppendIterator_rewind(
+pub fn zim_AppendIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -6277,11 +6468,13 @@ pub unsafe fn zim_AppendIterator_rewind(
     if spl_append_it_next_iterator(intern) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int {
         spl_append_it_fetch(intern);
     }
+    }
 }
-pub unsafe fn zim_AppendIterator_valid(
+pub fn zim_AppendIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -6309,11 +6502,13 @@ pub unsafe fn zim_AppendIterator_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_AppendIterator_next(
+pub fn zim_AppendIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -6334,11 +6529,13 @@ pub unsafe fn zim_AppendIterator_next(
     }
     intern = it;
     spl_append_it_next(intern);
+    }
 }
-pub unsafe fn zim_AppendIterator_getIteratorIndex(
+pub fn zim_AppendIterator_getIteratorIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -6370,11 +6567,13 @@ pub unsafe fn zim_AppendIterator_getIteratorIndex(
         return;
     }
     spl_array_iterator_key(&raw mut (*intern).u.append.zarrayit, return_value);
+    }
 }
-pub unsafe fn zim_AppendIterator_getArrayIterator(
+pub fn zim_AppendIterator_getArrayIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_dual_it_object = ::core::ptr::null_mut::<spl_dual_it_object>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6416,6 +6615,7 @@ pub unsafe fn zim_AppendIterator_getArrayIterator(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
 pub unsafe fn spl_iterator_apply(
     mut obj: *mut zval,
@@ -6551,10 +6751,11 @@ unsafe fn spl_iterator_to_values_apply(
     add_next_index_zval(return_value, data);
     return ZEND_HASH_APPLY_KEEP;
 }
-pub unsafe fn zif_iterator_to_array(
+pub fn zif_iterator_to_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut obj: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut use_keys: bool = true;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6699,6 +6900,7 @@ pub unsafe fn zif_iterator_to_array(
         },
         return_value as *mut ::core::ffi::c_void,
     );
+    }
 }
 unsafe fn spl_iterator_count_apply(
     mut iter: *mut zend_object_iterator,
@@ -6714,10 +6916,11 @@ unsafe fn spl_iterator_count_apply(
     *fresh11 += 1;
     return ZEND_HASH_APPLY_KEEP;
 }
-pub unsafe fn zif_iterator_count(
+pub fn zif_iterator_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut obj: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut count: zend_long = 0 as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6794,6 +6997,7 @@ pub unsafe fn zif_iterator_count(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = count;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn spl_iterator_func_apply(
     mut iter: *mut zend_object_iterator,
@@ -6822,10 +7026,11 @@ unsafe fn spl_iterator_func_apply(
     zval_ptr_dtor(&raw mut retval);
     return result;
 }
-pub unsafe fn zif_iterator_apply(
+pub fn zif_iterator_apply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut traversable: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dummy_fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -6882,6 +7087,7 @@ pub unsafe fn zif_iterator_apply(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = apply_info.count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub unsafe fn zm_startup_spl_iterators(
     mut type_0: ::core::ffi::c_int,

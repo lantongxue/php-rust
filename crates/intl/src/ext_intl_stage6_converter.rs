@@ -117,10 +117,11 @@ unsafe fn default_callback(
     );
 }
 
-pub unsafe fn zim_UConverter_toUCallback(
+pub fn zim_UConverter_toUCallback(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut reason: i64 = 0;
     let mut source: *mut zend_string = ::core::ptr::null_mut();
     let mut code_units: *mut zend_string = ::core::ptr::null_mut();
@@ -137,11 +138,13 @@ pub unsafe fn zim_UConverter_toUCallback(
         return;
     }
     default_callback(return_value, this_ptr(execute_data), reason, error);
+    }
 }
-pub unsafe fn zim_UConverter_fromUCallback(
+pub fn zim_UConverter_fromUCallback(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut reason: i64 = 0;
     let mut source: *mut zval = ::core::ptr::null_mut();
     let mut code_point: i64 = 0;
@@ -158,6 +161,7 @@ pub unsafe fn zim_UConverter_fromUCallback(
         return;
     }
     default_callback(return_value, this_ptr(execute_data), reason, error);
+    }
 }
 
 /// php_converter_check_limits
@@ -611,17 +615,21 @@ unsafe fn do_set_encoding(
     };
     retval_bool(&mut *(return_value), set_encoding(objval, pcnv, enc));
 }
-pub unsafe fn zim_UConverter_setSourceEncoding(
+pub fn zim_UConverter_setSourceEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     do_set_encoding(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zim_UConverter_setDestinationEncoding(
+pub fn zim_UConverter_setDestinationEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     do_set_encoding(execute_data, return_value, false);
+    }
 }
 
 unsafe fn do_get_encoding(
@@ -651,17 +659,21 @@ unsafe fn do_get_encoding(
     }
     retval_stringl(return_value, name, libc_strlen(name));
 }
-pub unsafe fn zim_UConverter_getSourceEncoding(
+pub fn zim_UConverter_getSourceEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     do_get_encoding(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zim_UConverter_getDestinationEncoding(
+pub fn zim_UConverter_getDestinationEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     do_get_encoding(execute_data, return_value, false);
+    }
 }
 
 unsafe fn do_get_type(
@@ -691,23 +703,28 @@ unsafe fn do_get_type(
     }
     retval_long(&mut *(return_value), t as i64);
 }
-pub unsafe fn zim_UConverter_getSourceType(
+pub fn zim_UConverter_getSourceType(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     do_get_type(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zim_UConverter_getDestinationType(
+pub fn zim_UConverter_getDestinationType(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     do_get_type(execute_data, return_value, false);
+    }
 }
 
-pub unsafe fn zim_UConverter___construct(
+pub fn zim_UConverter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let objval = conv_fetch(this_ptr(execute_data));
     let mut src: *mut ::core::ffi::c_char = b"utf-8\0".as_ptr() as *mut ::core::ffi::c_char;
     let mut src_len: usize = 5;
@@ -738,12 +755,14 @@ pub unsafe fn zim_UConverter___construct(
         let _ = set_encoding(objval, &raw mut (*objval).dest, dest);
     }
     ctor_exceptions_restore(old);
+    }
 }
 
-pub unsafe fn zim_UConverter_setSubstChars(
+pub fn zim_UConverter_setSubstChars(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let objval = conv_fetch(this_ptr(execute_data));
     let mut chars: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut chars_len: usize = 0;
@@ -789,12 +808,14 @@ pub unsafe fn zim_UConverter_setSubstChars(
         ret = false;
     }
     retval_bool(&mut *(return_value), ret);
+    }
 }
 
-pub unsafe fn zim_UConverter_getSubstChars(
+pub fn zim_UConverter_getSubstChars(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let objval = conv_fetch(this_ptr(execute_data));
     let mut chars = [0u8; 127];
     let mut chars_len: i8 = 127;
@@ -827,6 +848,7 @@ pub unsafe fn zim_UConverter_getSubstChars(
         chars.as_ptr() as *const ::core::ffi::c_char,
         chars_len as usize,
     );
+    }
 }
 
 /// php_converter_do_convert; objval may be null (transcode).
@@ -907,10 +929,11 @@ unsafe fn do_convert(
     ret
 }
 
-pub unsafe fn zim_UConverter_reasonText(
+pub fn zim_UConverter_reasonText(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut reason: i64 = 0;
     if zend_parse_parameters(
         num_args(execute_data),
@@ -942,12 +965,14 @@ pub unsafe fn zim_UConverter_reasonText(
         text.as_ptr() as *const ::core::ffi::c_char,
         text.len() - 1,
     );
+    }
 }
 
-pub unsafe fn zim_UConverter_convert(
+pub fn zim_UConverter_convert(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let objval = conv_fetch(this_ptr(execute_data));
     let mut str_: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut str_len: usize = 0;
@@ -977,12 +1002,14 @@ pub unsafe fn zim_UConverter_convert(
     } else {
         retval_bool(&mut *(return_value), false);
     }
+    }
 }
 
-pub unsafe fn zim_UConverter_transcode(
+pub fn zim_UConverter_transcode(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut str_: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut dest: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut src: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -1071,12 +1098,14 @@ pub unsafe fn zim_UConverter_transcode(
     if php_zend_type_core::ptr_is_present(dest_cnv.is_null()) {
         ucnv_close(dest_cnv);
     }
+    }
 }
 
-pub unsafe fn zim_UConverter_getErrorCode(
+pub fn zim_UConverter_getErrorCode(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let objval = conv_fetch(this_ptr(execute_data));
     if zend_parse_parameters(
         num_args(execute_data),
@@ -1086,11 +1115,13 @@ pub unsafe fn zim_UConverter_getErrorCode(
         return;
     }
     retval_long(&mut *(return_value), intl_error_get_code(conv_err(objval) as *mut intl_error) as i64);
+    }
 }
-pub unsafe fn zim_UConverter_getErrorMessage(
+pub fn zim_UConverter_getErrorMessage(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let objval = conv_fetch(this_ptr(execute_data));
     if zend_parse_parameters(
         num_args(execute_data),
@@ -1105,12 +1136,14 @@ pub unsafe fn zim_UConverter_getErrorMessage(
     } else {
         retval_null(&mut *(return_value));
     }
+    }
 }
 
-pub unsafe fn zim_UConverter_getAvailable(
+pub fn zim_UConverter_getAvailable(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let count = ucnv_countAvailable();
     if zend_parse_parameters(
         num_args(execute_data),
@@ -1125,12 +1158,14 @@ pub unsafe fn zim_UConverter_getAvailable(
     for i in 0..count {
         add_next_index_string(return_value, ucnv_getAvailableName(i));
     }
+    }
 }
 
-pub unsafe fn zim_UConverter_getAliases(
+pub fn zim_UConverter_getAliases(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut name_len: usize = 0;
     let mut error: UErrorCode = U_ZERO_ERROR;
@@ -1163,12 +1198,14 @@ pub unsafe fn zim_UConverter_getAliases(
         }
         add_next_index_string(return_value, alias);
     }
+    }
 }
 
-pub unsafe fn zim_UConverter_getStandards(
+pub fn zim_UConverter_getStandards(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     if zend_parse_parameters(
         num_args(execute_data),
         b"\0".as_ptr() as *const ::core::ffi::c_char,
@@ -1190,6 +1227,7 @@ pub unsafe fn zim_UConverter_getStandards(
             return;
         }
         add_next_index_string(return_value, name);
+    }
     }
 }
 

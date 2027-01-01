@@ -72,10 +72,11 @@ unsafe fn listformatter_create_object(
     zo_ptr(obj)
 }
 
-pub unsafe fn zim_IntlListFormatter___construct(
+pub fn zim_IntlListFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let this = this_ptr(execute_data);
     let obj = fetch_intl_object(this);
     let mut locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -149,12 +150,14 @@ pub unsafe fn zim_IntlListFormatter___construct(
             0,
         );
     }
+    }
 }
 
-pub unsafe fn zim_IntlListFormatter_format(
+pub fn zim_IntlListFormatter_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let this = this_ptr(execute_data);
     let obj = fetch_intl_object(this);
     let mut ht: *mut zend_array = ::core::ptr::null_mut();
@@ -290,12 +293,14 @@ pub unsafe fn zim_IntlListFormatter_format(
     }
     _efree(items as *mut ::core::ffi::c_void);
     _efree(item_lengths as *mut ::core::ffi::c_void);
+    }
 }
 
-pub unsafe fn zim_IntlListFormatter_getErrorCode(
+pub fn zim_IntlListFormatter_getErrorCode(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     if zend_parse_parameters(
         num_args(execute_data),
         b"\0".as_ptr() as *const ::core::ffi::c_char,
@@ -305,12 +310,14 @@ pub unsafe fn zim_IntlListFormatter_getErrorCode(
     }
     let obj = fetch_intl_object(this_ptr(execute_data));
     retval_long(&mut *(return_value), err_code(obj) as i64);
+    }
 }
 
-pub unsafe fn zim_IntlListFormatter_getErrorMessage(
+pub fn zim_IntlListFormatter_getErrorMessage(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     if zend_parse_parameters(
         num_args(execute_data),
         b"\0".as_ptr() as *const ::core::ffi::c_char,
@@ -321,6 +328,7 @@ pub unsafe fn zim_IntlListFormatter_getErrorMessage(
     let obj = fetch_intl_object(this_ptr(execute_data));
     let message = intl_error_get_message(err_ptr(&mut *(obj)));
     retval_str(return_value, message);
+    }
 }
 
 // ---- arginfo (listformatter_arginfo.h, non-tentative returns) ----

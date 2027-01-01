@@ -203,17 +203,21 @@ unsafe fn php_intl_idn_handoff(
 }
 
 /// PHP_FUNCTION(idn_to_ascii)
-pub unsafe fn zif_idn_to_ascii(
+pub fn zif_idn_to_ascii(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     php_intl_idn_handoff(execute_data, return_value, INTL_IDN_TO_ASCII);
+    }
 }
 
 /// PHP_FUNCTION(idn_to_utf8)
-pub unsafe fn zif_idn_to_utf8(
+pub fn zif_idn_to_utf8(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     php_intl_idn_handoff(execute_data, return_value, INTL_IDN_TO_UTF8);
+    }
 }

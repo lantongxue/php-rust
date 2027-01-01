@@ -332,21 +332,24 @@ unsafe fn numfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_create(
+pub fn zif_numfmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     object_init_ex(return_value, NumberFormatter_ce_ptr.get());
     if numfmt_ctor(execute_data, return_value) == FAILURE {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
     }
+    }
 }
 
-pub unsafe fn zim_NumberFormatter___construct(
+pub fn zim_NumberFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let globals = intl_globals.as_ptr() as *mut u8;
     let old_use_exception = *globals.add(56);
     let old_error_level = *(globals.add(48) as *const i64);
@@ -356,13 +359,15 @@ pub unsafe fn zim_NumberFormatter___construct(
     numfmt_ctor(execute_data, this);
     *globals.add(56) = old_use_exception;
     *(globals.add(48) as *mut i64) = old_error_level;
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_get_error_code(
+pub fn zif_numfmt_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(
@@ -377,13 +382,15 @@ pub unsafe fn zif_numfmt_get_error_code(
     }
     let nfo = fetch_intl_object(object);
     retval_long(&mut *(return_value), err_code(nfo) as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_get_error_message(
+pub fn zif_numfmt_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(
@@ -399,15 +406,17 @@ pub unsafe fn zif_numfmt_get_error_message(
     let nfo = fetch_intl_object(object);
     let message = intl_error_get_message(err_ptr(&mut *(nfo)));
     retval_str(return_value, message);
+    }
 }
 
 // ---- formatter_format.c ----
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_format(
+pub fn zif_numfmt_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut number: *mut zval = ::core::ptr::null_mut();
     let mut type_: i64 = FORMAT_TYPE_DEFAULT;
@@ -512,13 +521,15 @@ pub unsafe fn zif_numfmt_format(
         }
     }
     retval_utf8(nfo, formatted, formatted_len, formatted != format_buf.as_mut_ptr(), return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_format_currency(
+pub fn zif_numfmt_format_currency(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut number: f64 = 0.0;
     let mut format_buf = [0u16; 32];
@@ -569,15 +580,17 @@ pub unsafe fn zif_numfmt_format_currency(
     if php_zend_type_core::ptr_is_present(scurrency.is_null()) {
         _efree(scurrency as *mut ::core::ffi::c_void);
     }
+    }
 }
 
 // ---- formatter_parse.c ----
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_parse(
+pub fn zif_numfmt_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut type_: i64 = FORMAT_TYPE_DOUBLE;
     let mut sstr: *mut u16 = ::core::ptr::null_mut();
@@ -671,13 +684,15 @@ pub unsafe fn zif_numfmt_parse(
     if !bad_type {
         check_status(nfo, b"Number parsing failed\0", return_value);
     }
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_parse_currency(
+pub fn zif_numfmt_parse_currency(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut currency = [0u16; 5];
     let mut sstr: *mut u16 = ::core::ptr::null_mut();
@@ -743,6 +758,7 @@ pub unsafe fn zif_numfmt_parse_currency(
     }
     try_assign_ref_new_str(zcurrency, u8str);
     retval_double(&mut *(return_value), number);
+    }
 }
 
 // ---- formatter_attr.c ----
@@ -752,10 +768,11 @@ fn is_int_attribute(attribute: i64) -> bool {
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_get_attribute(
+pub fn zif_numfmt_get_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut attribute: i64 = 0;
     reset_global_error();
@@ -784,13 +801,15 @@ pub unsafe fn zif_numfmt_get_attribute(
         *err_code_ptr(&mut *(nfo)) = U_UNSUPPORTED_ERROR;
     }
     check_status(nfo, b"Error getting attribute value\0", return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_set_attribute(
+pub fn zif_numfmt_set_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut attribute: i64 = 0;
     let mut value: *mut zval = ::core::ptr::null_mut();
@@ -813,6 +832,7 @@ pub unsafe fn zif_numfmt_set_attribute(
         return;
     }
     retval_bool(&mut *(return_value), true);
+    }
 }
 
 /// Shared getTextAttribute/getSymbol/getPattern buffer dance:
@@ -847,10 +867,11 @@ unsafe fn get_utf16_value<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_get_text_attribute(
+pub fn zif_numfmt_get_text_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut attribute: i64 = 0;
     reset_global_error();
@@ -862,13 +883,15 @@ pub unsafe fn zif_numfmt_get_text_attribute(
         return;
     }
     get_utf16_value(nfo, 64, |buf, size, status| unum_getTextAttribute(unum_of(&mut *(nfo)), attribute as i32, buf, size, status), b"Error getting attribute value\0", return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_set_text_attribute(
+pub fn zif_numfmt_set_text_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut attribute: i64 = 0;
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -895,13 +918,15 @@ pub unsafe fn zif_numfmt_set_text_attribute(
         return;
     }
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_get_symbol(
+pub fn zif_numfmt_get_symbol(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut symbol: i64 = 0;
     reset_global_error();
@@ -918,13 +943,15 @@ pub unsafe fn zif_numfmt_get_symbol(
         return;
     }
     get_utf16_value(nfo, 4, |buf, size, status| unum_getSymbol(unum_of(&mut *(nfo)), symbol as i32, buf, size, status), b"Error getting symbol value\0", return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_set_symbol(
+pub fn zif_numfmt_set_symbol(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut symbol: i64 = 0;
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -956,13 +983,15 @@ pub unsafe fn zif_numfmt_set_symbol(
         return;
     }
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_get_pattern(
+pub fn zif_numfmt_get_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"O\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get()) == FAILURE {
@@ -973,13 +1002,15 @@ pub unsafe fn zif_numfmt_get_pattern(
         return;
     }
     get_utf16_value(nfo, 64, |buf, size, status| unum_toPattern(unum_of(&mut *(nfo)), false, buf, size, status), b"Error getting formatter pattern\0", return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_set_pattern(
+pub fn zif_numfmt_set_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut value_len: usize = 0;
@@ -1011,13 +1042,15 @@ pub unsafe fn zif_numfmt_set_pattern(
         return;
     }
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_numfmt_get_locale(
+pub fn zif_numfmt_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut type_: i64 = 0; // ULOC_ACTUAL_LOCALE
     reset_global_error();
@@ -1033,6 +1066,7 @@ pub unsafe fn zif_numfmt_get_locale(
         return;
     }
     retval_stringl(return_value, loc, libc_strlen(loc));
+    }
 }
 
 // ---- class registration (formatter_class.c + arginfo) ----

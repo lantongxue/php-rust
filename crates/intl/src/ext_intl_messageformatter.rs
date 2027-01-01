@@ -402,21 +402,24 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
 }
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_create(
+pub fn zif_msgfmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     object_init_ex(return_value, MessageFormatter_ce_ptr.get());
     if msgfmt_ctor(execute_data, return_value) == FAILURE {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
     }
+    }
 }
 
-pub unsafe fn zim_MessageFormatter___construct(
+pub fn zim_MessageFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let globals = intl_globals.as_ptr() as *mut u8;
     let old_use_exception = *globals.add(56);
     let old_error_level = *(globals.add(48) as *const i64);
@@ -426,26 +429,30 @@ pub unsafe fn zim_MessageFormatter___construct(
     msgfmt_ctor(execute_data, this);
     *globals.add(56) = old_use_exception;
     *(globals.add(48) as *mut i64) = old_error_level;
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_get_error_code(
+pub fn zif_msgfmt_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"O\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, MessageFormatter_ce_ptr.get()) == FAILURE {
         return;
     }
     let mfo = msg_fetch(object);
     retval_long(&mut *(return_value), msg_err_code(&mut *(mfo)) as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_get_error_message(
+pub fn zif_msgfmt_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"O\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, MessageFormatter_ce_ptr.get()) == FAILURE {
         return;
@@ -453,15 +460,17 @@ pub unsafe fn zif_msgfmt_get_error_message(
     let mfo = msg_fetch(object);
     let message = intl_error_get_message(msg_err_ptr(&mut *(mfo)));
     retval_str(return_value, message);
+    }
 }
 
 // ---- msgformat_attr.cpp ----
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_get_pattern(
+pub fn zif_msgfmt_get_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"O\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, MessageFormatter_ce_ptr.get()) == FAILURE {
@@ -476,13 +485,15 @@ pub unsafe fn zif_msgfmt_get_pattern(
     } else {
         retval_bool(&mut *(return_value), false);
     }
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_set_pattern(
+pub fn zif_msgfmt_set_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut value_len: usize = 0;
@@ -539,13 +550,15 @@ pub unsafe fn zif_msgfmt_set_pattern(
         (*mfo).arg_types = ::core::ptr::null_mut();
     }
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_get_locale(
+pub fn zif_msgfmt_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"O\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, MessageFormatter_ce_ptr.get()) == FAILURE {
@@ -557,6 +570,7 @@ pub unsafe fn zif_msgfmt_get_locale(
     }
     let loc = umsg_getLocale((*mfo).umsgf);
     retval_stringl(return_value, loc, libc_strlen(loc));
+    }
 }
 
 // ---- msgformat_helpers.cpp: argument type derivation ----
@@ -1742,10 +1756,11 @@ unsafe fn msgfmt_do_format(
 }
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_format(
+pub fn zif_msgfmt_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut args: *mut zend_array = ::core::ptr::null_mut();
     reset_global_error();
@@ -1757,13 +1772,15 @@ pub unsafe fn zif_msgfmt_format(
         return;
     }
     msgfmt_do_format(mfo, args, return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_format_message(
+pub fn zif_msgfmt_format_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut pattern: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut locale_len: usize = 0;
@@ -1832,6 +1849,7 @@ pub unsafe fn zif_msgfmt_format_message(
     (*mfo).orig_format_len = pattern_len as u64;
     msgfmt_do_format(mfo, args, return_value);
     msgformat_data_free(mfo);
+    }
 }
 
 // ---- msgformat_parse.cpp ----
@@ -2282,10 +2300,11 @@ unsafe fn msgfmt_do_parse(
 }
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_parse(
+pub fn zif_msgfmt_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut source: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut source_len: usize = 0;
@@ -2298,13 +2317,15 @@ pub unsafe fn zif_msgfmt_parse(
         return;
     }
     msgfmt_do_parse(mfo, source, source_len, return_value);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_msgfmt_parse_message(
+pub fn zif_msgfmt_parse_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut pattern: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut source: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -2355,6 +2376,7 @@ pub unsafe fn zif_msgfmt_parse_message(
     (*mfo).orig_format_len = pattern_len as u64;
     msgfmt_do_parse(mfo, source, source_len, return_value);
     msgformat_data_free(mfo);
+    }
 }
 
 // ---- class registration (msgformat_class.cpp + arginfo) ----

@@ -91,10 +91,11 @@ fn outside_string(offset: i64, max_len: usize) -> bool {
 }
 
 /// PHP_FUNCTION(grapheme_strlen)
-pub unsafe fn zif_grapheme_strlen(
+pub fn zif_grapheme_strlen(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut string: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut string_len: usize = 0;
     let mut ustring: *mut u16 = ::core::ptr::null_mut();
@@ -145,6 +146,7 @@ pub unsafe fn zif_grapheme_strlen(
     } else {
         retval_bool(&mut *(return_value), false);
     }
+    }
 }
 
 // Shared strpos-family parse: (haystack, needle, offset=0, locale="")
@@ -172,10 +174,11 @@ unsafe fn parse_strpos(
 }
 
 /// PHP_FUNCTION(grapheme_strpos)
-pub unsafe fn zif_grapheme_strpos(
+pub fn zif_grapheme_strpos(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let (mut haystack, mut needle, mut locale) = (
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -245,13 +248,15 @@ pub unsafe fn zif_grapheme_strpos(
     } else {
         retval_bool(&mut *(return_value), false);
     }
+    }
 }
 
 /// PHP_FUNCTION(grapheme_stripos)
-pub unsafe fn zif_grapheme_stripos(
+pub fn zif_grapheme_stripos(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let (mut haystack, mut needle, mut locale) = (
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -331,13 +336,15 @@ pub unsafe fn zif_grapheme_stripos(
     } else {
         retval_bool(&mut *(return_value), false);
     }
+    }
 }
 
 /// PHP_FUNCTION(grapheme_strrpos)
-pub unsafe fn zif_grapheme_strrpos(
+pub fn zif_grapheme_strrpos(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let (mut haystack, mut needle, mut locale) = (
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -397,13 +404,15 @@ pub unsafe fn zif_grapheme_strrpos(
     } else {
         retval_bool(&mut *(return_value), false);
     }
+    }
 }
 
 /// PHP_FUNCTION(grapheme_strripos)
-pub unsafe fn zif_grapheme_strripos(
+pub fn zif_grapheme_strripos(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let (mut haystack, mut needle, mut locale) = (
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -469,13 +478,15 @@ pub unsafe fn zif_grapheme_strripos(
     } else {
         retval_bool(&mut *(return_value), false);
     }
+    }
 }
 
 /// PHP_FUNCTION(grapheme_substr)
-pub unsafe fn zif_grapheme_substr(
+pub fn zif_grapheme_substr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let (mut str_, mut locale) = (
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
         b"\0".as_ptr() as *mut ::core::ffi::c_char,
@@ -676,6 +687,7 @@ pub unsafe fn zif_grapheme_substr(
         return;
     }
     retval_str(return_value, u8_sub_str);
+    }
 }
 
 /// strstr_common_handler
@@ -768,19 +780,23 @@ unsafe fn strstr_common_handler(
 }
 
 /// PHP_FUNCTION(grapheme_strstr)
-pub unsafe fn zif_grapheme_strstr(
+pub fn zif_grapheme_strstr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     strstr_common_handler(execute_data, return_value, 0);
+    }
 }
 
 /// PHP_FUNCTION(grapheme_stristr)
-pub unsafe fn zif_grapheme_stristr(
+pub fn zif_grapheme_stristr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     strstr_common_handler(execute_data, return_value, 1);
+    }
 }
 
 // grapheme_extract iterators (operate on UTF-8 UText positions)
@@ -867,10 +883,11 @@ unsafe fn grapheme_extract_count_iter(
 }
 
 /// PHP_FUNCTION(grapheme_extract)
-pub unsafe fn zif_grapheme_extract(
+pub fn zif_grapheme_extract(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut str_: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut str_len: usize = 0;
     let mut size: i64 = 0;
@@ -1003,13 +1020,15 @@ pub unsafe fn zif_grapheme_extract(
         try_assign_ref_long(next, start as i64 + ret_pos as i64);
     }
     retval_stringl(return_value, pstr, ret_pos as usize);
+    }
 }
 
 /// PHP_FUNCTION(grapheme_str_split)
-pub unsafe fn zif_grapheme_str_split(
+pub fn zif_grapheme_str_split(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut str_: *mut zend_string = ::core::ptr::null_mut();
     let mut split_len: i64 = 1;
     intl_error_reset(::core::ptr::null_mut());
@@ -1091,13 +1110,15 @@ pub unsafe fn zif_grapheme_str_split(
     }
     utext_close(ut);
     ubrk_close(bi);
+    }
 }
 
 /// PHP_FUNCTION(grapheme_levenshtein)
-pub unsafe fn zif_grapheme_levenshtein(
+pub fn zif_grapheme_levenshtein(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let (mut string1, mut string2): (*mut zend_string, *mut zend_string) =
         (::core::ptr::null_mut(), ::core::ptr::null_mut());
     let (mut cost_ins, mut cost_rep, mut cost_del) = (1i64, 1i64, 1i64);
@@ -1362,4 +1383,5 @@ pub unsafe fn zif_grapheme_levenshtein(
     _efree(p2 as *mut ::core::ffi::c_void);
     _efree(p1 as *mut ::core::ffi::c_void);
     cleanup(bi1, bi2, collator);
+    }
 }

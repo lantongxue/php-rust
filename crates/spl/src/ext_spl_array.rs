@@ -1656,10 +1656,11 @@ unsafe fn spl_array_has_dimension(
     return spl_array_has_dimension_ex(true_0 != 0, object, offset, check_empty)
         as ::core::ffi::c_int;
 }
-pub unsafe fn zim_ArrayObject_offsetExists(
+pub fn zim_ArrayObject_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -1682,11 +1683,13 @@ pub unsafe fn zim_ArrayObject_offsetExists(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ArrayObject_offsetGet(
+pub fn zim_ArrayObject_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut index: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -1728,11 +1731,13 @@ pub unsafe fn zim_ArrayObject_offsetGet(
         (*_z1).u1.type_info = _t;
         return;
     }
+    }
 }
-pub unsafe fn zim_ArrayObject_offsetSet(
+pub fn zim_ArrayObject_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -1751,6 +1756,7 @@ pub unsafe fn zim_ArrayObject_offsetSet(
         index,
         value,
     );
+    }
 }
 pub unsafe fn spl_array_iterator_append(
     mut object: *mut zval,
@@ -1773,10 +1779,11 @@ pub unsafe fn spl_array_iterator_append(
         append_value,
     );
 }
-pub unsafe fn zim_ArrayObject_append(
+pub fn zim_ArrayObject_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -1788,11 +1795,13 @@ pub unsafe fn zim_ArrayObject_append(
         return;
     }
     spl_array_iterator_append(&raw mut (*execute_data).This, value);
+    }
 }
-pub unsafe fn zim_ArrayObject_offsetUnset(
+pub fn zim_ArrayObject_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -1808,11 +1817,13 @@ pub unsafe fn zim_ArrayObject_offsetUnset(
         (*execute_data).This.value.obj as *mut zend_object,
         index,
     );
+    }
 }
-pub unsafe fn zim_ArrayObject_getArrayCopy(
+pub fn zim_ArrayObject_getArrayCopy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -1833,6 +1844,7 @@ pub unsafe fn zim_ArrayObject_getArrayCopy(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
 unsafe fn spl_array_get_properties_for(
     mut object: *mut zend_object,
@@ -2324,10 +2336,11 @@ unsafe fn spl_array_set_array(
     }
     zval_ptr_dtor(&raw mut garbage);
 }
-pub unsafe fn zim_ArrayObject___construct(
+pub fn zim_ArrayObject___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object = ::core::ptr::null_mut::<spl_array_object>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2359,11 +2372,13 @@ pub unsafe fn zim_ArrayObject___construct(
         ar_flags,
         php_zend_type_core::value_is_one((*execute_data).This.u2.num_args),
     );
+    }
 }
-pub unsafe fn zim_ArrayObject_setIteratorClass(
+pub fn zim_ArrayObject_setIteratorClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -2426,11 +2441,13 @@ pub unsafe fn zim_ArrayObject_setIteratorClass(
         return;
     }
     (*intern).ce_get_iterator = ce_get_iterator;
+    }
 }
-pub unsafe fn zim_ArrayObject_getIteratorClass(
+pub fn zim_ArrayObject_getIteratorClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -2456,11 +2473,13 @@ pub unsafe fn zim_ArrayObject_getIteratorClass(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ArrayObject_getFlags(
+pub fn zim_ArrayObject_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -2480,11 +2499,13 @@ pub unsafe fn zim_ArrayObject_getFlags(
     (*__z).value.lval = ((*intern).ar_flags as ::core::ffi::c_uint
         & !(0xffff0000 as ::core::ffi::c_uint)) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ArrayObject_setFlags(
+pub fn zim_ArrayObject_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -2501,11 +2522,13 @@ pub unsafe fn zim_ArrayObject_setFlags(
     (*intern).ar_flags =
         (((*intern).ar_flags as ::core::ffi::c_uint & SPL_ARRAY_INT_MASK) as zend_long
             | ar_flags & !SPL_ARRAY_INT_MASK as zend_long) as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn zim_ArrayObject_exchangeArray(
+pub fn zim_ArrayObject_exchangeArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_array_object =
@@ -2539,11 +2562,13 @@ pub unsafe fn zim_ArrayObject_exchangeArray(
         0 as zend_long,
         true,
     );
+    }
 }
-pub unsafe fn zim_ArrayObject_getIterator(
+pub fn zim_ArrayObject_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -2566,6 +2591,7 @@ pub unsafe fn zim_ArrayObject_getIterator(
         0 as ::core::ffi::c_int,
     ) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn spl_array_object_count_elements_helper(
     mut intern: *mut spl_array_object,
@@ -2671,10 +2697,11 @@ unsafe fn spl_array_object_count_elements(
     *count = spl_array_object_count_elements_helper(intern);
     return SUCCESS;
 }
-pub unsafe fn zim_ArrayObject_count(
+pub fn zim_ArrayObject_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2692,6 +2719,7 @@ pub unsafe fn zim_ArrayObject_count(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = spl_array_object_count_elements_helper(intern);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn spl_array_method(
     mut execute_data: *mut zend_execute_data,
@@ -2907,10 +2935,11 @@ unsafe fn spl_array_method(
         (&raw mut params as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval,
     );
 }
-pub unsafe fn zim_ArrayObject_asort(
+pub fn zim_ArrayObject_asort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_array_method(
         execute_data,
         return_value,
@@ -2918,11 +2947,13 @@ pub unsafe fn zim_ArrayObject_asort(
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
         SPL_OPTIONAL_FLAG_SORT,
     );
+    }
 }
-pub unsafe fn zim_ArrayObject_ksort(
+pub fn zim_ArrayObject_ksort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_array_method(
         execute_data,
         return_value,
@@ -2930,11 +2961,13 @@ pub unsafe fn zim_ArrayObject_ksort(
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
         SPL_OPTIONAL_FLAG_SORT,
     );
+    }
 }
-pub unsafe fn zim_ArrayObject_uasort(
+pub fn zim_ArrayObject_uasort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_array_method(
         execute_data,
         return_value,
@@ -2942,11 +2975,13 @@ pub unsafe fn zim_ArrayObject_uasort(
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
         SPL_CALLBACK_SORT,
     );
+    }
 }
-pub unsafe fn zim_ArrayObject_uksort(
+pub fn zim_ArrayObject_uksort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_array_method(
         execute_data,
         return_value,
@@ -2954,11 +2989,13 @@ pub unsafe fn zim_ArrayObject_uksort(
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
         SPL_CALLBACK_SORT,
     );
+    }
 }
-pub unsafe fn zim_ArrayObject_natsort(
+pub fn zim_ArrayObject_natsort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_array_method(
         execute_data,
         return_value,
@@ -2966,11 +3003,13 @@ pub unsafe fn zim_ArrayObject_natsort(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
         SPL_NAT_SORT,
     );
+    }
 }
-pub unsafe fn zim_ArrayObject_natcasesort(
+pub fn zim_ArrayObject_natcasesort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_array_method(
         execute_data,
         return_value,
@@ -2978,11 +3017,13 @@ pub unsafe fn zim_ArrayObject_natcasesort(
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
         SPL_NAT_SORT,
     );
+    }
 }
-pub unsafe fn zim_ArrayObject_serialize(
+pub fn zim_ArrayObject_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -3048,11 +3089,13 @@ pub unsafe fn zim_ArrayObject_serialize(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ArrayObject_unserialize(
+pub fn zim_ArrayObject_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
@@ -3217,11 +3260,13 @@ pub unsafe fn zim_ArrayObject_unserialize(
         (p as *mut ::core::ffi::c_char).offset_from(buf) as ::core::ffi::c_long as zend_long,
         buf_len,
     );
+    }
 }
-pub unsafe fn zim_ArrayObject___serialize(
+pub fn zim_ArrayObject___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut tmp: zval = _zval_struct {
@@ -3293,11 +3338,13 @@ pub unsafe fn zim_ArrayObject___serialize(
         }
     }
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut tmp);
+    }
 }
-pub unsafe fn zim_ArrayObject___unserialize(
+pub fn zim_ArrayObject___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut data: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -3398,11 +3445,13 @@ pub unsafe fn zim_ArrayObject___unserialize(
         }
         (*intern).ce_get_iterator = ce;
     }
+    }
 }
-pub unsafe fn zim_ArrayObject___debugInfo(
+pub fn zim_ArrayObject___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3421,6 +3470,7 @@ pub unsafe fn zim_ArrayObject___debugInfo(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
 unsafe fn spl_array_next_ex(
     mut intern: *mut spl_array_object,
@@ -3725,10 +3775,11 @@ unsafe fn spl_array_get_iterator(
     (*iterator).by_ref = php_zend_type_core::value_is_nonzero(by_ref);
     return &raw mut (*iterator).it;
 }
-pub unsafe fn zim_ArrayIterator___construct(
+pub fn zim_ArrayIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object = ::core::ptr::null_mut::<spl_array_object>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3755,11 +3806,13 @@ pub unsafe fn zim_ArrayIterator___construct(
         ar_flags,
         php_zend_type_core::value_is_one((*execute_data).This.u2.num_args),
     );
+    }
 }
-pub unsafe fn zim_ArrayIterator_rewind(
+pub fn zim_ArrayIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -3776,11 +3829,13 @@ pub unsafe fn zim_ArrayIterator_rewind(
         return;
     }
     spl_array_rewind(intern);
+    }
 }
-pub unsafe fn zim_ArrayIterator_seek(
+pub fn zim_ArrayIterator_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut opos: zend_long = 0;
     let mut position: zend_long = 0;
     let mut object: *mut zval = &raw mut (*execute_data).This;
@@ -3825,11 +3880,13 @@ pub unsafe fn zim_ArrayIterator_seek(
         b"Seek position %ld is out of range\0" as *const u8 as *const ::core::ffi::c_char,
         opos,
     );
+    }
 }
-pub unsafe fn zim_ArrayIterator_current(
+pub fn zim_ArrayIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -3879,6 +3936,7 @@ pub unsafe fn zim_ArrayIterator_current(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
 pub unsafe fn spl_array_iterator_key(
     mut object: *mut zval,
@@ -3893,10 +3951,11 @@ pub unsafe fn spl_array_iterator_key(
         spl_array_get_pos_ptr(aht, intern),
     );
 }
-pub unsafe fn zim_ArrayIterator_key(
+pub fn zim_ArrayIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3910,11 +3969,13 @@ pub unsafe fn zim_ArrayIterator_key(
         return;
     }
     spl_array_iterator_key(&raw mut (*execute_data).This, return_value);
+    }
 }
-pub unsafe fn zim_ArrayIterator_next(
+pub fn zim_ArrayIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -3932,11 +3993,13 @@ pub unsafe fn zim_ArrayIterator_next(
         return;
     }
     spl_array_next_ex(intern, aht);
+    }
 }
-pub unsafe fn zim_ArrayIterator_valid(
+pub fn zim_ArrayIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
@@ -3962,11 +4025,13 @@ pub unsafe fn zim_ArrayIterator_valid(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_RecursiveArrayIterator_hasChildren(
+pub fn zim_RecursiveArrayIterator_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_array_object =
@@ -4005,6 +4070,7 @@ pub unsafe fn zim_RecursiveArrayIterator_hasChildren(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 unsafe fn spl_instantiate_child_arg(
     mut pce: *mut zend_class_entry,
@@ -4021,10 +4087,11 @@ unsafe fn spl_instantiate_child_arg(
         arg2,
     );
 }
-pub unsafe fn zim_RecursiveArrayIterator_getChildren(
+pub fn zim_RecursiveArrayIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut flags: zval = _zval_struct {
@@ -4085,6 +4152,7 @@ pub unsafe fn zim_RecursiveArrayIterator_getChildren(
         entry,
         &raw mut flags,
     );
+    }
 }
 pub unsafe fn zm_startup_spl_array(
     mut type_0: ::core::ffi::c_int,

@@ -253,24 +253,28 @@ unsafe fn rb_ctor(
     true
 }
 
-pub unsafe fn zim_ResourceBundle___construct(
+pub fn zim_ResourceBundle___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let old = ctor_exceptions_on();
     let this = this_ptr(execute_data);
     rb_ctor(execute_data, this);
     ctor_exceptions_restore(old);
+    }
 }
 
-pub unsafe fn zif_resourcebundle_create(
+pub fn zif_resourcebundle_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     object_init_ex(return_value, ResourceBundle_ce_ptr.get());
     if !rb_ctor(execute_data, return_value) {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
+    }
     }
 }
 
@@ -431,10 +435,11 @@ unsafe extern "C" fn rb_count_elements(
     SUCCESS
 }
 
-pub unsafe fn zif_resourcebundle_get(
+pub fn zif_resourcebundle_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut fallback: bool = true;
     let mut resource_bundle: *mut zval = ::core::ptr::null_mut();
     let mut index_z: *mut zval = ::core::ptr::null_mut();
@@ -463,12 +468,14 @@ pub unsafe fn zif_resourcebundle_get(
     if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         return;
     }
+    }
 }
 
-pub unsafe fn zim_ResourceBundle_get(
+pub fn zim_ResourceBundle_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut fallback: bool = true;
     let mut index_z: *mut zval = ::core::ptr::null_mut();
     if zend_parse_parameters(
@@ -492,6 +499,7 @@ pub unsafe fn zim_ResourceBundle_get(
         fallback,
         1,
     );
+    }
 }
 
 /// RESOURCEBUNDLE_METHOD_FETCH_OBJECT for zif_ functions reused
@@ -528,22 +536,25 @@ unsafe fn rb_method_fetch(
     rb
 }
 
-pub unsafe fn zif_resourcebundle_count(
+pub fn zif_resourcebundle_count(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let rb = rb_method_fetch(execute_data, true);
     if php_zend_type_core::ptr_is_absent(rb.is_null()) {
         return;
     }
     retval_long(&mut *(return_value), ures_getSize((*rb).me) as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_resourcebundle_locales(
+pub fn zif_resourcebundle_locales(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut bundlename: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut bundlename_len: usize = 0;
     let mut icuerror: UErrorCode = U_ZERO_ERROR;
@@ -598,36 +609,42 @@ pub unsafe fn zif_resourcebundle_locales(
         add_next_index_stringl(return_value, entry, entry_len as usize);
     }
     uenum_close(icuenum);
+    }
 }
 
-pub unsafe fn zif_resourcebundle_get_error_code(
+pub fn zif_resourcebundle_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let rb = rb_method_fetch(execute_data, false);
     if php_zend_type_core::ptr_is_absent(rb.is_null()) {
         return;
     }
     retval_long(&mut *(return_value), (*rb).err.code as i64);
+    }
 }
 #[no_mangle]
 
-pub unsafe fn zif_resourcebundle_get_error_message(
+pub fn zif_resourcebundle_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let rb = rb_method_fetch(execute_data, false);
     if php_zend_type_core::ptr_is_absent(rb.is_null()) {
         return;
     }
     let message = intl_error_get_message(rb_err(&mut *(rb)));
     retval_str(return_value, message);
+    }
 }
 
-pub unsafe fn zim_ResourceBundle_getIterator(
+pub fn zim_ResourceBundle_getIterator(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     if zend_parse_parameters(
         num_args(execute_data),
         b"\0".as_ptr() as *const ::core::ffi::c_char,
@@ -636,6 +653,7 @@ pub unsafe fn zim_ResourceBundle_getIterator(
         return;
     }
     zend_create_internal_iterator_zval(return_value, this_ptr(execute_data));
+    }
 }
 
 // ---- ResourceBundle iterator ----
@@ -915,28 +933,33 @@ unsafe fn dtpg_ctor(execute_data: *mut zend_execute_data, object: *mut zval) -> 
     true
 }
 
-pub unsafe fn zim_IntlDatePatternGenerator_create(
+pub fn zim_IntlDatePatternGenerator_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     object_init_ex(return_value, IntlDatePatternGenerator_ce_ptr.get());
     if !dtpg_ctor(execute_data, return_value) {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
     }
+    }
 }
-pub unsafe fn zim_IntlDatePatternGenerator___construct(
+pub fn zim_IntlDatePatternGenerator___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let old = ctor_exceptions_on();
     dtpg_ctor(execute_data, this_ptr(execute_data));
     ctor_exceptions_restore(old);
+    }
 }
-pub unsafe fn zim_IntlDatePatternGenerator_getBestPattern(
+pub fn zim_IntlDatePatternGenerator_getBestPattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut skeleton_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut skeleton_len: usize = 0;
@@ -1016,6 +1039,7 @@ pub unsafe fn zim_IntlDatePatternGenerator_getBestPattern(
         return;
     }
     retval_str(return_value, u8str);
+    }
 }
 
 /// dateformat_register_IntlDatePatternGenerator_class
@@ -1151,10 +1175,11 @@ pub unsafe fn spoofchecker_register_Spoofchecker_class() {
     );
 }
 
-pub unsafe fn zim_Spoofchecker___construct(
+pub fn zim_Spoofchecker___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     reset_global_error();
     if zend_parse_parameters(
         num_args(execute_data),
@@ -1185,6 +1210,7 @@ pub unsafe fn zim_Spoofchecker___construct(
     // USPOOF_HIGHLY_RESTRICTIVE
     uspoof_setRestrictionLevel((*co).uspoof, 0x30000000);
     (*co).uspoofres = uspoof_openCheckResult(&raw mut (*co).err.code);
+    }
 }
 
 unsafe fn spoof_warn(co: *mut spoof_layout) {
@@ -1197,10 +1223,11 @@ unsafe fn spoof_warn(co: *mut spoof_layout) {
     );
 }
 
-pub unsafe fn zim_Spoofchecker_isSuspicious(
+pub fn zim_Spoofchecker_isSuspicious(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut text: *mut zend_string = ::core::ptr::null_mut();
     let mut error_code: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
@@ -1245,12 +1272,14 @@ pub unsafe fn zim_Spoofchecker_isSuspicious(
         try_assign_ref_long(error_code, ret as i64);
     }
     retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
+    }
 }
 
-pub unsafe fn zim_Spoofchecker_areConfusable(
+pub fn zim_Spoofchecker_areConfusable(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut s1: *mut zend_string = ::core::ptr::null_mut();
     let mut s2: *mut zend_string = ::core::ptr::null_mut();
     let mut error_code: *mut zval = ::core::ptr::null_mut();
@@ -1291,12 +1320,14 @@ pub unsafe fn zim_Spoofchecker_areConfusable(
         try_assign_ref_long(error_code, ret as i64);
     }
     retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
+    }
 }
 
-pub unsafe fn zim_Spoofchecker_setAllowedLocales(
+pub fn zim_Spoofchecker_setAllowedLocales(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let mut locales: *mut zend_string = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_parameters(
@@ -1315,12 +1346,14 @@ pub unsafe fn zim_Spoofchecker_setAllowedLocales(
     if php_zend_type_core::value_is_positive((*co).err.code) {
         spoof_warn(co);
     }
+    }
 }
 
-pub unsafe fn zim_Spoofchecker_setChecks(
+pub fn zim_Spoofchecker_setChecks(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let mut checks: i64 = 0;
     reset_global_error();
     if zend_parse_parameters(
@@ -1339,12 +1372,14 @@ pub unsafe fn zim_Spoofchecker_setChecks(
     if php_zend_type_core::value_is_positive((*co).err.code) {
         spoof_warn(co);
     }
+    }
 }
 
-pub unsafe fn zim_Spoofchecker_setRestrictionLevel(
+pub fn zim_Spoofchecker_setRestrictionLevel(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let mut level: i64 = 0;
     reset_global_error();
     if zend_parse_parameters(
@@ -1380,12 +1415,14 @@ pub unsafe fn zim_Spoofchecker_setRestrictionLevel(
         return;
     }
     uspoof_setRestrictionLevel((*co).uspoof, level as i32);
+    }
 }
 
-pub unsafe fn zim_Spoofchecker_setAllowedChars(
+pub fn zim_Spoofchecker_setAllowedChars(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let mut pattern: *mut zend_string = ::core::ptr::null_mut();
     let mut pattern_option: i64 = 0;
     reset_global_error();
@@ -1487,5 +1524,6 @@ pub unsafe fn zim_Spoofchecker_setAllowedChars(
     _efree(upattern as *mut ::core::ffi::c_void);
     if php_zend_type_core::value_is_positive((*co).err.code) {
         spoof_warn(co);
+    }
     }
 }

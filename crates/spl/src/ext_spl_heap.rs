@@ -1480,10 +1480,11 @@ unsafe fn spl_pqueue_object_get_gc(
     *gc_data_count = (2 as size_t).wrapping_mul((*(*intern).heap).count) as ::core::ffi::c_int;
     return zend_std_get_properties(obj);
 }
-pub unsafe fn zim_SplHeap_count(
+pub fn zim_SplHeap_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut count: zend_long = 0;
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
@@ -1503,11 +1504,13 @@ pub unsafe fn zim_SplHeap_count(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplHeap_isEmpty(
+pub fn zim_SplHeap_isEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1527,6 +1530,7 @@ pub unsafe fn zim_SplHeap_isEmpty(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 unsafe fn spl_heap_consistency_validations(
     mut intern: *const spl_heap_object,
@@ -1552,10 +1556,11 @@ unsafe fn spl_heap_consistency_validations(
     }
     return SUCCESS;
 }
-pub unsafe fn zim_SplHeap_insert(
+pub fn zim_SplHeap_insert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1624,11 +1629,13 @@ pub unsafe fn zim_SplHeap_insert(
         &raw mut (*execute_data).This as *mut ::core::ffi::c_void,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SplHeap_extract(
+pub fn zim_SplHeap_extract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1663,11 +1670,13 @@ pub unsafe fn zim_SplHeap_extract(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_SplPriorityQueue_insert(
+pub fn zim_SplPriorityQueue_insert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut priority: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
@@ -1813,11 +1822,13 @@ pub unsafe fn zim_SplPriorityQueue_insert(
         &raw mut (*execute_data).This as *mut ::core::ffi::c_void,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SplPriorityQueue_extract(
+pub fn zim_SplPriorityQueue_extract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut elem: spl_pqueue_elem = _spl_pqueue_elem {
         data: _zval_struct {
             value: _zend_value { lval: 0 },
@@ -1866,11 +1877,13 @@ pub unsafe fn zim_SplPriorityQueue_extract(
     }
     spl_pqueue_extract_helper(return_value, &raw mut elem, (*intern).flags);
     spl_ptr_heap_pqueue_elem_dtor(&raw mut elem as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zim_SplPriorityQueue_top(
+pub fn zim_SplPriorityQueue_top(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
     let mut elem: *mut spl_pqueue_elem = ::core::ptr::null_mut::<spl_pqueue_elem>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1902,11 +1915,13 @@ pub unsafe fn zim_SplPriorityQueue_top(
         return;
     }
     spl_pqueue_extract_helper(return_value, elem, (*intern).flags);
+    }
 }
-pub unsafe fn zim_SplPriorityQueue_setExtractFlags(
+pub fn zim_SplPriorityQueue_setExtractFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: zend_long = 0;
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
     if zend_parse_parameters(
@@ -1932,11 +1947,13 @@ pub unsafe fn zim_SplPriorityQueue_setExtractFlags(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplPriorityQueue_getExtractFlags(
+pub fn zim_SplPriorityQueue_getExtractFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1954,11 +1971,13 @@ pub unsafe fn zim_SplPriorityQueue_getExtractFlags(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplHeap_recoverFromCorruption(
+pub fn zim_SplHeap_recoverFromCorruption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1975,11 +1994,13 @@ pub unsafe fn zim_SplHeap_recoverFromCorruption(
     intern = spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     (*(*intern).heap).flags = (*(*intern).heap).flags & !SPL_HEAP_CORRUPTED;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SplHeap_isCorrupted(
+pub fn zim_SplHeap_isCorrupted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1999,11 +2020,13 @@ pub unsafe fn zim_SplHeap_isCorrupted(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplPriorityQueue_compare(
+pub fn zim_SplPriorityQueue_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut a: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut b: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -2023,11 +2046,13 @@ pub unsafe fn zim_SplPriorityQueue_compare(
         ::core::ptr::null_mut::<zval>(),
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplHeap_top(
+pub fn zim_SplHeap_top(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_heap_object = ::core::ptr::null_mut::<spl_heap_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2078,11 +2103,13 @@ pub unsafe fn zim_SplHeap_top(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_SplMinHeap_compare(
+pub fn zim_SplMinHeap_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut a: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut b: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -2102,11 +2129,13 @@ pub unsafe fn zim_SplMinHeap_compare(
         ::core::ptr::null_mut::<zval>(),
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplMaxHeap_compare(
+pub fn zim_SplMaxHeap_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut a: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut b: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -2126,6 +2155,7 @@ pub unsafe fn zim_SplMaxHeap_compare(
         ::core::ptr::null_mut::<zval>(),
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn spl_heap_it_dtor(mut iter: *mut zend_object_iterator) {
     zend_user_it_invalidate_current(iter);
@@ -2206,10 +2236,11 @@ unsafe fn spl_heap_it_move_forward(mut iter: *mut zend_object_iterator) {
     );
     zend_user_it_invalidate_current(iter);
 }
-pub unsafe fn zim_SplHeap_key(
+pub fn zim_SplHeap_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2227,11 +2258,13 @@ pub unsafe fn zim_SplHeap_key(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*(*intern).heap).count.wrapping_sub(1 as size_t) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SplHeap_next(
+pub fn zim_SplHeap_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2257,11 +2290,13 @@ pub unsafe fn zim_SplHeap_next(
         NULL_0,
         &raw mut (*execute_data).This as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zim_SplHeap_valid(
+pub fn zim_SplHeap_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2281,11 +2316,13 @@ pub unsafe fn zim_SplHeap_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SplHeap_rewind(
+pub fn zim_SplHeap_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2298,11 +2335,13 @@ pub unsafe fn zim_SplHeap_rewind(
     {
         return;
     }
+    }
 }
-pub unsafe fn zim_SplHeap_current(
+pub fn zim_SplHeap_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2344,11 +2383,13 @@ pub unsafe fn zim_SplHeap_current(
         (*_z1).u1.type_info = _t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SplPriorityQueue_current(
+pub fn zim_SplPriorityQueue_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2371,11 +2412,13 @@ pub unsafe fn zim_SplPriorityQueue_current(
             spl_heap_elem((*intern).heap, 0 as size_t) as *mut spl_pqueue_elem;
         spl_pqueue_extract_helper(return_value, elem, (*intern).flags);
     };
+    }
 }
-pub unsafe fn zim_SplHeap___debugInfo(
+pub fn zim_SplHeap___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2395,11 +2438,13 @@ pub unsafe fn zim_SplHeap___debugInfo(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_SplPriorityQueue___debugInfo(
+pub fn zim_SplPriorityQueue___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2419,6 +2464,7 @@ pub unsafe fn zim_SplPriorityQueue___debugInfo(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
 unsafe fn spl_heap_serialize_internal_state(
     mut return_value: *mut zval,
@@ -2717,16 +2763,19 @@ unsafe fn spl_heap_serialize_internal(
     spl_heap_serialize_internal_state(&raw mut state, intern, is_pqueue);
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut state);
 }
-pub unsafe fn zim_SplPriorityQueue___serialize(
+pub fn zim_SplPriorityQueue___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_heap_serialize_internal(execute_data, return_value, true_0 != 0);
+    }
 }
-pub unsafe fn zim_SplPriorityQueue___unserialize(
+pub fn zim_SplPriorityQueue___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut data: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
@@ -2862,17 +2911,21 @@ pub unsafe fn zim_SplPriorityQueue___unserialize(
     {
         return;
     }
+    }
 }
-pub unsafe fn zim_SplHeap___serialize(
+pub fn zim_SplHeap___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     spl_heap_serialize_internal(execute_data, return_value, false_0 != 0);
+    }
 }
-pub unsafe fn zim_SplHeap___unserialize(
+pub fn zim_SplHeap___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut data: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut intern: *mut spl_heap_object =
         spl_heap_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
@@ -3010,6 +3063,7 @@ pub unsafe fn zim_SplHeap___unserialize(
         != SUCCESS as ::core::ffi::c_int)
     {
         return;
+    }
     }
 }
 static spl_heap_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({

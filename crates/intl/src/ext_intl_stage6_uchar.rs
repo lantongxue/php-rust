@@ -212,10 +212,11 @@ unsafe fn check_status_or_null(
     false
 }
 
-pub unsafe fn zim_IntlChar_chr(
+pub fn zim_IntlChar_chr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
@@ -224,11 +225,13 @@ pub unsafe fn zim_IntlChar_chr(
         return;
     };
     retval_cp_string(return_value, cp);
+    }
 }
-pub unsafe fn zim_IntlChar_ord(
+pub fn zim_IntlChar_ord(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
@@ -237,6 +240,7 @@ pub unsafe fn zim_IntlChar_ord(
         return;
     };
     retval_long(&mut *(return_value), cp as i64);
+    }
 }
 
 /// cp + long second arg (hasBinaryProperty/getIntPropertyValue)
@@ -258,10 +262,11 @@ unsafe fn cp_and_long(
     Some((convert_cp(s, l)?, prop))
 }
 
-pub unsafe fn zim_IntlChar_hasBinaryProperty(
+pub fn zim_IntlChar_hasBinaryProperty(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, prop)) = cp_and_long(execute_data) else {
         if eg_exception().is_null() {
@@ -270,11 +275,13 @@ pub unsafe fn zim_IntlChar_hasBinaryProperty(
         return;
     };
     retval_bool(&mut *(return_value), u_hasBinaryProperty(cp, prop as i32) != 0);
+    }
 }
-pub unsafe fn zim_IntlChar_getIntPropertyValue(
+pub fn zim_IntlChar_getIntPropertyValue(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, prop)) = cp_and_long(execute_data) else {
         if eg_exception().is_null() {
@@ -283,11 +290,13 @@ pub unsafe fn zim_IntlChar_getIntPropertyValue(
         return;
     };
     retval_long(&mut *(return_value), u_getIntPropertyValue(cp, prop as i32) as i64);
+    }
 }
-pub unsafe fn zim_IntlChar_getIntPropertyMinValue(
+pub fn zim_IntlChar_getIntPropertyMinValue(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut prop: i64 = 0;
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_parameters(
@@ -299,11 +308,13 @@ pub unsafe fn zim_IntlChar_getIntPropertyMinValue(
         return;
     }
     retval_long(&mut *(return_value), u_getIntPropertyMinValue(prop as i32) as i64);
+    }
 }
-pub unsafe fn zim_IntlChar_getIntPropertyMaxValue(
+pub fn zim_IntlChar_getIntPropertyMaxValue(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut prop: i64 = 0;
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_parameters(
@@ -315,11 +326,13 @@ pub unsafe fn zim_IntlChar_getIntPropertyMaxValue(
         return;
     }
     retval_long(&mut *(return_value), u_getIntPropertyMaxValue(prop as i32) as i64);
+    }
 }
-pub unsafe fn zim_IntlChar_getNumericValue(
+pub fn zim_IntlChar_getNumericValue(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
@@ -328,11 +341,13 @@ pub unsafe fn zim_IntlChar_getNumericValue(
         return;
     };
     retval_double(&mut *(return_value), u_getNumericValue(cp));
+    }
 }
-pub unsafe fn zim_IntlChar_getBlockCode(
+pub fn zim_IntlChar_getBlockCode(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
@@ -341,6 +356,7 @@ pub unsafe fn zim_IntlChar_getBlockCode(
         return;
     };
     retval_long(&mut *(return_value), ublock_getCode(cp) as i64);
+    }
 }
 
 // ---- enum callbacks ----
@@ -384,10 +400,11 @@ unsafe fn enum_char_type_callback(
     zval_ptr_dtor(&raw mut retval);
     1
 }
-pub unsafe fn zim_IntlChar_enumCharTypes(
+pub fn zim_IntlChar_enumCharTypes(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
+    unsafe {
     let mut context = enum_data {
         fci: empty_fci(),
         fcc: empty_fcc(),
@@ -407,6 +424,7 @@ pub unsafe fn zim_IntlChar_enumCharTypes(
         &raw mut context as *mut ::core::ffi::c_void,
     );
     zend_release_fcall_info_cache(&raw mut context.fcc);
+    }
 }
 
 unsafe fn enum_char_names_callback(
@@ -446,10 +464,11 @@ unsafe fn enum_char_names_callback(
     zval_ptr_dtor(&raw mut args[2]);
     1
 }
-pub unsafe fn zim_IntlChar_enumCharNames(
+pub fn zim_IntlChar_enumCharNames(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut start_arg: *mut zval = ::core::ptr::null_mut();
     let mut limit_arg: *mut zval = ::core::ptr::null_mut();
     let mut context = enum_data {
@@ -498,12 +517,14 @@ pub unsafe fn zim_IntlChar_enumCharNames(
         return;
     }
     retval_bool(&mut *(return_value), true);
+    }
 }
 
-pub unsafe fn zim_IntlChar_charName(
+pub fn zim_IntlChar_charName(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut();
     let mut name_choice: i64 = 0;
     let mut error: UErrorCode = U_ZERO_ERROR;
@@ -548,12 +569,14 @@ pub unsafe fn zim_IntlChar_charName(
     }
     *zstr_val(buffer).add(zstr_len(buffer)) = 0;
     retval_str(return_value, buffer);
+    }
 }
 
-pub unsafe fn zim_IntlChar_charFromName(
+pub fn zim_IntlChar_charFromName(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut name_len: usize = 0;
     let mut name_choice: i64 = 0;
@@ -574,12 +597,14 @@ pub unsafe fn zim_IntlChar_charFromName(
         return;
     }
     retval_long(&mut *(return_value), ret as i64);
+    }
 }
 
-pub unsafe fn zim_IntlChar_getPropertyName(
+pub fn zim_IntlChar_getPropertyName(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut property: i64 = 0;
     let mut name_choice: i64 = 1; // U_LONG_PROPERTY_NAME
     intl_error_reset(::core::ptr::null_mut());
@@ -603,11 +628,13 @@ pub unsafe fn zim_IntlChar_getPropertyName(
         );
         retval_bool(&mut *(return_value), false);
     }
+    }
 }
-pub unsafe fn zim_IntlChar_getPropertyEnum(
+pub fn zim_IntlChar_getPropertyEnum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut alias: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut alias_len: usize = 0;
     intl_error_reset(::core::ptr::null_mut());
@@ -621,11 +648,13 @@ pub unsafe fn zim_IntlChar_getPropertyEnum(
         return;
     }
     retval_long(&mut *(return_value), u_getPropertyEnum(alias) as i64);
+    }
 }
-pub unsafe fn zim_IntlChar_getPropertyValueName(
+pub fn zim_IntlChar_getPropertyValueName(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut property: i64 = 0;
     let mut value: i64 = 0;
     let mut name_choice: i64 = 1;
@@ -651,11 +680,13 @@ pub unsafe fn zim_IntlChar_getPropertyValueName(
         );
         retval_bool(&mut *(return_value), false);
     }
+    }
 }
-pub unsafe fn zim_IntlChar_getPropertyValueEnum(
+pub fn zim_IntlChar_getPropertyValueEnum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut property: i64 = 0;
     let mut name: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut name_len: usize = 0;
@@ -671,6 +702,7 @@ pub unsafe fn zim_IntlChar_getPropertyValueEnum(
         return;
     }
     retval_long(&mut *(return_value), u_getPropertyValueEnum(property as i32, name) as i64);
+    }
 }
 
 /// cp + optional long, string-form aware (foldCase/digit)
@@ -693,10 +725,11 @@ unsafe fn cp_and_opt_long(
     Some((convert_cp(s, l)?, php_zend_type_core::ptr_is_present(s.is_null()), opt))
 }
 
-pub unsafe fn zim_IntlChar_foldCase(
+pub fn zim_IntlChar_foldCase(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, was_string, options)) = cp_and_opt_long(execute_data, 0) else {
         if eg_exception().is_null() {
@@ -710,11 +743,13 @@ pub unsafe fn zim_IntlChar_foldCase(
     } else {
         retval_long(&mut *(return_value), ret as i64);
     }
+    }
 }
-pub unsafe fn zim_IntlChar_digit(
+pub fn zim_IntlChar_digit(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _, radix)) = cp_and_opt_long(execute_data, 10) else {
         if eg_exception().is_null() {
@@ -733,11 +768,13 @@ pub unsafe fn zim_IntlChar_digit(
         return;
     }
     retval_long(&mut *(return_value), ret as i64);
+    }
 }
-pub unsafe fn zim_IntlChar_forDigit(
+pub fn zim_IntlChar_forDigit(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut digit: i64 = 0;
     let mut radix: i64 = 10;
     intl_error_reset(::core::ptr::null_mut());
@@ -751,6 +788,7 @@ pub unsafe fn zim_IntlChar_forDigit(
         return;
     }
     retval_long(&mut *(return_value), u_forDigit(digit as i32, radix as i8) as i64);
+    }
 }
 
 unsafe fn retval_version(return_value: *mut zval, version: [u8; 4]) {
@@ -759,10 +797,11 @@ unsafe fn retval_version(return_value: *mut zval, version: [u8; 4]) {
         add_next_index_long(return_value, v as i64);
     }
 }
-pub unsafe fn zim_IntlChar_charAge(
+pub fn zim_IntlChar_charAge(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
         if eg_exception().is_null() {
@@ -773,11 +812,13 @@ pub unsafe fn zim_IntlChar_charAge(
     let mut version = [0u8; 4];
     u_charAge(cp, version.as_mut_ptr());
     retval_version(return_value, version);
+    }
 }
-pub unsafe fn zim_IntlChar_getUnicodeVersion(
+pub fn zim_IntlChar_getUnicodeVersion(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     if zend_parse_parameters(
         num_args(execute_data),
@@ -789,12 +830,14 @@ pub unsafe fn zim_IntlChar_getUnicodeVersion(
     let mut version = [0u8; 4];
     u_getUnicodeVersion(version.as_mut_ptr());
     retval_version(return_value, version);
+    }
 }
 
-pub unsafe fn zim_IntlChar_getFC_NFKC_Closure(
+pub fn zim_IntlChar_getFC_NFKC_Closure(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut error: UErrorCode = U_ZERO_ERROR;
     intl_error_reset(::core::ptr::null_mut());
     let Some((cp, _)) = parse_cp_arg(execute_data) else {
@@ -832,6 +875,7 @@ pub unsafe fn zim_IntlChar_getFC_NFKC_Closure(
         return;
     }
     retval_str(return_value, u8str);
+    }
 }
 
 // IC_BOOL_METHOD_CHAR / IC_INT_METHOD_CHAR / IC_CHAR_METHOD_CHAR
