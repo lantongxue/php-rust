@@ -482,7 +482,7 @@ unsafe fn zend_test_fiber_resume(
     mut exception: bool,
 ) -> zend_fiber_transfer {
     let mut previous: *mut zend_test_fiber = (*zend_test_globals.as_ptr()).active_fiber;
-    (*fiber).caller = executor_globals.current_fiber_context;
+    (*fiber).caller = (*executor_globals.as_ptr()).current_fiber_context;
     (*zend_test_globals.as_ptr()).active_fiber = fiber;
     let mut transfer: zend_fiber_transfer = zend_test_fiber_switch_to(
         (*fiber).previous,
@@ -497,7 +497,7 @@ unsafe fn zend_test_fiber_suspend(
     mut value: *mut zval,
 ) -> zend_fiber_transfer {
     let mut caller: *mut zend_fiber_context = (*fiber).caller;
-    (*fiber).previous = executor_globals.current_fiber_context;
+    (*fiber).previous = (*executor_globals.as_ptr()).current_fiber_context;
     (*fiber).caller = ::core::ptr::null_mut::<zend_fiber_context>();
     return zend_test_fiber_switch_to(caller, value, false_0 != 0);
 }
@@ -511,16 +511,16 @@ unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
     let mut execute_data: *mut zend_execute_data = ::core::ptr::null_mut::<
         zend_execute_data,
     >();
-    executor_globals.vm_stack = ::core::ptr::null_mut::<_zend_vm_stack>();
+    (*executor_globals.as_ptr()).vm_stack = ::core::ptr::null_mut::<_zend_vm_stack>();
     (*transfer).flags = 0 as uint8_t;
-    executor_globals.bailout = ::core::ptr::null_mut::<sigjmp_buf>();
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::null_mut::<sigjmp_buf>();
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -528,12 +528,12 @@ unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
             ZEND_FIBER_VM_STACK_SIZE,
             ::core::ptr::null_mut::<_zend_vm_stack>(),
         );
-        executor_globals.vm_stack = stack;
-        executor_globals.vm_stack_top = (*stack)
+        (*executor_globals.as_ptr()).vm_stack = stack;
+        (*executor_globals.as_ptr()).vm_stack_top = (*stack)
             .top
             .offset(ZEND_CALL_FRAME_SLOT as isize);
-        executor_globals.vm_stack_end = (*stack).end;
-        executor_globals.vm_stack_page_size = ZEND_FIBER_VM_STACK_SIZE as size_t;
+        (*executor_globals.as_ptr()).vm_stack_end = (*stack).end;
+        (*executor_globals.as_ptr()).vm_stack_page_size = ZEND_FIBER_VM_STACK_SIZE as size_t;
         execute_data = (*stack).top as *mut zend_execute_data;
         memset(
             execute_data as *mut ::core::ffi::c_void,
@@ -541,19 +541,19 @@ unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
             ::core::mem::size_of::<zend_execute_data>() as size_t,
         );
         (*execute_data).func = &raw const zend_pass_function as *mut zend_function;
-        executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
-        executor_globals.jit_trace_num = 0 as uint32_t;
-        executor_globals.stack_base = zend_fiber_stack_base((*fiber).context.stack);
-        executor_globals.stack_limit = zend_fiber_stack_limit((*fiber).context.stack);
+        (*executor_globals.as_ptr()).current_execute_data = execute_data as *mut _zend_execute_data;
+        (*executor_globals.as_ptr()).jit_trace_num = 0 as uint32_t;
+        (*executor_globals.as_ptr()).stack_base = zend_fiber_stack_base((*fiber).context.stack);
+        (*executor_globals.as_ptr()).stack_limit = zend_fiber_stack_limit((*fiber).context.stack);
         (*fiber).fci.retval = &raw mut retval;
         zend_call_function(&raw mut (*fiber).fci, &raw mut (*fiber).fci_cache);
         zval_ptr_dtor(&raw mut (*fiber).result);
         zval_ptr_dtor(&raw mut (*fiber).fci.function_name);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             if php_zend_type_core::flags_are_clear((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int)
-                || !(zend_is_graceful_exit(executor_globals.exception)
+                || !(zend_is_graceful_exit((*executor_globals.as_ptr()).exception)
                     as ::core::ffi::c_int != 0
-                    || zend_is_unwind_exit(executor_globals.exception)
+                    || zend_is_unwind_exit((*executor_globals.as_ptr()).exception)
                         as ::core::ffi::c_int != 0)
             {
                 (*fiber).flags = ((*fiber).flags as ::core::ffi::c_int
@@ -561,7 +561,7 @@ unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
                 (*transfer).flags = ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int
                     as uint8_t;
                 let mut __z: *mut zval = &raw mut (*transfer).value;
-                let mut __o: *mut zend_object = executor_globals.exception;
+                let mut __o: *mut zend_object = (*executor_globals.as_ptr()).exception;
                 zend_gc_addref(&mut (*__o).gc);
                 (*__z).value.obj = __o as *mut zend_object;
                 (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -585,13 +585,13 @@ unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
             }
         }
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         (*fiber).flags = ((*fiber).flags as ::core::ffi::c_int
             | ZEND_FIBER_FLAG_BAILOUT as ::core::ffi::c_int) as uint8_t;
         (*transfer).flags = ZEND_FIBER_TRANSFER_FLAG_BAILOUT as ::core::ffi::c_int
             as uint8_t;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     zend_vm_stack_destroy();
     if php_zend_type_core::ptr_is_present((*fiber).target.is_null()) {
         let mut target: *mut zend_fiber_context = &raw mut (*(*fiber).target).context;
@@ -602,7 +602,7 @@ unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
                 zend_test_fiber_execute
                    ,
             ),
-            executor_globals.fiber_stack_size,
+            (*executor_globals.as_ptr()).fiber_stack_size,
         );
         (*transfer).context = target;
         let mut _z1_1: *mut zval = &raw mut (*(*fiber).target).result;
@@ -713,8 +713,8 @@ unsafe fn zend_test_fiber_object_destroy(mut object: *mut zend_object) {
     {
         return;
     }
-    let mut exception: *mut zend_object = executor_globals.exception;
-    executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+    let mut exception: *mut zend_object = (*executor_globals.as_ptr()).exception;
+    (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
     (*fiber).flags = ((*fiber).flags as ::core::ffi::c_int
         | ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int) as uint8_t;
     let mut transfer: zend_fiber_transfer = zend_test_fiber_resume(
@@ -724,23 +724,23 @@ unsafe fn zend_test_fiber_object_destroy(mut object: *mut zend_object) {
     );
     if php_zend_type_core::flags_any_set(transfer.flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int)
     {
-        executor_globals.exception = transfer.value.value.obj as *mut zend_object;
-        if php_zend_type_core::ptr_is_absent(exception.is_null()) && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-            && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-            && (*(*executor_globals.current_execute_data).func).common.type_0
+        (*executor_globals.as_ptr()).exception = transfer.value.value.obj as *mut zend_object;
+        if php_zend_type_core::ptr_is_absent(exception.is_null()) && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+            && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+            && (*(*(*executor_globals.as_ptr()).current_execute_data).func).common.type_0
                 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
         {
             zend_rethrow_exception(
-                executor_globals.current_execute_data as *mut zend_execute_data,
+                (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
             );
         }
-        zend_exception_set_previous(executor_globals.exception, exception);
-        if php_zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
-            zend_exception_error(executor_globals.exception, E_ERROR);
+        zend_exception_set_previous((*executor_globals.as_ptr()).exception, exception);
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null()) {
+            zend_exception_error((*executor_globals.as_ptr()).exception, E_ERROR);
         }
     } else {
         zval_ptr_dtor(&raw mut transfer.value);
-        executor_globals.exception = exception;
+        (*executor_globals.as_ptr()).exception = exception;
     };
 }
 unsafe fn zend_test_fiber_object_free(mut object: *mut zend_object) {
@@ -949,7 +949,7 @@ unsafe fn zim__ZendTestFiber_start(
             zend_test_fiber_execute
                ,
         ),
-        executor_globals.fiber_stack_size,
+        (*executor_globals.as_ptr()).fiber_stack_size,
     );
     (*fiber).previous = &raw mut (*fiber).context;
     let mut transfer: zend_fiber_transfer = zend_test_fiber_resume(

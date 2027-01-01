@@ -439,7 +439,7 @@ unsafe fn observer_begin(mut execute_data: *mut zend_execute_data) {
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_set_vm_interrupt_on_begin)
         || php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_set_vm_interrupt_on_begin_without_callback)
     {
-        zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
+        zend_atomic_bool_store_ex(&raw mut (*executor_globals.as_ptr()).vm_interrupt, true_0 != 0);
     }
     if php_zend_type_core::value_is_zero((*zend_test_globals.as_ptr()).observer_show_output) {
         return;
@@ -524,20 +524,20 @@ unsafe fn observer_end(
 ) {
     assert_observer_opline(execute_data);
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_set_vm_interrupt_on_end)
-        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+        && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
     {
         (*zend_test_globals.as_ptr()).observer_throw_on_vm_interrupt = true_0 != 0;
-        zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
+        zend_atomic_bool_store_ex(&raw mut (*executor_globals.as_ptr()).vm_interrupt, true_0 != 0);
     }
     if php_zend_type_core::value_is_zero((*zend_test_globals.as_ptr()).observer_show_output) {
         return;
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         php_printf(
             b"%*s<!-- Exception: %s -->\n\0" as *const u8 as *const ::core::ffi::c_char,
             2 as ::core::ffi::c_int * (*zend_test_globals.as_ptr()).observer_nesting_depth,
             b"\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw mut (*(*(*executor_globals.exception).ce).name).val
+            &raw mut (*(*(*(*executor_globals.as_ptr()).exception).ce).name).val
                 as *mut ::core::ffi::c_char,
         );
     }
@@ -1003,7 +1003,7 @@ unsafe fn zend_test_observer_OnUpdateCommaList(
             {
                 funcname = __key;
                 func = zend_hash_find_ptr(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     funcname as *mut zend_string,
                 ) as *mut zend_function;
                 if php_zend_type_core::ptr_is_present(func.is_null()) {
@@ -1105,7 +1105,7 @@ unsafe fn zend_test_observer_OnUpdateCommaList(
                 {
                     funcname = __key_0;
                     func = zend_hash_find_ptr(
-                        executor_globals.function_table,
+                        (*executor_globals.as_ptr()).function_table,
                         funcname as *mut zend_string,
                     ) as *mut zend_function;
                     if php_zend_type_core::ptr_is_present(func.is_null()) {

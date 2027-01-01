@@ -566,7 +566,7 @@ pub unsafe fn zend_objects_destroy_object(mut object: *mut zend_object) {
     let mut destructor: *mut zend_function = (*(*object).ce).destructor as *mut zend_function;
     if crate::zend_type_core::ptr_is_present(destructor.is_null()) {
         if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(object)) as ::core::ffi::c_int)
-            || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            || ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint))
         {
             return;
@@ -575,7 +575,7 @@ pub unsafe fn zend_objects_destroy_object(mut object: *mut zend_object) {
         let mut old_opline_before_exception: *const zend_op = ::core::ptr::null::<zend_op>();
         if (*destructor).common.fn_flags & (ZEND_ACC_PRIVATE | ZEND_ACC_PROTECTED) as uint32_t != 0
         {
-            if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
                 let mut scope: *mut zend_class_entry = zend_get_executed_scope();
                 if !zend_check_method_accessible(destructor, scope) {
                     zend_throw_error(
@@ -611,31 +611,31 @@ pub unsafe fn zend_objects_destroy_object(mut object: *mut zend_object) {
         }
         zend_gc_addref(&mut (*object).gc);
         old_exception = ::core::ptr::null_mut::<zend_object>();
-        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-            if executor_globals.exception == object {
+        if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+            if (*executor_globals.as_ptr()).exception == object {
                 zend_error_noreturn(
                     E_CORE_ERROR,
                     b"Attempt to destruct pending exception\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
             } else {
-                if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
-                    if crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-                        && (*(*executor_globals.current_execute_data).func)
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
+                    if crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+                        && (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                             .common
                             .type_0 as ::core::ffi::c_int
                             != ZEND_INTERNAL_FUNCTION
                     {
                         zend_rethrow_exception(
-                            executor_globals.current_execute_data as *mut zend_execute_data,
+                            (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
                         );
                     }
-                    (*executor_globals.current_execute_data).opline =
-                        executor_globals.opline_before_exception;
-                    old_opline_before_exception = executor_globals.opline_before_exception;
+                    (*(*executor_globals.as_ptr()).current_execute_data).opline =
+                        (*executor_globals.as_ptr()).opline_before_exception;
+                    old_opline_before_exception = (*executor_globals.as_ptr()).opline_before_exception;
                 }
-                old_exception = executor_globals.exception;
-                executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+                old_exception = (*executor_globals.as_ptr()).exception;
+                (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
             }
         }
         zend_call_known_instance_method_with_0_params(
@@ -644,15 +644,15 @@ pub unsafe fn zend_objects_destroy_object(mut object: *mut zend_object) {
             ::core::ptr::null_mut::<zval>(),
         );
         if crate::zend_type_core::ptr_is_present(old_exception.is_null()) {
-            if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
-                (*executor_globals.current_execute_data).opline =
-                    &raw mut executor_globals.exception_op as *mut zend_op;
-                executor_globals.opline_before_exception = old_opline_before_exception;
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
+                (*(*executor_globals.as_ptr()).current_execute_data).opline =
+                    &raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op;
+                (*executor_globals.as_ptr()).opline_before_exception = old_opline_before_exception;
             }
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                zend_exception_set_previous(executor_globals.exception, old_exception);
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+                zend_exception_set_previous((*executor_globals.as_ptr()).exception, old_exception);
             } else {
-                executor_globals.exception = old_exception;
+                (*executor_globals.as_ptr()).exception = old_exception;
             }
         }
         zend_object_release(object);
@@ -1180,7 +1180,7 @@ pub unsafe fn zend_objects_clone_obj_with(
     let mut new_object: *mut zend_object = (*(*old_object).handlers)
         .clone_obj
         .expect("non-null function pointer")(old_object);
-    if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         if crate::zend_type_core::flags_any_set((*(*new_object).ce).ce_flags, ZEND_ACC_HAS_READONLY_PROPS as uint32_t) {
             let mut i: uint32_t = 0 as uint32_t;
             while i < (*(*new_object).ce).default_properties_count as uint32_t {
@@ -1190,8 +1190,8 @@ pub unsafe fn zend_objects_clone_obj_with(
                 i = i.wrapping_add(1);
             }
         }
-        let mut old_scope: *const zend_class_entry = executor_globals.fake_scope;
-        executor_globals.fake_scope = scope;
+        let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+        (*executor_globals.as_ptr()).fake_scope = scope;
         let mut __ht: *const HashTable = properties;
         let mut __h: zend_ulong = 0;
         let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1264,7 +1264,7 @@ pub unsafe fn zend_objects_clone_obj_with(
                         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
                     );
                 }
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -1273,7 +1273,7 @@ pub unsafe fn zend_objects_clone_obj_with(
             }
             _count = _count.wrapping_sub(1);
         }
-        executor_globals.fake_scope = old_scope;
+        (*executor_globals.as_ptr()).fake_scope = old_scope;
         if crate::zend_type_core::flags_any_set((*(*new_object).ce).ce_flags, ZEND_ACC_HAS_READONLY_PROPS as uint32_t) {
             let mut i_0: uint32_t = 0 as uint32_t;
             while i_0 < (*(*new_object).ce).default_properties_count as uint32_t {

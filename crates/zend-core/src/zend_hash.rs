@@ -5259,7 +5259,7 @@ pub unsafe fn zend_array_count(mut ht: *mut HashTable) -> uint32_t {
         if ((*ht).nNumOfElements == num) {
             (*ht).u.flags &= !HASH_FLAG_HAS_EMPTY_IND as uint32_t;
         }
-    } else if (ht == &raw mut executor_globals.symbol_table) as ::core::ffi::c_int
+    } else if (ht == &raw mut (*executor_globals.as_ptr()).symbol_table) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5307,7 +5307,7 @@ pub unsafe fn zend_hash_get_current_pos_ex(
     return _zend_hash_get_valid_pos(ht, pos);
 }
 pub unsafe fn zend_hash_remove_iterator_copies(mut idx: uint32_t) {
-    let mut iterators: *mut HashTableIterator = executor_globals.ht_iterators;
+    let mut iterators: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators;
     let mut iter: *mut HashTableIterator = iterators.offset(idx as isize);
     let mut next_idx: uint32_t = (*iter).next_copy;
     while next_idx != idx {
@@ -5323,8 +5323,8 @@ pub unsafe fn zend_hash_iterator_add(
     mut ht: *mut HashTable,
     mut pos: HashPosition,
 ) -> uint32_t {
-    let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
-    let mut end: *mut HashTableIterator = iter.offset(executor_globals.ht_iterators_count as isize);
+    let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators;
+    let mut end: *mut HashTableIterator = iter.offset((*executor_globals.as_ptr()).ht_iterators_count as isize);
     let mut idx: uint32_t = 0;
     if !((*ht).u.v.nIteratorsCount as ::core::ffi::c_int == 0xff as ::core::ffi::c_int)
     {
@@ -5336,238 +5336,238 @@ pub unsafe fn zend_hash_iterator_add(
             (*iter).ht = ht;
             (*iter).pos = pos;
             idx =
-                iter.offset_from(executor_globals.ht_iterators) as ::core::ffi::c_long as uint32_t;
+                iter.offset_from((*executor_globals.as_ptr()).ht_iterators) as ::core::ffi::c_long as uint32_t;
             (*iter).next_copy = idx;
-            if idx.wrapping_add(1 as uint32_t) > executor_globals.ht_iterators_used {
-                executor_globals.ht_iterators_used = idx.wrapping_add(1 as uint32_t);
+            if idx.wrapping_add(1 as uint32_t) > (*executor_globals.as_ptr()).ht_iterators_used {
+                (*executor_globals.as_ptr()).ht_iterators_used = idx.wrapping_add(1 as uint32_t);
             }
             return idx;
         }
         iter = iter.offset(1);
     }
-    if executor_globals.ht_iterators
-        == &raw mut executor_globals.ht_iterators_slots as *mut HashTableIterator
+    if (*executor_globals.as_ptr()).ht_iterators
+        == &raw mut (*executor_globals.as_ptr()).ht_iterators_slots as *mut HashTableIterator
     {
-        executor_globals.ht_iterators = (if false {
+        (*executor_globals.as_ptr()).ht_iterators = (if false {
             if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 8 as usize
             {
                 _emalloc_8()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 16 as usize
             {
                 _emalloc_16()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 24 as usize
             {
                 _emalloc_24()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 32 as usize
             {
                 _emalloc_32()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 40 as usize
             {
                 _emalloc_40()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 48 as usize
             {
                 _emalloc_48()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 56 as usize
             {
                 _emalloc_56()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 64 as usize
             {
                 _emalloc_64()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 80 as usize
             {
                 _emalloc_80()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 96 as usize
             {
                 _emalloc_96()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 112 as usize
             {
                 _emalloc_112()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 128 as usize
             {
                 _emalloc_128()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 160 as usize
             {
                 _emalloc_160()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 192 as usize
             {
                 _emalloc_192()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 224 as usize
             {
                 _emalloc_224()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 256 as usize
             {
                 _emalloc_256()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 320 as usize
             {
                 _emalloc_320()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 384 as usize
             {
                 _emalloc_384()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 448 as usize
             {
                 _emalloc_448()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 512 as usize
             {
                 _emalloc_512()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 640 as usize
             {
                 _emalloc_640()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 768 as usize
             {
                 _emalloc_768()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 896 as usize
             {
                 _emalloc_896()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 1024 as usize
             {
                 _emalloc_1024()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 1280 as usize
             {
                 _emalloc_1280()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 1536 as usize
             {
                 _emalloc_1536()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 1792 as usize
             {
                 _emalloc_1792()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 2048 as usize
             {
                 _emalloc_2048()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 2560 as usize
             {
                 _emalloc_2560()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= 3072 as usize
             {
                 _emalloc_3072()
             } else if (::core::mem::size_of::<HashTableIterator>() as usize).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as usize,
             ) <= ZEND_MM_MAX_LARGE_SIZE
             {
                 _emalloc_large(
                     (::core::mem::size_of::<HashTableIterator>() as size_t).wrapping_mul(
-                        executor_globals
+                        executor_globals.get()
                             .ht_iterators_count
                             .wrapping_add(8 as uint32_t) as size_t,
                     ),
@@ -5575,7 +5575,7 @@ pub unsafe fn zend_hash_iterator_add(
             } else {
                 _emalloc_huge(
                     (::core::mem::size_of::<HashTableIterator>() as size_t).wrapping_mul(
-                        executor_globals
+                        executor_globals.get()
                             .ht_iterators_count
                             .wrapping_add(8 as uint32_t) as size_t,
                     ),
@@ -5584,33 +5584,33 @@ pub unsafe fn zend_hash_iterator_add(
         } else {
             _emalloc(
                 (::core::mem::size_of::<HashTableIterator>() as size_t).wrapping_mul(
-                    executor_globals
+                    executor_globals.get()
                         .ht_iterators_count
                         .wrapping_add(8 as uint32_t) as size_t,
                 ),
             )
         }) as *mut HashTableIterator;
         memcpy(
-            executor_globals.ht_iterators as *mut ::core::ffi::c_void,
-            &raw mut executor_globals.ht_iterators_slots as *mut HashTableIterator
+            (*executor_globals.as_ptr()).ht_iterators as *mut ::core::ffi::c_void,
+            &raw mut (*executor_globals.as_ptr()).ht_iterators_slots as *mut HashTableIterator
                 as *const ::core::ffi::c_void,
             (::core::mem::size_of::<HashTableIterator>() as size_t)
-                .wrapping_mul(executor_globals.ht_iterators_count as size_t),
+                .wrapping_mul((*executor_globals.as_ptr()).ht_iterators_count as size_t),
         );
     } else {
-        executor_globals.ht_iterators = _erealloc(
-            executor_globals.ht_iterators as *mut ::core::ffi::c_void,
+        (*executor_globals.as_ptr()).ht_iterators = _erealloc(
+            (*executor_globals.as_ptr()).ht_iterators as *mut ::core::ffi::c_void,
             (::core::mem::size_of::<HashTableIterator>() as size_t).wrapping_mul(
-                executor_globals
+                executor_globals.get()
                     .ht_iterators_count
                     .wrapping_add(8 as uint32_t) as size_t,
             ),
         ) as *mut HashTableIterator;
     }
-    iter = executor_globals
+    iter = executor_globals.get()
         .ht_iterators
-        .offset(executor_globals.ht_iterators_count as isize);
-    executor_globals.ht_iterators_count = executor_globals
+        .offset((*executor_globals.as_ptr()).ht_iterators_count as isize);
+    (*executor_globals.as_ptr()).ht_iterators_count = executor_globals.get()
         .ht_iterators_count
         .wrapping_add(8 as uint32_t);
     (*iter).ht = ht;
@@ -5620,9 +5620,9 @@ pub unsafe fn zend_hash_iterator_add(
         0 as ::core::ffi::c_int,
         (::core::mem::size_of::<HashTableIterator>() as size_t).wrapping_mul(7 as size_t),
     );
-    idx = iter.offset_from(executor_globals.ht_iterators) as ::core::ffi::c_long as uint32_t;
+    idx = iter.offset_from((*executor_globals.as_ptr()).ht_iterators) as ::core::ffi::c_long as uint32_t;
     (*iter).next_copy = idx;
-    executor_globals.ht_iterators_used = idx.wrapping_add(1 as uint32_t);
+    (*executor_globals.as_ptr()).ht_iterators_used = idx.wrapping_add(1 as uint32_t);
     return idx;
 }
 #[inline(always)]
@@ -5630,12 +5630,12 @@ pub unsafe fn zend_hash_iterator_find_copy_pos(
     mut idx: uint32_t,
     mut ht: *mut HashTable,
 ) -> bool {
-    let mut iter: *mut HashTableIterator = executor_globals.ht_iterators.offset(idx as isize);
+    let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators.offset(idx as isize);
     let mut next_idx: uint32_t = (*iter).next_copy;
     if (next_idx != idx) {
         let mut copy_iter: *mut HashTableIterator = ::core::ptr::null_mut::<HashTableIterator>();
         while next_idx != idx {
-            copy_iter = executor_globals.ht_iterators.offset(next_idx as isize);
+            copy_iter = (*executor_globals.as_ptr()).ht_iterators.offset(next_idx as isize);
             if (*copy_iter).ht == ht {
                 if crate::zend_type_core::ptr_is_present((*iter).ht.is_null())
                     && ((*iter).ht != -(1 as ::core::ffi::c_int) as intptr_t as *mut HashTable)
@@ -5669,7 +5669,7 @@ pub unsafe fn zend_hash_iterator_pos(
     mut idx: uint32_t,
     mut ht: *mut HashTable,
 ) -> HashPosition {
-    let mut iter: *mut HashTableIterator = executor_globals.ht_iterators.offset(idx as isize);
+    let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators.offset(idx as isize);
     if ((*iter).ht != ht)
         && !zend_hash_iterator_find_copy_pos(idx, ht)
     {
@@ -5699,7 +5699,7 @@ pub unsafe fn zend_hash_iterator_pos_ex(
     mut array: *mut zval,
 ) -> HashPosition {
     let mut ht: *mut HashTable = (*array).value.arr as *mut HashTable;
-    let mut iter: *mut HashTableIterator = executor_globals.ht_iterators.offset(idx as isize);
+    let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators.offset(idx as isize);
     if ((*iter).ht != ht)
         && !zend_hash_iterator_find_copy_pos(idx, ht)
     {
@@ -5720,7 +5720,7 @@ pub unsafe fn zend_hash_iterator_pos_ex(
             (*__z).value.arr = __arr as *mut zend_array;
             (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
             zend_gc_try_delref(&raw mut (*ht).gc);
-            iter = executor_globals.ht_iterators.offset(idx as isize);
+            iter = (*executor_globals.as_ptr()).ht_iterators.offset(idx as isize);
             ht = (*array).value.arr as *mut HashTable;
         }
         if !((*ht).u.v.nIteratorsCount as ::core::ffi::c_int == 0xff as ::core::ffi::c_int)
@@ -5735,7 +5735,7 @@ pub unsafe fn zend_hash_iterator_pos_ex(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_hash_iterator_del(mut idx: uint32_t) {
-    let mut iter: *mut HashTableIterator = executor_globals.ht_iterators.offset(idx as isize);
+    let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators.offset(idx as isize);
     if crate::zend_type_core::ptr_is_present((*iter).ht.is_null())
         && ((*iter).ht != -(1 as ::core::ffi::c_int) as intptr_t as *mut HashTable)
         && !((*(*iter).ht).u.v.nIteratorsCount as ::core::ffi::c_int == 0xff as ::core::ffi::c_int)
@@ -5749,12 +5749,12 @@ pub unsafe extern "C" fn zend_hash_iterator_del(mut idx: uint32_t) {
         zend_hash_remove_iterator_copies(idx);
     }
     if idx
-        == executor_globals
+        == executor_globals.get()
             .ht_iterators_used
             .wrapping_sub(1 as uint32_t)
     {
         while crate::zend_type_core::value_is_positive(idx)
-            && (*executor_globals
+            && (*executor_globals.get()
                 .ht_iterators
                 .offset(idx.wrapping_sub(1 as uint32_t) as isize))
             .ht
@@ -5762,14 +5762,14 @@ pub unsafe extern "C" fn zend_hash_iterator_del(mut idx: uint32_t) {
         {
             idx = idx.wrapping_sub(1);
         }
-        executor_globals.ht_iterators_used = idx;
+        (*executor_globals.as_ptr()).ht_iterators_used = idx;
     }
 }
 #[inline(never)]
 pub unsafe fn _zend_hash_iterators_remove(mut ht: *const HashTable) {
-    let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
+    let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators;
     let mut end: *const HashTableIterator =
-        iter.offset(executor_globals.ht_iterators_used as isize);
+        iter.offset((*executor_globals.as_ptr()).ht_iterators_used as isize);
     while iter != end as *mut HashTableIterator {
         if (*iter).ht == ht as *mut HashTable {
             (*iter).ht = HT_POISONED_PTR;
@@ -5788,9 +5788,9 @@ pub unsafe fn zend_hash_iterators_lower_pos(
     mut ht: *const HashTable,
     mut start: HashPosition,
 ) -> HashPosition {
-    let mut iter: *const HashTableIterator = executor_globals.ht_iterators;
+    let mut iter: *const HashTableIterator = (*executor_globals.as_ptr()).ht_iterators;
     let mut end: *const HashTableIterator =
-        iter.offset(executor_globals.ht_iterators_used as isize);
+        iter.offset((*executor_globals.as_ptr()).ht_iterators_used as isize);
     let mut res: HashPosition = (*ht).nNumUsed as HashPosition;
     while iter != end {
         if (*iter).ht == ht as *mut HashTable {
@@ -5807,9 +5807,9 @@ pub unsafe fn _zend_hash_iterators_update(
     mut from: HashPosition,
     mut to: HashPosition,
 ) {
-    let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
+    let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators;
     let mut end: *const HashTableIterator =
-        iter.offset(executor_globals.ht_iterators_used as isize);
+        iter.offset((*executor_globals.as_ptr()).ht_iterators_used as isize);
     while iter != end as *mut HashTableIterator {
         if (*iter).ht == ht as *mut HashTable && (*iter).pos == from {
             (*iter).pos = to;
@@ -5821,9 +5821,9 @@ pub unsafe fn zend_hash_iterators_advance(
     mut ht: *const HashTable,
     mut step: HashPosition,
 ) {
-    let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
+    let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators;
     let mut end: *const HashTableIterator =
-        iter.offset(executor_globals.ht_iterators_used as isize);
+        iter.offset((*executor_globals.as_ptr()).ht_iterators_used as isize);
     while iter != end as *mut HashTableIterator {
         if (*iter).ht == ht as *mut HashTable {
             (*iter).pos = (*iter).pos.wrapping_add(step);
@@ -7150,9 +7150,9 @@ pub unsafe fn zend_hash_rehash(mut ht: *mut HashTable) {
             (*ht).nInternalPointer = 0 as uint32_t;
             if (crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
             {
-                let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
+                let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators;
                 let mut end: *mut HashTableIterator =
-                    iter.offset(executor_globals.ht_iterators_used as isize);
+                    iter.offset((*executor_globals.as_ptr()).ht_iterators_used as isize);
                 while iter != end {
                     if (*iter).ht == ht {
                         (*iter).pos = 0 as HashPosition;
@@ -7359,9 +7359,9 @@ pub unsafe fn zend_hash_rehash(mut ht: *mut HashTable) {
 pub unsafe fn zend_hash_iterators_clamp_max(mut ht: *const HashTable, mut max: uint32_t) {
     if (crate::zend_type_core::value_is_nonzero((*ht).u.v.nIteratorsCount as ::core::ffi::c_int))
     {
-        let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
+        let mut iter: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators;
         let mut end: *const HashTableIterator =
-            iter.offset(executor_globals.ht_iterators_used as isize);
+            iter.offset((*executor_globals.as_ptr()).ht_iterators_used as isize);
         while iter != end as *mut HashTableIterator {
             if (*iter).ht == ht as *mut HashTable {
                 (*iter).pos = if (*iter).pos < max {
@@ -8636,16 +8636,16 @@ pub unsafe fn zend_array_dup_ht_iterators(
     mut target: *mut HashTable,
 ) {
     let mut iter_index: uint32_t = 0 as uint32_t;
-    let mut end_index: uint32_t = executor_globals.ht_iterators_used;
+    let mut end_index: uint32_t = (*executor_globals.as_ptr()).ht_iterators_used;
     while iter_index != end_index {
         let mut iter: *mut HashTableIterator =
-            executor_globals.ht_iterators.offset(iter_index as isize) as *mut HashTableIterator;
+            (*executor_globals.as_ptr()).ht_iterators.offset(iter_index as isize) as *mut HashTableIterator;
         if (*iter).ht == source as *mut HashTable {
             let mut copy_idx: uint32_t = zend_hash_iterator_add(target, (*iter).pos);
             iter =
-                executor_globals.ht_iterators.offset(iter_index as isize) as *mut HashTableIterator;
+                (*executor_globals.as_ptr()).ht_iterators.offset(iter_index as isize) as *mut HashTableIterator;
             let mut copy_iter: *mut HashTableIterator =
-                executor_globals.ht_iterators.offset(copy_idx as isize);
+                (*executor_globals.as_ptr()).ht_iterators.offset(copy_idx as isize);
             (*copy_iter).next_copy = (*iter).next_copy;
             (*iter).next_copy = copy_idx;
         }
@@ -11611,7 +11611,7 @@ pub unsafe fn zend_hash_compare(
     if ht1 == ht2 {
         return 0 as ::core::ffi::c_int;
     }
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

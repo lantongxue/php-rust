@@ -768,7 +768,7 @@ unsafe fn zend_weakref_register(
     (*object).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*object).gc.u.type_info).with_gc_flags_set(1 << 7).bits();
     let mut obj_key: zend_ulong = zend_object_to_weakref_key(object);
     let mut zv: *mut zval =
-        zend_hash_index_lookup(&raw mut executor_globals.weakrefs, obj_key) as *mut zval;
+        zend_hash_index_lookup(&raw mut (*executor_globals.as_ptr()).weakrefs, obj_key) as *mut zval;
     if zval_get_type(zv) as ::core::ffi::c_int == IS_NULL {
         (*zv).value.ptr = payload;
         (*zv).u1.type_info = IS_PTR as uint32_t;
@@ -867,13 +867,13 @@ unsafe fn zend_weakref_unregister(
 ) {
     let mut obj_key: zend_ulong = zend_object_to_weakref_key(object);
     let mut tagged_ptr: *mut ::core::ffi::c_void =
-        zend_hash_index_find_ptr(&raw mut executor_globals.weakrefs, obj_key);
+        zend_hash_index_find_ptr(&raw mut (*executor_globals.as_ptr()).weakrefs, obj_key);
     let mut ptr: *mut ::core::ffi::c_void = (tagged_ptr as uintptr_t
         & !(3 as ::core::ffi::c_int) as uintptr_t)
         as *mut ::core::ffi::c_void;
     let mut tag: uintptr_t = tagged_ptr as uintptr_t & 3 as ::core::ffi::c_int as uintptr_t;
     if tag != ZEND_WEAKREF_TAG_HT as uintptr_t {
-        zend_hash_index_del(&raw mut executor_globals.weakrefs, obj_key);
+        zend_hash_index_del(&raw mut (*executor_globals.as_ptr()).weakrefs, obj_key);
         (*object).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*object).gc.u.type_info).with_gc_flags_cleared(1 << 7).bits();
         if weakref_free {
             zend_weakref_unref_single(ptr, tag, object);
@@ -960,7 +960,7 @@ unsafe fn zend_weakref_unregister(
         } else {
             _efree(ht as *mut ::core::ffi::c_void);
         }
-        zend_hash_index_del(&raw mut executor_globals.weakrefs, obj_key);
+        zend_hash_index_del(&raw mut (*executor_globals.as_ptr()).weakrefs, obj_key);
     }
     if weakref_free {
         zend_weakref_unref_single(
@@ -1038,7 +1038,7 @@ pub unsafe fn zend_weakrefs_hash_clean(mut ht: *mut HashTable) {
 }
 pub unsafe fn zend_weakrefs_init() {
     _zend_hash_init(
-        &raw mut executor_globals.weakrefs,
+        &raw mut (*executor_globals.as_ptr()).weakrefs,
         8 as uint32_t,
         None,
         false,
@@ -1047,14 +1047,14 @@ pub unsafe fn zend_weakrefs_init() {
 pub unsafe fn zend_weakrefs_notify(mut object: *mut zend_object) {
     let obj_key: zend_ulong = zend_object_to_weakref_key(object) as zend_ulong;
     let mut tagged_ptr: *mut ::core::ffi::c_void =
-        zend_hash_index_find_ptr(&raw mut executor_globals.weakrefs, obj_key);
+        zend_hash_index_find_ptr(&raw mut (*executor_globals.as_ptr()).weakrefs, obj_key);
     if crate::zend_type_core::ptr_is_present(tagged_ptr.is_null()) {
         zend_weakref_unref(object, tagged_ptr);
-        zend_hash_index_del(&raw mut executor_globals.weakrefs, obj_key);
+        zend_hash_index_del(&raw mut (*executor_globals.as_ptr()).weakrefs, obj_key);
     }
 }
 pub unsafe fn zend_weakrefs_shutdown() {
-    zend_hash_destroy(&raw mut executor_globals.weakrefs);
+    zend_hash_destroy(&raw mut (*executor_globals.as_ptr()).weakrefs);
 }
 unsafe fn zend_weakref_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut wr: *mut zend_weakref = zend_object_alloc(
@@ -1072,7 +1072,7 @@ unsafe fn zend_weakref_find(
     let mut wr: *mut zend_weakref = ::core::ptr::null_mut::<zend_weakref>();
     let mut current_block: u64;
     let mut tagged_ptr: *mut ::core::ffi::c_void = zend_hash_index_find_ptr(
-        &raw mut executor_globals.weakrefs,
+        &raw mut (*executor_globals.as_ptr()).weakrefs,
         zend_object_to_weakref_key(referent),
     );
     if crate::zend_type_core::ptr_is_absent(tagged_ptr.is_null()) {
@@ -1852,7 +1852,7 @@ pub unsafe fn zend_weakmap_get_object_key_entry_gc(
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
     let obj_key: zend_ulong = zend_object_to_weakref_key(object) as zend_ulong;
     let mut tagged_ptr: *mut ::core::ffi::c_void =
-        zend_hash_index_find_ptr(&raw mut executor_globals.weakrefs, obj_key);
+        zend_hash_index_find_ptr(&raw mut (*executor_globals.as_ptr()).weakrefs, obj_key);
     let mut ptr: *mut ::core::ffi::c_void = (tagged_ptr as uintptr_t
         & !(3 as ::core::ffi::c_int) as uintptr_t)
         as *mut ::core::ffi::c_void;
@@ -1915,7 +1915,7 @@ pub unsafe fn zend_weakmap_get_object_entry_gc(
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
     let obj_key: zend_ulong = zend_object_to_weakref_key(object) as zend_ulong;
     let mut tagged_ptr: *mut ::core::ffi::c_void =
-        zend_hash_index_find_ptr(&raw mut executor_globals.weakrefs, obj_key);
+        zend_hash_index_find_ptr(&raw mut (*executor_globals.as_ptr()).weakrefs, obj_key);
     let mut ptr: *mut ::core::ffi::c_void = (tagged_ptr as uintptr_t
         & !(3 as ::core::ffi::c_int) as uintptr_t)
         as *mut ::core::ffi::c_void;
@@ -2011,7 +2011,7 @@ unsafe fn zend_weakmap_clone_obj(mut old_object: *mut zend_object) -> *mut zend_
 unsafe fn zend_weakmap_iterator_get_pos_ptr(
     mut iter: *mut zend_weakmap_iterator,
 ) -> *mut HashPosition {
-    return &raw mut (*executor_globals
+    return &raw mut (*executor_globals.get()
         .ht_iterators
         .offset((*iter).ht_iter as isize))
     .pos;

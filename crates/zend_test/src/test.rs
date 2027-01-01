@@ -898,7 +898,7 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
 };
 #[inline(always)]
 unsafe fn zend_forbid_dynamic_call() -> zend_result {
-    let mut ex: *mut zend_execute_data = executor_globals.current_execute_data
+    let mut ex: *mut zend_execute_data = (*executor_globals.as_ptr()).current_execute_data
         as *mut zend_execute_data;
     if php_zend_type_core::flags_any_set((*ex).This.u1.type_info, ZEND_CALL_DYNAMIC as uint32_t) {
         let mut function_or_method_name: *mut zend_string = get_active_function_or_method_name();
@@ -1191,11 +1191,11 @@ unsafe fn zif_zend_test_func(
     zend_string_release(
         (*(*execute_data).func).common.function_name as *mut zend_string,
     );
-    if (*execute_data).func == &raw mut executor_globals.trampoline {
-        executor_globals.trampoline.common.attributes = ::core::ptr::null_mut::<
+    if (*execute_data).func == &raw mut (*executor_globals.as_ptr()).trampoline {
+        (*executor_globals.as_ptr()).trampoline.common.attributes = ::core::ptr::null_mut::<
             HashTable,
         >();
-        executor_globals.trampoline.common.function_name = ::core::ptr::null_mut::<
+        (*executor_globals.as_ptr()).trampoline.common.function_name = ::core::ptr::null_mut::<
             zend_string,
         >();
     } else {
@@ -2488,20 +2488,20 @@ unsafe fn zif_zend_test_compile_string(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
             retval.u1.type_info = IS_UNDEF as uint32_t;
             zend_execute(op_array, &raw mut retval);
         } else {
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
             destroy_op_array(op_array);
             if false {
                 if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
@@ -2635,7 +2635,7 @@ unsafe fn zif_zend_test_compile_string(
                 378 as uint32_t,
             );
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         destroy_op_array(op_array);
         if false {
             if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
@@ -3253,7 +3253,7 @@ unsafe fn zif_zend_get_current_func_name(
         return;
     }
     let mut function_name: *mut zend_string = get_function_or_method_name(
-        (*(*executor_globals.current_execute_data).prev_execute_data).func,
+        (*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func,
     );
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = function_name;
@@ -4243,7 +4243,7 @@ unsafe fn zif_zend_call_method_if_exists(
         args,
     );
     if status as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
         (*return_value).u1.type_info = IS_NULL as uint32_t;
@@ -4696,7 +4696,7 @@ unsafe fn zif_zend_test_zend_call_stack_get(
         str = zend_strpprintf(
             0 as size_t,
             b"%p\0" as *const u8 as *const ::core::ffi::c_char,
-            executor_globals.stack_limit,
+            (*executor_globals.as_ptr()).stack_limit,
         );
         add_assoc_str(
             return_value,
@@ -5418,18 +5418,18 @@ unsafe fn has_opline(mut execute_data: *mut zend_execute_data) -> bool {
 pub unsafe fn zend_test_custom_malloc(
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
-    has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
+    has_opline((*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data);
     return _zend_mm_alloc((*zend_test_globals.as_ptr()).zend_orig_heap, len);
 }
 pub unsafe fn zend_test_custom_free(mut ptr: *mut ::core::ffi::c_void) {
-    has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
+    has_opline((*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data);
     _zend_mm_free((*zend_test_globals.as_ptr()).zend_orig_heap, ptr);
 }
 pub unsafe fn zend_test_custom_realloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
-    has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
+    has_opline((*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data);
     return _zend_mm_realloc((*zend_test_globals.as_ptr()).zend_orig_heap, ptr, len);
 }
 unsafe fn zend_test_reset_heap(
@@ -5773,23 +5773,23 @@ unsafe fn zif_zend_test_cast_fread(
     let mut size: size_t = 10240 as size_t;
     let mut buf: *mut ::core::ffi::c_char = malloc(size) as *mut ::core::ffi::c_char;
     let mut bail: bool = false_0 != 0;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
         (fread(buf as *mut ::core::ffi::c_void, 1 as size_t, size, fp) == 0)
             as ::core::ffi::c_int;
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         bail = true_0 != 0;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     free(buf as *mut ::core::ffi::c_void);
     if bail {
         _zend_bailout(
@@ -5991,7 +5991,7 @@ unsafe fn zend_test_publish_track_vars(
     let mut zv: *mut zval = (&raw mut core_globals.http_globals as *mut zval)
         .offset(track_vars as isize) as *mut zval;
     zend_hash_str_update(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         name,
         name_len,
         zv as *mut zval,
@@ -6202,13 +6202,13 @@ unsafe fn zif_zend_test_handle_post_data(
     sapi_globals.read_post_bytes = 0 as int64_t;
     sapi_globals.post_read = 0 as ::core::ffi::c_uchar;
     let mut bailed_out: bool = false_0 != 0;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -6219,10 +6219,10 @@ unsafe fn zif_zend_test_handle_post_data(
                 as *mut ::core::ffi::c_void,
         );
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         bailed_out = true_0 != 0;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     zend_test_publish_track_vars(
         TRACK_VARS_POST,
         b"_POST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6410,9 +6410,9 @@ unsafe fn zend_test_class_method_get(
         let mut fptr: *mut zend_internal_function = ::core::ptr::null_mut::<
             zend_internal_function,
         >();
-        if php_zend_type_core::ptr_is_absent(executor_globals.trampoline.common.function_name.is_null())
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).trampoline.common.function_name.is_null())
         {
-            fptr = &raw mut executor_globals.trampoline as *mut zend_internal_function;
+            fptr = &raw mut (*executor_globals.as_ptr()).trampoline as *mut zend_internal_function;
         } else {
             fptr = (if false {
                 if ::core::mem::size_of::<zend_internal_function>() as usize
@@ -6588,9 +6588,9 @@ unsafe fn zend_test_class_static_method_get(
         let mut fptr: *mut zend_internal_function = ::core::ptr::null_mut::<
             zend_internal_function,
         >();
-        if php_zend_type_core::ptr_is_absent(executor_globals.trampoline.common.function_name.is_null())
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).trampoline.common.function_name.is_null())
         {
-            fptr = &raw mut executor_globals.trampoline as *mut zend_internal_function;
+            fptr = &raw mut (*executor_globals.as_ptr()).trampoline as *mut zend_internal_function;
         } else {
             fptr = (if false {
                 if ::core::mem::size_of::<zend_internal_function>() as usize
@@ -7626,7 +7626,7 @@ static mut zend_test_prev_interrupt_function: php_zend_layout::OptRustFn1<*mut z
 unsafe fn zend_test_rearm_interrupt_function(
     mut execute_data: *mut zend_execute_data,
 ) {
-    zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
+    zend_atomic_bool_store_ex(&raw mut (*executor_globals.as_ptr()).vm_interrupt, true_0 != 0);
     if zend_test_prev_interrupt_function.is_some() {
         zend_test_prev_interrupt_function
             .expect("non-null function pointer")(execute_data);
@@ -8325,7 +8325,7 @@ pub unsafe fn zm_startup_zend_test(
         ::core::ptr::null_mut::<zend_class_entry>(),
         &raw const ext_function_legacy as *const zend_function_entry,
         ::core::ptr::null_mut::<HashTable>(),
-        (*executor_globals.current_module).type_0 as ::core::ffi::c_int,
+        (*(*executor_globals.as_ptr()).current_module).type_0 as ::core::ffi::c_int,
     );
     if type_0 != MODULE_TEMPORARY {
         zend_register_ini_entries_ex(
@@ -8510,7 +8510,7 @@ pub unsafe fn zm_activate_zend_test(
     (*zend_test_globals.as_ptr()).observer_throw_on_vm_interrupt = false_0 != 0;
     zend_test_mm_custom_handlers_rinit();
     if (*zend_test_globals.as_ptr()).rearm_vm_interrupt {
-        zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
+        zend_atomic_bool_store_ex(&raw mut (*executor_globals.as_ptr()).vm_interrupt, true_0 != 0);
     }
     return SUCCESS;
 }
@@ -16107,7 +16107,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         true,
     ) as *mut zend_string;
     let mut const_ZEND_TEST_ATTRIBUTED_CONSTANT: *mut zend_constant = zend_hash_str_find_ptr(
-        executor_globals.zend_constants,
+        (*executor_globals.as_ptr()).zend_constants,
         b"ZEND_TEST_ATTRIBUTED_CONSTANT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
             .wrapping_sub(1 as size_t),

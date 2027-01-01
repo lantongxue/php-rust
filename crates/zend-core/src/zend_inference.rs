@@ -12350,10 +12350,10 @@ unsafe fn lookup_prop_info(
     match current_block_7 {
         11875828834189669668 => {}
         _ => {
-            let mut prev_scope: *const zend_class_entry = executor_globals.fake_scope;
-            executor_globals.fake_scope = scope;
+            let mut prev_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+            (*executor_globals.as_ptr()).fake_scope = scope;
             prop_info = zend_get_property_info(ce, name, 1 as ::core::ffi::c_int);
-            executor_globals.fake_scope = prev_scope;
+            (*executor_globals.as_ptr()).fake_scope = prev_scope;
             let mut current_block_4: u64;
             if crate::zend_type_core::ptr_is_present(prop_info.is_null())
                 && prop_info != ZEND_WRONG_PROPERTY_INFO as *const zend_property_info

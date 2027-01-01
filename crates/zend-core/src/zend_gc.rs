@@ -2673,12 +2673,12 @@ unsafe fn gc_create_destructor_fiber() -> *mut zend_fiber {
     return fiber;
 }
 unsafe fn remember_prev_exception(mut prev_exception: *mut *mut zend_object) {
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         if crate::zend_type_core::ptr_is_present((*prev_exception).is_null()) {
-            zend_exception_set_previous(executor_globals.exception, *prev_exception);
+            zend_exception_set_previous((*executor_globals.as_ptr()).exception, *prev_exception);
         }
-        *prev_exception = executor_globals.exception;
-        executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+        *prev_exception = (*executor_globals.as_ptr()).exception;
+        (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
     }
 }
 #[inline(never)]
@@ -2687,7 +2687,7 @@ unsafe fn gc_call_destructors_in_fiber(mut end: uint32_t) {
     gc_globals.dtor_idx = GC_FIRST_ROOT as uint32_t;
     gc_globals.dtor_end = gc_globals.first_unused;
     let mut exception: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    let mut opline_before_exception: *const zend_op = executor_globals.opline_before_exception;
+    let mut opline_before_exception: *const zend_op = (*executor_globals.as_ptr()).opline_before_exception;
     remember_prev_exception(&raw mut exception);
     let mut old_exception: *mut zend_object = exception;
     if crate::zend_type_core::ptr_is_absent(fiber.is_null()) {
@@ -2708,18 +2708,18 @@ unsafe fn gc_call_destructors_in_fiber(mut end: uint32_t) {
         fiber = gc_create_destructor_fiber();
         remember_prev_exception(&raw mut exception);
     }
-    executor_globals.exception = exception;
-    executor_globals.opline_before_exception = opline_before_exception;
+    (*executor_globals.as_ptr()).exception = exception;
+    (*executor_globals.as_ptr()).opline_before_exception = opline_before_exception;
     if crate::zend_type_core::ptr_is_present(exception.is_null())
         && crate::zend_type_core::ptr_is_absent(old_exception.is_null())
-        && crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-        && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-        && (*(*executor_globals.current_execute_data).func)
+        && crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+        && crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+        && (*(*(*executor_globals.as_ptr()).current_execute_data).func)
             .common
             .type_0 as ::core::ffi::c_int
             != ZEND_INTERNAL_FUNCTION
     {
-        zend_rethrow_exception(executor_globals.current_execute_data as *mut zend_execute_data);
+        zend_rethrow_exception((*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data);
     }
 }
 pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
@@ -2815,7 +2815,7 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                         idx = idx.wrapping_add(1);
                     }
                     let mut dtor_start_time: zend_hrtime_t = zend_hrtime();
-                    if crate::zend_type_core::ptr_is_absent(executor_globals.active_fiber.is_null()) as ::core::ffi::c_int
+                    if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).active_fiber.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -2851,7 +2851,7 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                             as *mut zend_refcounted;
                         if zval_gc_type((*p).gc.u.type_info) as ::core::ffi::c_int == IS_OBJECT {
                             let mut obj_0: *mut zend_object = p as *mut zend_object;
-                            let ref mut fresh1 = *executor_globals
+                            let ref mut fresh1 = *executor_globals.get()
                                 .objects_store
                                 .object_buckets
                                 .offset((*obj_0).handle as isize);
@@ -2876,15 +2876,15 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                                 );
                                 zend_gc_delref(&mut (*obj_0).gc);
                             }
-                            let ref mut fresh2 = *executor_globals
+                            let ref mut fresh2 = *executor_globals.get()
                                 .objects_store
                                 .object_buckets
                                 .offset((*obj_0).handle as isize);
-                            *fresh2 = ((executor_globals.objects_store.free_list_head as uintptr_t)
+                            *fresh2 = (((*executor_globals.as_ptr()).objects_store.free_list_head as uintptr_t)
                                 << 1 as ::core::ffi::c_int
                                 | OBJ_BUCKET_INVALID as uintptr_t)
                                 as *mut zend_object;
-                            executor_globals.objects_store.free_list_head =
+                            (*executor_globals.as_ptr()).objects_store.free_list_head =
                                 (*obj_0).handle as ::core::ffi::c_int;
                         } else if zval_gc_type((*p).gc.u.type_info) as ::core::ffi::c_int
                             == IS_ARRAY
@@ -2950,7 +2950,7 @@ pub unsafe fn zend_gc_get_status(mut status: *mut zend_gc_status) {
     (*status).free_time = gc_globals.free_time;
 }
 pub unsafe fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
-    let mut gc_buffer: *mut zend_get_gc_buffer = &raw mut executor_globals.get_gc_buffer;
+    let mut gc_buffer: *mut zend_get_gc_buffer = &raw mut (*executor_globals.as_ptr()).get_gc_buffer;
     (*gc_buffer).cur = (*gc_buffer).start;
     return gc_buffer;
 }
@@ -2971,7 +2971,7 @@ pub unsafe extern "C" fn zend_get_gc_buffer_grow(mut gc_buffer: *mut zend_get_gc
     (*gc_buffer).cur = (*gc_buffer).start.offset(old_capacity as isize);
 }
 unsafe fn zend_get_gc_buffer_release() {
-    let mut gc_buffer: *mut zend_get_gc_buffer = &raw mut executor_globals.get_gc_buffer;
+    let mut gc_buffer: *mut zend_get_gc_buffer = &raw mut (*executor_globals.as_ptr()).get_gc_buffer;
     _efree((*gc_buffer).start as *mut ::core::ffi::c_void);
     (*gc_buffer).cur = ::core::ptr::null_mut::<zval>();
     (*gc_buffer).end = (*gc_buffer).cur;
@@ -2979,7 +2979,7 @@ unsafe fn zend_get_gc_buffer_release() {
 }
 unsafe fn zend_gc_check_root_tmpvars() {
     let mut ex: *mut zend_execute_data =
-        executor_globals.current_execute_data as *mut zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
     while crate::zend_type_core::ptr_is_present(ex.is_null()) {
         let mut func: *mut zend_function = (*ex).func;
         if !(crate::zend_type_core::ptr_is_absent(func.is_null()) || !((*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)) {
@@ -2992,7 +2992,7 @@ unsafe fn zend_gc_check_root_tmpvars() {
             // throwing GC destructor and leaked (gc_054).
             let mut opline: *const zend_op = (*ex).opline;
             if (*opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION {
-                opline = executor_globals.opline_before_exception;
+                opline = (*executor_globals.as_ptr()).opline_before_exception;
                 if crate::zend_type_core::ptr_is_absent(opline.is_null()) {
                     ex = (*ex).prev_execute_data;
                     continue;
@@ -3028,7 +3028,7 @@ unsafe fn zend_gc_check_root_tmpvars() {
 }
 unsafe fn zend_gc_remove_root_tmpvars() {
     let mut ex: *mut zend_execute_data =
-        executor_globals.current_execute_data as *mut zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
     while crate::zend_type_core::ptr_is_present(ex.is_null()) {
         let mut func: *mut zend_function = (*ex).func;
         if !(crate::zend_type_core::ptr_is_absent(func.is_null()) || !((*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)) {
@@ -3041,7 +3041,7 @@ unsafe fn zend_gc_remove_root_tmpvars() {
             // throwing GC destructor and leaked (gc_054).
             let mut opline: *const zend_op = (*ex).opline;
             if (*opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION {
-                opline = executor_globals.opline_before_exception;
+                opline = (*executor_globals.as_ptr()).opline_before_exception;
                 if crate::zend_type_core::ptr_is_absent(opline.is_null()) {
                     ex = (*ex).prev_execute_data;
                     continue;

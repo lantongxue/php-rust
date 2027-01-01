@@ -440,14 +440,14 @@ pub unsafe fn zend_observer_post_startup() {
                 b"Zend Observer\0" as *const u8 as *const ::core::ffi::c_char,
                 (*zend_observers_fcall_list.as_ptr()).count as ::core::ffi::c_int * 2 as ::core::ffi::c_int,
             );
-        zend_vm_set_opcode_handler(&raw mut executor_globals.call_trampoline_op);
-        zend_vm_set_opcode_handler(&raw mut executor_globals.exception_op as *mut zend_op);
+        zend_vm_set_opcode_handler(&raw mut (*executor_globals.as_ptr()).call_trampoline_op);
+        zend_vm_set_opcode_handler(&raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op);
         zend_vm_set_opcode_handler(
-            (&raw mut executor_globals.exception_op as *mut zend_op)
+            (&raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op)
                 .offset(1 as ::core::ffi::c_int as isize),
         );
         zend_vm_set_opcode_handler(
-            (&raw mut executor_globals.exception_op as *mut zend_op)
+            (&raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op)
                 .offset(2 as ::core::ffi::c_int as isize),
         );
         let mut zif: *mut zend_internal_function =
@@ -520,7 +520,7 @@ pub unsafe fn zend_observer_post_startup() {
     }
 }
 pub unsafe fn zend_observer_activate() {
-    executor_globals.current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
+    (*executor_globals.as_ptr()).current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
 }
 pub unsafe fn zend_observer_shutdown() {
     zend_llist_destroy(zend_observers_fcall_list.as_ptr());
@@ -864,8 +864,8 @@ pub unsafe fn zend_observer_fcall_begin_prechecked(
         )
     {
         let ref mut fresh0 = *prev_observed_frame(execute_data);
-        *fresh0 = executor_globals.current_observed_frame as *mut zend_execute_data;
-        executor_globals.current_observed_frame = execute_data as *mut zend_execute_data;
+        *fresh0 = (*executor_globals.as_ptr()).current_observed_frame as *mut zend_execute_data;
+        (*executor_globals.as_ptr()).current_observed_frame = execute_data as *mut zend_execute_data;
         if *handler
             == ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_observer_fcall_begin_handler>(
                 ZEND_OBSERVER_NOT_OBSERVED,
@@ -942,21 +942,21 @@ pub unsafe fn zend_observer_fcall_end_prechecked(
     mut return_value: *mut zval,
 ) {
     call_end_observers(execute_data, return_value);
-    executor_globals.current_observed_frame =
+    (*executor_globals.as_ptr()).current_observed_frame =
         *prev_observed_frame(execute_data) as *mut zend_execute_data;
 }
 pub unsafe fn zend_observer_fcall_end_all() {
     let mut execute_data: *mut zend_execute_data =
-        executor_globals.current_observed_frame as *mut zend_execute_data;
+        (*executor_globals.as_ptr()).current_observed_frame as *mut zend_execute_data;
     let mut original_execute_data: *mut zend_execute_data =
-        executor_globals.current_execute_data as *mut zend_execute_data;
-    executor_globals.current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
+    (*executor_globals.as_ptr()).current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
     while crate::zend_type_core::ptr_is_present(execute_data.is_null()) {
-        executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data = execute_data as *mut _zend_execute_data;
         call_end_observers(execute_data, ::core::ptr::null_mut::<zval>());
         execute_data = *prev_observed_frame(execute_data);
     }
-    executor_globals.current_execute_data = original_execute_data as *mut _zend_execute_data;
+    (*executor_globals.as_ptr()).current_execute_data = original_execute_data as *mut _zend_execute_data;
 }
 pub unsafe fn zend_observer_function_declared_register(
     mut cb: zend_observer_function_declared_cb,
@@ -1079,8 +1079,8 @@ pub unsafe fn zend_observer_fiber_switch_notify(
         callback.expect("non-null function pointer")(from, to);
         element = (*element).next as *mut zend_llist_element;
     }
-    (*from).top_observed_frame = executor_globals.current_observed_frame;
-    executor_globals.current_observed_frame = (*to).top_observed_frame;
+    (*from).top_observed_frame = (*executor_globals.as_ptr()).current_observed_frame;
+    (*executor_globals.as_ptr()).current_observed_frame = (*to).top_observed_frame;
 }
 pub unsafe fn zend_observer_fiber_destroy_notify(
     mut destroying: *mut zend_fiber_context,

@@ -1014,7 +1014,7 @@ pub unsafe fn smart_str_append_scalar(
             smart_str_append_double(
                 dest,
                 (*value).value.dval,
-                executor_globals.precision as ::core::ffi::c_int,
+                (*executor_globals.as_ptr()).precision as ::core::ffi::c_int,
                 true_0 != 0,
             );
         }

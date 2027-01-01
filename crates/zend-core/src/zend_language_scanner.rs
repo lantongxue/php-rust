@@ -1596,7 +1596,7 @@ pub unsafe fn compile_file(
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     zend_save_lexical_state(&raw mut original_lex_state);
     if open_file_for_scanning(file_handle) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
-        if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             if type_0 == ZEND_REQUIRE {
                 zend_message_dispatcher(
                     ZMSG_FAILED_REQUIRE_FOPEN as zend_long,
@@ -1612,7 +1612,7 @@ pub unsafe fn compile_file(
             }
         }
     } else {
-        let mut orig_record_errors: bool = executor_globals.record_errors;
+        let mut orig_record_errors: bool = (*executor_globals.as_ptr()).record_errors;
         if !orig_record_errors {
             zend_begin_record_errors();
         }
@@ -1736,7 +1736,7 @@ pub unsafe fn compile_filename(
             file_handle.opened_path = opened_path as *mut zend_string;
         }
         zend_hash_add_empty_element(
-            &raw mut executor_globals.included_files,
+            &raw mut (*executor_globals.as_ptr()).included_files,
             file_handle.opened_path,
         );
         if crate::zend_type_core::ptr_is_present(opened_path.is_null()) {
@@ -92696,7 +92696,7 @@ pub unsafe extern "C" fn lex_scan(
                                     (*__z_17).value.str_0 = __s_3 as *mut zend_string;
                                     (*__z_17).u1.type_info = IS_STRING_EX as uint32_t;
                                     if !language_scanner_globals.heredoc_scan_ahead
-                                        && crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+                                        && crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
                                         && crate::zend_type_core::ptr_is_present(elem.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
@@ -93244,7 +93244,7 @@ pub unsafe extern "C" fn lex_scan(
                 b"Non-canonical cast (integer) is deprecated, use the (int) cast instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 token = T_ERROR as ::core::ffi::c_int;
                 current_block = 112195778610454779;
             } else {
@@ -93257,7 +93257,7 @@ pub unsafe extern "C" fn lex_scan(
                 b"Non-canonical cast (boolean) is deprecated, use the (bool) cast instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 token = T_ERROR as ::core::ffi::c_int;
                 current_block = 112195778610454779;
             } else {
@@ -93270,7 +93270,7 @@ pub unsafe extern "C" fn lex_scan(
                 b"Non-canonical cast (double) is deprecated, use the (float) cast instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 token = T_ERROR as ::core::ffi::c_int;
                 current_block = 112195778610454779;
             } else {
@@ -93283,7 +93283,7 @@ pub unsafe extern "C" fn lex_scan(
                 b"Non-canonical cast (binary) is deprecated, use the (string) cast instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 token = T_ERROR as ::core::ffi::c_int;
                 current_block = 112195778610454779;
             } else {
@@ -94314,7 +94314,7 @@ pub unsafe extern "C" fn lex_scan(
                             as *mut zend_string;
                         (*__z_25).value.str_0 = __s_10 as *mut zend_string;
                         (*__z_25).u1.type_info = IS_STRING_EX as uint32_t;
-                        if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+                        if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
                             && spacing_1 != -(1 as ::core::ffi::c_int)
                             && crate::zend_type_core::ptr_is_present(elem.is_null())
                         {
@@ -96591,7 +96591,7 @@ pub unsafe extern "C" fn lex_scan(
                                     ::core::ptr::null_mut::<zend_parser_stack_elem>(),
                                 );
                                 zval_ptr_dtor_nogc(&raw mut zv);
-                                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_clear_exception();
                                     break;
                                 } else {

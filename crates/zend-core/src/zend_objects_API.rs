@@ -461,8 +461,8 @@ pub unsafe fn zend_objects_store_destroy(mut objects: *mut zend_objects_store) {
     (*objects).object_buckets = ::core::ptr::null_mut::<*mut zend_object>();
 }
 pub unsafe fn zend_objects_store_call_destructors(mut objects: *mut zend_objects_store) {
-    executor_globals.flags =
-        (executor_globals.flags as ::core::ffi::c_int | EG_FLAGS_OBJECT_STORE_NO_REUSE) as uint8_t;
+    (*executor_globals.as_ptr()).flags =
+        ((*executor_globals.as_ptr()).flags as ::core::ffi::c_int | EG_FLAGS_OBJECT_STORE_NO_REUSE) as uint8_t;
     if (*objects).top > 1 as uint32_t {
         let mut i: uint32_t = 0;
         i = 1 as uint32_t;
@@ -570,17 +570,17 @@ pub unsafe fn zend_objects_store_free_object_storage(
 #[inline(never)]
 unsafe fn zend_objects_store_put_cold(mut object: *mut zend_object) {
     let mut handle: ::core::ffi::c_int = 0;
-    let mut new_size: uint32_t = (2 as uint32_t).wrapping_mul(executor_globals.objects_store.size);
-    executor_globals.objects_store.object_buckets = _erealloc(
-        executor_globals.objects_store.object_buckets as *mut ::core::ffi::c_void,
+    let mut new_size: uint32_t = (2 as uint32_t).wrapping_mul((*executor_globals.as_ptr()).objects_store.size);
+    (*executor_globals.as_ptr()).objects_store.object_buckets = _erealloc(
+        (*executor_globals.as_ptr()).objects_store.object_buckets as *mut ::core::ffi::c_void,
         (new_size as size_t).wrapping_mul(::core::mem::size_of::<*mut zend_object>() as size_t),
     ) as *mut *mut zend_object;
-    executor_globals.objects_store.size = new_size;
-    let fresh2 = executor_globals.objects_store.top;
-    executor_globals.objects_store.top = executor_globals.objects_store.top.wrapping_add(1);
+    (*executor_globals.as_ptr()).objects_store.size = new_size;
+    let fresh2 = (*executor_globals.as_ptr()).objects_store.top;
+    (*executor_globals.as_ptr()).objects_store.top = (*executor_globals.as_ptr()).objects_store.top.wrapping_add(1);
     handle = fresh2 as ::core::ffi::c_int;
     (*object).handle = handle as uint32_t;
-    let ref mut fresh3 = *executor_globals
+    let ref mut fresh3 = *executor_globals.get()
         .objects_store
         .object_buckets
         .offset(handle as isize);
@@ -588,29 +588,29 @@ unsafe fn zend_objects_store_put_cold(mut object: *mut zend_object) {
 }
 pub unsafe fn zend_objects_store_put(mut object: *mut zend_object) {
     let mut handle: ::core::ffi::c_int = 0;
-    if executor_globals.objects_store.free_list_head != -(1 as ::core::ffi::c_int)
-        && (executor_globals.flags as ::core::ffi::c_int
+    if (*executor_globals.as_ptr()).objects_store.free_list_head != -(1 as ::core::ffi::c_int)
+        && ((*executor_globals.as_ptr()).flags as ::core::ffi::c_int
             & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
             == 0)
     {
-        handle = executor_globals.objects_store.free_list_head;
-        executor_globals.objects_store.free_list_head =
-            (*executor_globals
+        handle = (*executor_globals.as_ptr()).objects_store.free_list_head;
+        (*executor_globals.as_ptr()).objects_store.free_list_head =
+            (*executor_globals.get()
                 .objects_store
                 .object_buckets
                 .offset(handle as isize) as intptr_t
                 >> 1 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    } else if (executor_globals.objects_store.top == executor_globals.objects_store.size)
+    } else if ((*executor_globals.as_ptr()).objects_store.top == (*executor_globals.as_ptr()).objects_store.size)
     {
         zend_objects_store_put_cold(object);
         return;
     } else {
-        let fresh0 = executor_globals.objects_store.top;
-        executor_globals.objects_store.top = executor_globals.objects_store.top.wrapping_add(1);
+        let fresh0 = (*executor_globals.as_ptr()).objects_store.top;
+        (*executor_globals.as_ptr()).objects_store.top = (*executor_globals.as_ptr()).objects_store.top.wrapping_add(1);
         handle = fresh0 as ::core::ffi::c_int;
     }
     (*object).handle = handle as uint32_t;
-    let ref mut fresh1 = *executor_globals
+    let ref mut fresh1 = *executor_globals.get()
         .objects_store
         .object_buckets
         .offset(handle as isize);
@@ -638,7 +638,7 @@ pub unsafe fn zend_objects_store_del(mut object: *mut zend_object) {
     if zend_gc_refcount(&*(&(*object).gc)) == 0 as uint32_t {
         let mut handle: uint32_t = (*object).handle;
         let mut ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-        let ref mut fresh4 = *executor_globals
+        let ref mut fresh4 = *executor_globals.get()
             .objects_store
             .object_buckets
             .offset(handle as isize);
@@ -657,14 +657,14 @@ pub unsafe fn zend_objects_store_del(mut object: *mut zend_object) {
             gc_remove_from_buffer(_p);
         }
         _efree(ptr);
-        let ref mut fresh5 = *executor_globals
+        let ref mut fresh5 = *executor_globals.get()
             .objects_store
             .object_buckets
             .offset(handle as isize);
-        *fresh5 = ((executor_globals.objects_store.free_list_head as uintptr_t)
+        *fresh5 = (((*executor_globals.as_ptr()).objects_store.free_list_head as uintptr_t)
             << 1 as ::core::ffi::c_int
             | OBJ_BUCKET_INVALID as uintptr_t) as *mut zend_object;
-        executor_globals.objects_store.free_list_head = handle as ::core::ffi::c_int;
+        (*executor_globals.as_ptr()).objects_store.free_list_head = handle as ::core::ffi::c_int;
     }
 }
 #[no_mangle]

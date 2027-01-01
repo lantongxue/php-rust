@@ -4625,7 +4625,7 @@ unsafe fn php_zlib_output_conflict_check(
 unsafe fn php_zlib_output_encoding() -> ::core::ffi::c_int {
     let mut enc: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::value_is_zero((*zlib_globals.as_ptr()).compression_coding) {
-        if !executor_globals.active {
+        if !(*executor_globals.as_ptr()).active {
             return 0 as ::core::ffi::c_int;
         }
         if (zval_get_type((&raw mut core_globals.http_globals as *mut zval)
@@ -13720,7 +13720,7 @@ pub unsafe fn zif_gzfile(
         )
         .is_null()
     {
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);

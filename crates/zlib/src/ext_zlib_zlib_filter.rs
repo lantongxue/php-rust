@@ -446,7 +446,7 @@ unsafe fn php_zlib_inflate_filter(
         while bin < (*bucket).buflen as ::core::ffi::c_uint as size_t
             && !(*data).finished
         {
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 break;
@@ -513,7 +513,7 @@ unsafe fn php_zlib_inflate_filter(
     if !(*data).finished && php_zend_type_core::flags_any_set(flags, PSFS_FLAG_FLUSH_CLOSE) {
         status = Z_OK;
         while status == Z_OK
-            && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            && ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
         {
             status = run_inflate_filter(decoder, zlib_rs::InflateFlush::Finish);

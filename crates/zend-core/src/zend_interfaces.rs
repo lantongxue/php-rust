@@ -888,7 +888,7 @@ pub unsafe fn zend_user_it_get_new_iterator(
             )
             && iterator.value.obj == (*object).value.obj
     {
-        if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_exception_ex(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 0 as zend_long,
@@ -1448,7 +1448,7 @@ pub unsafe fn zend_user_serialize(
         zval_ptr_dtor(&raw mut retval);
     }
     if result as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
-        && crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+        && crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
     {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1493,7 +1493,7 @@ pub unsafe fn zend_user_unserialize(
         &raw mut zdata,
     );
     zval_ptr_dtor(&raw mut zdata);
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     } else {
         return SUCCESS as ::core::ffi::c_int;
@@ -1536,7 +1536,7 @@ unsafe fn zend_implement_serializable(
                 as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*class_type).name).val as *mut ::core::ffi::c_char,
         );
-        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             zend_exception_uncaught_error(
                 b"During inheritance of %s, while implementing Serializable\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1630,7 +1630,7 @@ pub unsafe extern "C" fn zend_create_internal_iterator_zval(
     mut return_value: *mut zval,
     mut obj: *mut zval,
 ) -> zend_result {
-    let mut scope: *mut zend_class_entry = (*(*executor_globals.current_execute_data).func)
+    let mut scope: *mut zend_class_entry = (*(*(*executor_globals.as_ptr()).current_execute_data).func)
         .common
         .scope;
     let mut iter: *mut zend_object_iterator =
@@ -1682,7 +1682,7 @@ unsafe fn zend_internal_iterator_ensure_rewound(
             (*(*iter).funcs).rewind.expect("non-null function pointer")(
                 iter as *mut zend_object_iterator,
             );
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return FAILURE;
             }

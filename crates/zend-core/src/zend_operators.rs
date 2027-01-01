@@ -1614,7 +1614,7 @@ unsafe fn _zendi_convert_scalar_to_number_silent(
                     zend_get_type_by_const(19 as ::core::ffi::c_int),
                 );
             }
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
                 || (zval_get_type(holder) as ::core::ffi::c_int
                     != 4 as ::core::ffi::c_int
@@ -1670,7 +1670,7 @@ unsafe fn _zendi_try_convert_scalar_to_number(
                     b"A non-numeric value encountered\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     return FAILURE;
@@ -1685,7 +1685,7 @@ unsafe fn _zendi_try_convert_scalar_to_number(
                     "non-null function pointer",
                 )((*op).value.obj as *mut zend_object, holder as *mut zval, _IS_NUMBER)
                 as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
-                || crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                || crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return FAILURE;
             }
@@ -1730,7 +1730,7 @@ unsafe fn zendi_try_get_long(
             DoubleValue => {
                 let mut dval: ::core::ffi::c_double = (*op).value.dval;
                 let mut lval: zend_long = zend_dval_to_lval_safe(dval);
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {
                     *failed = true;
@@ -1774,7 +1774,7 @@ unsafe fn zendi_try_get_long(
                         b"A non-numeric value encountered\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
                     {
                         *failed = true;
@@ -1794,7 +1794,7 @@ unsafe fn zendi_try_get_long(
                     lval_0 = zend_dval_to_lval_cap(dval_0, op_str);
                     if !zend_is_long_compatible(dval_0, lval_0) {
                         zend_incompatible_string_to_long_error(op_str);
-                        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                        if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
                             *failed = true;
@@ -1816,7 +1816,7 @@ unsafe fn zendi_try_get_long(
                         "non-null function pointer",
                     )((*op).value.obj as *mut zend_object, &raw mut dst, IS_LONG)
                     as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
-                    || crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                    || crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                 {
                     *failed = true;
                     return 0 as zend_long;
@@ -2228,7 +2228,7 @@ pub unsafe fn _convert_to_string(mut op: *mut zval) {
                     (*_z1).u1.type_info = _t;
                     return;
                 }
-                if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     zend_throw_error(
                         ::core::ptr::null_mut::<zend_class_entry>(),
                         b"Object of class %s could not be converted to string\0"
@@ -2708,7 +2708,7 @@ unsafe fn __zval_get_string_func(
                 );
                 return if crate::zend_type_core::get_string_array_is_null(
                     try_0,
-                    crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
+                    crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()),
                 ) {
                     ::core::ptr::null_mut::<zend_string>()
                 } else {
@@ -2733,7 +2733,7 @@ unsafe fn __zval_get_string_func(
                 {
                     return tmp.value.str_0 as *mut zend_string;
                 }
-                if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     zend_throw_error(
                         ::core::ptr::null_mut::<zend_class_entry>(),
                         b"Object of class %s could not be converted to string\0"
@@ -2777,7 +2777,7 @@ unsafe fn zend_binop_error(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     zend_type_error(
@@ -3735,7 +3735,7 @@ pub unsafe fn mod_function(
         }
     }
     if crate::zend_type_core::value_is_zero(op2_lval) {
-        if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+        if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
             && !(*compiler_globals.as_ptr()).in_compilation
         {
             zend_throw_exception_ex(
@@ -3913,7 +3913,7 @@ pub unsafe fn bitwise_not_function(
             }
             Double => {
                 let mut lval: zend_long = zend_dval_to_lval_safe((*op1).value.dval);
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     if result != op1 {
                         (*result).u1.type_info = IS_UNDEF as uint32_t;
                     }
@@ -4647,7 +4647,7 @@ pub unsafe fn shift_left_function(
             return SUCCESS;
         }
         None => {
-            if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
                 && !(*compiler_globals.as_ptr()).in_compilation
             {
                 zend_throw_exception_ex(
@@ -4793,7 +4793,7 @@ pub unsafe fn shift_right_function(
             return SUCCESS;
         }
         None => {
-            if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
                 && !(*compiler_globals.as_ptr()).in_compilation
             {
                 zend_throw_exception_ex(
@@ -5544,7 +5544,7 @@ pub unsafe extern "C" fn zend_compare(
                                 op2,
                                 &raw mut op2_copy,
                             );
-                            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                 return 1 as ::core::ffi::c_int;
                             }
                             converted = true_0 != 0;
@@ -5775,7 +5775,7 @@ unsafe fn increment_string(mut str: *mut zval) -> bool {
         b"Increment on non-numeric string is deprecated, use str_increment() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zend_string_release(zstr as *mut zend_string);
         return false_0 != 0;
     }
@@ -5910,7 +5910,7 @@ pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
                     }
                     crate::zend_type_core::IncDecStringDecision::NonNumeric => {
                         increment_string(op1);
-                        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             return FAILURE;
                         }
                     }
@@ -5942,7 +5942,7 @@ pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
                 let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return FAILURE;
                 }
                 current_block = 17239133558811367971;
@@ -6071,7 +6071,7 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
                 let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return FAILURE;
                 }
                 current_block = 2220405792722996547;
@@ -6101,7 +6101,7 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return FAILURE;
                 }
                 current_block = 2220405792722996547;
@@ -6170,7 +6170,7 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
                 b"Decrement on empty string is deprecated as non-numeric\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return FAILURE;
             }
             zval_ptr_dtor(op1 as *mut zval);
@@ -6225,7 +6225,7 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
                         b"Decrement on non-numeric string has no effect and is deprecated\0"
                             as *const u8 as *const ::core::ffi::c_char,
                     );
-                    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_string_release(zstr as *mut zend_string);
                         return FAILURE;
                     }
@@ -6990,7 +6990,7 @@ pub unsafe fn zend_double_to_str(
     mut num: ::core::ffi::c_double,
 ) -> *mut zend_string {
     let mut buf: [::core::ffi::c_char; 1077] = [0; 1077];
-    let mut precision: ::core::ffi::c_int = executor_globals.precision
+    let mut precision: ::core::ffi::c_int = (*executor_globals.as_ptr()).precision
         as ::core::ffi::c_int;
     zend_gcvt(
         num,

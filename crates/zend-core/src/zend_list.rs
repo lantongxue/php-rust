@@ -359,7 +359,7 @@ pub unsafe fn zend_list_insert(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut index: zend_long = zend_hash_next_free_element(&executor_globals.regular_list);
+    let mut index: zend_long = zend_hash_next_free_element(&(*executor_globals.as_ptr()).regular_list);
     if crate::zend_type_core::value_is_zero(index) {
         index = 1 as zend_long;
     } else if index == ZEND_LONG_MAX as zend_long {
@@ -447,7 +447,7 @@ pub unsafe fn zend_list_insert(
     (*__z).value.res = _res;
     (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
     return zend_hash_index_add_new(
-        &raw mut executor_globals.regular_list,
+        &raw mut (*executor_globals.as_ptr()).regular_list,
         index as zend_ulong,
         &raw mut zv,
     ) as *mut zval;
@@ -455,7 +455,7 @@ pub unsafe fn zend_list_insert(
 pub unsafe fn zend_list_delete(mut res: *mut zend_resource) -> zend_result {
     if zend_gc_delref(&mut (*res).gc) <= 0 as uint32_t {
         return zend_hash_index_del(
-            &raw mut executor_globals.regular_list,
+            &raw mut (*executor_globals.as_ptr()).regular_list,
             (*res).handle as zend_ulong,
         );
     } else {
@@ -464,7 +464,7 @@ pub unsafe fn zend_list_delete(mut res: *mut zend_resource) -> zend_result {
 }
 pub unsafe fn zend_list_free(mut res: *mut zend_resource) {
     zend_hash_index_del(
-        &raw mut executor_globals.regular_list,
+        &raw mut (*executor_globals.as_ptr()).regular_list,
         (*res).handle as zend_ulong,
     );
 }
@@ -720,16 +720,16 @@ pub unsafe fn plist_entry_destructor(mut zv: *mut zval) {
 }
 pub unsafe fn zend_init_rsrc_list() {
     _zend_hash_init(
-        &raw mut executor_globals.regular_list,
+        &raw mut (*executor_globals.as_ptr()).regular_list,
         8 as uint32_t,
         Some(list_entry_destructor),
         false,
     );
-    executor_globals.regular_list.nNextFreeElement = 0 as zend_long;
+    (*executor_globals.as_ptr()).regular_list.nNextFreeElement = 0 as zend_long;
 }
 pub unsafe fn zend_init_rsrc_plist() {
     _zend_hash_init(
-        &raw mut executor_globals.persistent_list,
+        &raw mut (*executor_globals.as_ptr()).persistent_list,
         8 as uint32_t,
         Some(plist_entry_destructor),
         true,
@@ -745,13 +745,13 @@ pub unsafe fn zend_close_rsrc_list(mut ht: *mut HashTable) {
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
     loop {
-        __orig_bailout = executor_globals.bailout;
+        __orig_bailout = (*executor_globals.as_ptr()).bailout;
         __bailout = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(
             &raw mut __bailout as *mut __jmp_buf_tag,
             0 as ::core::ffi::c_int,
@@ -759,7 +759,7 @@ pub unsafe fn zend_close_rsrc_list(mut ht: *mut HashTable) {
         {
             break;
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         if ((*ht).nNumUsed != num) {
             num = (*ht).nNumUsed;
             i = num;
@@ -798,7 +798,7 @@ pub unsafe fn zend_close_rsrc_list(mut ht: *mut HashTable) {
             }
         }
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
 }
 pub unsafe fn zend_destroy_rsrc_list(mut ht: *mut HashTable) {
     zend_hash_graceful_reverse_destroy(ht);
@@ -819,7 +819,7 @@ unsafe fn zend_clean_module_rsrc_dtors_cb(
     let mut module_number: ::core::ffi::c_int = *(arg as *mut ::core::ffi::c_int);
     if (*ld).module_number == module_number {
         zend_hash_apply_with_argument(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             Some(
                 clean_module_resource
                    ,
@@ -950,7 +950,7 @@ pub unsafe fn zend_register_persistent_resource_ex(
     (*__z).value.res = _res;
     (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
     zv = zend_hash_update(
-        &raw mut executor_globals.persistent_list,
+        &raw mut (*executor_globals.as_ptr()).persistent_list,
         key as *mut zend_string,
         &raw mut tmp,
     ) as *mut zval;

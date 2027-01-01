@@ -1376,7 +1376,7 @@ unsafe fn lookup_class_ex(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut in_preload: bool =
         crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_PRELOAD as uint32_t);
-    if (!executor_globals.active && !in_preload) {
+    if (!(*executor_globals.as_ptr()).active && !in_preload) {
         let mut lc_name: *mut zend_string = zend_string_tolower(name);
         ce = zend_hash_find_ptr((*compiler_globals.as_ptr()).class_table, lc_name as *mut zend_string)
             as *mut zend_class_entry;
@@ -6226,7 +6226,7 @@ unsafe fn zend_traits_init_trait_structures(
             cur_method_ref = &raw mut (*cur_precedence).trait_method;
             lc_trait_name = zend_string_tolower((*cur_method_ref).class_name);
             trait_0 = zend_hash_find_ptr(
-                executor_globals.class_table,
+                (*executor_globals.as_ptr()).class_table,
                 lc_trait_name as *mut zend_string,
             ) as *mut zend_class_entry;
             zend_string_release_ex(
@@ -6264,7 +6264,7 @@ unsafe fn zend_traits_init_trait_structures(
                 let mut trait_num: uint32_t = 0;
                 lc_trait_name = zend_string_tolower(class_name);
                 exclude_ce = zend_hash_find_ptr(
-                    executor_globals.class_table,
+                    (*executor_globals.as_ptr()).class_table,
                     lc_trait_name as *mut zend_string,
                 ) as *mut zend_class_entry;
                 zend_string_release_ex(
@@ -6410,7 +6410,7 @@ unsafe fn zend_traits_init_trait_structures(
             if crate::zend_type_core::ptr_is_present((*cur_method_ref).class_name.is_null()) {
                 lc_trait_name = zend_string_tolower((*cur_method_ref).class_name);
                 trait_0 = zend_hash_find_ptr(
-                    executor_globals.class_table,
+                    (*executor_globals.as_ptr()).class_table,
                     lc_trait_name as *mut zend_string,
                 ) as *mut zend_class_entry;
                 zend_string_release_ex(
@@ -8503,7 +8503,7 @@ unsafe fn load_delayed_classes(mut ce: *const zend_class_entry) {
         zend_hash_del(delayed_autoloads, name as *mut zend_string);
         zend_lookup_class(name);
         zend_string_release(name as *mut zend_string);
-        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             zend_exception_uncaught_error(
                 b"During inheritance of %s, while autoloading %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -10322,7 +10322,7 @@ pub unsafe extern "C" fn zend_do_link_class(
                 != 0)
             {
                 zend_use_of_deprecated_trait(trait_0, (*ce).name);
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -10406,17 +10406,17 @@ pub unsafe extern "C" fn zend_do_link_class(
         }
         proto = ce;
     }
-    let mut orig_record_errors: bool = executor_globals.record_errors;
+    let mut orig_record_errors: bool = (*executor_globals.as_ptr()).record_errors;
     if !orig_record_errors {
         zend_begin_record_errors();
     }
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(
         &raw mut __bailout as *mut __jmp_buf_tag,
         0 as ::core::ffi::c_int,
@@ -11018,9 +11018,9 @@ pub unsafe extern "C" fn zend_do_link_class(
         }
         zend_build_properties_info_table(ce);
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         if !orig_record_errors {
-            executor_globals.record_errors = false_0 != 0;
+            (*executor_globals.as_ptr()).record_errors = false_0 != 0;
             zend_free_recorded_errors();
         }
         _zend_bailout(
@@ -11029,8 +11029,8 @@ pub unsafe extern "C" fn zend_do_link_class(
             3765 as uint32_t,
         );
     }
-    executor_globals.bailout = __orig_bailout;
-    executor_globals.record_errors = orig_record_errors;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).record_errors = orig_record_errors;
     if crate::zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_UNRESOLVED_VARIANCE as uint32_t) {
         zend_inheritance_check_override(ce);
         (*ce).ce_flags |= ZEND_ACC_LINKED as uint32_t;
@@ -11423,7 +11423,7 @@ unsafe fn register_early_bound_ce(
             == 0)
         {
             if !zend_hash_set_bucket_key(
-                executor_globals.class_table,
+                (*executor_globals.as_ptr()).class_table,
                 delayed_early_binding as *mut Bucket,
                 lcname as *mut zend_string,
             )
@@ -11433,7 +11433,7 @@ unsafe fn register_early_bound_ce(
                 return true_0 != 0;
             }
         } else if !zend_hash_add_ptr(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             lcname as *mut zend_string,
             ce as *mut ::core::ffi::c_void,
         )
@@ -11442,7 +11442,7 @@ unsafe fn register_early_bound_ce(
             return true_0 != 0;
         }
         let mut old_ce: *mut zend_class_entry =
-            zend_hash_find_ptr(executor_globals.class_table, lcname as *mut zend_string)
+            zend_hash_find_ptr((*executor_globals.as_ptr()).class_table, lcname as *mut zend_string)
                 as *mut zend_class_entry;
         zend_class_redeclaration_error(E_COMPILE_ERROR, old_ce);
         return false_0 != 0;
@@ -11527,14 +11527,14 @@ pub unsafe extern "C" fn zend_try_early_bind(
         } else {
             ::core::ptr::null_mut::<zend_class_entry>()
         };
-        let mut orig_record_errors: bool = executor_globals.record_errors;
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut orig_record_errors: bool = (*executor_globals.as_ptr()).record_errors;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(
             &raw mut __bailout as *mut __jmp_buf_tag,
             0 as ::core::ffi::c_int,
@@ -11566,9 +11566,9 @@ pub unsafe extern "C" fn zend_try_early_bind(
             (*ce).ce_flags |= ZEND_ACC_LINKED as uint32_t;
             (*compiler_globals.as_ptr()).current_linking_class = orig_linking_class;
         } else {
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
             if !orig_record_errors {
-                executor_globals.record_errors = false_0 != 0;
+                (*executor_globals.as_ptr()).record_errors = false_0 != 0;
                 zend_free_recorded_errors();
             }
             _zend_bailout(
@@ -11577,7 +11577,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
                 4017 as uint32_t,
             );
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         if crate::zend_type_core::value_is_nonzero(is_cacheable) {
             let mut ht: *mut HashTable = (*ce).inheritance_cache as *mut HashTable;
             let mut new_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();

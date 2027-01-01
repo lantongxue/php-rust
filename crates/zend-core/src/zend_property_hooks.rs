@@ -828,7 +828,7 @@ unsafe fn zho_declared_it_fetch_current(mut iter: *mut zend_object_iterator) {
         if unmangled_name != (*prop_info).name {
             zend_string_release(unmangled_name as *mut zend_string);
         }
-        if value == &raw mut executor_globals.uninitialized_zval {
+        if value == &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
             return;
         } else if value != &raw mut (*hooked_iter).current_data {
             let mut _z1: *mut zval = &raw mut (*hooked_iter).current_data;
@@ -1150,7 +1150,7 @@ unsafe fn zho_it_fetch_current(mut iter: *mut zend_object_iterator) {
             zho_dynamic_it_fetch_current(iter);
         }
         if zval_get_type(&raw const (*hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF
-            || crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            || crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
         {
             break;
         }
@@ -1224,7 +1224,7 @@ unsafe fn zho_it_move_forward(mut iter: *mut zend_object_iterator) {
             properties_0 as *mut HashTable,
         );
         pos = pos.wrapping_add(1);
-        (*executor_globals
+        (*executor_globals.get()
             .ht_iterators
             .offset((*hooked_iter).dynamic_prop_it as isize))
         .pos = pos;
@@ -1242,7 +1242,7 @@ unsafe fn zho_it_rewind(mut iter: *mut zend_object_iterator) {
     zend_hash_internal_pointer_reset(properties as *mut HashTable);
     (*hooked_iter).declared_props_done = zend_hash_num_elements(&*(properties)) == 0;
     (*hooked_iter).dynamic_props_done = false_0 != 0;
-    (*executor_globals
+    (*executor_globals.get()
         .ht_iterators
         .offset((*hooked_iter).dynamic_prop_it as isize))
     .pos = (*hooked_iter).dynamic_prop_offset as HashPosition;

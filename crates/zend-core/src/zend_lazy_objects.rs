@@ -436,7 +436,7 @@ unsafe fn zend_lazy_object_set_info(
     mut info: *mut zend_lazy_object_info,
 ) {
     let mut zv: *mut zval = zend_hash_index_add_new_ptr(
-        &raw mut executor_globals.lazy_objects_store.infos,
+        &raw mut (*executor_globals.as_ptr()).lazy_objects_store.infos,
         (*obj).handle as zend_ulong,
         info as *mut ::core::ffi::c_void,
     ) as *mut zval;
@@ -445,14 +445,14 @@ unsafe fn zend_lazy_object_get_info(
     mut obj: *const zend_object,
 ) -> *mut zend_lazy_object_info {
     let mut info: *mut zend_lazy_object_info = zend_hash_index_find_ptr(
-        &raw mut executor_globals.lazy_objects_store.infos,
+        &raw mut (*executor_globals.as_ptr()).lazy_objects_store.infos,
         (*obj).handle as zend_ulong,
     ) as *mut zend_lazy_object_info;
     return info;
 }
 unsafe fn zend_lazy_object_has_stale_info(mut obj: *const zend_object) -> bool {
     return !zend_hash_index_find_ptr(
-        &raw mut executor_globals.lazy_objects_store.infos,
+        &raw mut (*executor_globals.as_ptr()).lazy_objects_store.infos,
         (*obj).handle as zend_ulong,
     )
     .is_null();
@@ -485,7 +485,7 @@ pub unsafe fn zend_lazy_object_get_flags(
 }
 pub unsafe fn zend_lazy_object_del_info(mut obj: *const zend_object) {
     let mut res: zend_result = zend_hash_index_del(
-        &raw mut executor_globals.lazy_objects_store.infos,
+        &raw mut (*executor_globals.as_ptr()).lazy_objects_store.infos,
         (*obj).handle as zend_ulong,
     );
 }
@@ -659,7 +659,7 @@ pub unsafe fn zend_object_make_lazy(
                         .dtor_obj
                         .expect("non-null function pointer")(obj);
                     zend_gc_delref(&mut (*obj).gc);
-                    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         return ::core::ptr::null_mut::<zend_object>();
                     }
                 }
@@ -951,7 +951,7 @@ unsafe fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_ob
         &raw mut zobj,
         named_params,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
             | (IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY))
             as uint32_t;
@@ -1290,7 +1290,7 @@ pub unsafe fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mut zend_obje
         &raw mut zobj,
         named_params,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zend_lazy_object_revert_init(obj, properties_table_snapshot, properties_snapshot);
     } else if zval_get_type(&raw const retval) as ::core::ffi::c_int != IS_NULL {
         zend_lazy_object_revert_init(obj, properties_table_snapshot, properties_snapshot);

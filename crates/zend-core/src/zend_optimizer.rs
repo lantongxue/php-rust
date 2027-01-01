@@ -813,7 +813,7 @@ pub unsafe fn zend_optimizer_eval_special_func_call(
     {
         let mut lc_name: *mut zend_string = zend_string_tolower(arg);
         let mut func: *mut zend_internal_function =
-            zend_hash_find_ptr(executor_globals.function_table, lc_name as *mut zend_string)
+            zend_hash_find_ptr((*executor_globals.as_ptr()).function_table, lc_name as *mut zend_string)
                 as *mut zend_internal_function;
         zend_string_release_ex(lc_name as *mut zend_string, false);
         if crate::zend_type_core::ptr_is_present(func.is_null())
@@ -906,7 +906,7 @@ pub unsafe fn zend_optimizer_eval_special_func_call(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
     ) {
         let mut ini_entry: *mut zend_ini_entry =
-            zend_hash_find_ptr(executor_globals.ini_directives, arg as *mut zend_string)
+            zend_hash_find_ptr((*executor_globals.as_ptr()).ini_directives, arg as *mut zend_string)
                 as *mut zend_ini_entry;
         if crate::zend_type_core::ptr_is_absent(ini_entry.is_null()) {
             if core_globals.enable_dl {
@@ -1963,9 +1963,9 @@ unsafe fn zend_optimizer_ignore_class(
         let mut ce_bucket: *mut Bucket =
             (ce_zv as uintptr_t).wrapping_sub(0 as uintptr_t) as *mut Bucket;
         let mut offset: size_t = ce_bucket
-            .offset_from((*executor_globals.class_table).c2rust_unnamed.arData)
+            .offset_from((*(*executor_globals.as_ptr()).class_table).c2rust_unnamed.arData)
             as ::core::ffi::c_long as size_t;
-        if offset < executor_globals.persistent_classes_count as size_t {
+        if offset < (*executor_globals.as_ptr()).persistent_classes_count as size_t {
             return false_0 != 0;
         }
     }
@@ -1987,9 +1987,9 @@ unsafe fn zend_optimizer_ignore_function(
             let mut fbc_bucket: *mut Bucket =
                 (fbc_zv as uintptr_t).wrapping_sub(0 as uintptr_t) as *mut Bucket;
             let mut offset: size_t = fbc_bucket
-                .offset_from((*executor_globals.function_table).c2rust_unnamed.arData)
+                .offset_from((*(*executor_globals.as_ptr()).function_table).c2rust_unnamed.arData)
                 as ::core::ffi::c_long as size_t;
-            if offset < executor_globals.persistent_functions_count as size_t {
+            if offset < (*executor_globals.as_ptr()).persistent_functions_count as size_t {
                 return false_0 != 0;
             }
         }
@@ -2112,7 +2112,7 @@ pub unsafe fn zend_fetch_class_const_info(
                 );
             } else {
                 let mut ce_zv: *mut zval = zend_hash_find(
-                    executor_globals.class_table,
+                    (*executor_globals.as_ptr()).class_table,
                     (*op1.offset(1 as ::core::ffi::c_int as isize)).value.str_0 as *mut zend_string,
                 ) as *mut zval;
                 if crate::zend_type_core::ptr_is_present(ce_zv.is_null()) && !zend_optimizer_ignore_class(ce_zv, (*op_array).filename) {
@@ -2202,7 +2202,7 @@ pub unsafe fn zend_optimizer_get_called_func(
                 return func;
             } else {
                 func_zv = zend_hash_find(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     function_name as *mut zend_string,
                 ) as *mut zval;
                 if crate::zend_type_core::ptr_is_present(func_zv.is_null()) {
@@ -2247,7 +2247,7 @@ pub unsafe fn zend_optimizer_get_called_func(
                     return func_0;
                 } else {
                     func_zv_0 = zend_hash_find(
-                        executor_globals.function_table,
+                        (*executor_globals.as_ptr()).function_table,
                         (*function_name_0).value.str_0 as *mut zend_string,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(func_zv_0.is_null()) {

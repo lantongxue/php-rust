@@ -2035,13 +2035,13 @@ unsafe fn zend_enum_from_base(
             }
             return;
         }
-    } else if !(*executor_globals.current_execute_data)
+    } else if !(*(*executor_globals.as_ptr()).current_execute_data)
         .prev_execute_data
         .is_null()
-        && !(*(*executor_globals.current_execute_data).prev_execute_data)
+        && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data)
             .func
             .is_null()
-        && crate::zend_type_core::flags_any_set((*(*(*executor_globals.current_execute_data).prev_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t)
+        && crate::zend_type_core::flags_any_set((*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t)
     {
         let _flags_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut _min_num_args_0: uint32_t = 1 as uint32_t;
@@ -2226,11 +2226,11 @@ unsafe fn zend_enum_register_func(
     let mut name: *mut zend_string =
         *zend_known_strings.offset(name_id as isize) as *mut zend_string;
     (*zif).type_0 = ZEND_INTERNAL_FUNCTION as uint8_t;
-    (*zif).module = executor_globals.current_module;
+    (*zif).module = (*executor_globals.as_ptr()).current_module;
     (*zif).scope = ce;
     (*zif).T = (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int))
         as ::core::ffi::c_int as uint32_t;
-    if executor_globals.active {
+    if (*executor_globals.as_ptr()).active {
         if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
             (*zif).fn_flags |= ZEND_ACC_PRELOADED as uint32_t;
         }
@@ -2742,7 +2742,7 @@ pub unsafe fn zend_register_internal_enum(
             ce,
             &raw const unit_enum_methods as *const zend_function_entry,
             &raw mut (*ce).function_table,
-            (*executor_globals.current_module).type_0 as ::core::ffi::c_int,
+            (*(*executor_globals.as_ptr()).current_module).type_0 as ::core::ffi::c_int,
         );
         zend_class_implements(ce, 1 as ::core::ffi::c_int, zend_ce_unit_enum.get());
     } else {
@@ -2750,7 +2750,7 @@ pub unsafe fn zend_register_internal_enum(
             ce,
             &raw const backed_enum_methods as *const zend_function_entry,
             &raw mut (*ce).function_table,
-            (*executor_globals.current_module).type_0 as ::core::ffi::c_int,
+            (*(*executor_globals.as_ptr()).current_module).type_0 as ::core::ffi::c_int,
         );
         zend_class_implements(ce, 1 as ::core::ffi::c_int, zend_ce_backed_enum.get());
     }

@@ -2146,7 +2146,7 @@ unsafe fn donc_do_operation(
     match opcode as ::core::ffi::c_int {
         ZEND_ADD => {
             donc_add(result, op1, op2);
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 status = FAILURE;
@@ -2155,7 +2155,7 @@ unsafe fn donc_do_operation(
         }
         ZEND_MUL => {
             donc_mul(result, op1, op2);
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 status = FAILURE;
@@ -2700,7 +2700,7 @@ unsafe fn vm_interrupt_comparable_compare(
     {
         return zend_std_compare_objects(op1 as *mut zval, op2 as *mut zval);
     }
-    zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
+    zend_atomic_bool_store_ex(&raw mut (*executor_globals.as_ptr()).vm_interrupt, true_0 != 0);
     return if (*(&raw mut (*(*op1).value.obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize))
         .value

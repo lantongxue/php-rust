@@ -398,13 +398,13 @@ unsafe fn zend_restore_ini_entry_cb(
     let mut result: zend_result = FAILURE;
     if crate::zend_type_core::value_is_nonzero((*ini_entry).modified) {
         if (*ini_entry).on_modify.is_some() {
-            let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+            let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
             let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                 __jmpbuf: [0; 8],
                 __mask_was_saved: 0,
                 __saved_mask: __sigset_t { __val: [0; 16] },
             }; 1];
-            executor_globals.bailout = &raw mut __bailout;
+            (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
             if __sigsetjmp(
                 &raw mut __bailout as *mut __jmp_buf_tag,
                 0 as ::core::ffi::c_int,
@@ -419,7 +419,7 @@ unsafe fn zend_restore_ini_entry_cb(
                     stage,
                 ) as zend_result;
             }
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
         }
         if stage == ZEND_INI_STAGE_RUNTIME
             && result as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -456,9 +456,9 @@ unsafe fn free_ini_entry(mut zv: *mut zval) {
 }
 pub unsafe fn zend_ini_startup() {
     registered_zend_ini_directives.set(malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable);
-    executor_globals.ini_directives = registered_zend_ini_directives.get();
-    executor_globals.modified_ini_directives = ::core::ptr::null_mut::<HashTable>();
-    executor_globals.error_reporting_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
+    (*executor_globals.as_ptr()).ini_directives = registered_zend_ini_directives.get();
+    (*executor_globals.as_ptr()).modified_ini_directives = ::core::ptr::null_mut::<HashTable>();
+    (*executor_globals.as_ptr()).error_reporting_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     _zend_hash_init(
         registered_zend_ini_directives.get(),
         128 as uint32_t,
@@ -467,7 +467,7 @@ pub unsafe fn zend_ini_startup() {
     );
 }
 pub unsafe fn zend_ini_shutdown() {
-    zend_ini_dtor(executor_globals.ini_directives);
+    zend_ini_dtor((*executor_globals.as_ptr()).ini_directives);
 }
 pub unsafe fn zend_ini_dtor(mut ini_directives: *mut HashTable) {
     zend_hash_destroy(ini_directives);
@@ -475,9 +475,9 @@ pub unsafe fn zend_ini_dtor(mut ini_directives: *mut HashTable) {
 }
 
 pub unsafe fn zend_ini_deactivate() {
-    if crate::zend_type_core::ptr_is_present(executor_globals.modified_ini_directives.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).modified_ini_directives.is_null()) {
         let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
-        let mut __ht: *const HashTable = executor_globals.modified_ini_directives;
+        let mut __ht: *const HashTable = (*executor_globals.as_ptr()).modified_ini_directives;
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
@@ -500,83 +500,83 @@ pub unsafe fn zend_ini_deactivate() {
             }
             _p = _p.offset(1);
         }
-        zend_hash_destroy(executor_globals.modified_ini_directives);
+        zend_hash_destroy((*executor_globals.as_ptr()).modified_ini_directives);
         if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
-                _efree_8(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_8((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
-                _efree_16(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_16((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 24 as usize {
-                _efree_24(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_24((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 32 as usize {
-                _efree_32(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_32((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 40 as usize {
-                _efree_40(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_40((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 48 as usize {
-                _efree_48(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_48((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 56 as usize {
-                _efree_56(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_56((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 64 as usize {
-                _efree_64(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_64((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 80 as usize {
-                _efree_80(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_80((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 96 as usize {
-                _efree_96(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_96((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 112 as usize {
-                _efree_112(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_112((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 128 as usize {
-                _efree_128(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_128((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 160 as usize {
-                _efree_160(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_160((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 192 as usize {
-                _efree_192(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_192((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 224 as usize {
-                _efree_224(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_224((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 256 as usize {
-                _efree_256(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_256((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 320 as usize {
-                _efree_320(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_320((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 384 as usize {
-                _efree_384(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_384((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 448 as usize {
-                _efree_448(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_448((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 512 as usize {
-                _efree_512(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_512((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 640 as usize {
-                _efree_640(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_640((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 768 as usize {
-                _efree_768(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_768((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 896 as usize {
-                _efree_896(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_896((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1024 as usize {
-                _efree_1024(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_1024((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1280 as usize {
-                _efree_1280(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_1280((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1536 as usize {
-                _efree_1536(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_1536((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1792 as usize {
-                _efree_1792(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_1792((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 2048 as usize {
-                _efree_2048(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_2048((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 2560 as usize {
-                _efree_2560(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_2560((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 3072 as usize {
-                _efree_3072(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+                _efree_3072((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= ZEND_MM_MAX_LARGE_SIZE {
                 _efree_large(
-                    executor_globals.modified_ini_directives as *mut ::core::ffi::c_void,
+                    (*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void,
                     ::core::mem::size_of::<HashTable>() as size_t,
                 );
             } else {
                 _efree_huge(
-                    executor_globals.modified_ini_directives as *mut ::core::ffi::c_void,
+                    (*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void,
                     ::core::mem::size_of::<HashTable>() as size_t,
                 );
             }
         } else {
-            _efree(executor_globals.modified_ini_directives as *mut ::core::ffi::c_void);
+            _efree((*executor_globals.as_ptr()).modified_ini_directives as *mut ::core::ffi::c_void);
         }
-        executor_globals.modified_ini_directives = ::core::ptr::null_mut::<HashTable>();
+        (*executor_globals.as_ptr()).modified_ini_directives = ::core::ptr::null_mut::<HashTable>();
     }
 }
 unsafe fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
@@ -602,7 +602,7 @@ unsafe fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi
 }
 pub unsafe fn zend_ini_sort_entries() {
     zend_hash_sort(
-        executor_globals.ini_directives,
+        (*executor_globals.as_ptr()).ini_directives,
         Some(
             ini_key_compare,
         ),
@@ -807,7 +807,7 @@ pub unsafe fn zend_unregister_ini_entries_ex(
 ) {
     static mut ini_directives: *mut HashTable = ::core::ptr::null::<HashTable>() as *mut HashTable;
     if module_type == MODULE_TEMPORARY {
-        ini_directives = executor_globals.ini_directives;
+        ini_directives = (*executor_globals.as_ptr()).ini_directives;
     } else {
         ini_directives = registered_zend_ini_directives.get();
     }
@@ -913,7 +913,7 @@ pub unsafe fn zend_alter_ini_entry_ex(
     let mut duplicate: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut modifiable: uint8_t = 0;
     let mut modified: bool = false;
-    ini_entry = zend_hash_find_ptr(executor_globals.ini_directives, name as *mut zend_string)
+    ini_entry = zend_hash_find_ptr((*executor_globals.as_ptr()).ini_directives, name as *mut zend_string)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_absent(ini_entry.is_null()) {
         return FAILURE;
@@ -928,8 +928,8 @@ pub unsafe fn zend_alter_ini_entry_ex(
             return FAILURE;
         }
     }
-    if crate::zend_type_core::ptr_is_absent(executor_globals.modified_ini_directives.is_null()) {
-        executor_globals.modified_ini_directives = (if false {
+    if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).modified_ini_directives.is_null()) {
+        (*executor_globals.as_ptr()).modified_ini_directives = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -999,7 +999,7 @@ pub unsafe fn zend_alter_ini_entry_ex(
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
         _zend_hash_init(
-            executor_globals.modified_ini_directives,
+            (*executor_globals.as_ptr()).modified_ini_directives,
             8 as uint32_t,
             None,
             false,
@@ -1010,7 +1010,7 @@ pub unsafe fn zend_alter_ini_entry_ex(
         (*ini_entry).orig_modifiable = modifiable;
         (*ini_entry).modified = 1 as uint8_t;
         zend_hash_add_ptr(
-            executor_globals.modified_ini_directives,
+            (*executor_globals.as_ptr()).modified_ini_directives,
             (*ini_entry).name as *mut zend_string,
             ini_entry as *mut ::core::ffi::c_void,
         );
@@ -1046,7 +1046,7 @@ pub unsafe fn zend_restore_ini_entry(
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
-    ini_entry = zend_hash_find_ptr(executor_globals.ini_directives, name as *mut zend_string)
+    ini_entry = zend_hash_find_ptr((*executor_globals.as_ptr()).ini_directives, name as *mut zend_string)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_absent(ini_entry.is_null())
         || stage == ZEND_INI_STAGE_RUNTIME
@@ -1054,12 +1054,12 @@ pub unsafe fn zend_restore_ini_entry(
     {
         return FAILURE;
     }
-    if crate::zend_type_core::ptr_is_present(executor_globals.modified_ini_directives.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).modified_ini_directives.is_null()) {
         if zend_restore_ini_entry_cb(ini_entry, stage) as ::core::ffi::c_int
             == 0 as ::core::ffi::c_int
         {
             zend_hash_del(
-                executor_globals.modified_ini_directives,
+                (*executor_globals.as_ptr()).modified_ini_directives,
                 name as *mut zend_string,
             );
         } else {
@@ -1075,7 +1075,7 @@ pub unsafe fn zend_ini_long(
     mut orig: ::core::ffi::c_int,
 ) -> zend_long {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
-    ini_entry = zend_hash_str_find_ptr(executor_globals.ini_directives, name, name_length)
+    ini_entry = zend_hash_str_find_ptr((*executor_globals.as_ptr()).ini_directives, name, name_length)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_present(ini_entry.is_null()) {
         if crate::zend_type_core::value_is_nonzero(orig) && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
@@ -1108,7 +1108,7 @@ pub unsafe fn zend_ini_double(
     mut orig: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
-    ini_entry = zend_hash_str_find_ptr(executor_globals.ini_directives, name, name_length)
+    ini_entry = zend_hash_str_find_ptr((*executor_globals.as_ptr()).ini_directives, name, name_length)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_present(ini_entry.is_null()) {
         if crate::zend_type_core::value_is_nonzero(orig) && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
@@ -1165,7 +1165,7 @@ pub unsafe fn zend_ini_str_ex(
     mut exists: *mut bool,
 ) -> *mut zend_string {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
-    ini_entry = zend_hash_str_find_ptr(executor_globals.ini_directives, name, name_length)
+    ini_entry = zend_hash_str_find_ptr((*executor_globals.as_ptr()).ini_directives, name, name_length)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_present(ini_entry.is_null()) {
         if crate::zend_type_core::ptr_is_present(exists.is_null()) {
@@ -1208,7 +1208,7 @@ pub unsafe fn zend_ini_str(
 }
 pub unsafe fn zend_ini_get_value(mut name: *mut zend_string) -> *mut zend_string {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
-    ini_entry = zend_hash_find_ptr(executor_globals.ini_directives, name as *mut zend_string)
+    ini_entry = zend_hash_find_ptr((*executor_globals.as_ptr()).ini_directives, name as *mut zend_string)
         as *mut zend_ini_entry;
     if crate::zend_type_core::ptr_is_present(ini_entry.is_null()) {
         return if crate::zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {

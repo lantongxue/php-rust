@@ -2390,7 +2390,7 @@ unsafe fn php_zip_write_property(
             &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
             &raw mut (*name).val as *mut ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.error_zval;
+        return &raw mut (*executor_globals.as_ptr()).error_zval;
     }
     return zend_std_write_property(object, name, value as *mut zval, cache_slot)
         as *mut zval;
@@ -2413,7 +2413,7 @@ unsafe fn php_zip_read_property(
     if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         retval = php_zip_property_reader(obj, hnd, rv);
         if php_zend_type_core::ptr_is_absent(retval.is_null()) {
-            retval = &raw mut executor_globals.uninitialized_zval;
+            retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
     } else {
         retval = zend_std_read_property(
@@ -2515,7 +2515,7 @@ unsafe fn php_zip_get_properties(
             };
             ret = php_zip_property_reader(obj, hnd, &raw mut val);
             if php_zend_type_core::ptr_is_absent(ret.is_null()) {
-                ret = &raw mut executor_globals.uninitialized_zval;
+                ret = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
             }
             zend_hash_update(props, key as *mut zend_string, ret as *mut zval);
         }
@@ -2525,7 +2525,7 @@ unsafe fn php_zip_get_properties(
 }
 unsafe fn php_zip_progress_callback_free(mut ptr: *mut ::core::ffi::c_void) {
     let mut archive: *mut php_zip_archive = ptr as *mut php_zip_archive;
-    if !executor_globals.active {
+    if !(*executor_globals.as_ptr()).active {
         return;
     }
     if php_zend_type_core::ptr_is_present((*archive).progress_callback.function_handler.is_null()) {
@@ -2534,7 +2534,7 @@ unsafe fn php_zip_progress_callback_free(mut ptr: *mut ::core::ffi::c_void) {
 }
 unsafe fn php_zip_cancel_callback_free(mut ptr: *mut ::core::ffi::c_void) {
     let mut archive: *mut php_zip_archive = ptr as *mut php_zip_archive;
-    if !executor_globals.active {
+    if !(*executor_globals.as_ptr()).active {
         return;
     }
     if php_zend_type_core::ptr_is_present((*archive).cancel_callback.function_handler.is_null()) {
@@ -3145,7 +3145,7 @@ unsafe fn php_zip_entry_get_info(
     }
     if php_zend_type_core::ptr_is_absent((*zr_rsrc).zf.is_null())
         || !zend_hash_index_exists(
-            &raw mut executor_globals.regular_list,
+            &raw mut (*executor_globals.as_ptr()).regular_list,
             (*zr_rsrc).zip_rsrc_handle as zend_ulong,
         )
     {

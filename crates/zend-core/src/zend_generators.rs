@@ -1047,19 +1047,19 @@ unsafe fn zend_generator_dtor_storage(mut object: *mut zend_object) {
             zend_generator_cleanup_unfinished_execution(generator, ex, (*try_catch_0).finally_op);
             let mut old_exception: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
             let mut old_opline_before_exception: *const zend_op = ::core::ptr::null::<zend_op>();
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-                    && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).opline.is_null())
-                    && (*(*executor_globals.current_execute_data).opline).opcode
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+                    && crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).opline.is_null())
+                    && (*(*(*executor_globals.as_ptr()).current_execute_data).opline).opcode
                         as ::core::ffi::c_int
                         == ZEND_HANDLE_EXCEPTION
                 {
-                    (*executor_globals.current_execute_data).opline =
-                        executor_globals.opline_before_exception;
-                    old_opline_before_exception = executor_globals.opline_before_exception;
+                    (*(*executor_globals.as_ptr()).current_execute_data).opline =
+                        (*executor_globals.as_ptr()).opline_before_exception;
+                    old_opline_before_exception = (*executor_globals.as_ptr()).opline_before_exception;
                 }
-                old_exception = executor_globals.exception;
-                executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+                old_exception = (*executor_globals.as_ptr()).exception;
+                (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
             }
             (*fast_call).value.obj = ::core::ptr::null_mut::<zend_object>();
             (*fast_call).u2.opline_num = -(1 as ::core::ffi::c_int) as uint32_t;
@@ -1075,14 +1075,14 @@ unsafe fn zend_generator_dtor_storage(mut object: *mut zend_object) {
             zend_generator_resume(generator);
             if crate::zend_type_core::ptr_is_present(old_exception.is_null()) {
                 if crate::zend_type_core::ptr_is_present(old_opline_before_exception.is_null()) {
-                    (*executor_globals.current_execute_data).opline =
-                        &raw mut executor_globals.exception_op as *mut zend_op;
-                    executor_globals.opline_before_exception = old_opline_before_exception;
+                    (*(*executor_globals.as_ptr()).current_execute_data).opline =
+                        &raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op;
+                    (*executor_globals.as_ptr()).opline_before_exception = old_opline_before_exception;
                 }
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                    zend_exception_set_previous(executor_globals.exception, old_exception);
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+                    zend_exception_set_previous((*executor_globals.as_ptr()).exception, old_exception);
                 } else {
-                    executor_globals.exception = old_exception;
+                    (*executor_globals.as_ptr()).exception = old_exception;
                 }
             }
             break;
@@ -1339,13 +1339,13 @@ unsafe fn zend_generator_throw_exception(
         return FAILURE;
     }
     let mut original_execute_data: *mut zend_execute_data =
-        executor_globals.current_execute_data as *mut zend_execute_data;
-    executor_globals.current_execute_data = (*generator).execute_data as *mut _zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
+    (*executor_globals.as_ptr()).current_execute_data = (*generator).execute_data as *mut _zend_execute_data;
     (*(*generator).execute_data).prev_execute_data = original_execute_data;
     if crate::zend_type_core::ptr_is_present(exception.is_null()) {
         zend_throw_exception_object(exception);
     } else {
-        zend_rethrow_exception(executor_globals.current_execute_data as *mut zend_execute_data);
+        zend_rethrow_exception((*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data);
     }
     if (zval_get_type(&raw const (*generator).values) as ::core::ffi::c_int
         != 0 as ::core::ffi::c_int)
@@ -1353,7 +1353,7 @@ unsafe fn zend_generator_throw_exception(
         zval_ptr_dtor(&raw mut (*generator).values);
         (*generator).values.u1.type_info = IS_UNDEF as uint32_t;
     }
-    executor_globals.current_execute_data = original_execute_data as *mut _zend_execute_data;
+    (*executor_globals.as_ptr()).current_execute_data = original_execute_data as *mut _zend_execute_data;
     return SUCCESS;
 }
 unsafe fn zend_generator_add_child(
@@ -1501,7 +1501,7 @@ pub unsafe fn zend_generator_update_current(
     (*old_root).node.ptr.leaf = ::core::ptr::null_mut::<zend_generator>();
     let mut new_root_parent: *mut zend_generator = (*new_root).node.parent;
     zend_generator_remove_child(&raw mut (*new_root_parent).node, new_root);
-    if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+    if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
         && (zval_gc_flags((*generator).std.gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) as uint32_t
             == 0 as uint32_t)
@@ -1510,8 +1510,8 @@ pub unsafe fn zend_generator_update_current(
         if (*yield_from).opcode as ::core::ffi::c_int == ZEND_YIELD_FROM {
             if zval_get_type(&raw const (*new_root_parent).retval) as ::core::ffi::c_int == IS_UNDEF {
                 let mut original_execute_data: *mut zend_execute_data =
-                    executor_globals.current_execute_data as *mut zend_execute_data;
-                executor_globals.current_execute_data =
+                    (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
+                (*executor_globals.as_ptr()).current_execute_data =
                     (*new_root).execute_data as *mut _zend_execute_data;
                 if new_root == generator {
                     (*(*new_root).execute_data).prev_execute_data = original_execute_data;
@@ -1526,7 +1526,7 @@ pub unsafe fn zend_generator_update_current(
                         as *const ::core::ffi::c_char,
                     0 as zend_long,
                 );
-                executor_globals.current_execute_data =
+                (*executor_globals.as_ptr()).current_execute_data =
                     original_execute_data as *mut _zend_execute_data;
                 if crate::zend_type_core::flags_are_clear((*old_root).flags as ::core::ffi::c_int, ZEND_GENERATOR_CURRENTLY_RUNNING as ::core::ffi::c_int)
                 {
@@ -1670,7 +1670,7 @@ unsafe fn zend_generator_get_next_delegated_value(
             (*(*iter).funcs)
                 .move_forward
                 .expect("non-null function pointer")(iter as *mut zend_object_iterator);
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 current_block = 5192072679463278599;
             } else {
@@ -1694,7 +1694,7 @@ unsafe fn zend_generator_get_next_delegated_value(
                         .expect("non-null function pointer")(
                         iter as *mut zend_object_iterator
                     ) as *mut zval;
-                    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                         || crate::zend_type_core::ptr_is_absent(value.is_null())
@@ -1719,7 +1719,7 @@ unsafe fn zend_generator_get_next_delegated_value(
                                 iter as *mut zend_object_iterator,
                                 &raw mut (*generator).key,
                             );
-                            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
@@ -1780,7 +1780,7 @@ pub unsafe fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
                 return;
             }
         }
-        if crate::zend_type_core::ptr_is_present(executor_globals.active_fiber.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).active_fiber.is_null()) {
             (*orig_generator).flags = ((*orig_generator).flags as ::core::ffi::c_int
                 | ZEND_GENERATOR_IN_FIBER as ::core::ffi::c_int)
                 as uint8_t;
@@ -1791,11 +1791,11 @@ pub unsafe fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
         (*orig_generator).flags = ((*orig_generator).flags as ::core::ffi::c_int
             & !(ZEND_GENERATOR_AT_FIRST_YIELD as ::core::ffi::c_int))
             as uint8_t;
-        original_execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
-        original_jit_trace_num = executor_globals.jit_trace_num;
-        executor_globals.current_execute_data =
+        original_execute_data = (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
+        original_jit_trace_num = (*executor_globals.as_ptr()).jit_trace_num;
+        (*executor_globals.as_ptr()).current_execute_data =
             (*generator).execute_data as *mut _zend_execute_data;
-        executor_globals.jit_trace_num = 0 as uint32_t;
+        (*executor_globals.as_ptr()).jit_trace_num = 0 as uint32_t;
         if generator == orig_generator {
             (*(*generator).execute_data).prev_execute_data = original_execute_data;
         } else {
@@ -1814,9 +1814,9 @@ pub unsafe fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
                 as ::core::ffi::c_long
                 != 0
             {
-                executor_globals.current_execute_data =
+                (*executor_globals.as_ptr()).current_execute_data =
                     original_execute_data as *mut _zend_execute_data;
-                executor_globals.jit_trace_num = original_jit_trace_num;
+                (*executor_globals.as_ptr()).jit_trace_num = original_jit_trace_num;
                 (*orig_generator).flags = ((*orig_generator).flags as ::core::ffi::c_int
                     & !(ZEND_GENERATOR_IN_FIBER as ::core::ffi::c_int))
                     as uint8_t;
@@ -1854,21 +1854,21 @@ pub unsafe fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
             (*generator).frozen_call_stack =
                 zend_generator_freeze_call_stack((*generator).execute_data);
         }
-        executor_globals.current_execute_data = original_execute_data as *mut _zend_execute_data;
-        executor_globals.jit_trace_num = original_jit_trace_num;
-        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        (*executor_globals.as_ptr()).current_execute_data = original_execute_data as *mut _zend_execute_data;
+        (*executor_globals.as_ptr()).jit_trace_num = original_jit_trace_num;
+        if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             if generator == orig_generator {
                 zend_generator_close(generator, false);
-                if crate::zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
+                if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null()) {
                     zend_throw_exception_internal(::core::ptr::null_mut::<zend_object>());
-                } else if crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-                    && (*(*executor_globals.current_execute_data).func)
+                } else if crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+                    && (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                         .common
                         .type_0 as ::core::ffi::c_int
                         != ZEND_INTERNAL_FUNCTION
                 {
                     zend_rethrow_exception(
-                        executor_globals.current_execute_data as *mut zend_execute_data,
+                        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
                     );
                 }
             } else {
@@ -2302,7 +2302,7 @@ pub unsafe fn zim_Generator_getReturn(
     }
     generator = (*execute_data).This.value.obj as *mut zend_generator;
     zend_generator_ensure_initialized(generator);
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if zval_get_type(&raw const (*generator).retval) as ::core::ffi::c_int == IS_UNDEF {
@@ -2661,7 +2661,7 @@ pub(crate) unsafe fn zend_observer_fcall_end(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if execute_data == executor_globals.current_observed_frame {
+    if execute_data == (*executor_globals.as_ptr()).current_observed_frame {
         zend_observer_fcall_end_prechecked(execute_data, return_value);
     }
 }
