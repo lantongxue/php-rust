@@ -1859,26 +1859,24 @@ fn ir_new_live_range(
     start: ir_live_pos,
     end: ir_live_pos,
 ) -> *mut ir_live_interval {
-    unsafe {
     let ival = ir_arena_alloc(
-        &mut (*ctx).arena,
+        &mut php_zend_helpers::ptr_mut(ctx).arena,
         core::mem::size_of::<ir_live_interval>(),
     ) as *mut ir_live_interval;
-    (*ival).type_ = IR_VOID;
-    (*ival).reg = IR_REG_NONE;
-    (*ival).flags = 0;
-    (*ival).vreg = v;
-    (*ival).stack_spill_pos = -1;
-    (*ival).range.start = start;
-    (*ival).range.end = end;
-    (*ival).end = end;
-    (*ival).range.next = core::ptr::null_mut();
-    (*ival).use_pos = core::ptr::null_mut();
-    (*ival).next = core::ptr::null_mut();
+    php_zend_helpers::ptr_mut(ival).type_ = IR_VOID;
+    php_zend_helpers::ptr_mut(ival).reg = IR_REG_NONE;
+    php_zend_helpers::ptr_mut(ival).flags = 0;
+    php_zend_helpers::ptr_mut(ival).vreg = v;
+    php_zend_helpers::ptr_mut(ival).stack_spill_pos = -1;
+    php_zend_helpers::ptr_mut(ival).range.start = start;
+    php_zend_helpers::ptr_mut(ival).range.end = end;
+    php_zend_helpers::ptr_mut(ival).end = end;
+    php_zend_helpers::ptr_mut(ival).range.next = core::ptr::null_mut();
+    php_zend_helpers::ptr_mut(ival).use_pos = core::ptr::null_mut();
+    php_zend_helpers::ptr_mut(ival).next = core::ptr::null_mut();
     set_ival_at(ctx, v as u32, ival);
     ival
     }
-}
 
 fn alloc_live_range(ctx: *mut ir_ctx) -> *mut ir_live_range {
     unsafe {
@@ -3011,9 +3009,8 @@ fn ir_vregs_coalesce(
     from: ir_ref,
     to: ir_ref,
 ) {
-    unsafe {
-    let f1 = (*ival_at(ctx, v1)).flags;
-    let f2 = (*ival_at(ctx, v2)).flags;
+    let f1 = php_zend_helpers::ptr_mut(ival_at(ctx, v1)).flags;
+    let f2 = php_zend_helpers::ptr_mut(ival_at(ctx, v2)).flags;
     if php_zend_type_core::flags_any_set(f1, IR_LIVE_INTERVAL_COALESCED) && php_zend_type_core::flags_are_clear(f2, IR_LIVE_INTERVAL_COALESCED) {
         ir_vregs_join(ctx, v1, v2);
         set_vreg_of(ctx, to, v1);
@@ -3024,7 +3021,7 @@ fn ir_vregs_coalesce(
         ir_vregs_join(ctx, v1, v2);
         if php_zend_type_core::flags_any_set(f2, IR_LIVE_INTERVAL_COALESCED) {
             let mut i: ir_ref = 1;
-            while i < (*ctx).insns_count {
+            while i < php_zend_helpers::ptr_mut(ctx).insns_count {
                 if vreg_of(ctx, i) == v2 {
                     set_vreg_of(ctx, i, v1);
                 }
@@ -3037,7 +3034,7 @@ fn ir_vregs_coalesce(
         ir_vregs_join(ctx, v2, v1);
         if php_zend_type_core::flags_any_set(f1, IR_LIVE_INTERVAL_COALESCED) {
             let mut i: ir_ref = 1;
-            while i < (*ctx).insns_count {
+            while i < php_zend_helpers::ptr_mut(ctx).insns_count {
                 if vreg_of(ctx, i) == v1 {
                     set_vreg_of(ctx, i, v2);
                 }
@@ -3048,7 +3045,6 @@ fn ir_vregs_coalesce(
         }
     }
     }
-}
 
 /// ir_add_phi_move (ir_ra.c:1740-1755).
 fn ir_add_phi_move(ctx: *mut ir_ctx, b: u32, from: ir_ref, to: ir_ref) {
@@ -4709,7 +4705,6 @@ fn ir_fix_dessa_tmps(
     to: ir_ref,
     data: *mut c_void,
 ) -> c_int {
-    unsafe {
     let bb = data as *mut ir_block;
     let mut tmp_reg = ir_tmp_reg { num: 0, type_: 0, start: 0, end: 0 };
     if php_zend_type_core::value_is_zero(to) {
@@ -4741,12 +4736,11 @@ fn ir_fix_dessa_tmps(
     } else {
         return 1;
     }
-    if !ir_has_tmp(ctx, (*bb).end, tmp_reg.num as i32) {
-        ir_add_tmp(ctx, (*bb).end, (*bb).end, tmp_reg.num as i32, tmp_reg);
+    if !ir_has_tmp(ctx, php_zend_helpers::ptr_mut(bb).end, tmp_reg.num as i32) {
+        ir_add_tmp(ctx, php_zend_helpers::ptr_mut(bb).end, php_zend_helpers::ptr_mut(bb).end, tmp_reg.num as i32, tmp_reg);
     }
     1
     }
-}
 
 /// ir_ival_spill_for_fuse_load (ir_ra.c:3419-3444;
 /// #if IR_DEBUG assert maps to nothing).

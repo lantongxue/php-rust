@@ -3731,7 +3731,6 @@ pub fn server_ub_write(bytes: &[u8]) -> bool {
 pub fn sapi_cli_server_send_headers(
     _sapi_headers: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if crate::harness::server_discard_headers() {
         return 1;
     }
@@ -3741,7 +3740,7 @@ pub fn sapi_cli_server_send_headers(
         None => return 1,
     };
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
-    if (*sg).request_info.no_headers || client.headers_written {
+    if php_zend_helpers::ptr_mut(sg).request_info.no_headers || client.headers_written {
         return 1;
     }
     let (status, _) = crate::harness::server_response_headers();
@@ -3766,7 +3765,6 @@ pub fn sapi_cli_server_send_headers(
         3
     }
     }
-}
 
 fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
     // Round 54: C clears PG(last_error_*) at the previous request's

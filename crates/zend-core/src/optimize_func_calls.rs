@@ -291,11 +291,10 @@ fn zend_delete_call_instructions(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
 ) {
-    unsafe {
     let mut call: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     loop {
         let mut current_block_23: u64;
-        match (*opline).opcode as ::core::ffi::c_int {
+        match php_zend_helpers::ptr_mut(opline).opcode as ::core::ffi::c_int {
             ZEND_INIT_FCALL_BY_NAME
             | ZEND_INIT_NS_FCALL_BY_NAME
             | ZEND_INIT_STATIC_METHOD_CALL
@@ -303,13 +302,13 @@ fn zend_delete_call_instructions(
             | ZEND_INIT_FCALL
             | ZEND_INIT_PARENT_PROPERTY_HOOK_CALL => {
                 if call == 0 as ::core::ffi::c_int {
-                    (*opline).opcode = ZEND_NOP as uint8_t;
-                    (*opline).op1_type = IS_UNUSED as uint8_t;
-                    (*opline).op1.num = -(1 as ::core::ffi::c_int) as uint32_t;
-                    (*opline).op2_type = IS_UNUSED as uint8_t;
-                    (*opline).op2.num = -(1 as ::core::ffi::c_int) as uint32_t;
-                    (*opline).result_type = IS_UNUSED as uint8_t;
-                    (*opline).result.num = -(1 as ::core::ffi::c_int) as uint32_t;
+                    php_zend_helpers::ptr_mut(opline).opcode = ZEND_NOP as uint8_t;
+                    php_zend_helpers::ptr_mut(opline).op1_type = IS_UNUSED as uint8_t;
+                    php_zend_helpers::ptr_mut(opline).op1.num = -(1 as ::core::ffi::c_int) as uint32_t;
+                    php_zend_helpers::ptr_mut(opline).op2_type = IS_UNUSED as uint8_t;
+                    php_zend_helpers::ptr_mut(opline).op2.num = -(1 as ::core::ffi::c_int) as uint32_t;
+                    php_zend_helpers::ptr_mut(opline).result_type = IS_UNUSED as uint8_t;
+                    php_zend_helpers::ptr_mut(opline).result.num = -(1 as ::core::ffi::c_int) as uint32_t;
                     return;
                 }
                 current_block_23 = 8366597546141276253;
@@ -341,10 +340,9 @@ fn zend_delete_call_instructions(
             }
             _ => {}
         }
-        opline = opline.offset(-1);
+        opline = opline.wrapping_offset(-1);
     }
     }
-}
 fn zend_try_inline_call(
     mut op_array: *mut zend_op_array,
     mut fcall: *mut zend_op,

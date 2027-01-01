@@ -350,63 +350,61 @@ pub fn lxb_unicode_normalization_form_set(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut form: lxb_unicode_form_t,
 ) -> lxb_status_t {
-    unsafe {
     match form as ::core::ffi::c_uint {
         0 => {
-            (*uc).decomposition = Some(
+            php_zend_helpers::ptr_mut(uc).decomposition = Some(
                 lxb_unicode_canonical_decomposition
                    ,
             );
-            (*uc).composition = Some(
+            php_zend_helpers::ptr_mut(uc).composition = Some(
                 lxb_unicode_canonical
                    ,
             );
-            (*uc).quick_type = (LXB_UNICODE_QUICK_NFC_NO as ::core::ffi::c_int
+            php_zend_helpers::ptr_mut(uc).quick_type = (LXB_UNICODE_QUICK_NFC_NO as ::core::ffi::c_int
                 | LXB_UNICODE_QUICK_NFC_MAYBE as ::core::ffi::c_int)
                 as lxb_unicode_quick_type_t;
         }
         1 => {
-            (*uc).decomposition = Some(
+            php_zend_helpers::ptr_mut(uc).decomposition = Some(
                 lxb_unicode_canonical_decomposition
                    ,
             );
-            (*uc).composition = Some(
+            php_zend_helpers::ptr_mut(uc).composition = Some(
                 lxb_unicode_compatibility
                    ,
             );
-            (*uc).quick_type = LXB_UNICODE_QUICK_NFD_NO as ::core::ffi::c_int
+            php_zend_helpers::ptr_mut(uc).quick_type = LXB_UNICODE_QUICK_NFD_NO as ::core::ffi::c_int
                 as lxb_unicode_quick_type_t;
         }
         2 => {
-            (*uc).decomposition = Some(
+            php_zend_helpers::ptr_mut(uc).decomposition = Some(
                 lxb_unicode_compatibility_decomposition
                    ,
             );
-            (*uc).composition = Some(
+            php_zend_helpers::ptr_mut(uc).composition = Some(
                 lxb_unicode_canonical
                    ,
             );
-            (*uc).quick_type = (LXB_UNICODE_QUICK_NFKC_NO as ::core::ffi::c_int
+            php_zend_helpers::ptr_mut(uc).quick_type = (LXB_UNICODE_QUICK_NFKC_NO as ::core::ffi::c_int
                 | LXB_UNICODE_QUICK_NFKC_MAYBE as ::core::ffi::c_int)
                 as lxb_unicode_quick_type_t;
         }
         3 => {
-            (*uc).decomposition = Some(
+            php_zend_helpers::ptr_mut(uc).decomposition = Some(
                 lxb_unicode_compatibility_decomposition
                    ,
             );
-            (*uc).composition = Some(
+            php_zend_helpers::ptr_mut(uc).composition = Some(
                 lxb_unicode_compatibility
                    ,
             );
-            (*uc).quick_type = LXB_UNICODE_QUICK_NFKD_NO as ::core::ffi::c_int
+            php_zend_helpers::ptr_mut(uc).quick_type = LXB_UNICODE_QUICK_NFKD_NO as ::core::ffi::c_int
                 as lxb_unicode_quick_type_t;
         }
         _ => return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t,
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lxb_unicode_flush(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cb: lexbor_serialize_cb_f,

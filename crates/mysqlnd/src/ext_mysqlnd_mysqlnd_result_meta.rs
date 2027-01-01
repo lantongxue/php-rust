@@ -953,14 +953,13 @@ fn mysqlnd_mysqlnd_res_meta_read_metadata_pub(
     }
 }
 fn mysqlnd_mysqlnd_res_meta_free_pub(mut meta: *mut MYSQLND_RES_METADATA) {
-    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut fields: *mut MYSQLND_FIELD = ::core::ptr::null_mut::<MYSQLND_FIELD>();
     DBG_ENTER(b"mysqlnd_res_meta::free\0" as *const u8 as *const ::core::ffi::c_char);
-    fields = (*meta).fields;
+    fields = php_zend_helpers::ptr_mut(meta).fields;
     if php_zend_type_core::ptr_is_present(fields.is_null()) {
         DBG_INF(b"Freeing fields metadata\0" as *const u8 as *const ::core::ffi::c_char);
-        i = (*meta).field_count as ::core::ffi::c_int;
+        i = php_zend_helpers::ptr_mut(meta).field_count as ::core::ffi::c_int;
         loop {
             let fresh2 = i;
             i = i - 1;
@@ -968,14 +967,13 @@ fn mysqlnd_mysqlnd_res_meta_free_pub(mut meta: *mut MYSQLND_RES_METADATA) {
                 break;
             }
             let fresh3 = fields;
-            fields = fields.offset(1);
+            fields = fields.wrapping_offset(1);
             php_mysqlnd_free_field_metadata(fresh3);
         }
-        (*meta).fields = ::core::ptr::null_mut::<MYSQLND_FIELD>();
+        php_zend_helpers::ptr_mut(meta).fields = ::core::ptr::null_mut::<MYSQLND_FIELD>();
     }
     DBG_INF(b"Freeing metadata structure\0" as *const u8 as *const ::core::ffi::c_char);
     }
-}
 fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
     mut result: *mut MYSQLND_RES,
     meta: *const MYSQLND_RES_METADATA,

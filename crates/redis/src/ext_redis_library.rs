@@ -9373,16 +9373,15 @@ pub extern "C" fn redis_sock_reconnect(
 pub extern "C" fn redis_sock_server_open(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_present(redis_sock.is_null()) {
         let mut current_block_5: u64;
-        match (*redis_sock).status as ::core::ffi::c_int {
+        match php_zend_helpers::ptr_mut(redis_sock).status as ::core::ffi::c_int {
             -1 => return FAILURE as ::core::ffi::c_int,
             0 => {
                 if redis_sock_connect(redis_sock) != SUCCESS as ::core::ffi::c_int {
                     current_block_5 = 11650488183268122163;
                 } else {
-                    (*redis_sock).status = REDIS_SOCK_STATUS_CONNECTED;
+                    php_zend_helpers::ptr_mut(redis_sock).status = REDIS_SOCK_STATUS_CONNECTED;
                     current_block_5 = 11425988700732901123;
                 }
             }
@@ -9402,7 +9401,7 @@ pub extern "C" fn redis_sock_server_open(
                 if redis_sock_auth(redis_sock) != SUCCESS as ::core::ffi::c_int {
                     current_block_5 = 11650488183268122163;
                 } else {
-                    (*redis_sock).status = REDIS_SOCK_STATUS_AUTHENTICATED;
+                    php_zend_helpers::ptr_mut(redis_sock).status = REDIS_SOCK_STATUS_AUTHENTICATED;
                     current_block_5 = 9042582797994874883;
                 }
             }
@@ -9410,12 +9409,12 @@ pub extern "C" fn redis_sock_server_open(
         }
         match current_block_5 {
             9042582797994874883 => {
-                if php_zend_type_core::value_is_nonzero((*redis_sock).dbNumber)
+                if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(redis_sock).dbNumber)
                     && redis_select_db(redis_sock) != SUCCESS as ::core::ffi::c_int
                 {
                     current_block_5 = 11650488183268122163;
                 } else {
-                    (*redis_sock).status = REDIS_SOCK_STATUS_READY;
+                    php_zend_helpers::ptr_mut(redis_sock).status = REDIS_SOCK_STATUS_READY;
                     current_block_5 = 3945856837529401131;
                 }
             }
@@ -9428,7 +9427,6 @@ pub extern "C" fn redis_sock_server_open(
     }
     return FAILURE as ::core::ffi::c_int;
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_sock_disconnect(
     mut redis_sock: *mut RedisSock,

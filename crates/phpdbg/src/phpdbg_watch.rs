@@ -3422,35 +3422,33 @@ pub fn phpdbg_dissociate_watch_element(
     mut element: *mut phpdbg_watch_element,
     mut until: *mut phpdbg_watch_element,
 ) {
-    unsafe {
     let mut child: *mut phpdbg_watch_element = element;
-    if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
         phpdbg_backup_watch_element(element);
         phpdbg_remove_watch_element_recursively(element);
         return;
     }
-    while (*child).child != until {
-        child = (*child).child as *mut phpdbg_watch_element;
-        if php_zend_type_core::flags_any_set((*child).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
+    while php_zend_helpers::ptr_mut(child).child != until {
+        child = php_zend_helpers::ptr_mut(child).child as *mut phpdbg_watch_element;
+        if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(child).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
             phpdbg_backup_watch_element(child);
             phpdbg_remove_watch_element_recursively(child);
-            (*child).child = ::core::ptr::null_mut::<_phpdbg_watch_element>();
+            php_zend_helpers::ptr_mut(child).child = ::core::ptr::null_mut::<_phpdbg_watch_element>();
             break;
         } else {
-            if php_zend_type_core::ptr_is_absent((*child).child.is_null())
-                || php_zend_type_core::flags_any_set((*child).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT)
+            if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(child).child.is_null())
+                || php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(child).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT)
             {
                 phpdbg_backup_watch_element(child);
             }
             phpdbg_clean_watch_element(child);
         }
     }
-    if php_zend_type_core::ptr_is_absent((*element).child.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(element).child.is_null()) {
         phpdbg_backup_watch_element(element);
     }
     phpdbg_clean_watch_element(element);
     }
-}
 pub fn phpdbg_free_watch_element_tree(
     mut element: *mut phpdbg_watch_element,
 ) {

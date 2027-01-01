@@ -2043,22 +2043,20 @@ pub fn zm_activate_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    (*soap_globals.as_ptr()).typemap = ::core::ptr::null_mut::<HashTable>();
-    (*soap_globals.as_ptr()).use_soap_error_handler = false;
-    (*soap_globals.as_ptr()).error_code = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut __z: *mut zval = &raw mut (*soap_globals.as_ptr()).error_object;
-    (*__z).value.obj = ::core::ptr::null_mut::<zend_object>();
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*soap_globals.as_ptr()).sdl = ::core::ptr::null_mut::<_sdl>();
-    (*soap_globals.as_ptr()).soap_version = SOAP_1_1;
-    (*soap_globals.as_ptr()).encoding = ::core::ptr::null_mut::<xmlCharEncodingHandler>();
-    (*soap_globals.as_ptr()).class_map = ::core::ptr::null_mut::<HashTable>();
-    (*soap_globals.as_ptr()).features = 0 as ::core::ffi::c_int;
-    (*soap_globals.as_ptr()).ref_map = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(soap_globals.as_ptr()).typemap = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(soap_globals.as_ptr()).use_soap_error_handler = false;
+    php_zend_helpers::ptr_mut(soap_globals.as_ptr()).error_code = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    let mut __z: *mut zval = &raw mut php_zend_helpers::ptr_mut(soap_globals.as_ptr()).error_object;
+    php_zend_helpers::ptr_mut(__z).value.obj = ::core::ptr::null_mut::<zend_object>();
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    php_zend_helpers::ptr_mut(soap_globals.as_ptr()).sdl = ::core::ptr::null_mut::<_sdl>();
+    php_zend_helpers::ptr_mut(soap_globals.as_ptr()).soap_version = SOAP_1_1;
+    php_zend_helpers::ptr_mut(soap_globals.as_ptr()).encoding = ::core::ptr::null_mut::<xmlCharEncodingHandler>();
+    php_zend_helpers::ptr_mut(soap_globals.as_ptr()).class_map = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(soap_globals.as_ptr()).features = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(soap_globals.as_ptr()).ref_map = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
     }
-}
 pub fn zm_startup_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

@@ -5546,66 +5546,64 @@ fn exif_get_sectionname(
 fn exif_get_tag_table(
     mut section: ::core::ffi::c_int,
 ) -> tag_table_type {
-    unsafe {
     match section {
         SECTION_FILE => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_COMPUTED => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_ANY_TAG => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_IFD0 => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_THUMBNAIL => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_COMMENT => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_APP0 => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_EXIF => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_FPIX => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_GPS => {
             return (&raw const tag_table_GPS as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_INTEROP => {
             return (&raw const tag_table_IOP as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_APP12 => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         SECTION_WINXP => {
             return (&raw const tag_table_IFD as *const tag_info_type)
-                .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
         }
         _ => {}
     }
     return (&raw const tag_table_IFD as *const tag_info_type)
-        .offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
+        .wrapping_offset(0 as ::core::ffi::c_int as isize) as tag_table_type;
     }
-}
 fn exif_get_sectionlist(
     mut sectionlist: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {

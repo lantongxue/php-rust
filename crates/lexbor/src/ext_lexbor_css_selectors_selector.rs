@@ -2056,14 +2056,13 @@ pub fn lxb_css_selector_serialize_anb_of(
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     let mut status: lxb_status_t = 0;
     static of: [lxb_char_t; 5] = { const __S: &[u8; 5] = b" of \0"; let mut __a = [0 as lxb_char_t; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    status = lxb_css_syntax_anb_serialize(&raw mut (*anbof).anb, cb, ctx);
+    status = lxb_css_syntax_anb_serialize(&raw mut php_zend_helpers::ptr_mut(anbof).anb, cb, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    if php_zend_type_core::ptr_is_present((*anbof).of.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(anbof).of.is_null()) {
         status = cb
             .expect(
                 "non-null function pointer",
@@ -2076,11 +2075,10 @@ pub fn lxb_css_selector_serialize_anb_of(
         if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return status;
         }
-        return lxb_css_selector_serialize_list_chain((*anbof).of, cb, ctx);
+        return lxb_css_selector_serialize_list_chain(php_zend_helpers::ptr_mut(anbof).of, cb, ctx);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lxb_css_selector_combinator(
     mut selector: *mut lxb_css_selector_t,
     mut out_length: *mut size_t,

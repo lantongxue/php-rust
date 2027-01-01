@@ -11940,7 +11940,6 @@ fn binary_op_result_type(
     mut result_var: ::core::ffi::c_int,
     mut optimization_level: zend_long,
 ) -> uint32_t {
-    unsafe {
     let mut tmp: uint32_t = 0 as uint32_t;
     let mut t1_type: uint32_t = t1 & MAY_BE_ANY as uint32_t
         | (if crate::zend_type_core::flags_any_set(t1, MAY_BE_UNDEF as uint32_t) {
@@ -12102,10 +12101,10 @@ fn binary_op_result_type(
                 _ => {
                     let mut current_block_8: u64;
                     if result_var < 0 as ::core::ffi::c_int
-                        || !(*(*ssa).var_info.wrapping_offset(result_var as isize)).has_range()
-                        || (*(*ssa).var_info.wrapping_offset(result_var as isize)).range.underflow
+                        || !php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).var_info.wrapping_offset(result_var as isize)).has_range()
+                        || php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).var_info.wrapping_offset(result_var as isize)).range.underflow
                             as ::core::ffi::c_int != 0
-                        || (*(*ssa).var_info.wrapping_offset(result_var as isize)).range.overflow
+                        || php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).var_info.wrapping_offset(result_var as isize)).range.overflow
                             as ::core::ffi::c_int != 0
                     {
                         current_block_8 = 10879442775620481940;
@@ -12152,10 +12151,10 @@ fn binary_op_result_type(
                 _ => {
                     let mut current_block_30: u64;
                     if result_var < 0 as ::core::ffi::c_int
-                        || !(*(*ssa).var_info.wrapping_offset(result_var as isize)).has_range()
-                        || (*(*ssa).var_info.wrapping_offset(result_var as isize)).range.underflow
+                        || !php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).var_info.wrapping_offset(result_var as isize)).has_range()
+                        || php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).var_info.wrapping_offset(result_var as isize)).range.underflow
                             as ::core::ffi::c_int != 0
-                        || (*(*ssa).var_info.wrapping_offset(result_var as isize)).range.overflow
+                        || php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).var_info.wrapping_offset(result_var as isize)).range.overflow
                             as ::core::ffi::c_int != 0
                     {
                         current_block_30 = 9828876828309294594;
@@ -12236,7 +12235,6 @@ fn binary_op_result_type(
     }
     return tmp;
     }
-}
 fn zend_convert_type_declaration_mask(
     mut type_mask: uint32_t,
 ) -> uint32_t {

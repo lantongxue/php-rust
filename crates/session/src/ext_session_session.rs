@@ -8354,9 +8354,8 @@ pub fn zif_session_register_shutdown(
     }
 }
 fn php_rinit_session(mut auto_start: bool) -> zend_result {
-    unsafe {
     php_rinit_session_globals();
-    (*ps_globals.as_ptr()).mod_0 = ::core::ptr::null::<ps_module>();
+    php_zend_helpers::ptr_mut(ps_globals.as_ptr()).mod_0 = ::core::ptr::null::<ps_module>();
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -8367,9 +8366,9 @@ fn php_rinit_session(mut auto_start: bool) -> zend_result {
         false_0,
     );
     if php_zend_type_core::ptr_is_present(value.is_null()) {
-        (*ps_globals.as_ptr()).mod_0 = _php_find_ps_module(value);
+        php_zend_helpers::ptr_mut(ps_globals.as_ptr()).mod_0 = _php_find_ps_module(value);
     }
-    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).serializer.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(ps_globals.as_ptr()).serializer.is_null()) {
         let mut value_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
@@ -8380,12 +8379,12 @@ fn php_rinit_session(mut auto_start: bool) -> zend_result {
             false_0,
         );
         if php_zend_type_core::ptr_is_present(value_0.is_null()) {
-            (*ps_globals.as_ptr()).serializer = _php_find_ps_serializer(value_0)
+            php_zend_helpers::ptr_mut(ps_globals.as_ptr()).serializer = _php_find_ps_serializer(value_0)
                 as *const ps_serializer_struct;
         }
     }
-    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).mod_0.is_null()) || php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).serializer.is_null()) {
-        (*ps_globals.as_ptr()).session_status = php_session_disabled;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(ps_globals.as_ptr()).mod_0.is_null()) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(ps_globals.as_ptr()).serializer.is_null()) {
+        php_zend_helpers::ptr_mut(ps_globals.as_ptr()).session_status = php_session_disabled;
         return SUCCESS;
     }
     if auto_start {
@@ -8393,7 +8392,6 @@ fn php_rinit_session(mut auto_start: bool) -> zend_result {
     }
     return SUCCESS;
     }
-}
 pub fn zm_activate_session(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

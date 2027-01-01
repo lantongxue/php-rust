@@ -518,7 +518,6 @@ pub extern "C" fn file_softmagic(
     mut mode: ::core::ffi::c_int,
     mut text: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut ml: *mut mlist = ::core::ptr::null_mut::<mlist>();
     let mut rv: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut printed_something: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -534,12 +533,12 @@ pub extern "C" fn file_softmagic(
         ic = 0 as uint16_t;
         indir_count = &raw mut ic;
     }
-    ml = (*(*ms).mlist[0 as ::core::ffi::c_int as usize]).next;
-    while ml != (*ms).mlist[0 as ::core::ffi::c_int as usize] {
+    ml = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ms).mlist[0 as ::core::ffi::c_int as usize]).next;
+    while ml != php_zend_helpers::ptr_mut(ms).mlist[0 as ::core::ffi::c_int as usize] {
         let mut ret: ::core::ffi::c_int = match_0(
             ms,
-            (*ml).magic,
-            (*ml).nmagic,
+            php_zend_helpers::ptr_mut(ml).magic,
+            php_zend_helpers::ptr_mut(ml).nmagic,
             b,
             0 as size_t,
             mode,
@@ -557,17 +556,16 @@ pub extern "C" fn file_softmagic(
             -1 => return ret,
             0 => {}
             _ => {
-                if php_zend_type_core::flags_are_clear((*ms).flags, MAGIC_CONTINUE) {
+                if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut(ms).flags, MAGIC_CONTINUE) {
                     return ret;
                 }
                 rv = ret;
             }
         }
-        ml = (*ml).next;
+        ml = php_zend_helpers::ptr_mut(ml).next;
     }
     return rv;
     }
-}
 fn match_0(
     mut ms: *mut magic_set,
     mut magic: *mut magic,

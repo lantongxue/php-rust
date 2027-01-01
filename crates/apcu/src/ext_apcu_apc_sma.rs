@@ -169,9 +169,8 @@ fn find_block(
     mut smaheader: *mut sma_header_t,
     mut realsize: size_t,
 ) -> *mut block_t {
-    unsafe {
     let mut cur: *mut block_t = (smaheader as *mut ::core::ffi::c_char)
-        .offset(
+        .wrapping_offset(
             ((::core::mem::size_of::<sma_header_t>() as usize)
                 .wrapping_add(8 as ::core::ffi::c_int as usize)
                 .wrapping_sub(1 as usize)
@@ -179,13 +178,13 @@ fn find_block(
         ) as *mut block_t;
     let mut found: *mut block_t = ::core::ptr::null_mut::<block_t>();
     let mut i: uint32_t = 0;
-    if (*smaheader).avail < realsize {
+    if php_zend_helpers::ptr_mut(smaheader).avail < realsize {
         return ::core::ptr::null_mut::<block_t>();
     }
-    while php_zend_type_core::value_is_nonzero((*cur).fnext) {
-        cur = (smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
+    while php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(cur).fnext) {
+        cur = (smaheader as *mut ::core::ffi::c_char).wrapping_offset(php_zend_helpers::ptr_mut(cur).fnext as isize)
             as *mut block_t;
-        if !((*cur).size >= realsize) {
+        if !(php_zend_helpers::ptr_mut(cur).size >= realsize) {
             continue;
         }
         found = cur;
@@ -193,10 +192,10 @@ fn find_block(
     }
     if php_zend_type_core::ptr_is_present(found.is_null()) {
         i = 0 as uint32_t;
-        while i < BEST_FIT_LIMIT as uint32_t && php_zend_type_core::value_is_nonzero((*cur).fnext) {
-            cur = (smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
+        while i < BEST_FIT_LIMIT as uint32_t && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(cur).fnext) {
+            cur = (smaheader as *mut ::core::ffi::c_char).wrapping_offset(php_zend_helpers::ptr_mut(cur).fnext as isize)
                 as *mut block_t;
-            if (*cur).size >= realsize && (*cur).size < (*found).size {
+            if php_zend_helpers::ptr_mut(cur).size >= realsize && php_zend_helpers::ptr_mut(cur).size < php_zend_helpers::ptr_mut(found).size {
                 found = cur;
             }
             i = i.wrapping_add(1);
@@ -204,7 +203,6 @@ fn find_block(
     }
     return found;
     }
-}
 fn sma_allocate(
     mut smaheader: *mut sma_header_t,
     mut size: size_t,

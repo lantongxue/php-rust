@@ -2139,7 +2139,6 @@ pub fn zend_jit_save_call_chain(
     jit: *mut zend_jit_ctx,
     call_level: u32,
 ) -> c_int {
-    unsafe {
     let call: ir_ref;
     if php_zend_type_core::value_is_one(call_level) {
         call = IR_NULL;
@@ -2154,11 +2153,10 @@ pub fn zend_jit_save_call_chain(
     // EX(call) = call;
     let ex_call = jit_ex(jit, EX_CALL_OFFSET);
     _ir_store(jctx(jit), ex_call, rx);
-    (*jit).delayed_call_level = 0;
+    php_zend_helpers::ptr_mut(jit).delayed_call_level = 0;
     delayed_call_chain.set(false);
     1
     }
-}
 
 pub fn zend_jit_set_ip(
     jit: *mut zend_jit_ctx,

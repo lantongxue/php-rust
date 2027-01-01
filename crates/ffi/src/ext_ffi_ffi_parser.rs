@@ -11219,7 +11219,6 @@ fn parse_enumerator_list(
     mut sym: ::core::ffi::c_int,
     mut enum_dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut current_block: u64;
     let mut sym2: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
@@ -11235,9 +11234,9 @@ fn parse_enumerator_list(
     let mut last: int64_t = -(1 as ::core::ffi::c_int) as int64_t;
     sym = parse_enumerator(sym, enum_dcl, &raw mut min, &raw mut max, &raw mut last);
     loop {
-        save_pos = (*ffi_globals.as_ptr()).pos;
-        save_text = (*ffi_globals.as_ptr()).text;
-        save_line = (*ffi_globals.as_ptr()).line;
+        save_pos = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos;
+        save_text = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text;
+        save_line = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line;
         alt250 = -(2 as ::core::ffi::c_int);
         sym2 = sym;
         if sym2 == YY__COMMA {
@@ -11268,9 +11267,9 @@ fn parse_enumerator_list(
             }
             _ => {}
         }
-        (*ffi_globals.as_ptr()).pos = save_pos;
-        (*ffi_globals.as_ptr()).text = save_text;
-        (*ffi_globals.as_ptr()).line = save_line;
+        php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos = save_pos;
+        php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text = save_text;
+        php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line = save_line;
         if alt250 != 251 as ::core::ffi::c_int {
             break;
         }
@@ -11282,7 +11281,6 @@ fn parse_enumerator_list(
     }
     return sym;
     }
-}
 fn parse_enumerator(
     mut sym: ::core::ffi::c_int,
     mut enum_dcl: *mut zend_ffi_dcl,
@@ -11995,7 +11993,6 @@ fn parse_attrib(
 fn parse_initializer(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut current_block: u64;
     let mut sym2: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
@@ -12028,9 +12025,9 @@ fn parse_initializer(
         }
         sym = parse_initializer(sym);
         loop {
-            save_pos = (*ffi_globals.as_ptr()).pos;
-            save_text = (*ffi_globals.as_ptr()).text;
-            save_line = (*ffi_globals.as_ptr()).line;
+            save_pos = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos;
+            save_text = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text;
+            save_line = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line;
             alt343 = -(2 as ::core::ffi::c_int);
             sym2 = sym;
             if sym2 == YY__COMMA {
@@ -12061,9 +12058,9 @@ fn parse_initializer(
                 }
                 _ => {}
             }
-            (*ffi_globals.as_ptr()).pos = save_pos;
-            (*ffi_globals.as_ptr()).text = save_text;
-            (*ffi_globals.as_ptr()).line = save_line;
+            php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos = save_pos;
+            php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text = save_text;
+            php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line = save_line;
             if alt343 != 344 as ::core::ffi::c_int {
                 break;
             }
@@ -12088,7 +12085,6 @@ fn parse_initializer(
     }
     return sym;
     }
-}
 fn parse_designation(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

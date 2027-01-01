@@ -1319,7 +1319,6 @@ fn zend_mm_chunk_alloc_int(
     mut size: size_t,
     mut alignment: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     let mut ptr: *mut ::core::ffi::c_void = zend_mm_mmap(size);
     if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
         return NULL_0
@@ -1339,13 +1338,13 @@ fn zend_mm_chunk_alloc_int(
         if crate::zend_type_core::value_is_nonzero(offset) {
             offset = alignment.wrapping_sub(offset);
             zend_mm_munmap(ptr, offset);
-            ptr = (ptr as *mut ::core::ffi::c_char).offset(offset as isize)
+            ptr = (ptr as *mut ::core::ffi::c_char).wrapping_offset(offset as isize)
                 as *mut ::core::ffi::c_void;
             alignment = alignment.wrapping_sub(offset);
         }
         if alignment > _real_page_size.get() {
             zend_mm_munmap(
-                (ptr as *mut ::core::ffi::c_char).offset(size as isize)
+                (ptr as *mut ::core::ffi::c_char).wrapping_offset(size as isize)
                     as *mut ::core::ffi::c_void,
                 alignment.wrapping_sub(_real_page_size.get()),
             );
@@ -1356,7 +1355,6 @@ fn zend_mm_chunk_alloc_int(
         return ptr;
     };
     }
-}
 fn zend_mm_chunk_alloc(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,

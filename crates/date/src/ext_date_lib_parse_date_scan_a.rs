@@ -58420,12 +58420,11 @@ pub fn timelib_scan(
     mut s: *mut Scanner,
     mut tz_get_wrapper: timelib_tz_get_wrapper,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*s).scan_cursor = (*s).cur;
-    (*s).scan_str = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*s).scan_ptr = ::core::ptr::null::<::core::ffi::c_char>();
-    (*s).scan_yych = 0 as uchar;
-    (*s).scan_yyaccept = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(s).scan_cursor = php_zend_helpers::ptr_mut(s).cur;
+    php_zend_helpers::ptr_mut(s).scan_str = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(s).scan_ptr = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(s).scan_yych = 0 as uchar;
+    php_zend_helpers::ptr_mut(s).scan_yyaccept = 0 as ::core::ffi::c_uint;
     let mut r: ::core::ffi::c_int = timelib_scan_a(
         s,
         tz_get_wrapper,
@@ -58450,7 +58449,6 @@ pub fn timelib_scan(
     }
     return r;
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

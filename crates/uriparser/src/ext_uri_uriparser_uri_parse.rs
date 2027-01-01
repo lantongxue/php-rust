@@ -1994,7 +1994,6 @@ fn uriParseUriExMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut afterUriReference: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -2007,15 +2006,15 @@ fn uriParseUriExMmA(
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    uri = (*state).uri;
+    uri = php_zend_helpers::ptr_mut(state).uri;
     uriResetParserStateExceptUriA(state);
     uriResetUriA(uri);
     afterUriReference = uriParseUriReferenceA(state, first, afterLast, memory);
     if php_zend_type_core::ptr_is_absent(afterUriReference.is_null()) {
-        if php_zend_type_core::ptr_is_present((*state).errorPos.is_null()) && (*state).errorPos > afterLast {
-            (*state).errorPos = afterLast;
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(state).errorPos.is_null()) && php_zend_helpers::ptr_mut(state).errorPos > afterLast {
+            php_zend_helpers::ptr_mut(state).errorPos = afterLast;
         }
-        return (*state).errorCode;
+        return php_zend_helpers::ptr_mut(state).errorCode;
     }
     if afterUriReference != afterLast {
         if afterUriReference < afterLast {
@@ -2023,11 +2022,10 @@ fn uriParseUriExMmA(
         } else {
             uriStopSyntaxA(state, afterLast, memory);
         }
-        return (*state).errorCode;
+        return php_zend_helpers::ptr_mut(state).errorCode;
     }
     return URI_SUCCESS;
     }
-}
 
 
 
@@ -4104,7 +4102,6 @@ fn uriParseUriExMmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut afterUriReference: *const wchar_t = ::core::ptr::null::<wchar_t>();
     let mut uri: *mut UriUriW = ::core::ptr::null_mut::<UriUriW>();
     if php_zend_type_core::ptr_is_absent(state.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
@@ -4115,15 +4112,15 @@ fn uriParseUriExMmW(
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    uri = (*state).uri;
+    uri = php_zend_helpers::ptr_mut(state).uri;
     uriResetParserStateExceptUriW(state);
     uriResetUriW(uri);
     afterUriReference = uriParseUriReferenceW(state, first, afterLast, memory);
     if php_zend_type_core::ptr_is_absent(afterUriReference.is_null()) {
-        if php_zend_type_core::ptr_is_present((*state).errorPos.is_null()) && (*state).errorPos > afterLast {
-            (*state).errorPos = afterLast;
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(state).errorPos.is_null()) && php_zend_helpers::ptr_mut(state).errorPos > afterLast {
+            php_zend_helpers::ptr_mut(state).errorPos = afterLast;
         }
-        return (*state).errorCode;
+        return php_zend_helpers::ptr_mut(state).errorCode;
     }
     if afterUriReference != afterLast {
         if afterUriReference < afterLast {
@@ -4131,11 +4128,10 @@ fn uriParseUriExMmW(
         } else {
             uriStopSyntaxW(state, afterLast, memory);
         }
-        return (*state).errorCode;
+        return php_zend_helpers::ptr_mut(state).errorCode;
     }
     return URI_SUCCESS;
     }
-}
 
 
 

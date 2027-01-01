@@ -20452,7 +20452,6 @@ fn register_class_ZendTestStringEnum() -> *mut zend_class_entry {
     }
 }
 fn register_class_ZendTestIntEnum() -> *mut zend_class_entry {
-    unsafe {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"ZendTestIntEnum\0" as *const u8 as *const ::core::ffi::c_char,
         IS_LONG as uint8_t,
@@ -20464,8 +20463,8 @@ fn register_class_ZendTestIntEnum() -> *mut zend_class_entry {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut enum_case_Foo_value;
-    (*__z).value.lval = 1 as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = 1 as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     zend_enum_add_case_cstr(
         class_entry,
         b"Foo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -20477,8 +20476,8 @@ fn register_class_ZendTestIntEnum() -> *mut zend_class_entry {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z_0: *mut zval = &raw mut enum_case_Bar_value;
-    (*__z_0).value.lval = 3 as zend_long;
-    (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z_0).value.lval = 3 as zend_long;
+    php_zend_helpers::ptr_mut(__z_0).u1.type_info = IS_LONG as uint32_t;
     zend_enum_add_case_cstr(
         class_entry,
         b"Bar\0" as *const u8 as *const ::core::ffi::c_char,
@@ -20490,8 +20489,8 @@ fn register_class_ZendTestIntEnum() -> *mut zend_class_entry {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z_1: *mut zval = &raw mut enum_case_Baz_value;
-    (*__z_1).value.lval = -(1 as ::core::ffi::c_int) as zend_long;
-    (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z_1).value.lval = -(1 as ::core::ffi::c_int) as zend_long;
+    php_zend_helpers::ptr_mut(__z_1).u1.type_info = IS_LONG as uint32_t;
     zend_enum_add_case_cstr(
         class_entry,
         b"Baz\0" as *const u8 as *const ::core::ffi::c_char,
@@ -20499,7 +20498,6 @@ fn register_class_ZendTestIntEnum() -> *mut zend_class_entry {
     );
     return class_entry;
     }
-}
 fn register_class_ZendTestEnumWithInterface(
     mut class_entry__ZendTestInterface: *mut zend_class_entry,
 ) -> *mut zend_class_entry {

@@ -3163,14 +3163,13 @@ fn zif_gc_destructor_fiber(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut idx: uint32_t = 0;
     let mut end: uint32_t = 0;
-    let mut fiber: *mut zend_fiber = (*gc_globals.as_ptr()).dtor_fiber;
+    let mut fiber: *mut zend_fiber = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).dtor_fiber;
     loop {
-        (*gc_globals.as_ptr()).dtor_fiber_running = true_0 != 0;
-        idx = (*gc_globals.as_ptr()).dtor_idx;
-        end = (*gc_globals.as_ptr()).dtor_end;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).dtor_fiber_running = true_0 != 0;
+        idx = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).dtor_idx;
+        end = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).dtor_end;
         if (gc_call_destructors(idx, end, fiber) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -3178,24 +3177,23 @@ fn zif_gc_destructor_fiber(
         {
             return;
         }
-        (*gc_globals.as_ptr()).dtor_fiber_running = false_0 != 0;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).dtor_fiber_running = false_0 != 0;
         zend_fiber_suspend(
             fiber as *mut _,
             ::core::ptr::null_mut::<zval>(),
             ::core::ptr::null_mut::<zval>(),
         );
-        if (crate::zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int))
+        if (crate::zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int))
         {
-            if (*gc_globals.as_ptr()).dtor_fiber == fiber {
-                (*gc_globals.as_ptr()).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
+            if php_zend_helpers::ptr_mut(gc_globals.as_ptr()).dtor_fiber == fiber {
+                php_zend_helpers::ptr_mut(gc_globals.as_ptr()).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
             }
-            zend_gc_delref(&mut (*fiber).std.gc);
-            gc_check_possible_root(&raw mut (*fiber).std.gc as *mut zend_refcounted);
+            zend_gc_delref(&mut php_zend_helpers::ptr_mut(fiber).std.gc);
+            gc_check_possible_root(&raw mut php_zend_helpers::ptr_mut(fiber).std.gc as *mut zend_refcounted);
             return;
         }
     }
     }
-}
 static gc_destructor_fiber: php_zend_helpers::SyncCell<zend_internal_function> = php_zend_helpers::SyncCell::new({
     _zend_internal_function {
         type_0: ZEND_INTERNAL_FUNCTION as uint8_t,

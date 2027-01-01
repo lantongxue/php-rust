@@ -1542,14 +1542,13 @@ fn OnSetLogFilter(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut filter: *const zend_string = new_value;
     if zend_string_equals_cstr(
         filter as *const zend_string,
         b"all\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        (*core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_ALL as zend_long;
+        php_zend_helpers::ptr_mut(core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_ALL as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1557,7 +1556,7 @@ fn OnSetLogFilter(
         b"no-ctrl\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        (*core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_NO_CTRL as zend_long;
+        php_zend_helpers::ptr_mut(core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_NO_CTRL as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1565,7 +1564,7 @@ fn OnSetLogFilter(
         b"ascii\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        (*core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_ASCII as zend_long;
+        php_zend_helpers::ptr_mut(core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_ASCII as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     if zend_string_equals_cstr(
@@ -1573,12 +1572,11 @@ fn OnSetLogFilter(
         b"raw\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) {
-        (*core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_RAW as zend_long;
+        php_zend_helpers::ptr_mut(core_globals.as_ptr()).syslog_filter = PHP_SYSLOG_FILTER_RAW as zend_long;
         return SUCCESS as ::core::ffi::c_int;
     }
     return FAILURE as ::core::ffi::c_int;
     }
-}
 fn php_binary_init() {
     unsafe {
     let mut binary_location: *mut ::core::ffi::c_char =
