@@ -8057,3 +8057,49 @@ static mut 只作顺手项；standard offset 2360 起。
   offset 2920 起。可并行分片：dl 登记表、
   handler 按扩展、unsafe fn 按 crate；应用
   验证推送单线。php-test 不刷新。
+
+- 第 211 轮（2027-01-02，no_mangle 导出定义签名
+  safe 化全树 + OptRustFn 表型翻 safe + 块剥离
+  不动点，6 批 + docs）：b1 zend-core+lexbor
+  814 个 a81fb0b16 offset2920 双边同 40 过。
+  b2 redis/lexbor-html/dba/opcache/main/fpm
+  709 个 63e0d37bb offset2960 双边同 39/1 跳。
+  b3 剩余全部 706 个 a0117bdcd offset3000
+  双边同 37/2/1。no_mangle unsafe 定义签名
+  safe 化合计 2,229 个（safe extern "C" fn
+  仍导出、调用方 extern 声明不变），剩余
+  unsafe fn 定义仅 variadic 96 个。b4
+  OptRustFn0..11 翻 Option<fn> + 局部
+  Option<unsafe fn> 32 处翻 safe，SIMD
+  target_feature 两指针保留 OptUnsafeFn3
+  隔离，intl 宏生成 handler 6 处 safe 化，
+  sapi transmute 型修正；首验 intl 48 错误
+  与 sapi 2 错误留存。a80eff5ea offset3040
+  双边同 37/1/2。b5 干净 unsafe 块剥离
+  候选 615，逐波整文件恢复（helpers/
+  zend-core/opcache/zlib/hash SIMD/dom 锚点
+  等），保留 277 个 4ff69d8d0 offset3080
+  双边同 39/1。b6 Option<unsafe extern "C"
+  fn> 翻 safe 8 处（variadic printf、lexbor
+  tokenizer state、scanf strtoll 保留 unsafe
+  登记）1efbb7544 offset3120 双边同 36/4 跳。
+  各批 Rust 独有失败 0，php -m 79 行差仅
+  oracle 缺 PECL，zend-type-core 测试 239。
+  度量拆分：unsafe 本身 25,069→24,732
+  （-277 为 b5 真块剥离，余为表型字面量；
+  b1-b3 签名转函数体块净 0 不冒充消除）；
+  extern "C" 2,961、no_mangle 2,565、
+  static mut 254、transmute 1,915、
+  export_name 83、*mut 241,530；forbid
+  15+64、crate 98；VPS 剩 11G/target 898M。
+  尚未真正纯 Rust。dl 217 登记不变（静态
+  199/不做 6/评估 12），三决策仍待定；
+  parse_ini_string_003 与
+  http_response_header_deprecated 待查。
+  下一轮：函数体 unsafe 块引用化/隔离收敛
+  （剩余 unsafe 多为函数体块）+ dl 集成续 +
+  extern 声明改 use 尾巴，static mut 只作
+  顺手项；standard offset 3200 起。可并行
+  分片：dl 登记表、handler 按扩展、unsafe
+  块按 crate；应用验证推送单线。php-test
+  不刷新。
