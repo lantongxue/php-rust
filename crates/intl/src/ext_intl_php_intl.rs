@@ -842,18 +842,80 @@ unsafe fn OnUpdateErrorLevel(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub static mut ini_entries: [zend_ini_entry_def; 4] = [_zend_ini_entry_def {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    on_modify: None,
-    mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    value: ::core::ptr::null::<::core::ffi::c_char>(),
-    displayer: None,
-    value_length: 0,
-    name_length: 0,
-    modifiable: 0,
-}; 4];
+pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = php_zend_helpers::SyncStatic([
+        _zend_ini_entry_def {
+            name: b"intl.default_locale\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateStringUnempty
+                   ,
+            ),
+            mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut intl_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"intl.error_level\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateErrorLevel
+                   ,
+            ),
+            mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut intl_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: None,
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: b"intl.use_exceptions\0" as *const u8 as *const ::core::ffi::c_char,
+            on_modify: Some(
+                OnUpdateBool
+                   ,
+            ),
+            mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
+            mh_arg2: &raw mut intl_globals as *mut ::core::ffi::c_void,
+            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
+            displayer: Some(
+                zend_ini_boolean_displayer_cb
+                   ,
+            ),
+            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
+                .wrapping_sub(1 as usize) as uint16_t,
+            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
+        },
+        _zend_ini_entry_def {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            on_modify: None,
+            mh_arg1: NULL_0,
+            mh_arg2: NULL_0,
+            mh_arg3: NULL_0,
+            value: ::core::ptr::null::<::core::ffi::c_char>(),
+            displayer: None,
+            value_length: 0 as uint32_t,
+            name_length: 0 as uint16_t,
+            modifiable: 0 as uint8_t,
+        },
+    ]);
 #[no_mangle]
 pub static mut intl_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
@@ -1750,532 +1812,7 @@ static arginfo_normalizer_get_raw_decomposition: php_zend_helpers::SyncStatic<[z
                 as *const ::core::ffi::c_char,
         },
     ]);
-pub static mut ext_functions: [zend_function_entry; 188] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 188];
-unsafe fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
-    zend_register_long_constant(
-        b"INTL_MAX_LOCALE_LEN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        (157 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_string_constant(
-        b"INTL_ICU_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        b"74.2\0" as *const u8 as *const ::core::ffi::c_char,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_string_constant(
-        b"INTL_ICU_DATA_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        b"74.2\0" as *const u8 as *const ::core::ffi::c_char,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GRAPHEME_EXTR_COUNT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        0 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GRAPHEME_EXTR_MAXBYTES\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        1 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"GRAPHEME_EXTR_MAXCHARS\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        2 as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_DEFAULT as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ALLOW_UNASSIGNED\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ALLOW_UNASSIGNED as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_USE_STD3_RULES\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_USE_STD3_RULES as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_CHECK_BIDI\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_CHECK_BIDI as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_CHECK_CONTEXTJ\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_CHECK_CONTEXTJ as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_NONTRANSITIONAL_TO_ASCII\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_NONTRANSITIONAL_TO_ASCII as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_NONTRANSITIONAL_TO_UNICODE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_NONTRANSITIONAL_TO_UNICODE as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"INTL_IDNA_VARIANT_UTS46\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        INTL_IDN_VARIANT_UTS46 as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_EMPTY_LABEL\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_EMPTY_LABEL as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_LABEL_TOO_LONG\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_LABEL_TOO_LONG as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_DOMAIN_NAME_TOO_LONG\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_DOMAIN_NAME_TOO_LONG as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_LEADING_HYPHEN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_LEADING_HYPHEN as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_TRAILING_HYPHEN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_TRAILING_HYPHEN as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_HYPHEN_3_4\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_HYPHEN_3_4 as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_LEADING_COMBINING_MARK\0" as *const u8
-            as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_LEADING_COMBINING_MARK as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_DISALLOWED\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_DISALLOWED as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_PUNYCODE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_PUNYCODE as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_LABEL_HAS_DOT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_LABEL_HAS_DOT as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_INVALID_ACE_LABEL\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_INVALID_ACE_LABEL as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_BIDI\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_BIDI as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    zend_register_long_constant(
-        b"IDNA_ERROR_CONTEXTJ\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        UIDNA_ERROR_CONTEXTJ as ::core::ffi::c_int as zend_long,
-        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
-        module_number,
-    );
-    // Round 522 stage 5: Deprecated attributes for
-    // intlcal_set / intlgregcal_create_instance (upstream
-    // register_php_intl_symbols).
-    for (fname, msg) in [
-        (
-            &b"intlcal_set\0"[..],
-            &b"use IntlCalendar::set(), IntlCalendar::setDate(), or IntlCalendar::setDateTime() instead\0"[..],
-        ),
-        (
-            b"intlgregcal_create_instance\0",
-            b"use IntlGregorianCalendar::__construct(), IntlGregorianCalendar::createFromDate(), or IntlGregorianCalendar::createFromDateTime() instead\0",
-        ),
-    ] {
-        let func = zend_hash_str_find_ptr(
-            compiler_globals.function_table,
-            fname.as_ptr() as *const ::core::ffi::c_char,
-            fname.len() - 1,
-        ) as *mut zend_function;
-        if php_zend_type_core::ptr_is_present(func.is_null()) {
-            let attr = zend_add_function_attribute(
-                func,
-                *zend_known_strings
-                    .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize),
-                2,
-            );
-            (*attr).args[0].value.value.str_0 =
-                *zend_known_strings.offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize);
-            (*attr).args[0].value.u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
-            (*attr).args[0].name =
-                *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize);
-            let arg1 = &raw mut (*attr).args as *mut zend_attribute_arg;
-            (*arg1.add(1)).value.value.str_0 = zend_string_init(
-                msg.as_ptr() as *const ::core::ffi::c_char,
-                msg.len() - 1,
-                true,
-            );
-            (*arg1.add(1)).value.u1.type_info = IS_STRING_EX as uint32_t;
-            (*arg1.add(1)).name =
-                *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize);
-        }
-    }
-}
-unsafe fn register_class_IntlException(
-    mut class_entry_Exception: *mut zend_class_entry,
-) -> *mut zend_class_entry {
-    let mut ce: zend_class_entry = _zend_class_entry {
-        type_0: 0,
-        name: ::core::ptr::null_mut::<zend_string>(),
-        c2rust_unnamed: C2RustUnnamed_13 {
-            parent: ::core::ptr::null_mut::<zend_class_entry>(),
-        },
-        refcount: 0,
-        ce_flags: 0,
-        default_properties_count: 0,
-        default_static_members_count: 0,
-        default_properties_table: ::core::ptr::null_mut::<zval>(),
-        default_static_members_table: ::core::ptr::null_mut::<zval>(),
-        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
-        function_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        properties_info: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        constants_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
-        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
-        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
-        constructor: ::core::ptr::null_mut::<zend_function>(),
-        destructor: ::core::ptr::null_mut::<zend_function>(),
-        clone: ::core::ptr::null_mut::<zend_function>(),
-        __get: ::core::ptr::null_mut::<zend_function>(),
-        __set: ::core::ptr::null_mut::<zend_function>(),
-        __unset: ::core::ptr::null_mut::<zend_function>(),
-        __isset: ::core::ptr::null_mut::<zend_function>(),
-        __call: ::core::ptr::null_mut::<zend_function>(),
-        __callstatic: ::core::ptr::null_mut::<zend_function>(),
-        __tostring: ::core::ptr::null_mut::<zend_function>(),
-        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
-        __serialize: ::core::ptr::null_mut::<zend_function>(),
-        __unserialize: ::core::ptr::null_mut::<zend_function>(),
-        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
-        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
-        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
-        c2rust_unnamed_0: C2RustUnnamed_12 {
-            create_object: None,
-        },
-        get_iterator: None,
-        get_static_method: None,
-        serialize: None,
-        unserialize: None,
-        num_interfaces: 0,
-        num_traits: 0,
-        num_hooked_props: 0,
-        num_hooked_prop_variance_checks: 0,
-        c2rust_unnamed_1: C2RustUnnamed_11 {
-            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
-        },
-        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
-        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
-        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
-        attributes: ::core::ptr::null_mut::<HashTable>(),
-        enum_backing_type: 0,
-        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
-        doc_comment: ::core::ptr::null_mut::<zend_string>(),
-        info: C2RustUnnamed_8 {
-            user: C2RustUnnamed_10 {
-                filename: ::core::ptr::null_mut::<zend_string>(),
-                line_start: 0,
-                line_end: 0,
-            },
-        },
-    };
-    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
-        zend_class_entry,
-    >();
-    memset(
-        &raw mut ce as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<zend_class_entry>() as size_t,
-    );
-    ce.name = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"IntlException\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"IntlException\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
-    class_entry = zend_register_internal_class_with_flags(
-        &raw mut ce,
-        class_entry_Exception,
-        0 as uint32_t,
-    );
-    return class_entry;
-}
-pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 13 as ::core::ffi::c_long;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const U_ICU_VERSION: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"74.2\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub const U_ICU_DATA_VERSION: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"74.2\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn run_static_initializers() {
-    ini_entries = [
-        _zend_ini_entry_def {
-            name: b"intl.default_locale\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateStringUnempty
-                   ,
-            ),
-            mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut intl_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"intl.error_level\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateErrorLevel
-                   ,
-            ),
-            mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut intl_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: None,
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: b"intl.use_exceptions\0" as *const u8 as *const ::core::ffi::c_char,
-            on_modify: Some(
-                OnUpdateBool
-                   ,
-            ),
-            mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut intl_globals as *mut ::core::ffi::c_void,
-            mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
-            displayer: Some(
-                zend_ini_boolean_displayer_cb
-                   ,
-            ),
-            value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            name_length: (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-                .wrapping_sub(1 as usize) as uint16_t,
-            modifiable: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint8_t,
-        },
-        _zend_ini_entry_def {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            on_modify: None,
-            mh_arg1: NULL_0,
-            mh_arg2: NULL_0,
-            mh_arg3: NULL_0,
-            value: ::core::ptr::null::<::core::ffi::c_char>(),
-            displayer: None,
-            value_length: 0 as uint32_t,
-            name_length: 0 as uint16_t,
-            modifiable: 0 as uint8_t,
-        },
-    ];
-    ext_functions = [
+pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 188]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"intlcal_create_instance\0" as *const u8 as *const ::core::ffi::c_char,
             handler: crate::ext_intl_stage3_common::nominal_handler(
@@ -4531,7 +4068,7 @@ unsafe fn run_static_initializers() {
         _zend_function_entry {
             fname: b"resourcebundle_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_create as *const ()),
+                php_zend_helpers::transmute_const(crate::ext_intl_stage6_handlers::zif_resourcebundle_create as *const ()),
             ),
             arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_CREATE.0
                 as *const _zend_internal_arg_info,
@@ -4545,7 +4082,7 @@ unsafe fn run_static_initializers() {
         _zend_function_entry {
             fname: b"resourcebundle_get\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get as *const ()),
+                php_zend_helpers::transmute_const(crate::ext_intl_stage6_handlers::zif_resourcebundle_get as *const ()),
             ),
             arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET.0
                 as *const _zend_internal_arg_info,
@@ -4559,7 +4096,7 @@ unsafe fn run_static_initializers() {
         _zend_function_entry {
             fname: b"resourcebundle_count\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_count as *const ()),
+                php_zend_helpers::transmute_const(crate::ext_intl_stage6_handlers::zif_resourcebundle_count as *const ()),
             ),
             arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_COUNT.0
                 as *const _zend_internal_arg_info,
@@ -4573,7 +4110,7 @@ unsafe fn run_static_initializers() {
         _zend_function_entry {
             fname: b"resourcebundle_locales\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_locales as *const ()),
+                php_zend_helpers::transmute_const(crate::ext_intl_stage6_handlers::zif_resourcebundle_locales as *const ()),
             ),
             arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_LOCALES.0
                 as *const _zend_internal_arg_info,
@@ -4587,7 +4124,7 @@ unsafe fn run_static_initializers() {
         _zend_function_entry {
             fname: b"resourcebundle_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_code as *const ()),
+                php_zend_helpers::transmute_const(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_code as *const ()),
             ),
             arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_CODE.0
                 as *const _zend_internal_arg_info,
@@ -4601,7 +4138,7 @@ unsafe fn run_static_initializers() {
         _zend_function_entry {
             fname: b"resourcebundle_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
-                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_message as *const ()),
+                php_zend_helpers::transmute_const(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_message as *const ()),
             ),
             arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_MESSAGE.0
                 as *const _zend_internal_arg_info,
@@ -5103,7 +4640,449 @@ unsafe fn run_static_initializers() {
             >(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
+unsafe fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
+    zend_register_long_constant(
+        b"INTL_MAX_LOCALE_LEN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        (157 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_string_constant(
+        b"INTL_ICU_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        b"74.2\0" as *const u8 as *const ::core::ffi::c_char,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_string_constant(
+        b"INTL_ICU_DATA_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        b"74.2\0" as *const u8 as *const ::core::ffi::c_char,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GRAPHEME_EXTR_COUNT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        0 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GRAPHEME_EXTR_MAXBYTES\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        1 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"GRAPHEME_EXTR_MAXCHARS\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        2 as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_DEFAULT as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ALLOW_UNASSIGNED\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ALLOW_UNASSIGNED as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_USE_STD3_RULES\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_USE_STD3_RULES as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_CHECK_BIDI\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_CHECK_BIDI as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_CHECK_CONTEXTJ\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_CHECK_CONTEXTJ as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_NONTRANSITIONAL_TO_ASCII\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_NONTRANSITIONAL_TO_ASCII as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_NONTRANSITIONAL_TO_UNICODE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_NONTRANSITIONAL_TO_UNICODE as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"INTL_IDNA_VARIANT_UTS46\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        INTL_IDN_VARIANT_UTS46 as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_EMPTY_LABEL\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_EMPTY_LABEL as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_LABEL_TOO_LONG\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_LABEL_TOO_LONG as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_DOMAIN_NAME_TOO_LONG\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_DOMAIN_NAME_TOO_LONG as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_LEADING_HYPHEN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_LEADING_HYPHEN as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_TRAILING_HYPHEN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_TRAILING_HYPHEN as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_HYPHEN_3_4\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_HYPHEN_3_4 as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_LEADING_COMBINING_MARK\0" as *const u8
+            as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_LEADING_COMBINING_MARK as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_DISALLOWED\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_DISALLOWED as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_PUNYCODE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_PUNYCODE as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_LABEL_HAS_DOT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_LABEL_HAS_DOT as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_INVALID_ACE_LABEL\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_INVALID_ACE_LABEL as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_BIDI\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_BIDI as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    zend_register_long_constant(
+        b"IDNA_ERROR_CONTEXTJ\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        UIDNA_ERROR_CONTEXTJ as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
+    // Round 522 stage 5: Deprecated attributes for
+    // intlcal_set / intlgregcal_create_instance (upstream
+    // register_php_intl_symbols).
+    for (fname, msg) in [
+        (
+            &b"intlcal_set\0"[..],
+            &b"use IntlCalendar::set(), IntlCalendar::setDate(), or IntlCalendar::setDateTime() instead\0"[..],
+        ),
+        (
+            b"intlgregcal_create_instance\0",
+            b"use IntlGregorianCalendar::__construct(), IntlGregorianCalendar::createFromDate(), or IntlGregorianCalendar::createFromDateTime() instead\0",
+        ),
+    ] {
+        let func = zend_hash_str_find_ptr(
+            compiler_globals.function_table,
+            fname.as_ptr() as *const ::core::ffi::c_char,
+            fname.len() - 1,
+        ) as *mut zend_function;
+        if php_zend_type_core::ptr_is_present(func.is_null()) {
+            let attr = zend_add_function_attribute(
+                func,
+                *zend_known_strings
+                    .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize),
+                2,
+            );
+            (*attr).args[0].value.value.str_0 =
+                *zend_known_strings.offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize);
+            (*attr).args[0].value.u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
+            (*attr).args[0].name =
+                *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize);
+            let arg1 = &raw mut (*attr).args as *mut zend_attribute_arg;
+            (*arg1.add(1)).value.value.str_0 = zend_string_init(
+                msg.as_ptr() as *const ::core::ffi::c_char,
+                msg.len() - 1,
+                true,
+            );
+            (*arg1.add(1)).value.u1.type_info = IS_STRING_EX as uint32_t;
+            (*arg1.add(1)).name =
+                *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize);
+        }
+    }
+}
+unsafe fn register_class_IntlException(
+    mut class_entry_Exception: *mut zend_class_entry,
+) -> *mut zend_class_entry {
+    let mut ce: zend_class_entry = _zend_class_entry {
+        type_0: 0,
+        name: ::core::ptr::null_mut::<zend_string>(),
+        c2rust_unnamed: C2RustUnnamed_13 {
+            parent: ::core::ptr::null_mut::<zend_class_entry>(),
+        },
+        refcount: 0,
+        ce_flags: 0,
+        default_properties_count: 0,
+        default_static_members_count: 0,
+        default_properties_table: ::core::ptr::null_mut::<zval>(),
+        default_static_members_table: ::core::ptr::null_mut::<zval>(),
+        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
+        function_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        properties_info: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        constants_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
+        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
+        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
+        constructor: ::core::ptr::null_mut::<zend_function>(),
+        destructor: ::core::ptr::null_mut::<zend_function>(),
+        clone: ::core::ptr::null_mut::<zend_function>(),
+        __get: ::core::ptr::null_mut::<zend_function>(),
+        __set: ::core::ptr::null_mut::<zend_function>(),
+        __unset: ::core::ptr::null_mut::<zend_function>(),
+        __isset: ::core::ptr::null_mut::<zend_function>(),
+        __call: ::core::ptr::null_mut::<zend_function>(),
+        __callstatic: ::core::ptr::null_mut::<zend_function>(),
+        __tostring: ::core::ptr::null_mut::<zend_function>(),
+        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
+        __serialize: ::core::ptr::null_mut::<zend_function>(),
+        __unserialize: ::core::ptr::null_mut::<zend_function>(),
+        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
+        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
+        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
+        c2rust_unnamed_0: C2RustUnnamed_12 {
+            create_object: None,
+        },
+        get_iterator: None,
+        get_static_method: None,
+        serialize: None,
+        unserialize: None,
+        num_interfaces: 0,
+        num_traits: 0,
+        num_hooked_props: 0,
+        num_hooked_prop_variance_checks: 0,
+        c2rust_unnamed_1: C2RustUnnamed_11 {
+            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
+        },
+        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
+        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
+        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
+        attributes: ::core::ptr::null_mut::<HashTable>(),
+        enum_backing_type: 0,
+        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
+        doc_comment: ::core::ptr::null_mut::<zend_string>(),
+        info: C2RustUnnamed_8 {
+            user: C2RustUnnamed_10 {
+                filename: ::core::ptr::null_mut::<zend_string>(),
+                line_start: 0,
+                line_end: 0,
+            },
+        },
+    };
+    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
+        zend_class_entry,
+    >();
+    memset(
+        &raw mut ce as *mut ::core::ffi::c_void,
+        0 as ::core::ffi::c_int,
+        ::core::mem::size_of::<zend_class_entry>() as size_t,
+    );
+    ce.name = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"IntlException\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"IntlException\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
+    class_entry = zend_register_internal_class_with_flags(
+        &raw mut ce,
+        class_entry_Exception,
+        0 as uint32_t,
+    );
+    return class_entry;
+}
+pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 13 as ::core::ffi::c_long;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+pub const U_ICU_VERSION: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"74.2\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+pub const U_ICU_DATA_VERSION: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"74.2\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
