@@ -1,3 +1,6 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xmlns_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xml_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_fast;
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
@@ -63,10 +66,7 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
 
-    static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn xmlGetUTF8Char(
         utf: *const ::core::ffi::c_uchar,
         len: *mut ::core::ffi::c_int,
@@ -930,7 +930,7 @@ unsafe fn dom_recording_the_namespace_information(
     while php_zend_type_core::ptr_is_present(attr.is_null()) {
         if php_dom_ns_is_fast(
             attr as xmlNodePtr as *const xmlNode,
-            php_dom_ns_is_xmlns_magic_token,
+            *php_dom_ns_is_xmlns_magic_token,
         ) {
             if (*(*attr).ns).prefix.is_null() {
                 default_namespace_attr_value = dom_get_attribute_value(
@@ -1707,7 +1707,7 @@ unsafe fn dom_xml_serialize_attributes(
             );
             if php_dom_ns_is_fast(
                 attr as xmlNodePtr as *const xmlNode,
-                php_dom_ns_is_xmlns_magic_token,
+                *php_dom_ns_is_xmlns_magic_token,
             ) {
                 let mut attr_value: *const xmlChar = dom_get_attribute_value(
                     attr as *const xmlAttr,
@@ -2081,7 +2081,7 @@ unsafe fn dom_xml_serialize_element_node(
         if php_zend_type_core::ptr_is_present(local_default_namespace.is_null()) {
             ignore_namespace_definition_attribute = true_0 != 0;
         }
-        if php_dom_ns_is_fast(element as *const xmlNode, php_dom_ns_is_xml_magic_token) {
+        if php_dom_ns_is_fast(element as *const xmlNode, *php_dom_ns_is_xml_magic_token) {
             qualified_name.prefix = b"xml\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut xmlChar;
             qualified_name.name = (*element).name;
@@ -2336,7 +2336,7 @@ unsafe fn dom_xml_serialize_element_node(
                         current_block = 14612007084265645573;
                     } else if php_dom_ns_is_fast(
                         element as *const xmlNode,
-                        php_dom_ns_is_html_magic_token,
+                        *php_dom_ns_is_html_magic_token,
                     ) {
                         let mut name_length: size_t = strlen(
                             (*element).name as *const ::core::ffi::c_char,
@@ -2536,7 +2536,7 @@ unsafe fn dom_xml_serialize_element_node(
                                 >();
                                 if php_dom_ns_is_fast(
                                     element as *const xmlNode,
-                                    php_dom_ns_is_html_magic_token,
+                                    *php_dom_ns_is_html_magic_token,
                                 ) as ::core::ffi::c_int != 0
                                     && xmlStrEqual(
                                         (*element).name,

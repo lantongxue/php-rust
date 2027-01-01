@@ -1,3 +1,9 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xlink_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xmlns_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xml_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_svg_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_mathml_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_fast;
 use crate::ext_dom_private_data::php_dom_retrieve_templated_content;
 use php_zend_helpers::sys::{strcspn, xmlStrEqual};
@@ -7,13 +13,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
 
-    static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -582,7 +582,7 @@ unsafe fn dom_html5_serialize_text_node(
     if php_zend_type_core::ptr_is_present(parent.is_null())
         && (*parent).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && php_dom_ns_is_fast(parent, php_dom_ns_is_html_magic_token)
+        && php_dom_ns_is_fast(parent, *php_dom_ns_is_html_magic_token)
             as ::core::ffi::c_int != 0
     {
         let mut name_length: size_t = strlen(
@@ -652,11 +652,11 @@ unsafe fn dom_html5_serialize_element_tag_name(
     mut node: *const xmlNode,
 ) -> zend_result {
     if php_zend_type_core::ptr_is_present((*node).ns.is_null()) && !(*(*node).ns).prefix.is_null()
-        && !(php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token)
+        && !(php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token)
             as ::core::ffi::c_int != 0
-            || php_dom_ns_is_fast(node, php_dom_ns_is_mathml_magic_token)
+            || php_dom_ns_is_fast(node, *php_dom_ns_is_mathml_magic_token)
                 as ::core::ffi::c_int != 0
-            || php_dom_ns_is_fast(node, php_dom_ns_is_svg_magic_token)
+            || php_dom_ns_is_fast(node, *php_dom_ns_is_svg_magic_token)
                 as ::core::ffi::c_int != 0)
     {
         if ((*ctx)
@@ -740,7 +740,7 @@ unsafe fn dom_html5_serialize_element_start(
             }
         } else if php_dom_ns_is_fast(
             attr as *const xmlNode,
-            php_dom_ns_is_xml_magic_token,
+            *php_dom_ns_is_xml_magic_token,
         ) {
             if ((*ctx)
                 .write_string_len
@@ -765,7 +765,7 @@ unsafe fn dom_html5_serialize_element_start(
             }
         } else if php_dom_ns_is_fast(
             attr as *const xmlNode,
-            php_dom_ns_is_xmlns_magic_token,
+            *php_dom_ns_is_xmlns_magic_token,
         ) {
             if strcmp(
                 (*attr).name as *const ::core::ffi::c_char,
@@ -811,7 +811,7 @@ unsafe fn dom_html5_serialize_element_start(
             }
         } else if php_dom_ns_is_fast(
             attr as *const xmlNode,
-            php_dom_ns_is_xlink_magic_token,
+            *php_dom_ns_is_xlink_magic_token,
         ) {
             if ((*ctx)
                 .write_string_len
@@ -970,7 +970,7 @@ unsafe fn dom_html5_serialize_element_start(
     );
 }
 unsafe fn dom_html5_serializes_as_void(mut node: *const xmlNode) -> bool {
-    if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token) {
+    if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token) {
         let mut name_length: size_t = strlen((*node).name as *const ::core::ffi::c_char);
         if dom_local_name_compare_ex(
             node,
@@ -1167,7 +1167,7 @@ unsafe fn dom_html5_serialize_node(
                     return FAILURE;
                 }
                 let mut children: *const xmlNode = (*node).children;
-                if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token)
+                if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token)
                     as ::core::ffi::c_int != 0
                     && xmlStrEqual(
                         (*node).name,

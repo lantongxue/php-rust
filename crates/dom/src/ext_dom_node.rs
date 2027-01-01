@@ -1,3 +1,4 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xmlns_magic_token;
 use crate::ext_dom_private_data::php_dom_private_data_create;
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
@@ -86,7 +87,6 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
 
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
     fn xmlOutputBufferCreateFilename(
@@ -4097,7 +4097,7 @@ pub unsafe fn dom_locate_a_namespace(
                 if !(php_zend_type_core::ptr_is_absent((*attr).ns.is_null())
                     || !php_dom_ns_is_fast_ex(
                         (*attr).ns as xmlNsPtr,
-                        php_dom_ns_is_xmlns_magic_token,
+                        *php_dom_ns_is_xmlns_magic_token,
                     ))
                 {
                     if php_zend_type_core::ptr_is_present(prefix.is_null())

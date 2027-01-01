@@ -1,3 +1,5 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xmlns_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use crate::ext_dom_obj_map::php_dom_obj_map_by_class_name;
 use php_zend_helpers::sys::{xmlFree};
 use crate::ext_dom_obj_map::php_dom_obj_map_by_tag_name;
@@ -156,7 +158,6 @@ pub struct php_dom_libxml_ns_mapper {
 }
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_ns_is_fast(
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
@@ -175,7 +176,6 @@ extern "C" {
     fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn xmlStrndup(cur: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;
     fn xmlValidateName(
@@ -5249,7 +5249,7 @@ unsafe fn dom_element_get_in_scope_namespace_info(
                 if php_zend_type_core::ptr_is_present((*attr_0).ns.is_null())
                     && php_dom_ns_is_fast_ex(
                         (*attr_0).ns as xmlNsPtr,
-                        php_dom_ns_is_xmlns_magic_token,
+                        *php_dom_ns_is_xmlns_magic_token,
                     ) as ::core::ffi::c_int != 0 && php_zend_type_core::ptr_is_present((*attr_0).children.is_null())
                     && !(*(*attr_0).children).content.is_null()
                 {
@@ -5642,7 +5642,7 @@ pub unsafe fn zim_Dom_Element_rename(
         } else {
             let mut is_currently_html_ns: bool = php_dom_ns_is_fast(
                 nodep as *const xmlNode,
-                php_dom_ns_is_html_magic_token,
+                *php_dom_ns_is_html_magic_token,
             );
             let mut will_be_html_ns: bool = php_zend_type_core::ptr_is_present(namespace_uri.is_null())
                 && zend_string_equals_cstr(

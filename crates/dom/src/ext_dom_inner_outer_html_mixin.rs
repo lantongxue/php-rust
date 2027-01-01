@@ -1,3 +1,4 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use php_zend_core::zend_compile::executor_globals;
 use php_c2rust_lexbor::ext_lexbor_ns::lxb_ns_data_by_link;
 use php_zend_helpers::sys::{memset, strlen, xmlStrEqual, xmlStrlen};
@@ -78,7 +79,6 @@ extern "C" {
         in_template_contents: bool,
         private_data: *mut php_dom_private_data,
     ) -> lexbor_libxml2_bridge_status;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn dom_xml_serialize(
         ctx: xmlSaveCtxtPtr,
@@ -1689,7 +1689,7 @@ pub unsafe fn dom_element_inner_html_write(
     }
     let mut is_template: bool = php_dom_ns_is_fast(
         context_node as *const xmlNode,
-        php_dom_ns_is_html_magic_token,
+        *php_dom_ns_is_html_magic_token,
     ) as ::core::ffi::c_int != 0
         && xmlStrEqual(
             (*context_node).name,

@@ -1,3 +1,5 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_svg_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use php_dom_helpers::dom_modern_node_class_entry;
 use php_zend_helpers::sys::{xmlFree};
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -134,8 +136,6 @@ extern "C" {
         create_default_ns: bool,
         private_data: *mut php_dom_private_data,
     ) -> lexbor_libxml2_bridge_status;
-    static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn lexbor_libxml2_bridge_report_errors(
         ctx: *const lexbor_libxml2_bridge_parse_context,
@@ -3408,7 +3408,7 @@ unsafe fn dom_html_document_element_read_raw(
 ) -> xmlNodePtr {
     let mut root: *const xmlNode = xmlDocGetRootElement(docp) as *const xmlNode;
     if php_zend_type_core::ptr_is_absent(root.is_null())
-        || !(php_dom_ns_is_fast(root, php_dom_ns_is_html_magic_token)
+        || !(php_dom_ns_is_fast(root, *php_dom_ns_is_html_magic_token)
             as ::core::ffi::c_int != 0
             && xmlStrEqual(
                 (*root).name,
@@ -3421,7 +3421,7 @@ unsafe fn dom_html_document_element_read_raw(
     while php_zend_type_core::ptr_is_present(cur.is_null()) {
         if (*cur).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-            && php_dom_ns_is_fast(cur as *const xmlNode, php_dom_ns_is_html_magic_token)
+            && php_dom_ns_is_fast(cur as *const xmlNode, *php_dom_ns_is_html_magic_token)
                 as ::core::ffi::c_int != 0
             && accept.expect("non-null function pointer")((*cur).name)
                 as ::core::ffi::c_int != 0
@@ -3578,7 +3578,7 @@ unsafe fn dom_get_title_element(mut doc: *const xmlDoc) -> xmlNodePtr {
         if (*node).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            if php_dom_ns_is_fast(node as *const xmlNode, php_dom_ns_is_html_magic_token)
+            if php_dom_ns_is_fast(node as *const xmlNode, *php_dom_ns_is_html_magic_token)
                 as ::core::ffi::c_int != 0
                 && xmlStrEqual(
                     (*node).name,
@@ -3600,7 +3600,7 @@ unsafe fn dom_get_svg_title_element(mut svg: xmlNodePtr) -> xmlNodePtr {
     while php_zend_type_core::ptr_is_present(cur.is_null()) {
         if (*cur).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-            && php_dom_ns_is_fast(cur as *const xmlNode, php_dom_ns_is_svg_magic_token)
+            && php_dom_ns_is_fast(cur as *const xmlNode, *php_dom_ns_is_svg_magic_token)
                 as ::core::ffi::c_int != 0
             && xmlStrEqual(
                 (*cur).name,
@@ -3631,7 +3631,7 @@ pub unsafe fn dom_html_document_title_read(
         return SUCCESS;
     }
     let mut value: *mut zend_string = zend_empty_string.get() as *mut zend_string;
-    if php_dom_ns_is_fast(root as *const xmlNode, php_dom_ns_is_svg_magic_token)
+    if php_dom_ns_is_fast(root as *const xmlNode, *php_dom_ns_is_svg_magic_token)
         as ::core::ffi::c_int != 0
         && xmlStrEqual(
             (*root).name,
@@ -3687,7 +3687,7 @@ pub unsafe fn dom_html_document_title_write(
     if php_zend_type_core::ptr_is_absent(root.is_null()) {
         return SUCCESS;
     }
-    if php_dom_ns_is_fast(root as *const xmlNode, php_dom_ns_is_svg_magic_token)
+    if php_dom_ns_is_fast(root as *const xmlNode, *php_dom_ns_is_svg_magic_token)
         as ::core::ffi::c_int != 0
         && xmlStrEqual(
             (*root).name,
@@ -3739,7 +3739,7 @@ pub unsafe fn dom_html_document_title_write(
         dom_string_replace_all(docp as xmlDocPtr, element, newval);
     } else if php_dom_ns_is_fast(
         root as *const xmlNode,
-        php_dom_ns_is_html_magic_token,
+        *php_dom_ns_is_html_magic_token,
     ) {
         let mut title: xmlNodePtr = dom_get_title_element(docp as *const xmlDoc);
         let mut head: xmlNodePtr = dom_html_document_element_read_raw(

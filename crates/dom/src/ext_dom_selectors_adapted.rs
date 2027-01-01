@@ -1,3 +1,4 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_fast;
 use php_zend_core::zend_operators::zend_tolower_map;
 use php_zend_helpers::sys::{xmlFree};
@@ -28,7 +29,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
 
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
 }
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type size_t = usize;
@@ -2257,7 +2257,7 @@ unsafe fn lxb_selectors_pseudo_class(
     match (*pseudo).type_0 {
         1 => return false_0 != 0,
         2 => {
-            if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token)
+            if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token)
                 as ::core::ffi::c_int != 0
                 && (lxb_selectors_cmp_html_name_lit(
                     node,
@@ -2287,7 +2287,7 @@ unsafe fn lxb_selectors_pseudo_class(
             return false_0 != 0;
         }
         4 => {
-            if !php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token) {
+            if !php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token) {
                 return false_0 != 0;
             }
             if lxb_selectors_cmp_html_name_lit(
@@ -2364,7 +2364,7 @@ unsafe fn lxb_selectors_pseudo_class(
         21 => return lxb_selectors_pseudo_class_last_child(node),
         22 => return lxb_selectors_pseudo_class_last_of_type(node),
         23 => {
-            if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token)
+            if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token)
                 as ::core::ffi::c_int != 0
                 && (lxb_selectors_cmp_html_name_lit(
                     node,
@@ -2394,7 +2394,7 @@ unsafe fn lxb_selectors_pseudo_class(
                     != 0;
         }
         27 => {
-            if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token)
+            if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token)
                 as ::core::ffi::c_int != 0
                 && (lxb_selectors_cmp_html_name_lit(
                     node,
@@ -2417,7 +2417,7 @@ unsafe fn lxb_selectors_pseudo_class(
             return false_0 != 0;
         }
         30 => {
-            if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token)
+            if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token)
                 as ::core::ffi::c_int != 0
                 && (lxb_selectors_cmp_html_name_lit(
                     node,
@@ -2438,7 +2438,7 @@ unsafe fn lxb_selectors_pseudo_class(
         31 => return !lxb_selectors_pseudo_class_read_write(node),
         32 => return lxb_selectors_pseudo_class_read_write(node),
         33 => {
-            if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token)
+            if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token)
                 as ::core::ffi::c_int != 0
                 && (lxb_selectors_cmp_html_name_lit(
                     node,
@@ -2701,7 +2701,7 @@ unsafe fn lxb_selectors_pseudo_element(
 unsafe fn lxb_selectors_pseudo_class_disabled(
     mut node: *const xmlNode,
 ) -> bool {
-    if !php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token) {
+    if !php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token) {
         return false_0 != 0;
     }
     if lxb_selectors_adapted_has_attr(
@@ -2745,7 +2745,7 @@ unsafe fn lxb_selectors_pseudo_class_disabled(
             && (*node).type_0 as ::core::ffi::c_uchar as ::core::ffi::c_int
                 == XML_ELEMENT_NODE as ::core::ffi::c_int
         {
-            if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token)
+            if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token)
                 as ::core::ffi::c_int != 0
                 && lxb_selectors_cmp_html_name_lit(
                     node,
@@ -2762,7 +2762,7 @@ unsafe fn lxb_selectors_pseudo_class_disabled(
                         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
                         && php_dom_ns_is_fast(
                             search_current,
-                            php_dom_ns_is_html_magic_token,
+                            *php_dom_ns_is_html_magic_token,
                         ) as ::core::ffi::c_int != 0
                         && lxb_selectors_cmp_html_name_lit(
                             search_current,
@@ -2857,7 +2857,7 @@ unsafe fn lxb_selectors_pseudo_class_last_of_type(
 unsafe fn lxb_selectors_pseudo_class_read_write(
     mut node: *const xmlNode,
 ) -> bool {
-    if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token) {
+    if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token) {
         if lxb_selectors_cmp_html_name_lit(
             node,
             b"input\0" as *const u8 as *const ::core::ffi::c_char,

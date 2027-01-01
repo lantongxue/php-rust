@@ -1,3 +1,4 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_fast;
 use crate::ext_dom_private_data::php_dom_private_data_create;
 use crate::ext_dom_tree::dom_parent_node_children;
@@ -444,7 +445,6 @@ extern "C" {
 
 
 
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
 }
 pub type size_t = usize;
@@ -7785,7 +7785,7 @@ unsafe fn dom_get_element_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     if modern {
-        if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token) {
+        if php_dom_ns_is_fast(node, *php_dom_ns_is_html_magic_token) {
             return dom_html_element_class_entry.get()
         } else {
             return dom_modern_element_class_entry.get()
@@ -8028,7 +8028,7 @@ unsafe fn dom_match_qualified_name_for_tag_name_equality(
     let mut local_to_use: *const xmlChar = if (*(*nodep).doc).type_0
         as ::core::ffi::c_uint
         == XML_HTML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        && php_dom_ns_is_fast(nodep, php_dom_ns_is_html_magic_token)
+        && php_dom_ns_is_fast(nodep, *php_dom_ns_is_html_magic_token)
             as ::core::ffi::c_int != 0
     {
         local_lower

@@ -1,3 +1,4 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use php_zend_core::zend::zend_illegal_container_offset;
 use php_zend_core::zend::zend_throw_error;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
@@ -23,7 +24,6 @@ extern "C" {
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn dom_modern_nodelist_get_index(
         offset: *const zval,
     ) -> dom_nodelist_dimension_index;
@@ -407,7 +407,7 @@ unsafe fn dom_html_collection_named_item(
                 return ret;
             } else if php_dom_ns_is_fast(
                 iter.candidate as *const xmlNode,
-                php_dom_ns_is_html_magic_token,
+                *php_dom_ns_is_html_magic_token,
             ) {
                 attr = xmlHasNsProp(
                     iter.candidate as *const xmlNode,

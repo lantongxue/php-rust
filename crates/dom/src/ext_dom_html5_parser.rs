@@ -1,3 +1,9 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xlink_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xmlns_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_xml_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_svg_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_mathml_magic_token;
+use crate::ext_dom_namespace_compat::php_dom_ns_is_html_magic_token;
 use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_push_wo_cls;
 use php_zend_helpers::sys::{xmlMalloc};
 use php_zend_helpers::sys::{memcpy, memset, strchr, strcmp};
@@ -20,7 +26,6 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElement;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
 extern "C" {
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
     fn lxb_dom_element_qualified_name(
         element: *mut lxb_dom_element_t,
         len: *mut size_t,
@@ -51,11 +56,6 @@ extern "C" {
     fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
-    static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_mathml_magic_token: *const php_dom_ns_magic_token;
-    static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn xmlCreateIntSubset(
         doc: xmlDocPtr,
         name: *const xmlChar,
@@ -1049,7 +1049,7 @@ unsafe fn get_libxml_namespace_href(
 ) -> lxml_ns {
     if lexbor_namespace == LXB_NS_SVG as ::core::ffi::c_int as uintptr_t {
         return lxml_ns {
-            token: php_dom_ns_is_svg_magic_token,
+            token: *php_dom_ns_is_svg_magic_token,
             href: b"http://www.w3.org/2000/svg\0" as *const u8
                 as *const ::core::ffi::c_char,
             href_len: (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
@@ -1057,7 +1057,7 @@ unsafe fn get_libxml_namespace_href(
         }
     } else if lexbor_namespace == LXB_NS_MATH as ::core::ffi::c_int as uintptr_t {
         return lxml_ns {
-            token: php_dom_ns_is_mathml_magic_token,
+            token: *php_dom_ns_is_mathml_magic_token,
             href: b"http://www.w3.org/1998/Math/MathML\0" as *const u8
                 as *const ::core::ffi::c_char,
             href_len: (::core::mem::size_of::<[::core::ffi::c_char; 35]>() as size_t)
@@ -1065,7 +1065,7 @@ unsafe fn get_libxml_namespace_href(
         }
     } else {
         return lxml_ns {
-            token: php_dom_ns_is_html_magic_token,
+            token: *php_dom_ns_is_html_magic_token,
             href: b"http://www.w3.org/1999/xhtml\0" as *const u8
                 as *const ::core::ffi::c_char,
             href_len: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
@@ -1378,7 +1378,7 @@ unsafe fn lexbor_libxml2_bridge_convert(
                                             ns_mapper as *mut php_dom_libxml_ns_mapper,
                                         ) as *mut xmlNs;
                                     }
-                                    (*(*lxml_attr).ns)._private = php_dom_ns_is_xmlns_magic_token
+                                    (*(*lxml_attr).ns)._private = *php_dom_ns_is_xmlns_magic_token
                                         as *mut ::core::ffi::c_void;
                                 } else if php_zend_type_core::value_is_nonzero((*attr).node.prefix)
                                     && (*attr).node.ns
@@ -1390,7 +1390,7 @@ unsafe fn lexbor_libxml2_bridge_convert(
                                             b"xlink\0" as *const u8 as *const ::core::ffi::c_char,
                                             DOM_XLINK_NS_URI.as_ptr(),
                                         );
-                                        (*xlink_ns)._private = php_dom_ns_is_xlink_magic_token
+                                        (*xlink_ns)._private = *php_dom_ns_is_xlink_magic_token
                                             as *mut ::core::ffi::c_void;
                                     }
                                     (*lxml_attr).ns = xlink_ns as *mut xmlNs;
@@ -1404,7 +1404,7 @@ unsafe fn lexbor_libxml2_bridge_convert(
                                             b"xml\0" as *const u8 as *const ::core::ffi::c_char,
                                             DOM_XML_NS_URI.as_ptr(),
                                         );
-                                        (*xml_ns)._private = php_dom_ns_is_xml_magic_token
+                                        (*xml_ns)._private = *php_dom_ns_is_xml_magic_token
                                             as *mut ::core::ffi::c_void;
                                     }
                                     (*lxml_attr).ns = xml_ns as *mut xmlNs;
