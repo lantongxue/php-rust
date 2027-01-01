@@ -2434,10 +2434,11 @@ pub unsafe fn xdebug_debugger_restart_if_pid_changed() {
         xdebug_restart_debugger();
     }
 }
-pub unsafe fn zif_xdebug_break(
+pub fn zif_xdebug_break(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -2458,11 +2459,13 @@ pub unsafe fn zif_xdebug_break(
         xdebug_brk_info,
     >();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_xdebug_connect_to_client(
+pub fn zif_xdebug_connect_to_client(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -2476,11 +2479,13 @@ pub unsafe fn zif_xdebug_connect_to_client(
     (*xdebug_globals.as_ptr()).globals.debugger.context.do_connect_to_client = 1
         as ::core::ffi::c_int;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_xdebug_is_debugger_active(
+pub fn zif_xdebug_is_debugger_active(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     (*return_value).u1.type_info = (if xdebug_globals.get()
         .globals
         .debugger
@@ -2490,11 +2495,13 @@ pub unsafe fn zif_xdebug_is_debugger_active(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_xdebug_notify(
+pub fn zif_xdebug_notify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
@@ -2533,6 +2540,7 @@ pub unsafe fn zif_xdebug_notify(
         data,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const XLOG_INFO: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const XLOG_DEBUG: ::core::ffi::c_int = 10 as ::core::ffi::c_int;

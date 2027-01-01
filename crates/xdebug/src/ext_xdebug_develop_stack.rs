@@ -3116,10 +3116,11 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
         }
     }
 }
-pub unsafe fn zif_xdebug_get_stack_depth(
+pub fn zif_xdebug_get_stack_depth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -3142,11 +3143,13 @@ pub unsafe fn zif_xdebug_get_stack_depth(
         .count
         .wrapping_sub(1 as size_t) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_xdebug_get_function_stack(
+pub fn zif_xdebug_get_function_stack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut add_local_vars: bool = false_0 != 0;
     let mut params_as_values: bool = false_0 != 0;
@@ -3331,6 +3334,7 @@ pub unsafe fn zif_xdebug_get_function_stack(
         }
     }
     zval_from_stack(return_value, add_local_vars, params_as_values);
+    }
 }
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
 pub const XDEBUG_ALLOWED_HALT_LEVELS: ::core::ffi::c_int = E_WARNING | E_NOTICE

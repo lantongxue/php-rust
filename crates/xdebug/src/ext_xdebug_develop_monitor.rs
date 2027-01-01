@@ -426,10 +426,11 @@ pub unsafe extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_ent
     }
     free(func_name as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zif_xdebug_start_function_monitor(
+pub fn zif_xdebug_start_function_monitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut functions_to_monitor: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
@@ -484,11 +485,13 @@ pub unsafe fn zif_xdebug_start_function_monitor(
     );
     xdebug_disable_opcache_optimizer();
     (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions = true;
+    }
 }
-pub unsafe fn zif_xdebug_stop_function_monitor(
+pub fn zif_xdebug_stop_function_monitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -513,11 +516,13 @@ pub unsafe fn zif_xdebug_stop_function_monitor(
         );
     }
     (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions = false;
+    }
 }
-pub unsafe fn zif_xdebug_get_monitored_functions(
+pub fn zif_xdebug_get_monitored_functions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
@@ -623,6 +628,7 @@ pub unsafe fn zif_xdebug_get_monitored_functions(
                    ,
             ),
         );
+    }
     }
 }
 pub const XDEBUG_SHOW_FNAME_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

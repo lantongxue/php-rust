@@ -2215,10 +2215,11 @@ unsafe fn info_extension_flags_set(
         );
     }
 }
-pub unsafe fn zif_xdebug_info(
+pub fn zif_xdebug_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut group: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -2318,6 +2319,7 @@ pub unsafe fn zif_xdebug_info(
             as *const ::core::ffi::c_char,
         &raw mut (*group).val as *mut ::core::ffi::c_char,
     );
+    }
 }
 pub unsafe fn xdebug_open_log() {
     (*xdebug_globals.as_ptr()).globals.library.log_file = ::core::ptr::null_mut::<FILE>();

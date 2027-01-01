@@ -1175,10 +1175,11 @@ static zend_test_class_handlers: php_zend_helpers::SyncCell<zend_object_handlers
     get_properties_for: None,
 });
 static le_throwing_resource: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-unsafe fn zif_zend_test_func(
+fn zif_zend_test_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = (*(*execute_data).func).common.function_name;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -1202,11 +1203,13 @@ unsafe fn zif_zend_test_func(
         _efree((*execute_data).func as *mut ::core::ffi::c_void);
     }
     (*execute_data).func = ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn zif_zend_trigger_bailout(
+fn zif_zend_trigger_bailout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1214,12 +1217,14 @@ unsafe fn zif_zend_trigger_bailout(
         return;
     }
     zend_error(E_ERROR, b"Bailout\0" as *const u8 as *const ::core::ffi::c_char);
+    }
 }
 use crate::iterators::zim_ZendTest_Iterators_TraversableTest___construct as zif_zend_test_array_return;
-unsafe fn zif_zend_test_nullable_array_return(
+fn zif_zend_test_nullable_array_return(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1227,6 +1232,7 @@ unsafe fn zif_zend_test_nullable_array_return(
         return;
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
+    }
 }
 use self::zif_zend_test_array_return as zif_zend_test_void_return;
 unsafe fn pass1(
@@ -1241,22 +1247,25 @@ unsafe fn pass2(
 ) {
     php_printf(b"pass2\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe fn zif_zend_test_deprecated(
+fn zif_zend_test_deprecated(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"|z\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut arg1,
     );
+    }
 }
 use self::zif_zend_test_array_return as zif_zend_test_deprecated_attr;
-unsafe fn zif_zend_test_nodiscard(
+fn zif_zend_test_nodiscard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1266,12 +1275,14 @@ unsafe fn zif_zend_test_nodiscard(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = 1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 use self::zif_zend_test_nodiscard as zif_zend_test_deprecated_nodiscard;
-unsafe fn zif_zend_create_unterminated_string(
+fn zif_zend_create_unterminated_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -1298,11 +1309,13 @@ unsafe fn zif_zend_create_unterminated_string(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-unsafe fn zif_zend_terminate_string(
+fn zif_zend_terminate_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -1314,11 +1327,13 @@ unsafe fn zif_zend_terminate_string(
     }
     *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize) = '\0'
         as i32 as ::core::ffi::c_char;
+    }
 }
-unsafe fn zif_zend_leak_bytes(
+fn zif_zend_leak_bytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut leakbytes: zend_long = 3 as zend_long;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -1457,11 +1472,13 @@ unsafe fn zif_zend_leak_bytes(
     } else {
         _emalloc(leakbytes as size_t);
     };
+    }
 }
-unsafe fn zif_zend_test_erealloc_block_size(
+fn zif_zend_test_erealloc_block_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut old_size: zend_long = 0;
     let mut new_size: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1745,11 +1762,13 @@ unsafe fn zif_zend_test_erealloc_block_size(
     add_next_index_long(return_value, _zend_mem_block_size(fresh) as zend_long);
     _efree(fresh);
     _efree(ptr);
+    }
 }
-unsafe fn zif_zend_test_emalloc(
+fn zif_zend_test_emalloc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut size: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1891,11 +1910,13 @@ unsafe fn zif_zend_test_emalloc(
     };
     memset(ptr, 0 as ::core::ffi::c_int, size as size_t);
     _efree(ptr);
+    }
 }
-unsafe fn zif_zend_test_callback(
+fn zif_zend_test_callback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fci: zend_fcall_info = empty_fcall_info;
     let mut fci_cache: zend_fcall_info_cache = empty_fcall_info_cache;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1988,11 +2009,13 @@ unsafe fn zif_zend_test_callback(
     zend_call_function(&raw mut fci, &raw mut fci_cache);
     zval_ptr_dtor(&raw mut result);
     free(p);
+    }
 }
-unsafe fn zif_zend_leak_variable(
+fn zif_zend_leak_variable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -2011,11 +2034,13 @@ unsafe fn zif_zend_leak_variable(
         return;
     }
     zval_addref_p(zv as *mut zval);
+    }
 }
-unsafe fn zif_zend_delref(
+fn zif_zend_delref(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -2030,11 +2055,13 @@ unsafe fn zif_zend_delref(
         zval_delref_p(_pz as *mut zval);
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
+    }
 }
-unsafe fn zif_zend_string_or_object(
+fn zif_zend_string_or_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2126,11 +2153,13 @@ unsafe fn zif_zend_string_or_object(
         (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
     };
+    }
 }
-unsafe fn zif_zend_string_or_object_or_null(
+fn zif_zend_string_or_object_or_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2225,11 +2254,13 @@ unsafe fn zif_zend_string_or_object_or_null(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-unsafe fn zif_zend_string_or_stdclass(
+fn zif_zend_string_or_stdclass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2331,11 +2362,13 @@ unsafe fn zif_zend_string_or_stdclass(
         (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
     };
+    }
 }
-unsafe fn zif_zend_test_compile_string(
+fn zif_zend_test_compile_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut source_string: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut position: zend_long = ZEND_COMPILE_POSITION_AT_OPEN_TAG as ::core::ffi::c_int
@@ -2715,11 +2748,13 @@ unsafe fn zif_zend_test_compile_string(
             _efree(op_array as *mut ::core::ffi::c_void);
         }
     }
+    }
 }
-unsafe fn zif_zend_string_or_stdclass_or_null(
+fn zif_zend_string_or_stdclass_or_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2824,11 +2859,13 @@ unsafe fn zif_zend_string_or_stdclass_or_null(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-unsafe fn zif_zend_number_or_string(
+fn zif_zend_number_or_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut input: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2927,11 +2964,13 @@ unsafe fn zif_zend_number_or_string(
             unreachable!();
         }
     };
+    }
 }
-unsafe fn zif_zend_number_or_string_or_null(
+fn zif_zend_number_or_string_or_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut input: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3034,11 +3073,13 @@ unsafe fn zif_zend_number_or_string_or_null(
             unreachable!();
         }
     };
+    }
 }
-unsafe fn zif_zend_weakmap_attach(
+fn zif_zend_weakmap_attach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3142,11 +3183,13 @@ unsafe fn zif_zend_weakmap_attach(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-unsafe fn zif_zend_weakmap_remove(
+fn zif_zend_weakmap_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3225,11 +3268,13 @@ unsafe fn zif_zend_weakmap_remove(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn zif_zend_weakmap_dump(
+fn zif_zend_weakmap_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -3241,11 +3286,13 @@ unsafe fn zif_zend_weakmap_dump(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
-unsafe fn zif_zend_get_current_func_name(
+fn zif_zend_get_current_func_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -3264,11 +3311,13 @@ unsafe fn zif_zend_get_current_func_name(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-unsafe fn zif_zend_test_override_libxml_global_state(
+fn zif_zend_test_override_libxml_global_state(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -3281,11 +3330,13 @@ unsafe fn zif_zend_test_override_libxml_global_state(
     xmlSubstituteEntitiesDefault(1 as ::core::ffi::c_int);
     xmlLineNumbersDefault(1 as ::core::ffi::c_int);
     xmlKeepBlanksDefault(0 as ::core::ffi::c_int);
+    }
 }
-unsafe fn zif_zend_iterable(
+fn zif_zend_iterable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg2: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3388,11 +3439,13 @@ unsafe fn zif_zend_iterable(
         }
         return;
     }
+    }
 }
-unsafe fn zif_zend_iterable_legacy(
+fn zif_zend_iterable_legacy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg2: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3503,6 +3556,7 @@ unsafe fn zif_zend_iterable_legacy(
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
+    }
     }
 }
 static arginfo_zend_iterable_legacy: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
@@ -3681,10 +3735,11 @@ static ext_function_legacy: php_zend_helpers::SyncStatic<[zend_function_entry; 2
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn zif_zend_call_method(
+fn zif_zend_call_method(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut method_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut class_or_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3867,11 +3922,13 @@ unsafe fn zif_zend_call_method(
         arg1,
         arg2,
     );
+    }
 }
-unsafe fn zif_zend_object_init_with_constructor(
+fn zif_zend_object_init_with_constructor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut num_args: uint32_t = 0;
@@ -3978,11 +4035,13 @@ unsafe fn zif_zend_object_init_with_constructor(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-unsafe fn zif_zend_object_init_with_constructor_array(
+fn zif_zend_object_init_with_constructor_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut args: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4103,11 +4162,13 @@ unsafe fn zif_zend_object_init_with_constructor_array(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-unsafe fn zif_zend_call_method_if_exists(
+fn zif_zend_call_method_if_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut method_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut num_args: uint32_t = 0 as uint32_t;
@@ -4249,11 +4310,13 @@ unsafe fn zif_zend_call_method_if_exists(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
+    }
 }
-unsafe fn zif_zend_get_unit_enum(
+fn zif_zend_get_unit_enum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4268,11 +4331,13 @@ unsafe fn zif_zend_get_unit_enum(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-unsafe fn zif_zend_test_zend_ini_parse_quantity(
+fn zif_zend_test_zend_ini_parse_quantity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut errstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4354,11 +4419,13 @@ unsafe fn zif_zend_test_zend_ini_parse_quantity(
         );
         zend_string_release(errstr as *mut zend_string);
     }
+    }
 }
-unsafe fn zif_zend_test_zend_ini_parse_uquantity(
+fn zif_zend_test_zend_ini_parse_uquantity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut errstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4440,11 +4507,13 @@ unsafe fn zif_zend_test_zend_ini_parse_uquantity(
         );
         zend_string_release(errstr as *mut zend_string);
     }
+    }
 }
-unsafe fn zif_zend_test_zend_ini_str(
+fn zif_zend_test_zend_ini_str(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4460,11 +4529,13 @@ unsafe fn zif_zend_test_zend_ini_str(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-unsafe fn zif_zend_test_is_string_marked_as_valid_utf8(
+fn zif_zend_test_is_string_marked_as_valid_utf8(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -4541,11 +4612,13 @@ unsafe fn zif_zend_test_is_string_marked_as_valid_utf8(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn zif_ZendTestNS2_namespaced_func(
+fn zif_ZendTestNS2_namespaced_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4553,14 +4626,16 @@ unsafe fn zif_ZendTestNS2_namespaced_func(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 use self::zif_zend_test_array_return as zif_ZendTestNS2_namespaced_deprecated_func;
 use self::zif_ZendTestNS2_namespaced_func as zif_ZendTestNS2_ZendSubNS_namespaced_func;
 use self::zif_zend_test_array_return as zif_ZendTestNS2_ZendSubNS_namespaced_deprecated_func;
-unsafe fn zif_zend_test_parameter_with_attribute(
+fn zif_zend_test_parameter_with_attribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut parameter: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -4633,12 +4708,14 @@ unsafe fn zif_zend_test_parameter_with_attribute(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = 1 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 use self::zif_zend_test_array_return as zif_zend_test_attribute_with_named_argument;
-unsafe fn zif_zend_test_zend_call_stack_get(
+fn zif_zend_test_zend_call_stack_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stack: zend_call_stack = _zend_call_stack {
         base: ::core::ptr::null_mut::<::core::ffi::c_void>(),
         max_size: 0,
@@ -4706,6 +4783,7 @@ unsafe fn zif_zend_test_zend_call_stack_get(
         return;
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
+    }
 }
 pub static zend_call_stack_use_all_fun: php_zend_helpers::SyncStatic<php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, zend_long>> = php_zend_helpers::SyncStatic(None);
 unsafe fn zend_call_stack_use_all(
@@ -4717,10 +4795,11 @@ unsafe fn zend_call_stack_use_all(
     return 1 as zend_long
         + zend_call_stack_use_all_fun.expect("non-null function pointer")(limit);
 }
-unsafe fn zif_zend_test_zend_call_stack_use_all(
+fn zif_zend_test_zend_call_stack_use_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stack: zend_call_stack = _zend_call_stack {
         base: ::core::ptr::null_mut::<::core::ffi::c_void>(),
         max_size: 0,
@@ -4750,11 +4829,13 @@ unsafe fn zif_zend_test_zend_call_stack_use_all(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = zend_call_stack_use_all(limit);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe fn zif_zend_get_map_ptr_last(
+fn zif_zend_get_map_ptr_last(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4764,11 +4845,13 @@ unsafe fn zif_zend_get_map_ptr_last(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*compiler_globals.as_ptr()).map_ptr_last as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe fn zif_zend_test_crash(
+fn zif_zend_test_crash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -4848,11 +4931,13 @@ unsafe fn zif_zend_test_crash(
     let mut invalid: *mut ::core::ffi::c_char = 1 as ::core::ffi::c_int
         as *mut ::core::ffi::c_char;
     php_printf(b"%s\0" as *const u8 as *const ::core::ffi::c_char, invalid);
+    }
 }
-unsafe fn zif_zend_test_uri_parser(
+fn zif_zend_test_uri_parser(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut uri_string: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut parser_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5322,11 +5407,13 @@ unsafe fn zif_zend_test_uri_parser(
     );
     php_uri_struct_free(uri_struct);
     php_uri_free(uri);
+    }
 }
-unsafe fn zif_zend_test_raise_and_throw(
+fn zif_zend_test_raise_and_throw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut signo: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5409,6 +5496,7 @@ unsafe fn zif_zend_test_raise_and_throw(
         b"Exception after raise()\0" as *const u8 as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
 unsafe fn has_opline(mut execute_data: *mut zend_execute_data) -> bool {
     return php_zend_type_core::ptr_is_present(execute_data.is_null()) && php_zend_type_core::ptr_is_present((*execute_data).func.is_null())
@@ -5483,10 +5571,11 @@ unsafe fn OnUpdateZendTestObserveOplineInZendMM(
     }
     return OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
 }
-unsafe fn zif_zend_test_fill_packed_array(
+fn zif_zend_test_fill_packed_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut parameter: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5621,11 +5710,13 @@ unsafe fn zif_zend_test_fill_packed_array(
     (*__fill_ht).nNumUsed = __fill_idx;
     (*__fill_ht).nNextFreeElement = __fill_idx as zend_long;
     (*__fill_ht).nInternalPointer = 0 as uint32_t;
+    }
 }
-unsafe fn zif_get_open_basedir(
+fn zif_get_open_basedir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -5647,6 +5738,7 @@ unsafe fn zif_get_open_basedir(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
 unsafe fn OnUpdateZendTestWarnOnStartup(
     mut entry: *mut zend_ini_entry,
@@ -5678,10 +5770,11 @@ unsafe fn OnUpdateZendTestWarnOnStartup(
     return result as ::core::ffi::c_int;
 }
 use self::zif_ZendTestNS2_namespaced_func as zif_zend_test_is_pcre_bundled;
-unsafe fn zif_zend_test_cast_fread(
+fn zif_zend_test_cast_fread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
@@ -5798,11 +5891,13 @@ unsafe fn zif_zend_test_cast_fread(
             1124 as uint32_t,
         );
     }
+    }
 }
-unsafe fn zif_zend_test_is_zend_ptr(
+fn zif_zend_test_is_zend_ptr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut addr: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5880,11 +5975,13 @@ unsafe fn zif_zend_test_is_zend_ptr(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn zif_zend_test_log_err_debug(
+fn zif_zend_test_log_err_debug(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5958,6 +6055,7 @@ unsafe fn zif_zend_test_log_err_debug(
         &raw mut (*str).val as *mut ::core::ffi::c_char,
         LOG_DEBUG,
     );
+    }
 }
 static zend_test_post_stream: php_zend_helpers::SyncCell<*mut php_stream> = php_zend_helpers::SyncCell::new(::core::ptr::null::<php_stream>()
     as *mut php_stream);
@@ -6009,10 +6107,11 @@ unsafe fn zend_test_read_post(
     );
     return if php_zend_type_core::value_is_positive(read_bytes) { read_bytes as size_t } else { 0 as size_t };
 }
-unsafe fn zif_zend_test_handle_post_data(
+fn zif_zend_test_handle_post_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut content_type: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -6256,11 +6355,13 @@ unsafe fn zif_zend_test_handle_post_data(
             1256 as uint32_t,
         );
     }
+    }
 }
-unsafe fn zif_zend_new_singleton_array(
+fn zif_zend_new_singleton_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -6271,11 +6372,13 @@ unsafe fn zif_zend_new_singleton_array(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
-unsafe fn zif_zend_test_set_local_var(
+fn zif_zend_test_set_local_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6382,6 +6485,7 @@ unsafe fn zif_zend_test_set_local_var(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn zend_test_class_new(
     mut class_type: *mut zend_class_entry,
@@ -6767,10 +6871,11 @@ pub unsafe fn zend_attribute_validate_zendtestattribute(
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-unsafe fn zim__ZendTestClass___toString(
+fn zim__ZendTestClass___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -6781,11 +6886,13 @@ unsafe fn zim__ZendTestClass___toString(
     let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
+    }
 }
-unsafe fn zim__ZendTestClass_is_object(
+fn zim__ZendTestClass_is_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -6795,11 +6902,13 @@ unsafe fn zim__ZendTestClass_is_object(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = 42 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe fn zim__ZendTestClass_returnsStatic(
+fn zim__ZendTestClass_returnsStatic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -6807,11 +6916,13 @@ unsafe fn zim__ZendTestClass_returnsStatic(
         return;
     }
     object_init_ex(return_value, zend_get_called_scope(execute_data));
+    }
 }
-unsafe fn zim__ZendTestClass_returnsThrowable(
+fn zim__ZendTestClass_returnsThrowable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -6822,11 +6933,13 @@ unsafe fn zim__ZendTestClass_returnsThrowable(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Dummy\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn zim__ZendTestClass_variadicTest(
+fn zim__ZendTestClass_variadicTest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut argc: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0;
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6904,14 +7017,16 @@ unsafe fn zim__ZendTestClass_variadicTest(
         i += 1;
     }
     object_init_ex(return_value, zend_get_called_scope(execute_data));
+    }
 }
 use self::zim__ZendTestClass_returnsThrowable as zim__ZendTestChildClass_returnsThrowable;
 use self::zif_ZendTestNS2_namespaced_func as zim_ZendAttributeTest_testMethod;
 use self::zif_ZendTestNS2_namespaced_func as zim__ZendTestTrait_testMethod;
-unsafe fn zim_ZendTestNS_Foo_method(
+fn zim_ZendTestNS_Foo_method(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -6921,15 +7036,17 @@ unsafe fn zim_ZendTestNS_Foo_method(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = 0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 use self::zif_zend_test_nullable_array_return as zim_ZendTestNS_UnlikelyCompileError_method;
 use self::zif_zend_test_nullable_array_return as zim_ZendTestNS_NotUnlikelyCompileError_method;
 use self::zif_zend_test_array_return as zim_ZendTestNS2_Foo_method;
 use self::zif_zend_test_array_return as zim_ZendTestNS2_ZendSubNS_Foo_method;
-unsafe fn zim_ZendTestParameterAttribute___construct(
+fn zim_ZendTestParameterAttribute___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut parameter: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -7010,12 +7127,14 @@ unsafe fn zim_ZendTestParameterAttribute___construct(
         zend_gc_addref(&mut (*__s).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
 use self::zim_ZendTestParameterAttribute___construct as zim_ZendTestPropertyAttribute___construct;
-unsafe fn zim_ZendTestAttributeWithArguments___construct(
+fn zim_ZendTestAttributeWithArguments___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -7088,11 +7207,13 @@ unsafe fn zim_ZendTestAttributeWithArguments___construct(
         arg,
     );
     zend_string_release(property_name as *mut zend_string);
+    }
 }
-unsafe fn zim_ZendTestClassWithMethodWithParameterAttribute_no_override(
+fn zim_ZendTestClassWithMethodWithParameterAttribute_no_override(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut parameter: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -7165,11 +7286,13 @@ unsafe fn zim_ZendTestClassWithMethodWithParameterAttribute_no_override(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = 2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe fn zim_ZendTestClassWithMethodWithParameterAttribute_override(
+fn zim_ZendTestClassWithMethodWithParameterAttribute_override(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut parameter: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -7242,11 +7365,13 @@ unsafe fn zim_ZendTestClassWithMethodWithParameterAttribute_override(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = 3 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe fn zim_ZendTestChildClassWithMethodWithParameterAttribute_override(
+fn zim_ZendTestChildClassWithMethodWithParameterAttribute_override(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut parameter: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -7319,11 +7444,13 @@ unsafe fn zim_ZendTestChildClassWithMethodWithParameterAttribute_override(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = 4 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe fn zim_ZendTestForbidDynamicCall_call(
+fn zim_ZendTestForbidDynamicCall_call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -7331,12 +7458,14 @@ unsafe fn zim_ZendTestForbidDynamicCall_call(
         return;
     }
     zend_forbid_dynamic_call();
+    }
 }
 use self::zim_ZendTestForbidDynamicCall_call as zim_ZendTestForbidDynamicCall_callStatic;
-unsafe fn zim__ZendTestMagicCall___call(
+fn zim__ZendTestMagicCall___call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arguments: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -7464,11 +7593,13 @@ unsafe fn zim__ZendTestMagicCall___call(
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.arr = __arr_1 as *mut zend_array;
     (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
-unsafe fn zim__ZendTestMagicCallForward___call(
+fn zim__ZendTestMagicCallForward___call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arguments: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -7621,6 +7752,7 @@ unsafe fn zim__ZendTestMagicCallForward___call(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     zval_ptr_dtor(&raw mut rv);
+    }
 }
 static mut zend_test_prev_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
 unsafe fn zend_test_rearm_interrupt_function(
@@ -7880,10 +8012,11 @@ unsafe fn le_throwing_resource_dtor(mut rsrc: *mut zend_resource) {
         0 as zend_long,
     );
 }
-unsafe fn zim__ZendTestClass_takesUnionType(
+fn zim__ZendTestClass_takesUnionType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -7970,6 +8103,7 @@ unsafe fn zim__ZendTestClass_takesUnionType(
         return;
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
+    }
 }
 unsafe fn create_test_dnf_type() -> zend_type {
     let mut class_Iterator: *mut zend_string = zend_string_init_interned.get()
@@ -8753,10 +8887,11 @@ pub unsafe extern "C" fn copy_file_range(
     return original_copy_file_range
         .expect("non-null function pointer")(fd_in, off_in, fd_out, off_out, len, flags);
 }
-unsafe fn zif_zend_test_create_throwing_resource(
+fn zif_zend_test_create_throwing_resource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8770,11 +8905,13 @@ unsafe fn zif_zend_test_create_throwing_resource(
     let mut __z: *mut zval = return_value;
     (*__z).value.res = res;
     (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
+    }
 }
-unsafe fn zif_zend_test_compile_to_ast(
+fn zif_zend_test_compile_to_ast(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -8869,11 +9006,13 @@ unsafe fn zif_zend_test_compile_to_ast(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-unsafe fn zif_zend_test_gh18756(
+fn zif_zend_test_gh18756(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8884,11 +9023,13 @@ unsafe fn zif_zend_test_gh18756(
     zend_mm_gc(heap);
     zend_mm_gc(heap);
     zend_mm_shutdown(heap, true_0 != 0, false_0 != 0);
+    }
 }
-unsafe fn zif_zend_test_opcache_preloading(
+fn zif_zend_test_opcache_preloading(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8900,11 +9041,13 @@ unsafe fn zif_zend_test_opcache_preloading(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn zif_zend_test_gh19792(
+fn zif_zend_test_gh19792(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8926,6 +9069,7 @@ unsafe fn zif_zend_test_gh19792(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"an exception\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
 pub const PHP_ZEND_TEST_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"0.1.0\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_ATTRIBUTE_TARGET_CLASS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

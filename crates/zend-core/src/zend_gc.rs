@@ -3077,10 +3077,11 @@ unsafe fn zend_gc_remove_root_tmpvars() {
         ex = (*ex).prev_execute_data;
     }
 }
-unsafe fn zif_gc_destructor_fiber(
+fn zif_gc_destructor_fiber(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut idx: uint32_t = 0;
     let mut end: uint32_t = 0;
     let mut fiber: *mut zend_fiber = (*gc_globals.as_ptr()).dtor_fiber;
@@ -3110,6 +3111,7 @@ unsafe fn zif_gc_destructor_fiber(
             gc_check_possible_root(&raw mut (*fiber).std.gc as *mut zend_refcounted);
             return;
         }
+    }
     }
 }
 static gc_destructor_fiber: php_zend_helpers::SyncCell<zend_internal_function> = php_zend_helpers::SyncCell::new({

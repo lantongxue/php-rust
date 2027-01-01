@@ -613,10 +613,11 @@ pub unsafe extern "C" fn xdebug_filter_run(mut fse: *mut function_stack_entry) {
         );
     }
 }
-pub unsafe fn zif_xdebug_set_filter(
+pub fn zif_xdebug_set_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filter_group: zend_long = 0;
     let mut filter_type: zend_long = 0;
     let mut filter_list: *mut *mut xdebug_llist = ::core::ptr::null_mut::<
@@ -787,6 +788,7 @@ pub unsafe fn zif_xdebug_set_filter(
         }
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
+    }
     }
 }
 pub const XDEBUG_FILTER_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

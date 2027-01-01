@@ -1836,10 +1836,11 @@ pub unsafe fn zend_enum_build_backed_enum_table(
         }
     };
 }
-unsafe fn zend_enum_cases_func(
+fn zend_enum_cases_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ce: *mut zend_class_entry = (*(*execute_data).func).common.scope;
     let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1895,6 +1896,7 @@ unsafe fn zend_enum_cases_func(
             }
         }
         _p = _p.offset(1);
+    }
     }
 }
 pub unsafe fn zend_enum_get_case_by_value(
@@ -2206,17 +2208,21 @@ unsafe fn zend_enum_from_base(
         return;
     };
 }
-unsafe fn zend_enum_from_func(
+fn zend_enum_from_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_enum_from_base(execute_data, return_value, false);
+    }
 }
-unsafe fn zend_enum_try_from_func(
+fn zend_enum_try_from_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_enum_from_base(execute_data, return_value, true);
+    }
 }
 unsafe fn zend_enum_register_func(
     mut ce: *mut zend_class_entry,

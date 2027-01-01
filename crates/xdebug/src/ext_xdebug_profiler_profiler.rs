@@ -1231,10 +1231,11 @@ pub unsafe fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char {
     }
     return (*xdebug_globals.as_ptr()).globals.profiler.profile_file.name;
 }
-pub unsafe fn zif_xdebug_get_profiler_filename(
+pub fn zif_xdebug_get_profiler_filename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = xdebug_get_profiler_filename();
     if filename.is_null() {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -1249,6 +1250,7 @@ pub unsafe fn zif_xdebug_get_profiler_filename(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"3.5.4-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XLOG_CHAN_PROFILE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;

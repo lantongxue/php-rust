@@ -1416,10 +1416,11 @@ pub fn zim_Closure_bindTo(
     );
     }
 }
-unsafe fn zend_closure_call_magic(
+fn zend_closure_call_magic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
         function_name: _zval_struct {
@@ -1579,6 +1580,7 @@ unsafe fn zend_closure_call_magic(
         zend_get_called_scope((*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data);
     zend_call_function(&raw mut fci, &raw mut fcc);
     zval_ptr_dtor(fci.params.offset(1 as ::core::ffi::c_int as isize) as *mut zval);
+    }
 }
 pub fn zim_Closure_getCurrent(
     mut execute_data: *mut zend_execute_data,
@@ -2147,10 +2149,11 @@ pub fn zim_Closure___construct(
     );
     }
 }
-unsafe fn zend_closure_internal_handler(
+fn zend_closure_internal_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut closure: *mut zend_closure = ((*execute_data).func as *mut ::core::ffi::c_char)
         .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
         as *mut zend_object as *mut zend_closure;
@@ -2160,6 +2163,7 @@ unsafe fn zend_closure_internal_handler(
     (*execute_data).This.u1.type_info |=
         ((1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int) as uint32_t;
     (*execute_data).This.value.obj = &raw mut (*closure).std as *mut zend_object;
+    }
 }
 pub unsafe fn zend_create_closure(
     mut res: *mut zval,

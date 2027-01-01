@@ -2173,10 +2173,11 @@ unsafe fn donc_do_operation(
     }
     return status;
 }
-unsafe fn zim_DoOperationNoCast___construct(
+fn zim_DoOperationNoCast___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut l: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2252,6 +2253,7 @@ unsafe fn zim_DoOperationNoCast___construct(
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z_0).value.lval = l;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 static long_castable_no_operation_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -2392,10 +2394,11 @@ unsafe fn float_castable_no_operation_cast_object(
     }
     return FAILURE;
 }
-unsafe fn zim_FloatCastableNoOperations___construct(
+fn zim_FloatCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut d: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2471,6 +2474,7 @@ unsafe fn zim_FloatCastableNoOperations___construct(
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z_0).value.dval = d;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
 static numeric_castable_no_operation_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -2555,10 +2559,11 @@ unsafe fn numeric_castable_no_operation_cast_object(
     }
     return FAILURE;
 }
-unsafe fn zim_NumericCastableNoOperations___construct(
+fn zim_NumericCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut n: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2638,6 +2643,7 @@ unsafe fn zim_NumericCastableNoOperations___construct(
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
+    }
     }
 }
 static vm_interrupt_comparable_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<

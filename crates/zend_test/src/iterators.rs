@@ -746,21 +746,24 @@ unsafe fn test_traversable_get_iterator(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     return iterator as *mut zend_object_iterator;
 }
-pub(crate) unsafe fn zim_ZendTest_Iterators_TraversableTest___construct(
+pub(crate) fn zim_ZendTest_Iterators_TraversableTest___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-unsafe fn zim_ZendTest_Iterators_TraversableTest_getIterator(
+fn zim_ZendTest_Iterators_TraversableTest_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -768,6 +771,7 @@ unsafe fn zim_ZendTest_Iterators_TraversableTest_getIterator(
         return;
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
+    }
 }
 pub unsafe fn zend_test_iterators_init() {
     traversable_test_ce.set(register_class_ZendTest_Iterators_TraversableTest(

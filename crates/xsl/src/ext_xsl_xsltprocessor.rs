@@ -1273,10 +1273,11 @@ unsafe fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
         );
     }
 }
-pub unsafe fn zim_XSLTProcessor_importStylesheet(
+pub fn zim_XSLTProcessor_importStylesheet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut docp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut newdoc: *mut xmlDoc = ::core::ptr::null_mut::<xmlDoc>();
@@ -1482,6 +1483,7 @@ pub unsafe fn zim_XSLTProcessor_importStylesheet(
     xsl_free_sheet(intern);
     php_xsl_set_object(id, sheetp as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn php_xsl_delayed_lib_registration(
     mut ctxt: *mut ::core::ffi::c_void,
@@ -1874,10 +1876,11 @@ unsafe fn php_xsl_apply_stylesheet(
     (*intern).transform_depth = (*intern).transform_depth.wrapping_sub(1);
     return newdocp;
 }
-pub unsafe fn zim_XSLTProcessor_transformToDoc(
+pub fn zim_XSLTProcessor_transformToDoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut docp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut newdocp: *mut xmlDoc = ::core::ptr::null_mut::<xmlDoc>();
@@ -1953,11 +1956,13 @@ pub unsafe fn zim_XSLTProcessor_transformToDoc(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_XSLTProcessor_transformToUri(
+pub fn zim_XSLTProcessor_transformToUri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut docp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut newdocp: *mut xmlDoc = ::core::ptr::null_mut::<xmlDoc>();
@@ -1995,11 +2000,13 @@ pub unsafe fn zim_XSLTProcessor_transformToUri(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = ret as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_XSLTProcessor_transformToXml(
+pub fn zim_XSLTProcessor_transformToXml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut docp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut newdocp: *mut xmlDoc = ::core::ptr::null_mut::<xmlDoc>();
@@ -2047,6 +2054,7 @@ pub unsafe fn zim_XSLTProcessor_transformToXml(
     if ret < 0 as ::core::ffi::c_int {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
+    }
     }
 }
 unsafe fn xsl_create_parameter_key(
@@ -2104,10 +2112,11 @@ unsafe fn xsl_create_parameter_key(
     );
     return clark_str;
 }
-pub unsafe fn zim_XSLTProcessor_setParameter(
+pub fn zim_XSLTProcessor_setParameter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = &raw mut (*execute_data).This;
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut new_string: zval = _zval_struct {
@@ -2420,11 +2429,13 @@ pub unsafe fn zim_XSLTProcessor_setParameter(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_XSLTProcessor_getParameter(
+pub fn zim_XSLTProcessor_getParameter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = &raw mut (*execute_data).This;
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut namespace: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2465,11 +2476,13 @@ pub unsafe fn zim_XSLTProcessor_getParameter(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_XSLTProcessor_removeParameter(
+pub fn zim_XSLTProcessor_removeParameter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = &raw mut (*execute_data).This;
     let mut namespace: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2500,11 +2513,13 @@ pub unsafe fn zim_XSLTProcessor_removeParameter(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     zend_string_release_ex(key as *mut zend_string, false_0 != 0);
+    }
 }
-pub unsafe fn zim_XSLTProcessor_registerPHPFunctions(
+pub fn zim_XSLTProcessor_registerPHPFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut xsl_object = php_xsl_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -2589,11 +2604,13 @@ pub unsafe fn zim_XSLTProcessor_registerPHPFunctions(
         PHP_DOM_XPATH_CALLBACK_NAME_VALIDATE_NULLS,
         None,
     );
+    }
 }
-pub unsafe fn zim_XSLTProcessor_registerPHPFunctionNS(
+pub fn zim_XSLTProcessor_registerPHPFunctionNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut xsl_object = php_xsl_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -2790,11 +2807,13 @@ pub unsafe fn zim_XSLTProcessor_registerPHPFunctionNS(
     {
         zend_release_fcall_info_cache(&raw mut fcc);
     }
+    }
 }
-pub unsafe fn zim_XSLTProcessor_setProfiling(
+pub fn zim_XSLTProcessor_setProfiling(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut xsl_object = ::core::ptr::null_mut::<xsl_object>();
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2817,11 +2836,13 @@ pub unsafe fn zim_XSLTProcessor_setProfiling(
         (*intern).profiling = ::core::ptr::null_mut::<zend_string>();
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_XSLTProcessor_setSecurityPrefs(
+pub fn zim_XSLTProcessor_setSecurityPrefs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut xsl_object = ::core::ptr::null_mut::<xsl_object>();
     let mut securityPrefs: zend_long = 0;
@@ -2840,11 +2861,13 @@ pub unsafe fn zim_XSLTProcessor_setSecurityPrefs(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = oldSecurityPrefs;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_XSLTProcessor_getSecurityPrefs(
+pub fn zim_XSLTProcessor_getSecurityPrefs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut xsl_object = ::core::ptr::null_mut::<xsl_object>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2862,11 +2885,13 @@ pub unsafe fn zim_XSLTProcessor_getSecurityPrefs(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*intern).securityPrefs;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_XSLTProcessor_hasExsltSupport(
+pub fn zim_XSLTProcessor_hasExsltSupport(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -2879,6 +2904,7 @@ pub unsafe fn zim_XSLTProcessor_hasExsltSupport(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

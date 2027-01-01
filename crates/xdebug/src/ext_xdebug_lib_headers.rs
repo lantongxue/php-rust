@@ -403,10 +403,11 @@ pub unsafe fn xdebug_lib_zend_shutdown_restore_sapi_headers() {
     (*sapi_module.as_ptr()).header_handler = xdebug_orig_header_handler.get();
     xdebug_orig_header_handler.set(None);
 }
-pub unsafe fn zif_xdebug_get_headers(
+pub fn zif_xdebug_get_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
@@ -433,6 +434,7 @@ pub unsafe fn zif_xdebug_get_headers(
         string = (*le).ptr as *mut ::core::ffi::c_char;
         add_next_index_string(return_value, string);
         le = (*le).next as *mut xdebug_llist_element;
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

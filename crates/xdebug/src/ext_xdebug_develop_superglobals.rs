@@ -750,10 +750,11 @@ pub unsafe fn xdebug_superglobals_dump_tok(
         tok = strtok(::core::ptr::null_mut::<::core::ffi::c_char>(), sep);
     }
 }
-pub unsafe fn zif_xdebug_dump_superglobals(
+pub fn zif_xdebug_dump_superglobals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut html: ::core::ffi::c_int = (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int;
     let mut superglobal_info: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -776,6 +777,7 @@ pub unsafe fn zif_xdebug_dump_superglobals(
     }
     if html != 0 {
         php_printf(b"</table>\n\0" as *const u8 as *const ::core::ffi::c_char);
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

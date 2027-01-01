@@ -782,10 +782,11 @@ unsafe fn delegate_transfer_result(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-unsafe fn zim__ZendTestFiber___construct(
+fn zim__ZendTestFiber___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_test_fiber = (*execute_data).This.value.obj
         as *mut zend_test_fiber;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -870,11 +871,13 @@ unsafe fn zim__ZendTestFiber___construct(
     if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_addref_p(_pz as *mut zval);
     }
+    }
 }
-unsafe fn zim__ZendTestFiber_start(
+fn zim__ZendTestFiber_start(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_test_fiber = (*execute_data).This.value.obj
         as *mut zend_test_fiber;
     let mut params: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -958,11 +961,13 @@ unsafe fn zim__ZendTestFiber_start(
         false_0 != 0,
     );
     delegate_transfer_result(fiber, &raw mut transfer, execute_data, return_value);
+    }
 }
-unsafe fn zim__ZendTestFiber_suspend(
+fn zim__ZendTestFiber_suspend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -1033,11 +1038,13 @@ unsafe fn zim__ZendTestFiber_suspend(
         return;
     }
     delegate_transfer_result(fiber, &raw mut transfer, execute_data, return_value);
+    }
 }
-unsafe fn zim__ZendTestFiber_resume(
+fn zim__ZendTestFiber_resume(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_test_fiber = ::core::ptr::null_mut::<zend_test_fiber>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1118,11 +1125,13 @@ unsafe fn zim__ZendTestFiber_resume(
         false_0 != 0,
     );
     delegate_transfer_result(fiber, &raw mut transfer, execute_data, return_value);
+    }
 }
-unsafe fn zim__ZendTestFiber_pipeTo(
+fn zim__ZendTestFiber_pipeTo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
         function_name: _zval_struct {
@@ -1245,6 +1254,7 @@ unsafe fn zim__ZendTestFiber_pipeTo(
     zend_gc_addref(&mut (*__o).gc);
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 pub unsafe fn zend_test_fiber_init() {
     zend_test_fiber_class.set(register_class__ZendTestFiber());

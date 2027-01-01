@@ -2673,21 +2673,24 @@ pub unsafe fn xdebug_base_use_xdebug_throw_exception_hook() {
         xdebug_throw_exception_hook,
     ));
 }
-pub unsafe fn zif_xdebug_set_time_limit(
+pub fn zif_xdebug_set_time_limit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         orig_set_time_limit_func.get()
             .expect("non-null function pointer")(execute_data, return_value);
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_xdebug_error_reporting(
+pub fn zif_xdebug_error_reporting(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)
         && (*xdebug_globals.as_ptr()).globals.base.error_reporting_overridden as ::core::ffi::c_int
             != 0 && (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
@@ -2699,27 +2702,34 @@ pub unsafe fn zif_xdebug_error_reporting(
     }
     orig_error_reporting_func.get()
         .expect("non-null function pointer")(execute_data, return_value);
+    }
 }
-pub unsafe fn zif_xdebug_pcntl_exec(
+pub fn zif_xdebug_pcntl_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     xdebug_profiler_pcntl_exec_handler();
     (*orig_pcntl_exec_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
+    }
 }
-pub unsafe fn zif_xdebug_exit(
+pub fn zif_xdebug_exit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     (*orig_exit_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     xdebug_profiler_exit_function_handler();
+    }
 }
-pub unsafe fn zif_xdebug_pcntl_fork(
+pub fn zif_xdebug_pcntl_fork(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     (*orig_pcntl_fork_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     xdebug_debugger_restart_if_pid_changed();
+    }
 }
 pub const XDEBUG_FILTER_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XLOG_WARN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

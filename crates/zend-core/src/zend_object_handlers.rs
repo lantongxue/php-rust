@@ -3798,10 +3798,11 @@ pub unsafe fn zend_get_call_trampoline_func(
     (*func).arg_info = &raw const arg_info as *const zend_arg_info as *mut zend_arg_info;
     return func as *mut zend_function;
 }
-unsafe fn zif_zend_parent_hook_get_trampoline(
+fn zif_zend_parent_hook_get_trampoline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3859,11 +3860,13 @@ unsafe fn zif_zend_parent_hook_get_trampoline(
         _efree((*execute_data).func as *mut ::core::ffi::c_void);
     }
     (*execute_data).func = ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn zif_zend_parent_hook_set_trampoline(
+fn zif_zend_parent_hook_set_trampoline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut obj: *mut zend_object = (*execute_data).This.value.ptr as *mut zend_object;
     let mut prop_name: *mut zend_string = (*(*execute_data).func).internal_function.reserved
         [0 as ::core::ffi::c_int as usize]
@@ -3942,6 +3945,7 @@ unsafe fn zif_zend_parent_hook_set_trampoline(
         _efree((*execute_data).func as *mut ::core::ffi::c_void);
     }
     (*execute_data).func = ::core::ptr::null_mut::<zend_function>();
+    }
 }
 pub unsafe fn zend_get_property_hook_trampoline(
     mut prop_info: *const zend_property_info,

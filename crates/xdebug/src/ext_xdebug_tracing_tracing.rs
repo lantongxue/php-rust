@@ -590,10 +590,11 @@ pub unsafe fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
             "non-null function pointer",
         )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
 }
-pub unsafe fn zif_xdebug_start_trace(
+pub fn zif_xdebug_start_trace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -662,11 +663,13 @@ pub unsafe fn zif_xdebug_start_trace(
         );
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_xdebug_stop_trace(
+pub fn zif_xdebug_stop_trace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -706,11 +709,13 @@ pub unsafe fn zif_xdebug_stop_trace(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     xdebug_stop_trace();
+    }
 }
-pub unsafe fn zif_xdebug_get_tracefile_name(
+pub fn zif_xdebug_get_tracefile_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -728,6 +733,7 @@ pub unsafe fn zif_xdebug_get_tracefile_name(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 fn get_assign_operation(
     mut extended_value: uint32_t,
