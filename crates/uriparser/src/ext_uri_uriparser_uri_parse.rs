@@ -2068,7 +2068,6 @@ pub fn uriFreeUriMembersMmA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_ERROR_NULL;
     }
@@ -2077,145 +2076,144 @@ pub fn uriFreeUriMembersMmA(
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if php_zend_type_core::value_is_nonzero((*uri).owner) {
-        if php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) {
-            if (*uri).scheme.first != (*uri).scheme.afterLast {
-                (*memory)
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(uri).owner) {
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).scheme.first.is_null()) {
+            if php_zend_helpers::ptr_mut(uri).scheme.first != php_zend_helpers::ptr_mut(uri).scheme.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).scheme.first as *mut ::core::ffi::c_char
+                    php_zend_helpers::ptr_mut(uri).scheme.first as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
-            (*uri).scheme.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+            php_zend_helpers::ptr_mut(uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
+            php_zend_helpers::ptr_mut(uri).scheme.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         }
-        if php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null()) {
-            if (*uri).userInfo.first != (*uri).userInfo.afterLast {
-                (*memory)
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).userInfo.first.is_null()) {
+            if php_zend_helpers::ptr_mut(uri).userInfo.first != php_zend_helpers::ptr_mut(uri).userInfo.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).userInfo.first as *mut ::core::ffi::c_char
+                    php_zend_helpers::ptr_mut(uri).userInfo.first as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).userInfo.first = ::core::ptr::null::<::core::ffi::c_char>();
-            (*uri).userInfo.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+            php_zend_helpers::ptr_mut(uri).userInfo.first = ::core::ptr::null::<::core::ffi::c_char>();
+            (php_zend_helpers::ptr_read(uri)).userInfo.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         }
-        if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
-            (*uri).hostText.first = ::core::ptr::null::<::core::ffi::c_char>();
-            (*uri).hostText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
-            if (*uri).hostData.ipFuture.first != (*uri).hostData.ipFuture.afterLast {
-                (*memory)
+        if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).hostData.ipFuture.first.is_null()) {
+            (php_zend_helpers::ptr_read(uri)).hostText.first = ::core::ptr::null::<::core::ffi::c_char>();
+            (php_zend_helpers::ptr_read(uri)).hostText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+            if (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.first != (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).hostData.ipFuture.first as *mut ::core::ffi::c_char
+                    (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.first as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).hostData.ipFuture.first = ::core::ptr::null::<::core::ffi::c_char>();
-            (*uri).hostData.ipFuture.afterLast = ::core::ptr::null::<
+            (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.first = ::core::ptr::null::<::core::ffi::c_char>();
+            (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.afterLast = ::core::ptr::null::<
                 ::core::ffi::c_char,
             >();
         }
-        if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) {
-            if (*uri).hostText.first != (*uri).hostText.afterLast {
-                (*memory)
+        if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).hostText.first.is_null()) {
+            if (php_zend_helpers::ptr_read(uri)).hostText.first != (php_zend_helpers::ptr_read(uri)).hostText.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).hostText.first as *mut ::core::ffi::c_char
+                    (php_zend_helpers::ptr_read(uri)).hostText.first as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).hostText.first = ::core::ptr::null::<::core::ffi::c_char>();
-            (*uri).hostText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+            (php_zend_helpers::ptr_read(uri)).hostText.first = ::core::ptr::null::<::core::ffi::c_char>();
+            (php_zend_helpers::ptr_read(uri)).hostText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         }
     }
-    if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
-        (*memory)
+    if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).hostData.ip4.is_null()) {
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).hostData.ip4 as *mut ::core::ffi::c_void,
+            (php_zend_helpers::ptr_read(uri)).hostData.ip4 as *mut ::core::ffi::c_void,
         );
-        (*uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
+        (php_zend_helpers::ptr_read(uri)).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
-    if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
-        (*memory)
+    if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).hostData.ip6.is_null()) {
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).hostData.ip6 as *mut ::core::ffi::c_void,
+            (php_zend_helpers::ptr_read(uri)).hostData.ip6 as *mut ::core::ffi::c_void,
         );
-        (*uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
+        (php_zend_helpers::ptr_read(uri)).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     }
-    if php_zend_type_core::value_is_nonzero((*uri).owner) && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
-        if (*uri).portText.first != (*uri).portText.afterLast {
-            (*memory)
+    if php_zend_type_core::value_is_nonzero((php_zend_helpers::ptr_read(uri)).owner) && php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).portText.first.is_null()) {
+        if (php_zend_helpers::ptr_read(uri)).portText.first != (php_zend_helpers::ptr_read(uri)).portText.afterLast {
+            (php_zend_helpers::ptr_read(memory))
                 .free
                 .expect(
                     "non-null function pointer",
                 )(
                 memory as *mut UriMemoryManagerStruct,
-                (*uri).portText.first as *mut ::core::ffi::c_char
+                (php_zend_helpers::ptr_read(uri)).portText.first as *mut ::core::ffi::c_char
                     as *mut ::core::ffi::c_void,
             );
         }
-        (*uri).portText.first = ::core::ptr::null::<::core::ffi::c_char>();
-        (*uri).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+        (php_zend_helpers::ptr_read(uri)).portText.first = ::core::ptr::null::<::core::ffi::c_char>();
+        (php_zend_helpers::ptr_read(uri)).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
     }
     uriFreeUriPathA(uri, memory);
-    if php_zend_type_core::value_is_nonzero((*uri).owner) {
-        if php_zend_type_core::ptr_is_present((*uri).query.first.is_null()) {
-            if (*uri).query.first != (*uri).query.afterLast {
-                (*memory)
+    if php_zend_type_core::value_is_nonzero((php_zend_helpers::ptr_read(uri)).owner) {
+        if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).query.first.is_null()) {
+            if (php_zend_helpers::ptr_read(uri)).query.first != (php_zend_helpers::ptr_read(uri)).query.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).query.first as *mut ::core::ffi::c_char
+                    (php_zend_helpers::ptr_read(uri)).query.first as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).query.first = ::core::ptr::null::<::core::ffi::c_char>();
-            (*uri).query.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+            (php_zend_helpers::ptr_read(uri)).query.first = ::core::ptr::null::<::core::ffi::c_char>();
+            (php_zend_helpers::ptr_read(uri)).query.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         }
-        if php_zend_type_core::ptr_is_present((*uri).fragment.first.is_null()) {
-            if (*uri).fragment.first != (*uri).fragment.afterLast {
-                (*memory)
+        if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).fragment.first.is_null()) {
+            if (php_zend_helpers::ptr_read(uri)).fragment.first != (php_zend_helpers::ptr_read(uri)).fragment.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).fragment.first as *mut ::core::ffi::c_char
+                    (php_zend_helpers::ptr_read(uri)).fragment.first as *mut ::core::ffi::c_char
                         as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).fragment.first = ::core::ptr::null::<::core::ffi::c_char>();
-            (*uri).fragment.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+            (php_zend_helpers::ptr_read(uri)).fragment.first = ::core::ptr::null::<::core::ffi::c_char>();
+            (php_zend_helpers::ptr_read(uri)).fragment.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
         }
     }
     return URI_SUCCESS;
     }
-}
 
 
 #[inline]
@@ -4174,7 +4172,6 @@ pub fn uriFreeUriMembersMmW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_ERROR_NULL;
     }
@@ -4183,137 +4180,136 @@ pub fn uriFreeUriMembersMmW(
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
-    if php_zend_type_core::value_is_nonzero((*uri).owner) {
-        if php_zend_type_core::ptr_is_present((*uri).scheme.first.is_null()) {
-            if (*uri).scheme.first != (*uri).scheme.afterLast {
-                (*memory)
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(uri).owner) {
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).scheme.first.is_null()) {
+            if php_zend_helpers::ptr_mut(uri).scheme.first != php_zend_helpers::ptr_mut(uri).scheme.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).scheme.first as *mut wchar_t as *mut ::core::ffi::c_void,
+                    php_zend_helpers::ptr_mut(uri).scheme.first as *mut wchar_t as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).scheme.first = ::core::ptr::null::<wchar_t>();
-            (*uri).scheme.afterLast = ::core::ptr::null::<wchar_t>();
+            php_zend_helpers::ptr_mut(uri).scheme.first = ::core::ptr::null::<wchar_t>();
+            php_zend_helpers::ptr_mut(uri).scheme.afterLast = ::core::ptr::null::<wchar_t>();
         }
-        if php_zend_type_core::ptr_is_present((*uri).userInfo.first.is_null()) {
-            if (*uri).userInfo.first != (*uri).userInfo.afterLast {
-                (*memory)
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).userInfo.first.is_null()) {
+            if php_zend_helpers::ptr_mut(uri).userInfo.first != php_zend_helpers::ptr_mut(uri).userInfo.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).userInfo.first as *mut wchar_t as *mut ::core::ffi::c_void,
+                    php_zend_helpers::ptr_mut(uri).userInfo.first as *mut wchar_t as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).userInfo.first = ::core::ptr::null::<wchar_t>();
-            (*uri).userInfo.afterLast = ::core::ptr::null::<wchar_t>();
+            php_zend_helpers::ptr_mut(uri).userInfo.first = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).userInfo.afterLast = ::core::ptr::null::<wchar_t>();
         }
-        if php_zend_type_core::ptr_is_present((*uri).hostData.ipFuture.first.is_null()) {
-            (*uri).hostText.first = ::core::ptr::null::<wchar_t>();
-            (*uri).hostText.afterLast = ::core::ptr::null::<wchar_t>();
-            if (*uri).hostData.ipFuture.first != (*uri).hostData.ipFuture.afterLast {
-                (*memory)
+        if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).hostData.ipFuture.first.is_null()) {
+            (php_zend_helpers::ptr_read(uri)).hostText.first = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).hostText.afterLast = ::core::ptr::null::<wchar_t>();
+            if (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.first != (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).hostData.ipFuture.first as *mut wchar_t
+                    (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.first as *mut wchar_t
                         as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).hostData.ipFuture.first = ::core::ptr::null::<wchar_t>();
-            (*uri).hostData.ipFuture.afterLast = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.first = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).hostData.ipFuture.afterLast = ::core::ptr::null::<wchar_t>();
         }
-        if php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) {
-            if (*uri).hostText.first != (*uri).hostText.afterLast {
-                (*memory)
+        if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).hostText.first.is_null()) {
+            if (php_zend_helpers::ptr_read(uri)).hostText.first != (php_zend_helpers::ptr_read(uri)).hostText.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).hostText.first as *mut wchar_t as *mut ::core::ffi::c_void,
+                    (php_zend_helpers::ptr_read(uri)).hostText.first as *mut wchar_t as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).hostText.first = ::core::ptr::null::<wchar_t>();
-            (*uri).hostText.afterLast = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).hostText.first = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).hostText.afterLast = ::core::ptr::null::<wchar_t>();
         }
     }
-    if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
-        (*memory)
+    if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).hostData.ip4.is_null()) {
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).hostData.ip4 as *mut ::core::ffi::c_void,
+            (php_zend_helpers::ptr_read(uri)).hostData.ip4 as *mut ::core::ffi::c_void,
         );
-        (*uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
+        (php_zend_helpers::ptr_read(uri)).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
-    if php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()) {
-        (*memory)
+    if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).hostData.ip6.is_null()) {
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).hostData.ip6 as *mut ::core::ffi::c_void,
+            (php_zend_helpers::ptr_read(uri)).hostData.ip6 as *mut ::core::ffi::c_void,
         );
-        (*uri).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
+        (php_zend_helpers::ptr_read(uri)).hostData.ip6 = ::core::ptr::null_mut::<UriIp6>();
     }
-    if php_zend_type_core::value_is_nonzero((*uri).owner) && php_zend_type_core::ptr_is_present((*uri).portText.first.is_null()) {
-        if (*uri).portText.first != (*uri).portText.afterLast {
-            (*memory)
+    if php_zend_type_core::value_is_nonzero((php_zend_helpers::ptr_read(uri)).owner) && php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).portText.first.is_null()) {
+        if (php_zend_helpers::ptr_read(uri)).portText.first != (php_zend_helpers::ptr_read(uri)).portText.afterLast {
+            (php_zend_helpers::ptr_read(memory))
                 .free
                 .expect(
                     "non-null function pointer",
                 )(
                 memory as *mut UriMemoryManagerStruct,
-                (*uri).portText.first as *mut wchar_t as *mut ::core::ffi::c_void,
+                (php_zend_helpers::ptr_read(uri)).portText.first as *mut wchar_t as *mut ::core::ffi::c_void,
             );
         }
-        (*uri).portText.first = ::core::ptr::null::<wchar_t>();
-        (*uri).portText.afterLast = ::core::ptr::null::<wchar_t>();
+        (php_zend_helpers::ptr_read(uri)).portText.first = ::core::ptr::null::<wchar_t>();
+        (php_zend_helpers::ptr_read(uri)).portText.afterLast = ::core::ptr::null::<wchar_t>();
     }
     uriFreeUriPathW(uri, memory);
-    if php_zend_type_core::value_is_nonzero((*uri).owner) {
-        if php_zend_type_core::ptr_is_present((*uri).query.first.is_null()) {
-            if (*uri).query.first != (*uri).query.afterLast {
-                (*memory)
+    if php_zend_type_core::value_is_nonzero((php_zend_helpers::ptr_read(uri)).owner) {
+        if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).query.first.is_null()) {
+            if (php_zend_helpers::ptr_read(uri)).query.first != (php_zend_helpers::ptr_read(uri)).query.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).query.first as *mut wchar_t as *mut ::core::ffi::c_void,
+                    (php_zend_helpers::ptr_read(uri)).query.first as *mut wchar_t as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).query.first = ::core::ptr::null::<wchar_t>();
-            (*uri).query.afterLast = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).query.first = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).query.afterLast = ::core::ptr::null::<wchar_t>();
         }
-        if php_zend_type_core::ptr_is_present((*uri).fragment.first.is_null()) {
-            if (*uri).fragment.first != (*uri).fragment.afterLast {
-                (*memory)
+        if php_zend_type_core::ptr_is_present((php_zend_helpers::ptr_read(uri)).fragment.first.is_null()) {
+            if (php_zend_helpers::ptr_read(uri)).fragment.first != (php_zend_helpers::ptr_read(uri)).fragment.afterLast {
+                (php_zend_helpers::ptr_read(memory))
                     .free
                     .expect(
                         "non-null function pointer",
                     )(
                     memory as *mut UriMemoryManagerStruct,
-                    (*uri).fragment.first as *mut wchar_t as *mut ::core::ffi::c_void,
+                    (php_zend_helpers::ptr_read(uri)).fragment.first as *mut wchar_t as *mut ::core::ffi::c_void,
                 );
             }
-            (*uri).fragment.first = ::core::ptr::null::<wchar_t>();
-            (*uri).fragment.afterLast = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).fragment.first = ::core::ptr::null::<wchar_t>();
+            (php_zend_helpers::ptr_read(uri)).fragment.afterLast = ::core::ptr::null::<wchar_t>();
         }
     }
     return URI_SUCCESS;
     }
-}
 
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

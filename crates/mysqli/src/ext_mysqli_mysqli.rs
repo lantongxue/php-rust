@@ -2228,24 +2228,22 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> =
         },
     ]);
 pub fn zm_globals_ctor_mysqli(mut mysqli_globals_0: *mut zend_mysqli_globals) {
-    unsafe {
-    (*mysqli_globals_0).num_links = 0 as zend_long;
-    (*mysqli_globals_0).max_links = -(1 as ::core::ffi::c_int) as zend_long;
-    (*mysqli_globals_0).num_active_persistent = 0 as zend_long;
-    (*mysqli_globals_0).num_inactive_persistent = 0 as zend_long;
-    (*mysqli_globals_0).max_persistent = -(1 as ::core::ffi::c_int) as zend_long;
-    (*mysqli_globals_0).allow_persistent = true;
-    (*mysqli_globals_0).default_port = 0 as zend_ulong;
-    (*mysqli_globals_0).default_host = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*mysqli_globals_0).default_user = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*mysqli_globals_0).default_pw = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*mysqli_globals_0).default_socket = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*mysqli_globals_0).report_mode = (MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT) as zend_long;
-    (*mysqli_globals_0).allow_local_infile = false;
-    (*mysqli_globals_0).local_infile_directory = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*mysqli_globals_0).rollback_on_cached_plink = false_0 != 0;
+    php_zend_helpers::ptr_mut(mysqli_globals_0).num_links = 0 as zend_long;
+    php_zend_helpers::ptr_mut(mysqli_globals_0).max_links = -(1 as ::core::ffi::c_int) as zend_long;
+    php_zend_helpers::ptr_mut(mysqli_globals_0).num_active_persistent = 0 as zend_long;
+    php_zend_helpers::ptr_mut(mysqli_globals_0).num_inactive_persistent = 0 as zend_long;
+    php_zend_helpers::ptr_mut(mysqli_globals_0).max_persistent = -(1 as ::core::ffi::c_int) as zend_long;
+    php_zend_helpers::ptr_mut(mysqli_globals_0).allow_persistent = true;
+    php_zend_helpers::ptr_mut(mysqli_globals_0).default_port = 0 as zend_ulong;
+    php_zend_helpers::ptr_mut(mysqli_globals_0).default_host = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(mysqli_globals_0).default_user = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(mysqli_globals_0).default_pw = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(mysqli_globals_0).default_socket = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(mysqli_globals_0).report_mode = (MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT) as zend_long;
+    (php_zend_helpers::ptr_read(mysqli_globals_0)).allow_local_infile = false;
+    (php_zend_helpers::ptr_read(mysqli_globals_0)).local_infile_directory = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (php_zend_helpers::ptr_read(mysqli_globals_0)).rollback_on_cached_plink = false_0 != 0;
     }
-}
 pub fn zm_startup_mysqli(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

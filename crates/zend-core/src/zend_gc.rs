@@ -605,29 +605,27 @@ fn root_buffer_dtor(mut gc_globals_0: *mut zend_gc_globals) {
     }
 }
 fn gc_globals_ctor_ex(mut gc_globals_0: *mut zend_gc_globals) {
-    unsafe {
-    (*gc_globals_0).gc_enabled = false;
-    (*gc_globals_0).gc_active = false;
-    (*gc_globals_0).gc_protected = true;
-    (*gc_globals_0).gc_full = false;
-    (*gc_globals_0).buf = ::core::ptr::null_mut::<gc_root_buffer>();
-    (*gc_globals_0).unused = GC_INVALID as uint32_t;
-    (*gc_globals_0).first_unused = GC_INVALID as uint32_t;
-    (*gc_globals_0).gc_threshold = GC_INVALID as uint32_t;
-    (*gc_globals_0).buf_size = GC_INVALID as uint32_t;
-    (*gc_globals_0).num_roots = 0 as uint32_t;
-    (*gc_globals_0).gc_runs = 0 as uint32_t;
-    (*gc_globals_0).collected = 0 as uint32_t;
-    (*gc_globals_0).collector_time = 0 as zend_hrtime_t;
-    (*gc_globals_0).dtor_time = 0 as zend_hrtime_t;
-    (*gc_globals_0).free_time = 0 as zend_hrtime_t;
-    (*gc_globals_0).activated_at = 0 as zend_hrtime_t;
-    (*gc_globals_0).dtor_idx = GC_FIRST_ROOT as uint32_t;
-    (*gc_globals_0).dtor_end = 0 as uint32_t;
-    (*gc_globals_0).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
-    (*gc_globals_0).dtor_fiber_running = false_0 != 0;
+    php_zend_helpers::ptr_mut(gc_globals_0).gc_enabled = false;
+    php_zend_helpers::ptr_mut(gc_globals_0).gc_active = false;
+    php_zend_helpers::ptr_mut(gc_globals_0).gc_protected = true;
+    php_zend_helpers::ptr_mut(gc_globals_0).gc_full = false;
+    php_zend_helpers::ptr_mut(gc_globals_0).buf = ::core::ptr::null_mut::<gc_root_buffer>();
+    php_zend_helpers::ptr_mut(gc_globals_0).unused = GC_INVALID as uint32_t;
+    php_zend_helpers::ptr_mut(gc_globals_0).first_unused = GC_INVALID as uint32_t;
+    php_zend_helpers::ptr_mut(gc_globals_0).gc_threshold = GC_INVALID as uint32_t;
+    php_zend_helpers::ptr_mut(gc_globals_0).buf_size = GC_INVALID as uint32_t;
+    php_zend_helpers::ptr_mut(gc_globals_0).num_roots = 0 as uint32_t;
+    php_zend_helpers::ptr_mut(gc_globals_0).gc_runs = 0 as uint32_t;
+    php_zend_helpers::ptr_mut(gc_globals_0).collected = 0 as uint32_t;
+    (php_zend_helpers::ptr_read(gc_globals_0)).collector_time = 0 as zend_hrtime_t;
+    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_time = 0 as zend_hrtime_t;
+    (php_zend_helpers::ptr_read(gc_globals_0)).free_time = 0 as zend_hrtime_t;
+    (php_zend_helpers::ptr_read(gc_globals_0)).activated_at = 0 as zend_hrtime_t;
+    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_idx = GC_FIRST_ROOT as uint32_t;
+    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_end = 0 as uint32_t;
+    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
+    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_fiber_running = false_0 != 0;
     }
-}
 pub fn gc_globals_ctor() {
     gc_globals_ctor_ex(gc_globals.as_ptr());
     }
@@ -635,27 +633,25 @@ pub fn gc_globals_dtor() {
     root_buffer_dtor(gc_globals.as_ptr());
     }
 pub fn gc_reset() {
-    unsafe {
-    if crate::zend_type_core::ptr_is_present((*gc_globals.as_ptr()).buf.is_null()) {
-        (*gc_globals.as_ptr()).gc_active = false;
-        (*gc_globals.as_ptr()).gc_protected = false;
-        (*gc_globals.as_ptr()).gc_full = false;
-        (*gc_globals.as_ptr()).unused = GC_INVALID as uint32_t;
-        (*gc_globals.as_ptr()).first_unused = GC_FIRST_ROOT as uint32_t;
-        (*gc_globals.as_ptr()).num_roots = 0 as uint32_t;
-        (*gc_globals.as_ptr()).gc_runs = 0 as uint32_t;
-        (*gc_globals.as_ptr()).collected = 0 as uint32_t;
-        (*gc_globals.as_ptr()).collector_time = 0 as zend_hrtime_t;
-        (*gc_globals.as_ptr()).dtor_time = 0 as zend_hrtime_t;
-        (*gc_globals.as_ptr()).free_time = 0 as zend_hrtime_t;
-        (*gc_globals.as_ptr()).dtor_idx = GC_FIRST_ROOT as uint32_t;
-        (*gc_globals.as_ptr()).dtor_end = 0 as uint32_t;
-        (*gc_globals.as_ptr()).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
-        (*gc_globals.as_ptr()).dtor_fiber_running = false_0 != 0;
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(gc_globals.as_ptr()).buf.is_null()) {
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_active = false;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_protected = false;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_full = false;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).unused = GC_INVALID as uint32_t;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).first_unused = GC_FIRST_ROOT as uint32_t;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).num_roots = 0 as uint32_t;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_runs = 0 as uint32_t;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).collected = 0 as uint32_t;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).collector_time = 0 as zend_hrtime_t;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).dtor_time = 0 as zend_hrtime_t;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).free_time = 0 as zend_hrtime_t;
+        (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_idx = GC_FIRST_ROOT as uint32_t;
+        (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_end = 0 as uint32_t;
+        (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
+        (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_fiber_running = false_0 != 0;
     }
-    (*gc_globals.as_ptr()).activated_at = zend_hrtime();
+    (php_zend_helpers::ptr_read(gc_globals.as_ptr())).activated_at = zend_hrtime();
     }
-}
 #[no_mangle]
 pub extern "C" fn gc_enable(mut enable: bool) -> bool {
     unsafe {

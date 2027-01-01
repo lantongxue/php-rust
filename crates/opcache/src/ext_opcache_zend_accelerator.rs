@@ -1727,35 +1727,33 @@ fn accel_copy_permanent_list_types(
     mut new_interned_string: zend_new_interned_string_func_t,
     mut type_0: zend_type,
 ) {
-    unsafe {
     let mut single_type: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
     let mut _cur: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
     let mut _end: *const zend_type = ::core::ptr::null::<zend_type>();
     if type_0.type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         let mut _list: *mut zend_type_list = type_0.ptr as *mut zend_type_list;
-        _cur = &raw mut (*_list).types as *mut zend_type;
-        _end = _cur.offset((*_list).num_types as isize);
+        _cur = &raw mut php_zend_helpers::ptr_mut(_list).types as *mut zend_type;
+        _end = _cur.wrapping_offset(php_zend_helpers::ptr_mut(_list).num_types as isize);
     } else {
         _cur = &raw mut type_0;
-        _end = _cur.offset(1 as ::core::ffi::c_int as isize);
+        _end = _cur.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     loop {
         single_type = _cur;
-        if (*single_type).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
-            accel_copy_permanent_list_types(new_interned_string, *single_type);
+        if php_zend_helpers::ptr_mut(single_type).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
+            accel_copy_permanent_list_types(new_interned_string, php_zend_helpers::ptr_read(single_type));
         }
-        if (*single_type).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
-            (*single_type).ptr = new_interned_string.expect("non-null function pointer")(
-                (*single_type).ptr as *mut zend_string,
+        if php_zend_helpers::ptr_mut(single_type).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
+            php_zend_helpers::ptr_mut(single_type).ptr = new_interned_string.expect("non-null function pointer")(
+                php_zend_helpers::ptr_mut(single_type).ptr as *mut zend_string,
             ) as *mut ::core::ffi::c_void;
         }
-        _cur = _cur.offset(1);
+        _cur = _cur.wrapping_offset(1);
         if !(_cur < _end as *mut zend_type) {
             break;
         }
     }
     }
-}
 fn accel_copy_permanent_strings(
     mut new_interned_string: zend_new_interned_string_func_t,
 ) {

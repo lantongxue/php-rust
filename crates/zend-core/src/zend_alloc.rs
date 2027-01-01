@@ -2156,7 +2156,6 @@ fn zend_mm_realloc_huge(
     mut size: size_t,
     mut copy_size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     let mut old_size: size_t = 0;
     let mut new_size: size_t = 0;
     old_size = zend_mm_get_huge_block_size(heap, ptr);
@@ -2168,10 +2167,10 @@ fn zend_mm_realloc_huge(
             return ptr;
         } else if new_size < old_size {
             if zend_mm_chunk_truncate(heap, ptr, old_size, new_size) != 0 {
-                (*heap).real_size = (*heap)
+                php_zend_helpers::ptr_mut(heap).real_size = (php_zend_helpers::ptr_read(heap))
                     .real_size
                     .wrapping_sub(old_size.wrapping_sub(new_size));
-                (*heap).size = (*heap)
+                php_zend_helpers::ptr_mut(heap).size = (php_zend_helpers::ptr_read(heap))
                     .size
                     .wrapping_sub(old_size.wrapping_sub(new_size));
                 zend_mm_change_huge_block_size(heap, ptr, new_size);
@@ -2188,21 +2187,21 @@ fn zend_mm_realloc_huge(
                 return NULL_0;
             }
             if zend_mm_chunk_extend(heap, ptr, old_size, new_size) != 0 {
-                (*heap).real_size = (*heap)
+                php_zend_helpers::ptr_mut(heap).real_size = (php_zend_helpers::ptr_read(heap))
                     .real_size
                     .wrapping_add(new_size.wrapping_sub(old_size));
-                (*heap).real_peak = if (*heap).real_peak > (*heap).real_size {
-                    (*heap).real_peak
+                php_zend_helpers::ptr_mut(heap).real_peak = if php_zend_helpers::ptr_mut(heap).real_peak > php_zend_helpers::ptr_mut(heap).real_size {
+                    php_zend_helpers::ptr_mut(heap).real_peak
                 } else {
-                    (*heap).real_size
+                    php_zend_helpers::ptr_mut(heap).real_size
                 };
-                (*heap).size = (*heap)
+                php_zend_helpers::ptr_mut(heap).size = (php_zend_helpers::ptr_read(heap))
                     .size
                     .wrapping_add(new_size.wrapping_sub(old_size));
-                (*heap).peak = if (*heap).peak > (*heap).size {
-                    (*heap).peak
+                php_zend_helpers::ptr_mut(heap).peak = if php_zend_helpers::ptr_mut(heap).peak > php_zend_helpers::ptr_mut(heap).size {
+                    (php_zend_helpers::ptr_read(heap)).peak
                 } else {
-                    (*heap).size
+                    (php_zend_helpers::ptr_read(heap)).size
                 };
                 zend_mm_change_huge_block_size(heap, ptr, new_size);
                 return ptr;
@@ -2216,7 +2215,6 @@ fn zend_mm_realloc_huge(
         if old_size < copy_size { old_size } else { copy_size },
     );
     }
-}
 #[inline(always)]
 fn zend_mm_realloc_heap(
     mut heap: *mut zend_mm_heap,

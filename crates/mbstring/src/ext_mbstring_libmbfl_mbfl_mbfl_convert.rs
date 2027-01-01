@@ -688,22 +688,21 @@ pub extern "C" fn mbfl_filt_conv_illegal_output(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut w: ::core::ffi::c_uint = c as ::core::ffi::c_uint;
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut mode_backup: ::core::ffi::c_int = (*filter).illegal_mode;
-    let mut substchar_backup: uint32_t = (*filter).illegal_substchar;
-    if (*filter).illegal_mode == MBFL_OUTPUTFILTER_ILLEGAL_MODE_CHAR
-        && (*filter).illegal_substchar != '?' as i32 as uint32_t
+    let mut mode_backup: ::core::ffi::c_int = php_zend_helpers::ptr_mut(filter).illegal_mode;
+    let mut substchar_backup: uint32_t = php_zend_helpers::ptr_mut(filter).illegal_substchar;
+    if php_zend_helpers::ptr_mut(filter).illegal_mode == MBFL_OUTPUTFILTER_ILLEGAL_MODE_CHAR
+        && php_zend_helpers::ptr_mut(filter).illegal_substchar != '?' as i32 as uint32_t
     {
-        (*filter).illegal_substchar = '?' as i32 as uint32_t;
+        php_zend_helpers::ptr_mut(filter).illegal_substchar = '?' as i32 as uint32_t;
     } else {
-        (*filter).illegal_mode = MBFL_OUTPUTFILTER_ILLEGAL_MODE_NONE;
+        php_zend_helpers::ptr_mut(filter).illegal_mode = MBFL_OUTPUTFILTER_ILLEGAL_MODE_NONE;
     }
     match mode_backup {
         MBFL_OUTPUTFILTER_ILLEGAL_MODE_CHAR => {
             ret = Some(
-                (*filter)
+                (php_zend_helpers::ptr_read(filter))
                     .filter_function
                     .expect("non-null function pointer"),
             )
@@ -723,7 +722,7 @@ pub extern "C" fn mbfl_filt_conv_illegal_output(
                 }
             } else {
                 ret = Some(
-                    (*filter)
+                    (php_zend_helpers::ptr_read(filter))
                         .filter_function
                         .expect("non-null function pointer"),
                 )
@@ -752,7 +751,7 @@ pub extern "C" fn mbfl_filt_conv_illegal_output(
                 }
             } else {
                 ret = Some(
-                    (*filter)
+                    (php_zend_helpers::ptr_read(filter))
                         .filter_function
                         .expect("non-null function pointer"),
                 )
@@ -764,12 +763,11 @@ pub extern "C" fn mbfl_filt_conv_illegal_output(
         }
         MBFL_OUTPUTFILTER_ILLEGAL_MODE_NONE | _ => {}
     }
-    (*filter).illegal_mode = mode_backup;
-    (*filter).illegal_substchar = substchar_backup;
-    (*filter).num_illegalchar = (*filter).num_illegalchar.wrapping_add(1);
+    php_zend_helpers::ptr_mut(filter).illegal_mode = mode_backup;
+    php_zend_helpers::ptr_mut(filter).illegal_substchar = substchar_backup;
+    php_zend_helpers::ptr_mut(filter).num_illegalchar = php_zend_helpers::ptr_mut(filter).num_illegalchar.wrapping_add(1);
     return ret;
     }
-}
 pub fn mbfl_convert_filter_get_vtbl(
     mut from: *const mbfl_encoding,
     mut to: *const mbfl_encoding,

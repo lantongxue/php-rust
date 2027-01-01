@@ -5759,63 +5759,61 @@ static arg_info_toString: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 
     }]);
 #[inline(always)]
 fn zend_normalize_internal_type(mut type_0: *mut zend_type) {
-    unsafe {
-    (*type_0).type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t != MAY_BE_ANY as uint32_t;
+    php_zend_helpers::ptr_mut(type_0).type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t != MAY_BE_ANY as uint32_t;
     let mut current: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
     let mut _cur: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
     let mut _end: *const zend_type = ::core::ptr::null::<zend_type>();
-    if (*type_0).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
-        let mut _list: *mut zend_type_list = (*type_0).ptr as *mut zend_type_list;
-        _cur = &raw mut (*_list).types as *mut zend_type;
-        _end = _cur.offset((*_list).num_types as isize);
+    if php_zend_helpers::ptr_mut(type_0).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
+        let mut _list: *mut zend_type_list = php_zend_helpers::ptr_mut(type_0).ptr as *mut zend_type_list;
+        _cur = &raw mut php_zend_helpers::ptr_mut(_list).types as *mut zend_type;
+        _end = _cur.wrapping_offset(php_zend_helpers::ptr_mut(_list).num_types as isize);
     } else {
         _cur = type_0;
-        _end = _cur.offset(1 as ::core::ffi::c_int as isize);
+        _end = _cur.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     loop {
         current = _cur;
-        if (*current).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
+        if php_zend_helpers::ptr_mut(current).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
             let mut name: *mut zend_string = zend_new_interned_string.get()
                 .expect("non-null function pointer")(
-                (*current).ptr as *mut zend_string
+                php_zend_helpers::ptr_mut(current).ptr as *mut zend_string
             ) as *mut zend_string;
             zend_alloc_ce_cache(name as *mut zend_string);
-            (*current).ptr = name as *mut ::core::ffi::c_void;
-        } else if (*current).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
+            php_zend_helpers::ptr_mut(current).ptr = name as *mut ::core::ffi::c_void;
+        } else if php_zend_helpers::ptr_mut(current).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
             let mut inner: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
             let mut _cur_0: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
             let mut _end_0: *const zend_type = ::core::ptr::null::<zend_type>();
-            if (*current).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
-                let mut _list_0: *mut zend_type_list = (*current).ptr as *mut zend_type_list;
-                _cur_0 = &raw mut (*_list_0).types as *mut zend_type;
-                _end_0 = _cur_0.offset((*_list_0).num_types as isize);
+            if php_zend_helpers::ptr_mut(current).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
+                let mut _list_0: *mut zend_type_list = php_zend_helpers::ptr_mut(current).ptr as *mut zend_type_list;
+                _cur_0 = &raw mut php_zend_helpers::ptr_mut(_list_0).types as *mut zend_type;
+                _end_0 = _cur_0.wrapping_offset((php_zend_helpers::ptr_read(_list_0)).num_types as isize);
             } else {
                 _cur_0 = current;
-                _end_0 = _cur_0.offset(1 as ::core::ffi::c_int as isize);
+                _end_0 = _cur_0.wrapping_offset(1 as ::core::ffi::c_int as isize);
             }
             loop {
                 inner = _cur_0;
-                if (*inner).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
+                if (php_zend_helpers::ptr_read(inner)).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
                     let mut name_0: *mut zend_string = zend_new_interned_string.get()
                         .expect("non-null function pointer")(
-                        (*inner).ptr as *mut zend_string
+                        (php_zend_helpers::ptr_read(inner)).ptr as *mut zend_string
                     ) as *mut zend_string;
                     zend_alloc_ce_cache(name_0 as *mut zend_string);
-                    (*inner).ptr = name_0 as *mut ::core::ffi::c_void;
+                    (php_zend_helpers::ptr_read(inner)).ptr = name_0 as *mut ::core::ffi::c_void;
                 }
-                _cur_0 = _cur_0.offset(1);
+                _cur_0 = _cur_0.wrapping_offset(1);
                 if !(_cur_0 < _end_0 as *mut zend_type) {
                     break;
                 }
             }
         }
-        _cur = _cur.offset(1);
+        _cur = _cur.wrapping_offset(1);
         if !(_cur < _end as *mut zend_type) {
             break;
         }
     }
     }
-}
 
 // Round 620: fast-registration short-circuit (see harness.rs
 // capture_registration_snapshot). In a long-lived SAPI the

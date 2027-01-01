@@ -92,7 +92,6 @@ pub fn uriSetSchemeMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
@@ -107,23 +106,23 @@ pub fn uriSetSchemeMmA(
     if php_zend_type_core::ptr_is_present(first.is_null()) && uriIsWellFormedSchemeA(first, afterLast) == URI_FALSE {
         return URI_ERROR_SYNTAX;
     }
-    if (*uri).owner == URI_TRUE && (*uri).scheme.first != (*uri).scheme.afterLast {
-        (*memory)
+    if php_zend_helpers::ptr_mut(uri).owner == URI_TRUE && php_zend_helpers::ptr_mut(uri).scheme.first != php_zend_helpers::ptr_mut(uri).scheme.afterLast {
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).scheme.first as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(uri).scheme.first as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         );
     }
-    (*uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
-    (*uri).scheme.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(uri).scheme.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
     if php_zend_type_core::ptr_is_absent(first.is_null()) {
         let success: UriBool = uriFixPathNoSchemeA(uri, memory) as UriBool;
         return if success == URI_TRUE { URI_SUCCESS } else { URI_ERROR_MALLOC };
     }
-    if (*uri).owner == URI_FALSE {
+    if php_zend_helpers::ptr_mut(uri).owner == URI_FALSE {
         let res: ::core::ffi::c_int = uriMakeOwnerMmA(uri, memory) as ::core::ffi::c_int;
         if res != URI_SUCCESS {
             return res;
@@ -135,14 +134,13 @@ pub fn uriSetSchemeMmA(
     };
     sourceRange.first = first;
     sourceRange.afterLast = afterLast;
-    if uriCopyRangeAsNeededA(&raw mut (*uri).scheme, &raw mut sourceRange, memory)
+    if uriCopyRangeAsNeededA(&raw mut php_zend_helpers::ptr_mut(uri).scheme, &raw mut sourceRange, memory)
         == URI_FALSE
     {
         return URI_ERROR_MALLOC;
     }
     return URI_SUCCESS;
     }
-}
 
 
 

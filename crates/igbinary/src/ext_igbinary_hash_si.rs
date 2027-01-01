@@ -137,7 +137,6 @@ pub extern "C" fn hash_si_find_or_insert(
     mut key_zstr: *mut zend_string,
     mut value: uint32_t,
 ) -> hash_si_result {
-    unsafe {
     let mut result: hash_si_result = hash_si_result {
         code: hash_si_code_inserted,
         value: 0,
@@ -147,36 +146,35 @@ pub extern "C" fn hash_si_find_or_insert(
     let mut key_hash: uint32_t = get_key_hash(key_zstr);
     let mut mask: size_t = 0;
     let mut hv: uint32_t = 0;
-    mask = (*h).mask;
+    mask = php_zend_helpers::ptr_mut(h).mask;
     hv = (key_hash as size_t & mask) as uint32_t;
-    data = (*h).data;
+    data = php_zend_helpers::ptr_mut(h).data;
     loop {
-        pair = data.offset(hv as isize) as *mut hash_si_pair;
-        if (*pair).key_hash == 0 as uint32_t {
-            (*pair).key_zstr = key_zstr as *mut zend_string;
-            (*pair).key_hash = key_hash;
-            (*pair).value = value;
-            (*h).used = (*h).used.wrapping_add(1);
-            if ((*h).mask.wrapping_mul(3 as size_t).wrapping_div(4 as size_t)
-                < (*h).used) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        pair = data.wrapping_offset(hv as isize) as *mut hash_si_pair;
+        if php_zend_helpers::ptr_mut(pair).key_hash == 0 as uint32_t {
+            php_zend_helpers::ptr_mut(pair).key_zstr = key_zstr as *mut zend_string;
+            php_zend_helpers::ptr_mut(pair).key_hash = key_hash;
+            php_zend_helpers::ptr_mut(pair).value = value;
+            php_zend_helpers::ptr_mut(h).used = php_zend_helpers::ptr_mut(h).used.wrapping_add(1);
+            if (php_zend_helpers::ptr_mut(h).mask.wrapping_mul(3 as size_t).wrapping_div(4 as size_t)
+                < php_zend_helpers::ptr_mut(h).used) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 hash_si_rehash(h);
             }
             result.code = hash_si_code_inserted;
             zend_string_addref(key_zstr as *mut zend_string);
             return result;
-        } else if (*pair).key_hash == key_hash
-            && zend_string_equals((*pair).key_zstr, key_zstr) as ::core::ffi::c_int
+        } else if php_zend_helpers::ptr_mut(pair).key_hash == key_hash
+            && zend_string_equals(php_zend_helpers::ptr_mut(pair).key_zstr, key_zstr) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
         {
             result.code = hash_si_code_exists;
-            result.value = (*pair).value;
+            result.value = (php_zend_helpers::ptr_read(pair)).value;
             return result;
         }
         hv = (hv.wrapping_add(1 as uint32_t) as size_t & mask) as uint32_t;
     };
     }
-}
 use php_zend_helpers::zend_string_hash_val;
 
 use php_zend_helpers::zend_string_addref;

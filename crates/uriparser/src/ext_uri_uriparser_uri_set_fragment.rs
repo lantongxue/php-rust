@@ -100,7 +100,6 @@ pub fn uriSetFragmentMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
@@ -115,22 +114,22 @@ pub fn uriSetFragmentMmA(
     if php_zend_type_core::ptr_is_present(first.is_null()) && uriIsWellFormedFragmentA(first, afterLast) == URI_FALSE {
         return URI_ERROR_SYNTAX;
     }
-    if (*uri).owner == URI_TRUE && (*uri).fragment.first != (*uri).fragment.afterLast {
-        (*memory)
+    if php_zend_helpers::ptr_mut(uri).owner == URI_TRUE && php_zend_helpers::ptr_mut(uri).fragment.first != php_zend_helpers::ptr_mut(uri).fragment.afterLast {
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).fragment.first as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(uri).fragment.first as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         );
     }
-    (*uri).fragment.first = ::core::ptr::null::<::core::ffi::c_char>();
-    (*uri).fragment.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(uri).fragment.first = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(uri).fragment.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
     if php_zend_type_core::ptr_is_absent(first.is_null()) {
         return URI_SUCCESS;
     }
-    if (*uri).owner == URI_FALSE {
+    if php_zend_helpers::ptr_mut(uri).owner == URI_FALSE {
         let res: ::core::ffi::c_int = uriMakeOwnerMmA(uri, memory) as ::core::ffi::c_int;
         if res != URI_SUCCESS {
             return res;
@@ -142,14 +141,13 @@ pub fn uriSetFragmentMmA(
     };
     sourceRange.first = first;
     sourceRange.afterLast = afterLast;
-    if uriCopyRangeAsNeededA(&raw mut (*uri).fragment, &raw mut sourceRange, memory)
+    if uriCopyRangeAsNeededA(&raw mut php_zend_helpers::ptr_mut(uri).fragment, &raw mut sourceRange, memory)
         == URI_FALSE
     {
         return URI_ERROR_MALLOC;
     }
     return URI_SUCCESS;
     }
-}
 
 
 

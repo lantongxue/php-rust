@@ -3047,27 +3047,25 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
         },
     ]);
 fn xdebug_init_base_globals(mut xg: *mut xdebug_base_globals_t) {
-    unsafe {
-    (*xg).stack = ::core::ptr::null_mut::<xdebug_vector>();
-    (*xg).in_debug_info = false;
-    (*xg).output_is_tty = OUTPUT_NOT_CHECKED;
-    (*xg).in_execution = false;
-    (*xg).in_var_serialisation = false;
-    (*xg).error_reporting_override = 0 as zend_long;
-    (*xg).error_reporting_overridden = false;
-    (*xg).filter_type_code_coverage = XDEBUG_FILTER_NONE as zend_long;
-    (*xg).filter_type_stack = XDEBUG_FILTER_NONE as zend_long;
-    (*xg).filter_type_tracing = XDEBUG_FILTER_NONE as zend_long;
-    (*xg).filters_code_coverage = ::core::ptr::null_mut::<xdebug_llist>();
-    (*xg).filters_stack = ::core::ptr::null_mut::<xdebug_llist>();
-    (*xg).filters_tracing = ::core::ptr::null_mut::<xdebug_llist>();
-    (*xg).php_version_compile_time = PHP_VERSION.as_ptr();
-    (*xg).php_version_run_time = zend_get_module_version(
+    php_zend_helpers::ptr_mut(xg).stack = ::core::ptr::null_mut::<xdebug_vector>();
+    php_zend_helpers::ptr_mut(xg).in_debug_info = false;
+    php_zend_helpers::ptr_mut(xg).output_is_tty = OUTPUT_NOT_CHECKED;
+    php_zend_helpers::ptr_mut(xg).in_execution = false;
+    php_zend_helpers::ptr_mut(xg).in_var_serialisation = false;
+    php_zend_helpers::ptr_mut(xg).error_reporting_override = 0 as zend_long;
+    php_zend_helpers::ptr_mut(xg).error_reporting_overridden = false;
+    php_zend_helpers::ptr_mut(xg).filter_type_code_coverage = XDEBUG_FILTER_NONE as zend_long;
+    php_zend_helpers::ptr_mut(xg).filter_type_stack = XDEBUG_FILTER_NONE as zend_long;
+    php_zend_helpers::ptr_mut(xg).filter_type_tracing = XDEBUG_FILTER_NONE as zend_long;
+    php_zend_helpers::ptr_mut(xg).filters_code_coverage = ::core::ptr::null_mut::<xdebug_llist>();
+    php_zend_helpers::ptr_mut(xg).filters_stack = ::core::ptr::null_mut::<xdebug_llist>();
+    (php_zend_helpers::ptr_read(xg)).filters_tracing = ::core::ptr::null_mut::<xdebug_llist>();
+    (php_zend_helpers::ptr_read(xg)).php_version_compile_time = PHP_VERSION.as_ptr();
+    (php_zend_helpers::ptr_read(xg)).php_version_run_time = zend_get_module_version(
         b"standard\0" as *const u8 as *const ::core::ffi::c_char,
     );
     xdebug_nanotime_init(xg);
     }
-}
 pub fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     unsafe {
     memset(

@@ -24574,52 +24574,50 @@ pub extern "C" fn zend_ffi_expr_sizeof_type(
 }
 #[no_mangle]
 pub extern "C" fn zend_ffi_expr_alignof_val(mut val: *mut zend_ffi_val) {
-    unsafe {
-    if (*val).kind as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*val).kind as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
             == ZEND_FFI_VAL_INT32 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*val).kind = ZEND_FFI_VAL_UINT32;
-        (*val).c2rust_unnamed.u64_0 = zend_ffi_type_uint32.align as uint64_t;
-    } else if (*val).kind as ::core::ffi::c_uint
+        php_zend_helpers::ptr_mut(val).kind = ZEND_FFI_VAL_UINT32;
+        php_zend_helpers::ptr_mut(val).c2rust_unnamed.u64_0 = zend_ffi_type_uint32.align as uint64_t;
+    } else if php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT64 as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*val).kind as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
             == ZEND_FFI_VAL_INT64 as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*val).kind = ZEND_FFI_VAL_UINT32;
-        (*val).c2rust_unnamed.u64_0 = zend_ffi_type_uint64.align as uint64_t;
-    } else if (*val).kind as ::core::ffi::c_uint
+        php_zend_helpers::ptr_mut(val).kind = ZEND_FFI_VAL_UINT32;
+        php_zend_helpers::ptr_mut(val).c2rust_unnamed.u64_0 = zend_ffi_type_uint64.align as uint64_t;
+    } else if php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_FLOAT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*val).kind = ZEND_FFI_VAL_UINT32;
-        (*val).c2rust_unnamed.u64_0 = zend_ffi_type_float.align as uint64_t;
-    } else if (*val).kind as ::core::ffi::c_uint
+        php_zend_helpers::ptr_mut(val).kind = ZEND_FFI_VAL_UINT32;
+        php_zend_helpers::ptr_mut(val).c2rust_unnamed.u64_0 = zend_ffi_type_float.align as uint64_t;
+    } else if php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_DOUBLE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*val).kind = ZEND_FFI_VAL_UINT32;
-        (*val).c2rust_unnamed.u64_0 = zend_ffi_type_double.align as uint64_t;
-    } else if (*val).kind as ::core::ffi::c_uint
+        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_UINT32;
+        (php_zend_helpers::ptr_read(val)).c2rust_unnamed.u64_0 = zend_ffi_type_double.align as uint64_t;
+    } else if (php_zend_helpers::ptr_read(val)).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_LONG_DOUBLE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*val).kind = ZEND_FFI_VAL_UINT32;
-        (*val).c2rust_unnamed.u64_0 = zend_ffi_type_long_double.align as uint64_t;
-    } else if (*val).kind as ::core::ffi::c_uint
+        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_UINT32;
+        (php_zend_helpers::ptr_read(val)).c2rust_unnamed.u64_0 = zend_ffi_type_long_double.align as uint64_t;
+    } else if (php_zend_helpers::ptr_read(val)).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_CHAR as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*val).kind = ZEND_FFI_VAL_UINT32;
-        (*val).c2rust_unnamed.u64_0 = zend_ffi_type_char.size as uint64_t;
-    } else if (*val).kind as ::core::ffi::c_uint
+        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_UINT32;
+        (php_zend_helpers::ptr_read(val)).c2rust_unnamed.u64_0 = zend_ffi_type_char.size as uint64_t;
+    } else if (php_zend_helpers::ptr_read(val)).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_STRING as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*val).kind = ZEND_FFI_VAL_UINT32;
-        (*val).c2rust_unnamed.u64_0 = ::core::mem::align_of::<*mut ::core::ffi::c_char>()
+        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_UINT32;
+        (php_zend_helpers::ptr_read(val)).c2rust_unnamed.u64_0 = ::core::mem::align_of::<*mut ::core::ffi::c_char>()
             as uint64_t;
     } else {
-        (*val).kind = ZEND_FFI_VAL_ERROR;
+        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_ERROR;
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_ffi_expr_alignof_type(
     mut val: *mut zend_ffi_val,

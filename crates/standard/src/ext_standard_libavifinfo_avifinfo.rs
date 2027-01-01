@@ -180,25 +180,24 @@ fn AvifInfoInternalGetItemFeatures(
     mut target_item_id: uint32_t,
     mut tile_depth: uint32_t,
 ) -> AvifInfoInternalStatus {
-    unsafe {
     let mut prop_item: uint32_t = 0 as uint32_t;
-    while prop_item < (*f).num_props as uint32_t {
-        if !((*f).props[prop_item as usize].item_id as uint32_t != target_item_id) {
+    while prop_item < php_zend_helpers::ptr_mut(f).num_props as uint32_t {
+        if !(php_zend_helpers::ptr_mut(f).props[prop_item as usize].item_id as uint32_t != target_item_id) {
             let property_index: uint32_t =
-                (*f).props[prop_item as usize].property_index as uint32_t;
-            if target_item_id == (*f).primary_item_id as uint32_t
-                && ((*f).primary_item_features.width == AVIFINFO_UNDEFINED as uint32_t
-                    || (*f).primary_item_features.height == AVIFINFO_UNDEFINED as uint32_t)
+                php_zend_helpers::ptr_mut(f).props[prop_item as usize].property_index as uint32_t;
+            if target_item_id == php_zend_helpers::ptr_mut(f).primary_item_id as uint32_t
+                && (php_zend_helpers::ptr_mut(f).primary_item_features.width == AVIFINFO_UNDEFINED as uint32_t
+                    || php_zend_helpers::ptr_mut(f).primary_item_features.height == AVIFINFO_UNDEFINED as uint32_t)
             {
                 let mut i: uint32_t = 0 as uint32_t;
-                while i < (*f).num_dim_props as uint32_t {
-                    if (*f).dim_props[i as usize].property_index as uint32_t != property_index {
+                while i < php_zend_helpers::ptr_mut(f).num_dim_props as uint32_t {
+                    if php_zend_helpers::ptr_mut(f).dim_props[i as usize].property_index as uint32_t != property_index {
                         i = i.wrapping_add(1);
                     } else {
-                        (*f).primary_item_features.width = (*f).dim_props[i as usize].width;
-                        (*f).primary_item_features.height = (*f).dim_props[i as usize].height;
-                        if (*f).primary_item_features.bit_depth != AVIFINFO_UNDEFINED as uint32_t
-                            && (*f).primary_item_features.num_channels
+                        php_zend_helpers::ptr_mut(f).primary_item_features.width = php_zend_helpers::ptr_mut(f).dim_props[i as usize].width;
+                        php_zend_helpers::ptr_mut(f).primary_item_features.height = php_zend_helpers::ptr_mut(f).dim_props[i as usize].height;
+                        if (php_zend_helpers::ptr_read(f)).primary_item_features.bit_depth != AVIFINFO_UNDEFINED as uint32_t
+                            && (php_zend_helpers::ptr_read(f)).primary_item_features.num_channels
                                 != AVIFINFO_UNDEFINED as uint32_t
                         {
                             return kFound;
@@ -207,20 +206,20 @@ fn AvifInfoInternalGetItemFeatures(
                     }
                 }
             }
-            if (*f).primary_item_features.bit_depth == AVIFINFO_UNDEFINED as uint32_t
-                || (*f).primary_item_features.num_channels == AVIFINFO_UNDEFINED as uint32_t
+            if (php_zend_helpers::ptr_read(f)).primary_item_features.bit_depth == AVIFINFO_UNDEFINED as uint32_t
+                || (php_zend_helpers::ptr_read(f)).primary_item_features.num_channels == AVIFINFO_UNDEFINED as uint32_t
             {
                 let mut i_0: uint32_t = 0 as uint32_t;
-                while i_0 < (*f).num_chan_props as uint32_t {
-                    if (*f).chan_props[i_0 as usize].property_index as uint32_t != property_index {
+                while i_0 < (php_zend_helpers::ptr_read(f)).num_chan_props as uint32_t {
+                    if (php_zend_helpers::ptr_read(f)).chan_props[i_0 as usize].property_index as uint32_t != property_index {
                         i_0 = i_0.wrapping_add(1);
                     } else {
-                        (*f).primary_item_features.bit_depth =
-                            (*f).chan_props[i_0 as usize].bit_depth as uint32_t;
-                        (*f).primary_item_features.num_channels =
-                            (*f).chan_props[i_0 as usize].num_channels as uint32_t;
-                        if (*f).primary_item_features.width != AVIFINFO_UNDEFINED as uint32_t
-                            && (*f).primary_item_features.height != AVIFINFO_UNDEFINED as uint32_t
+                        (php_zend_helpers::ptr_read(f)).primary_item_features.bit_depth =
+                            (php_zend_helpers::ptr_read(f)).chan_props[i_0 as usize].bit_depth as uint32_t;
+                        (php_zend_helpers::ptr_read(f)).primary_item_features.num_channels =
+                            (php_zend_helpers::ptr_read(f)).chan_props[i_0 as usize].num_channels as uint32_t;
+                        if (php_zend_helpers::ptr_read(f)).primary_item_features.width != AVIFINFO_UNDEFINED as uint32_t
+                            && (php_zend_helpers::ptr_read(f)).primary_item_features.height != AVIFINFO_UNDEFINED as uint32_t
                         {
                             return kFound;
                         }
@@ -232,11 +231,11 @@ fn AvifInfoInternalGetItemFeatures(
         prop_item = prop_item.wrapping_add(1);
     }
     let mut tile: uint32_t = 0 as uint32_t;
-    while tile < (*f).num_tiles as uint32_t && tile_depth < 3 as uint32_t {
-        if !((*f).tiles[tile as usize].parent_item_id as uint32_t != target_item_id) {
+    while tile < (php_zend_helpers::ptr_read(f)).num_tiles as uint32_t && tile_depth < 3 as uint32_t {
+        if !((php_zend_helpers::ptr_read(f)).tiles[tile as usize].parent_item_id as uint32_t != target_item_id) {
             let status_returned: AvifInfoInternalStatus = AvifInfoInternalGetItemFeatures(
                 f,
-                (*f).tiles[tile as usize].tile_item_id as uint32_t,
+                (php_zend_helpers::ptr_read(f)).tiles[tile as usize].tile_item_id as uint32_t,
                 tile_depth.wrapping_add(1 as uint32_t),
             ) as AvifInfoInternalStatus;
             if !(status_returned as ::core::ffi::c_uint
@@ -249,72 +248,69 @@ fn AvifInfoInternalGetItemFeatures(
     }
     return kNotFound;
     }
-}
 fn AvifInfoInternalGetPrimaryItemFeatures(
     mut f: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*f).has_primary_item) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(f).has_primary_item) {
         return kNotFound;
     }
-    if !(php_zend_type_core::value_is_positive((*f).num_dim_props as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero((*f).num_chan_props as ::core::ffi::c_int))
+    if !(php_zend_type_core::value_is_positive(php_zend_helpers::ptr_mut(f).num_dim_props as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(f).num_chan_props as ::core::ffi::c_int))
     {
         return kNotFound;
     }
-    if php_zend_type_core::value_is_nonzero((*f).tone_mapped_item_id) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(f).tone_mapped_item_id) {
         let mut tile: uint32_t = 0 as uint32_t;
-        while tile < (*f).num_tiles as uint32_t {
-            if (*f).tiles[tile as usize].parent_item_id as ::core::ffi::c_int
-                == (*f).tone_mapped_item_id as ::core::ffi::c_int
-                && (*f).tiles[tile as usize].dimg_idx as ::core::ffi::c_int
+        while tile < php_zend_helpers::ptr_mut(f).num_tiles as uint32_t {
+            if php_zend_helpers::ptr_mut(f).tiles[tile as usize].parent_item_id as ::core::ffi::c_int
+                == php_zend_helpers::ptr_mut(f).tone_mapped_item_id as ::core::ffi::c_int
+                && php_zend_helpers::ptr_mut(f).tiles[tile as usize].dimg_idx as ::core::ffi::c_int
                     == 1 as ::core::ffi::c_int
             {
-                (*f).primary_item_features.has_gainmap = 1 as uint8_t;
-                (*f).primary_item_features.gainmap_item_id = (*f).tiles[tile as usize].tile_item_id;
+                php_zend_helpers::ptr_mut(f).primary_item_features.has_gainmap = 1 as uint8_t;
+                php_zend_helpers::ptr_mut(f).primary_item_features.gainmap_item_id = php_zend_helpers::ptr_mut(f).tiles[tile as usize].tile_item_id;
                 break;
             } else {
                 tile = tile.wrapping_add(1);
             }
         }
     }
-    if php_zend_type_core::value_is_zero((*f).primary_item_features.has_gainmap)
-        && php_zend_type_core::value_is_positive((*f).gainmap_property_index as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(f).primary_item_features.has_gainmap)
+        && php_zend_type_core::value_is_positive((php_zend_helpers::ptr_read(f)).gainmap_property_index as ::core::ffi::c_int)
     {
         let mut prop_item: uint32_t = 0 as uint32_t;
-        while prop_item < (*f).num_props as uint32_t {
-            if (*f).props[prop_item as usize].property_index as ::core::ffi::c_int
-                == (*f).gainmap_property_index as ::core::ffi::c_int
+        while prop_item < (php_zend_helpers::ptr_read(f)).num_props as uint32_t {
+            if (php_zend_helpers::ptr_read(f)).props[prop_item as usize].property_index as ::core::ffi::c_int
+                == (php_zend_helpers::ptr_read(f)).gainmap_property_index as ::core::ffi::c_int
             {
-                (*f).primary_item_features.has_gainmap = 1 as uint8_t;
-                (*f).primary_item_features.gainmap_item_id = (*f).props[prop_item as usize].item_id;
+                (php_zend_helpers::ptr_read(f)).primary_item_features.has_gainmap = 1 as uint8_t;
+                (php_zend_helpers::ptr_read(f)).primary_item_features.gainmap_item_id = (php_zend_helpers::ptr_read(f)).props[prop_item as usize].item_id;
                 break;
             } else {
                 prop_item = prop_item.wrapping_add(1);
             }
         }
     }
-    if php_zend_type_core::value_is_zero((*f).primary_item_features.has_gainmap)
-        && (php_zend_type_core::value_is_zero((*f).iinf_parsed)
-            || php_zend_type_core::value_is_nonzero((*f).tone_mapped_item_id as ::core::ffi::c_int) && php_zend_type_core::value_is_zero((*f).iref_parsed))
+    if php_zend_type_core::value_is_zero((php_zend_helpers::ptr_read(f)).primary_item_features.has_gainmap)
+        && (php_zend_type_core::value_is_zero((php_zend_helpers::ptr_read(f)).iinf_parsed)
+            || php_zend_type_core::value_is_nonzero((php_zend_helpers::ptr_read(f)).tone_mapped_item_id as ::core::ffi::c_int) && php_zend_type_core::value_is_zero((php_zend_helpers::ptr_read(f)).iref_parsed))
     {
         return kNotFound;
     }
     let status_returned: AvifInfoInternalStatus =
-        AvifInfoInternalGetItemFeatures(f, (*f).primary_item_id as uint32_t, 0 as uint32_t)
+        AvifInfoInternalGetItemFeatures(f, (php_zend_helpers::ptr_read(f)).primary_item_id as uint32_t, 0 as uint32_t)
             as AvifInfoInternalStatus;
     if !(status_returned as ::core::ffi::c_uint
         == kFound as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         return status_returned;
     }
-    if php_zend_type_core::value_is_nonzero((*f).has_alpha) {
-        (*f).primary_item_features.num_channels =
-            (*f).primary_item_features.num_channels.wrapping_add(1);
+    if php_zend_type_core::value_is_nonzero((php_zend_helpers::ptr_read(f)).has_alpha) {
+        (php_zend_helpers::ptr_read(f)).primary_item_features.num_channels =
+            (php_zend_helpers::ptr_read(f)).primary_item_features.num_channels.wrapping_add(1);
     }
     return kFound;
     }
-}
 fn AvifInfoInternalParseBox(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,

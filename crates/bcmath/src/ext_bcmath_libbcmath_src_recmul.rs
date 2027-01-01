@@ -183,28 +183,27 @@ pub fn bc_multiply(
     mut n2: bc_num,
     mut scale: size_t,
 ) -> bc_num {
-    unsafe {
     let mut prod: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    let mut len1: size_t = (*n1).n_len.wrapping_add((*n1).n_scale);
-    let mut len2: size_t = (*n2).n_len.wrapping_add((*n2).n_scale);
-    let mut full_scale: size_t = (*n1).n_scale.wrapping_add((*n2).n_scale);
+    let mut len1: size_t = php_zend_helpers::ptr_mut(n1).n_len.wrapping_add(php_zend_helpers::ptr_mut(n1).n_scale);
+    let mut len2: size_t = php_zend_helpers::ptr_mut(n2).n_len.wrapping_add(php_zend_helpers::ptr_mut(n2).n_scale);
+    let mut full_scale: size_t = php_zend_helpers::ptr_mut(n1).n_scale.wrapping_add(php_zend_helpers::ptr_mut(n2).n_scale);
     let mut prod_scale: size_t = if full_scale
         > (if scale
-            > (if (*n1).n_scale > (*n2).n_scale { (*n1).n_scale } else { (*n2).n_scale })
+            > (if php_zend_helpers::ptr_mut(n1).n_scale > php_zend_helpers::ptr_mut(n2).n_scale { php_zend_helpers::ptr_mut(n1).n_scale } else { php_zend_helpers::ptr_mut(n2).n_scale })
         {
             scale
         } else {
-            (if (*n1).n_scale > (*n2).n_scale { (*n1).n_scale } else { (*n2).n_scale })
+            (if php_zend_helpers::ptr_mut(n1).n_scale > php_zend_helpers::ptr_mut(n2).n_scale { (php_zend_helpers::ptr_read(n1)).n_scale } else { (php_zend_helpers::ptr_read(n2)).n_scale })
         })
     {
         if scale
-            > (if (*n1).n_scale > (*n2).n_scale { (*n1).n_scale } else { (*n2).n_scale })
+            > (if (php_zend_helpers::ptr_read(n1)).n_scale > (php_zend_helpers::ptr_read(n2)).n_scale { (php_zend_helpers::ptr_read(n1)).n_scale } else { (php_zend_helpers::ptr_read(n2)).n_scale })
         {
             scale
-        } else if (*n1).n_scale > (*n2).n_scale {
-            (*n1).n_scale
+        } else if (php_zend_helpers::ptr_read(n1)).n_scale > (php_zend_helpers::ptr_read(n2)).n_scale {
+            (php_zend_helpers::ptr_read(n1)).n_scale
         } else {
-            (*n2).n_scale
+            (php_zend_helpers::ptr_read(n2)).n_scale
         }
     } else {
         full_scale
@@ -214,23 +213,22 @@ pub fn bc_multiply(
     } else {
         bc_standard_mul(n1, len1, n2, len2, &raw mut prod);
     }
-    (*prod).n_sign = (if (*n1).n_sign as ::core::ffi::c_uint
-        == (*n2).n_sign as ::core::ffi::c_uint
+    (php_zend_helpers::ptr_read(prod)).n_sign = (if (php_zend_helpers::ptr_read(n1)).n_sign as ::core::ffi::c_uint
+        == (php_zend_helpers::ptr_read(n2)).n_sign as ::core::ffi::c_uint
     {
         PLUS as ::core::ffi::c_int
     } else {
         MINUS as ::core::ffi::c_int
     }) as sign;
-    (*prod).n_len = (*prod).n_len.wrapping_sub(full_scale);
-    (*prod).n_scale = prod_scale;
+    (php_zend_helpers::ptr_read(prod)).n_len = (php_zend_helpers::ptr_read(prod)).n_len.wrapping_sub(full_scale);
+    (php_zend_helpers::ptr_read(prod)).n_scale = prod_scale;
     _bc_rm_leading_zeros(prod);
     if bc_is_zero(prod) {
-        (*prod).n_sign = PLUS;
-        (*prod).n_scale = 0 as size_t;
+        (php_zend_helpers::ptr_read(prod)).n_sign = PLUS;
+        (php_zend_helpers::ptr_read(prod)).n_scale = 0 as size_t;
     }
     return prod;
     }
-}
 pub fn bc_multiply_vector(
     mut n1_vector: *const BC_VECTOR,
     mut n1_arr_size: size_t,
