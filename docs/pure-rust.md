@@ -7795,3 +7795,40 @@ NominalZifHandler 525；static mut 剩余以 extern 声明
 回调型 Rust 化、globals SyncCell 续；standard offset
 1440 起。可并行分片：dl 登记表、handler 按扩展、
 globals 按名；应用验证推送单线。php-test 不刷新。
+
+## 第 205 轮（2027-01-01，globals SyncCell/decl use cast 桥，4 批 + docs，b4 净 0）
+b1 globals+fn-local SyncCell 14 处 0f8c44c29 offset1480
+双边同 29 过/11 跳；首验通用名 context/func_info/
+module/parent 污染局部变量整批回退只转安全名、soap ns
+与 dom hnd 局部同名整文件恢复、dummy 局部一处手工
+回退均留存。只读表去 mut/SyncStatic 再扫净 0 登记。
+b2 globals decl 改 use cast 桥 5143bc6fd offset1520
+双边同 25 过/15 跳（executor/compiler globals、
+zend_compile_file/zend_execute_ex：reflection/opcache
+净，zend-core/zend-helpers/xdebug/spl/phar/phpdbg
+锚点变体逐波恢复、多行声明残行手工清理留存）。
+b3 zend globals decl 改 use intl cast 桥 bb78877ea
+offset1560 双边同 23 过/17 跳（zend_known_strings/
+zend_string_init_interned，opcache ZendString 锚点
+恢复，intl ZendStringV2 以 as *mut _ cast 桥解锁）。
+b4 净 0 登记：clean unsafe 剥离 10 全为已登记恢复面
+（opcache eg 别名/hash+mbstring SIMD/zlib），dead 0。
+b5 globals decl 改 use cast 桥 5e604bf5b offset1640
+双边同 27 过/13 跳（xdebug_globals/output_globals，
+mbstring_globals 锚点恢复，xdebug/phpdbg cast 桥）。
+各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,165 持平（SyncCell/decl use
+不消 unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
+static mut 302→277（-25）；extern "C" 2,961、
+no_mangle 2,606、transmute 1,908、transmute_const 975、
+export_name 83、*mut 241,549；forbid 15+64、crate 98；
+VPS 剩 9.7G/target 2.4G。尚未真正纯 Rust。
+登记：dl 217 不变（静态 199/不做 6/评估 12），
+get_module 仅 dl_test/skeleton；handler OptRustFn 2,475/
+NominalZifHandler 525；extern static 声明余约 180 处，
+多为系统库隔离面与锚点变体，cast 桥可续解锁。
+下一轮 dl 集成、handler 引用化、剩余 extern 值使用
+回调型 Rust 化、globals decl use cast 桥续；standard
+offset 1680 起。可并行分片：dl 登记表、handler 按扩展、
+globals 按名；应用验证推送单线。php-test 不刷新。
