@@ -2741,10 +2741,11 @@ use php_zend_helpers::php_imagickpixel_fetch_object;
 
 use php_zend_helpers::php_imagickkernel_fetch_object;
 
-pub unsafe fn zim_Imagick_pingImageFile(
+pub fn zim_Imagick_pingImageFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2801,11 +2802,13 @@ pub unsafe fn zim_Imagick_pingImageFile(
         MagickSetLastIterator((*intern).magick_wand);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_pingImageBlob(
+pub fn zim_Imagick_pingImageBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut image_string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2856,11 +2859,13 @@ pub unsafe fn zim_Imagick_pingImageBlob(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_vignetteImage(
+pub fn zim_Imagick_vignetteImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut black_point: ::core::ffi::c_double = 0.;
     let mut white_point: ::core::ffi::c_double = 0.;
     let mut x: zend_long = 0;
@@ -2914,11 +2919,13 @@ pub unsafe fn zim_Imagick_vignetteImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_transposeImage(
+pub fn zim_Imagick_transposeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -2961,11 +2968,13 @@ pub unsafe fn zim_Imagick_transposeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_transverseImage(
+pub fn zim_Imagick_transverseImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3008,11 +3017,13 @@ pub unsafe fn zim_Imagick_transverseImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_adaptiveBlurImage(
+pub fn zim_Imagick_adaptiveBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut radius: ::core::ffi::c_double = 0.;
     let mut sigma: ::core::ffi::c_double = 0.;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -3062,11 +3073,13 @@ pub unsafe fn zim_Imagick_adaptiveBlurImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_uniqueImageColors(
+pub fn zim_Imagick_uniqueImageColors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3110,11 +3123,13 @@ pub unsafe fn zim_Imagick_uniqueImageColors(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_contrastStretchImage(
+pub fn zim_Imagick_contrastStretchImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3165,11 +3180,13 @@ pub unsafe fn zim_Imagick_contrastStretchImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageMatte(
+pub fn zim_Imagick_getImageMatte(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3218,11 +3235,13 @@ pub unsafe fn zim_Imagick_getImageMatte(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_Imagick_setImageMatte(
+pub fn zim_Imagick_setImageMatte(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3263,11 +3282,13 @@ pub unsafe fn zim_Imagick_setImageMatte(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_adaptiveResizeImage(
+pub fn zim_Imagick_adaptiveResizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3336,11 +3357,13 @@ pub unsafe fn zim_Imagick_adaptiveResizeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_sketchImage(
+pub fn zim_Imagick_sketchImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut radius: ::core::ffi::c_double = 0.;
     let mut sigma: ::core::ffi::c_double = 0.;
     let mut angle: ::core::ffi::c_double = 0.;
@@ -3385,11 +3408,13 @@ pub unsafe fn zim_Imagick_sketchImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_shadeImage(
+pub fn zim_Imagick_shadeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3439,11 +3464,13 @@ pub unsafe fn zim_Imagick_shadeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getSizeOffset(
+pub fn zim_Imagick_getSizeOffset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3484,11 +3511,13 @@ pub unsafe fn zim_Imagick_getSizeOffset(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = offset as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setSizeOffset(
+pub fn zim_Imagick_setSizeOffset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3533,11 +3562,13 @@ pub unsafe fn zim_Imagick_setSizeOffset(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_adaptiveSharpenImage(
+pub fn zim_Imagick_adaptiveSharpenImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3588,11 +3619,13 @@ pub unsafe fn zim_Imagick_adaptiveSharpenImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_randomThresholdImage(
+pub fn zim_Imagick_randomThresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -3643,11 +3676,13 @@ pub unsafe fn zim_Imagick_randomThresholdImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_roundCornersImage(
+pub fn zim_Imagick_roundCornersImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut old_locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -3902,11 +3937,13 @@ pub unsafe fn zim_Imagick_roundCornersImage(
         mask_image = DestroyMagickWand(mask_image);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getIteratorIndex(
+pub fn zim_Imagick_getIteratorIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -3937,11 +3974,13 @@ pub unsafe fn zim_Imagick_getIteratorIndex(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = status as ::core::ffi::c_long as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setIteratorIndex(
+pub fn zim_Imagick_setIteratorIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_long = 0;
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -3978,11 +4017,13 @@ pub unsafe fn zim_Imagick_setIteratorIndex(
     }
     (*intern).next_out_of_bound = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_transformImage(
+pub fn zim_Imagick_transformImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut crop: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -4038,11 +4079,13 @@ pub unsafe fn zim_Imagick_transformImage(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, transformed);
+    }
 }
-pub unsafe fn zim_Imagick_setImageOpacity(
+pub fn zim_Imagick_setImageOpacity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut opacity: ::core::ffi::c_double = 0.;
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -4083,11 +4126,13 @@ pub unsafe fn zim_Imagick_setImageOpacity(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_orderedPosterizeImage(
+pub fn zim_Imagick_orderedPosterizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut map: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -4138,11 +4183,13 @@ pub unsafe fn zim_Imagick_orderedPosterizeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_polaroidImage(
+pub fn zim_Imagick_polaroidImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -4190,11 +4237,13 @@ pub unsafe fn zim_Imagick_polaroidImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageProperty(
+pub fn zim_Imagick_getImageProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4248,11 +4297,13 @@ pub unsafe fn zim_Imagick_getImageProperty(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageProperty(
+pub fn zim_Imagick_setImageProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4303,11 +4354,13 @@ pub unsafe fn zim_Imagick_setImageProperty(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_deleteImageProperty(
+pub fn zim_Imagick_deleteImageProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4351,11 +4404,13 @@ pub unsafe fn zim_Imagick_deleteImageProperty(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_identifyFormat(
+pub fn zim_Imagick_identifyFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4414,11 +4469,13 @@ pub unsafe fn zim_Imagick_identifyFormat(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageInterpolateMethod(
+pub fn zim_Imagick_getImageInterpolateMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4455,11 +4512,13 @@ pub unsafe fn zim_Imagick_getImageInterpolateMethod(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = interpolate as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageInterpolateMethod(
+pub fn zim_Imagick_setImageInterpolateMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4504,11 +4563,13 @@ pub unsafe fn zim_Imagick_setImageInterpolateMethod(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_linearStretchImage(
+pub fn zim_Imagick_linearStretchImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4551,11 +4612,13 @@ pub unsafe fn zim_Imagick_linearStretchImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageLength(
+pub fn zim_Imagick_getImageLength(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4602,11 +4665,13 @@ pub unsafe fn zim_Imagick_getImageLength(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = length as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_extentImage(
+pub fn zim_Imagick_extentImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4659,11 +4724,13 @@ pub unsafe fn zim_Imagick_extentImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageOrientation(
+pub fn zim_Imagick_getImageOrientation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4697,11 +4764,13 @@ pub unsafe fn zim_Imagick_getImageOrientation(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetImageOrientation((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageOrientation(
+pub fn zim_Imagick_setImageOrientation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4746,11 +4815,13 @@ pub unsafe fn zim_Imagick_setImageOrientation(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_paintFloodfillImage(
+pub fn zim_Imagick_paintFloodfillImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -4858,11 +4929,13 @@ pub unsafe fn zim_Imagick_paintFloodfillImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_clutImage(
+pub fn zim_Imagick_clutImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -4920,11 +4993,13 @@ pub unsafe fn zim_Imagick_clutImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageProperties(
+pub fn zim_Imagick_getImageProperties(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut values: zend_bool = true;
     let mut pattern: *mut ::core::ffi::c_char = b"*\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -5016,11 +5091,13 @@ pub unsafe fn zim_Imagick_getImageProperties(
         MagickRelinquishMemory(properties as *mut ::core::ffi::c_void);
         properties = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImageProfiles(
+pub fn zim_Imagick_getImageProfiles(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut values: zend_bool = true;
     let mut pattern: *mut ::core::ffi::c_char = b"*\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -5118,11 +5195,13 @@ pub unsafe fn zim_Imagick_getImageProfiles(
         MagickRelinquishMemory(profiles as *mut ::core::ffi::c_void);
         profiles = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_distortImage(
+pub fn zim_Imagick_distortImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5186,11 +5265,13 @@ pub unsafe fn zim_Imagick_distortImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_writeImageFile(
+pub fn zim_Imagick_writeImageFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5269,11 +5350,13 @@ pub unsafe fn zim_Imagick_writeImageFile(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_writeImagesFile(
+pub fn zim_Imagick_writeImagesFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5352,11 +5435,13 @@ pub unsafe fn zim_Imagick_writeImagesFile(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_resetImagePage(
+pub fn zim_Imagick_resetImagePage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5401,11 +5486,13 @@ pub unsafe fn zim_Imagick_resetImagePage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageClipMask(
+pub fn zim_Imagick_getImageClipMask(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -5453,11 +5540,13 @@ pub unsafe fn zim_Imagick_getImageClipMask(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_setImageClipMask(
+pub fn zim_Imagick_setImageClipMask(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5508,11 +5597,13 @@ pub unsafe fn zim_Imagick_setImageClipMask(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_animateImages(
+pub fn zim_Imagick_animateImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5558,11 +5649,13 @@ pub unsafe fn zim_Imagick_animateImages(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_recolorImage(
+pub fn zim_Imagick_recolorImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5635,11 +5728,13 @@ pub unsafe fn zim_Imagick_recolorImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setFont(
+pub fn zim_Imagick_setFont(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5711,11 +5806,13 @@ pub unsafe fn zim_Imagick_setFont(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getFont(
+pub fn zim_Imagick_getFont(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut font: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -5762,11 +5859,13 @@ pub unsafe fn zim_Imagick_getFont(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setPointSize(
+pub fn zim_Imagick_setPointSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5802,11 +5901,13 @@ pub unsafe fn zim_Imagick_setPointSize(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getPointSize(
+pub fn zim_Imagick_getPointSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5835,11 +5936,13 @@ pub unsafe fn zim_Imagick_getPointSize(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = MagickGetPointsize((*intern).magick_wand);
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_mergeImageLayers(
+pub fn zim_Imagick_mergeImageLayers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5889,11 +5992,13 @@ pub unsafe fn zim_Imagick_mergeImageLayers(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, merged);
+    }
 }
-pub unsafe fn zim_Imagick_floodfillPaintImage(
+pub fn zim_Imagick_floodfillPaintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -5985,11 +6090,13 @@ pub unsafe fn zim_Imagick_floodfillPaintImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_opaquePaintImage(
+pub fn zim_Imagick_opaquePaintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6074,11 +6181,13 @@ pub unsafe fn zim_Imagick_opaquePaintImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_transparentPaintImage(
+pub fn zim_Imagick_transparentPaintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6145,11 +6254,13 @@ pub unsafe fn zim_Imagick_transparentPaintImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageAlphaChannel(
+pub fn zim_Imagick_setImageAlphaChannel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6194,11 +6305,13 @@ pub unsafe fn zim_Imagick_setImageAlphaChannel(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_liquidRescaleImage(
+pub fn zim_Imagick_liquidRescaleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6252,11 +6365,13 @@ pub unsafe fn zim_Imagick_liquidRescaleImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_decipherImage(
+pub fn zim_Imagick_decipherImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6301,11 +6416,13 @@ pub unsafe fn zim_Imagick_decipherImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_encipherImage(
+pub fn zim_Imagick_encipherImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6350,11 +6467,13 @@ pub unsafe fn zim_Imagick_encipherImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setGravity(
+pub fn zim_Imagick_setGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6389,11 +6508,13 @@ pub unsafe fn zim_Imagick_setGravity(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getGravity(
+pub fn zim_Imagick_getGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6422,11 +6543,13 @@ pub unsafe fn zim_Imagick_getGravity(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetGravity((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageChannelRange(
+pub fn zim_Imagick_getImageChannelRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6487,11 +6610,13 @@ pub unsafe fn zim_Imagick_getImageChannelRange(
         b"maxima\0" as *const u8 as *const ::core::ffi::c_char,
         maxima,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getImageAlphaChannel(
+pub fn zim_Imagick_getImageAlphaChannel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6529,11 +6654,13 @@ pub unsafe fn zim_Imagick_getImageAlphaChannel(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageChannelDistortions(
+pub fn zim_Imagick_getImageChannelDistortions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6600,11 +6727,13 @@ pub unsafe fn zim_Imagick_getImageChannelDistortions(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = distortion;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageGravity(
+pub fn zim_Imagick_getImageGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6638,11 +6767,13 @@ pub unsafe fn zim_Imagick_getImageGravity(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetImageGravity((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageGravity(
+pub fn zim_Imagick_setImageGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6683,11 +6814,13 @@ pub unsafe fn zim_Imagick_setImageGravity(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_importImagePixels(
+pub fn zim_Imagick_importImagePixels(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut double_array: *mut ::core::ffi::c_double = ::core::ptr::null_mut::<
         ::core::ffi::c_double,
     >();
@@ -6872,11 +7005,13 @@ pub unsafe fn zim_Imagick_importImagePixels(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_deskewImage(
+pub fn zim_Imagick_deskewImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6917,11 +7052,13 @@ pub unsafe fn zim_Imagick_deskewImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_segmentImage(
+pub fn zim_Imagick_segmentImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -6974,11 +7111,13 @@ pub unsafe fn zim_Imagick_segmentImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_sparseColorImage(
+pub fn zim_Imagick_sparseColorImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -7043,11 +7182,13 @@ pub unsafe fn zim_Imagick_sparseColorImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_remapImage(
+pub fn zim_Imagick_remapImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -7106,11 +7247,13 @@ pub unsafe fn zim_Imagick_remapImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_exportImagePixels(
+pub fn zim_Imagick_exportImagePixels(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -8596,11 +8739,13 @@ pub unsafe fn zim_Imagick_exportImagePixels(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImageChannelKurtosis(
+pub fn zim_Imagick_getImageChannelKurtosis(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -8670,11 +8815,13 @@ pub unsafe fn zim_Imagick_getImageChannelKurtosis(
         b"skewness\0" as *const u8 as *const ::core::ffi::c_char,
         skewness,
     );
+    }
 }
-pub unsafe fn zim_Imagick_functionImage(
+pub fn zim_Imagick_functionImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -8740,11 +8887,13 @@ pub unsafe fn zim_Imagick_functionImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_transformImageColorspace(
+pub fn zim_Imagick_transformImageColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -8789,11 +8938,13 @@ pub unsafe fn zim_Imagick_transformImageColorspace(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_haldClutImage(
+pub fn zim_Imagick_haldClutImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -8850,11 +9001,13 @@ pub unsafe fn zim_Imagick_haldClutImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_autoLevelImage(
+pub fn zim_Imagick_autoLevelImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -8895,11 +9048,13 @@ pub unsafe fn zim_Imagick_autoLevelImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_blueShiftImage(
+pub fn zim_Imagick_blueShiftImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -8940,11 +9095,13 @@ pub unsafe fn zim_Imagick_blueShiftImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageArtifact(
+pub fn zim_Imagick_setImageArtifact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -8995,11 +9152,13 @@ pub unsafe fn zim_Imagick_setImageArtifact(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageArtifact(
+pub fn zim_Imagick_getImageArtifact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9053,11 +9212,13 @@ pub unsafe fn zim_Imagick_getImageArtifact(
             value = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
     };
+    }
 }
-pub unsafe fn zim_Imagick_deleteImageArtifact(
+pub fn zim_Imagick_deleteImageArtifact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9103,11 +9264,13 @@ pub unsafe fn zim_Imagick_deleteImageArtifact(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getColorspace(
+pub fn zim_Imagick_getColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9136,11 +9299,13 @@ pub unsafe fn zim_Imagick_getColorspace(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetColorspace((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setColorspace(
+pub fn zim_Imagick_setColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9173,11 +9338,13 @@ pub unsafe fn zim_Imagick_setColorspace(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_clampImage(
+pub fn zim_Imagick_clampImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9218,11 +9385,13 @@ pub unsafe fn zim_Imagick_clampImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_smushImages(
+pub fn zim_Imagick_smushImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9278,11 +9447,13 @@ pub unsafe fn zim_Imagick_smushImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, retwand);
+    }
 }
-pub unsafe fn zim_Imagick___construct(
+pub fn zim_Imagick___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9418,11 +9589,13 @@ pub unsafe fn zim_Imagick___construct(
         );
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick___toString(
+pub fn zim_Imagick___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9498,11 +9671,13 @@ pub unsafe fn zim_Imagick___toString(
         MagickRelinquishMemory(image as *mut ::core::ffi::c_void);
         image = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_count(
+pub fn zim_Imagick_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9529,11 +9704,13 @@ pub unsafe fn zim_Imagick_count(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetNumberImages((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_queryFormats(
+pub fn zim_Imagick_queryFormats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut supported_formats: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         *mut ::core::ffi::c_char,
     >();
@@ -9580,11 +9757,13 @@ pub unsafe fn zim_Imagick_queryFormats(
         MagickRelinquishMemory(supported_formats as *mut ::core::ffi::c_void);
         supported_formats = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_queryFonts(
+pub fn zim_Imagick_queryFonts(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fonts: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         *mut ::core::ffi::c_char,
     >();
@@ -9631,11 +9810,13 @@ pub unsafe fn zim_Imagick_queryFonts(
         MagickRelinquishMemory(fonts as *mut ::core::ffi::c_void);
         fonts = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_queryFontMetrics(
+pub fn zim_Imagick_queryFontMetrics(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut multiline: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut remove_canvas: zend_bool = false;
@@ -9852,11 +10033,13 @@ pub unsafe fn zim_Imagick_queryFontMetrics(
         }
         return;
     };
+    }
 }
-pub unsafe fn zim_Imagick_valid(
+pub fn zim_Imagick_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -9892,11 +10075,13 @@ pub unsafe fn zim_Imagick_valid(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_current(
+pub fn zim_Imagick_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -9950,11 +10135,13 @@ pub unsafe fn zim_Imagick_current(
             zval_ptr_dtor(__zv as *mut zval);
         }
     };
+    }
 }
-pub unsafe fn zim_Imagick_readImage(
+pub fn zim_Imagick_readImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -10006,11 +10193,13 @@ pub unsafe fn zim_Imagick_readImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_readImages(
+pub fn zim_Imagick_readImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut files: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -10092,11 +10281,13 @@ pub unsafe fn zim_Imagick_readImages(
         _count = _count.wrapping_sub(1);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_pingImage(
+pub fn zim_Imagick_pingImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -10148,11 +10339,13 @@ pub unsafe fn zim_Imagick_pingImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_readImageFile(
+pub fn zim_Imagick_readImageFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -10209,11 +10402,13 @@ pub unsafe fn zim_Imagick_readImageFile(
         MagickSetLastIterator((*intern).magick_wand);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_displayImage(
+pub fn zim_Imagick_displayImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -10258,11 +10453,13 @@ pub unsafe fn zim_Imagick_displayImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_displayImages(
+pub fn zim_Imagick_displayImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -10307,11 +10504,13 @@ pub unsafe fn zim_Imagick_displayImages(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_readImageBlob(
+pub fn zim_Imagick_readImageBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut image_string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -10370,11 +10569,13 @@ pub unsafe fn zim_Imagick_readImageBlob(
     MagickSetImageFilename((*intern).magick_wand, filename);
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_blurImage(
+pub fn zim_Imagick_blurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut radius: ::core::ffi::c_double = 0.;
     let mut sigma: ::core::ffi::c_double = 0.;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -10424,11 +10625,13 @@ pub unsafe fn zim_Imagick_blurImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_waveImage(
+pub fn zim_Imagick_waveImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut amplitude: ::core::ffi::c_double = 0.;
     let mut wave_length: ::core::ffi::c_double = 0.;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -10471,11 +10674,13 @@ pub unsafe fn zim_Imagick_waveImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_clear(
+pub fn zim_Imagick_clear(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -10507,11 +10712,13 @@ pub unsafe fn zim_Imagick_clear(
     }
     ClearMagickWand((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_scaleImage(
+pub fn zim_Imagick_scaleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut width: zend_long = 0;
     let mut height: zend_long = 0;
     let mut new_width: zend_long = 0;
@@ -10579,11 +10786,13 @@ pub unsafe fn zim_Imagick_scaleImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_cropImage(
+pub fn zim_Imagick_cropImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut width: zend_long = 0;
     let mut height: zend_long = 0;
     let mut x: zend_long = 0;
@@ -10636,11 +10845,13 @@ pub unsafe fn zim_Imagick_cropImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_spreadImage(
+pub fn zim_Imagick_spreadImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut radius: ::core::ffi::c_double = 0.;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -10681,11 +10892,13 @@ pub unsafe fn zim_Imagick_spreadImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_swirlImage(
+pub fn zim_Imagick_swirlImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut degrees: ::core::ffi::c_double = 0.;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -10726,11 +10939,13 @@ pub unsafe fn zim_Imagick_swirlImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_stripImage(
+pub fn zim_Imagick_stripImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -10773,11 +10988,13 @@ pub unsafe fn zim_Imagick_stripImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_trimImage(
+pub fn zim_Imagick_trimImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fuzz: ::core::ffi::c_double = 0.;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -10818,11 +11035,13 @@ pub unsafe fn zim_Imagick_trimImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_chopImage(
+pub fn zim_Imagick_chopImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -10875,11 +11094,13 @@ pub unsafe fn zim_Imagick_chopImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_clipImage(
+pub fn zim_Imagick_clipImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -10922,11 +11143,13 @@ pub unsafe fn zim_Imagick_clipImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_clipPathImage(
+pub fn zim_Imagick_clipPathImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -10977,11 +11200,13 @@ pub unsafe fn zim_Imagick_clipPathImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_coalesceImages(
+pub fn zim_Imagick_coalesceImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -11029,11 +11254,13 @@ pub unsafe fn zim_Imagick_coalesceImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_colorFloodfillImage(
+pub fn zim_Imagick_colorFloodfillImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11126,11 +11353,13 @@ pub unsafe fn zim_Imagick_colorFloodfillImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_combineImages(
+pub fn zim_Imagick_combineImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -11176,11 +11405,13 @@ pub unsafe fn zim_Imagick_combineImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_setImage(
+pub fn zim_Imagick_setImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -11231,11 +11462,13 @@ pub unsafe fn zim_Imagick_setImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImage(
+pub fn zim_Imagick_getImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -11283,11 +11516,13 @@ pub unsafe fn zim_Imagick_getImage(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_addImage(
+pub fn zim_Imagick_addImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11334,11 +11569,13 @@ pub unsafe fn zim_Imagick_addImage(
     }
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_newImage(
+pub fn zim_Imagick_newImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11412,11 +11649,13 @@ pub unsafe fn zim_Imagick_newImage(
     }
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_newPseudoImage(
+pub fn zim_Imagick_newPseudoImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11509,11 +11748,13 @@ pub unsafe fn zim_Imagick_newPseudoImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageTotalInkDensity(
+pub fn zim_Imagick_getImageTotalInkDensity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11549,11 +11790,13 @@ pub unsafe fn zim_Imagick_getImageTotalInkDensity(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = ink_density;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_implodeImage(
+pub fn zim_Imagick_implodeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11594,11 +11837,13 @@ pub unsafe fn zim_Imagick_implodeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_inverseFourierTransformImage(
+pub fn zim_Imagick_inverseFourierTransformImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11653,11 +11898,13 @@ pub unsafe fn zim_Imagick_inverseFourierTransformImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_levelImage(
+pub fn zim_Imagick_levelImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11710,11 +11957,13 @@ pub unsafe fn zim_Imagick_levelImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_magnifyImage(
+pub fn zim_Imagick_magnifyImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11757,11 +12006,13 @@ pub unsafe fn zim_Imagick_magnifyImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_mapImage(
+pub fn zim_Imagick_mapImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11820,11 +12071,13 @@ pub unsafe fn zim_Imagick_mapImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_matteFloodfillImage(
+pub fn zim_Imagick_matteFloodfillImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11897,11 +12150,13 @@ pub unsafe fn zim_Imagick_matteFloodfillImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_medianFilterImage(
+pub fn zim_Imagick_medianFilterImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -11949,11 +12204,13 @@ pub unsafe fn zim_Imagick_medianFilterImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_negateImage(
+pub fn zim_Imagick_negateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12000,11 +12257,13 @@ pub unsafe fn zim_Imagick_negateImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_paintOpaqueImage(
+pub fn zim_Imagick_paintOpaqueImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12093,11 +12352,13 @@ pub unsafe fn zim_Imagick_paintOpaqueImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_optimizeImageLayers(
+pub fn zim_Imagick_optimizeImageLayers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -12145,11 +12406,13 @@ pub unsafe fn zim_Imagick_optimizeImageLayers(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_paintTransparentImage(
+pub fn zim_Imagick_paintTransparentImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12211,11 +12474,13 @@ pub unsafe fn zim_Imagick_paintTransparentImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_previewImages(
+pub fn zim_Imagick_previewImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12261,11 +12526,13 @@ pub unsafe fn zim_Imagick_previewImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_profileImage(
+pub fn zim_Imagick_profileImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12321,11 +12588,13 @@ pub unsafe fn zim_Imagick_profileImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_quantizeImage(
+pub fn zim_Imagick_quantizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12381,11 +12650,13 @@ pub unsafe fn zim_Imagick_quantizeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_quantizeImages(
+pub fn zim_Imagick_quantizeImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12441,11 +12712,13 @@ pub unsafe fn zim_Imagick_quantizeImages(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_reduceNoiseImage(
+pub fn zim_Imagick_reduceNoiseImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12493,11 +12766,13 @@ pub unsafe fn zim_Imagick_reduceNoiseImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_removeImageProfile(
+pub fn zim_Imagick_removeImageProfile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12560,11 +12835,13 @@ pub unsafe fn zim_Imagick_removeImageProfile(
         MagickRelinquishMemory(profile as *mut ::core::ffi::c_void);
         profile = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_separateImageChannel(
+pub fn zim_Imagick_separateImageChannel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12606,11 +12883,13 @@ pub unsafe fn zim_Imagick_separateImageChannel(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_sepiaToneImage(
+pub fn zim_Imagick_sepiaToneImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12654,6 +12933,7 @@ pub unsafe fn zim_Imagick_sepiaToneImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn s_set_image_bias(
     mut execute_data: *mut zend_execute_data,
@@ -12704,22 +12984,27 @@ unsafe fn s_set_image_bias(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe fn zim_Imagick_setImageBiasQuantum(
+pub fn zim_Imagick_setImageBiasQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     s_set_image_bias(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zim_Imagick_setImageBias(
+pub fn zim_Imagick_setImageBias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     s_set_image_bias(execute_data, return_value, false);
+    }
 }
-pub unsafe fn zim_Imagick_setImageBluePrimary(
+pub fn zim_Imagick_setImageBluePrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12763,11 +13048,13 @@ pub unsafe fn zim_Imagick_setImageBluePrimary(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageBorderColor(
+pub fn zim_Imagick_setImageBorderColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -12818,11 +13105,13 @@ pub unsafe fn zim_Imagick_setImageBorderColor(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageChannelDepth(
+pub fn zim_Imagick_setImageChannelDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12870,11 +13159,13 @@ pub unsafe fn zim_Imagick_setImageChannelDepth(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageColormapColor(
+pub fn zim_Imagick_setImageColormapColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12931,11 +13222,13 @@ pub unsafe fn zim_Imagick_setImageColormapColor(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageColorspace(
+pub fn zim_Imagick_setImageColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -12980,11 +13273,13 @@ pub unsafe fn zim_Imagick_setImageColorspace(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageDispose(
+pub fn zim_Imagick_setImageDispose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13025,11 +13320,13 @@ pub unsafe fn zim_Imagick_setImageDispose(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageExtent(
+pub fn zim_Imagick_setImageExtent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13076,11 +13373,13 @@ pub unsafe fn zim_Imagick_setImageExtent(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageGreenPrimary(
+pub fn zim_Imagick_setImageGreenPrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13124,11 +13423,13 @@ pub unsafe fn zim_Imagick_setImageGreenPrimary(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageInterlaceScheme(
+pub fn zim_Imagick_setImageInterlaceScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13173,11 +13474,13 @@ pub unsafe fn zim_Imagick_setImageInterlaceScheme(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageProfile(
+pub fn zim_Imagick_setImageProfile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13233,11 +13536,13 @@ pub unsafe fn zim_Imagick_setImageProfile(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageRedPrimary(
+pub fn zim_Imagick_setImageRedPrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13281,11 +13586,13 @@ pub unsafe fn zim_Imagick_setImageRedPrimary(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageRenderingIntent(
+pub fn zim_Imagick_setImageRenderingIntent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13330,11 +13637,13 @@ pub unsafe fn zim_Imagick_setImageRenderingIntent(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageVirtualPixelMethod(
+pub fn zim_Imagick_setImageVirtualPixelMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13368,11 +13677,13 @@ pub unsafe fn zim_Imagick_setImageVirtualPixelMethod(
         virtual_pixel as VirtualPixelMethod,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageWhitePoint(
+pub fn zim_Imagick_setImageWhitePoint(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13416,11 +13727,13 @@ pub unsafe fn zim_Imagick_setImageWhitePoint(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_sigmoidalContrastImage(
+pub fn zim_Imagick_sigmoidalContrastImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13474,11 +13787,13 @@ pub unsafe fn zim_Imagick_sigmoidalContrastImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_stereoImage(
+pub fn zim_Imagick_stereoImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut magick_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -13536,11 +13851,13 @@ pub unsafe fn zim_Imagick_stereoImage(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_textureImage(
+pub fn zim_Imagick_textureImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut magick_object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -13598,11 +13915,13 @@ pub unsafe fn zim_Imagick_textureImage(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_tintImage(
+pub fn zim_Imagick_tintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13684,11 +14003,13 @@ pub unsafe fn zim_Imagick_tintImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_unsharpMaskImage(
+pub fn zim_Imagick_unsharpMaskImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13744,11 +14065,13 @@ pub unsafe fn zim_Imagick_unsharpMaskImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_convolveImage(
+pub fn zim_Imagick_convolveImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13811,11 +14134,13 @@ pub unsafe fn zim_Imagick_convolveImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_cycleColormapImage(
+pub fn zim_Imagick_cycleColormapImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -13857,11 +14182,13 @@ pub unsafe fn zim_Imagick_cycleColormapImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_deconstructImages(
+pub fn zim_Imagick_deconstructImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -13909,11 +14236,13 @@ pub unsafe fn zim_Imagick_deconstructImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_getImageRegion(
+pub fn zim_Imagick_getImageRegion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -13971,11 +14300,13 @@ pub unsafe fn zim_Imagick_getImageRegion(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_despeckleImage(
+pub fn zim_Imagick_despeckleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14018,11 +14349,13 @@ pub unsafe fn zim_Imagick_despeckleImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_edgeImage(
+pub fn zim_Imagick_edgeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14063,11 +14396,13 @@ pub unsafe fn zim_Imagick_edgeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_embossImage(
+pub fn zim_Imagick_embossImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14110,11 +14445,13 @@ pub unsafe fn zim_Imagick_embossImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_enhanceImage(
+pub fn zim_Imagick_enhanceImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14157,11 +14494,13 @@ pub unsafe fn zim_Imagick_enhanceImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_equalizeImage(
+pub fn zim_Imagick_equalizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14204,11 +14543,13 @@ pub unsafe fn zim_Imagick_equalizeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_evaluateImage(
+pub fn zim_Imagick_evaluateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14258,11 +14599,13 @@ pub unsafe fn zim_Imagick_evaluateImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_evaluateImages(
+pub fn zim_Imagick_evaluateImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14322,11 +14665,13 @@ pub unsafe fn zim_Imagick_evaluateImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, evaluated_wand);
+    }
 }
-pub unsafe fn zim_Imagick_forwardFourierTransformImage(
+pub fn zim_Imagick_forwardFourierTransformImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14371,11 +14716,13 @@ pub unsafe fn zim_Imagick_forwardFourierTransformImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageGeometry(
+pub fn zim_Imagick_getImageGeometry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut width: ::core::ffi::c_long = 0;
     let mut height: ::core::ffi::c_long = 0;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -14432,11 +14779,13 @@ pub unsafe fn zim_Imagick_getImageGeometry(
         b"height\0" as *const u8 as *const ::core::ffi::c_char,
         height as zend_long,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getImageAttribute(
+pub fn zim_Imagick_getImageAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14492,11 +14841,13 @@ pub unsafe fn zim_Imagick_getImageAttribute(
         MagickRelinquishMemory(attribute as *mut ::core::ffi::c_void);
         attribute = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImageBackgroundColor(
+pub fn zim_Imagick_getImageBackgroundColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14558,11 +14909,13 @@ pub unsafe fn zim_Imagick_getImageBackgroundColor(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_getImageBluePrimary(
+pub fn zim_Imagick_getImageBluePrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14621,11 +14974,13 @@ pub unsafe fn zim_Imagick_getImageBluePrimary(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
+    }
 }
-pub unsafe fn zim_Imagick_getImageBorderColor(
+pub fn zim_Imagick_getImageBorderColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14687,11 +15042,13 @@ pub unsafe fn zim_Imagick_getImageBorderColor(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_getImageChannelDepth(
+pub fn zim_Imagick_getImageChannelDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14728,11 +15085,13 @@ pub unsafe fn zim_Imagick_getImageChannelDepth(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = channel_depth;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageChannelDistortion(
+pub fn zim_Imagick_getImageChannelDistortion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -14797,11 +15156,13 @@ pub unsafe fn zim_Imagick_getImageChannelDistortion(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = distortion;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageChannelExtrema(
+pub fn zim_Imagick_getImageChannelExtrema(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14878,11 +15239,13 @@ pub unsafe fn zim_Imagick_getImageChannelExtrema(
         b"maxima\0" as *const u8 as *const ::core::ffi::c_char,
         maxima as zend_long,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getImageChannelMean(
+pub fn zim_Imagick_getImageChannelMean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -14952,11 +15315,13 @@ pub unsafe fn zim_Imagick_getImageChannelMean(
         b"standardDeviation\0" as *const u8 as *const ::core::ffi::c_char,
         standard_deviation,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getImageChannelStatistics(
+pub fn zim_Imagick_getImageChannelStatistics(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -15065,11 +15430,13 @@ pub unsafe fn zim_Imagick_getImageChannelStatistics(
         i = i.wrapping_add(1);
     }
     MagickRelinquishMemory(statistics as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zim_Imagick_getImageColormapColor(
+pub fn zim_Imagick_getImageColormapColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15133,11 +15500,13 @@ pub unsafe fn zim_Imagick_getImageColormapColor(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_getImageColorspace(
+pub fn zim_Imagick_getImageColorspace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15173,11 +15542,13 @@ pub unsafe fn zim_Imagick_getImageColorspace(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = colorSpace as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageCompose(
+pub fn zim_Imagick_getImageCompose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15213,11 +15584,13 @@ pub unsafe fn zim_Imagick_getImageCompose(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = composite as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageDelay(
+pub fn zim_Imagick_getImageDelay(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15253,11 +15626,13 @@ pub unsafe fn zim_Imagick_getImageDelay(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = delay as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageDepth(
+pub fn zim_Imagick_getImageDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15293,11 +15668,13 @@ pub unsafe fn zim_Imagick_getImageDepth(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = depth as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageDistortion(
+pub fn zim_Imagick_getImageDistortion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -15359,11 +15736,13 @@ pub unsafe fn zim_Imagick_getImageDistortion(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = distortion;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageExtrema(
+pub fn zim_Imagick_getImageExtrema(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15436,11 +15815,13 @@ pub unsafe fn zim_Imagick_getImageExtrema(
         b"max\0" as *const u8 as *const ::core::ffi::c_char,
         max as zend_long,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getImageDispose(
+pub fn zim_Imagick_getImageDispose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15476,11 +15857,13 @@ pub unsafe fn zim_Imagick_getImageDispose(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = dispose as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageGamma(
+pub fn zim_Imagick_getImageGamma(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15516,11 +15899,13 @@ pub unsafe fn zim_Imagick_getImageGamma(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = gamma;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageGreenPrimary(
+pub fn zim_Imagick_getImageGreenPrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15579,11 +15964,13 @@ pub unsafe fn zim_Imagick_getImageGreenPrimary(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
+    }
 }
-pub unsafe fn zim_Imagick_getImageHeight(
+pub fn zim_Imagick_getImageHeight(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15619,11 +16006,13 @@ pub unsafe fn zim_Imagick_getImageHeight(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = height as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageHistogram(
+pub fn zim_Imagick_getImageHistogram(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15694,11 +16083,13 @@ pub unsafe fn zim_Imagick_getImageHistogram(
         MagickRelinquishMemory(wand_array as *mut ::core::ffi::c_void);
         wand_array = ::core::ptr::null_mut::<*mut PixelWand>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImageInterlaceScheme(
+pub fn zim_Imagick_getImageInterlaceScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15735,11 +16126,13 @@ pub unsafe fn zim_Imagick_getImageInterlaceScheme(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = interlace as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageIterations(
+pub fn zim_Imagick_getImageIterations(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15775,11 +16168,13 @@ pub unsafe fn zim_Imagick_getImageIterations(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = iterations as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageMatteColor(
+pub fn zim_Imagick_getImageMatteColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15840,11 +16235,13 @@ pub unsafe fn zim_Imagick_getImageMatteColor(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_getImagePage(
+pub fn zim_Imagick_getImagePage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15928,11 +16325,13 @@ pub unsafe fn zim_Imagick_getImagePage(
         b"y\0" as *const u8 as *const ::core::ffi::c_char,
         y as zend_long,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getImagePixelColor(
+pub fn zim_Imagick_getImagePixelColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -15998,11 +16397,13 @@ pub unsafe fn zim_Imagick_getImagePixelColor(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_pixelwand(internp, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_getImageProfile(
+pub fn zim_Imagick_getImageProfile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16060,11 +16461,13 @@ pub unsafe fn zim_Imagick_getImageProfile(
         IMAGICK_CLASS,
         b"Can not get image profile\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getImageRedPrimary(
+pub fn zim_Imagick_getImageRedPrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16123,11 +16526,13 @@ pub unsafe fn zim_Imagick_getImageRedPrimary(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
+    }
 }
-pub unsafe fn zim_Imagick_getImageRenderingIntent(
+pub fn zim_Imagick_getImageRenderingIntent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16164,11 +16569,13 @@ pub unsafe fn zim_Imagick_getImageRenderingIntent(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = renderingIntent as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageResolution(
+pub fn zim_Imagick_getImageResolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16227,11 +16634,13 @@ pub unsafe fn zim_Imagick_getImageResolution(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
+    }
 }
-pub unsafe fn zim_Imagick_getImageScene(
+pub fn zim_Imagick_getImageScene(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16267,11 +16676,13 @@ pub unsafe fn zim_Imagick_getImageScene(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = scene as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageSignature(
+pub fn zim_Imagick_getImageSignature(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16319,11 +16730,13 @@ pub unsafe fn zim_Imagick_getImageSignature(
         MagickRelinquishMemory(signature as *mut ::core::ffi::c_void);
         signature = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImageTicksPerSecond(
+pub fn zim_Imagick_getImageTicksPerSecond(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16359,11 +16772,13 @@ pub unsafe fn zim_Imagick_getImageTicksPerSecond(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = ticks as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageType(
+pub fn zim_Imagick_getImageType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16399,11 +16814,13 @@ pub unsafe fn zim_Imagick_getImageType(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = imageType as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageUnits(
+pub fn zim_Imagick_getImageUnits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16439,11 +16856,13 @@ pub unsafe fn zim_Imagick_getImageUnits(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = resolutionType as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageVirtualPixelMethod(
+pub fn zim_Imagick_getImageVirtualPixelMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16480,11 +16899,13 @@ pub unsafe fn zim_Imagick_getImageVirtualPixelMethod(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = pixelMethod as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageWhitePoint(
+pub fn zim_Imagick_getImageWhitePoint(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16543,11 +16964,13 @@ pub unsafe fn zim_Imagick_getImageWhitePoint(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     add_assoc_double(return_value, b"x\0" as *const u8 as *const ::core::ffi::c_char, x);
     add_assoc_double(return_value, b"y\0" as *const u8 as *const ::core::ffi::c_char, y);
+    }
 }
-pub unsafe fn zim_Imagick_getImageWidth(
+pub fn zim_Imagick_getImageWidth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16583,11 +17006,13 @@ pub unsafe fn zim_Imagick_getImageWidth(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = width as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getNumberImages(
+pub fn zim_Imagick_getNumberImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -16618,6 +17043,7 @@ pub unsafe fn zim_Imagick_getNumberImages(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = num_images as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn s_resize_bounding_box(
     mut magick_wand: *mut MagickWand,
@@ -16672,10 +17098,11 @@ unsafe fn s_resize_bounding_box(
     }
     return true;
 }
-pub unsafe fn zim_Imagick_thumbnailImage(
+pub fn zim_Imagick_thumbnailImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut width: zend_long = 0 as zend_long;
     let mut height: zend_long = 0 as zend_long;
     let mut new_width: zend_long = 0;
@@ -16758,6 +17185,7 @@ pub unsafe fn zim_Imagick_thumbnailImage(
         }
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 #[inline]
 unsafe fn im_round_helper_class(
@@ -16816,10 +17244,11 @@ unsafe fn s_calculate_crop(
     *offset_y = ((temp_new_height as zend_long - desired_height) / 2 as zend_long)
         as ::core::ffi::c_long as zend_long;
 }
-pub unsafe fn zim_Imagick_calculateCrop(
+pub fn zim_Imagick_calculateCrop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut orig_width: zend_long = 0;
     let mut orig_height: zend_long = 0;
     let mut desired_width: zend_long = 0;
@@ -16893,6 +17322,7 @@ pub unsafe fn zim_Imagick_calculateCrop(
         b"offset_y\0" as *const u8 as *const ::core::ffi::c_char,
         offset_y,
     );
+    }
 }
 unsafe fn s_crop_thumbnail_image(
     mut magick_wand: *mut MagickWand,
@@ -16951,10 +17381,11 @@ unsafe fn s_crop_thumbnail_image(
     );
     return true;
 }
-pub unsafe fn zim_Imagick_cropThumbnailImage(
+pub fn zim_Imagick_cropThumbnailImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut crop_width: zend_long = 0;
     let mut crop_height: zend_long = 0;
     let mut legacy: zend_bool = false;
@@ -16996,11 +17427,13 @@ pub unsafe fn zim_Imagick_cropThumbnailImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_resetIterator(
+pub fn zim_Imagick_resetIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17031,11 +17464,13 @@ pub unsafe fn zim_Imagick_resetIterator(
     }
     (*intern).next_out_of_bound = false;
     MagickResetIterator((*intern).magick_wand);
+    }
 }
-pub unsafe fn zim_Imagick_rewind(
+pub fn zim_Imagick_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17066,11 +17501,13 @@ pub unsafe fn zim_Imagick_rewind(
     }
     (*intern).next_out_of_bound = false;
     MagickSetFirstIterator((*intern).magick_wand);
+    }
 }
-pub unsafe fn zim_Imagick_setFirstIterator(
+pub fn zim_Imagick_setFirstIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17103,11 +17540,13 @@ pub unsafe fn zim_Imagick_setFirstIterator(
     (*intern).next_out_of_bound = false;
     MagickSetFirstIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setLastIterator(
+pub fn zim_Imagick_setLastIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17140,11 +17579,13 @@ pub unsafe fn zim_Imagick_setLastIterator(
     (*intern).next_out_of_bound = false;
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_previousImage(
+pub fn zim_Imagick_previousImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17180,11 +17621,13 @@ pub unsafe fn zim_Imagick_previousImage(
     }
     (*intern).next_out_of_bound = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_next(
+pub fn zim_Imagick_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17217,11 +17660,13 @@ pub unsafe fn zim_Imagick_next(
     {
         (*intern).next_out_of_bound = true;
     }
+    }
 }
-pub unsafe fn zim_Imagick_nextImage(
+pub fn zim_Imagick_nextImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17257,11 +17702,13 @@ pub unsafe fn zim_Imagick_nextImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_hasPreviousImage(
+pub fn zim_Imagick_hasPreviousImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17296,11 +17743,13 @@ pub unsafe fn zim_Imagick_hasPreviousImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_hasNextImage(
+pub fn zim_Imagick_hasNextImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17335,11 +17784,13 @@ pub unsafe fn zim_Imagick_hasNextImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageIndex(
+pub fn zim_Imagick_getImageIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -17370,11 +17821,13 @@ pub unsafe fn zim_Imagick_getImageIndex(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = status as ::core::ffi::c_long as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageIndex(
+pub fn zim_Imagick_setImageIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_long = 0;
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -17411,11 +17864,13 @@ pub unsafe fn zim_Imagick_setImageIndex(
     }
     (*intern).next_out_of_bound = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_removeImage(
+pub fn zim_Imagick_removeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -17460,11 +17915,13 @@ pub unsafe fn zim_Imagick_removeImage(
     (*intern).next_out_of_bound = false;
     MagickSetLastIterator((*intern).magick_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageFilename(
+pub fn zim_Imagick_getImageFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17515,11 +17972,13 @@ pub unsafe fn zim_Imagick_getImageFilename(
         MagickRelinquishMemory(filename as *mut ::core::ffi::c_void);
         filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImageSize(
+pub fn zim_Imagick_getImageSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17543,6 +18002,7 @@ pub unsafe fn zim_Imagick_getImageSize(
     (*__z).value.lval = MagickGetImageSize((*intern).magick_wand) as ::core::ffi::c_long
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn s_image_has_format(mut magick_wand: *mut MagickWand) -> zend_bool {
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -17556,10 +18016,11 @@ unsafe fn s_image_has_format(mut magick_wand: *mut MagickWand) -> zend_bool {
     }
     return ret;
 }
-pub unsafe fn zim_Imagick_getImageBlob(
+pub fn zim_Imagick_getImageBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17622,11 +18083,13 @@ pub unsafe fn zim_Imagick_getImageBlob(
         MagickRelinquishMemory(image_contents as *mut ::core::ffi::c_void);
         image_contents = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImagesBlob(
+pub fn zim_Imagick_getImagesBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17706,11 +18169,13 @@ pub unsafe fn zim_Imagick_getImagesBlob(
         MagickRelinquishMemory(image_contents as *mut ::core::ffi::c_void);
         image_contents = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImageFormat(
+pub fn zim_Imagick_getImageFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17765,11 +18230,13 @@ pub unsafe fn zim_Imagick_getImageFormat(
         MagickRelinquishMemory(format as *mut ::core::ffi::c_void);
         format = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImageMimeType(
+pub fn zim_Imagick_getImageMimeType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -17838,6 +18305,7 @@ pub unsafe fn zim_Imagick_getImageMimeType(
     if php_zend_type_core::ptr_is_present(mime_type.is_null()) {
         MagickRelinquishMemory(mime_type as *mut ::core::ffi::c_void);
         mime_type = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
     }
 }
 unsafe fn s_add_assoc_str(
@@ -17938,10 +18406,11 @@ unsafe fn s_add_named_strings(
     }
     _efree(buffer as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zim_Imagick_identifyImage(
+pub fn zim_Imagick_identifyImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -18130,11 +18599,13 @@ pub unsafe fn zim_Imagick_identifyImage(
         MagickRelinquishMemory(identify as *mut ::core::ffi::c_void);
         identify = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zim_Imagick_getImageColors(
+pub fn zim_Imagick_getImageColors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18169,11 +18640,13 @@ pub unsafe fn zim_Imagick_getImageColors(
     (*__z).value.lval = MagickGetImageColors((*intern).magick_wand)
         as ::core::ffi::c_long as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_commentImage(
+pub fn zim_Imagick_commentImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18218,11 +18691,13 @@ pub unsafe fn zim_Imagick_commentImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageFilename(
+pub fn zim_Imagick_setImageFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18267,11 +18742,13 @@ pub unsafe fn zim_Imagick_setImageFilename(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageAttribute(
+pub fn zim_Imagick_setImageAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18329,11 +18806,13 @@ pub unsafe fn zim_Imagick_setImageAttribute(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageBackgroundColor(
+pub fn zim_Imagick_setImageBackgroundColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -18384,11 +18863,13 @@ pub unsafe fn zim_Imagick_setImageBackgroundColor(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageCompose(
+pub fn zim_Imagick_setImageCompose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18430,11 +18911,13 @@ pub unsafe fn zim_Imagick_setImageCompose(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageCompression(
+pub fn zim_Imagick_getImageCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18463,11 +18946,13 @@ pub unsafe fn zim_Imagick_getImageCompression(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetImageCompression((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageCompression(
+pub fn zim_Imagick_setImageCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18512,11 +18997,13 @@ pub unsafe fn zim_Imagick_setImageCompression(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageDelay(
+pub fn zim_Imagick_setImageDelay(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18557,11 +19044,13 @@ pub unsafe fn zim_Imagick_setImageDelay(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_colorizeImage(
+pub fn zim_Imagick_colorizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut param_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -18659,11 +19148,13 @@ pub unsafe fn zim_Imagick_colorizeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_compareImageChannels(
+pub fn zim_Imagick_compareImageChannels(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -18749,11 +19240,13 @@ pub unsafe fn zim_Imagick_compareImageChannels(
     php_imagick_replace_magickwand(intern_return, tmp_wand);
     add_next_index_zval(return_value, pNewWand);
     add_next_index_double(return_value, distortion);
+    }
 }
-pub unsafe fn zim_Imagick_compareImageLayers(
+pub fn zim_Imagick_compareImageLayers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -18802,11 +19295,13 @@ pub unsafe fn zim_Imagick_compareImageLayers(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_flattenImages(
+pub fn zim_Imagick_flattenImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18855,11 +19350,13 @@ pub unsafe fn zim_Imagick_flattenImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_flipImage(
+pub fn zim_Imagick_flipImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18902,11 +19399,13 @@ pub unsafe fn zim_Imagick_flipImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_flopImage(
+pub fn zim_Imagick_flopImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -18949,11 +19448,13 @@ pub unsafe fn zim_Imagick_flopImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_frameImage(
+pub fn zim_Imagick_frameImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -19018,11 +19519,13 @@ pub unsafe fn zim_Imagick_frameImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_fxImage(
+pub fn zim_Imagick_fxImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -19078,11 +19581,13 @@ pub unsafe fn zim_Imagick_fxImage(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_gammaImage(
+pub fn zim_Imagick_gammaImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19129,11 +19634,13 @@ pub unsafe fn zim_Imagick_gammaImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_gaussianBlurImage(
+pub fn zim_Imagick_gaussianBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19183,11 +19690,13 @@ pub unsafe fn zim_Imagick_gaussianBlurImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_compareImages(
+pub fn zim_Imagick_compareImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -19270,11 +19779,13 @@ pub unsafe fn zim_Imagick_compareImages(
     php_imagick_replace_magickwand(intern_return, tmp_wand);
     add_next_index_zval(return_value, pNewWand);
     add_next_index_double(return_value, distortion);
+    }
 }
-pub unsafe fn zim_Imagick_contrastImage(
+pub fn zim_Imagick_contrastImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19315,11 +19826,13 @@ pub unsafe fn zim_Imagick_contrastImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageDepth(
+pub fn zim_Imagick_setImageDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19360,11 +19873,13 @@ pub unsafe fn zim_Imagick_setImageDepth(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageGamma(
+pub fn zim_Imagick_setImageGamma(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19405,11 +19920,13 @@ pub unsafe fn zim_Imagick_setImageGamma(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageIterations(
+pub fn zim_Imagick_setImageIterations(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19451,11 +19968,13 @@ pub unsafe fn zim_Imagick_setImageIterations(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageMatteColor(
+pub fn zim_Imagick_setImageMatteColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -19506,11 +20025,13 @@ pub unsafe fn zim_Imagick_setImageMatteColor(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImagePage(
+pub fn zim_Imagick_setImagePage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19563,11 +20084,13 @@ pub unsafe fn zim_Imagick_setImagePage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageResolution(
+pub fn zim_Imagick_setImageResolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19611,11 +20134,13 @@ pub unsafe fn zim_Imagick_setImageResolution(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageScene(
+pub fn zim_Imagick_setImageScene(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19656,11 +20181,13 @@ pub unsafe fn zim_Imagick_setImageScene(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageTicksPerSecond(
+pub fn zim_Imagick_setImageTicksPerSecond(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19705,11 +20232,13 @@ pub unsafe fn zim_Imagick_setImageTicksPerSecond(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageType(
+pub fn zim_Imagick_setImageType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19750,11 +20279,13 @@ pub unsafe fn zim_Imagick_setImageType(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageUnits(
+pub fn zim_Imagick_setImageUnits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -19795,11 +20326,13 @@ pub unsafe fn zim_Imagick_setImageUnits(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageFormat(
+pub fn zim_Imagick_setImageFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -19844,11 +20377,13 @@ pub unsafe fn zim_Imagick_setImageFormat(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_charcoalImage(
+pub fn zim_Imagick_charcoalImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sigma: ::core::ffi::c_double = 0.;
     let mut radius: ::core::ffi::c_double = 0.;
     let mut status: MagickBooleanType = MagickFalse;
@@ -19891,11 +20426,13 @@ pub unsafe fn zim_Imagick_charcoalImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_oilPaintImage(
+pub fn zim_Imagick_oilPaintImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut radius: ::core::ffi::c_double = 0.;
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -19936,11 +20473,13 @@ pub unsafe fn zim_Imagick_oilPaintImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_normalizeImage(
+pub fn zim_Imagick_normalizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status: MagickBooleanType = MagickFalse;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -19981,11 +20520,13 @@ pub unsafe fn zim_Imagick_normalizeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_labelImage(
+pub fn zim_Imagick_labelImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut label: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -20030,11 +20571,13 @@ pub unsafe fn zim_Imagick_labelImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_writeImage(
+pub fn zim_Imagick_writeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -20130,11 +20673,13 @@ pub unsafe fn zim_Imagick_writeImage(
         }
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_writeImages(
+pub fn zim_Imagick_writeImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -20201,11 +20746,13 @@ pub unsafe fn zim_Imagick_writeImages(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_drawImage(
+pub fn zim_Imagick_drawImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -20259,11 +20806,13 @@ pub unsafe fn zim_Imagick_drawImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_annotateImage(
+pub fn zim_Imagick_annotateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -20328,11 +20877,13 @@ pub unsafe fn zim_Imagick_annotateImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getImageCompressionQuality(
+pub fn zim_Imagick_getImageCompressionQuality(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -20362,11 +20913,13 @@ pub unsafe fn zim_Imagick_getImageCompressionQuality(
     (*__z).value.lval = MagickGetImageCompressionQuality((*intern).magick_wand)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageCompressionQuality(
+pub fn zim_Imagick_setImageCompressionQuality(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut quality: zend_long = 0;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -20408,11 +20961,13 @@ pub unsafe fn zim_Imagick_setImageCompressionQuality(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_compositeImage(
+pub fn zim_Imagick_compositeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -20468,11 +21023,13 @@ pub unsafe fn zim_Imagick_compositeImage(
         y as ssize_t,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_modulateImage(
+pub fn zim_Imagick_modulateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -20517,11 +21074,13 @@ pub unsafe fn zim_Imagick_modulateImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_addNoiseImage(
+pub fn zim_Imagick_addNoiseImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -20568,11 +21127,13 @@ pub unsafe fn zim_Imagick_addNoiseImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_montageImage(
+pub fn zim_Imagick_montageImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -20650,11 +21211,13 @@ pub unsafe fn zim_Imagick_montageImage(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_affineTransformImage(
+pub fn zim_Imagick_affineTransformImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -20701,11 +21264,13 @@ pub unsafe fn zim_Imagick_affineTransformImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_averageImages(
+pub fn zim_Imagick_averageImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -20753,11 +21318,13 @@ pub unsafe fn zim_Imagick_averageImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_borderImage(
+pub fn zim_Imagick_borderImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -20816,11 +21383,13 @@ pub unsafe fn zim_Imagick_borderImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_thresholdImage(
+pub fn zim_Imagick_thresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -20867,11 +21436,13 @@ pub unsafe fn zim_Imagick_thresholdImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_adaptiveThresholdImage(
+pub fn zim_Imagick_adaptiveThresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -20922,11 +21493,13 @@ pub unsafe fn zim_Imagick_adaptiveThresholdImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_sharpenImage(
+pub fn zim_Imagick_sharpenImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sigma: ::core::ffi::c_double = 0.;
     let mut radius: ::core::ffi::c_double = 0.;
     let mut status: MagickBooleanType = MagickFalse;
@@ -20976,11 +21549,13 @@ pub unsafe fn zim_Imagick_sharpenImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_shaveImage(
+pub fn zim_Imagick_shaveImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21023,11 +21598,13 @@ pub unsafe fn zim_Imagick_shaveImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_shearImage(
+pub fn zim_Imagick_shearImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -21081,11 +21658,13 @@ pub unsafe fn zim_Imagick_shearImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_spliceImage(
+pub fn zim_Imagick_spliceImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut width: zend_long = 0;
     let mut height: zend_long = 0;
     let mut x: zend_long = 0;
@@ -21138,11 +21717,13 @@ pub unsafe fn zim_Imagick_spliceImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_steganoImage(
+pub fn zim_Imagick_steganoImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -21204,11 +21785,13 @@ pub unsafe fn zim_Imagick_steganoImage(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_clone(
+pub fn zim_Imagick_clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21258,11 +21841,13 @@ pub unsafe fn zim_Imagick_clone(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_rotateImage(
+pub fn zim_Imagick_rotateImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -21314,11 +21899,13 @@ pub unsafe fn zim_Imagick_rotateImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_sampleImage(
+pub fn zim_Imagick_sampleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21361,11 +21948,13 @@ pub unsafe fn zim_Imagick_sampleImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_solarizeImage(
+pub fn zim_Imagick_solarizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21409,11 +21998,13 @@ pub unsafe fn zim_Imagick_solarizeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_shadowImage(
+pub fn zim_Imagick_shadowImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21466,11 +22057,13 @@ pub unsafe fn zim_Imagick_shadowImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_motionBlurImage(
+pub fn zim_Imagick_motionBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21523,11 +22116,13 @@ pub unsafe fn zim_Imagick_motionBlurImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_mosaicImages(
+pub fn zim_Imagick_mosaicImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -21583,11 +22178,13 @@ pub unsafe fn zim_Imagick_mosaicImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_morphImages(
+pub fn zim_Imagick_morphImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tmp_wand: *mut MagickWand = ::core::ptr::null_mut::<MagickWand>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -21633,11 +22230,13 @@ pub unsafe fn zim_Imagick_morphImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_minifyImage(
+pub fn zim_Imagick_minifyImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21680,11 +22279,13 @@ pub unsafe fn zim_Imagick_minifyImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_posterizeImage(
+pub fn zim_Imagick_posterizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21731,11 +22332,13 @@ pub unsafe fn zim_Imagick_posterizeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_radialBlurImage(
+pub fn zim_Imagick_radialBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21782,11 +22385,13 @@ pub unsafe fn zim_Imagick_radialBlurImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_raiseImage(
+pub fn zim_Imagick_raiseImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21842,11 +22447,13 @@ pub unsafe fn zim_Imagick_raiseImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_blackThresholdImage(
+pub fn zim_Imagick_blackThresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -21897,11 +22504,13 @@ pub unsafe fn zim_Imagick_blackThresholdImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_resampleImage(
+pub fn zim_Imagick_resampleImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut xRes: ::core::ffi::c_double = 0.;
     let mut yRes: ::core::ffi::c_double = 0.;
     let mut blur: ::core::ffi::c_double = 0.;
@@ -21954,11 +22563,13 @@ pub unsafe fn zim_Imagick_resampleImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_resizeImage(
+pub fn zim_Imagick_resizeImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut blur: ::core::ffi::c_double = 0.;
     let mut width: zend_long = 0;
     let mut height: zend_long = 0;
@@ -22032,11 +22643,13 @@ pub unsafe fn zim_Imagick_resizeImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_rollImage(
+pub fn zim_Imagick_rollImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut x: zend_long = 0;
     let mut y: zend_long = 0;
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
@@ -22079,11 +22692,13 @@ pub unsafe fn zim_Imagick_rollImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_appendImages(
+pub fn zim_Imagick_appendImages(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22129,11 +22744,13 @@ pub unsafe fn zim_Imagick_appendImages(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, tmp_wand);
+    }
 }
-pub unsafe fn zim_Imagick_whiteThresholdImage(
+pub fn zim_Imagick_whiteThresholdImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22184,11 +22801,13 @@ pub unsafe fn zim_Imagick_whiteThresholdImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getPixelIterator(
+pub fn zim_Imagick_getPixelIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pixel_it: *mut PixelIterator = ::core::ptr::null_mut::<PixelIterator>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -22230,11 +22849,13 @@ pub unsafe fn zim_Imagick_getPixelIterator(
         return;
     }
     php_imagick_pixel_iterator_new(pixel_it, return_value);
+    }
 }
-pub unsafe fn zim_Imagick_getPixelRegionIterator(
+pub fn zim_Imagick_getPixelRegionIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pixel_it: *mut PixelIterator = ::core::ptr::null_mut::<PixelIterator>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -22286,11 +22907,13 @@ pub unsafe fn zim_Imagick_getPixelRegionIterator(
         return;
     }
     php_imagick_pixel_iterator_new(pixel_it, return_value);
+    }
 }
-pub unsafe fn zim_Imagick_getCompression(
+pub fn zim_Imagick_getCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22319,11 +22942,13 @@ pub unsafe fn zim_Imagick_getCompression(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetCompression((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getCompressionQuality(
+pub fn zim_Imagick_getCompressionQuality(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22352,11 +22977,13 @@ pub unsafe fn zim_Imagick_getCompressionQuality(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetCompressionQuality((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getCopyright(
+pub fn zim_Imagick_getCopyright(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut copyright: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -22381,11 +23008,13 @@ pub unsafe fn zim_Imagick_getCopyright(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getConfigureOptions(
+pub fn zim_Imagick_getConfigureOptions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut number_options: size_t = 0;
     let mut pattern: *mut ::core::ffi::c_char = b"*\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -22428,11 +23057,13 @@ pub unsafe fn zim_Imagick_getConfigureOptions(
         i = i.wrapping_add(1);
     }
     RelinquishMagickMemory(result as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zim_Imagick_getFeatures(
+pub fn zim_Imagick_getFeatures(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut features: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -22457,11 +23088,13 @@ pub unsafe fn zim_Imagick_getFeatures(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getFilename(
+pub fn zim_Imagick_getFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22506,11 +23139,13 @@ pub unsafe fn zim_Imagick_getFilename(
             filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
     }
+    }
 }
-pub unsafe fn zim_Imagick_getFormat(
+pub fn zim_Imagick_getFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22555,11 +23190,13 @@ pub unsafe fn zim_Imagick_getFormat(
             format = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
     }
+    }
 }
-pub unsafe fn zim_Imagick_getHomeURL(
+pub fn zim_Imagick_getHomeURL(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut home_url: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -22590,11 +23227,13 @@ pub unsafe fn zim_Imagick_getHomeURL(
             home_url = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
     }
+    }
 }
-pub unsafe fn zim_Imagick_getInterlaceScheme(
+pub fn zim_Imagick_getInterlaceScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22623,11 +23262,13 @@ pub unsafe fn zim_Imagick_getInterlaceScheme(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetInterlaceScheme((*intern).magick_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getOption(
+pub fn zim_Imagick_getOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22674,11 +23315,13 @@ pub unsafe fn zim_Imagick_getOption(
             value = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
     }
+    }
 }
-pub unsafe fn zim_Imagick_getPackageName(
+pub fn zim_Imagick_getPackageName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut package_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -22703,11 +23346,13 @@ pub unsafe fn zim_Imagick_getPackageName(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getPage(
+pub fn zim_Imagick_getPage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -22786,11 +23431,13 @@ pub unsafe fn zim_Imagick_getPage(
         b"y\0" as *const u8 as *const ::core::ffi::c_char,
         y as zend_long,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getHdriEnabled(
+pub fn zim_Imagick_getHdriEnabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -22803,11 +23450,13 @@ pub unsafe fn zim_Imagick_getHdriEnabled(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getQuantum(
+pub fn zim_Imagick_getQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut range: size_t = 0;
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -22824,11 +23473,13 @@ pub unsafe fn zim_Imagick_getQuantum(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = range as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getQuantumDepth(
+pub fn zim_Imagick_getQuantumDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut quantum_depth: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -22867,11 +23518,13 @@ pub unsafe fn zim_Imagick_getQuantumDepth(
         b"quantumDepthString\0" as *const u8 as *const ::core::ffi::c_char,
         quantum_depth as *mut ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getQuantumRange(
+pub fn zim_Imagick_getQuantumRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut quantum_range: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -22910,11 +23563,13 @@ pub unsafe fn zim_Imagick_getQuantumRange(
         b"quantumRangeString\0" as *const u8 as *const ::core::ffi::c_char,
         quantum_range as *mut ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getReleaseDate(
+pub fn zim_Imagick_getReleaseDate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut release_date: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -22939,11 +23594,13 @@ pub unsafe fn zim_Imagick_getReleaseDate(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getResource(
+pub fn zim_Imagick_getResource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut resource_type: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -22956,11 +23613,13 @@ pub unsafe fn zim_Imagick_getResource(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = MagickGetResource(resource_type as ResourceType) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getResourceLimit(
+pub fn zim_Imagick_getResourceLimit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut resource_type: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -22974,11 +23633,13 @@ pub unsafe fn zim_Imagick_getResourceLimit(
     (*__z).value.dval = MagickGetResourceLimit(resource_type as ResourceType)
         as ::core::ffi::c_double;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getSamplingFactors(
+pub fn zim_Imagick_getSamplingFactors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23031,11 +23692,13 @@ pub unsafe fn zim_Imagick_getSamplingFactors(
         i = i.wrapping_add(1);
     }
     MagickRelinquishMemory(sampling_factors as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zim_Imagick_getSize(
+pub fn zim_Imagick_getSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23096,11 +23759,13 @@ pub unsafe fn zim_Imagick_getSize(
         b"rows\0" as *const u8 as *const ::core::ffi::c_char,
         rows as zend_long,
     );
+    }
 }
-pub unsafe fn zim_Imagick_getVersion(
+pub fn zim_Imagick_getVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut version_string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -23140,11 +23805,13 @@ pub unsafe fn zim_Imagick_getVersion(
         b"versionString\0" as *const u8 as *const ::core::ffi::c_char,
         version_string,
     );
+    }
 }
-pub unsafe fn zim_Imagick_setBackgroundColor(
+pub fn zim_Imagick_setBackgroundColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -23194,11 +23861,13 @@ pub unsafe fn zim_Imagick_setBackgroundColor(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setCompression(
+pub fn zim_Imagick_setCompression(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23234,11 +23903,13 @@ pub unsafe fn zim_Imagick_setCompression(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setCompressionQuality(
+pub fn zim_Imagick_setCompressionQuality(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23275,11 +23946,13 @@ pub unsafe fn zim_Imagick_setCompressionQuality(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setFilename(
+pub fn zim_Imagick_setFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23319,11 +23992,13 @@ pub unsafe fn zim_Imagick_setFilename(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setFormat(
+pub fn zim_Imagick_setFormat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23363,11 +24038,13 @@ pub unsafe fn zim_Imagick_setFormat(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setInterlaceScheme(
+pub fn zim_Imagick_setInterlaceScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23404,11 +24081,13 @@ pub unsafe fn zim_Imagick_setInterlaceScheme(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setOption(
+pub fn zim_Imagick_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23454,11 +24133,13 @@ pub unsafe fn zim_Imagick_setOption(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setPage(
+pub fn zim_Imagick_setPage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23506,11 +24187,13 @@ pub unsafe fn zim_Imagick_setPage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setImageProgressMonitor(
+pub fn zim_Imagick_setImageProgressMonitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -23567,11 +24250,13 @@ pub unsafe fn zim_Imagick_setImageProgressMonitor(
         intern as *mut ::core::ffi::c_void,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setProgressMonitor(
+pub fn zim_Imagick_setProgressMonitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut user_callback: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -23743,11 +24428,13 @@ pub unsafe fn zim_Imagick_setProgressMonitor(
         callback as *mut ::core::ffi::c_void,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setResourceLimit(
+pub fn zim_Imagick_setResourceLimit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status: MagickBooleanType = MagickFalse;
     let mut type_0: zend_long = 0;
     let mut limit: ::core::ffi::c_double = 0.;
@@ -23771,11 +24458,13 @@ pub unsafe fn zim_Imagick_setResourceLimit(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setResolution(
+pub fn zim_Imagick_setResolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23813,11 +24502,13 @@ pub unsafe fn zim_Imagick_setResolution(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setSamplingFactors(
+pub fn zim_Imagick_setSamplingFactors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23871,11 +24562,13 @@ pub unsafe fn zim_Imagick_setSamplingFactors(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setSize(
+pub fn zim_Imagick_setSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23913,11 +24606,13 @@ pub unsafe fn zim_Imagick_setSize(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setType(
+pub fn zim_Imagick_setType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -23953,11 +24648,13 @@ pub unsafe fn zim_Imagick_setType(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_brightnessContrastImage(
+pub fn zim_Imagick_brightnessContrastImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24008,6 +24705,7 @@ pub unsafe fn zim_Imagick_brightnessContrastImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn php_imagick_getKernelInfo(
     mut color_matrix: *const ::core::ffi::c_double,
@@ -24033,10 +24731,11 @@ unsafe fn php_imagick_getKernelInfo(
     );
     return kernel_info;
 }
-pub unsafe fn zim_Imagick_colorMatrixImage(
+pub fn zim_Imagick_colorMatrixImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24109,11 +24808,13 @@ pub unsafe fn zim_Imagick_colorMatrixImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_selectiveBlurImage(
+pub fn zim_Imagick_selectiveBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24166,11 +24867,13 @@ pub unsafe fn zim_Imagick_selectiveBlurImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_rotationalBlurImage(
+pub fn zim_Imagick_rotationalBlurImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24218,11 +24921,13 @@ pub unsafe fn zim_Imagick_rotationalBlurImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_statisticImage(
+pub fn zim_Imagick_statisticImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24275,11 +24980,13 @@ pub unsafe fn zim_Imagick_statisticImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_subimageMatch(
+pub fn zim_Imagick_subimageMatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24393,11 +25100,13 @@ pub unsafe fn zim_Imagick_subimageMatch(
         (*return_value).value.obj as *mut zend_object,
     );
     php_imagick_replace_magickwand(intern_return, new_wand);
+    }
 }
-pub unsafe fn zim_Imagick_setRegistry(
+pub fn zim_Imagick_setRegistry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status: MagickBooleanType = MagickFalse;
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -24431,11 +25140,13 @@ pub unsafe fn zim_Imagick_setRegistry(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_getRegistry(
+pub fn zim_Imagick_getRegistry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -24485,11 +25196,13 @@ pub unsafe fn zim_Imagick_getRegistry(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_listRegistry(
+pub fn zim_Imagick_listRegistry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut registry: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -24536,11 +25249,13 @@ pub unsafe fn zim_Imagick_listRegistry(
             value = ::core::ptr::null_mut::<::core::ffi::c_char>();
         }
     };
+    }
 }
-pub unsafe fn zim_Imagick_morphology(
+pub fn zim_Imagick_morphology(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -24602,11 +25317,13 @@ pub unsafe fn zim_Imagick_morphology(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_filter(
+pub fn zim_Imagick_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -24673,11 +25390,13 @@ pub unsafe fn zim_Imagick_filter(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_setAntialias(
+pub fn zim_Imagick_setAntialias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24712,11 +25431,13 @@ pub unsafe fn zim_Imagick_setAntialias(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_Imagick_getAntialias(
+pub fn zim_Imagick_getAntialias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24753,11 +25474,13 @@ pub unsafe fn zim_Imagick_getAntialias(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_Imagick_colorDecisionListImage(
+pub fn zim_Imagick_colorDecisionListImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24801,11 +25524,13 @@ pub unsafe fn zim_Imagick_colorDecisionListImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_optimizeImageTransparency(
+pub fn zim_Imagick_optimizeImageTransparency(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24848,11 +25573,13 @@ pub unsafe fn zim_Imagick_optimizeImageTransparency(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_Imagick_autoGammaImage(
+pub fn zim_Imagick_autoGammaImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24892,11 +25619,13 @@ pub unsafe fn zim_Imagick_autoGammaImage(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_Imagick_autoOrient(
+pub fn zim_Imagick_autoOrient(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -24938,11 +25667,13 @@ pub unsafe fn zim_Imagick_autoOrient(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_Imagick_compositeImageGravity(
+pub fn zim_Imagick_compositeImageGravity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
@@ -25005,11 +25736,13 @@ pub unsafe fn zim_Imagick_compositeImageGravity(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Imagick_localContrastImage(
+pub fn zim_Imagick_localContrastImage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut php_imagick_object = ::core::ptr::null_mut::<
         php_imagick_object,
     >();
@@ -25052,6 +25785,7 @@ pub unsafe fn zim_Imagick_localContrastImage(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

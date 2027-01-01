@@ -301,45 +301,52 @@ pub static zend_extension_flags: php_zend_helpers::SyncCell<uint32_t> = php_zend
 pub static zend_op_array_extension_handles: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 pub static zend_internal_function_extension_handles: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static last_resource_number: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
+// Pure-Rust dl integration (new definition: no external C extensions):
+// resolve zend_extension= names against statically registered Zend
+// extensions before dlopen; returns the registered name when loaded.
+pub unsafe fn zend_static_extension_name(
+    path: *const ::core::ffi::c_char,
+) -> Option<::std::ffi::CString> {
+    let raw = ::std::ffi::CStr::from_ptr(path).to_bytes();
+    let base = match raw.iter().rposition(|b| *b == b'/') {
+        Some(i) => &raw[i + 1..],
+        None => raw,
+    };
+    let mut name: &[u8] = base;
+    for suffix in [&b".so"[..], &b".dll"[..]] {
+        if name.ends_with(suffix) {
+            name = &name[..name.len() - suffix.len()];
+        }
+    }
+    if name.starts_with(b"php_") {
+        name = &name[4..];
+    }
+    let mapped: &[u8] = if name == b"opcache" {
+        b"Zend OPcache"
+    } else if name == b"xdebug" {
+        b"Xdebug"
+    } else {
+        name
+    };
+    if mapped.is_empty() {
+        return None;
+    }
+    if let Ok(cname) = ::std::ffi::CString::new(mapped) {
+        if !zend_get_extension(cname.as_ptr()).is_null() {
+            return Some(cname);
+        }
+    }
+    None
+}
 pub unsafe fn zend_load_extension(mut path: *const ::core::ffi::c_char) -> zend_result {
-    // Pure-Rust dl integration (new definition: no external C extensions):
-    // resolve zend_extension= names against statically registered Zend
-    // extensions before dlopen; already-loaded ones fail like C does.
-    {
-        let raw = ::std::ffi::CStr::from_ptr(path).to_bytes();
-        let base = match raw.iter().rposition(|b| *b == b'/') {
-            Some(i) => &raw[i + 1..],
-            None => raw,
-        };
-        let mut name: &[u8] = base;
-        for suffix in [&b".so"[..], &b".dll"[..]] {
-            if name.ends_with(suffix) {
-                name = &name[..name.len() - suffix.len()];
-            }
-        }
-        if name.starts_with(b"php_") {
-            name = &name[4..];
-        }
-        let mapped: &[u8] = if name == b"opcache" {
-            b"Zend OPcache"
-        } else if name == b"xdebug" {
-            b"Xdebug"
-        } else {
-            name
-        };
-        if !mapped.is_empty() {
-            if let Ok(cname) = ::std::ffi::CString::new(mapped) {
-                if !zend_get_extension(cname.as_ptr()).is_null() {
-                    fprintf(
-                        stderr,
-                        b"Cannot load %s - it was already loaded\n\0" as *const u8
-                            as *const ::core::ffi::c_char,
-                        cname.as_ptr(),
-                    );
-                    return FAILURE;
-                }
-            }
-        }
+    if let Some(cname) = zend_static_extension_name(path) {
+        fprintf(
+            stderr,
+            b"Cannot load %s - it was already loaded\n\0" as *const u8
+                as *const ::core::ffi::c_char,
+            cname.as_ptr(),
+        );
+        return FAILURE;
     }
     let mut handle: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     handle = dlopen(path, PHP_RTLD_MODE | RTLD_GLOBAL);

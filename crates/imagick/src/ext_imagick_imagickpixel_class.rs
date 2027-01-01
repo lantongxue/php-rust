@@ -318,10 +318,11 @@ use php_zend_helpers::zend_string_init;
 pub const QuantumRange: Quantum = 65535 as ::core::ffi::c_int as Quantum;
 use php_zend_helpers::php_imagickpixel_fetch_object;
 
-pub unsafe fn zim_ImagickPixel_getHSL(
+pub fn zim_ImagickPixel_getHSL(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -388,11 +389,13 @@ pub unsafe fn zim_ImagickPixel_getHSL(
         b"luminosity\0" as *const u8 as *const ::core::ffi::c_char,
         luminosity,
     );
+    }
 }
-pub unsafe fn zim_ImagickPixel_setHSL(
+pub fn zim_ImagickPixel_setHSL(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -427,11 +430,13 @@ pub unsafe fn zim_ImagickPixel_setHSL(
     }
     PixelSetHSL((*internp).pixel_wand, hue, saturation, luminosity);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel_getColorValueQuantum(
+pub fn zim_ImagickPixel_getColorValueQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -500,11 +505,13 @@ pub unsafe fn zim_ImagickPixel_getColorValueQuantum(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = color_value as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel_setColorValueQuantum(
+pub fn zim_ImagickPixel_setColorValueQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -572,11 +579,13 @@ pub unsafe fn zim_ImagickPixel_setColorValueQuantum(
         }
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel_getIndex(
+pub fn zim_ImagickPixel_getIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -610,11 +619,13 @@ pub unsafe fn zim_ImagickPixel_getIndex(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = PixelGetIndex((*internp).pixel_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel_setIndex(
+pub fn zim_ImagickPixel_setIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -645,11 +656,13 @@ pub unsafe fn zim_ImagickPixel_setIndex(
     }
     PixelSetIndex((*internp).pixel_wand, index as IndexPacket);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel___construct(
+pub fn zim_ImagickPixel___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -701,11 +714,13 @@ pub unsafe fn zim_ImagickPixel___construct(
             return;
         }
     }
+    }
 }
-pub unsafe fn zim_ImagickPixel_setColor(
+pub fn zim_ImagickPixel_setColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut color_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -751,11 +766,13 @@ pub unsafe fn zim_ImagickPixel_setColor(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel_clear(
+pub fn zim_ImagickPixel_clear(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -788,6 +805,7 @@ pub unsafe fn zim_ImagickPixel_clear(
     }
     ClearPixelWand((*internp).pixel_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn s_is_pixelwand_similar(
     mut execute_data: *mut zend_execute_data,
@@ -855,22 +873,27 @@ unsafe fn s_is_pixelwand_similar(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe fn zim_ImagickPixel_isPixelSimilarQuantum(
+pub fn zim_ImagickPixel_isPixelSimilarQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     s_is_pixelwand_similar(execute_data, return_value, false);
+    }
 }
-pub unsafe fn zim_ImagickPixel_isPixelSimilar(
+pub fn zim_ImagickPixel_isPixelSimilar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     s_is_pixelwand_similar(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zim_ImagickPixel_getColorValue(
+pub fn zim_ImagickPixel_getColorValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut color_enum: php_imagick_color_t = 0 as php_imagick_color_t;
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
@@ -954,11 +977,13 @@ pub unsafe fn zim_ImagickPixel_getColorValue(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = color_value;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel_setColorValue(
+pub fn zim_ImagickPixel_setColorValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut color_enum: php_imagick_color_t = 0 as php_imagick_color_t;
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
@@ -1040,11 +1065,13 @@ pub unsafe fn zim_ImagickPixel_setColorValue(
         }
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel_getColor(
+pub fn zim_ImagickPixel_getColor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -1172,11 +1199,13 @@ pub unsafe fn zim_ImagickPixel_getColor(
         }
         _ => {}
     };
+    }
 }
-pub unsafe fn zim_ImagickPixel_getColorQuantum(
+pub fn zim_ImagickPixel_getColorQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -1247,11 +1276,13 @@ pub unsafe fn zim_ImagickPixel_getColorQuantum(
         b"a\0" as *const u8 as *const ::core::ffi::c_char,
         alpha as zend_long,
     );
+    }
 }
-pub unsafe fn zim_ImagickPixel_getColorAsString(
+pub fn zim_ImagickPixel_getColorAsString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -1299,12 +1330,14 @@ pub unsafe fn zim_ImagickPixel_getColorAsString(
         MagickRelinquishMemory(color_string as *mut ::core::ffi::c_void);
         color_string = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
 
-pub unsafe fn zim_ImagickPixel_getColorCount(
+pub fn zim_ImagickPixel_getColorCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -1338,11 +1371,13 @@ pub unsafe fn zim_ImagickPixel_getColorCount(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = PixelGetColorCount((*internp).pixel_wand) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel_setColorCount(
+pub fn zim_ImagickPixel_setColorCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -1373,11 +1408,13 @@ pub unsafe fn zim_ImagickPixel_setColorCount(
     }
     PixelSetColorCount((*internp).pixel_wand, color_count as size_t);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_ImagickPixel_setColorFromPixel(
+pub fn zim_ImagickPixel_setColorFromPixel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickpixel_object = ::core::ptr::null_mut::<
         php_imagickpixel_object,
     >();
@@ -1418,6 +1455,7 @@ pub unsafe fn zim_ImagickPixel_setColorFromPixel(
     }
     PixelSetColorFromWand((*internp).pixel_wand, (*src_pixel).pixel_wand);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

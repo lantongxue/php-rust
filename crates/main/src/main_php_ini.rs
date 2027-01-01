@@ -59,6 +59,7 @@ use php_zend_core::zend_stream::zend_destroy_file_handle;
 use php_zend_core::zend_stream::zend_stream_init_fp;
 use php_zend_core::zend_extensions::zend_load_extension;
 use php_zend_core::zend_extensions::zend_load_extension_handle;
+use php_zend_core::zend_extensions::zend_static_extension_name;
 use php_zend_core::zend_llist::zend_llist_add_element;
 use php_zend_core::zend_llist::zend_llist_apply;
 use php_zend_core::zend_llist::zend_llist_destroy;
@@ -890,6 +891,15 @@ unsafe fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
 }
 unsafe fn php_load_zend_extension_cb(mut arg: *mut ::core::ffi::c_void) {
     let mut filename: *mut ::core::ffi::c_char = *(arg as *mut *mut ::core::ffi::c_char);
+    if let Some(cname) = zend_static_extension_name(filename) {
+        zend_error(
+            E_CORE_WARNING,
+            b"Cannot load %s - it was already loaded\0" as *const u8
+                as *const ::core::ffi::c_char,
+            cname.as_ptr(),
+        );
+        return;
+    }
     let length: size_t = strlen(filename) as size_t;
     if *filename.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32 {
         zend_load_extension(filename);

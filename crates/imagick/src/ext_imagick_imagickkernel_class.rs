@@ -565,10 +565,11 @@ pub const MATRIX_ERROR_EMPTY: [::core::ffi::c_char; 39] = { const __S: &[u8; 39]
 pub const MATRIX_ERROR_UNEVEN: [::core::ffi::c_char; 68] = { const __S: &[u8; 68] = b"Values must be matrix, with the same number of columns in each row.\0"; let mut __a = [0 as ::core::ffi::c_char; 68]; let mut __i = 0usize; while __i < 68 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MATRIX_ERROR_BAD_VALUE: [::core::ffi::c_char; 59] = { const __S: &[u8; 59] = b"Only numbers or false are valid values in a kernel matrix.\0"; let mut __a = [0 as ::core::ffi::c_char; 59]; let mut __i = 0usize; while __i < 59 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MATRIX_ORIGIN_REQUIRED: [::core::ffi::c_char; 87] = { const __S: &[u8; 87] = b"For kernels with even numbered rows or columns, the origin position must be specified.\0"; let mut __a = [0 as ::core::ffi::c_char; 87]; let mut __i = 0usize; while __i < 87 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe fn zim_ImagickKernel_fromMatrix(
+pub fn zim_ImagickKernel_fromMatrix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut kernel_array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut origin_array: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -824,6 +825,7 @@ pub unsafe fn zim_ImagickKernel_fromMatrix(
     if php_zend_type_core::ptr_is_present(values.is_null()) {
         RelinquishAlignedMemory(values as *mut ::core::ffi::c_void);
     }
+    }
 }
 fn imagick_fiddle_with_geometry_info(
     mut type_0: ssize_t,
@@ -909,10 +911,11 @@ fn imagick_fiddle_with_geometry_info(
         _ => {}
     };
 }
-pub unsafe fn zim_ImagickKernel_fromBuiltin(
+pub fn zim_ImagickKernel_fromBuiltin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut kernel_type: zend_long = 0;
     let mut geometry_info: GeometryInfo = _GeometryInfo {
         rho: 0 as ::core::ffi::c_int as ::core::ffi::c_double,
@@ -944,11 +947,13 @@ pub unsafe fn zim_ImagickKernel_fromBuiltin(
         &raw mut geometry_info,
     );
     createKernelZval(return_value, kernel_info);
+    }
 }
-pub unsafe fn zim_ImagickKernel_addKernel(
+pub fn zim_ImagickKernel_addKernel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut objvar: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut kernel_info_add_clone: *mut KernelInfo = ::core::ptr::null_mut::<
         KernelInfo,
@@ -1002,11 +1007,13 @@ pub unsafe fn zim_ImagickKernel_addKernel(
     }
     kernel_info_add_clone = CloneKernelInfo((*kernel).kernel_info);
     (*kernel_info_target).next = kernel_info_add_clone as *mut KernelInfo;
+    }
 }
-pub unsafe fn zim_ImagickKernel_separate(
+pub fn zim_ImagickKernel_separate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickkernel_object = ::core::ptr::null_mut::<
         php_imagickkernel_object,
     >();
@@ -1091,11 +1098,13 @@ pub unsafe fn zim_ImagickKernel_separate(
         add_next_index_zval(return_value, &raw mut separate_object);
         kernel_info = (*kernel_info).next as *mut KernelInfo;
     }
+    }
 }
-pub unsafe fn zim_ImagickKernel_getMatrix(
+pub fn zim_ImagickKernel_getMatrix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickkernel_object = ::core::ptr::null_mut::<
         php_imagickkernel_object,
     >();
@@ -1143,11 +1152,13 @@ pub unsafe fn zim_ImagickKernel_getMatrix(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     php_imagickkernelvalues_to_zval(return_value, (*internp).kernel_info);
+    }
 }
-pub unsafe fn zim_ImagickKernel_scale(
+pub fn zim_ImagickKernel_scale(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickkernel_object = ::core::ptr::null_mut::<
         php_imagickkernel_object,
     >();
@@ -1183,11 +1194,13 @@ pub unsafe fn zim_ImagickKernel_scale(
         return;
     }
     ScaleKernelInfo((*internp).kernel_info, scale, normalize_flag as GeometryFlags);
+    }
 }
-pub unsafe fn zim_ImagickKernel_addUnityKernel(
+pub fn zim_ImagickKernel_addUnityKernel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internp: *mut php_imagickkernel_object = ::core::ptr::null_mut::<
         php_imagickkernel_object,
     >();
@@ -1221,6 +1234,7 @@ pub unsafe fn zim_ImagickKernel_addUnityKernel(
         return;
     }
     UnityAddKernelInfo((*internp).kernel_info, scale);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
