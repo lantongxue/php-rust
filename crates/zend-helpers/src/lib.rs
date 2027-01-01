@@ -36,6 +36,11 @@ pub struct SyncStatic<T>(pub T);
 // SAFETY: wrapped tables are read-only by the census guards
 // above; sharing them across threads only shares reads.
 unsafe impl<T> Sync for SyncStatic<T> {}
+impl<T> SyncStatic<T> {
+    pub const fn as_ptr(&self) -> *const T {
+        &self.0 as *const T
+    }
+}
 impl<T> ::core::ops::Deref for SyncStatic<T> {
     type Target = T;
     fn deref(&self) -> &T {

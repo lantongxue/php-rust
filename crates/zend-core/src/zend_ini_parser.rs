@@ -2252,12 +2252,12 @@ unsafe fn yydestruct(
 unsafe fn ini_parse() -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
-    static mut yyval_default: INI_STYPE = _zval_struct {
+    static yyval_default: php_zend_helpers::SyncStatic<INI_STYPE> = php_zend_helpers::SyncStatic(_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
-    };
-    let mut yylval: INI_STYPE = yyval_default;
+    });
+    let mut yylval: INI_STYPE = *yyval_default;
     let mut ini_nerrs: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut yystate: yy_state_fast_t = 0 as yy_state_fast_t;
     let mut yyerrstatus: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

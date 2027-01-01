@@ -714,9 +714,9 @@ unsafe fn lxb_html_tree_insertion_mode_foreign_content_text(
     if (*tree).frameset_ok {
         let mut pos: *const lxb_char_t = str.data;
         let mut end: *const lxb_char_t = str.data.wrapping_offset(str.length as isize);
-        static mut rep: *const lxb_char_t = {
+        static rep: php_zend_helpers::SyncStatic<*const lxb_char_t> = php_zend_helpers::SyncStatic({
             &raw const lexbor_str_res_ansi_replacement_character as *const lxb_char_t
-        };
+        });
         while pos != end {
             if *pos as ::core::ffi::c_int == *rep as ::core::ffi::c_int {
                 if (end.offset_from(pos) as ::core::ffi::c_long)
@@ -726,7 +726,7 @@ unsafe fn lxb_html_tree_insertion_mode_foreign_content_text(
                     break;
                 } else if memcmp(
                     pos as *const ::core::ffi::c_void,
-                    rep as *const ::core::ffi::c_void,
+                    *rep as *const ::core::ffi::c_void,
                     (::core::mem::size_of::<lxb_char_t>() as size_t)
                         .wrapping_mul(*rep_len as size_t),
                 ) != 0 as ::core::ffi::c_int

@@ -30917,10 +30917,10 @@ unsafe fn yydestruct(
 pub unsafe fn zendparse() -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
-    static mut yyval_default: ZENDSTYPE = _zend_parser_stack_elem {
+    static yyval_default: php_zend_helpers::SyncStatic<ZENDSTYPE> = php_zend_helpers::SyncStatic(_zend_parser_stack_elem {
         ast: ::core::ptr::null::<zend_ast>() as *mut zend_ast,
-    };
-    let mut yylval: ZENDSTYPE = yyval_default;
+    });
+    let mut yylval: ZENDSTYPE = *yyval_default;
     let mut zendnerrs: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut yystate: yy_state_fast_t = 0 as yy_state_fast_t;
     let mut yyerrstatus: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

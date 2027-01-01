@@ -31,8 +31,8 @@ pub unsafe fn lexbor_conv_int64_to_data(
     let mut have_minus: size_t = 0;
     let mut i: size_t = 0;
     let mut length: size_t = 0;
-    static mut digits: *const lxb_char_t = b"0123456789\0" as *const u8
-        as *const ::core::ffi::c_char as *const lxb_char_t;
+    static digits: php_zend_helpers::SyncStatic<*const lxb_char_t> = php_zend_helpers::SyncStatic(b"0123456789\0" as *const u8
+        as *const ::core::ffi::c_char as *const lxb_char_t);
     if php_zend_type_core::value_is_nonzero(num) {
         tmp = num;
         length = 0 as size_t;
@@ -68,7 +68,7 @@ pub unsafe fn lexbor_conv_int64_to_data(
     *buf.offset(length as isize) = '\0' as i32 as lxb_char_t;
     while i != have_minus {
         i = i.wrapping_sub(1 as size_t);
-        *buf.offset(i as isize) = *digits.offset((num % 10 as int64_t) as isize);
+        *buf.offset(i as isize) = *(*digits).offset((num % 10 as int64_t) as isize);
         num /= 10 as int64_t;
     }
     return length;

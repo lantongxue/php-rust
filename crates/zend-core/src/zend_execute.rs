@@ -176163,8 +176163,7 @@ pub unsafe fn zend_vm_init() {
             ),
         ]
     };
-    static mut handlers: *const zend_vm_opcode_handler_t =
-        { &raw const funcs as *const zend_vm_opcode_handler_t };
+    static handlers: php_zend_helpers::SyncStatic<*const zend_vm_opcode_handler_t> = php_zend_helpers::SyncStatic({ &raw const funcs as *const zend_vm_opcode_handler_t });
     static mut specs: [uint32_t; 256] = [
         0 as ::core::ffi::c_int as uint32_t,
         (1 as ::core::ffi::c_int | SPEC_RULE_OP1 | SPEC_RULE_OP2) as uint32_t,

@@ -1032,14 +1032,14 @@ unsafe fn yydestruct(
 pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
-    static mut yyval_default: PHP_JSON_YYSTYPE = PHP_JSON_YYSTYPE {
+    static yyval_default: php_zend_helpers::SyncStatic<PHP_JSON_YYSTYPE> = php_zend_helpers::SyncStatic(PHP_JSON_YYSTYPE {
         value: _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         },
-    };
-    let mut yylval: PHP_JSON_YYSTYPE = yyval_default;
+    });
+    let mut yylval: PHP_JSON_YYSTYPE = *yyval_default;
     let mut php_json_yynerrs: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut yystate: yy_state_fast_t = 0 as yy_state_fast_t;
     let mut yyerrstatus: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

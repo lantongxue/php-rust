@@ -1352,7 +1352,7 @@ fn yydestruct(
 pub unsafe fn phpdbg_parse() -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
-    static mut yyval_default: PHPDBG_STYPE = _phpdbg_param {
+    static yyval_default: php_zend_helpers::SyncStatic<PHPDBG_STYPE> = php_zend_helpers::SyncStatic(_phpdbg_param {
         type_0: EMPTY_PARAM,
         num: 0,
         addr: 0,
@@ -1369,8 +1369,8 @@ pub unsafe fn phpdbg_parse() -> ::core::ffi::c_int {
         len: 0,
         next: ::core::ptr::null::<phpdbg_param_t>() as *mut phpdbg_param_t,
         top: ::core::ptr::null::<phpdbg_param_t>() as *mut phpdbg_param_t,
-    };
-    let mut yylval: PHPDBG_STYPE = yyval_default;
+    });
+    let mut yylval: PHPDBG_STYPE = *yyval_default;
     let mut phpdbg_nerrs: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut yystate: yy_state_fast_t = 0 as yy_state_fast_t;
     let mut yyerrstatus: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

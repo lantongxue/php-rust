@@ -5790,18 +5790,18 @@ pub unsafe fn redis_hello_server_response(
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
-    static mut hello_ctx: RedisCmdCtx = RedisCmdCtx {
+    static hello_ctx: php_zend_helpers::SyncStatic<RedisCmdCtx> = php_zend_helpers::SyncStatic(RedisCmdCtx {
         c2rust_unnamed: C2RustUnnamed_15 {
             mode: REDIS_CTX_HELLO_SERVER,
         },
         dtor: None,
-    };
+    });
     return redis_hello_response(
         execute_data,
         return_value,
         redis_sock,
         z_tab,
-        hello_ctx,
+        *hello_ctx,
     );
 }
 pub unsafe fn redis_hello_version_response(
@@ -5811,18 +5811,18 @@ pub unsafe fn redis_hello_version_response(
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
-    static mut hello_ctx: RedisCmdCtx = RedisCmdCtx {
+    static hello_ctx: php_zend_helpers::SyncStatic<RedisCmdCtx> = php_zend_helpers::SyncStatic(RedisCmdCtx {
         c2rust_unnamed: C2RustUnnamed_15 {
             mode: REDIS_CTX_HELLO_VERSION,
         },
         dtor: None,
-    };
+    });
     return redis_hello_response(
         execute_data,
         return_value,
         redis_sock,
         z_tab,
-        hello_ctx,
+        *hello_ctx,
     );
 }
 pub unsafe fn redis_function_reply(
