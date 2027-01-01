@@ -2245,7 +2245,7 @@ unsafe fn mb_wchar_to_utf8_docomo(
                 let mut i: ::core::ffi::c_int = mbfl_bisec_srch2(
                     w as ::core::ffi::c_int,
                     &raw const mb_tbl_uni_docomo2code2_key as *const ::core::ffi::c_ushort,
-                    mb_tbl_uni_docomo2code2_len,
+                    *mb_tbl_uni_docomo2code2_len,
                 );
                 if i >= 0 as ::core::ffi::c_int {
                     s = mb_tbl_uni_docomo2code2_value[i as usize] as ::core::ffi::c_uint;
@@ -2256,7 +2256,7 @@ unsafe fn mb_wchar_to_utf8_docomo(
                 let mut i_0: ::core::ffi::c_int = mbfl_bisec_srch2(
                     w.wrapping_sub(0x10000 as uint32_t) as ::core::ffi::c_int,
                     &raw const mb_tbl_uni_docomo2code3_key as *const ::core::ffi::c_ushort,
-                    mb_tbl_uni_docomo2code3_len,
+                    *mb_tbl_uni_docomo2code3_len,
                 );
                 if i_0 >= 0 as ::core::ffi::c_int {
                     s = mb_tbl_uni_docomo2code3_value[i_0 as usize] as ::core::ffi::c_uint;
@@ -2267,7 +2267,7 @@ unsafe fn mb_wchar_to_utf8_docomo(
                 let mut i_1: ::core::ffi::c_int = mbfl_bisec_srch2(
                     w.wrapping_sub(0xf0000 as uint32_t) as ::core::ffi::c_int,
                     &raw const mb_tbl_uni_docomo2code5_key as *const ::core::ffi::c_ushort,
-                    mb_tbl_uni_docomo2code5_len as ::core::ffi::c_int,
+                    *mb_tbl_uni_docomo2code5_len as ::core::ffi::c_int,
                 );
                 if i_1 >= 0 as ::core::ffi::c_int {
                     s = mb_tbl_uni_docomo2code5_val[i_1 as usize] as ::core::ffi::c_uint;
@@ -2524,7 +2524,7 @@ unsafe fn mb_wchar_to_utf8_kddi(
                 let mut i_0: ::core::ffi::c_int = mbfl_bisec_srch2(
                     w as ::core::ffi::c_int,
                     &raw const mb_tbl_uni_kddi2code2_key as *const ::core::ffi::c_ushort,
-                    mb_tbl_uni_kddi2code2_len,
+                    *mb_tbl_uni_kddi2code2_len,
                 );
                 if i_0 >= 0 as ::core::ffi::c_int {
                     s = mb_tbl_uni_kddi2code2_value[i_0 as usize] as ::core::ffi::c_uint;
@@ -2535,7 +2535,7 @@ unsafe fn mb_wchar_to_utf8_kddi(
                 let mut i_1: ::core::ffi::c_int = mbfl_bisec_srch2(
                     w.wrapping_sub(0x10000 as uint32_t) as ::core::ffi::c_int,
                     &raw const mb_tbl_uni_kddi2code3_key as *const ::core::ffi::c_ushort,
-                    mb_tbl_uni_kddi2code3_len,
+                    *mb_tbl_uni_kddi2code3_len,
                 );
                 if i_1 >= 0 as ::core::ffi::c_int {
                     s = mb_tbl_uni_kddi2code3_value[i_1 as usize] as ::core::ffi::c_uint;
@@ -2546,7 +2546,7 @@ unsafe fn mb_wchar_to_utf8_kddi(
                 let mut i_2: ::core::ffi::c_int = mbfl_bisec_srch2(
                     w.wrapping_sub(0xf0000 as uint32_t) as ::core::ffi::c_int,
                     &raw const mb_tbl_uni_kddi2code5_key as *const ::core::ffi::c_ushort,
-                    mb_tbl_uni_kddi2code5_len as ::core::ffi::c_int,
+                    *mb_tbl_uni_kddi2code5_len as ::core::ffi::c_int,
                 );
                 if i_2 >= 0 as ::core::ffi::c_int {
                     s = mb_tbl_uni_kddi2code5_val[i_2 as usize] as ::core::ffi::c_uint;
@@ -2859,7 +2859,7 @@ unsafe fn mb_wchar_to_utf8_sb(
                 let mut i_0: ::core::ffi::c_int = mbfl_bisec_srch2(
                     w as ::core::ffi::c_int,
                     &raw const mb_tbl_uni_sb2code2_key as *const ::core::ffi::c_ushort,
-                    mb_tbl_uni_sb2code2_len,
+                    *mb_tbl_uni_sb2code2_len,
                 );
                 if i_0 >= 0 as ::core::ffi::c_int {
                     s = mb_tbl_uni_sb2code2_value[i_0 as usize] as ::core::ffi::c_uint;
@@ -2870,7 +2870,7 @@ unsafe fn mb_wchar_to_utf8_sb(
                 let mut i_1: ::core::ffi::c_int = mbfl_bisec_srch2(
                     w.wrapping_sub(0x10000 as uint32_t) as ::core::ffi::c_int,
                     &raw const mb_tbl_uni_sb2code3_key as *const ::core::ffi::c_ushort,
-                    mb_tbl_uni_sb2code3_len,
+                    *mb_tbl_uni_sb2code3_len,
                 );
                 if i_1 >= 0 as ::core::ffi::c_int {
                     s = mb_tbl_uni_sb2code3_value[i_1 as usize] as ::core::ffi::c_uint;
@@ -2881,7 +2881,7 @@ unsafe fn mb_wchar_to_utf8_sb(
                 let mut i_2: ::core::ffi::c_int = mbfl_bisec_srch2(
                     w.wrapping_sub(0xf0000 as uint32_t) as ::core::ffi::c_int,
                     &raw const mb_tbl_uni_sb2code5_key as *const ::core::ffi::c_ushort,
-                    mb_tbl_uni_sb2code5_len as ::core::ffi::c_int,
+                    *mb_tbl_uni_sb2code5_len as ::core::ffi::c_int,
                 );
                 if i_2 >= 0 as ::core::ffi::c_int {
                     s = mb_tbl_uni_sb2code5_val[i_2 as usize] as ::core::ffi::c_uint;
@@ -3122,7 +3122,9 @@ static mb_tbl_uni_docomo2code2_value: [::core::ffi::c_ushort; 63] = [
     0x298d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x29b8 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code2_len: ::core::ffi::c_int = 0;
+static mb_tbl_uni_docomo2code2_len: php_zend_helpers::SyncStatic<::core::ffi::c_int> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[::core::ffi::c_ushort; 63]>() as usize)
+        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
+        as ::core::ffi::c_int);
 static mb_tbl_uni_docomo2code3_min: ::core::ffi::c_int = 0x1f17f as ::core::ffi::c_int;
 static mb_tbl_uni_docomo2code3_max: ::core::ffi::c_int = 0x1f6bb as ::core::ffi::c_int;
 static mb_tbl_uni_docomo2code3_key: [::core::ffi::c_ushort; 169] = [
@@ -3467,7 +3469,9 @@ static mb_tbl_uni_docomo2code3_value: [::core::ffi::c_ushort; 169] = [
     0x29a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x28f2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code3_len: ::core::ffi::c_int = 0;
+static mb_tbl_uni_docomo2code3_len: php_zend_helpers::SyncStatic<::core::ffi::c_int> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[::core::ffi::c_ushort; 169]>() as usize)
+        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
+        as ::core::ffi::c_int);
 static mb_tbl_uni_kddi2code2_min: ::core::ffi::c_int = 0x2002 as ::core::ffi::c_int;
 static mb_tbl_uni_kddi2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
 static mb_tbl_uni_kddi2code2_key: [::core::ffi::c_ushort; 112] = [
@@ -3698,7 +3702,9 @@ static mb_tbl_uni_kddi2code2_value: [::core::ffi::c_ushort; 112] = [
     0x24e4 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2775 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_kddi2code2_len: ::core::ffi::c_int = 0;
+static mb_tbl_uni_kddi2code2_len: php_zend_helpers::SyncStatic<::core::ffi::c_int> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[::core::ffi::c_ushort; 112]>() as usize)
+        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
+        as ::core::ffi::c_int);
 static mb_tbl_uni_kddi2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
 static mb_tbl_uni_kddi2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
 static mb_tbl_uni_kddi2code3_key: [::core::ffi::c_ushort; 508] = [
@@ -4721,7 +4727,9 @@ static mb_tbl_uni_kddi2code3_value: [::core::ffi::c_ushort; 508] = [
     0x2729 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x24c3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_kddi2code3_len: ::core::ffi::c_int = 0;
+static mb_tbl_uni_kddi2code3_len: php_zend_helpers::SyncStatic<::core::ffi::c_int> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[::core::ffi::c_ushort; 508]>() as usize)
+        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
+        as ::core::ffi::c_int);
 static mb_tbl_uni_sb2code2_min: ::core::ffi::c_int = 0x2122 as ::core::ffi::c_int;
 static mb_tbl_uni_sb2code2_max: ::core::ffi::c_int = 0x3299 as ::core::ffi::c_int;
 static mb_tbl_uni_sb2code2_key: [::core::ffi::c_ushort; 70] = [
@@ -4868,7 +4876,9 @@ static mb_tbl_uni_sb2code2_value: [::core::ffi::c_ushort; 70] = [
     0x298c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2994 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_sb2code2_len: ::core::ffi::c_int = 0;
+static mb_tbl_uni_sb2code2_len: php_zend_helpers::SyncStatic<::core::ffi::c_int> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[::core::ffi::c_ushort; 70]>() as usize)
+        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
+        as ::core::ffi::c_int);
 static mb_tbl_uni_sb2code3_min: ::core::ffi::c_int = 0x1f004 as ::core::ffi::c_int;
 static mb_tbl_uni_sb2code3_max: ::core::ffi::c_int = 0x1f6c0 as ::core::ffi::c_int;
 static mb_tbl_uni_sb2code3_key: [::core::ffi::c_ushort; 387] = [
@@ -5649,7 +5659,9 @@ static mb_tbl_uni_sb2code3_value: [::core::ffi::c_ushort; 387] = [
     0x2988 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x27e7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_sb2code3_len: ::core::ffi::c_int = 0;
+static mb_tbl_uni_sb2code3_len: php_zend_helpers::SyncStatic<::core::ffi::c_int> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[::core::ffi::c_ushort; 387]>() as usize)
+        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
+        as ::core::ffi::c_int);
 static mb_tbl_uni_docomo2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
 static mb_tbl_uni_docomo2code5_max: ::core::ffi::c_int = 0xfee33 as ::core::ffi::c_int;
 static mb_tbl_uni_docomo2code5_key: [::core::ffi::c_ushort; 37] = [
@@ -5730,7 +5742,9 @@ static mb_tbl_uni_docomo2code5_val: [::core::ffi::c_ushort; 37] = [
     0x2950 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2951 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_docomo2code5_len: ::core::ffi::c_ushort = 0;
+static mb_tbl_uni_docomo2code5_len: php_zend_helpers::SyncStatic<::core::ffi::c_ushort> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[::core::ffi::c_ushort; 37]>() as usize)
+        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
+        as ::core::ffi::c_ushort);
 static mb_tbl_uni_kddi2code5_min: ::core::ffi::c_int = 0xfe82d as ::core::ffi::c_int;
 static mb_tbl_uni_kddi2code5_max: ::core::ffi::c_int = 0xfee4a as ::core::ffi::c_int;
 static mb_tbl_uni_kddi2code5_key: [::core::ffi::c_ushort; 14] = [
@@ -5765,7 +5779,9 @@ static mb_tbl_uni_kddi2code5_val: [::core::ffi::c_ushort; 14] = [
     0x25c5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x25c6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_kddi2code5_len: ::core::ffi::c_ushort = 0;
+static mb_tbl_uni_kddi2code5_len: php_zend_helpers::SyncStatic<::core::ffi::c_ushort> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[::core::ffi::c_ushort; 14]>() as usize)
+        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
+        as ::core::ffi::c_ushort);
 static mb_tbl_uni_sb2code5_min: ::core::ffi::c_int = 0xfe4c5 as ::core::ffi::c_int;
 static mb_tbl_uni_sb2code5_max: ::core::ffi::c_int = 0xfee7d as ::core::ffi::c_int;
 static mb_tbl_uni_sb2code5_key: [::core::ffi::c_ushort; 15] = [
@@ -5802,39 +5818,14 @@ static mb_tbl_uni_sb2code5_val: [::core::ffi::c_ushort; 15] = [
     0x2860 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2861 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-static mut mb_tbl_uni_sb2code5_len: ::core::ffi::c_ushort = 0;
+static mb_tbl_uni_sb2code5_len: php_zend_helpers::SyncStatic<::core::ffi::c_ushort> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[::core::ffi::c_ushort; 15]>() as usize)
+        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
+        as ::core::ffi::c_ushort);
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MBFL_BAD_INPUT: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 unsafe fn run_static_initializers() {
-    mb_tbl_uni_docomo2code5_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 37]>() as usize)
-        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
-        as ::core::ffi::c_ushort;
-    mb_tbl_uni_docomo2code3_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 169]>() as usize)
-        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
-        as ::core::ffi::c_int;
-    mb_tbl_uni_docomo2code2_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 63]>() as usize)
-        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
-        as ::core::ffi::c_int;
-    mb_tbl_uni_kddi2code5_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 14]>() as usize)
-        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
-        as ::core::ffi::c_ushort;
-    mb_tbl_uni_kddi2code3_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 508]>() as usize)
-        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
-        as ::core::ffi::c_int;
-    mb_tbl_uni_kddi2code2_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 112]>() as usize)
-        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
-        as ::core::ffi::c_int;
-    mb_tbl_uni_sb2code5_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 15]>() as usize)
-        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
-        as ::core::ffi::c_ushort;
-    mb_tbl_uni_sb2code3_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 387]>() as usize)
-        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
-        as ::core::ffi::c_int;
-    mb_tbl_uni_sb2code2_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 70]>() as usize)
-        .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
-        as ::core::ffi::c_int;
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

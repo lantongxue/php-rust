@@ -1937,36 +1937,58 @@ fn zif_pass(
     mut return_value: *mut zval,
 ) {
 }
-static mut zend_pass_function_arg_info: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    type_0: zend_type {
-        ptr: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        type_mask: 0,
-    },
-    default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 1];
+static zend_pass_function_arg_info: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
+        name: ::core::ptr::null::<::core::ffi::c_char>(),
+        type_0: zend_type {
+            ptr: NULL_0,
+            type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })
+                | (if false {
+                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                })) as uint32_t,
+        },
+        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
+    }]);
 #[no_mangle]
-pub static mut zend_pass_function: zend_internal_function = _zend_internal_function {
-    type_0: 0,
-    arg_flags: [0; 3],
-    fn_flags: 0,
-    function_name: ::core::ptr::null::<zend_string>() as *mut zend_string,
-    scope: ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry,
-    prototype: ::core::ptr::null::<zend_function>() as *mut zend_function,
-    num_args: 0,
-    required_num_args: 0,
-    arg_info: ::core::ptr::null::<zend_internal_arg_info>() as *mut zend_internal_arg_info,
-    attributes: ::core::ptr::null::<HashTable>() as *mut HashTable,
-    run_time_cache__ptr: ::core::ptr::null::<*mut ::core::ffi::c_void>()
-        as *mut *mut ::core::ffi::c_void,
-    doc_comment: ::core::ptr::null::<zend_string>() as *mut zend_string,
-    T: 0,
-    prop_info: ::core::ptr::null::<zend_property_info>(),
-    handler: None,
-    module: ::core::ptr::null::<_zend_module_entry>() as *mut _zend_module_entry,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    reserved: [::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void; 6],
-};
+pub static zend_pass_function: php_zend_helpers::SyncStatic<zend_internal_function> = php_zend_helpers::SyncStatic(_zend_internal_function {
+        type_0: ZEND_INTERNAL_FUNCTION as uint8_t,
+        arg_flags: [
+            0 as ::core::ffi::c_int as uint8_t,
+            0 as ::core::ffi::c_int as uint8_t,
+            0 as ::core::ffi::c_int as uint8_t,
+        ],
+        fn_flags: 0 as uint32_t,
+        function_name: ::core::ptr::null_mut::<zend_string>(),
+        scope: ::core::ptr::null_mut::<zend_class_entry>(),
+        prototype: ::core::ptr::null_mut::<zend_function>(),
+        num_args: 0 as uint32_t,
+        required_num_args: 0 as uint32_t,
+        arg_info: (&raw const zend_pass_function_arg_info as *const zend_internal_arg_info
+            as *mut zend_internal_arg_info)
+            .wrapping_offset(1 as ::core::ffi::c_int as isize),
+        attributes: ::core::ptr::null_mut::<HashTable>(),
+        run_time_cache__ptr: ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
+        doc_comment: ::core::ptr::null_mut::<zend_string>(),
+        T: 0 as uint32_t,
+        prop_info: ::core::ptr::null::<zend_property_info>(),
+        handler: Some(zif_pass),
+        module: ::core::ptr::null_mut::<_zend_module_entry>(),
+        frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+        reserved: [
+            NULL_0,
+            NULL_0,
+            NULL_0,
+            NULL_0,
+            ::core::ptr::null_mut::<::core::ffi::c_void>(),
+            ::core::ptr::null_mut::<::core::ffi::c_void>(),
+        ],
+    });
 pub const ZEND_VM_STACK_PAGE_SLOTS: ::core::ffi::c_int =
     16 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
 pub const ZEND_VM_STACK_PAGE_SIZE: usize =
@@ -177329,57 +177351,6 @@ pub const MAY_BE_ARRAY_OF_ARRAY: ::core::ffi::c_int = MAY_BE_ARRAY << MAY_BE_ARR
 pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const __ATOMIC_SEQ_CST: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 unsafe fn run_static_initializers() {
-    zend_pass_function = _zend_internal_function {
-        type_0: ZEND_INTERNAL_FUNCTION as uint8_t,
-        arg_flags: [
-            0 as ::core::ffi::c_int as uint8_t,
-            0 as ::core::ffi::c_int as uint8_t,
-            0 as ::core::ffi::c_int as uint8_t,
-        ],
-        fn_flags: 0 as uint32_t,
-        function_name: ::core::ptr::null_mut::<zend_string>(),
-        scope: ::core::ptr::null_mut::<zend_class_entry>(),
-        prototype: ::core::ptr::null_mut::<zend_function>(),
-        num_args: 0 as uint32_t,
-        required_num_args: 0 as uint32_t,
-        arg_info: (&raw const zend_pass_function_arg_info as *const zend_internal_arg_info
-            as *mut zend_internal_arg_info)
-            .offset(1 as ::core::ffi::c_int as isize),
-        attributes: ::core::ptr::null_mut::<HashTable>(),
-        run_time_cache__ptr: ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
-        doc_comment: ::core::ptr::null_mut::<zend_string>(),
-        T: 0 as uint32_t,
-        prop_info: ::core::ptr::null::<zend_property_info>(),
-        handler: Some(zif_pass),
-        module: ::core::ptr::null_mut::<_zend_module_entry>(),
-        frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-        reserved: [
-            NULL_0,
-            NULL_0,
-            NULL_0,
-            NULL_0,
-            ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        ],
-    };
-    zend_pass_function_arg_info = [_zend_internal_arg_info {
-        name: ::core::ptr::null::<::core::ffi::c_char>(),
-        type_0: zend_type {
-            ptr: NULL_0,
-            type_mask: ((0 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int
-                | (if crate::zend_type_core::c_bool_is_true(0) {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 2 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })
-                | (if crate::zend_type_core::c_bool_is_true(0) {
-                    (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int + 4 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                })) as uint32_t,
-        },
-        default_value: ::core::ptr::null::<::core::ffi::c_char>(),
-    }];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

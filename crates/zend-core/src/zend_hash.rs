@@ -3274,30 +3274,29 @@ pub unsafe fn zend_hash_real_init_ex(mut ht: *mut HashTable, mut packed: bool) {
 }
 static mut uninitialized_bucket: [uint32_t; 2] = [HT_INVALID_IDX, HT_INVALID_IDX];
 #[no_mangle]
-pub static mut zend_empty_array: HashTable = _zend_array {
-    gc: _zend_refcounted_h {
-        refcount: 0,
-        u: C2RustUnnamed_5 { type_info: 0 },
-    },
-    u: C2RustUnnamed_6 {
-        v: C2RustUnnamed_7 {
-            flags: 0,
-            _unused: 0,
-            nIteratorsCount: 0,
-            _unused2: 0,
+pub static zend_empty_array: php_zend_helpers::SyncStatic<HashTable> = php_zend_helpers::SyncStatic(_zend_array {
+        gc: _zend_refcounted_h {
+            refcount: 2 as uint32_t,
+            u: C2RustUnnamed_5 {
+                type_info: (IS_ARRAY | GC_IMMUTABLE << GC_FLAGS_SHIFT) as uint32_t,
+            },
         },
-    },
-    nTableMask: 0,
-    c2rust_unnamed: C2RustUnnamed_4 {
-        arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-    },
-    nNumUsed: 0,
-    nNumOfElements: 0,
-    nTableSize: 0,
-    nInternalPointer: 0,
-    nNextFreeElement: 0,
-    pDestructor: None,
-};
+        u: C2RustUnnamed_6 {
+            flags: HASH_FLAG_UNINITIALIZED as uint32_t,
+        },
+        nTableMask: HT_MIN_MASK,
+        c2rust_unnamed: C2RustUnnamed_4 {
+            arData: (&raw const uninitialized_bucket as *const uint32_t)
+                .wrapping_offset(2 as ::core::ffi::c_int as isize) as *const uint32_t
+                as *mut Bucket,
+        },
+        nNumUsed: 0 as uint32_t,
+        nNumOfElements: 0 as uint32_t,
+        nTableSize: HT_MIN_SIZE as uint32_t,
+        nInternalPointer: 0 as uint32_t,
+        nNextFreeElement: ZEND_LONG_MIN as zend_long,
+        pDestructor: Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
+    });
 #[inline(always)]
 pub unsafe fn _zend_hash_finit_int(
     mut ht: *mut HashTable,
@@ -12076,29 +12075,6 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub unsafe fn run_static_initializers() {
-    zend_empty_array = _zend_array {
-        gc: _zend_refcounted_h {
-            refcount: 2 as uint32_t,
-            u: C2RustUnnamed_5 {
-                type_info: (IS_ARRAY | GC_IMMUTABLE << GC_FLAGS_SHIFT) as uint32_t,
-            },
-        },
-        u: C2RustUnnamed_6 {
-            flags: HASH_FLAG_UNINITIALIZED as uint32_t,
-        },
-        nTableMask: HT_MIN_MASK,
-        c2rust_unnamed: C2RustUnnamed_4 {
-            arData: (&raw const uninitialized_bucket as *const uint32_t)
-                .offset(2 as ::core::ffi::c_int as isize) as *const uint32_t
-                as *mut Bucket,
-        },
-        nNumUsed: 0 as uint32_t,
-        nNumOfElements: 0 as uint32_t,
-        nTableSize: HT_MIN_SIZE as uint32_t,
-        nInternalPointer: 0 as uint32_t,
-        nNextFreeElement: ZEND_LONG_MIN as zend_long,
-        pDestructor: Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
