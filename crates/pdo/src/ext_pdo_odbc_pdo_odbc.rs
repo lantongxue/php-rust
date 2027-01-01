@@ -774,7 +774,7 @@ unsafe fn register_class_Pdo_Odbc(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -798,7 +798,7 @@ unsafe fn register_class_Pdo_Odbc(
     (*__z).value.lval = PDO_ODBC_ATTR_USE_CURSOR_LIBRARY as ::core::ffi::c_int
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_USE_CURSOR_LIBRARY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_USE_CURSOR_LIBRARY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -827,7 +827,7 @@ unsafe fn register_class_Pdo_Odbc(
     let mut __z_0: *mut zval = &raw mut const_ATTR_ASSUME_UTF8_value;
     (*__z_0).value.lval = PDO_ODBC_ATTR_ASSUME_UTF8 as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_ASSUME_UTF8_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_ASSUME_UTF8_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -856,7 +856,7 @@ unsafe fn register_class_Pdo_Odbc(
     let mut __z_1: *mut zval = &raw mut const_SQL_USE_IF_NEEDED_value;
     (*__z_1).value.lval = 0 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SQL_USE_IF_NEEDED_name: *mut zend_string = zend_string_init_interned
+    let mut const_SQL_USE_IF_NEEDED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -885,7 +885,7 @@ unsafe fn register_class_Pdo_Odbc(
     let mut __z_2: *mut zval = &raw mut const_SQL_USE_DRIVER_value;
     (*__z_2).value.lval = 2 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SQL_USE_DRIVER_name: *mut zend_string = zend_string_init_interned
+    let mut const_SQL_USE_DRIVER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -914,7 +914,7 @@ unsafe fn register_class_Pdo_Odbc(
     let mut __z_3: *mut zval = &raw mut const_SQL_USE_ODBC_value;
     (*__z_3).value.lval = 1 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SQL_USE_ODBC_name: *mut zend_string = zend_string_init_interned
+    let mut const_SQL_USE_ODBC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

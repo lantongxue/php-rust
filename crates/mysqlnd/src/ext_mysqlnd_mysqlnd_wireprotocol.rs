@@ -4191,7 +4191,7 @@ unsafe fn php_mysqlnd_rset_field_read(
                                     (*meta).root_len = total_len;
                                     if ((*meta).name_length != 0 as ::core::ffi::c_uint)
                                     {
-                                        (*meta).sname = zend_string_init_interned
+                                        (*meta).sname = zend_string_init_interned.get()
                                             .expect(
                                                 "non-null function pointer",
                                             )(

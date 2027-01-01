@@ -51234,7 +51234,7 @@ unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51258,7 +51258,7 @@ unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_OPT_SLAVE_FAILOVER_value;
     (*__z).value.lval = 5 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_SLAVE_FAILOVER_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_SLAVE_FAILOVER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51283,7 +51283,7 @@ unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_FAILOVER_NONE_value;
     (*__z_0).value.lval = 0 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FAILOVER_NONE_name: *mut zend_string = zend_string_init_interned
+    let mut const_FAILOVER_NONE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51308,7 +51308,7 @@ unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_FAILOVER_ERROR_value;
     (*__z_1).value.lval = 1 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FAILOVER_ERROR_name: *mut zend_string = zend_string_init_interned
+    let mut const_FAILOVER_ERROR_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51333,7 +51333,7 @@ unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_FAILOVER_DISTRIBUTE_value;
     (*__z_2).value.lval = 2 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FAILOVER_DISTRIBUTE_name: *mut zend_string = zend_string_init_interned
+    let mut const_FAILOVER_DISTRIBUTE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51358,7 +51358,7 @@ unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_FAILOVER_DISTRIBUTE_SLAVES_value;
     (*__z_3).value.lval = 3 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FAILOVER_DISTRIBUTE_SLAVES_name: *mut zend_string = zend_string_init_interned
+    let mut const_FAILOVER_DISTRIBUTE_SLAVES_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51375,7 +51375,7 @@ unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zend_string>(),
     );
     zend_string_release(const_FAILOVER_DISTRIBUTE_SLAVES_name as *mut zend_string);
-    let mut attribute_name_SensitiveParameter_func___construct_arg5_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func___construct_arg5_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51398,7 +51398,7 @@ unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
     zend_string_release(
         attribute_name_SensitiveParameter_func___construct_arg5_0 as *mut zend_string,
     );
-    let mut attribute_name_SensitiveParameter_func___construct_arg6_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func___construct_arg6_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51567,7 +51567,7 @@ unsafe fn register_class_RedisClusterException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

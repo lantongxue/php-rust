@@ -1982,7 +1982,7 @@ pub unsafe fn apc_iterator_init(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

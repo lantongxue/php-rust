@@ -8350,7 +8350,7 @@ pub unsafe fn zm_startup_session(
         );
     }
     zend_register_auto_global(
-        zend_string_init_interned
+        zend_string_init_interned.get()
             .expect(
                 "non-null function pointer",
             )(
@@ -12374,7 +12374,7 @@ unsafe fn register_class_SessionHandlerInterface() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12530,7 +12530,7 @@ unsafe fn register_class_SessionIdInterface() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12686,7 +12686,7 @@ unsafe fn register_class_SessionUpdateTimestampHandlerInterface() -> *mut zend_c
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12849,7 +12849,7 @@ unsafe fn register_class_SessionHandler(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

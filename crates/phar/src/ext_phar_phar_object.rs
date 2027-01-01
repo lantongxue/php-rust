@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_interfaces::zend_ce_traversable;
 use crate::ext_phar_phar::phar_globals;
 use php_c2rust_standard::ext_standard_basic_functions::basic_globals;
@@ -182,7 +183,6 @@ extern "C" {
     ) -> *mut php_stream_filter;
     static std_object_handlers: zend_object_handlers;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
@@ -20043,7 +20043,7 @@ unsafe fn register_class_PharException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20206,7 +20206,7 @@ unsafe fn register_class_Phar(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20236,7 +20236,7 @@ unsafe fn register_class_Phar(
     let mut __z: *mut zval = &raw mut const_BZ2_value;
     (*__z).value.lval = 0x2000 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BZ2_name: *mut zend_string = zend_string_init_interned
+    let mut const_BZ2_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20265,7 +20265,7 @@ unsafe fn register_class_Phar(
     let mut __z_0: *mut zval = &raw mut const_GZ_value;
     (*__z_0).value.lval = 0x1000 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_GZ_name: *mut zend_string = zend_string_init_interned
+    let mut const_GZ_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20294,7 +20294,7 @@ unsafe fn register_class_Phar(
     let mut __z_1: *mut zval = &raw mut const_NONE_value;
     (*__z_1).value.lval = 0 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_NONE_name: *mut zend_string = zend_string_init_interned
+    let mut const_NONE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20323,7 +20323,7 @@ unsafe fn register_class_Phar(
     let mut __z_2: *mut zval = &raw mut const_PHAR_value;
     (*__z_2).value.lval = 1 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PHAR_name: *mut zend_string = zend_string_init_interned
+    let mut const_PHAR_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20352,7 +20352,7 @@ unsafe fn register_class_Phar(
     let mut __z_3: *mut zval = &raw mut const_TAR_value;
     (*__z_3).value.lval = 2 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TAR_name: *mut zend_string = zend_string_init_interned
+    let mut const_TAR_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20381,7 +20381,7 @@ unsafe fn register_class_Phar(
     let mut __z_4: *mut zval = &raw mut const_ZIP_value;
     (*__z_4).value.lval = 3 as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ZIP_name: *mut zend_string = zend_string_init_interned
+    let mut const_ZIP_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20410,7 +20410,7 @@ unsafe fn register_class_Phar(
     let mut __z_5: *mut zval = &raw mut const_COMPRESSED_value;
     (*__z_5).value.lval = 0xf000 as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSED_name: *mut zend_string = zend_string_init_interned
+    let mut const_COMPRESSED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20439,7 +20439,7 @@ unsafe fn register_class_Phar(
     let mut __z_6: *mut zval = &raw mut const_PHP_value;
     (*__z_6).value.lval = '\0' as i32 as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PHP_name: *mut zend_string = zend_string_init_interned
+    let mut const_PHP_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20468,7 +20468,7 @@ unsafe fn register_class_Phar(
     let mut __z_7: *mut zval = &raw mut const_PHPS_value;
     (*__z_7).value.lval = '\u{1}' as i32 as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PHPS_name: *mut zend_string = zend_string_init_interned
+    let mut const_PHPS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20497,7 +20497,7 @@ unsafe fn register_class_Phar(
     let mut __z_8: *mut zval = &raw mut const_MD5_value;
     (*__z_8).value.lval = 0x1 as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_MD5_name: *mut zend_string = zend_string_init_interned
+    let mut const_MD5_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20526,7 +20526,7 @@ unsafe fn register_class_Phar(
     let mut __z_9: *mut zval = &raw mut const_OPENSSL_value;
     (*__z_9).value.lval = 0x10 as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPENSSL_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPENSSL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20555,7 +20555,7 @@ unsafe fn register_class_Phar(
     let mut __z_10: *mut zval = &raw mut const_OPENSSL_SHA256_value;
     (*__z_10).value.lval = 0x11 as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPENSSL_SHA256_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPENSSL_SHA256_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20584,7 +20584,7 @@ unsafe fn register_class_Phar(
     let mut __z_11: *mut zval = &raw mut const_OPENSSL_SHA512_value;
     (*__z_11).value.lval = 0x12 as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPENSSL_SHA512_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPENSSL_SHA512_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20613,7 +20613,7 @@ unsafe fn register_class_Phar(
     let mut __z_12: *mut zval = &raw mut const_SHA1_value;
     (*__z_12).value.lval = 0x2 as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SHA1_name: *mut zend_string = zend_string_init_interned
+    let mut const_SHA1_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20642,7 +20642,7 @@ unsafe fn register_class_Phar(
     let mut __z_13: *mut zval = &raw mut const_SHA256_value;
     (*__z_13).value.lval = 0x3 as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SHA256_name: *mut zend_string = zend_string_init_interned
+    let mut const_SHA256_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20671,7 +20671,7 @@ unsafe fn register_class_Phar(
     let mut __z_14: *mut zval = &raw mut const_SHA512_value;
     (*__z_14).value.lval = 0x4 as zend_long;
     (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SHA512_name: *mut zend_string = zend_string_init_interned
+    let mut const_SHA512_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20840,7 +20840,7 @@ unsafe fn register_class_PharData(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -21008,7 +21008,7 @@ unsafe fn register_class_PharFileInfo(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

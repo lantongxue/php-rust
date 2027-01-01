@@ -4060,7 +4060,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
         } else {
             NULL_0
         }) as *mut *mut ::core::ffi::c_void;
-        func.T = (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int))
+        func.T = (zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int))
             as ::core::ffi::c_int as uint32_t;
         if php_zend_type_core::value_is_nonzero((*funcs).flags) {
             func.fn_flags = (*funcs).flags | ZEND_ACC_NEVER_CACHE as uint32_t;
@@ -6231,7 +6231,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"PDO\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"PDO\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -6252,7 +6252,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_PARAM_NULL_value;
     (*__z).value.lval = PDO_PARAM_NULL as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_NULL_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_NULL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_NULL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -6278,7 +6278,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_PARAM_BOOL_value;
     (*__z_0).value.lval = PDO_PARAM_BOOL as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_BOOL_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_BOOL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_BOOL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -6304,7 +6304,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_PARAM_INT_value;
     (*__z_1).value.lval = PDO_PARAM_INT as ::core::ffi::c_int as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_INT_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_INT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_INT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -6330,7 +6330,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_PARAM_STR_value;
     (*__z_2).value.lval = PDO_PARAM_STR as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_STR_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_STR_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_STR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -6356,7 +6356,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_PARAM_LOB_value;
     (*__z_3).value.lval = PDO_PARAM_LOB as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_LOB_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_LOB_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_LOB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -6382,7 +6382,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_4: *mut zval = &raw mut const_PARAM_STMT_value;
     (*__z_4).value.lval = PDO_PARAM_STMT as ::core::ffi::c_int as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_STMT_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_STMT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_STMT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -6408,7 +6408,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_5: *mut zval = &raw mut const_PARAM_INPUT_OUTPUT_value;
     (*__z_5).value.lval = PDO_PARAM_INPUT_OUTPUT as ::core::ffi::c_uint as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_INPUT_OUTPUT_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_INPUT_OUTPUT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_INPUT_OUTPUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
@@ -6434,7 +6434,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_6: *mut zval = &raw mut const_PARAM_STR_NATL_value;
     (*__z_6).value.lval = PDO_PARAM_STR_NATL as ::core::ffi::c_int as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_STR_NATL_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_STR_NATL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_STR_NATL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -6460,7 +6460,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_7: *mut zval = &raw mut const_PARAM_STR_CHAR_value;
     (*__z_7).value.lval = PDO_PARAM_STR_CHAR as ::core::ffi::c_int as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_STR_CHAR_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_STR_CHAR_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_STR_CHAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -6486,7 +6486,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_8: *mut zval = &raw mut const_PARAM_EVT_ALLOC_value;
     (*__z_8).value.lval = PDO_PARAM_EVT_ALLOC as ::core::ffi::c_int as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_EVT_ALLOC_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_EVT_ALLOC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_EVT_ALLOC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -6512,7 +6512,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_9: *mut zval = &raw mut const_PARAM_EVT_FREE_value;
     (*__z_9).value.lval = PDO_PARAM_EVT_FREE as ::core::ffi::c_int as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_EVT_FREE_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_EVT_FREE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_EVT_FREE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -6538,7 +6538,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_10: *mut zval = &raw mut const_PARAM_EVT_EXEC_PRE_value;
     (*__z_10).value.lval = PDO_PARAM_EVT_EXEC_PRE as ::core::ffi::c_int as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_EVT_EXEC_PRE_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_EVT_EXEC_PRE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_EVT_EXEC_PRE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
@@ -6564,7 +6564,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_11: *mut zval = &raw mut const_PARAM_EVT_EXEC_POST_value;
     (*__z_11).value.lval = PDO_PARAM_EVT_EXEC_POST as ::core::ffi::c_int as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_EVT_EXEC_POST_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_EVT_EXEC_POST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_EVT_EXEC_POST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -6590,7 +6590,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_12: *mut zval = &raw mut const_PARAM_EVT_FETCH_PRE_value;
     (*__z_12).value.lval = PDO_PARAM_EVT_FETCH_PRE as ::core::ffi::c_int as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_EVT_FETCH_PRE_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_EVT_FETCH_PRE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_EVT_FETCH_PRE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -6616,7 +6616,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_13: *mut zval = &raw mut const_PARAM_EVT_FETCH_POST_value;
     (*__z_13).value.lval = PDO_PARAM_EVT_FETCH_POST as ::core::ffi::c_int as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_EVT_FETCH_POST_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_EVT_FETCH_POST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_EVT_FETCH_POST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
@@ -6642,7 +6642,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_14: *mut zval = &raw mut const_PARAM_EVT_NORMALIZE_value;
     (*__z_14).value.lval = PDO_PARAM_EVT_NORMALIZE as ::core::ffi::c_int as zend_long;
     (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PARAM_EVT_NORMALIZE_name: *mut zend_string = zend_string_init_interned
+    let mut const_PARAM_EVT_NORMALIZE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PARAM_EVT_NORMALIZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -6668,7 +6668,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_15: *mut zval = &raw mut const_FETCH_DEFAULT_value;
     (*__z_15).value.lval = PDO_FETCH_USE_DEFAULT as ::core::ffi::c_int as zend_long;
     (*__z_15).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_DEFAULT_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_DEFAULT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -6694,7 +6694,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_16: *mut zval = &raw mut const_FETCH_LAZY_value;
     (*__z_16).value.lval = PDO_FETCH_LAZY as ::core::ffi::c_int as zend_long;
     (*__z_16).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_LAZY_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_LAZY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_LAZY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -6720,7 +6720,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_17: *mut zval = &raw mut const_FETCH_ASSOC_value;
     (*__z_17).value.lval = PDO_FETCH_ASSOC as ::core::ffi::c_int as zend_long;
     (*__z_17).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_ASSOC_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_ASSOC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_ASSOC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -6746,7 +6746,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_18: *mut zval = &raw mut const_FETCH_NUM_value;
     (*__z_18).value.lval = PDO_FETCH_NUM as ::core::ffi::c_int as zend_long;
     (*__z_18).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_NUM_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_NUM_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_NUM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -6772,7 +6772,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_19: *mut zval = &raw mut const_FETCH_BOTH_value;
     (*__z_19).value.lval = PDO_FETCH_BOTH as ::core::ffi::c_int as zend_long;
     (*__z_19).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_BOTH_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_BOTH_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_BOTH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -6798,7 +6798,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_20: *mut zval = &raw mut const_FETCH_OBJ_value;
     (*__z_20).value.lval = PDO_FETCH_OBJ as ::core::ffi::c_int as zend_long;
     (*__z_20).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_OBJ_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_OBJ_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_OBJ\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -6824,7 +6824,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_21: *mut zval = &raw mut const_FETCH_BOUND_value;
     (*__z_21).value.lval = PDO_FETCH_BOUND as ::core::ffi::c_int as zend_long;
     (*__z_21).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_BOUND_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_BOUND_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_BOUND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -6850,7 +6850,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_22: *mut zval = &raw mut const_FETCH_COLUMN_value;
     (*__z_22).value.lval = PDO_FETCH_COLUMN as ::core::ffi::c_int as zend_long;
     (*__z_22).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_COLUMN_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_COLUMN_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_COLUMN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -6876,7 +6876,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_23: *mut zval = &raw mut const_FETCH_CLASS_value;
     (*__z_23).value.lval = PDO_FETCH_CLASS as ::core::ffi::c_int as zend_long;
     (*__z_23).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_CLASS_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_CLASS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_CLASS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -6902,7 +6902,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_24: *mut zval = &raw mut const_FETCH_INTO_value;
     (*__z_24).value.lval = PDO_FETCH_INTO as ::core::ffi::c_int as zend_long;
     (*__z_24).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_INTO_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_INTO_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_INTO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -6928,7 +6928,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_25: *mut zval = &raw mut const_FETCH_FUNC_value;
     (*__z_25).value.lval = PDO_FETCH_FUNC as ::core::ffi::c_int as zend_long;
     (*__z_25).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_FUNC_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_FUNC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_FUNC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -6954,7 +6954,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_26: *mut zval = &raw mut const_FETCH_GROUP_value;
     (*__z_26).value.lval = ((1 as ::core::ffi::c_uint) << 5 as ::core::ffi::c_uint) as zend_long;
     (*__z_26).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_GROUP_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_GROUP_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_GROUP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -6980,7 +6980,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_27: *mut zval = &raw mut const_FETCH_UNIQUE_value;
     (*__z_27).value.lval = ((1 as ::core::ffi::c_uint) << 6 as ::core::ffi::c_uint) as zend_long;
     (*__z_27).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_UNIQUE_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_UNIQUE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_UNIQUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -7006,7 +7006,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_28: *mut zval = &raw mut const_FETCH_KEY_PAIR_value;
     (*__z_28).value.lval = PDO_FETCH_KEY_PAIR as ::core::ffi::c_int as zend_long;
     (*__z_28).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_KEY_PAIR_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_KEY_PAIR_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_KEY_PAIR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -7032,7 +7032,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_29: *mut zval = &raw mut const_FETCH_CLASSTYPE_value;
     (*__z_29).value.lval = ((1 as ::core::ffi::c_uint) << 7 as ::core::ffi::c_uint) as zend_long;
     (*__z_29).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_CLASSTYPE_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_CLASSTYPE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_CLASSTYPE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -7058,7 +7058,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_30: *mut zval = &raw mut const_FETCH_SERIALIZE_value;
     (*__z_30).value.lval = ((1 as ::core::ffi::c_uint) << 9 as ::core::ffi::c_uint) as zend_long;
     (*__z_30).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_SERIALIZE_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_SERIALIZE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_SERIALIZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -7084,7 +7084,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_31: *mut zval = &raw mut const_FETCH_PROPS_LATE_value;
     (*__z_31).value.lval = ((1 as ::core::ffi::c_uint) << 8 as ::core::ffi::c_uint) as zend_long;
     (*__z_31).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_PROPS_LATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_PROPS_LATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_PROPS_LATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -7110,7 +7110,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_32: *mut zval = &raw mut const_FETCH_NAMED_value;
     (*__z_32).value.lval = PDO_FETCH_NAMED as ::core::ffi::c_int as zend_long;
     (*__z_32).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_NAMED_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_NAMED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_NAMED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -7136,7 +7136,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_33: *mut zval = &raw mut const_ATTR_AUTOCOMMIT_value;
     (*__z_33).value.lval = PDO_ATTR_AUTOCOMMIT as ::core::ffi::c_int as zend_long;
     (*__z_33).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_AUTOCOMMIT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_AUTOCOMMIT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_AUTOCOMMIT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -7162,7 +7162,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_34: *mut zval = &raw mut const_ATTR_PREFETCH_value;
     (*__z_34).value.lval = PDO_ATTR_PREFETCH as ::core::ffi::c_int as zend_long;
     (*__z_34).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_PREFETCH_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_PREFETCH_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_PREFETCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -7188,7 +7188,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_35: *mut zval = &raw mut const_ATTR_TIMEOUT_value;
     (*__z_35).value.lval = PDO_ATTR_TIMEOUT as ::core::ffi::c_int as zend_long;
     (*__z_35).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_TIMEOUT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_TIMEOUT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -7214,7 +7214,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_36: *mut zval = &raw mut const_ATTR_ERRMODE_value;
     (*__z_36).value.lval = PDO_ATTR_ERRMODE as ::core::ffi::c_int as zend_long;
     (*__z_36).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_ERRMODE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_ERRMODE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_ERRMODE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -7240,7 +7240,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_37: *mut zval = &raw mut const_ATTR_SERVER_VERSION_value;
     (*__z_37).value.lval = PDO_ATTR_SERVER_VERSION as ::core::ffi::c_int as zend_long;
     (*__z_37).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SERVER_VERSION_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SERVER_VERSION_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_SERVER_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -7266,7 +7266,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_38: *mut zval = &raw mut const_ATTR_CLIENT_VERSION_value;
     (*__z_38).value.lval = PDO_ATTR_CLIENT_VERSION as ::core::ffi::c_int as zend_long;
     (*__z_38).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_CLIENT_VERSION_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_CLIENT_VERSION_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_CLIENT_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -7292,7 +7292,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_39: *mut zval = &raw mut const_ATTR_SERVER_INFO_value;
     (*__z_39).value.lval = PDO_ATTR_SERVER_INFO as ::core::ffi::c_int as zend_long;
     (*__z_39).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SERVER_INFO_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SERVER_INFO_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_SERVER_INFO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -7318,7 +7318,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_40: *mut zval = &raw mut const_ATTR_CONNECTION_STATUS_value;
     (*__z_40).value.lval = PDO_ATTR_CONNECTION_STATUS as ::core::ffi::c_int as zend_long;
     (*__z_40).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_CONNECTION_STATUS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_CONNECTION_STATUS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_CONNECTION_STATUS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
@@ -7344,7 +7344,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_41: *mut zval = &raw mut const_ATTR_CASE_value;
     (*__z_41).value.lval = PDO_ATTR_CASE as ::core::ffi::c_int as zend_long;
     (*__z_41).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_CASE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_CASE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_CASE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -7370,7 +7370,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_42: *mut zval = &raw mut const_ATTR_CURSOR_NAME_value;
     (*__z_42).value.lval = PDO_ATTR_CURSOR_NAME as ::core::ffi::c_int as zend_long;
     (*__z_42).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_CURSOR_NAME_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_CURSOR_NAME_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_CURSOR_NAME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -7396,7 +7396,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_43: *mut zval = &raw mut const_ATTR_CURSOR_value;
     (*__z_43).value.lval = PDO_ATTR_CURSOR as ::core::ffi::c_int as zend_long;
     (*__z_43).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_CURSOR_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_CURSOR_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_CURSOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -7422,7 +7422,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_44: *mut zval = &raw mut const_ATTR_ORACLE_NULLS_value;
     (*__z_44).value.lval = PDO_ATTR_ORACLE_NULLS as ::core::ffi::c_int as zend_long;
     (*__z_44).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_ORACLE_NULLS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_ORACLE_NULLS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_ORACLE_NULLS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -7448,7 +7448,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_45: *mut zval = &raw mut const_ATTR_PERSISTENT_value;
     (*__z_45).value.lval = PDO_ATTR_PERSISTENT as ::core::ffi::c_int as zend_long;
     (*__z_45).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_PERSISTENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_PERSISTENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_PERSISTENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -7474,7 +7474,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_46: *mut zval = &raw mut const_ATTR_STATEMENT_CLASS_value;
     (*__z_46).value.lval = PDO_ATTR_STATEMENT_CLASS as ::core::ffi::c_int as zend_long;
     (*__z_46).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_STATEMENT_CLASS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_STATEMENT_CLASS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_STATEMENT_CLASS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
@@ -7500,7 +7500,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_47: *mut zval = &raw mut const_ATTR_FETCH_TABLE_NAMES_value;
     (*__z_47).value.lval = PDO_ATTR_FETCH_TABLE_NAMES as ::core::ffi::c_int as zend_long;
     (*__z_47).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_FETCH_TABLE_NAMES_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_FETCH_TABLE_NAMES_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_FETCH_TABLE_NAMES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
@@ -7526,7 +7526,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_48: *mut zval = &raw mut const_ATTR_FETCH_CATALOG_NAMES_value;
     (*__z_48).value.lval = PDO_ATTR_FETCH_CATALOG_NAMES as ::core::ffi::c_int as zend_long;
     (*__z_48).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_FETCH_CATALOG_NAMES_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_FETCH_CATALOG_NAMES_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_FETCH_CATALOG_NAMES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t).wrapping_sub(1 as size_t),
@@ -7552,7 +7552,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_49: *mut zval = &raw mut const_ATTR_DRIVER_NAME_value;
     (*__z_49).value.lval = PDO_ATTR_DRIVER_NAME as ::core::ffi::c_int as zend_long;
     (*__z_49).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_DRIVER_NAME_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_DRIVER_NAME_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_DRIVER_NAME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -7578,7 +7578,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_50: *mut zval = &raw mut const_ATTR_STRINGIFY_FETCHES_value;
     (*__z_50).value.lval = PDO_ATTR_STRINGIFY_FETCHES as ::core::ffi::c_int as zend_long;
     (*__z_50).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_STRINGIFY_FETCHES_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_STRINGIFY_FETCHES_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_STRINGIFY_FETCHES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
@@ -7604,7 +7604,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_51: *mut zval = &raw mut const_ATTR_MAX_COLUMN_LEN_value;
     (*__z_51).value.lval = PDO_ATTR_MAX_COLUMN_LEN as ::core::ffi::c_int as zend_long;
     (*__z_51).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_MAX_COLUMN_LEN_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_MAX_COLUMN_LEN_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_MAX_COLUMN_LEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -7630,7 +7630,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_52: *mut zval = &raw mut const_ATTR_EMULATE_PREPARES_value;
     (*__z_52).value.lval = PDO_ATTR_EMULATE_PREPARES as ::core::ffi::c_int as zend_long;
     (*__z_52).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_EMULATE_PREPARES_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_EMULATE_PREPARES_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_EMULATE_PREPARES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t).wrapping_sub(1 as size_t),
@@ -7656,7 +7656,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_53: *mut zval = &raw mut const_ATTR_DEFAULT_FETCH_MODE_value;
     (*__z_53).value.lval = PDO_ATTR_DEFAULT_FETCH_MODE as ::core::ffi::c_int as zend_long;
     (*__z_53).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_DEFAULT_FETCH_MODE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_DEFAULT_FETCH_MODE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_DEFAULT_FETCH_MODE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t).wrapping_sub(1 as size_t),
@@ -7682,7 +7682,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_54: *mut zval = &raw mut const_ATTR_DEFAULT_STR_PARAM_value;
     (*__z_54).value.lval = PDO_ATTR_DEFAULT_STR_PARAM as ::core::ffi::c_int as zend_long;
     (*__z_54).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_DEFAULT_STR_PARAM_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_DEFAULT_STR_PARAM_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_DEFAULT_STR_PARAM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
@@ -7708,7 +7708,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_55: *mut zval = &raw mut const_ERRMODE_SILENT_value;
     (*__z_55).value.lval = PDO_ERRMODE_SILENT as ::core::ffi::c_int as zend_long;
     (*__z_55).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRMODE_SILENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRMODE_SILENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ERRMODE_SILENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -7734,7 +7734,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_56: *mut zval = &raw mut const_ERRMODE_WARNING_value;
     (*__z_56).value.lval = PDO_ERRMODE_WARNING as ::core::ffi::c_int as zend_long;
     (*__z_56).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRMODE_WARNING_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRMODE_WARNING_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ERRMODE_WARNING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -7760,7 +7760,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_57: *mut zval = &raw mut const_ERRMODE_EXCEPTION_value;
     (*__z_57).value.lval = PDO_ERRMODE_EXCEPTION as ::core::ffi::c_int as zend_long;
     (*__z_57).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRMODE_EXCEPTION_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRMODE_EXCEPTION_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ERRMODE_EXCEPTION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -7786,7 +7786,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_58: *mut zval = &raw mut const_CASE_NATURAL_value;
     (*__z_58).value.lval = PDO_CASE_NATURAL as ::core::ffi::c_int as zend_long;
     (*__z_58).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CASE_NATURAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_CASE_NATURAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CASE_NATURAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -7812,7 +7812,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_59: *mut zval = &raw mut const_CASE_LOWER_value;
     (*__z_59).value.lval = PDO_CASE_LOWER as ::core::ffi::c_int as zend_long;
     (*__z_59).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CASE_LOWER_name: *mut zend_string = zend_string_init_interned
+    let mut const_CASE_LOWER_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CASE_LOWER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -7838,7 +7838,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_60: *mut zval = &raw mut const_CASE_UPPER_value;
     (*__z_60).value.lval = PDO_CASE_UPPER as ::core::ffi::c_int as zend_long;
     (*__z_60).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CASE_UPPER_name: *mut zend_string = zend_string_init_interned
+    let mut const_CASE_UPPER_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CASE_UPPER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -7864,7 +7864,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_61: *mut zval = &raw mut const_NULL_NATURAL_value;
     (*__z_61).value.lval = PDO_NULL_NATURAL as ::core::ffi::c_int as zend_long;
     (*__z_61).u1.type_info = IS_LONG as uint32_t;
-    let mut const_NULL_NATURAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_NULL_NATURAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NULL_NATURAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -7890,7 +7890,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_62: *mut zval = &raw mut const_NULL_EMPTY_STRING_value;
     (*__z_62).value.lval = PDO_NULL_EMPTY_STRING as ::core::ffi::c_int as zend_long;
     (*__z_62).u1.type_info = IS_LONG as uint32_t;
-    let mut const_NULL_EMPTY_STRING_name: *mut zend_string = zend_string_init_interned
+    let mut const_NULL_EMPTY_STRING_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NULL_EMPTY_STRING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -7916,7 +7916,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_63: *mut zval = &raw mut const_NULL_TO_STRING_value;
     (*__z_63).value.lval = PDO_NULL_TO_STRING as ::core::ffi::c_int as zend_long;
     (*__z_63).u1.type_info = IS_LONG as uint32_t;
-    let mut const_NULL_TO_STRING_name: *mut zend_string = zend_string_init_interned
+    let mut const_NULL_TO_STRING_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NULL_TO_STRING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -7953,7 +7953,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_ERR_NONE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERR_NONE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ERR_NONE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
@@ -7979,7 +7979,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_65: *mut zval = &raw mut const_FETCH_ORI_NEXT_value;
     (*__z_65).value.lval = PDO_FETCH_ORI_NEXT as ::core::ffi::c_int as zend_long;
     (*__z_65).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_ORI_NEXT_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_ORI_NEXT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_ORI_NEXT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -8005,7 +8005,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_66: *mut zval = &raw mut const_FETCH_ORI_PRIOR_value;
     (*__z_66).value.lval = PDO_FETCH_ORI_PRIOR as ::core::ffi::c_int as zend_long;
     (*__z_66).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_ORI_PRIOR_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_ORI_PRIOR_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_ORI_PRIOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -8031,7 +8031,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_67: *mut zval = &raw mut const_FETCH_ORI_FIRST_value;
     (*__z_67).value.lval = PDO_FETCH_ORI_FIRST as ::core::ffi::c_int as zend_long;
     (*__z_67).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_ORI_FIRST_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_ORI_FIRST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_ORI_FIRST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -8057,7 +8057,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_68: *mut zval = &raw mut const_FETCH_ORI_LAST_value;
     (*__z_68).value.lval = PDO_FETCH_ORI_LAST as ::core::ffi::c_int as zend_long;
     (*__z_68).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_ORI_LAST_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_ORI_LAST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_ORI_LAST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -8083,7 +8083,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_69: *mut zval = &raw mut const_FETCH_ORI_ABS_value;
     (*__z_69).value.lval = PDO_FETCH_ORI_ABS as ::core::ffi::c_int as zend_long;
     (*__z_69).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_ORI_ABS_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_ORI_ABS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_ORI_ABS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -8109,7 +8109,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_70: *mut zval = &raw mut const_FETCH_ORI_REL_value;
     (*__z_70).value.lval = PDO_FETCH_ORI_REL as ::core::ffi::c_int as zend_long;
     (*__z_70).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FETCH_ORI_REL_name: *mut zend_string = zend_string_init_interned
+    let mut const_FETCH_ORI_REL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FETCH_ORI_REL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -8135,7 +8135,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_71: *mut zval = &raw mut const_CURSOR_FWDONLY_value;
     (*__z_71).value.lval = PDO_CURSOR_FWDONLY as ::core::ffi::c_int as zend_long;
     (*__z_71).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CURSOR_FWDONLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_CURSOR_FWDONLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CURSOR_FWDONLY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -8161,7 +8161,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
     let mut __z_72: *mut zval = &raw mut const_CURSOR_SCROLL_value;
     (*__z_72).value.lval = PDO_CURSOR_SCROLL as ::core::ffi::c_int as zend_long;
     (*__z_72).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CURSOR_SCROLL_name: *mut zend_string = zend_string_init_interned
+    let mut const_CURSOR_SCROLL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CURSOR_SCROLL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),

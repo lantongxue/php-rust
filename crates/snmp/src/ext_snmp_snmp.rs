@@ -6087,7 +6087,7 @@ pub unsafe fn php_snmp_add_property(
     p.name_length = name_length;
     p.read_func = if read_func.is_some() { read_func } else { None };
     p.write_func = if write_func.is_some() { write_func } else { None };
-    str = zend_string_init_interned
+    str = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(name, name_length, true) as *mut zend_string;
@@ -12012,7 +12012,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12036,7 +12036,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_VERSION_1_value;
     (*__z).value.lval = 0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_VERSION_1_name: *mut zend_string = zend_string_init_interned
+    let mut const_VERSION_1_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12065,7 +12065,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_VERSION_2c_value;
     (*__z_0).value.lval = 1 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_VERSION_2c_name: *mut zend_string = zend_string_init_interned
+    let mut const_VERSION_2c_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12094,7 +12094,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_VERSION_2C_value;
     (*__z_1).value.lval = 1 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_VERSION_2C_name: *mut zend_string = zend_string_init_interned
+    let mut const_VERSION_2C_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12123,7 +12123,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_VERSION_3_value;
     (*__z_2).value.lval = 3 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_VERSION_3_name: *mut zend_string = zend_string_init_interned
+    let mut const_VERSION_3_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12152,7 +12152,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_ERRNO_NOERROR_value;
     (*__z_3).value.lval = 0 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRNO_NOERROR_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRNO_NOERROR_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12187,7 +12187,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
         | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int | 0 as ::core::ffi::c_int)
         as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRNO_ANY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRNO_ANY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12217,7 +12217,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     (*__z_5).value.lval = ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int)
         as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRNO_GENERIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRNO_GENERIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12247,7 +12247,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     (*__z_6).value.lval = ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
         as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRNO_TIMEOUT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRNO_TIMEOUT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12277,7 +12277,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     (*__z_7).value.lval = ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
         as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRNO_ERROR_IN_REPLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRNO_ERROR_IN_REPLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12307,7 +12307,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     (*__z_8).value.lval = ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
         as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRNO_OID_NOT_INCREASING_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRNO_OID_NOT_INCREASING_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12337,7 +12337,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     (*__z_9).value.lval = ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
         as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRNO_OID_PARSING_ERROR_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRNO_OID_PARSING_ERROR_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12367,7 +12367,7 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     (*__z_10).value.lval = ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int)
         as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ERRNO_MULTIPLE_SET_QUERIES_name: *mut zend_string = zend_string_init_interned
+    let mut const_ERRNO_MULTIPLE_SET_QUERIES_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -12730,7 +12730,7 @@ unsafe fn register_class_SNMPException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

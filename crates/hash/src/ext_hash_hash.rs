@@ -921,7 +921,7 @@ pub unsafe fn php_hash_register_algo(
     let mut lower: *mut ::core::ffi::c_char = zend_str_tolower_dup(algo, algo_len);
     zend_hash_add_ptr(
         php_hash_hashtable.as_ptr(),
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             lower,
             algo_len,
             true,
@@ -7549,7 +7549,7 @@ unsafe fn register_class_HashContext() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"HashContext\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"HashContext\0" as *const u8 as *const ::core::ffi::c_char),
         true,

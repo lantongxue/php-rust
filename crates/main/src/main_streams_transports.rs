@@ -454,7 +454,7 @@ pub unsafe fn php_stream_xport_register(
     mut protocol: *const ::core::ffi::c_char,
     mut factory: php_stream_transport_factory,
 ) -> ::core::ffi::c_int {
-    let mut str: *mut zend_string = zend_string_init_interned.expect("non-null function pointer")(
+    let mut str: *mut zend_string = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         protocol,
         strlen(protocol),
         true,

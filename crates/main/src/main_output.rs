@@ -1267,7 +1267,7 @@ pub unsafe fn php_output_handler_conflict_register(
                 as *const ::core::ffi::c_char,
         );
     }
-    str = zend_string_init_interned.expect("non-null function pointer")(
+    str = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         name,
         name_len,
         true,
@@ -1304,7 +1304,7 @@ pub unsafe fn php_output_handler_alias_register(
                 as *const ::core::ffi::c_char,
         );
     }
-    str = zend_string_init_interned.expect("non-null function pointer")(
+    str = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         name,
         name_len,
         true,

@@ -348,7 +348,7 @@ pub unsafe fn php_stream_filter_register_factory(
     mut factory: *const php_stream_filter_factory,
 ) -> zend_result {
     let mut ret: zend_result = SUCCESS;
-    let mut str: *mut zend_string = zend_string_init_interned.expect("non-null function pointer")(
+    let mut str: *mut zend_string = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         filterpattern,
         strlen(filterpattern),
         true_0 != 0,

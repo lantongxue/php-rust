@@ -2174,7 +2174,7 @@ pub unsafe fn zm_startup_soap(
     // stale pointer otherwise corrupts reused heap at the next
     // MSHUTDOWN (stream_wrapper test).
     if PHP_C2RUST_REAL_STARTUP.get() || php_zend_type_core::ptr_is_absent((*soap_lang_en.as_ptr()).is_null()) {
-        soap_lang_en.set(zend_string_init_interned
+        soap_lang_en.set(zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18380,7 +18380,7 @@ unsafe fn register_class_Soap_Url() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18540,7 +18540,7 @@ unsafe fn register_class_Soap_Sdl() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18700,7 +18700,7 @@ unsafe fn register_class_SoapParam() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18916,7 +18916,7 @@ unsafe fn register_class_SoapHeader() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19203,7 +19203,7 @@ unsafe fn register_class_SoapFault(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19578,7 +19578,7 @@ unsafe fn register_class_SoapVar() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19894,7 +19894,7 @@ unsafe fn register_class_SoapServer() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20089,7 +20089,7 @@ unsafe fn register_class_SoapClient() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

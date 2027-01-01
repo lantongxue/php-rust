@@ -4643,7 +4643,7 @@ unsafe fn register_class_Random_Engine_Mt19937(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\Engine\\Mt19937\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\Engine\\Mt19937\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4806,7 +4806,7 @@ unsafe fn register_class_Random_Engine_PcgOneseq128XslRr64(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\Engine\\PcgOneseq128XslRr64\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\Engine\\PcgOneseq128XslRr64\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4969,7 +4969,7 @@ unsafe fn register_class_Random_Engine_Xoshiro256StarStar(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\Engine\\Xoshiro256StarStar\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\Engine\\Xoshiro256StarStar\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5132,7 +5132,7 @@ unsafe fn register_class_Random_Engine_Secure(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\Engine\\Secure\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\Engine\\Secure\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5293,7 +5293,7 @@ unsafe fn register_class_Random_Engine() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\Engine\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\Engine\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5447,7 +5447,7 @@ unsafe fn register_class_Random_CryptoSafeEngine(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\CryptoSafeEngine\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\CryptoSafeEngine\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5602,7 +5602,7 @@ unsafe fn register_class_Random_Randomizer() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\Randomizer\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\Randomizer\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5822,7 +5822,7 @@ unsafe fn register_class_Random_RandomError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\RandomError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\RandomError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5978,7 +5978,7 @@ unsafe fn register_class_Random_BrokenRandomEngineError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\BrokenRandomEngineError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\BrokenRandomEngineError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -6134,7 +6134,7 @@ unsafe fn register_class_Random_RandomException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Random\\RandomException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Random\\RandomException\0" as *const u8 as *const ::core::ffi::c_char),
         true,

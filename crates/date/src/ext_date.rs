@@ -28546,7 +28546,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateTimeInterface\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateTimeInterface\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -28575,7 +28575,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_ATOM_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATOM_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATOM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
@@ -28612,7 +28612,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_COOKIE_name: *mut zend_string = zend_string_init_interned
+    let mut const_COOKIE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"COOKIE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -28649,7 +28649,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_ISO8601_name: *mut zend_string = zend_string_init_interned
+    let mut const_ISO8601_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ISO8601\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -28686,7 +28686,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_ISO8601_EXPANDED_name: *mut zend_string = zend_string_init_interned
+    let mut const_ISO8601_EXPANDED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ISO8601_EXPANDED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -28723,7 +28723,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_RFC822_name: *mut zend_string = zend_string_init_interned
+    let mut const_RFC822_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RFC822\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -28760,7 +28760,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_RFC850_name: *mut zend_string = zend_string_init_interned
+    let mut const_RFC850_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RFC850\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -28797,7 +28797,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_RFC1036_name: *mut zend_string = zend_string_init_interned
+    let mut const_RFC1036_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RFC1036\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -28834,7 +28834,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_RFC1123_name: *mut zend_string = zend_string_init_interned
+    let mut const_RFC1123_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RFC1123\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -28871,7 +28871,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_RFC7231_name: *mut zend_string = zend_string_init_interned
+    let mut const_RFC7231_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RFC7231\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -28908,7 +28908,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_RFC2822_name: *mut zend_string = zend_string_init_interned
+    let mut const_RFC2822_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RFC2822\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -28945,7 +28945,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_RFC3339_name: *mut zend_string = zend_string_init_interned
+    let mut const_RFC3339_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RFC3339\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -28982,7 +28982,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_RFC3339_EXTENDED_name: *mut zend_string = zend_string_init_interned
+    let mut const_RFC3339_EXTENDED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RFC3339_EXTENDED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -29019,7 +29019,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_RSS_name: *mut zend_string = zend_string_init_interned
+    let mut const_RSS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RSS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
@@ -29056,7 +29056,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    let mut const_W3C_name: *mut zend_string = zend_string_init_interned
+    let mut const_W3C_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"W3C\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
@@ -29333,7 +29333,7 @@ unsafe fn register_class_DateTime(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateTime\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateTime\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -29554,7 +29554,7 @@ unsafe fn register_class_DateTimeImmutable(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateTimeImmutable\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateTimeImmutable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -29631,7 +29631,7 @@ unsafe fn register_class_DateTimeImmutable(
     .name;
     *fresh26 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_NoDiscard_func_modify_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_NoDiscard_func_modify_0: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -29676,7 +29676,7 @@ unsafe fn register_class_DateTimeImmutable(
     .name;
     *fresh27 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_NoDiscard_func_add_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_NoDiscard_func_add_0: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -29720,7 +29720,7 @@ unsafe fn register_class_DateTimeImmutable(
     .name;
     *fresh28 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_NoDiscard_func_sub_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_NoDiscard_func_sub_0: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -29765,7 +29765,7 @@ unsafe fn register_class_DateTimeImmutable(
     *fresh29 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_settimezone_0: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -29811,7 +29811,7 @@ unsafe fn register_class_DateTimeImmutable(
     .name;
     *fresh30 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_NoDiscard_func_settime_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_NoDiscard_func_settime_0: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -29856,7 +29856,7 @@ unsafe fn register_class_DateTimeImmutable(
     .name;
     *fresh31 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_NoDiscard_func_setdate_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_NoDiscard_func_setdate_0: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -29901,7 +29901,7 @@ unsafe fn register_class_DateTimeImmutable(
     .name;
     *fresh32 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_NoDiscard_func_setisodate_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_NoDiscard_func_setisodate_0: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -29949,7 +29949,7 @@ unsafe fn register_class_DateTimeImmutable(
     *fresh33 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_settimestamp_0: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -29997,7 +29997,7 @@ unsafe fn register_class_DateTimeImmutable(
     *fresh34 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_setmicrosecond_0: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -30185,7 +30185,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateTimeZone\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateTimeZone\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -30207,7 +30207,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_AFRICA_value;
     (*__z).value.lval = 0x1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_AFRICA_name: *mut zend_string = zend_string_init_interned
+    let mut const_AFRICA_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"AFRICA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -30233,7 +30233,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_AMERICA_value;
     (*__z_0).value.lval = 0x2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_AMERICA_name: *mut zend_string = zend_string_init_interned
+    let mut const_AMERICA_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"AMERICA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -30259,7 +30259,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_ANTARCTICA_value;
     (*__z_1).value.lval = 0x4 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ANTARCTICA_name: *mut zend_string = zend_string_init_interned
+    let mut const_ANTARCTICA_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ANTARCTICA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -30285,7 +30285,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_ARCTIC_value;
     (*__z_2).value.lval = 0x8 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ARCTIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_ARCTIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ARCTIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -30311,7 +30311,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_ASIA_value;
     (*__z_3).value.lval = 0x10 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ASIA_name: *mut zend_string = zend_string_init_interned
+    let mut const_ASIA_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ASIA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
@@ -30337,7 +30337,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_4: *mut zval = &raw mut const_ATLANTIC_value;
     (*__z_4).value.lval = 0x20 as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATLANTIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATLANTIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATLANTIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
@@ -30363,7 +30363,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_5: *mut zval = &raw mut const_AUSTRALIA_value;
     (*__z_5).value.lval = 0x40 as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_AUSTRALIA_name: *mut zend_string = zend_string_init_interned
+    let mut const_AUSTRALIA_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"AUSTRALIA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -30389,7 +30389,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_6: *mut zval = &raw mut const_EUROPE_value;
     (*__z_6).value.lval = 0x80 as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EUROPE_name: *mut zend_string = zend_string_init_interned
+    let mut const_EUROPE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EUROPE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -30415,7 +30415,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_7: *mut zval = &raw mut const_INDIAN_value;
     (*__z_7).value.lval = 0x100 as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_INDIAN_name: *mut zend_string = zend_string_init_interned
+    let mut const_INDIAN_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"INDIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -30441,7 +30441,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_8: *mut zval = &raw mut const_PACIFIC_value;
     (*__z_8).value.lval = 0x200 as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PACIFIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_PACIFIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PACIFIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -30467,7 +30467,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_9: *mut zval = &raw mut const_UTC_value;
     (*__z_9).value.lval = 0x400 as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_UTC_name: *mut zend_string = zend_string_init_interned
+    let mut const_UTC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"UTC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
@@ -30493,7 +30493,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_10: *mut zval = &raw mut const_ALL_value;
     (*__z_10).value.lval = 0x7ff as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ALL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ALL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ALL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
@@ -30519,7 +30519,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_11: *mut zval = &raw mut const_ALL_WITH_BC_value;
     (*__z_11).value.lval = 0xfff as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ALL_WITH_BC_name: *mut zend_string = zend_string_init_interned
+    let mut const_ALL_WITH_BC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ALL_WITH_BC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -30545,7 +30545,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
     let mut __z_12: *mut zval = &raw mut const_PER_COUNTRY_value;
     (*__z_12).value.lval = 0x1000 as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PER_COUNTRY_name: *mut zend_string = zend_string_init_interned
+    let mut const_PER_COUNTRY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PER_COUNTRY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -30763,7 +30763,7 @@ unsafe fn register_class_DateInterval() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateInterval\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateInterval\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -30979,7 +30979,7 @@ unsafe fn register_class_DatePeriod(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DatePeriod\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DatePeriod\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -31006,7 +31006,7 @@ unsafe fn register_class_DatePeriod(
     let mut __z: *mut zval = &raw mut const_EXCLUDE_START_DATE_value;
     (*__z).value.lval = 0x1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXCLUDE_START_DATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXCLUDE_START_DATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXCLUDE_START_DATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
@@ -31032,7 +31032,7 @@ unsafe fn register_class_DatePeriod(
     let mut __z_0: *mut zval = &raw mut const_INCLUDE_END_DATE_value;
     (*__z_0).value.lval = 0x2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_INCLUDE_END_DATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_INCLUDE_END_DATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"INCLUDE_END_DATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -31461,7 +31461,7 @@ unsafe fn register_class_DateError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -31617,7 +31617,7 @@ unsafe fn register_class_DateObjectError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateObjectError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateObjectError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -31773,7 +31773,7 @@ unsafe fn register_class_DateRangeError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateRangeError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateRangeError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -31929,7 +31929,7 @@ unsafe fn register_class_DateException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -32085,7 +32085,7 @@ unsafe fn register_class_DateInvalidTimeZoneException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateInvalidTimeZoneException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateInvalidTimeZoneException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -32241,7 +32241,7 @@ unsafe fn register_class_DateInvalidOperationException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateInvalidOperationException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateInvalidOperationException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -32397,7 +32397,7 @@ unsafe fn register_class_DateMalformedStringException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateMalformedStringException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateMalformedStringException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -32553,7 +32553,7 @@ unsafe fn register_class_DateMalformedIntervalStringException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateMalformedIntervalStringException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(
             b"DateMalformedIntervalStringException\0" as *const u8 as *const ::core::ffi::c_char,
@@ -32711,7 +32711,7 @@ unsafe fn register_class_DateMalformedPeriodStringException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DateMalformedPeriodStringException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DateMalformedPeriodStringException\0" as *const u8 as *const ::core::ffi::c_char),
         true,

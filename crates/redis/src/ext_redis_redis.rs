@@ -49776,7 +49776,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49800,7 +49800,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_REDIS_NOT_FOUND_value;
     (*__z).value.lval = 0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_NOT_FOUND_name: *mut zend_string = zend_string_init_interned
+    let mut const_REDIS_NOT_FOUND_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49825,7 +49825,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_REDIS_STRING_value;
     (*__z_0).value.lval = 1 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_STRING_name: *mut zend_string = zend_string_init_interned
+    let mut const_REDIS_STRING_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49850,7 +49850,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_REDIS_SET_value;
     (*__z_1).value.lval = 2 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_SET_name: *mut zend_string = zend_string_init_interned
+    let mut const_REDIS_SET_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49875,7 +49875,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_REDIS_LIST_value;
     (*__z_2).value.lval = 3 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_LIST_name: *mut zend_string = zend_string_init_interned
+    let mut const_REDIS_LIST_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49900,7 +49900,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_REDIS_ZSET_value;
     (*__z_3).value.lval = 4 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_ZSET_name: *mut zend_string = zend_string_init_interned
+    let mut const_REDIS_ZSET_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49925,7 +49925,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_4: *mut zval = &raw mut const_REDIS_HASH_value;
     (*__z_4).value.lval = 5 as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_HASH_name: *mut zend_string = zend_string_init_interned
+    let mut const_REDIS_HASH_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49950,7 +49950,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_5: *mut zval = &raw mut const_REDIS_STREAM_value;
     (*__z_5).value.lval = 6 as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_STREAM_name: *mut zend_string = zend_string_init_interned
+    let mut const_REDIS_STREAM_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49975,7 +49975,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_6: *mut zval = &raw mut const_REDIS_VECTORSET_value;
     (*__z_6).value.lval = 7 as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_VECTORSET_name: *mut zend_string = zend_string_init_interned
+    let mut const_REDIS_VECTORSET_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50000,7 +50000,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_7: *mut zval = &raw mut const_ATOMIC_value;
     (*__z_7).value.lval = 0 as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATOMIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATOMIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50025,7 +50025,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_8: *mut zval = &raw mut const_MULTI_value;
     (*__z_8).value.lval = 1 as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_MULTI_name: *mut zend_string = zend_string_init_interned
+    let mut const_MULTI_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50050,7 +50050,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_9: *mut zval = &raw mut const_PIPELINE_value;
     (*__z_9).value.lval = 2 as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PIPELINE_name: *mut zend_string = zend_string_init_interned
+    let mut const_PIPELINE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50075,7 +50075,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_10: *mut zval = &raw mut const_OPT_SERIALIZER_value;
     (*__z_10).value.lval = 1 as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_SERIALIZER_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_SERIALIZER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50100,7 +50100,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_11: *mut zval = &raw mut const_OPT_PREFIX_value;
     (*__z_11).value.lval = 2 as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_PREFIX_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_PREFIX_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50125,7 +50125,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_12: *mut zval = &raw mut const_OPT_READ_TIMEOUT_value;
     (*__z_12).value.lval = 3 as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_READ_TIMEOUT_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_READ_TIMEOUT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50150,7 +50150,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_13: *mut zval = &raw mut const_OPT_TCP_KEEPALIVE_value;
     (*__z_13).value.lval = 6 as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_TCP_KEEPALIVE_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_TCP_KEEPALIVE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50175,7 +50175,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_14: *mut zval = &raw mut const_OPT_COMPRESSION_value;
     (*__z_14).value.lval = 7 as zend_long;
     (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_COMPRESSION_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_COMPRESSION_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50200,7 +50200,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_15: *mut zval = &raw mut const_OPT_REPLY_LITERAL_value;
     (*__z_15).value.lval = 8 as zend_long;
     (*__z_15).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_REPLY_LITERAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_REPLY_LITERAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50225,7 +50225,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_16: *mut zval = &raw mut const_OPT_COMPRESSION_LEVEL_value;
     (*__z_16).value.lval = 9 as zend_long;
     (*__z_16).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_COMPRESSION_LEVEL_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_COMPRESSION_LEVEL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50250,7 +50250,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_17: *mut zval = &raw mut const_OPT_NULL_MULTIBULK_AS_NULL_value;
     (*__z_17).value.lval = 10 as zend_long;
     (*__z_17).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_NULL_MULTIBULK_AS_NULL_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_NULL_MULTIBULK_AS_NULL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50275,7 +50275,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_18: *mut zval = &raw mut const_OPT_PACK_IGNORE_NUMBERS_value;
     (*__z_18).value.lval = 15 as zend_long;
     (*__z_18).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_PACK_IGNORE_NUMBERS_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_PACK_IGNORE_NUMBERS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50300,7 +50300,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_19: *mut zval = &raw mut const_SERIALIZER_NONE_value;
     (*__z_19).value.lval = REDIS_SERIALIZER_NONE as ::core::ffi::c_int as zend_long;
     (*__z_19).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_NONE_name: *mut zend_string = zend_string_init_interned
+    let mut const_SERIALIZER_NONE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50325,7 +50325,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_20: *mut zval = &raw mut const_SERIALIZER_PHP_value;
     (*__z_20).value.lval = REDIS_SERIALIZER_PHP as ::core::ffi::c_int as zend_long;
     (*__z_20).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_PHP_name: *mut zend_string = zend_string_init_interned
+    let mut const_SERIALIZER_PHP_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50350,7 +50350,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_igbinary: *mut zval = &raw mut const_SERIALIZER_IGBINARY_value;
     (*__z_igbinary).value.lval = REDIS_SERIALIZER_IGBINARY as ::core::ffi::c_int as zend_long;
     (*__z_igbinary).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_IGBINARY_name: *mut zend_string = zend_string_init_interned
+    let mut const_SERIALIZER_IGBINARY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50376,7 +50376,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_msgpack: *mut zval = &raw mut const_SERIALIZER_MSGPACK_value;
     (*__z_msgpack).value.lval = REDIS_SERIALIZER_MSGPACK as ::core::ffi::c_int as zend_long;
     (*__z_msgpack).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_MSGPACK_name: *mut zend_string = zend_string_init_interned
+    let mut const_SERIALIZER_MSGPACK_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50402,7 +50402,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_21: *mut zval = &raw mut const_SERIALIZER_JSON_value;
     (*__z_21).value.lval = REDIS_SERIALIZER_JSON as ::core::ffi::c_int as zend_long;
     (*__z_21).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_JSON_name: *mut zend_string = zend_string_init_interned
+    let mut const_SERIALIZER_JSON_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50427,7 +50427,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_22: *mut zval = &raw mut const_COMPRESSION_NONE_value;
     (*__z_22).value.lval = 0 as zend_long;
     (*__z_22).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_NONE_name: *mut zend_string = zend_string_init_interned
+    let mut const_COMPRESSION_NONE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50452,7 +50452,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_23: *mut zval = &raw mut const_COMPRESSION_LZF_value;
     (*__z_23).value.lval = 1 as zend_long;
     (*__z_23).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_LZF_name: *mut zend_string = zend_string_init_interned
+    let mut const_COMPRESSION_LZF_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50477,7 +50477,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_24: *mut zval = &raw mut const_COMPRESSION_ZSTD_value;
     (*__z_24).value.lval = 2 as zend_long;
     (*__z_24).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_ZSTD_name: *mut zend_string = zend_string_init_interned
+    let mut const_COMPRESSION_ZSTD_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50502,7 +50502,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_25: *mut zval = &raw mut const_COMPRESSION_ZSTD_DEFAULT_value;
     (*__z_25).value.lval = 3 as zend_long;
     (*__z_25).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_ZSTD_DEFAULT_name: *mut zend_string = zend_string_init_interned
+    let mut const_COMPRESSION_ZSTD_DEFAULT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50527,7 +50527,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_26: *mut zval = &raw mut const_COMPRESSION_ZSTD_MIN_value;
     (*__z_26).value.lval = ZSTD_minCLevel() as zend_long;
     (*__z_26).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_ZSTD_MIN_name: *mut zend_string = zend_string_init_interned
+    let mut const_COMPRESSION_ZSTD_MIN_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50552,7 +50552,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_27: *mut zval = &raw mut const_COMPRESSION_ZSTD_MAX_value;
     (*__z_27).value.lval = ZSTD_maxCLevel() as zend_long;
     (*__z_27).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_ZSTD_MAX_name: *mut zend_string = zend_string_init_interned
+    let mut const_COMPRESSION_ZSTD_MAX_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50577,7 +50577,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_28: *mut zval = &raw mut const_COMPRESSION_LZ4_value;
     (*__z_28).value.lval = 3 as zend_long;
     (*__z_28).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_LZ4_name: *mut zend_string = zend_string_init_interned
+    let mut const_COMPRESSION_LZ4_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50602,7 +50602,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_29: *mut zval = &raw mut const_OPT_SCAN_value;
     (*__z_29).value.lval = 4 as zend_long;
     (*__z_29).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_SCAN_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_SCAN_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50627,7 +50627,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_30: *mut zval = &raw mut const_SCAN_RETRY_value;
     (*__z_30).value.lval = 1 as zend_long;
     (*__z_30).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SCAN_RETRY_name: *mut zend_string = zend_string_init_interned
+    let mut const_SCAN_RETRY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50652,7 +50652,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_31: *mut zval = &raw mut const_SCAN_NORETRY_value;
     (*__z_31).value.lval = 0 as zend_long;
     (*__z_31).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SCAN_NORETRY_name: *mut zend_string = zend_string_init_interned
+    let mut const_SCAN_NORETRY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50677,7 +50677,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_32: *mut zval = &raw mut const_SCAN_PREFIX_value;
     (*__z_32).value.lval = 2 as zend_long;
     (*__z_32).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SCAN_PREFIX_name: *mut zend_string = zend_string_init_interned
+    let mut const_SCAN_PREFIX_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50702,7 +50702,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_33: *mut zval = &raw mut const_SCAN_NOPREFIX_value;
     (*__z_33).value.lval = 3 as zend_long;
     (*__z_33).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SCAN_NOPREFIX_name: *mut zend_string = zend_string_init_interned
+    let mut const_SCAN_NOPREFIX_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50738,7 +50738,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    let mut const_BEFORE_name: *mut zend_string = zend_string_init_interned
+    let mut const_BEFORE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50774,7 +50774,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    let mut const_AFTER_name: *mut zend_string = zend_string_init_interned
+    let mut const_AFTER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50810,7 +50810,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    let mut const_LEFT_name: *mut zend_string = zend_string_init_interned
+    let mut const_LEFT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50846,7 +50846,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    let mut const_RIGHT_name: *mut zend_string = zend_string_init_interned
+    let mut const_RIGHT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50871,7 +50871,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_38: *mut zval = &raw mut const_OPT_MAX_RETRIES_value;
     (*__z_38).value.lval = 11 as zend_long;
     (*__z_38).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_MAX_RETRIES_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_MAX_RETRIES_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50896,7 +50896,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_39: *mut zval = &raw mut const_OPT_BACKOFF_ALGORITHM_value;
     (*__z_39).value.lval = 12 as zend_long;
     (*__z_39).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_BACKOFF_ALGORITHM_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_BACKOFF_ALGORITHM_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50921,7 +50921,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_40: *mut zval = &raw mut const_BACKOFF_ALGORITHM_DEFAULT_value;
     (*__z_40).value.lval = 0 as zend_long;
     (*__z_40).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_DEFAULT_name: *mut zend_string = zend_string_init_interned
+    let mut const_BACKOFF_ALGORITHM_DEFAULT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50946,7 +50946,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_41: *mut zval = &raw mut const_BACKOFF_ALGORITHM_CONSTANT_value;
     (*__z_41).value.lval = 6 as zend_long;
     (*__z_41).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_CONSTANT_name: *mut zend_string = zend_string_init_interned
+    let mut const_BACKOFF_ALGORITHM_CONSTANT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50971,7 +50971,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_42: *mut zval = &raw mut const_BACKOFF_ALGORITHM_UNIFORM_value;
     (*__z_42).value.lval = 5 as zend_long;
     (*__z_42).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_UNIFORM_name: *mut zend_string = zend_string_init_interned
+    let mut const_BACKOFF_ALGORITHM_UNIFORM_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -50996,7 +50996,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_43: *mut zval = &raw mut const_BACKOFF_ALGORITHM_EXPONENTIAL_value;
     (*__z_43).value.lval = 4 as zend_long;
     (*__z_43).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_EXPONENTIAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_BACKOFF_ALGORITHM_EXPONENTIAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51021,7 +51021,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_44: *mut zval = &raw mut const_BACKOFF_ALGORITHM_FULL_JITTER_value;
     (*__z_44).value.lval = 2 as zend_long;
     (*__z_44).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_FULL_JITTER_name: *mut zend_string = zend_string_init_interned
+    let mut const_BACKOFF_ALGORITHM_FULL_JITTER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51046,7 +51046,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_45: *mut zval = &raw mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_value;
     (*__z_45).value.lval = 3 as zend_long;
     (*__z_45).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_name: *mut zend_string = zend_string_init_interned
+    let mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51071,7 +51071,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_46: *mut zval = &raw mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_value;
     (*__z_46).value.lval = 1 as zend_long;
     (*__z_46).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_name: *mut zend_string = zend_string_init_interned
+    let mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51099,7 +51099,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_47: *mut zval = &raw mut const_OPT_BACKOFF_BASE_value;
     (*__z_47).value.lval = 13 as zend_long;
     (*__z_47).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_BACKOFF_BASE_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_BACKOFF_BASE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51124,7 +51124,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     let mut __z_48: *mut zval = &raw mut const_OPT_BACKOFF_CAP_value;
     (*__z_48).value.lval = 14 as zend_long;
     (*__z_48).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_BACKOFF_CAP_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPT_BACKOFF_CAP_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51141,7 +51141,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zend_string>(),
     );
     zend_string_release(const_OPT_BACKOFF_CAP_name as *mut zend_string);
-    let mut attribute_name_SensitiveParameter_func___construct_arg0_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func___construct_arg0_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51164,7 +51164,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     zend_string_release(
         attribute_name_SensitiveParameter_func___construct_arg0_0 as *mut zend_string,
     );
-    let mut attribute_name_SensitiveParameter_func_auth_arg0_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func_auth_arg0_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51187,7 +51187,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     zend_string_release(
         attribute_name_SensitiveParameter_func_auth_arg0_0 as *mut zend_string,
     );
-    let mut attribute_name_SensitiveParameter_func_connect_arg6_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func_connect_arg6_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51210,7 +51210,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     zend_string_release(
         attribute_name_SensitiveParameter_func_connect_arg6_0 as *mut zend_string,
     );
-    let mut attribute_name_SensitiveParameter_func_migrate_arg7_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func_migrate_arg7_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51233,7 +51233,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     zend_string_release(
         attribute_name_SensitiveParameter_func_migrate_arg7_0 as *mut zend_string,
     );
-    let mut attribute_name_SensitiveParameter_func_open_arg6_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func_open_arg6_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51256,7 +51256,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     zend_string_release(
         attribute_name_SensitiveParameter_func_open_arg6_0 as *mut zend_string,
     );
-    let mut attribute_name_SensitiveParameter_func_pconnect_arg6_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func_pconnect_arg6_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51279,7 +51279,7 @@ unsafe fn register_class_Redis() -> *mut zend_class_entry {
     zend_string_release(
         attribute_name_SensitiveParameter_func_pconnect_arg6_0 as *mut zend_string,
     );
-    let mut attribute_name_SensitiveParameter_func_popen_arg6_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func_popen_arg6_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51448,7 +51448,7 @@ unsafe fn register_class_RedisBlessScanIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -51611,7 +51611,7 @@ unsafe fn register_class_RedisException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

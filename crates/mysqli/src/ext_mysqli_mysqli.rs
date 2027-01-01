@@ -1764,7 +1764,7 @@ pub unsafe fn mysqli_add_property(
         read_func: None,
         write_func: None,
     };
-    let mut name: *mut zend_string = zend_string_init_interned.expect("non-null function pointer")(
+    let mut name: *mut zend_string = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         pname,
         pname_len,
         true,
@@ -20909,7 +20909,7 @@ unsafe fn register_class_mysqli_driver() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"mysqli_driver\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"mysqli_driver\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -21157,7 +21157,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"mysqli\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"mysqli\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -22074,7 +22074,7 @@ unsafe fn register_class_mysqli_result(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"mysqli_result\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"mysqli_result\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -22349,7 +22349,7 @@ unsafe fn register_class_mysqli_stmt() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"mysqli_stmt\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"mysqli_stmt\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -22741,7 +22741,7 @@ unsafe fn register_class_mysqli_warning() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"mysqli_warning\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"mysqli_warning\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -22963,7 +22963,7 @@ unsafe fn register_class_mysqli_sql_exception(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"mysqli_sql_exception\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"mysqli_sql_exception\0" as *const u8 as *const ::core::ffi::c_char),
         true,

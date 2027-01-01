@@ -652,7 +652,7 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
     let mut __z: *mut zval = &raw mut zvalue;
     (*__z).value.lval = value;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut name_str: *mut zend_string = zend_string_init_interned
+    let mut name_str: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(name, strlen(name), true_0 != 0)
         as *mut zend_string;
     let mut constant: *mut zend_class_constant = zend_declare_class_constant_ex(
@@ -690,7 +690,7 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
         IS_STRING_EX
     }) as uint32_t;
     if php_zend_type_core::ptr_is_present(message.is_null()) {
-        let mut message_str: *mut zend_string = zend_string_init_interned
+        let mut message_str: *mut zend_string = zend_string_init_interned.get()
             .expect("non-null function pointer")(message, strlen(message), true_0 != 0)
             as *mut zend_string;
         let ref mut fresh1 = (*(&raw mut (*attr).args as *mut zend_attribute_arg)
@@ -2919,7 +2919,7 @@ unsafe fn register_class_Pdo_Pgsql(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -2944,7 +2944,7 @@ unsafe fn register_class_Pdo_Pgsql(
     (*__z).value.lval = PDO_PGSQL_ATTR_DISABLE_PREPARES as ::core::ffi::c_int
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_DISABLE_PREPARES_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_DISABLE_PREPARES_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -2974,7 +2974,7 @@ unsafe fn register_class_Pdo_Pgsql(
     (*__z_0).value.lval = PDO_PGSQL_ATTR_RESULT_MEMORY_SIZE as ::core::ffi::c_int
         as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_RESULT_MEMORY_SIZE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_RESULT_MEMORY_SIZE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -3003,7 +3003,7 @@ unsafe fn register_class_Pdo_Pgsql(
     let mut __z_1: *mut zval = &raw mut const_TRANSACTION_IDLE_value;
     (*__z_1).value.lval = PGSQL_TRANSACTION_IDLE as ::core::ffi::c_int as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_IDLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_IDLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -3032,7 +3032,7 @@ unsafe fn register_class_Pdo_Pgsql(
     let mut __z_2: *mut zval = &raw mut const_TRANSACTION_ACTIVE_value;
     (*__z_2).value.lval = PGSQL_TRANSACTION_ACTIVE as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_ACTIVE_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_ACTIVE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -3061,7 +3061,7 @@ unsafe fn register_class_Pdo_Pgsql(
     let mut __z_3: *mut zval = &raw mut const_TRANSACTION_INTRANS_value;
     (*__z_3).value.lval = PGSQL_TRANSACTION_INTRANS as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_INTRANS_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_INTRANS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -3090,7 +3090,7 @@ unsafe fn register_class_Pdo_Pgsql(
     let mut __z_4: *mut zval = &raw mut const_TRANSACTION_INERROR_value;
     (*__z_4).value.lval = PGSQL_TRANSACTION_INERROR as ::core::ffi::c_int as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_INERROR_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_INERROR_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -3119,7 +3119,7 @@ unsafe fn register_class_Pdo_Pgsql(
     let mut __z_5: *mut zval = &raw mut const_TRANSACTION_UNKNOWN_value;
     (*__z_5).value.lval = PGSQL_TRANSACTION_UNKNOWN as ::core::ffi::c_int as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_UNKNOWN_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_UNKNOWN_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

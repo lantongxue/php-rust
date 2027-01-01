@@ -30343,7 +30343,7 @@ unsafe fn register_class_ReflectionException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -30494,7 +30494,7 @@ unsafe fn register_class_Reflection() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Reflection\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Reflection\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -30652,7 +30652,7 @@ unsafe fn register_class_Reflector(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Reflector\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Reflector\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -30805,7 +30805,7 @@ unsafe fn register_class_ReflectionFunctionAbstract(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionFunctionAbstract\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionFunctionAbstract\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -30982,7 +30982,7 @@ unsafe fn register_class_ReflectionFunction(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionFunction\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionFunction\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -31004,7 +31004,7 @@ unsafe fn register_class_ReflectionFunction(
     let mut __z: *mut zval = &raw mut const_IS_DEPRECATED_value;
     (*__z).value.lval = ((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_DEPRECATED_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_DEPRECATED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_DEPRECATED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -31225,7 +31225,7 @@ unsafe fn register_class_ReflectionGenerator() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionGenerator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionGenerator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -31383,7 +31383,7 @@ unsafe fn register_class_ReflectionMethod(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionMethod\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionMethod\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -31405,7 +31405,7 @@ unsafe fn register_class_ReflectionMethod(
     let mut __z: *mut zval = &raw mut const_IS_STATIC_value;
     (*__z).value.lval = ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_STATIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_STATIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_STATIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -31431,7 +31431,7 @@ unsafe fn register_class_ReflectionMethod(
     let mut __z_0: *mut zval = &raw mut const_IS_PUBLIC_value;
     (*__z_0).value.lval = ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PUBLIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PUBLIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PUBLIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -31457,7 +31457,7 @@ unsafe fn register_class_ReflectionMethod(
     let mut __z_1: *mut zval = &raw mut const_IS_PROTECTED_value;
     (*__z_1).value.lval = ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PROTECTED_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PROTECTED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PROTECTED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -31483,7 +31483,7 @@ unsafe fn register_class_ReflectionMethod(
     let mut __z_2: *mut zval = &raw mut const_IS_PRIVATE_value;
     (*__z_2).value.lval = ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PRIVATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PRIVATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PRIVATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -31509,7 +31509,7 @@ unsafe fn register_class_ReflectionMethod(
     let mut __z_3: *mut zval = &raw mut const_IS_ABSTRACT_value;
     (*__z_3).value.lval = ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_ABSTRACT_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_ABSTRACT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_ABSTRACT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -31535,7 +31535,7 @@ unsafe fn register_class_ReflectionMethod(
     let mut __z_4: *mut zval = &raw mut const_IS_FINAL_value;
     (*__z_4).value.lval = ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_FINAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_FINAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_FINAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
@@ -31772,7 +31772,7 @@ unsafe fn register_class_ReflectionClass(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionClass\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionClass\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -31795,7 +31795,7 @@ unsafe fn register_class_ReflectionClass(
     let mut __z: *mut zval = &raw mut const_IS_IMPLICIT_ABSTRACT_value;
     (*__z).value.lval = ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_IMPLICIT_ABSTRACT_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_IMPLICIT_ABSTRACT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_IMPLICIT_ABSTRACT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
@@ -31821,7 +31821,7 @@ unsafe fn register_class_ReflectionClass(
     let mut __z_0: *mut zval = &raw mut const_IS_EXPLICIT_ABSTRACT_value;
     (*__z_0).value.lval = ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_EXPLICIT_ABSTRACT_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_EXPLICIT_ABSTRACT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_EXPLICIT_ABSTRACT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
@@ -31847,7 +31847,7 @@ unsafe fn register_class_ReflectionClass(
     let mut __z_1: *mut zval = &raw mut const_IS_FINAL_value;
     (*__z_1).value.lval = ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_FINAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_FINAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_FINAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
@@ -31873,7 +31873,7 @@ unsafe fn register_class_ReflectionClass(
     let mut __z_2: *mut zval = &raw mut const_IS_READONLY_value;
     (*__z_2).value.lval = ((1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int) as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_READONLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_READONLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_READONLY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -31900,7 +31900,7 @@ unsafe fn register_class_ReflectionClass(
     (*__z_3).value.lval = ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
     let mut const_SKIP_INITIALIZATION_ON_SERIALIZE_name: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"SKIP_INITIALIZATION_ON_SERIALIZE\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -31926,7 +31926,7 @@ unsafe fn register_class_ReflectionClass(
     let mut __z_4: *mut zval = &raw mut const_SKIP_DESTRUCTOR_value;
     (*__z_4).value.lval = ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SKIP_DESTRUCTOR_name: *mut zend_string = zend_string_init_interned
+    let mut const_SKIP_DESTRUCTOR_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"SKIP_DESTRUCTOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -32106,7 +32106,7 @@ unsafe fn register_class_ReflectionObject(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionObject\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionObject\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -32320,7 +32320,7 @@ unsafe fn register_class_ReflectionProperty(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionProperty\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionProperty\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -32343,7 +32343,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z: *mut zval = &raw mut const_IS_STATIC_value;
     (*__z).value.lval = ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_STATIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_STATIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_STATIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -32369,7 +32369,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z_0: *mut zval = &raw mut const_IS_READONLY_value;
     (*__z_0).value.lval = ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_READONLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_READONLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_READONLY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -32395,7 +32395,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z_1: *mut zval = &raw mut const_IS_PUBLIC_value;
     (*__z_1).value.lval = ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PUBLIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PUBLIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PUBLIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -32421,7 +32421,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z_2: *mut zval = &raw mut const_IS_PROTECTED_value;
     (*__z_2).value.lval = ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PROTECTED_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PROTECTED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PROTECTED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -32447,7 +32447,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z_3: *mut zval = &raw mut const_IS_PRIVATE_value;
     (*__z_3).value.lval = ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PRIVATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PRIVATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PRIVATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -32473,7 +32473,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z_4: *mut zval = &raw mut const_IS_ABSTRACT_value;
     (*__z_4).value.lval = ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_ABSTRACT_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_ABSTRACT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_ABSTRACT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -32499,7 +32499,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z_5: *mut zval = &raw mut const_IS_PROTECTED_SET_value;
     (*__z_5).value.lval = ((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PROTECTED_SET_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PROTECTED_SET_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PROTECTED_SET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -32525,7 +32525,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z_6: *mut zval = &raw mut const_IS_PRIVATE_SET_value;
     (*__z_6).value.lval = ((1 as ::core::ffi::c_int) << 12 as ::core::ffi::c_int) as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PRIVATE_SET_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PRIVATE_SET_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PRIVATE_SET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -32551,7 +32551,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z_7: *mut zval = &raw mut const_IS_VIRTUAL_value;
     (*__z_7).value.lval = ((1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int) as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_VIRTUAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_VIRTUAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_VIRTUAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -32577,7 +32577,7 @@ unsafe fn register_class_ReflectionProperty(
     let mut __z_8: *mut zval = &raw mut const_IS_FINAL_value;
     (*__z_8).value.lval = ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_FINAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_FINAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_FINAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
@@ -32832,7 +32832,7 @@ unsafe fn register_class_ReflectionClassConstant(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionClassConstant\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionClassConstant\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -32855,7 +32855,7 @@ unsafe fn register_class_ReflectionClassConstant(
     let mut __z: *mut zval = &raw mut const_IS_PUBLIC_value;
     (*__z).value.lval = ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PUBLIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PUBLIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PUBLIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -32881,7 +32881,7 @@ unsafe fn register_class_ReflectionClassConstant(
     let mut __z_0: *mut zval = &raw mut const_IS_PROTECTED_value;
     (*__z_0).value.lval = ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PROTECTED_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PROTECTED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PROTECTED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -32907,7 +32907,7 @@ unsafe fn register_class_ReflectionClassConstant(
     let mut __z_1: *mut zval = &raw mut const_IS_PRIVATE_value;
     (*__z_1).value.lval = ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_PRIVATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_PRIVATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_PRIVATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -32933,7 +32933,7 @@ unsafe fn register_class_ReflectionClassConstant(
     let mut __z_2: *mut zval = &raw mut const_IS_FINAL_value;
     (*__z_2).value.lval = ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_FINAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_FINAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_FINAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
@@ -33131,7 +33131,7 @@ unsafe fn register_class_ReflectionParameter(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionParameter\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionParameter\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -33466,7 +33466,7 @@ unsafe fn register_class_ReflectionType(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionType\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -33625,7 +33625,7 @@ unsafe fn register_class_ReflectionNamedType(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionNamedType\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionNamedType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -33783,7 +33783,7 @@ unsafe fn register_class_ReflectionUnionType(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionUnionType\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionUnionType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -33941,7 +33941,7 @@ unsafe fn register_class_ReflectionIntersectionType(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionIntersectionType\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionIntersectionType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -34099,7 +34099,7 @@ unsafe fn register_class_ReflectionExtension(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionExtension\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionExtension\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -34276,7 +34276,7 @@ unsafe fn register_class_ReflectionZendExtension(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionZendExtension\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionZendExtension\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -34451,7 +34451,7 @@ unsafe fn register_class_ReflectionReference() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionReference\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionReference\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -34609,7 +34609,7 @@ unsafe fn register_class_ReflectionAttribute(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionAttribute\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionAttribute\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -34632,7 +34632,7 @@ unsafe fn register_class_ReflectionAttribute(
     let mut __z: *mut zval = &raw mut const_IS_INSTANCEOF_value;
     (*__z).value.lval = ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_INSTANCEOF_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_INSTANCEOF_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_INSTANCEOF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -34812,7 +34812,7 @@ unsafe fn register_class_ReflectionEnum(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionEnum\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionEnum\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -34970,7 +34970,7 @@ unsafe fn register_class_ReflectionEnumUnitCase(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionEnumUnitCase\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionEnumUnitCase\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -35128,7 +35128,7 @@ unsafe fn register_class_ReflectionEnumBackedCase(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionEnumBackedCase\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionEnumBackedCase\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -35284,7 +35284,7 @@ unsafe fn register_class_ReflectionFiber() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionFiber\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionFiber\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -35442,7 +35442,7 @@ unsafe fn register_class_ReflectionConstant(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReflectionConstant\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReflectionConstant\0" as *const u8 as *const ::core::ffi::c_char),
         true,

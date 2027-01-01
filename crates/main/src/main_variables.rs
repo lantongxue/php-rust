@@ -712,7 +712,7 @@ unsafe fn php_register_variable_quick(
     mut val: *mut zval,
     mut ht: *mut HashTable,
 ) {
-    let mut key: *mut zend_string = zend_string_init_interned.expect("non-null function pointer")(
+    let mut key: *mut zend_string = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         name,
         name_len,
         false,
@@ -10547,7 +10547,7 @@ unsafe fn php_auto_globals_create_request(mut name: *mut zend_string) -> bool {
 }
 pub unsafe fn php_startup_auto_globals() {
     zend_register_auto_global(
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"_GET\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -10557,7 +10557,7 @@ pub unsafe fn php_startup_auto_globals() {
         Some(php_auto_globals_create_get),
     );
     zend_register_auto_global(
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"_POST\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -10567,7 +10567,7 @@ pub unsafe fn php_startup_auto_globals() {
         Some(php_auto_globals_create_post),
     );
     zend_register_auto_global(
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"_COOKIE\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -10596,7 +10596,7 @@ pub unsafe fn php_startup_auto_globals() {
         Some(php_auto_globals_create_request),
     );
     zend_register_auto_global(
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"_FILES\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),

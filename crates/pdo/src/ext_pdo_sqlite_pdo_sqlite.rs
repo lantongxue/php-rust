@@ -725,7 +725,7 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
     let mut __z: *mut zval = &raw mut zvalue;
     (*__z).value.lval = value;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut name_str: *mut zend_string = zend_string_init_interned
+    let mut name_str: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         name, strlen(name), true_0 != 0
     ) as *mut zend_string;
@@ -762,7 +762,7 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
             IS_STRING_EX
         }) as uint32_t;
     if php_zend_type_core::ptr_is_present(message.is_null()) {
-        let mut message_str: *mut zend_string = zend_string_init_interned
+        let mut message_str: *mut zend_string = zend_string_init_interned.get()
             .expect("non-null function pointer")(
             message, strlen(message), true_0 != 0
         ) as *mut zend_string;
@@ -2899,7 +2899,7 @@ unsafe fn register_class_Pdo_Sqlite(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Pdo\\Sqlite\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Pdo\\Sqlite\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -2921,7 +2921,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z: *mut zval = &raw mut const_DETERMINISTIC_value;
     (*__z).value.lval = 0x800 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DETERMINISTIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_DETERMINISTIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DETERMINISTIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -2947,7 +2947,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_0: *mut zval = &raw mut const_OPEN_READONLY_value;
     (*__z_0).value.lval = 0x1 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPEN_READONLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPEN_READONLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"OPEN_READONLY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -2973,7 +2973,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_1: *mut zval = &raw mut const_OPEN_READWRITE_value;
     (*__z_1).value.lval = 0x2 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPEN_READWRITE_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPEN_READWRITE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"OPEN_READWRITE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -2999,7 +2999,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_2: *mut zval = &raw mut const_OPEN_CREATE_value;
     (*__z_2).value.lval = 0x4 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPEN_CREATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPEN_CREATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"OPEN_CREATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -3025,7 +3025,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_3: *mut zval = &raw mut const_ATTR_OPEN_FLAGS_value;
     (*__z_3).value.lval = PDO_SQLITE_ATTR_OPEN_FLAGS as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_OPEN_FLAGS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_OPEN_FLAGS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_OPEN_FLAGS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -3051,7 +3051,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_4: *mut zval = &raw mut const_ATTR_READONLY_STATEMENT_value;
     (*__z_4).value.lval = PDO_SQLITE_ATTR_READONLY_STATEMENT as ::core::ffi::c_int as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_READONLY_STATEMENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_READONLY_STATEMENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_READONLY_STATEMENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t).wrapping_sub(1 as size_t),
@@ -3077,7 +3077,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_5: *mut zval = &raw mut const_ATTR_EXTENDED_RESULT_CODES_value;
     (*__z_5).value.lval = PDO_SQLITE_ATTR_EXTENDED_RESULT_CODES as ::core::ffi::c_int as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_EXTENDED_RESULT_CODES_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_EXTENDED_RESULT_CODES_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_EXTENDED_RESULT_CODES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t).wrapping_sub(1 as size_t),
@@ -3103,7 +3103,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_6: *mut zval = &raw mut const_ATTR_BUSY_STATEMENT_value;
     (*__z_6).value.lval = PDO_SQLITE_ATTR_BUSY_STATEMENT as ::core::ffi::c_int as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_BUSY_STATEMENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_BUSY_STATEMENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_BUSY_STATEMENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -3129,7 +3129,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_7: *mut zval = &raw mut const_ATTR_EXPLAIN_STATEMENT_value;
     (*__z_7).value.lval = PDO_SQLITE_ATTR_EXPLAIN_STATEMENT as ::core::ffi::c_int as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_EXPLAIN_STATEMENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_EXPLAIN_STATEMENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_EXPLAIN_STATEMENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
@@ -3155,7 +3155,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_8: *mut zval = &raw mut const_ATTR_TRANSACTION_MODE_value;
     (*__z_8).value.lval = PDO_SQLITE_ATTR_TRANSACTION_MODE as ::core::ffi::c_int as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_TRANSACTION_MODE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_TRANSACTION_MODE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_TRANSACTION_MODE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t).wrapping_sub(1 as size_t),
@@ -3181,7 +3181,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_9: *mut zval = &raw mut const_TRANSACTION_MODE_DEFERRED_value;
     (*__z_9).value.lval = 0 as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_MODE_DEFERRED_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_MODE_DEFERRED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TRANSACTION_MODE_DEFERRED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t).wrapping_sub(1 as size_t),
@@ -3207,7 +3207,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_10: *mut zval = &raw mut const_TRANSACTION_MODE_IMMEDIATE_value;
     (*__z_10).value.lval = 1 as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_MODE_IMMEDIATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_MODE_IMMEDIATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TRANSACTION_MODE_IMMEDIATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t).wrapping_sub(1 as size_t),
@@ -3233,7 +3233,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_11: *mut zval = &raw mut const_TRANSACTION_MODE_EXCLUSIVE_value;
     (*__z_11).value.lval = 2 as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_MODE_EXCLUSIVE_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_MODE_EXCLUSIVE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TRANSACTION_MODE_EXCLUSIVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t).wrapping_sub(1 as size_t),
@@ -3259,7 +3259,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_12: *mut zval = &raw mut const_EXPLAIN_MODE_PREPARED_value;
     (*__z_12).value.lval = 0 as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXPLAIN_MODE_PREPARED_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXPLAIN_MODE_PREPARED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXPLAIN_MODE_PREPARED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t).wrapping_sub(1 as size_t),
@@ -3285,7 +3285,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_13: *mut zval = &raw mut const_EXPLAIN_MODE_EXPLAIN_value;
     (*__z_13).value.lval = 1 as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXPLAIN_MODE_EXPLAIN_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXPLAIN_MODE_EXPLAIN_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXPLAIN_MODE_EXPLAIN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
@@ -3311,7 +3311,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_14: *mut zval = &raw mut const_EXPLAIN_MODE_EXPLAIN_QUERY_PLAN_value;
     (*__z_14).value.lval = 2 as zend_long;
     (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXPLAIN_MODE_EXPLAIN_QUERY_PLAN_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXPLAIN_MODE_EXPLAIN_QUERY_PLAN_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXPLAIN_MODE_EXPLAIN_QUERY_PLAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t).wrapping_sub(1 as size_t),
@@ -3338,7 +3338,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_15: *mut zval = &raw mut const_OK_value;
     (*__z_15).value.lval = 0 as zend_long;
     (*__z_15).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OK_name: *mut zend_string = zend_string_init_interned
+    let mut const_OK_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"OK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t).wrapping_sub(1 as size_t),
@@ -3364,7 +3364,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_16: *mut zval = &raw mut const_DENY_value;
     (*__z_16).value.lval = 1 as zend_long;
     (*__z_16).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DENY_name: *mut zend_string = zend_string_init_interned
+    let mut const_DENY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DENY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
@@ -3390,7 +3390,7 @@ unsafe fn register_class_Pdo_Sqlite(
     let mut __z_17: *mut zval = &raw mut const_IGNORE_value;
     (*__z_17).value.lval = 2 as zend_long;
     (*__z_17).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IGNORE_name: *mut zend_string = zend_string_init_interned
+    let mut const_IGNORE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IGNORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),

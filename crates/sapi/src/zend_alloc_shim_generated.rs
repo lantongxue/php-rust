@@ -50,7 +50,7 @@ pub use php_zend_core::zend::zend_flf_handlers;
 
 
 #[no_mangle]
-pub static mut zend_jit_startup_ok: bool = false;
+pub static zend_jit_startup_ok: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 
 // Round 499: abort-stubs for the ext/lexbor symbols ext/dom calls
 // (HTML5 parser/serializer, CSS selectors, encoding). The dom core

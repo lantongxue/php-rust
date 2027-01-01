@@ -1382,7 +1382,7 @@ unsafe fn register_class_RedisSentinel() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1398,7 +1398,7 @@ unsafe fn register_class_RedisSentinel() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zend_class_entry>(),
         ZEND_ACC_NOT_SERIALIZABLE as uint32_t,
     );
-    let mut attribute_name_SensitiveParameter_func___construct_arg0_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_SensitiveParameter_func___construct_arg0_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

@@ -2674,7 +2674,7 @@ unsafe fn dom_register_prop_handler(
     mut name_len: size_t,
     mut hnd: *const dom_prop_handler,
 ) {
-    let mut str: *mut zend_string = zend_string_init_interned
+    let mut str: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(name, name_len, true_0 != 0)
         as *mut zend_string;
     zend_hash_add_new_ptr(
@@ -36605,7 +36605,7 @@ unsafe fn register_class_DOMDocumentType(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -36927,7 +36927,7 @@ unsafe fn register_class_DOMCdataSection(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37089,7 +37089,7 @@ unsafe fn register_class_DOMComment(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37249,7 +37249,7 @@ unsafe fn register_class_DOMParentNode() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37405,7 +37405,7 @@ unsafe fn register_class_DOMChildNode() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37561,7 +37561,7 @@ unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37585,7 +37585,7 @@ unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_DOCUMENT_POSITION_DISCONNECTED_value;
     (*__z).value.lval = 0x1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_DISCONNECTED_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_DISCONNECTED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37614,7 +37614,7 @@ unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_DOCUMENT_POSITION_PRECEDING_value;
     (*__z_0).value.lval = 0x2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_PRECEDING_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_PRECEDING_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37643,7 +37643,7 @@ unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_DOCUMENT_POSITION_FOLLOWING_value;
     (*__z_1).value.lval = 0x4 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_FOLLOWING_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_FOLLOWING_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37672,7 +37672,7 @@ unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_DOCUMENT_POSITION_CONTAINS_value;
     (*__z_2).value.lval = 0x8 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_CONTAINS_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_CONTAINS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37701,7 +37701,7 @@ unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_DOCUMENT_POSITION_CONTAINED_BY_value;
     (*__z_3).value.lval = 0x10 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_CONTAINED_BY_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_CONTAINED_BY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -37730,7 +37730,7 @@ unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
     let mut __z_4: *mut zval = &raw mut const_DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC_value;
     (*__z_4).value.lval = 0x20 as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -38434,7 +38434,7 @@ unsafe fn register_class_DOMNameSpaceNode() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -38871,7 +38871,7 @@ unsafe fn register_class_DOMImplementation() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -39034,7 +39034,7 @@ unsafe fn register_class_DOMDocumentFragment(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -39296,7 +39296,7 @@ unsafe fn register_class_DOMNodeList(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -39489,7 +39489,7 @@ unsafe fn register_class_DOMCharacterData(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -39776,7 +39776,7 @@ unsafe fn register_class_DOMAttr(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -40068,7 +40068,7 @@ unsafe fn register_class_DOMElement(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -40507,7 +40507,7 @@ unsafe fn register_class_DOMDocument(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -41281,7 +41281,7 @@ unsafe fn register_class_DOMException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -41466,7 +41466,7 @@ unsafe fn register_class_DOMText(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -41653,7 +41653,7 @@ unsafe fn register_class_DOMNamedNodeMap(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -41845,7 +41845,7 @@ unsafe fn register_class_DOMEntity(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -42156,7 +42156,7 @@ unsafe fn register_class_DOMEntityReference(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -42318,7 +42318,7 @@ unsafe fn register_class_DOMNotation(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -42527,7 +42527,7 @@ unsafe fn register_class_DOMProcessingInstruction(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -42735,7 +42735,7 @@ unsafe fn register_class_DOMXPath() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -42955,7 +42955,7 @@ unsafe fn register_class_Dom_ParentNode() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -43111,7 +43111,7 @@ unsafe fn register_class_Dom_ChildNode() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -43267,7 +43267,7 @@ unsafe fn register_class_Dom_Implementation() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -43427,7 +43427,7 @@ unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -43451,7 +43451,7 @@ unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_DOCUMENT_POSITION_DISCONNECTED_value;
     (*__z).value.lval = 0x1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_DISCONNECTED_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_DISCONNECTED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -43480,7 +43480,7 @@ unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_DOCUMENT_POSITION_PRECEDING_value;
     (*__z_0).value.lval = 0x2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_PRECEDING_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_PRECEDING_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -43509,7 +43509,7 @@ unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_DOCUMENT_POSITION_FOLLOWING_value;
     (*__z_1).value.lval = 0x4 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_FOLLOWING_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_FOLLOWING_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -43538,7 +43538,7 @@ unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_DOCUMENT_POSITION_CONTAINS_value;
     (*__z_2).value.lval = 0x8 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_CONTAINS_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_CONTAINS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -43567,7 +43567,7 @@ unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_DOCUMENT_POSITION_CONTAINED_BY_value;
     (*__z_3).value.lval = 0x10 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_CONTAINED_BY_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_CONTAINED_BY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -43596,7 +43596,7 @@ unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
     let mut __z_4: *mut zval = &raw mut const_DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC_value;
     (*__z_4).value.lval = 0x20 as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -44194,7 +44194,7 @@ unsafe fn register_class_Dom_NodeList(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -44387,7 +44387,7 @@ unsafe fn register_class_Dom_NamedNodeMap(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -44580,7 +44580,7 @@ unsafe fn register_class_Dom_DtdNamedNodeMap(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -44773,7 +44773,7 @@ unsafe fn register_class_Dom_HTMLCollection(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -45071,7 +45071,7 @@ unsafe fn register_class_Dom_Element(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -45729,7 +45729,7 @@ unsafe fn register_class_Dom_HTMLElement(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -45890,7 +45890,7 @@ unsafe fn register_class_Dom_Attr(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -46223,7 +46223,7 @@ unsafe fn register_class_Dom_CharacterData(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -46510,7 +46510,7 @@ unsafe fn register_class_Dom_Text(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -46696,7 +46696,7 @@ unsafe fn register_class_Dom_CDATASection(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -46857,7 +46857,7 @@ unsafe fn register_class_Dom_ProcessingInstruction(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -47044,7 +47044,7 @@ unsafe fn register_class_Dom_Comment(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -47206,7 +47206,7 @@ unsafe fn register_class_Dom_DocumentType(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -47536,7 +47536,7 @@ unsafe fn register_class_Dom_DocumentFragment(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -47833,7 +47833,7 @@ unsafe fn register_class_Dom_Entity(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -48069,7 +48069,7 @@ unsafe fn register_class_Dom_EntityReference(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -48230,7 +48230,7 @@ unsafe fn register_class_Dom_Notation(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -48440,7 +48440,7 @@ unsafe fn register_class_Dom_Document(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49057,7 +49057,7 @@ unsafe fn register_class_Dom_HTMLDocument(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49219,7 +49219,7 @@ unsafe fn register_class_Dom_XMLDocument(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49480,7 +49480,7 @@ unsafe fn register_class_Dom_TokenList(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49689,7 +49689,7 @@ unsafe fn register_class_Dom_NamespaceInfo() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -49935,7 +49935,7 @@ unsafe fn register_class_Dom_XPath() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

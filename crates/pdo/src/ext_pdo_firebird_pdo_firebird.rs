@@ -821,7 +821,7 @@ unsafe fn register_class_Pdo_Firebird(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -845,7 +845,7 @@ unsafe fn register_class_Pdo_Firebird(
     let mut __z: *mut zval = &raw mut const_ATTR_DATE_FORMAT_value;
     (*__z).value.lval = PDO_FB_ATTR_DATE_FORMAT as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_DATE_FORMAT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_DATE_FORMAT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -874,7 +874,7 @@ unsafe fn register_class_Pdo_Firebird(
     let mut __z_0: *mut zval = &raw mut const_ATTR_TIME_FORMAT_value;
     (*__z_0).value.lval = PDO_FB_ATTR_TIME_FORMAT as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_TIME_FORMAT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_TIME_FORMAT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -904,7 +904,7 @@ unsafe fn register_class_Pdo_Firebird(
     (*__z_1).value.lval = PDO_FB_ATTR_TIMESTAMP_FORMAT as ::core::ffi::c_int
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_TIMESTAMP_FORMAT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_TIMESTAMP_FORMAT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -934,7 +934,7 @@ unsafe fn register_class_Pdo_Firebird(
     (*__z_2).value.lval = PDO_FB_TRANSACTION_ISOLATION_LEVEL as ::core::ffi::c_int
         as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_ISOLATION_LEVEL_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_ISOLATION_LEVEL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -963,7 +963,7 @@ unsafe fn register_class_Pdo_Firebird(
     let mut __z_3: *mut zval = &raw mut const_READ_COMMITTED_value;
     (*__z_3).value.lval = PDO_FB_READ_COMMITTED as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_READ_COMMITTED_name: *mut zend_string = zend_string_init_interned
+    let mut const_READ_COMMITTED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -992,7 +992,7 @@ unsafe fn register_class_Pdo_Firebird(
     let mut __z_4: *mut zval = &raw mut const_REPEATABLE_READ_value;
     (*__z_4).value.lval = PDO_FB_REPEATABLE_READ as ::core::ffi::c_int as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REPEATABLE_READ_name: *mut zend_string = zend_string_init_interned
+    let mut const_REPEATABLE_READ_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1021,7 +1021,7 @@ unsafe fn register_class_Pdo_Firebird(
     let mut __z_5: *mut zval = &raw mut const_SERIALIZABLE_value;
     (*__z_5).value.lval = PDO_FB_SERIALIZABLE as ::core::ffi::c_int as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZABLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_SERIALIZABLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1050,7 +1050,7 @@ unsafe fn register_class_Pdo_Firebird(
     let mut __z_6: *mut zval = &raw mut const_WRITABLE_TRANSACTION_value;
     (*__z_6).value.lval = PDO_FB_WRITABLE_TRANSACTION as ::core::ffi::c_int as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_WRITABLE_TRANSACTION_name: *mut zend_string = zend_string_init_interned
+    let mut const_WRITABLE_TRANSACTION_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

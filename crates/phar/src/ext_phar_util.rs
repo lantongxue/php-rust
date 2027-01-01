@@ -4237,7 +4237,7 @@ pub unsafe fn phar_add_virtual_dirs(
         }
         if php_zend_type_core::flags_any_set(zval_gc_flags((*phar).virtual_dirs.gc.u.type_info), GC_PERSISTENT as uint32_t)
         {
-            str = zend_string_init_interned
+            str = zend_string_init_interned.get()
                 .expect(
                     "non-null function pointer",
                 )(filename, filename_len, true)

@@ -5112,7 +5112,7 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
     (*executor_globals.as_ptr()).delayed_oom.state = ZEND_OOM_STATE_NONE;
     report_memleaks = core_globals.report_memleaks;
     (*executor_globals.as_ptr()).current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
-    if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
+    if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
         zend_observer_fcall_end_all();
     }
     if core_globals.modules_activated {

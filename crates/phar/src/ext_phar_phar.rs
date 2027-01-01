@@ -3445,7 +3445,7 @@ unsafe fn phar_parse_pharfile(
             );
         phar_set_inode(&raw mut entry);
         if (*mydata).is_persistent() != 0 {
-            str = zend_string_init_interned
+            str = zend_string_init_interned.get()
                 .expect(
                     "non-null function pointer",
                 )(
@@ -3600,7 +3600,7 @@ unsafe fn phar_parse_pharfile(
             }
         }
         if (*mydata).is_persistent() != 0 {
-            str = zend_string_init_interned
+            str = zend_string_init_interned.get()
                 .expect(
                     "non-null function pointer",
                 )(alias, alias_len, true) as *mut zend_string;
@@ -3618,7 +3618,7 @@ unsafe fn phar_parse_pharfile(
         (*mydata).set_is_temporary_alias(1 as uint32_t as uint32_t);
     }
     if (*mydata).is_persistent() != 0 {
-        str = zend_string_init_interned
+        str = zend_string_init_interned.get()
             .expect(
                 "non-null function pointer",
             )((*mydata).fname, fname_len, true)

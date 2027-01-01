@@ -3358,7 +3358,7 @@ pub unsafe fn php_register_url_stream_wrapper(
     {
         return FAILURE;
     }
-    str = zend_string_init_interned.expect("non-null function pointer")(
+    str = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         protocol,
         protocol_len,
         true,

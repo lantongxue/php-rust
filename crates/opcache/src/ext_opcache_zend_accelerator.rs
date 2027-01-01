@@ -8719,7 +8719,7 @@ unsafe fn accel_preload(
                 (*script).script.main_op_array.last = 1 as uint32_t;
                 (*script).script.main_op_array.last_literal = 1 as ::core::ffi::c_int;
                 (*script).script.main_op_array.T =
-                    (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int))
+                    (zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int))
                         as ::core::ffi::c_int as uint32_t;
                 (*script).script.main_op_array.literals = (*script)
                     .script

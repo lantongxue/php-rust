@@ -7455,7 +7455,7 @@ pub unsafe fn request_startup() {
     // in php_module_startup after zend_startup_modules /
     // zend_startup_extensions, main/main.c:2418). The harness
     // mirrored zend_observer_startup (round 21) but never the
-    // post_startup, so zend_observer_fcall_op_array_extension
+    // post_startup, so zend_observer_fcall_op_array_extension.get()
     // stayed -1 and no fcall observer ever fired — invisible until
     // ext/zend_test landed as a shared cdylib this round and its
     // observer_* suite (59 tests) showed begin/end handlers
@@ -12275,7 +12275,7 @@ unsafe fn request_tail() {
     // ext/zend_test's observer_error_* end tags were missing
     // after fatals. EG(current_execute_data) is nulled first,
     // like C (it points into the bailed-out stack).
-    if ob::zend_observer_fcall_op_array_extension != -1 {
+    if ob::zend_observer_fcall_op_array_extension.get() != -1 {
         (*ea::executor_globals.as_ptr()).current_execute_data = std::ptr::null_mut();
         ob::zend_observer_fcall_end_all();
     }

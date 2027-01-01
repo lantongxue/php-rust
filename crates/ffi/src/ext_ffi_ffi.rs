@@ -15849,7 +15849,7 @@ unsafe fn zend_ffi_preload(
 }
 static mut prev_zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
 pub unsafe fn ffi_fixup_temporaries() -> zend_result {
-    if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
+    if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
         (*zend_ffi_new_fn.as_ptr()).T = (*zend_ffi_new_fn.as_ptr()).T.wrapping_add(1);
         (*zend_ffi_cast_fn.as_ptr()).T = (*zend_ffi_cast_fn.as_ptr()).T.wrapping_add(1);
         (*zend_ffi_type_fn.as_ptr()).T = (*zend_ffi_type_fn.as_ptr()).T.wrapping_add(1);
@@ -27412,7 +27412,7 @@ unsafe fn register_class_FFI() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27436,7 +27436,7 @@ unsafe fn register_class_FFI() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const___BIGGEST_ALIGNMENT___value;
     (*__z).value.lval = 16 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const___BIGGEST_ALIGNMENT___name: *mut zend_string = zend_string_init_interned
+    let mut const___BIGGEST_ALIGNMENT___name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27601,7 +27601,7 @@ unsafe fn register_class_FFI_CData() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27760,7 +27760,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27784,7 +27784,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_TYPE_VOID_value;
     (*__z).value.lval = ZEND_FFI_TYPE_VOID as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_VOID_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_VOID_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27813,7 +27813,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_TYPE_FLOAT_value;
     (*__z_0).value.lval = ZEND_FFI_TYPE_FLOAT as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_FLOAT_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_FLOAT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27842,7 +27842,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_TYPE_DOUBLE_value;
     (*__z_1).value.lval = ZEND_FFI_TYPE_DOUBLE as ::core::ffi::c_int as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_DOUBLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_DOUBLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27871,7 +27871,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_TYPE_LONGDOUBLE_value;
     (*__z_2).value.lval = ZEND_FFI_TYPE_LONGDOUBLE as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_LONGDOUBLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_LONGDOUBLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27900,7 +27900,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_TYPE_UINT8_value;
     (*__z_3).value.lval = ZEND_FFI_TYPE_UINT8 as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_UINT8_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_UINT8_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27929,7 +27929,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_4: *mut zval = &raw mut const_TYPE_SINT8_value;
     (*__z_4).value.lval = ZEND_FFI_TYPE_SINT8 as ::core::ffi::c_int as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_SINT8_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_SINT8_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27958,7 +27958,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_5: *mut zval = &raw mut const_TYPE_UINT16_value;
     (*__z_5).value.lval = ZEND_FFI_TYPE_UINT16 as ::core::ffi::c_int as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_UINT16_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_UINT16_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -27987,7 +27987,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_6: *mut zval = &raw mut const_TYPE_SINT16_value;
     (*__z_6).value.lval = ZEND_FFI_TYPE_SINT16 as ::core::ffi::c_int as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_SINT16_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_SINT16_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28016,7 +28016,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_7: *mut zval = &raw mut const_TYPE_UINT32_value;
     (*__z_7).value.lval = ZEND_FFI_TYPE_UINT32 as ::core::ffi::c_int as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_UINT32_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_UINT32_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28045,7 +28045,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_8: *mut zval = &raw mut const_TYPE_SINT32_value;
     (*__z_8).value.lval = ZEND_FFI_TYPE_SINT32 as ::core::ffi::c_int as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_SINT32_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_SINT32_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28074,7 +28074,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_9: *mut zval = &raw mut const_TYPE_UINT64_value;
     (*__z_9).value.lval = ZEND_FFI_TYPE_UINT64 as ::core::ffi::c_int as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_UINT64_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_UINT64_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28103,7 +28103,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_10: *mut zval = &raw mut const_TYPE_SINT64_value;
     (*__z_10).value.lval = ZEND_FFI_TYPE_SINT64 as ::core::ffi::c_int as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_SINT64_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_SINT64_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28132,7 +28132,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_11: *mut zval = &raw mut const_TYPE_ENUM_value;
     (*__z_11).value.lval = ZEND_FFI_TYPE_ENUM as ::core::ffi::c_int as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_ENUM_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_ENUM_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28161,7 +28161,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_12: *mut zval = &raw mut const_TYPE_BOOL_value;
     (*__z_12).value.lval = ZEND_FFI_TYPE_BOOL as ::core::ffi::c_int as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_BOOL_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_BOOL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28190,7 +28190,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_13: *mut zval = &raw mut const_TYPE_CHAR_value;
     (*__z_13).value.lval = ZEND_FFI_TYPE_CHAR as ::core::ffi::c_int as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_CHAR_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_CHAR_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28219,7 +28219,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_14: *mut zval = &raw mut const_TYPE_POINTER_value;
     (*__z_14).value.lval = ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as zend_long;
     (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_POINTER_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_POINTER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28248,7 +28248,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_15: *mut zval = &raw mut const_TYPE_FUNC_value;
     (*__z_15).value.lval = ZEND_FFI_TYPE_FUNC as ::core::ffi::c_int as zend_long;
     (*__z_15).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_FUNC_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_FUNC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28277,7 +28277,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_16: *mut zval = &raw mut const_TYPE_ARRAY_value;
     (*__z_16).value.lval = ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as zend_long;
     (*__z_16).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_ARRAY_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_ARRAY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28306,7 +28306,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_17: *mut zval = &raw mut const_TYPE_STRUCT_value;
     (*__z_17).value.lval = ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as zend_long;
     (*__z_17).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPE_STRUCT_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPE_STRUCT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28336,7 +28336,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     (*__z_18).value.lval = ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
         as zend_long;
     (*__z_18).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_CONST_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_CONST_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28366,7 +28366,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     (*__z_19).value.lval = ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int)
         as zend_long;
     (*__z_19).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_INCOMPLETE_TAG_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_INCOMPLETE_TAG_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28396,7 +28396,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     (*__z_20).value.lval = ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int)
         as zend_long;
     (*__z_20).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_VARIADIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_VARIADIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28426,7 +28426,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     (*__z_21).value.lval = ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
         as zend_long;
     (*__z_21).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_INCOMPLETE_ARRAY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_INCOMPLETE_ARRAY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28456,7 +28456,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     (*__z_22).value.lval = ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
         as zend_long;
     (*__z_22).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_VLA_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_VLA_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28486,7 +28486,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     (*__z_23).value.lval = ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int)
         as zend_long;
     (*__z_23).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_UNION_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_UNION_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28516,7 +28516,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     (*__z_24).value.lval = ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int)
         as zend_long;
     (*__z_24).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_PACKED_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_PACKED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28546,7 +28546,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     (*__z_25).value.lval = ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int)
         as zend_long;
     (*__z_25).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_MS_STRUCT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_MS_STRUCT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28576,7 +28576,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     (*__z_26).value.lval = ((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
         as zend_long;
     (*__z_26).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_GCC_STRUCT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_GCC_STRUCT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28605,7 +28605,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_27: *mut zval = &raw mut const_ABI_DEFAULT_value;
     (*__z_27).value.lval = 0 as zend_long;
     (*__z_27).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_DEFAULT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_DEFAULT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28634,7 +28634,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_28: *mut zval = &raw mut const_ABI_CDECL_value;
     (*__z_28).value.lval = 1 as zend_long;
     (*__z_28).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_CDECL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_CDECL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28663,7 +28663,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_29: *mut zval = &raw mut const_ABI_FASTCALL_value;
     (*__z_29).value.lval = 2 as zend_long;
     (*__z_29).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_FASTCALL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_FASTCALL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28692,7 +28692,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_30: *mut zval = &raw mut const_ABI_THISCALL_value;
     (*__z_30).value.lval = 3 as zend_long;
     (*__z_30).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_THISCALL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_THISCALL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28721,7 +28721,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_31: *mut zval = &raw mut const_ABI_STDCALL_value;
     (*__z_31).value.lval = 4 as zend_long;
     (*__z_31).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_STDCALL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_STDCALL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28750,7 +28750,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_32: *mut zval = &raw mut const_ABI_PASCAL_value;
     (*__z_32).value.lval = 5 as zend_long;
     (*__z_32).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_PASCAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_PASCAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28779,7 +28779,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_33: *mut zval = &raw mut const_ABI_REGISTER_value;
     (*__z_33).value.lval = 6 as zend_long;
     (*__z_33).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_REGISTER_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_REGISTER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28808,7 +28808,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_34: *mut zval = &raw mut const_ABI_MS_value;
     (*__z_34).value.lval = 7 as zend_long;
     (*__z_34).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_MS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_MS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28837,7 +28837,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_35: *mut zval = &raw mut const_ABI_SYSV_value;
     (*__z_35).value.lval = 8 as zend_long;
     (*__z_35).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_SYSV_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_SYSV_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -28866,7 +28866,7 @@ unsafe fn register_class_FFI_CType() -> *mut zend_class_entry {
     let mut __z_36: *mut zval = &raw mut const_ABI_VECTORCALL_value;
     (*__z_36).value.lval = 9 as zend_long;
     (*__z_36).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ABI_VECTORCALL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ABI_VECTORCALL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -29033,7 +29033,7 @@ unsafe fn register_class_FFI_Exception(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -29194,7 +29194,7 @@ unsafe fn register_class_FFI_ParserException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

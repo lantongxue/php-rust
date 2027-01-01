@@ -5590,7 +5590,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce.name = zend_string_init_interned
+    tmp_ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -5797,7 +5797,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_0.name = zend_string_init_interned
+    tmp_ce_0.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -5953,7 +5953,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_1.name = zend_string_init_interned
+    tmp_ce_1.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6109,7 +6109,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_2.name = zend_string_init_interned
+    tmp_ce_2.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6343,7 +6343,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_3.name = zend_string_init_interned
+    tmp_ce_3.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6555,7 +6555,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_4.name = zend_string_init_interned
+    tmp_ce_4.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6711,7 +6711,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_5.name = zend_string_init_interned
+    tmp_ce_5.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6917,7 +6917,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_6.name = zend_string_init_interned
+    tmp_ce_6.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7073,7 +7073,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_7.name = zend_string_init_interned
+    tmp_ce_7.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7229,7 +7229,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_8.name = zend_string_init_interned
+    tmp_ce_8.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7385,7 +7385,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_9.name = zend_string_init_interned
+    tmp_ce_9.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7541,7 +7541,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce_10.name = zend_string_init_interned
+    tmp_ce_10.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7621,7 +7621,7 @@ unsafe fn register_classes() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce_exception.name = zend_string_init_interned
+    ce_exception.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

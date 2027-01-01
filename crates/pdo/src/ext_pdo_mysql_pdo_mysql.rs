@@ -1069,7 +1069,7 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
     let mut __z: *mut zval = &raw mut zvalue;
     (*__z).value.lval = value;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut name_str: *mut zend_string = zend_string_init_interned
+    let mut name_str: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         name, strlen(name), true_0 != 0
     ) as *mut zend_string;
@@ -1106,7 +1106,7 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
             IS_STRING_EX
         }) as uint32_t;
     if php_zend_type_core::ptr_is_present(message.is_null()) {
-        let mut message_str: *mut zend_string = zend_string_init_interned
+        let mut message_str: *mut zend_string = zend_string_init_interned.get()
             .expect("non-null function pointer")(
             message, strlen(message), true_0 != 0
         ) as *mut zend_string;
@@ -1691,7 +1691,7 @@ unsafe fn register_class_Pdo_Mysql(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Pdo\\Mysql\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Pdo\\Mysql\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -1713,7 +1713,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z: *mut zval = &raw mut const_ATTR_USE_BUFFERED_QUERY_value;
     (*__z).value.lval = PDO_MYSQL_ATTR_USE_BUFFERED_QUERY as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_USE_BUFFERED_QUERY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_USE_BUFFERED_QUERY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_USE_BUFFERED_QUERY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t).wrapping_sub(1 as size_t),
@@ -1739,7 +1739,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_0: *mut zval = &raw mut const_ATTR_LOCAL_INFILE_value;
     (*__z_0).value.lval = PDO_MYSQL_ATTR_LOCAL_INFILE as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_LOCAL_INFILE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_LOCAL_INFILE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_LOCAL_INFILE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -1765,7 +1765,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_1: *mut zval = &raw mut const_ATTR_INIT_COMMAND_value;
     (*__z_1).value.lval = PDO_MYSQL_ATTR_INIT_COMMAND as ::core::ffi::c_int as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_INIT_COMMAND_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_INIT_COMMAND_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_INIT_COMMAND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -1791,7 +1791,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_2: *mut zval = &raw mut const_ATTR_COMPRESS_value;
     (*__z_2).value.lval = PDO_MYSQL_ATTR_COMPRESS as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_COMPRESS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_COMPRESS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_COMPRESS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -1817,7 +1817,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_3: *mut zval = &raw mut const_ATTR_DIRECT_QUERY_value;
     (*__z_3).value.lval = PDO_ATTR_EMULATE_PREPARES as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_DIRECT_QUERY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_DIRECT_QUERY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_DIRECT_QUERY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -1843,7 +1843,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_4: *mut zval = &raw mut const_ATTR_FOUND_ROWS_value;
     (*__z_4).value.lval = PDO_MYSQL_ATTR_FOUND_ROWS as ::core::ffi::c_int as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_FOUND_ROWS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_FOUND_ROWS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_FOUND_ROWS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -1869,7 +1869,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_5: *mut zval = &raw mut const_ATTR_IGNORE_SPACE_value;
     (*__z_5).value.lval = PDO_MYSQL_ATTR_IGNORE_SPACE as ::core::ffi::c_int as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_IGNORE_SPACE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_IGNORE_SPACE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_IGNORE_SPACE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -1895,7 +1895,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_6: *mut zval = &raw mut const_ATTR_SSL_KEY_value;
     (*__z_6).value.lval = PDO_MYSQL_ATTR_SSL_KEY as ::core::ffi::c_int as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SSL_KEY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SSL_KEY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_SSL_KEY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -1921,7 +1921,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_7: *mut zval = &raw mut const_ATTR_SSL_CERT_value;
     (*__z_7).value.lval = PDO_MYSQL_ATTR_SSL_CERT as ::core::ffi::c_int as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SSL_CERT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SSL_CERT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_SSL_CERT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -1947,7 +1947,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_8: *mut zval = &raw mut const_ATTR_SSL_CA_value;
     (*__z_8).value.lval = PDO_MYSQL_ATTR_SSL_CA as ::core::ffi::c_int as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SSL_CA_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SSL_CA_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_SSL_CA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -1973,7 +1973,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_9: *mut zval = &raw mut const_ATTR_SSL_CAPATH_value;
     (*__z_9).value.lval = PDO_MYSQL_ATTR_SSL_CAPATH as ::core::ffi::c_int as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SSL_CAPATH_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SSL_CAPATH_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_SSL_CAPATH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -1999,7 +1999,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_10: *mut zval = &raw mut const_ATTR_SSL_CIPHER_value;
     (*__z_10).value.lval = PDO_MYSQL_ATTR_SSL_CIPHER as ::core::ffi::c_int as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SSL_CIPHER_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SSL_CIPHER_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_SSL_CIPHER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -2025,7 +2025,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_11: *mut zval = &raw mut const_ATTR_SERVER_PUBLIC_KEY_value;
     (*__z_11).value.lval = PDO_MYSQL_ATTR_SERVER_PUBLIC_KEY as ::core::ffi::c_int as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SERVER_PUBLIC_KEY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SERVER_PUBLIC_KEY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_SERVER_PUBLIC_KEY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t).wrapping_sub(1 as size_t),
@@ -2051,7 +2051,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_12: *mut zval = &raw mut const_ATTR_MULTI_STATEMENTS_value;
     (*__z_12).value.lval = PDO_MYSQL_ATTR_MULTI_STATEMENTS as ::core::ffi::c_int as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_MULTI_STATEMENTS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_MULTI_STATEMENTS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_MULTI_STATEMENTS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t).wrapping_sub(1 as size_t),
@@ -2077,7 +2077,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_13: *mut zval = &raw mut const_ATTR_SSL_VERIFY_SERVER_CERT_value;
     (*__z_13).value.lval = PDO_MYSQL_ATTR_SSL_VERIFY_SERVER_CERT as ::core::ffi::c_int as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SSL_VERIFY_SERVER_CERT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SSL_VERIFY_SERVER_CERT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_SSL_VERIFY_SERVER_CERT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t).wrapping_sub(1 as size_t),
@@ -2103,7 +2103,7 @@ unsafe fn register_class_Pdo_Mysql(
     let mut __z_14: *mut zval = &raw mut const_ATTR_LOCAL_INFILE_DIRECTORY_value;
     (*__z_14).value.lval = PDO_MYSQL_ATTR_LOCAL_INFILE_DIRECTORY as ::core::ffi::c_int as zend_long;
     (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_LOCAL_INFILE_DIRECTORY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_LOCAL_INFILE_DIRECTORY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTR_LOCAL_INFILE_DIRECTORY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t).wrapping_sub(1 as size_t),

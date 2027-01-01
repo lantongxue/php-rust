@@ -922,7 +922,7 @@ unsafe fn register_class_Pdo_Dblib(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -946,7 +946,7 @@ unsafe fn register_class_Pdo_Dblib(
     (*__z).value.lval = PDO_DBLIB_ATTR_CONNECTION_TIMEOUT as ::core::ffi::c_int
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_CONNECTION_TIMEOUT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_CONNECTION_TIMEOUT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -976,7 +976,7 @@ unsafe fn register_class_Pdo_Dblib(
     (*__z_0).value.lval = PDO_DBLIB_ATTR_QUERY_TIMEOUT as ::core::ffi::c_int
         as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_QUERY_TIMEOUT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_QUERY_TIMEOUT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1006,7 +1006,7 @@ unsafe fn register_class_Pdo_Dblib(
     (*__z_1).value.lval = PDO_DBLIB_ATTR_STRINGIFY_UNIQUEIDENTIFIER as ::core::ffi::c_int
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_STRINGIFY_UNIQUEIDENTIFIER_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_STRINGIFY_UNIQUEIDENTIFIER_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1035,7 +1035,7 @@ unsafe fn register_class_Pdo_Dblib(
     let mut __z_2: *mut zval = &raw mut const_ATTR_VERSION_value;
     (*__z_2).value.lval = PDO_DBLIB_ATTR_VERSION as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_VERSION_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_VERSION_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1064,7 +1064,7 @@ unsafe fn register_class_Pdo_Dblib(
     let mut __z_3: *mut zval = &raw mut const_ATTR_TDS_VERSION_value;
     (*__z_3).value.lval = PDO_DBLIB_ATTR_TDS_VERSION as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_TDS_VERSION_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_TDS_VERSION_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1094,7 +1094,7 @@ unsafe fn register_class_Pdo_Dblib(
     (*__z_4).value.lval = PDO_DBLIB_ATTR_SKIP_EMPTY_ROWSETS as ::core::ffi::c_int
         as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_SKIP_EMPTY_ROWSETS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_SKIP_EMPTY_ROWSETS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1124,7 +1124,7 @@ unsafe fn register_class_Pdo_Dblib(
     (*__z_5).value.lval = PDO_DBLIB_ATTR_DATETIME_CONVERT as ::core::ffi::c_int
         as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTR_DATETIME_CONVERT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTR_DATETIME_CONVERT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
