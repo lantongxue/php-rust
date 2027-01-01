@@ -1944,23 +1944,19 @@ fn spl_fixed_array_from_obj(
         as *mut spl_fixedarray_object;
 }
 fn spl_fixedarray_empty(mut array: *mut spl_fixedarray) -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*array).elements.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(array).elements.is_null()) {
         return false_0 != 0;
     }
     return true_0 != 0;
     }
-}
 fn spl_fixedarray_resize_in_progress(array: &spl_fixedarray) -> bool {
     return php_zend_type_core::value_is_nonnegative((*array).cached_resize);
 }
 fn spl_fixedarray_default_ctor(mut array: *mut spl_fixedarray) {
-    unsafe {
-    (*array).size = 0 as zend_long;
-    (*array).elements = ::core::ptr::null_mut::<zval>();
-    (*array).cached_resize = -(1 as ::core::ffi::c_int) as zend_long;
+    php_zend_helpers::ptr_mut(array).size = 0 as zend_long;
+    php_zend_helpers::ptr_mut(array).elements = ::core::ptr::null_mut::<zval>();
+    php_zend_helpers::ptr_mut(array).cached_resize = -(1 as ::core::ffi::c_int) as zend_long;
     }
-}
 fn spl_fixedarray_init_elems(
     mut array: *mut spl_fixedarray,
     mut from: zend_long,
@@ -3485,10 +3481,8 @@ pub fn zim_SplFixedArray_getIterator(
 }
 use crate::ext_spl_array::spl_array_it_dtor as spl_fixedarray_it_dtor;
 fn spl_fixedarray_it_rewind(mut iter: *mut zend_object_iterator) {
-    unsafe {
-    (*(iter as *mut spl_fixedarray_it)).current = 0 as zend_long;
+    php_zend_helpers::ptr_mut((iter as *mut spl_fixedarray_it)).current = 0 as zend_long;
     }
-}
 fn spl_fixedarray_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
     unsafe {
     let mut iterator: *mut spl_fixedarray_it = iter as *mut spl_fixedarray_it;
@@ -3527,12 +3521,10 @@ fn spl_fixedarray_it_get_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
-    unsafe {
     let mut __z: *mut zval = key;
-    (*__z).value.lval = (*(iter as *mut spl_fixedarray_it)).current;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut((iter as *mut spl_fixedarray_it)).current;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
-}
 fn spl_fixedarray_it_move_forward(mut iter: *mut zend_object_iterator) {
     unsafe {
     let ref mut fresh6 = (*(iter as *mut spl_fixedarray_it)).current;

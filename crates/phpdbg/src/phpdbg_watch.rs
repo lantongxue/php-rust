@@ -1431,43 +1431,37 @@ pub fn phpdbg_set_zval_watchpoint(
     mut zv: *mut zval,
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
-    unsafe {
     phpdbg_set_addr_watchpoint(
         zv as *mut ::core::ffi::c_void,
         (::core::mem::size_of::<zval>() as size_t)
             .wrapping_sub(::core::mem::size_of::<uint32_t>() as size_t),
         watch,
     );
-    (*watch).type_0 = WATCH_ON_ZVAL;
+    php_zend_helpers::ptr_mut(watch).type_0 = WATCH_ON_ZVAL;
     }
-}
 pub fn phpdbg_set_bucket_watchpoint(
     mut bucket: *mut Bucket,
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
-    unsafe {
     phpdbg_set_addr_watchpoint(
         bucket as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<Bucket>() as size_t,
         watch,
     );
-    (*watch).type_0 = WATCH_ON_BUCKET;
+    php_zend_helpers::ptr_mut(watch).type_0 = WATCH_ON_BUCKET;
     }
-}
 pub fn phpdbg_set_ht_watchpoint(
     mut ht: *mut HashTable,
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
-    unsafe {
     phpdbg_set_addr_watchpoint(
         (ht as *mut ::core::ffi::c_char).wrapping_offset(HT_WATCH_OFFSET as isize)
             as *mut ::core::ffi::c_void,
         (::core::mem::size_of::<HashTable>() as size_t).wrapping_sub(HT_WATCH_OFFSET),
         watch,
     );
-    (*watch).type_0 = WATCH_ON_HASHTABLE;
+    php_zend_helpers::ptr_mut(watch).type_0 = WATCH_ON_HASHTABLE;
     }
-}
 pub fn phpdbg_watch_backup_data(mut watch: *mut phpdbg_watchpoint_t) {
     unsafe {
     match (*watch).type_0 as ::core::ffi::c_uint {

@@ -1784,20 +1784,18 @@ fn ct_eval_type_check(
     mut type_mask: uint32_t,
     mut op1: *mut zval,
 ) {
-    unsafe {
     let mut type_0: uint32_t = zval_get_type(op1) as uint32_t;
     if type_0 == PARTIAL_ARRAY as uint8_t as uint32_t {
         type_0 = IS_ARRAY as uint32_t;
     } else if type_0 == PARTIAL_OBJECT as uint8_t as uint32_t {
         type_0 = IS_OBJECT as uint32_t;
     }
-    (*result).u1.type_info = (if type_mask >> type_0 & 1 as uint32_t != 0 {
+    php_zend_helpers::ptr_mut(result).u1.type_info = (if type_mask >> type_0 & 1 as uint32_t != 0 {
         IS_TRUE
     } else {
         IS_FALSE
     }) as uint32_t;
     }
-}
 #[inline]
 fn ct_eval_in_array(
     mut result: *mut zval,
@@ -4649,15 +4647,13 @@ fn sccp_context_init(
     }
 }
 fn sccp_context_free(mut sccp: *mut sccp_ctx) {
-    unsafe {
     let mut i: ::core::ffi::c_int = 0;
-    i = (*(*sccp).scdf.op_array).last_var;
-    while i < (*(*sccp).scdf.ssa).vars_count {
-        zval_ptr_dtor_nogc((*sccp).values.offset(i as isize) as *mut zval);
+    i = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(sccp).scdf.op_array).last_var;
+    while i < php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(sccp).scdf.ssa).vars_count {
+        zval_ptr_dtor_nogc(php_zend_helpers::ptr_mut(sccp).values.wrapping_offset(i as isize) as *mut zval);
         i += 1;
     }
     }
-}
 pub fn sccp_optimize_op_array(
     mut ctx: *mut zend_optimizer_ctx,
     mut op_array: *mut zend_op_array,

@@ -75,10 +75,8 @@ fn is_foldable_op(op: u8) -> bool {
     op <= IR_LAST_FOLDABLE_OP
 }
 fn is_top(mut values: *const ir_sccp_val, ref_: ir_ref) -> bool {
-    unsafe {
-    php_zend_type_core::value_is_nonnegative(ref_) && (*val_at(values, ref_)).op == IR_TOP
+    php_zend_type_core::value_is_nonnegative(ref_) && php_zend_helpers::ptr_mut(val_at(values, ref_)).op == IR_TOP
     }
-}
 fn make_bottom(mut values: *mut ir_sccp_val, ref_: ir_ref) {
     unsafe {
     debug_assert!(php_zend_type_core::value_is_positive(ref_));
@@ -87,10 +85,8 @@ fn make_bottom(mut values: *mut ir_sccp_val, ref_: ir_ref) {
 }
 /// IR_IS_CONST(ref) (ir_sccp.c:27).
 fn is_const(mut values: *const ir_sccp_val, ref_: ir_ref) -> bool {
-    unsafe {
-    is_const_ref(ref_) || ir_is_const_op((*val_at(values, ref_)).op)
+    is_const_ref(ref_) || ir_is_const_op(php_zend_helpers::ptr_mut(val_at(values, ref_)).op)
     }
-}
 
 // _ir_is_reachable_ctrl (ir_sccp.c:68-73).
 fn ir_is_reachable_ctrl(
@@ -271,14 +267,12 @@ fn ir_sccp_make_bottom_ex(
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
 ) {
-    unsafe {
-    if (*val_at(values, ref_)).op == IR_COPY {
+    if php_zend_helpers::ptr_mut(val_at(values, ref_)).op == IR_COPY {
         ir_sccp_split_partition(ctx, values, worklist, ref_);
     } else {
         make_bottom(values, ref_);
     }
     }
-}
 macro_rules! make_bottom_ex {
     ($ctx:expr, $values:expr, $worklist:expr, $ref:expr) => {
         ir_sccp_make_bottom_ex($ctx, $values, $worklist, $ref)

@@ -3854,11 +3854,9 @@ pub extern "C" fn php_var_serialize(
     mut struc: *mut zval,
     mut data: *mut php_serialize_data_t,
 ) {
-    unsafe {
-    php_var_serialize_intern(buf, struc, *data, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0));
+    php_var_serialize_intern(buf, struc, php_zend_helpers::ptr_read(data), php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0));
     smart_str_0(buf);
     }
-}
 #[no_mangle]
 pub extern "C" fn php_var_serialize_init() -> php_serialize_data_t {
     unsafe {

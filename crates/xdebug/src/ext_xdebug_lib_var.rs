@@ -2086,19 +2086,17 @@ fn xdebug_get_typed_property_info_for_slot(
     mut obj: *mut zend_object,
     mut val: *mut zval,
 ) -> *mut zend_property_info {
-    unsafe {
     let mut prop_info: *mut zend_property_info = xdebug_get_property_info_for_slot(
         obj,
         val,
     );
     if php_zend_type_core::ptr_is_present(prop_info.is_null())
-        && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
+        && php_zend_helpers::ptr_mut(prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
     {
         return prop_info;
     }
     return ::core::ptr::null_mut::<zend_property_info>();
     }
-}
 pub fn xdebug_get_property_type(
     mut object: *mut zval,
     mut val: *mut zval,

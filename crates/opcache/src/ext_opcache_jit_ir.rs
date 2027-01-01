@@ -1122,24 +1122,21 @@ pub struct ir_arena {
 }
 
 pub fn ir_arena_create(size: usize) -> *mut ir_arena {
-    unsafe {
     debug_assert!(size >= ir_aligned_size(::core::mem::size_of::<ir_arena>(), 8));
     let arena = ir_mem_malloc(size) as *mut ir_arena;
     if php_zend_type_core::ptr_is_absent(arena.is_null()) {
         return ::core::ptr::null_mut();
     }
-    (*arena).ptr = (arena as *mut c_char)
-        .add(ir_aligned_size(::core::mem::size_of::<ir_arena>(), 8));
-    (*arena).end = (arena as *mut c_char).add(size);
-    (*arena).prev = ::core::ptr::null_mut();
+    php_zend_helpers::ptr_mut(arena).ptr = (arena as *mut c_char)
+        .wrapping_add(ir_aligned_size(::core::mem::size_of::<ir_arena>(), 8));
+    php_zend_helpers::ptr_mut(arena).end = (arena as *mut c_char).wrapping_add(size);
+    php_zend_helpers::ptr_mut(arena).prev = ::core::ptr::null_mut();
     arena
     }
-}
 
 pub fn ir_arena_free(mut arena: *mut ir_arena) {
-    unsafe {
     loop {
-        let prev = (*arena).prev;
+        let prev = php_zend_helpers::ptr_mut(arena).prev;
         ir_mem_free(arena as *mut c_void);
         arena = prev;
         if php_zend_type_core::ptr_is_absent(arena.is_null()) {
@@ -1147,7 +1144,6 @@ pub fn ir_arena_free(mut arena: *mut ir_arena) {
         }
     }
     }
-}
 
 pub fn ir_arena_alloc(arena_ptr: *mut *mut ir_arena, size: usize) -> *mut c_void {
     unsafe {
@@ -1846,10 +1842,8 @@ pub fn ir_next_control(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
 }
 /// CLEAR_USES (ir_private.h:1082-1085).
 pub fn clear_uses(ctx: *mut ir_ctx, ref_: ir_ref) {
-    unsafe {
-    (*(*ctx).use_lists.offset(ref_ as isize)).count = 0;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).use_lists.wrapping_offset(ref_ as isize)).count = 0;
     }
-}
 
 /// ctx->control (ir.h:688): ir_ref in the data/control union
 /// slot; C reads/writes only the low 4 bytes.
@@ -1911,15 +1905,13 @@ fn ir_grow_bottom(ctx: *mut ir_ctx) {
 }
 
 fn ir_next_const(ctx: *mut ir_ctx) -> ir_ref {
-    unsafe {
-    let ref_ = (*ctx).consts_count;
-    if ref_ >= (*ctx).consts_limit {
+    let ref_ = php_zend_helpers::ptr_mut(ctx).consts_count;
+    if ref_ >= php_zend_helpers::ptr_mut(ctx).consts_limit {
         ir_grow_bottom(ctx);
     }
-    (*ctx).consts_count = ref_ + 1;
+    php_zend_helpers::ptr_mut(ctx).consts_count = ref_ + 1;
     -ref_
     }
-}
 
 fn ir_grow_top(ctx: *mut ir_ctx) {
     unsafe {
@@ -1966,15 +1958,13 @@ fn ir_grow_top(ctx: *mut ir_ctx) {
 }
 
 fn ir_next_insn(ctx: *mut ir_ctx) -> ir_ref {
-    unsafe {
-    let ref_ = (*ctx).insns_count;
-    if ref_ >= (*ctx).insns_limit {
+    let ref_ = php_zend_helpers::ptr_mut(ctx).insns_count;
+    if ref_ >= php_zend_helpers::ptr_mut(ctx).insns_limit {
         ir_grow_top(ctx);
     }
-    (*ctx).insns_count = ref_ + 1;
+    php_zend_helpers::ptr_mut(ctx).insns_count = ref_ + 1;
     ref_
     }
-}
 
 pub fn ir_truncate(ctx: *mut ir_ctx) {
     unsafe {
@@ -2656,12 +2646,10 @@ pub fn ir_array_init(a: *mut ir_array, size: u32) {
     }
 }
 pub fn ir_array_free(a: *mut ir_array) {
-    unsafe {
-    ir_mem_free((*a).refs as *mut c_void);
-    (*a).refs = ::core::ptr::null_mut();
-    (*a).size = 0;
+    ir_mem_free(php_zend_helpers::ptr_mut(a).refs as *mut c_void);
+    php_zend_helpers::ptr_mut(a).refs = ::core::ptr::null_mut();
+    php_zend_helpers::ptr_mut(a).size = 0;
     }
-}
 pub fn ir_array_at(mut a: *const ir_array, i: u32) -> ir_ref {
     unsafe {
     debug_assert!(i < (*a).size);
@@ -2728,17 +2716,13 @@ pub struct ir_worklist {
     pub visited: ir_bitset,
 }
 pub fn ir_worklist_init(w: *mut ir_worklist, size: u32) {
-    unsafe {
-    ir_list_init(&mut (*w).l, size);
-    (*w).visited = ir_bitset_malloc(size);
+    ir_list_init(&mut php_zend_helpers::ptr_mut(w).l, size);
+    php_zend_helpers::ptr_mut(w).visited = ir_bitset_malloc(size);
     }
-}
 pub fn ir_worklist_free(w: *mut ir_worklist) {
-    unsafe {
-    ir_list_free(&mut (*w).l);
-    ir_mem_free((*w).visited as *mut c_void);
+    ir_list_free(&mut php_zend_helpers::ptr_mut(w).l);
+    ir_mem_free(php_zend_helpers::ptr_mut(w).visited as *mut c_void);
     }
-}
 pub fn ir_worklist_len(w: *const ir_worklist) -> u32 {
     unsafe { ir_list_len(&*(&(*w).l))     }
 }
@@ -2759,9 +2743,7 @@ pub fn ir_worklist_push(w: *mut ir_worklist, val: ir_ref) -> bool {
     true
     }
 }
-pub fn ir_worklist_pop(w: *mut ir_worklist) -> ir_ref {
-    unsafe { ir_list_pop(&mut (*w).l)     }
-}
+pub fn ir_worklist_pop(w: *mut ir_worklist) -> ir_ref { ir_list_pop(&mut php_zend_helpers::ptr_mut(w).l)     }
 pub fn ir_worklist_peek(w: *const ir_worklist) -> ir_ref {
     unsafe { ir_list_peek(&(*w).l)     }
 }
@@ -2780,10 +2762,8 @@ pub fn ir_bitqueue_init(q: *mut ir_bitqueue, n: u32) {
     }
 }
 pub fn ir_bitqueue_free(q: *mut ir_bitqueue) {
-    unsafe {
-    ir_mem_free((*q).set as *mut c_void);
+    ir_mem_free(php_zend_helpers::ptr_mut(q).set as *mut c_void);
     }
-}
 pub fn ir_bitqueue_pop(q: *mut ir_bitqueue) -> i32 {
     unsafe {
     let mut i = (*q).pos;
@@ -2831,10 +2811,8 @@ pub fn ir_bitqueue_grow(q: *mut ir_bitqueue, n: u32) {
     }
 }
 pub fn ir_bitqueue_del(q: *mut ir_bitqueue, n: u32) {
-    unsafe {
-    ir_bitset_excl((*q).set, n);
+    ir_bitset_excl(php_zend_helpers::ptr_mut(q).set, n);
     }
-}
 pub fn ir_bitqueue_in(q: *const ir_bitqueue, n: u32) -> bool {
     unsafe {
     ir_bitset_in((*q).set, n)
@@ -2863,10 +2841,8 @@ pub fn ir_sparse_set_clear(set: &mut ir_sparse_set) {
     (*set).len = 0;
 }
 pub fn ir_sparse_set_free(set: *mut ir_sparse_set) {
-    unsafe {
-    ir_mem_free((*set).data.sub((*set).size as usize) as *mut c_void);
+    ir_mem_free(php_zend_helpers::ptr_mut(set).data.wrapping_sub(php_zend_helpers::ptr_mut(set).size as usize) as *mut c_void);
     }
-}
 
 pub fn ir_sparse_set_in(set: *const ir_sparse_set, n: u32) -> bool {
     unsafe {
@@ -3578,13 +3554,11 @@ pub extern "C" fn _ir_phi_set_op(
 
 #[export_name = "_ir_START"]
 pub extern "C" fn _ir_start(ctx: *mut ir_ctx) {
-    unsafe {
     debug_assert!(ctx_control(ctx) == 0);
-    debug_assert!(php_zend_type_core::value_is_one((*ctx).insns_count));
+    debug_assert!(php_zend_type_core::value_is_one(php_zend_helpers::ptr_mut(ctx).insns_count));
     let ref_ = ir_emit0(ctx, IR_START as u32);
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_ENTRY"]
 pub extern "C" fn _ir_entry(ctx: *mut ir_ctx, src: ir_ref, num: ir_ref) {
@@ -4047,14 +4021,12 @@ pub extern "C" fn _ir_unreachable(ctx: *mut ir_ctx) {
 }
 
 fn ir_tailcall_ret_type(ctx: *mut ir_ctx, type_: ir_type) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
-    if (*ctx).ret_type == -1 {
-        (*ctx).ret_type = type_;
+    if php_zend_helpers::ptr_mut(ctx).ret_type == -1 {
+        php_zend_helpers::ptr_mut(ctx).ret_type = type_;
     }
-    debug_assert!((*ctx).ret_type == type_);
+    debug_assert!(php_zend_helpers::ptr_mut(ctx).ret_type == type_);
     }
-}
 
 #[export_name = "_ir_TAILCALL"]
 pub extern "C" fn _ir_tailcall(ctx: *mut ir_ctx, type_: ir_type, func: ir_ref) {
@@ -4343,9 +4315,8 @@ pub extern "C" fn _ir_afree(ctx: *mut ir_ctx, size: ir_ref) {
 
 #[export_name = "_ir_VSTORE"]
 pub extern "C" fn _ir_vstore(ctx: *mut ir_ctx, var: ir_ref, val: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
-    if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING)
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(ctx).flags, IR_OPT_FOLDING)
         && ir_find_aliasing_vstore_i(ctx, ctx_control(ctx), var, val) != 0
     {
         return;
@@ -4353,7 +4324,6 @@ pub extern "C" fn _ir_vstore(ctx: *mut ir_ctx, var: ir_ref, val: ir_ref) {
     let ref_ = ir_emit3(ctx, IR_VSTORE as u32, ctx_control(ctx), var, val);
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_VLOAD_v"]
 pub extern "C" fn _ir_vload_v(
@@ -5073,15 +5043,13 @@ fn fold_const(ctx: *mut ir_ctx, opt: u32, val: ir_val) -> FoldOutcome {
 
 // ir_fold_copy tail (ir.c:1058-1064).
 fn fold_copy(ctx: *mut ir_ctx, ref_: ir_ref) -> FoldOutcome {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*ctx).use_lists.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(ctx).use_lists.is_null()) {
         FoldOutcome::Done(ref_)
     } else {
-        (*ctx).fold_insn.op1 = ref_;
+        php_zend_helpers::ptr_mut(ctx).fold_insn.op1 = ref_;
         FoldOutcome::Done(IR_FOLD_DO_COPY)
     }
     }
-}
 
 // ir_fold_emit tail (ir.c:1048-1057).
 fn fold_emit(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3: ir_ref) -> FoldOutcome {
@@ -5900,8 +5868,7 @@ pub fn ir_fold(
     op2: ir_ref,
     op3: ir_ref,
 ) -> ir_ref {
-    unsafe {
-    if php_zend_type_core::flags_are_clear((*ctx).flags, IR_OPT_FOLDING) {
+    if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut(ctx).flags, IR_OPT_FOLDING) {
         if opt & IR_OPT_OP_MASK == IR_PHI as u32 {
             opt |= 3 << IR_OPT_INPUTS_SHIFT;
         }
@@ -5913,12 +5880,11 @@ pub fn ir_fold(
         op1,
         op2,
         op3,
-        (*ctx).ir_base.offset(op1 as isize),
-        (*ctx).ir_base.offset(op2 as isize),
-        (*ctx).ir_base.offset(op3 as isize),
+        php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(op1 as isize),
+        php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(op2 as isize),
+        php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(op3 as isize),
     )
     }
-}
 
 pub fn ir_fold0(ctx: *mut ir_ctx, opt: u32) -> ir_ref {
     ir_fold(ctx, opt, IR_UNUSED, IR_UNUSED, IR_UNUSED)

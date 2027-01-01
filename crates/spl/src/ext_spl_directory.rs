@@ -4256,11 +4256,9 @@ fn spl_filesystem_dir_it_valid(
 fn spl_filesystem_dir_it_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
-    unsafe {
     let mut iterator: *mut spl_filesystem_iterator = iter as *mut spl_filesystem_iterator;
-    return &raw mut (*iterator).current;
+    return &raw mut php_zend_helpers::ptr_mut(iterator).current;
     }
-}
 fn spl_filesystem_dir_it_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,

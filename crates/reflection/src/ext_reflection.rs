@@ -1308,11 +1308,9 @@ pub static reflection_property_hook_type_ptr: php_zend_helpers::SyncCell<*mut ze
 fn reflection_object_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut reflection_object {
-    unsafe {
-    return (obj as *mut ::core::ffi::c_char).offset(-(40 as ::core::ffi::c_ulong as isize))
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(40 as ::core::ffi::c_ulong as isize))
         as *mut reflection_object;
     }
-}
 static reflection_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -15445,19 +15443,17 @@ fn reflection_property_get_effective_prop(
     mut scope: *mut zend_class_entry,
     mut object: *mut zend_object,
 ) -> *mut zend_property_info {
-    unsafe {
-    let mut prop: *mut zend_property_info = (*ref_0).prop;
-    if scope != (*object).ce
-        && !(php_zend_type_core::ptr_is_present(prop.is_null()) && php_zend_type_core::flags_any_set((*prop).flags, ZEND_ACC_PRIVATE as uint32_t))
+    let mut prop: *mut zend_property_info = php_zend_helpers::ptr_mut(ref_0).prop;
+    if scope != php_zend_helpers::ptr_mut(object).ce
+        && !(php_zend_type_core::ptr_is_present(prop.is_null()) && php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(prop).flags, ZEND_ACC_PRIVATE as uint32_t))
     {
         prop = zend_hash_find_ptr(
-            &raw mut (*(*object).ce).properties_info,
-            (*ref_0).unmangled_name as *mut zend_string,
+            &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(object).ce).properties_info,
+            php_zend_helpers::ptr_mut(ref_0).unmangled_name as *mut zend_string,
         ) as *mut zend_property_info;
     }
     return prop;
     }
-}
 pub fn zim_ReflectionProperty_getRawValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

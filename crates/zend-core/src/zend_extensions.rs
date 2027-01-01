@@ -1007,36 +1007,32 @@ fn zend_extension_op_array_persist_calc_handler(
     mut extension: *mut zend_extension,
     mut data: *mut zend_extension_persist_data,
 ) {
-    unsafe {
-    if (*extension).op_array_persist_calc.is_some() {
-        (*data).size = (*data).size.wrapping_add((*extension)
+    if php_zend_helpers::ptr_mut(extension).op_array_persist_calc.is_some() {
+        php_zend_helpers::ptr_mut(data).size = php_zend_helpers::ptr_mut(data).size.wrapping_add((php_zend_helpers::ptr_read(extension))
             .op_array_persist_calc
             .expect("non-null function pointer")(
-            (*data).op_array
+            php_zend_helpers::ptr_mut(data).op_array
         ));
     }
     }
-}
 fn zend_extension_op_array_persist_handler(
     mut extension: *mut zend_extension,
     mut data: *mut zend_extension_persist_data,
 ) {
-    unsafe {
-    if (*extension).op_array_persist.is_some() {
-        let mut size: size_t = (*extension)
+    if php_zend_helpers::ptr_mut(extension).op_array_persist.is_some() {
+        let mut size: size_t = (php_zend_helpers::ptr_read(extension))
             .op_array_persist
             .expect("non-null function pointer")(
-            (*data).op_array,
-            (*data).mem as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(data).op_array,
+            php_zend_helpers::ptr_mut(data).mem as *mut ::core::ffi::c_void,
         );
         if crate::zend_type_core::value_is_nonzero(size) {
-            (*data).mem = (*data).mem.offset(size as isize) as *mut ::core::ffi::c_void
+            php_zend_helpers::ptr_mut(data).mem = php_zend_helpers::ptr_mut(data).mem.wrapping_offset(size as isize) as *mut ::core::ffi::c_void
                 as *mut ::core::ffi::c_char;
-            (*data).size = (*data).size.wrapping_add(size);
+            php_zend_helpers::ptr_mut(data).size = php_zend_helpers::ptr_mut(data).size.wrapping_add(size);
         }
     }
     }
-}
 pub fn zend_extensions_op_array_persist_calc(
     mut op_array: *mut zend_op_array,
 ) -> size_t {

@@ -15250,12 +15250,10 @@ pub fn delete_sdl_impl(mut handle: *mut ::core::ffi::c_void) {
     }
 }
 pub fn delete_sdl(mut handle: *mut sdl) {
-    unsafe {
-    if !(*handle).is_persistent {
+    if !php_zend_helpers::ptr_mut(handle).is_persistent {
         delete_sdl_impl(handle as *mut ::core::ffi::c_void);
     }
     }
-}
 fn delete_binding_ex(mut zv: *mut zval, mut persistent: bool) {
     unsafe {
     let mut binding: sdlBindingPtr = (*zv).value.ptr as sdlBindingPtr;

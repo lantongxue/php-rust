@@ -1903,12 +1903,10 @@ fn redis_send_discard(
     }
 }
 fn cluster_cache_dtor(mut rsrc: *mut zend_resource) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*rsrc).ptr.is_null()) {
-        cluster_cache_free((*rsrc).ptr as *mut redisCachedCluster);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(rsrc).ptr.is_null()) {
+        cluster_cache_free(php_zend_helpers::ptr_mut(rsrc).ptr as *mut redisCachedCluster);
     }
     }
-}
 pub fn free_redis_object(mut object: *mut zend_object) {
     unsafe {
     let mut redis: *mut redis_object = (object as *mut ::core::ffi::c_char)
@@ -2422,11 +2420,9 @@ fn redis_bless_scan_current(
     }
 }
 fn redis_bless_scan_this(mut zv: *mut zval) -> *mut redisBlessScan {
-    unsafe {
     return (phpredis_zval_object(zv) as *mut ::core::ffi::c_char)
-        .offset(-(72 as ::core::ffi::c_ulong as isize)) as *mut redisBlessScan;
+        .wrapping_offset(-(72 as ::core::ffi::c_ulong as isize)) as *mut redisBlessScan;
     }
-}
 fn redis_bless_scan_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {

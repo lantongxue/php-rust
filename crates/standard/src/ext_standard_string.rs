@@ -4698,10 +4698,8 @@ pub fn php_stristr(
     mut s_len: size_t,
     mut t_len: size_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
-    return zend_memnistr(s, t, t_len, s.offset(s_len as isize)) as *mut ::core::ffi::c_char;
+    return zend_memnistr(s, t, t_len, s.wrapping_offset(s_len as isize)) as *mut ::core::ffi::c_char;
     }
-}
 use crate::byte_span_core;
 
 fn php_strspn_strcspn_common(

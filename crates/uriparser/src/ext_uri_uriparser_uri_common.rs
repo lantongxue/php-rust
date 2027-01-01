@@ -827,24 +827,22 @@ pub fn uriFixEmptyTrailSegmentA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*uri).absolutePath) && uriHasHostA(uri) == 0 && php_zend_type_core::ptr_is_present((*uri).pathHead.is_null())
-        && (*(*uri).pathHead).next.is_null()
-        && (*(*uri).pathHead).text.first == (*(*uri).pathHead).text.afterLast
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(uri).absolutePath) && uriHasHostA(uri) == 0 && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).pathHead.is_null())
+        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).next.is_null()
+        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.first == php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.afterLast
     {
-        (*memory)
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).pathHead as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(uri).pathHead as *mut ::core::ffi::c_void,
         );
-        (*uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentA>();
-        (*uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentA>();
+        php_zend_helpers::ptr_mut(uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentA>();
+        php_zend_helpers::ptr_mut(uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentA>();
     }
     }
-}
 #[no_mangle]
 pub static uriSafeToPointToW: php_zend_helpers::SyncStatic<*const wchar_t> = php_zend_helpers::SyncStatic({
     (b"X\0\0\0\0\0\0\0" as *const u8 as *const [u8; 8]) as *const wchar_t
@@ -1659,24 +1657,22 @@ pub fn uriFixEmptyTrailSegmentW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*uri).absolutePath) && uriHasHostW(uri) == 0 && php_zend_type_core::ptr_is_present((*uri).pathHead.is_null())
-        && (*(*uri).pathHead).next.is_null()
-        && (*(*uri).pathHead).text.first == (*(*uri).pathHead).text.afterLast
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(uri).absolutePath) && uriHasHostW(uri) == 0 && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(uri).pathHead.is_null())
+        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).next.is_null()
+        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.first == php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.afterLast
     {
-        (*memory)
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*uri).pathHead as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(uri).pathHead as *mut ::core::ffi::c_void,
         );
-        (*uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentW>();
-        (*uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentW>();
+        php_zend_helpers::ptr_mut(uri).pathHead = ::core::ptr::null_mut::<UriPathSegmentW>();
+        php_zend_helpers::ptr_mut(uri).pathTail = ::core::ptr::null_mut::<UriPathSegmentW>();
     }
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

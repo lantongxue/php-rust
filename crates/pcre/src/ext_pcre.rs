@@ -1491,9 +1491,8 @@ pub fn zm_startup_pcre(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     if (php_zend_type_core::value_is_zero(pcre2_init_ok.get())) {
-        php_pcre_init_pcre2((*pcre_globals.as_ptr()).jit as uint8_t);
+        php_pcre_init_pcre2(php_zend_helpers::ptr_mut(pcre_globals.as_ptr()).jit as uint8_t);
         if php_zend_type_core::value_is_zero(pcre2_init_ok.get()) {
             return FAILURE;
         }
@@ -1510,7 +1509,6 @@ pub fn zm_startup_pcre(
     // table is rebuilt per request, but zm_startup_pcre runs Once).
     return SUCCESS;
     }
-}
 fn zm_shutdown_pcre(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

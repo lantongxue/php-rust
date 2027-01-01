@@ -2198,13 +2198,11 @@ fn dominates(
     mut a: ::core::ffi::c_int,
     mut b: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
-    while (*blocks.wrapping_offset(b as isize)).level > (*blocks.wrapping_offset(a as isize)).level {
-        b = (*blocks.wrapping_offset(b as isize)).idom;
+    while php_zend_helpers::ptr_mut(blocks.wrapping_offset(b as isize)).level > php_zend_helpers::ptr_mut(blocks.wrapping_offset(a as isize)).level {
+        b = php_zend_helpers::ptr_mut(blocks.wrapping_offset(b as isize)).idom;
     }
     return a == b;
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_cfg_identify_loops(
     mut op_array: *const zend_op_array,
@@ -3076,15 +3074,13 @@ fn zend_worklist_push(
     mut worklist: *mut zend_worklist,
     mut i: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
-    if zend_bitset_in((*worklist).visited, i as uint32_t) {
+    if zend_bitset_in(php_zend_helpers::ptr_mut(worklist).visited, i as uint32_t) {
         return false;
     }
-    zend_bitset_incl((*worklist).visited, i as uint32_t);
-    zend_worklist_stack_push(&raw mut (*worklist).stack, i);
+    zend_bitset_incl(php_zend_helpers::ptr_mut(worklist).visited, i as uint32_t);
+    zend_worklist_stack_push(&raw mut php_zend_helpers::ptr_mut(worklist).stack, i);
     return true;
     }
-}
 #[inline]
 fn zend_worklist_peek(mut worklist: *const zend_worklist) -> ::core::ffi::c_int {
     unsafe {
@@ -3093,10 +3089,8 @@ fn zend_worklist_peek(mut worklist: *const zend_worklist) -> ::core::ffi::c_int 
 }
 #[inline]
 fn zend_worklist_pop(mut worklist: *mut zend_worklist) -> ::core::ffi::c_int {
-    unsafe {
-    return zend_worklist_stack_pop(&raw mut (*worklist).stack);
+    return zend_worklist_stack_pop(&raw mut php_zend_helpers::ptr_mut(worklist).stack);
     }
-}
 use crate::scdf::zend_optimizer_is_loop_var_free as zend_optimizer_is_loop_var_free;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const ZEND_BB_START: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

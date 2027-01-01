@@ -1539,19 +1539,17 @@ fn prefill_from_oparray(
 fn prefill_from_function_table(
     mut opa: *mut zend_op_array,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*opa).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
-        if ((*opa)
-            .reserved[(*xdebug_globals.as_ptr()).globals.coverage.dead_code_analysis_tracker_offset
+    if php_zend_helpers::ptr_mut(opa).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
+        if ((php_zend_helpers::ptr_read(opa))
+            .reserved[php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.dead_code_analysis_tracker_offset
             as usize] as ::core::ffi::c_long)
-            < (*xdebug_globals.as_ptr()).globals.coverage.dead_code_last_start_id
+            < php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.dead_code_last_start_id
         {
-            prefill_from_oparray((*opa).filename, opa);
+            prefill_from_oparray(php_zend_helpers::ptr_mut(opa).filename, opa);
         }
     }
     return ZEND_HASH_APPLY_KEEP;
     }
-}
 fn prefill_from_class_table(
     mut ce: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
@@ -2348,10 +2346,9 @@ pub fn xdebug_coverage_count_line_if_active(
     mut file: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
 ) {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int)
-        && (*op_array)
-            .reserved[(*xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int)
+        && (php_zend_helpers::ptr_read(op_array))
+            .reserved[php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset
                 as usize]
             .is_null()
     {
@@ -2363,7 +2360,6 @@ pub fn xdebug_coverage_count_line_if_active(
         );
     }
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_coverage_count_line_if_branch_check_active(
     mut op_array: *mut zend_op_array,
@@ -2381,17 +2377,15 @@ pub fn xdebug_coverage_record_if_active(
     mut execute_data: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
 ) {
-    unsafe {
-    if (*op_array)
-        .reserved[(*xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset as usize]
+    if (php_zend_helpers::ptr_read(op_array))
+        .reserved[php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset as usize]
         .is_null()
-        && (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int
+        && php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int
             != 0
     {
-        xdebug_print_opcode_info(execute_data, (*execute_data).opline);
+        xdebug_print_opcode_info(execute_data, php_zend_helpers::ptr_mut(execute_data).opline);
     }
     }
-}
 pub fn xdebug_coverage_compile_file(mut op_array: *mut zend_op_array) {
     if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int)
         && php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_unused as ::core::ffi::c_int

@@ -931,17 +931,15 @@ pub unsafe extern "C" fn zend_mm_delayed_error_or_panic(
     }
 }
 pub fn zend_mm_oom_info_dtor(mut info: *mut zend_oom_info) {
-    unsafe {
-    if crate::zend_type_core::ptr_is_present((*info).message.is_null()) {
-        zend_string_release((*info).message);
-        (*info).message = ::core::ptr::null_mut::<zend_string>();
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(info).message.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(info).message);
+        php_zend_helpers::ptr_mut(info).message = ::core::ptr::null_mut::<zend_string>();
     }
-    if crate::zend_type_core::ptr_is_present((*info).filename.is_null()) {
-        zend_string_release((*info).filename);
-        (*info).filename = ::core::ptr::null_mut::<zend_string>();
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(info).filename.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(info).filename);
+        php_zend_helpers::ptr_mut(info).filename = ::core::ptr::null_mut::<zend_string>();
     }
     }
-}
 fn zend_mm_hard_limit_error(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
@@ -1753,25 +1751,23 @@ fn zend_mm_free_pages_ex(
     mut pages_count: uint32_t,
     mut free_chunk: ::core::ffi::c_int,
 ) {
-    unsafe {
-    (*chunk).free_pages = (*chunk).free_pages.wrapping_add(pages_count);
+    php_zend_helpers::ptr_mut(chunk).free_pages = php_zend_helpers::ptr_mut(chunk).free_pages.wrapping_add(pages_count);
     zend_mm_bitset_reset_range(
-        &raw mut (*chunk).free_map as *mut zend_mm_bitset,
+        &raw mut php_zend_helpers::ptr_mut(chunk).free_map as *mut zend_mm_bitset,
         page_num as ::core::ffi::c_int,
         pages_count as ::core::ffi::c_int,
     );
-    (*chunk).map[page_num as usize] = 0 as zend_mm_page_info;
-    if (*chunk).free_tail == page_num.wrapping_add(pages_count) {
-        (*chunk).free_tail = page_num;
+    php_zend_helpers::ptr_mut(chunk).map[page_num as usize] = 0 as zend_mm_page_info;
+    if php_zend_helpers::ptr_mut(chunk).free_tail == page_num.wrapping_add(pages_count) {
+        php_zend_helpers::ptr_mut(chunk).free_tail = page_num;
     }
-    if crate::zend_type_core::value_is_nonzero(free_chunk) && chunk != (*heap).main_chunk
-        && (*chunk).free_pages as size_t
+    if crate::zend_type_core::value_is_nonzero(free_chunk) && chunk != php_zend_helpers::ptr_mut(heap).main_chunk
+        && php_zend_helpers::ptr_mut(chunk).free_pages as size_t
             == ZEND_MM_PAGES.wrapping_sub(ZEND_MM_FIRST_PAGE as size_t)
     {
         zend_mm_delete_chunk(heap, chunk);
     }
     }
-}
 #[inline(never)]
 fn zend_mm_free_pages(
     mut heap: *mut zend_mm_heap,
@@ -2462,13 +2458,12 @@ fn zend_mm_get_huge_block_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> size_t {
-    unsafe {
-    let mut list: *mut zend_mm_huge_list = (*heap).huge_list;
+    let mut list: *mut zend_mm_huge_list = php_zend_helpers::ptr_mut(heap).huge_list;
     while crate::zend_type_core::ptr_is_present(list.is_null()) {
-        if (*list).ptr == ptr {
-            return (*list).size;
+        if php_zend_helpers::ptr_mut(list).ptr == ptr {
+            return php_zend_helpers::ptr_mut(list).size;
         }
-        list = (*list).next;
+        list = php_zend_helpers::ptr_mut(list).next;
     }
     if (true) {
         zend_mm_panic(
@@ -2477,23 +2472,20 @@ fn zend_mm_get_huge_block_size(
     }
     return 0 as size_t;
     }
-}
 fn zend_mm_change_huge_block_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
-    unsafe {
-    let mut list: *mut zend_mm_huge_list = (*heap).huge_list;
+    let mut list: *mut zend_mm_huge_list = php_zend_helpers::ptr_mut(heap).huge_list;
     while crate::zend_type_core::ptr_is_present(list.is_null()) {
-        if (*list).ptr == ptr {
-            (*list).size = size;
+        if php_zend_helpers::ptr_mut(list).ptr == ptr {
+            php_zend_helpers::ptr_mut(list).size = size;
             return;
         }
-        list = (*list).next;
+        list = php_zend_helpers::ptr_mut(list).next;
     }
     }
-}
 fn zend_mm_alloc_huge(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
@@ -2871,17 +2863,15 @@ pub fn zend_mm_gc(mut heap: *mut zend_mm_heap) -> size_t {
     }
 }
 fn zend_mm_check_freelists(mut heap: *mut zend_mm_heap) {
-    unsafe {
     let mut bin_num: uint32_t = 0 as uint32_t;
     while bin_num < ZEND_MM_BINS as uint32_t {
-        let mut slot: *mut zend_mm_free_slot = (*heap).free_slot[bin_num as usize];
+        let mut slot: *mut zend_mm_free_slot = php_zend_helpers::ptr_mut(heap).free_slot[bin_num as usize];
         while crate::zend_type_core::ptr_is_present(slot.is_null()) {
             slot = zend_mm_get_next_free_slot(heap, bin_num, slot);
         }
         bin_num = bin_num.wrapping_add(1);
     }
     }
-}
 pub fn zend_mm_shutdown(
     mut heap: *mut zend_mm_heap,
     mut full: bool,
@@ -3076,10 +3066,8 @@ static alloc_globals: php_zend_helpers::SyncCell<zend_alloc_globals> = php_zend_
     mm_heap: ::core::ptr::null::<zend_mm_heap>() as *mut zend_mm_heap,
 });
 pub fn is_zend_mm() -> bool {
-    unsafe {
-    return crate::zend_type_core::value_is_zero((*(*alloc_globals.as_ptr()).mm_heap).use_custom_heap);
+    return crate::zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).use_custom_heap);
     }
-}
 pub fn is_zend_ptr(mut ptr: *const ::core::ffi::c_void) -> bool {
     unsafe {
     if crate::zend_type_core::value_is_nonzero((*(*alloc_globals.as_ptr()).mm_heap).use_custom_heap) {
@@ -4969,14 +4957,12 @@ pub fn _ferealloc2(
     mut size: size_t,
     mut copy_size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    let mut __was_fallible: bool = (*(*alloc_globals.as_ptr()).mm_heap).fallible;
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
+    let mut __was_fallible: bool = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).fallible;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).fallible = true_0 != 0;
     let mut __result: *mut ::core::ffi::c_void = _erealloc2(ptr, size, copy_size);
-    (*(*alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).fallible = __was_fallible;
     return __result;
     }
-}
 #[no_mangle]
 pub extern "C" fn _safe_femalloc(
     mut nmemb: size_t,
@@ -5106,55 +5092,43 @@ pub fn zend_set_memory_limit(mut memory_limit: size_t) -> zend_result {
 pub fn zend_set_memory_hard_limit_percent(
     mut percent: zend_long,
 ) -> zend_result {
-    unsafe {
-    let mut heap: *mut zend_mm_heap = (*alloc_globals.as_ptr()).mm_heap;
+    let mut heap: *mut zend_mm_heap = php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap;
     if percent < 100 as zend_long && percent != -(1 as ::core::ffi::c_int) as zend_long {
         return FAILURE;
     }
-    if (*heap).real_size > (*heap).limit {
+    if php_zend_helpers::ptr_mut(heap).real_size > php_zend_helpers::ptr_mut(heap).limit {
         return FAILURE;
     }
-    (*heap).hard_limit_percent = percent;
+    php_zend_helpers::ptr_mut(heap).hard_limit_percent = percent;
     zend_mm_update_hard_limit(heap);
     return SUCCESS;
     }
-}
 pub fn zend_alloc_in_memory_limit_error_reporting() -> bool {
-    unsafe {
-    return crate::zend_type_core::value_is_nonzero((*(*alloc_globals.as_ptr()).mm_heap).overflow);
+    return crate::zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).overflow);
     }
-}
 pub fn zend_memory_usage(mut real_usage: bool) -> size_t {
-    unsafe {
     if real_usage {
-        return (*(*alloc_globals.as_ptr()).mm_heap).real_size
+        return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).real_size
     } else {
-        let mut usage: size_t = (*(*alloc_globals.as_ptr()).mm_heap).size;
+        let mut usage: size_t = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).size;
         return usage;
     };
     }
-}
 pub fn zend_memory_peak_usage(mut real_usage: bool) -> size_t {
-    unsafe {
     if real_usage {
-        return (*(*alloc_globals.as_ptr()).mm_heap).real_peak
+        return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).real_peak
     } else {
-        return (*(*alloc_globals.as_ptr()).mm_heap).peak
+        return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).peak
     };
     }
-}
 pub fn zend_memory_reset_peak_usage() {
-    unsafe {
-    (*(*alloc_globals.as_ptr()).mm_heap).real_peak = (*(*alloc_globals.as_ptr()).mm_heap).real_size;
-    (*(*alloc_globals.as_ptr()).mm_heap).peak = (*(*alloc_globals.as_ptr()).mm_heap).size;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).real_peak = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).real_size;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).peak = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).size;
     }
-}
 pub fn zend_mm_set_max_allocs(mut max_allocs: uint64_t) {
-    unsafe {
-    (*(*alloc_globals.as_ptr()).mm_heap).max_allocs = max_allocs;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).max_allocs = max_allocs;
     zend_mm_max_allocs_reached.set(false_0 != 0);
     }
-}
 pub fn zend_mm_max_allocs_hit() -> bool {
     return zend_mm_max_allocs_reached.get();
     }
@@ -5821,13 +5795,11 @@ pub fn start_memory_manager() {
 pub extern "C" fn zend_mm_set_heap(
     mut new_heap: *mut zend_mm_heap,
 ) -> *mut zend_mm_heap {
-    unsafe {
     let mut old_heap: *mut zend_mm_heap = ::core::ptr::null_mut::<zend_mm_heap>();
-    old_heap = (*alloc_globals.as_ptr()).mm_heap;
-    (*alloc_globals.as_ptr()).mm_heap = new_heap;
+    old_heap = php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap;
+    php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap = new_heap;
     return old_heap;
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_mm_get_heap() -> *mut zend_mm_heap {
     return php_zend_helpers::ptr_ref(alloc_globals.as_ptr()).mm_heap;
@@ -5837,10 +5809,8 @@ pub extern "C" fn zend_mm_get_heap() -> *mut zend_mm_heap {
 pub fn zend_mm_is_custom_heap(
     mut new_heap: *mut zend_mm_heap,
 ) -> bool {
-    unsafe {
-    return crate::zend_type_core::value_is_nonzero((*(*alloc_globals.as_ptr()).mm_heap).use_custom_heap);
+    return crate::zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap).use_custom_heap);
     }
-}
 #[no_mangle]
 pub fn zend_mm_set_custom_handlers(
     mut heap: *mut zend_mm_heap,

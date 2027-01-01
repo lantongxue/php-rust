@@ -843,11 +843,9 @@ pub fn ps_validate_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
-    unsafe {
-    let mut data: *mut ps_files = *mod_data as *mut ps_files;
+    let mut data: *mut ps_files = php_zend_helpers::ptr_read(mod_data) as *mut ps_files;
     return ps_files_key_exists(data, key);
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

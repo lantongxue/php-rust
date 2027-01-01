@@ -1856,7 +1856,6 @@ pub extern "C" fn mysqlnd_pfc_init(
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> *mut MYSQLND_PFC {
-    unsafe {
     let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
@@ -1864,12 +1863,11 @@ pub extern "C" fn mysqlnd_pfc_init(
     };
     let mut pfc: *mut MYSQLND_PFC = ::core::ptr::null_mut::<MYSQLND_PFC>();
     DBG_ENTER(b"mysqlnd_pfc_init\0" as *const u8 as *const ::core::ffi::c_char);
-    pfc = (*factory)
+    pfc = (php_zend_helpers::ptr_read(factory))
         .get_protocol_frame_codec
         .expect("non-null function pointer")(persistent, stats, error_info);
     return pfc;
     }
-}
 pub fn mysqlnd_pfc_free(
     pfc: *mut MYSQLND_PFC,
     mut stats: *mut MYSQLND_STATS,

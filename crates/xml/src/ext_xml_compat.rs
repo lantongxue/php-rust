@@ -386,19 +386,17 @@ fn start_element_handler(
     mut name: *const xmlChar,
     mut attributes: *mut *const xmlChar,
 ) {
-    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
-    if (*parser).h_start_element.is_none() {
+    if php_zend_helpers::ptr_mut(parser).h_start_element.is_none() {
         start_element_emit_default(parser);
         return;
     }
-    (*parser)
+    (php_zend_helpers::ptr_read(parser))
         .h_start_element
         .expect(
             "non-null function pointer",
-        )((*parser).user, name as *const XML_Char, attributes as *mut *const XML_Char);
+        )(php_zend_helpers::ptr_mut(parser).user, name as *const XML_Char, attributes as *mut *const XML_Char);
     }
-}
 fn start_element_handler_ns(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
@@ -593,25 +591,23 @@ fn cdata_handler(
     mut cdata: *const xmlChar,
     mut cdata_len: ::core::ffi::c_int,
 ) {
-    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
-    if (*parser).h_cdata.is_none() {
-        if (*parser).h_default.is_some() {
-            (*parser)
+    if php_zend_helpers::ptr_mut(parser).h_cdata.is_none() {
+        if php_zend_helpers::ptr_mut(parser).h_default.is_some() {
+            (php_zend_helpers::ptr_read(parser))
                 .h_default
                 .expect(
                     "non-null function pointer",
-                )((*parser).user, cdata as *const XML_Char, cdata_len);
+                )(php_zend_helpers::ptr_mut(parser).user, cdata as *const XML_Char, cdata_len);
         }
         return;
     }
-    (*parser)
+    (php_zend_helpers::ptr_read(parser))
         .h_cdata
         .expect(
             "non-null function pointer",
-        )((*parser).user, cdata as *const XML_Char, cdata_len);
+        )(php_zend_helpers::ptr_mut(parser).user, cdata as *const XML_Char, cdata_len);
     }
-}
 fn pi_handler(
     mut user: *mut ::core::ffi::c_void,
     mut target: *const xmlChar,
@@ -658,17 +654,16 @@ fn unparsed_entity_decl_handler(
     mut sys_id: *const xmlChar,
     mut notation: *const xmlChar,
 ) {
-    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
-    if (*parser).h_unparsed_entity_decl.is_none() {
+    if php_zend_helpers::ptr_mut(parser).h_unparsed_entity_decl.is_none() {
         return;
     }
-    (*parser)
+    (php_zend_helpers::ptr_read(parser))
         .h_unparsed_entity_decl
         .expect(
             "non-null function pointer",
         )(
-        (*parser).user,
+        php_zend_helpers::ptr_mut(parser).user,
         name as *const XML_Char,
         ::core::ptr::null::<XML_Char>(),
         sys_id as *const XML_Char,
@@ -676,31 +671,28 @@ fn unparsed_entity_decl_handler(
         notation as *const XML_Char,
     );
     }
-}
 fn notation_decl_handler(
     mut user: *mut ::core::ffi::c_void,
     mut notation: *const xmlChar,
     mut pub_id: *const xmlChar,
     mut sys_id: *const xmlChar,
 ) {
-    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
-    if (*parser).h_notation_decl.is_none() {
+    if php_zend_helpers::ptr_mut(parser).h_notation_decl.is_none() {
         return;
     }
-    (*parser)
+    (php_zend_helpers::ptr_read(parser))
         .h_notation_decl
         .expect(
             "non-null function pointer",
         )(
-        (*parser).user,
+        php_zend_helpers::ptr_mut(parser).user,
         notation as *const XML_Char,
         ::core::ptr::null::<XML_Char>(),
         sys_id as *const XML_Char,
         pub_id as *const XML_Char,
     );
     }
-}
 fn build_comment(
     mut data: *const xmlChar,
     mut data_len: size_t,

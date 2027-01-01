@@ -1097,10 +1097,8 @@ use php_zend_helpers::zval_delref_p;
 
 #[inline(always)]
 fn zend_ast_get_znode(mut ast: *mut zend_ast) -> *mut znode {
-    unsafe {
-    return &raw mut (*(ast as *mut zend_ast_znode)).node;
+    return &raw mut php_zend_helpers::ptr_mut((ast as *mut zend_ast_znode)).node;
     }
-}
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ACC_PROTECTED: ::core::ffi::c_int =
@@ -4734,13 +4732,11 @@ pub fn zend_get_class_fetch_type(mut name: *const zend_string) -> uint32_t {
     }
 }
 fn zend_get_class_fetch_type_ast(mut name_ast: *mut zend_ast) -> uint32_t {
-    unsafe {
-    if (*name_ast).attr as ::core::ffi::c_int == ZEND_NAME_FQ {
+    if php_zend_helpers::ptr_mut(name_ast).attr as ::core::ffi::c_int == ZEND_NAME_FQ {
         return ZEND_FETCH_CLASS_DEFAULT as uint32_t;
     }
     return zend_get_class_fetch_type(zend_ast_get_str(name_ast));
     }
-}
 fn zend_resolve_const_class_name_reference(
     mut ast: *mut zend_ast,
     mut type_0: *const ::core::ffi::c_char,
@@ -5582,7 +5578,6 @@ fn zend_emit_op_data(mut value: *mut znode) -> *mut zend_op {
     }
 #[inline]
 fn zend_emit_jump(mut opnum_target: uint32_t) -> uint32_t {
-    unsafe {
     let mut opnum: uint32_t = get_next_op_number();
     let mut opline: *mut zend_op = zend_emit_op(
         ::core::ptr::null_mut::<znode>(),
@@ -5590,10 +5585,9 @@ fn zend_emit_jump(mut opnum_target: uint32_t) -> uint32_t {
         ::core::ptr::null_mut::<znode>(),
         ::core::ptr::null_mut::<znode>(),
     );
-    (*opline).op1.opline_num = opnum_target;
+    php_zend_helpers::ptr_mut(opline).op1.opline_num = opnum_target;
     return opnum;
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_is_smart_branch(mut opline: *const zend_op) -> bool {
     unsafe {
@@ -6157,13 +6151,11 @@ fn zend_can_write_to_variable(mut ast: *mut zend_ast) -> bool {
 }
 #[inline]
 fn zend_is_const_default_class_ref(mut name_ast: *mut zend_ast) -> bool {
-    unsafe {
-    if (*name_ast).kind as ::core::ffi::c_int != ZEND_AST_ZVAL as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut(name_ast).kind as ::core::ffi::c_int != ZEND_AST_ZVAL as ::core::ffi::c_int {
         return crate::zend_type_core::c_bool_is_true(0);
     }
     return ZEND_FETCH_CLASS_DEFAULT as uint32_t == zend_get_class_fetch_type_ast(name_ast);
     }
-}
 #[inline]
 fn zend_handle_numeric_op(mut node: *mut znode) {
     unsafe {
@@ -6852,15 +6844,13 @@ fn zend_compile_prop(
     mut type_0: uint32_t,
     mut by_ref: bool,
 ) -> *mut zend_op {
-    unsafe {
     let mut offset: uint32_t = zend_delayed_compile_begin();
     let mut opline: *mut zend_op = zend_delayed_compile_prop(result, ast, type_0);
     if by_ref {
-        (*opline).extended_value |= ZEND_FETCH_REF as uint32_t;
+        php_zend_helpers::ptr_mut(opline).extended_value |= ZEND_FETCH_REF as uint32_t;
     }
     return zend_delayed_compile_end(offset);
     }
-}
 fn zend_compile_static_prop(
     mut result: *mut znode,
     mut ast: *mut zend_ast,
@@ -9169,8 +9159,7 @@ fn zend_compile_func_get_called_class(
     mut result: *mut znode,
     mut args: *mut zend_ast_list,
 ) -> zend_result {
-    unsafe {
-    if crate::zend_type_core::value_is_nonzero((*args).children) {
+    if crate::zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(args).children) {
         return FAILURE;
     }
     zend_emit_op_tmp(
@@ -9181,7 +9170,6 @@ fn zend_compile_func_get_called_class(
     );
     return SUCCESS;
     }
-}
 fn zend_compile_func_gettype(
     mut result: *mut znode,
     mut args: *mut zend_ast_list,
@@ -19496,23 +19484,21 @@ fn zend_try_ct_eval_unary_pm(
     mut kind: zend_ast_kind,
     mut op: *mut zval,
 ) -> bool {
-    unsafe {
     let mut right: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut right;
-    (*__z).value.lval = (if kind as ::core::ffi::c_int == ZEND_AST_UNARY_PLUS as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(__z).value.lval = (if kind as ::core::ffi::c_int == ZEND_AST_UNARY_PLUS as ::core::ffi::c_int
     {
         1 as ::core::ffi::c_int
     } else {
         -(1 as ::core::ffi::c_int)
     }) as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return zend_try_ct_eval_binary_op(result, ZEND_MUL as uint32_t, op, &raw mut right);
     }
-}
 #[inline]
 fn zend_ct_eval_greater(
     mut result: *mut zval,
@@ -22202,10 +22188,9 @@ fn zend_compile_encaps_list(mut result: *mut znode, mut ast: *mut zend_ast) {
     }
 }
 fn zend_compile_magic_const(mut result: *mut znode, mut ast: *mut zend_ast) {
-    unsafe {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if zend_try_ct_eval_magic_const(&raw mut (*result).u.constant, ast) {
-        (*result).op_type = IS_CONST as uint8_t;
+    if zend_try_ct_eval_magic_const(&raw mut php_zend_helpers::ptr_mut(result).u.constant, ast) {
+        php_zend_helpers::ptr_mut(result).op_type = IS_CONST as uint8_t;
         return;
     }
     opline = zend_emit_op_tmp(
@@ -22214,9 +22199,8 @@ fn zend_compile_magic_const(mut result: *mut znode, mut ast: *mut zend_ast) {
         ::core::ptr::null_mut::<znode>(),
         ::core::ptr::null_mut::<znode>(),
     );
-    (*opline).op1.num = ZEND_FETCH_CLASS_SELF as uint32_t;
+    php_zend_helpers::ptr_mut(opline).op1.num = ZEND_FETCH_CLASS_SELF as uint32_t;
     }
-}
 fn zend_is_allowed_in_const_expr(mut kind: zend_ast_kind) -> bool {
     return kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
         || kind as ::core::ffi::c_int == ZEND_AST_BINARY_OP as ::core::ffi::c_int

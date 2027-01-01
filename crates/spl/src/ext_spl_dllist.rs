@@ -1844,16 +1844,14 @@ fn spl_dllist_it_rewind(mut iter: *mut zend_object_iterator) {
     }
 }
 fn spl_dllist_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
-    unsafe {
     let mut iterator: *mut spl_dllist_it = iter as *mut spl_dllist_it;
-    let mut element: *mut spl_ptr_llist_element = (*iterator).traverse_pointer;
+    let mut element: *mut spl_ptr_llist_element = php_zend_helpers::ptr_mut(iterator).traverse_pointer;
     return (if php_zend_type_core::ptr_is_present(element.is_null()) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
     }
-}
 fn spl_dllist_it_get_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {

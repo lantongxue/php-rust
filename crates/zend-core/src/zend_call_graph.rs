@@ -881,8 +881,7 @@ pub extern "C" fn zend_build_call_graph(
     mut script: *mut zend_script,
     mut call_graph: *mut zend_call_graph,
 ) {
-    unsafe {
-    (*call_graph).op_arrays_count = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(call_graph).op_arrays_count = 0 as ::core::ffi::c_int;
     zend_foreach_op_array(
         script,
         Some(
@@ -891,17 +890,17 @@ pub extern "C" fn zend_build_call_graph(
         ),
         call_graph as *mut ::core::ffi::c_void,
     );
-    (*call_graph).op_arrays = zend_arena_calloc(
+    php_zend_helpers::ptr_mut(call_graph).op_arrays = zend_arena_calloc(
         arena,
-        (*call_graph).op_arrays_count as size_t,
+        php_zend_helpers::ptr_mut(call_graph).op_arrays_count as size_t,
         ::core::mem::size_of::<*mut zend_op_array>() as size_t,
     ) as *mut *mut zend_op_array;
-    (*call_graph).func_infos = zend_arena_calloc(
+    php_zend_helpers::ptr_mut(call_graph).func_infos = zend_arena_calloc(
         arena,
-        (*call_graph).op_arrays_count as size_t,
+        php_zend_helpers::ptr_mut(call_graph).op_arrays_count as size_t,
         ::core::mem::size_of::<zend_func_info>() as size_t,
     ) as *mut zend_func_info;
-    (*call_graph).op_arrays_count = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(call_graph).op_arrays_count = 0 as ::core::ffi::c_int;
     zend_foreach_op_array(
         script,
         Some(
@@ -911,7 +910,6 @@ pub extern "C" fn zend_build_call_graph(
         call_graph as *mut ::core::ffi::c_void,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_analyze_call_graph(
     mut arena: *mut *mut zend_arena,

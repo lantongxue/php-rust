@@ -429,13 +429,11 @@ fn uriFixPercentEncodingInplaceA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *mut *const ::core::ffi::c_char,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) || php_zend_type_core::ptr_is_absent((*afterLast).is_null()) {
+    if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(afterLast).is_null()) {
         return;
     }
-    uriFixPercentEncodingEngineA(first, *afterLast, first, afterLast);
+    uriFixPercentEncodingEngineA(first, php_zend_helpers::ptr_read(afterLast), first, afterLast);
     }
-}
 #[inline]
 fn uriFixPercentEncodingMallocA(
     mut first: *mut *const ::core::ffi::c_char,

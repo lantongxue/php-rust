@@ -1341,14 +1341,13 @@ pub(crate) fn zend_jit_trace_has_recursive_ret(
     orig_opline: *const zend_op,
     mut ret_level: c_int,
 ) -> c_int {
-    unsafe {
     while php_zend_type_core::ptr_is_present(ex.is_null())
         && !vmh_ex_func(ex).is_null()
         && ret_level < ZEND_JIT_TRACE_MAX_RET_DEPTH
     {
         // &ex->func->op_array is ex->func itself (op_array@0)
         if vmh_ex_func(ex) as *const zend_op_array == orig_op_array
-            && vmh_ex_opline(ex).add(1) == orig_opline
+            && vmh_ex_opline(ex).wrapping_add(1) == orig_opline
         {
             return 1;
         }
@@ -1357,7 +1356,6 @@ pub(crate) fn zend_jit_trace_has_recursive_ret(
     }
     0
     }
-}
 
 // zend_jit_vm_helpers.c:608-627 (static upstream).
 pub(crate) fn zend_jit_trace_bad_stop_event(

@@ -6742,55 +6742,47 @@ pub extern "C" fn zend_hash_next_index_insert(
     mut ht: *mut HashTable,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
     return _zend_hash_index_add_or_update_i(
         ht,
-        (*ht).nNextFreeElement as zend_ulong,
+        php_zend_helpers::ptr_mut(ht).nNextFreeElement as zend_ulong,
         pData,
         (HASH_ADD | HASH_ADD_NEXT) as uint32_t,
     ) as *mut zval;
     }
-}
 pub fn zend_hash_next_index_finsert(
     mut ht: *mut HashTable,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
     return _zend_hash_index_add_or_update_i(
         ht,
-        (*ht).nNextFreeElement as zend_ulong,
+        php_zend_helpers::ptr_mut(ht).nNextFreeElement as zend_ulong,
         pData,
         (HASH_ADD | HASH_ADD_NEXT | HASH_FALLIBLE) as uint32_t,
     ) as *mut zval;
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_hash_next_index_insert_new(
     mut ht: *mut HashTable,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
     return _zend_hash_index_add_or_update_i(
         ht,
-        (*ht).nNextFreeElement as zend_ulong,
+        php_zend_helpers::ptr_mut(ht).nNextFreeElement as zend_ulong,
         pData,
         (HASH_ADD | HASH_ADD_NEW | HASH_ADD_NEXT) as uint32_t,
     ) as *mut zval;
     }
-}
 pub fn zend_hash_next_index_finsert_new(
     mut ht: *mut HashTable,
     mut pData: *mut zval,
 ) -> *mut zval {
-    unsafe {
     return _zend_hash_index_add_or_update_i(
         ht,
-        (*ht).nNextFreeElement as zend_ulong,
+        php_zend_helpers::ptr_mut(ht).nNextFreeElement as zend_ulong,
         pData,
         (HASH_ADD | HASH_ADD_NEW | HASH_ADD_NEXT | HASH_FALLIBLE) as uint32_t,
     ) as *mut zval;
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_hash_index_lookup(
     mut ht: *mut HashTable,

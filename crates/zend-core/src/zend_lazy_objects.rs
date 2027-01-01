@@ -499,10 +499,8 @@ pub fn zend_lazy_object_get_instance(
 pub fn zend_lazy_object_get_flags(
     mut obj: *const zend_object,
 ) -> zend_lazy_object_flags_t {
-    unsafe {
-    return (*zend_lazy_object_get_info(obj)).flags;
+    return php_zend_helpers::ptr_mut(zend_lazy_object_get_info(obj)).flags;
     }
-}
 pub fn zend_lazy_object_del_info(mut obj: *const zend_object) {
     unsafe {
     let mut res: zend_result = zend_hash_index_del(
@@ -512,12 +510,10 @@ pub fn zend_lazy_object_del_info(mut obj: *const zend_object) {
     }
 }
 pub fn zend_lazy_object_decr_lazy_props(mut obj: *const zend_object) -> bool {
-    unsafe {
     let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
-    (*info).lazy_properties_count -= 1;
-    return (*info).lazy_properties_count == 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(info).lazy_properties_count -= 1;
+    return php_zend_helpers::ptr_mut(info).lazy_properties_count == 0 as ::core::ffi::c_int;
     }
-}
 pub fn zend_class_can_be_lazy(mut ce: *const zend_class_entry) -> bool {
     unsafe {
     if (crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int)

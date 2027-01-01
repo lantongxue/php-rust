@@ -126,12 +126,11 @@ fn uriDropEmptyFirstPathSegmentA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
-    unsafe {
-    let originalHead: *mut UriPathSegmentA = (*uri).pathHead;
-    (*uri).pathHead = (*(*uri).pathHead).next as *mut UriPathSegmentA;
-    (*originalHead).text.first = ::core::ptr::null::<::core::ffi::c_char>();
-    (*originalHead).text.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
-    (*memory)
+    let originalHead: *mut UriPathSegmentA = php_zend_helpers::ptr_mut(uri).pathHead;
+    php_zend_helpers::ptr_mut(uri).pathHead = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).next as *mut UriPathSegmentA;
+    php_zend_helpers::ptr_mut(originalHead).text.first = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(originalHead).text.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+    (php_zend_helpers::ptr_read(memory))
         .free
         .expect(
             "non-null function pointer",
@@ -140,7 +139,6 @@ fn uriDropEmptyFirstPathSegmentA(
         originalHead as *mut ::core::ffi::c_void,
     );
     }
-}
 fn uriTransformEmptyLeadPathSegmentsA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,

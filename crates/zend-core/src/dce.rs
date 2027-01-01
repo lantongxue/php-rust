@@ -813,41 +813,37 @@ fn add_to_worklists(
     mut var_num: ::core::ffi::c_int,
     mut check: ::core::ffi::c_int,
 ) {
-    unsafe {
     let mut var: *mut zend_ssa_var =
-        (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
-    if (*var).definition >= 0 as ::core::ffi::c_int {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).ssa).vars.wrapping_offset(var_num as isize) as *mut zend_ssa_var;
+    if php_zend_helpers::ptr_mut(var).definition >= 0 as ::core::ffi::c_int {
         if crate::zend_type_core::value_is_zero(check)
-            || zend_bitset_in((*ctx).instr_dead, (*var).definition as uint32_t)
+            || zend_bitset_in(php_zend_helpers::ptr_mut(ctx).instr_dead, php_zend_helpers::ptr_mut(var).definition as uint32_t)
                 as ::core::ffi::c_int
                 != 0
         {
-            zend_bitset_incl((*ctx).instr_worklist, (*var).definition as uint32_t);
+            zend_bitset_incl(php_zend_helpers::ptr_mut(ctx).instr_worklist, php_zend_helpers::ptr_mut(var).definition as uint32_t);
         }
-    } else if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null()) {
+    } else if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(var).definition_phi.is_null()) {
         if crate::zend_type_core::value_is_zero(check)
-            || crate::zend_type_core::value_is_nonzero(zend_bitset_in((*ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int)
+            || crate::zend_type_core::value_is_nonzero(zend_bitset_in(php_zend_helpers::ptr_mut(ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int)
         {
-            zend_bitset_incl((*ctx).phi_worklist, var_num as uint32_t);
+            zend_bitset_incl(php_zend_helpers::ptr_mut(ctx).phi_worklist, var_num as uint32_t);
         }
     }
     }
-}
 #[inline]
 fn add_to_phi_worklist_no_val(
     mut ctx: *mut context,
     mut var_num: ::core::ffi::c_int,
 ) {
-    unsafe {
     let mut var: *mut zend_ssa_var =
-        (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
-    if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null())
-        && crate::zend_type_core::value_is_nonzero(zend_bitset_in((*ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int)
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).ssa).vars.wrapping_offset(var_num as isize) as *mut zend_ssa_var;
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(var).definition_phi.is_null())
+        && crate::zend_type_core::value_is_nonzero(zend_bitset_in(php_zend_helpers::ptr_mut(ctx).phi_dead, var_num as uint32_t) as ::core::ffi::c_int)
     {
-        zend_bitset_incl((*ctx).phi_worklist_no_val, var_num as uint32_t);
+        zend_bitset_incl(php_zend_helpers::ptr_mut(ctx).phi_worklist_no_val, var_num as uint32_t);
     }
     }
-}
 #[inline(always)]
 fn add_operands_to_worklists(
     mut ctx: *mut context,
@@ -908,18 +904,16 @@ fn add_phi_sources_to_worklists(
 }
 #[inline]
 fn is_var_dead(mut ctx: *mut context, mut var_num: ::core::ffi::c_int) -> bool {
-    unsafe {
     let mut var: *mut zend_ssa_var =
-        (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
-    if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null()) {
-        return zend_bitset_in((*ctx).phi_dead, var_num as uint32_t);
-    } else if (*var).definition >= 0 as ::core::ffi::c_int {
-        return zend_bitset_in((*ctx).instr_dead, (*var).definition as uint32_t);
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).ssa).vars.wrapping_offset(var_num as isize) as *mut zend_ssa_var;
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(var).definition_phi.is_null()) {
+        return zend_bitset_in(php_zend_helpers::ptr_mut(ctx).phi_dead, var_num as uint32_t);
+    } else if php_zend_helpers::ptr_mut(var).definition >= 0 as ::core::ffi::c_int {
+        return zend_bitset_in(php_zend_helpers::ptr_mut(ctx).instr_dead, php_zend_helpers::ptr_mut(var).definition as uint32_t);
     } else {
-        return var_num >= (*(*ctx).op_array).last_var;
+        return var_num >= php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).op_array).last_var;
     };
     }
-}
 fn try_remove_var_def(
     mut ctx: *mut context,
     mut free_var: ::core::ffi::c_int,
@@ -993,14 +987,13 @@ fn is_free_of_live_var(
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
 ) -> bool {
-    unsafe {
-    match (*opline).opcode as ::core::ffi::c_int {
+    match php_zend_helpers::ptr_mut(opline).opcode as ::core::ffi::c_int {
         ZEND_FREE => {
-            if (*(*(*ctx).ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).ssa).var_info.wrapping_offset(php_zend_helpers::ptr_mut(ssa_op).op1_use as isize)).type_0
                 & (MAY_BE_REF | MAY_BE_ANY | MAY_BE_UNDEF) as uint32_t
                 != 0 as uint32_t
                 && !may_be_refcounted(
-                    (*(*(*ctx).ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0,
+                    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).ssa).var_info.wrapping_offset(php_zend_helpers::ptr_mut(ssa_op).op1_use as isize)).type_0,
                 )
             {
                 return false;
@@ -1009,9 +1002,8 @@ fn is_free_of_live_var(
         ZEND_FE_FREE => {}
         _ => return false,
     }
-    return !is_var_dead(ctx, (*ssa_op).op1_use);
+    return !is_var_dead(ctx, php_zend_helpers::ptr_mut(ssa_op).op1_use);
     }
-}
 fn dce_instr(
     mut ctx: *mut context,
     mut opline: *mut zend_op,
@@ -1109,14 +1101,13 @@ fn get_common_phi_source(
     }
 }
 fn try_remove_trivial_phi(mut ctx: *mut context, mut phi: *mut zend_ssa_phi) {
-    unsafe {
-    let mut ssa: *mut zend_ssa = (*ctx).ssa;
-    if (*phi).pi < 0 as ::core::ffi::c_int {
+    let mut ssa: *mut zend_ssa = php_zend_helpers::ptr_mut(ctx).ssa;
+    if php_zend_helpers::ptr_mut(phi).pi < 0 as ::core::ffi::c_int {
         let mut common_source: ::core::ffi::c_int = get_common_phi_source(ssa, phi);
         if common_source >= 0 as ::core::ffi::c_int {
             zend_ssa_rename_var_uses(
                 ssa,
-                (*phi).ssa_var,
+                php_zend_helpers::ptr_mut(phi).ssa_var,
                 common_source,
                 true,
             );
@@ -1124,7 +1115,6 @@ fn try_remove_trivial_phi(mut ctx: *mut context, mut phi: *mut zend_ssa_phi) {
         }
     }
     }
-}
 #[inline]
 fn may_break_varargs(
     mut op_array: *const zend_op_array,

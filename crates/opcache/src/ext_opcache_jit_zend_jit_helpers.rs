@@ -313,10 +313,8 @@ fn helpa_z_ptr_p(mut zv: *const zval) -> *mut c_void {
 /// Z_STRVAL_P(zv): ZSTR_VAL(Z_STR(zv)), zend_string
 /// val@24 (measured).
 fn helpa_z_strval_p(zv: *const zval) -> *const c_char {
-    unsafe {
-    (helpa_z_ptr_p(zv) as *const u8).add(24) as *const c_char
+    (helpa_z_ptr_p(zv) as *const u8).wrapping_add(24) as *const c_char
     }
-}
 
 /// ZSTR_VAL(str) for a bare zend_string*.
 fn helpa_zstr_val(str_: *const zend_string) -> *const c_char {
@@ -785,12 +783,11 @@ pub fn zend_jit_invalid_method_call_tmp(object: *mut zval) {
 // ============================================================
 
 pub fn zend_jit_unref_helper(zv: *mut zval) {
-    unsafe {
     debug_assert!(helpa_z_type_p(zv) == IS_REFERENCE);
     let ref_ = helpa_z_ptr_p(zv) as *mut zend_reference;
     helpa_zval_copy_value(
         zv,
-        (ref_ as *const u8).add(ZEND_REFERENCE_VAL_OFFSET) as *const zval,
+        (ref_ as *const u8).wrapping_add(ZEND_REFERENCE_VAL_OFFSET) as *const zval,
     );
     if helpa_gc_delref(ref_ as *mut c_void) == 0 {
         // efree_size(ref, sizeof(zend_reference))
@@ -799,7 +796,6 @@ pub fn zend_jit_unref_helper(zv: *mut zval) {
         helpa_z_try_addref_p(zv);
     }
     }
-}
 
 // ============================================================
 // zend_jit_find_method_helper (141-169)
@@ -2754,11 +2750,9 @@ use self::helpb_zval_set_type_info as helpc_zval_set_type_info;
 /// ZVAL_INDIRECT(z, v) / ZVAL_INTERNED_STR(z, s):
 /// value.ptr + type_info stores.
 fn helpc_zval_set_ptr_type(z: *mut zval, ptr: *mut c_void, type_info: u32) {
-    unsafe {
-    (*z).value.ptr = ptr;
-    (*z).u1.type_info = type_info;
+    php_zend_helpers::ptr_mut(z).value.ptr = ptr;
+    php_zend_helpers::ptr_mut(z).u1.type_info = type_info;
     }
-}
 
 /// ZVAL_CHAR(z, c) (zend_API.h:1037-1041):
 /// ZVAL_INTERNED_STR(z, ZSTR_CHAR((zend_uchar)c)).
@@ -4005,10 +3999,8 @@ fn help603a_z_isref_p(zv: *const zval) -> bool {
 
 /// Z_REFVAL_P(zv): &Z_REF_P(zv)->val (val@8).
 fn help603a_z_refval_p(zv: *const zval) -> *mut zval {
-    unsafe {
-    (help603a_z_ptr_p(zv) as *mut u8).add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval
+    (help603a_z_ptr_p(zv) as *mut u8).wrapping_add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval
     }
-}
 
 /// ZVAL_DEREF(z) (zend_types.h:1518-1522): the local
 /// pointer is replaced by the reference's val; the
@@ -5925,11 +5917,9 @@ use self::helpc_zval_set_ptr_type as help603b_zval_set_ptr_type;
 
 /// ZVAL_LONG(z, l) (zend_types.h:1120-1125).
 fn help603b_zval_long(z: *mut zval, l: zend_long) {
-    unsafe {
-    (*z).value.lval = l;
-    (*z).u1.type_info = IS_LONG as u32;
+    php_zend_helpers::ptr_mut(z).value.lval = l;
+    php_zend_helpers::ptr_mut(z).u1.type_info = IS_LONG as u32;
     }
-}
 
 // ---- static-inline expansions (no upstream
 // ---- symbol exists, so an extern would not link)
@@ -6573,8 +6563,7 @@ pub fn zend_jit_assign_to_typed_ref_helper(
     value: *mut zval,
     value_type: u8,
 ) -> *mut zval {
-    unsafe {
-    let mut variable: zval = ::core::mem::zeroed();
+    let mut variable: zval = php_zend_helpers::zeroed();
     help603b_zval_set_ptr_type(
         &raw mut variable,
         ref_ as *mut c_void,
@@ -6587,7 +6576,6 @@ pub fn zend_jit_assign_to_typed_ref_helper(
         help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
     )
     }
-}
 
 /// zend_jit_assign_const_to_typed_ref (2436-2439).
 pub fn zend_jit_assign_const_to_typed_ref(
@@ -7794,32 +7782,28 @@ fn help603c_obj_release(object: *mut zend_object) {
 /// The non-overflow arm leaves type_info untouched.
 /// Caller has checked Z_TYPE_P == IS_LONG.
 fn help603c_fast_long_increment(op1: *mut zval) {
-    unsafe {
     match z_lval_p(op1).checked_add(1) {
-        Some(v) => (*op1).value.lval = v,
+        Some(v) => php_zend_helpers::ptr_mut(op1).value.lval = v,
         None => {
-            (*op1).value.dval = ZEND_LONG_MAX as f64 + 1.0;
-            (*op1).u1.type_info = IS_DOUBLE as u32;
+            php_zend_helpers::ptr_mut(op1).value.dval = ZEND_LONG_MAX as f64 + 1.0;
+            php_zend_helpers::ptr_mut(op1).u1.type_info = IS_DOUBLE as u32;
         }
     }
     }
-}
 
 /// fast_long_decrement_function
 /// (zend_operators.h:632-654), x86_64 asm-goto
 /// form: subq $1, on overflow
 /// ZVAL_DOUBLE(op1, (double)ZEND_LONG_MIN - 1.0).
 fn help603c_fast_long_decrement(op1: *mut zval) {
-    unsafe {
     match z_lval_p(op1).checked_sub(1) {
-        Some(v) => (*op1).value.lval = v,
+        Some(v) => php_zend_helpers::ptr_mut(op1).value.lval = v,
         None => {
-            (*op1).value.dval = ZEND_LONG_MIN as f64 - 1.0;
-            (*op1).u1.type_info = IS_DOUBLE as u32;
+            php_zend_helpers::ptr_mut(op1).value.dval = ZEND_LONG_MIN as f64 - 1.0;
+            php_zend_helpers::ptr_mut(op1).u1.type_info = IS_DOUBLE as u32;
         }
     }
     }
-}
 
 /// zend_get_unmangled_property_name(name)
 /// (zend_compile.h:977-982), static inline:

@@ -41413,7 +41413,6 @@ pub extern "C" fn zend_init_func_return_info(
     mut script: *const zend_script,
     mut ret: *mut zend_ssa_var_info,
 ) {
-    unsafe {
     let mut tmp_range: zend_ssa_range = _zend_ssa_range {
         min: 0 as zend_long,
         max: 0 as zend_long,
@@ -41421,18 +41420,17 @@ pub extern "C" fn zend_init_func_return_info(
         overflow: false,
     };
     let mut is_instanceof: bool = false_0 != 0;
-    (*ret).type_0 = zend_get_return_info_from_signature_only(
+    php_zend_helpers::ptr_mut(ret).type_0 = zend_get_return_info_from_signature_only(
         op_array as *mut zend_function,
         script,
-        &raw mut (*ret).ce,
+        &raw mut php_zend_helpers::ptr_mut(ret).ce,
         &raw mut is_instanceof,
         true,
     );
-    (*ret).set_is_instanceof(is_instanceof as bool);
-    (*ret).range = tmp_range;
-    (*ret).set_has_range((false) as bool);
+    php_zend_helpers::ptr_mut(ret).set_is_instanceof(is_instanceof as bool);
+    php_zend_helpers::ptr_mut(ret).range = tmp_range;
+    php_zend_helpers::ptr_mut(ret).set_has_range((false) as bool);
     }
-}
 fn zend_func_return_info(
     mut op_array: *const zend_op_array,
     mut script: *const zend_script,

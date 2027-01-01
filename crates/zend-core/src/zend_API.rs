@@ -3940,13 +3940,11 @@ pub extern "C" fn object_init_with_constructor(
     }
 }
 pub fn object_init(mut arg: *mut zval) {
-    unsafe {
     let mut __z: *mut zval = arg;
-    (*__z).value.obj =
+    php_zend_helpers::ptr_mut(__z).value.obj =
         zend_objects_new(zend_standard_class_def.get() as *mut zend_class_entry) as *mut zend_object;
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     }
-}
 pub fn object_finit(mut arg: *mut zval) -> bool {
     let mut obj: *mut zend_object =
         zend_objects_fnew(zend_standard_class_def.get() as *mut zend_class_entry);
@@ -4599,18 +4597,16 @@ pub extern "C" fn add_property_long_ex(
     mut key_len: size_t,
     mut n: zend_long,
 ) {
-    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut tmp;
-    (*__z).value.lval = n;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = n;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     add_property_zval_ex(arg, key, key_len, &raw mut tmp);
     }
-}
 
 pub fn add_property_null_ex(
     mut arg: *mut zval,
@@ -6830,10 +6826,8 @@ pub fn zend_post_deactivate_modules() {
     }
 }
 pub fn zend_next_free_module() -> ::core::ffi::c_int {
-    unsafe {
-    return zend_hash_num_elements(&*module_registry.as_ptr()) as ::core::ffi::c_int;
+    return zend_hash_num_elements(&php_zend_helpers::ptr_read(module_registry.as_ptr())) as ::core::ffi::c_int;
     }
-}
 fn do_register_internal_class(
     mut orig_class_entry: *mut zend_class_entry,
     mut ce_flags: uint32_t,
@@ -9612,34 +9606,30 @@ pub extern "C" fn zend_try_assign_typed_ref_long(
     mut ref_0: *mut zend_reference,
     mut lval: zend_long,
 ) -> zend_result {
-    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut tmp;
-    (*__z).value.lval = lval;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = lval;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return zend_try_assign_typed_ref(ref_0, &raw mut tmp);
     }
-}
 pub fn zend_try_assign_typed_ref_double(
     mut ref_0: *mut zend_reference,
     mut dval: ::core::ffi::c_double,
 ) -> zend_result {
-    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut tmp;
-    (*__z).value.dval = dval;
-    (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.dval = dval;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_DOUBLE as uint32_t;
     return zend_try_assign_typed_ref(ref_0, &raw mut tmp);
     }
-}
 pub fn zend_try_assign_typed_ref_empty_string(
     mut ref_0: *mut zend_reference,
 ) -> zend_result {
@@ -9722,7 +9712,6 @@ pub extern "C" fn zend_try_assign_typed_ref_arr(
     mut ref_0: *mut zend_reference,
     mut arr: *mut zend_array,
 ) -> zend_result {
-    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9730,11 +9719,10 @@ pub extern "C" fn zend_try_assign_typed_ref_arr(
     };
     let mut __arr: *mut zend_array = arr;
     let mut __z: *mut zval = &raw mut tmp;
-    (*__z).value.arr = __arr as *mut zend_array;
-    (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.arr = __arr as *mut zend_array;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     return zend_try_assign_typed_ref(ref_0, &raw mut tmp);
     }
-}
 
 
 pub fn zend_try_assign_typed_ref_zval_ex(

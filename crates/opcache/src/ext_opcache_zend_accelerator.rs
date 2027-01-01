@@ -3072,17 +3072,16 @@ pub fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_string 
     }
 }
 fn zend_accel_discard_script(mut persistent_script: *mut zend_persistent_script) {
-    unsafe {
-    if (*persistent_script).corrupted {
+    if php_zend_helpers::ptr_mut(persistent_script).corrupted {
         return;
     }
-    (*persistent_script).corrupted = true_0 != 0;
-    (*persistent_script).timestamp = 0 as accel_time_t;
-    (*smm_shared_globals.get()).wasted_shared_memory = (*smm_shared_globals.get())
+    php_zend_helpers::ptr_mut(persistent_script).corrupted = true_0 != 0;
+    php_zend_helpers::ptr_mut(persistent_script).timestamp = 0 as accel_time_t;
+    php_zend_helpers::ptr_mut(smm_shared_globals.get()).wasted_shared_memory = (php_zend_helpers::ptr_read(smm_shared_globals.get()))
         .wasted_shared_memory
-        .wrapping_add((*persistent_script).dynamic_members.memory_consumption as size_t);
-    if (*smm_shared_globals.get()).memory_exhausted {
-        let mut reason: zend_accel_restart_reason = (if zend_accel_hash_is_full(&mut (*accel_shared_globals.get()).hash) as ::core::ffi::c_int
+        .wrapping_add(php_zend_helpers::ptr_mut(persistent_script).dynamic_members.memory_consumption as size_t);
+    if php_zend_helpers::ptr_mut(smm_shared_globals.get()).memory_exhausted {
+        let mut reason: zend_accel_restart_reason = (if zend_accel_hash_is_full(&mut php_zend_helpers::ptr_mut(accel_shared_globals.get()).hash) as ::core::ffi::c_int
             != 0
         {
             ACCEL_RESTART_HASH as ::core::ffi::c_int
@@ -3092,7 +3091,6 @@ fn zend_accel_discard_script(mut persistent_script: *mut zend_persistent_script)
         zend_accel_schedule_restart_if_necessary(reason);
     }
     }
-}
 fn zend_accel_lock_discard_script(
     mut persistent_script: *mut zend_persistent_script,
 ) {

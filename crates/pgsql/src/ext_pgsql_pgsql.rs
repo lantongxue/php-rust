@@ -1713,14 +1713,12 @@ fn _php_pgsql_trim_message(
     }
 }
 fn php_pgsql_set_default_link(mut obj: *mut zend_object) {
-    unsafe {
-    zend_gc_addref(&mut (*obj).gc);
-    if php_zend_type_core::ptr_is_present((*pgsql_globals.as_ptr()).default_link.is_null()) {
-        zend_object_release((*pgsql_globals.as_ptr()).default_link);
+    zend_gc_addref(&mut php_zend_helpers::ptr_mut(obj).gc);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(pgsql_globals.as_ptr()).default_link.is_null()) {
+        zend_object_release(php_zend_helpers::ptr_mut(pgsql_globals.as_ptr()).default_link);
     }
-    (*pgsql_globals.as_ptr()).default_link = obj;
+    php_zend_helpers::ptr_mut(pgsql_globals.as_ptr()).default_link = obj;
     }
-}
 fn _close_pgsql_plink(mut rsrc: *mut zend_resource) {
     unsafe {
     let mut link: *mut PGconn = (*rsrc).ptr as *mut PGconn;

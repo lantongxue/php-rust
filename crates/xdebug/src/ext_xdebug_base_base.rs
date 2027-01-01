@@ -641,35 +641,31 @@ fn xdebug_vector_push(
 }
 #[inline]
 pub(crate) fn xdebug_vector_pop(mut v: *mut xdebug_vector) {
-    unsafe {
-    (*v)
+    (php_zend_helpers::ptr_read(v))
         .dtor
         .expect(
             "non-null function pointer",
         )(
-        ((*v).data as *mut ::core::ffi::c_char)
-            .offset(
-                (*v).count.wrapping_sub(1 as size_t).wrapping_mul((*v).element_size)
+        (php_zend_helpers::ptr_mut(v).data as *mut ::core::ffi::c_char)
+            .wrapping_offset(
+                php_zend_helpers::ptr_mut(v).count.wrapping_sub(1 as size_t).wrapping_mul(php_zend_helpers::ptr_mut(v).element_size)
                     as isize,
             ) as *mut ::core::ffi::c_void,
     );
-    (*v).count = (*v).count.wrapping_sub(1);
+    php_zend_helpers::ptr_mut(v).count = php_zend_helpers::ptr_mut(v).count.wrapping_sub(1);
     }
-}
 #[inline]
 fn xdebug_vector_element_get(
     mut v: *mut xdebug_vector,
     mut index: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= (*v).count {
+    if php_zend_type_core::ptr_is_absent(v.is_null()) || index >= php_zend_helpers::ptr_mut(v).count {
         return NULL_0;
     }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
+    return (php_zend_helpers::ptr_mut(v).data as *mut ::core::ffi::c_char)
+        .wrapping_offset(index.wrapping_mul(php_zend_helpers::ptr_mut(v).element_size) as isize)
         as *mut ::core::ffi::c_void;
     }
-}
 use php_zend_helpers::xdebug_vector_element_is_valid;
 
 #[inline]

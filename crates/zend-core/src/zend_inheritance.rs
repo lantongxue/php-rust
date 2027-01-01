@@ -1024,14 +1024,12 @@ fn zend_type_copy_ctor(
     mut use_arena: bool,
     mut persistent: bool,
 ) {
-    unsafe {
-    if (*type_0).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
+    if php_zend_helpers::ptr_mut(type_0).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         zend_type_list_copy_ctor(type_0, use_arena, persistent);
-    } else if (*type_0).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
-        zend_string_addref((*type_0).ptr as *mut zend_string);
+    } else if php_zend_helpers::ptr_mut(type_0).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
+        zend_string_addref(php_zend_helpers::ptr_mut(type_0).ptr as *mut zend_string);
     }
     }
-}
 fn zend_duplicate_internal_function(
     mut func: *const zend_function,
     mut ce: *const zend_class_entry,
@@ -2084,24 +2082,22 @@ fn zend_do_perform_arg_type_hint_check(
     mut proto_scope: *mut zend_class_entry,
     mut proto_arg_info: *mut zend_arg_info,
 ) -> inheritance_status {
-    unsafe {
-    if !((*fe_arg_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t)
-        || (*fe_arg_info).type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t
+    if !(php_zend_helpers::ptr_mut(fe_arg_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t)
+        || php_zend_helpers::ptr_mut(fe_arg_info).type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t
             == MAY_BE_ANY as uint32_t
     {
         return INHERITANCE_SUCCESS;
     }
-    if !((*proto_arg_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t) {
+    if !(php_zend_helpers::ptr_mut(proto_arg_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t) {
         return INHERITANCE_ERROR;
     }
     return zend_perform_covariant_type_check(
         proto_scope,
-        (*proto_arg_info).type_0,
+        php_zend_helpers::ptr_mut(proto_arg_info).type_0,
         fe_scope,
-        (*fe_arg_info).type_0,
+        php_zend_helpers::ptr_mut(fe_arg_info).type_0,
     );
     }
-}
 fn zend_do_perform_implementation_check(
     mut fe: *const zend_function,
     mut fe_scope: *mut zend_class_entry,

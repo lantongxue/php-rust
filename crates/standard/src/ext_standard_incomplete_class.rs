@@ -396,14 +396,12 @@ fn incomplete_class_get_method(
     mut method: *mut zend_string,
     mut key: *const zval,
 ) -> *mut zend_function {
-    unsafe {
     throw_incomplete_class_error(
-        *object,
+        php_zend_helpers::ptr_read(object),
         b"call a method\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
     }
-}
 fn php_create_incomplete_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {

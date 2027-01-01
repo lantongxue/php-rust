@@ -1694,11 +1694,9 @@ fn zend_property_guard_dtor(mut el: *mut zval) {
 }
 #[inline(always)]
 fn zend_get_guard_value(mut zobj: *mut zend_object) -> *mut zval {
-    unsafe {
-    return (&raw mut (*zobj).properties_table as *mut zval)
-        .wrapping_offset((*(*zobj).ce).default_properties_count as isize);
+    return (&raw mut php_zend_helpers::ptr_mut(zobj).properties_table as *mut zval)
+        .wrapping_offset(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(zobj).ce).default_properties_count as isize);
     }
-}
 pub fn zend_get_property_guard(
     mut zobj: *mut zend_object,
     mut member: *mut zend_string,
@@ -1917,14 +1915,12 @@ pub fn zend_get_property_guard(
     }
 }
 pub fn zend_get_recursion_guard(mut zobj: *mut zend_object) -> *mut uint32_t {
-    unsafe {
-    if crate::zend_type_core::flags_are_clear((*(*zobj).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
+    if crate::zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(zobj).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
         return ::core::ptr::null_mut::<uint32_t>();
     }
     let mut zv: *mut zval = zend_get_guard_value(zobj);
-    return &raw mut (*zv).u2.guard;
+    return &raw mut php_zend_helpers::ptr_mut(zv).u2.guard;
     }
-}
 fn zend_typed_property_uninitialized_access(
     mut prop_info: *const zend_property_info,
     mut name: *mut zend_string,

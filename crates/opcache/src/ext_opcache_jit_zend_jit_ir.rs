@@ -837,33 +837,27 @@ pub fn set_stack_var(stack: *mut zend_jit_trace_stack, slot: u32, ssa_var: i32) 
     }
 }
 pub fn clear_stack_ref(mut stack: *mut zend_jit_trace_stack, slot: u32) {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).ref_ = IR_UNUSED;
-    (*stack.wrapping_add(slot as usize)).flags = 0;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).ref_ = IR_UNUSED;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).flags = 0;
     }
-}
 pub fn stack_ref(mut stack: *const zend_jit_trace_stack, slot: u32) -> ir_ref {
     unsafe {
     (*stack.wrapping_add(slot as usize)).ref_
     }
 }
 pub fn set_stack_ref(mut stack: *mut zend_jit_trace_stack, slot: u32, ref_: ir_ref) {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).ref_ = ref_;
-    (*stack.wrapping_add(slot as usize)).flags = 0;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).ref_ = ref_;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).flags = 0;
     }
-}
 pub fn set_stack_ref_ex(
     mut stack: *mut zend_jit_trace_stack,
     slot: u32,
     ref_: ir_ref,
     flags: u8,
 ) {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).ref_ = ref_;
-    (*stack.wrapping_add(slot as usize)).flags = flags;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).ref_ = ref_;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).flags = flags;
     }
-}
 pub fn stack_info(mut stack: *const zend_jit_trace_stack, slot: u32) -> u32 {
     unsafe {
     (*stack.wrapping_add(slot as usize)).info()
@@ -890,48 +884,38 @@ pub fn stack_flags(mut stack: *const zend_jit_trace_stack, slot: u32) -> u8 {
     }
 }
 pub fn set_stack_info(mut stack: *mut zend_jit_trace_stack, slot: u32, info: u32) {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).set_info(info);
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).set_info(info);
     }
-}
 pub fn set_stack_type(
     stack: *mut zend_jit_trace_stack,
     slot: u32,
     type_: u8,
     set_mem_type: bool,
 ) {
-    unsafe {
-    (*stack.add(slot as usize)).type_ = type_;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).type_ = type_;
     if set_mem_type {
-        (*stack.add(slot as usize)).mem_type = type_;
+        php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).mem_type = type_;
     }
-    (*stack.add(slot as usize)).reg = ZREG_NONE;
-    (*stack.add(slot as usize)).flags = 0;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).reg = ZREG_NONE;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).flags = 0;
     clear_stack_ref(stack, slot);
     }
-}
 pub fn set_stack_reg(mut stack: *mut zend_jit_trace_stack, slot: u32, reg: i8) {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).reg = reg;
-    (*stack.wrapping_add(slot as usize)).flags = 0;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).reg = reg;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).flags = 0;
     }
-}
 pub fn set_stack_reg_ex(
     mut stack: *mut zend_jit_trace_stack,
     slot: u32,
     reg: i8,
     flags: u8,
 ) {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).reg = reg;
-    (*stack.wrapping_add(slot as usize)).flags = flags;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).reg = reg;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).flags = flags;
     }
-}
 pub fn reset_stack_mem_type(mut stack: *mut zend_jit_trace_stack, slot: u32) {
-    unsafe {
-    (*stack.wrapping_add(slot as usize)).mem_type = IS_UNKNOWN;
+    php_zend_helpers::ptr_mut(stack.wrapping_add(slot as usize)).mem_type = IS_UNKNOWN;
     }
-}
 
 pub const ZEND_JIT_TRACE_CHECK_INTERRUPT: u32 = 1 << 0;
 pub const ZEND_JIT_TRACE_LOOP: u32 = 1 << 1;
@@ -1293,7 +1277,6 @@ pub fn jit_add_offset(
     mut addr: ir_ref,
     offset: usize,
 ) -> ir_ref {
-    unsafe {
     if php_zend_type_core::value_is_nonzero(offset) {
         // ir_ADD_A(addr, ir_CONST_ADDR(offset)):
         // ir_ADD_A is ir_BINARY_OP_A(IR_ADD, ...) =
@@ -1301,7 +1284,7 @@ pub fn jit_add_offset(
         // (ir_builder.h:57,84) and ir_CONST_ADDR is
         // jit_CONST_ADDR here (zend_jit_ir.c:101).
         addr = crate::ext_opcache_jit_ir::ir_fold2(
-            &raw mut (*jit).ctx,
+            &raw mut php_zend_helpers::ptr_mut(jit).ctx,
             ir_opt(crate::ext_opcache_jit_ir::IR_ADD as u32, IR_ADDR as u32),
             addr,
             jit_const_addr(jit, offset),
@@ -1309,7 +1292,6 @@ pub fn jit_add_offset(
     }
     addr
     }
-}
 
 pub fn jit_eg_exception(jit: *mut zend_jit_ctx) -> ir_ref {
     unsafe {
@@ -1798,11 +1780,9 @@ pub fn zend_jit_snapshot_handler(
 }
 
 pub fn jit_side_exit(jit: *mut zend_jit_ctx, addr: ir_ref) {
-    unsafe {
     jit_snapshot(jit, addr);
-    _ir_ijmp(&raw mut (*jit).ctx, addr);
+    _ir_ijmp(&raw mut php_zend_helpers::ptr_mut(jit).ctx, addr);
     }
-}
 
 // ---- zend_jit_trace.c:25-26, 90-134 + zend_jit.c:86-88
 // ---- + zend_jit_ir.c:16972-16998 (link dependencies) ----
@@ -1817,10 +1797,8 @@ pub static dasm_ptr: php_zend_helpers::SyncCell<*mut *mut c_void> = php_zend_hel
 // ZEND_JIT_EXIT_NUM is (*zend_jit_traces.as_ptr())[0].exit_count
 // (zend_jit_trace.c:29).
 fn zend_jit_exit_num() -> u32 {
-    unsafe {
-    (*zend_jit_traces.get()).exit_count
+    php_zend_helpers::ptr_mut(zend_jit_traces.get()).exit_count
     }
-}
 fn set_zend_jit_exit_num(v: u32) {
     php_zend_helpers::ptr_mut(zend_jit_traces.get()).exit_count = v;
 }
@@ -1933,10 +1911,8 @@ extern "C" {
 // helpers module (abort stub deleted).
 
 fn jctx(jit: *mut zend_jit_ctx) -> *mut ir_ctx {
-    unsafe {
-    &raw mut (*jit).ctx
+    &raw mut php_zend_helpers::ptr_mut(jit).ctx
     }
-}
 fn binop(jit: *mut zend_jit_ctx, op: u8, type_: u8, a: ir_ref, b: ir_ref) -> ir_ref {
     unsafe {
     ir_fold2(jctx(jit), ir_opt(op as u32, type_ as u32), a, b)
@@ -2096,31 +2072,24 @@ pub fn zend_jit_set_last_valid_opline(
     jit: *mut zend_jit_ctx,
     opline: *const zend_op,
 ) {
-    unsafe {
-    if !(*jit).reuse_ip {
-        (*jit).track_last_valid_opline = true;
-        (*jit).last_valid_opline = opline;
+    if !php_zend_helpers::ptr_mut(jit).reuse_ip {
+        php_zend_helpers::ptr_mut(jit).track_last_valid_opline = true;
+        php_zend_helpers::ptr_mut(jit).last_valid_opline = opline;
     }
     }
-}
 
 pub fn zend_jit_reset_last_valid_opline(jit: *mut zend_jit_ctx) {
-    unsafe {
-    (*jit).track_last_valid_opline = false;
-    (*jit).last_valid_opline = ::core::ptr::null();
+    php_zend_helpers::ptr_mut(jit).track_last_valid_opline = false;
+    php_zend_helpers::ptr_mut(jit).last_valid_opline = ::core::ptr::null();
     }
-}
 
 pub fn zend_jit_start_reuse_ip(jit: *mut zend_jit_ctx) {
-    unsafe {
     zend_jit_reset_last_valid_opline(jit);
-    (*jit).reuse_ip = true;
+    php_zend_helpers::ptr_mut(jit).reuse_ip = true;
     }
-}
 
 pub fn zend_jit_reuse_ip(jit: *mut zend_jit_ctx) -> c_int {
-    unsafe {
-    if !(*jit).reuse_ip {
+    if !php_zend_helpers::ptr_mut(jit).reuse_ip {
         zend_jit_start_reuse_ip(jit);
         // RX = EX(call);
         let ex_call = jit_ex(jit, EX_CALL_OFFSET);
@@ -2129,7 +2098,6 @@ pub fn zend_jit_reuse_ip(jit: *mut zend_jit_ctx) -> c_int {
     }
     1
     }
-}
 
 pub fn zend_jit_stop_reuse_ip(jit: &mut zend_jit_ctx) {
     (*jit).reuse_ip = false;
@@ -5171,23 +5139,19 @@ extern "C" {
 // Z_LOAD/Z_STORE (zend_jit_internal.h:66-73): macros
 // over the caller's jit->ra.
 pub fn z_load(jit: *mut zend_jit_ctx, addr: zend_jit_addr) -> u32 {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*jit).ra.is_null()) && (*(*jit).ra.add(z_ssa_var(addr) as usize)).ref_ != 0 {
-        (*(*jit).ra.add(z_ssa_var(addr) as usize)).flags & (ZREG_LOAD as u32)
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(jit).ra.is_null()) && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ra.wrapping_add(z_ssa_var(addr) as usize)).ref_ != 0 {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ra.wrapping_add(z_ssa_var(addr) as usize)).flags & (ZREG_LOAD as u32)
     } else {
         0
     }
     }
-}
 pub fn z_store(jit: *mut zend_jit_ctx, addr: zend_jit_addr) -> u32 {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*jit).ra.is_null()) && (*(*jit).ra.add(z_ssa_var(addr) as usize)).ref_ != 0 {
-        (*(*jit).ra.add(z_ssa_var(addr) as usize)).flags & (ZREG_STORE as u32)
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(jit).ra.is_null()) && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ra.wrapping_add(z_ssa_var(addr) as usize)).ref_ != 0 {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ra.wrapping_add(z_ssa_var(addr) as usize)).flags & (ZREG_STORE as u32)
     } else {
         0
     }
     }
-}
 
 // ir_MERGE_WITH (ir_builder.h:632)
 fn merge_with(jit: *mut zend_jit_ctx, src2: ir_ref) {
@@ -6462,21 +6426,19 @@ pub fn zend_jit_deopt_rload(
     type_: ir_type,
     reg: i32,
 ) -> ir_ref {
-    unsafe {
     let mut ref_ = ctx_control(jctx(jit));
     loop {
-        let insn = (*jit).ctx.ir_base.add(ref_ as usize);
-        if (*insn).op == IR_RLOAD && (*insn).op2 == reg {
-            debug_assert!((*insn).type_ as ir_type == type_);
+        let insn = php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(ref_ as usize);
+        if php_zend_helpers::ptr_mut(insn).op == IR_RLOAD && php_zend_helpers::ptr_mut(insn).op2 == reg {
+            debug_assert!(php_zend_helpers::ptr_mut(insn).type_ as ir_type == type_);
             return ref_;
-        } else if (*insn).op == IR_START {
+        } else if php_zend_helpers::ptr_mut(insn).op == IR_START {
             break;
         }
-        ref_ = (*insn).op1;
+        ref_ = php_zend_helpers::ptr_mut(insn).op1;
     }
     _ir_rload(jctx(jit), type_, reg)
     }
-}
 
 /* Same as zend_jit_deopt_rload(), but 'reg' may be spilled on C stack */
 pub fn zend_jit_deopt_rload_spilled(
@@ -21444,12 +21406,10 @@ pub fn zend_jit_leave_func(
 }
 
 pub fn zend_jit_common_return(jit: *mut zend_jit_ctx) {
-    unsafe {
-    debug_assert!((*jit).return_inputs != IR_UNUSED);
+    debug_assert!(php_zend_helpers::ptr_mut(jit).return_inputs != IR_UNUSED);
     // ir_MERGE_list(jit->return_inputs);
-    _ir_merge_list(jctx(jit), (*jit).return_inputs);
+    _ir_merge_list(jctx(jit), php_zend_helpers::ptr_mut(jit).return_inputs);
     }
-}
 
 pub fn zend_jit_return(
     jit: *mut zend_jit_ctx,
@@ -34355,18 +34315,16 @@ pub fn zend_jit_trace_end_loop(
     loop_ref: c_int,
     timeout_exit_addr: *const c_void,
 ) -> c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_present(timeout_exit_addr.is_null()) {
         zend_jit_check_timeout(jit, core::ptr::null(), timeout_exit_addr);
     }
-    debug_assert!((*(*jit).ctx.ir_base.add(loop_ref as usize)).op2 == IR_UNUSED);
+    debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(loop_ref as usize)).op2 == IR_UNUSED);
     // ir_MERGE_SET_OP(loop_ref, 2, ir_LOOP_END())
     // right-to-left: ir_LOOP_END() first.
     let end = _ir_loop_end(jctx(jit));
     _ir_merge_set_op(jctx(jit), loop_ref, 2, end);
     1
     }
-}
 
 // zend_jit_ir.c:17553-17576.
 pub fn zend_jit_trace_return(
@@ -34991,18 +34949,16 @@ pub fn zend_worklist_push(
     worklist: *mut zend_worklist,
     i: c_int,
 ) -> bool {
-    unsafe {
-    debug_assert!(php_zend_type_core::value_is_nonnegative(i) && i < (*worklist).stack.capacity);
+    debug_assert!(php_zend_type_core::value_is_nonnegative(i) && i < php_zend_helpers::ptr_mut(worklist).stack.capacity);
 
-    if zend_bitset_in((*worklist).visited, i as u32) {
+    if zend_bitset_in(php_zend_helpers::ptr_mut(worklist).visited, i as u32) {
         return false;
     }
 
-    zend_bitset_incl((*worklist).visited, i as u32);
-    zend_worklist_stack_push(&raw mut (*worklist).stack, i);
+    zend_bitset_incl(php_zend_helpers::ptr_mut(worklist).visited, i as u32);
+    zend_worklist_stack_push(&raw mut php_zend_helpers::ptr_mut(worklist).stack, i);
     true
     }
-}
 
 /// zend_worklist_pop (Zend/Optimizer/
 /// zend_worklist.h:113-117).
@@ -36834,9 +36790,8 @@ pub fn smart_str_append_long_ex(
     num: zend_long,
     persistent: bool,
 ) {
-    unsafe {
     let mut buf = [0 as c_char; 32];
-    let end = buf.as_mut_ptr().add(31); // buf + sizeof(buf) - 1
+    let end = buf.as_mut_ptr().wrapping_add(31); // buf + sizeof(buf) - 1
     let result = zend_print_long_to_buf(end, num);
     smart_str_appendl_ex(
         dest,
@@ -36845,7 +36800,6 @@ pub fn smart_str_append_long_ex(
         persistent,
     );
     }
-}
 pub fn smart_str_append_long(dest: *mut smart_str, num: zend_long) {
     unsafe {
     smart_str_append_long_ex(dest, num, false);
@@ -37462,11 +37416,9 @@ pub fn zend_jit_trace_call_frame(
     op_array: *const zend_op_array,
     num_args: u32,
 ) -> *mut zend_jit_trace_stack_frame {
-    unsafe {
-    (frame as *mut u8).add(zend_jit_trace_frame_size(op_array, num_args))
+    (frame as *mut u8).wrapping_add(zend_jit_trace_frame_size(op_array, num_args))
         as *mut zend_jit_trace_stack_frame
     }
-}
 
 /// zend_jit_trace_ret_frame (zend_jit_trace.c:
 /// 472-475).
@@ -37474,11 +37426,9 @@ pub fn zend_jit_trace_ret_frame(
     frame: *mut zend_jit_trace_stack_frame,
     op_array: *const zend_op_array,
 ) -> *mut zend_jit_trace_stack_frame {
-    unsafe {
-    (frame as *mut u8).sub(zend_jit_trace_frame_size(op_array, 0))
+    (frame as *mut u8).wrapping_sub(zend_jit_trace_frame_size(op_array, 0))
         as *mut zend_jit_trace_stack_frame
     }
-}
 
 /// zend_jit_trace_send_type (zend_jit_trace.c:
 /// 477-498).
@@ -37643,10 +37593,8 @@ fn cg_arena_ptr() -> *mut *mut zend_arena {
     }
 }
 fn zend_arena_checkpoint(arena: *mut zend_arena) -> *mut c_void {
-    unsafe {
-    (*arena).ptr as *mut c_void
+    php_zend_helpers::ptr_mut(arena).ptr as *mut c_void
     }
-}
 fn zend_arena_release(
     arena_ptr: *mut *mut zend_arena,
     checkpoint: *mut c_void,
@@ -38806,10 +38754,8 @@ fn set_ssa_var_info_is_instanceof(
     }
 }
 fn ssa_var_info_range(info: *const zend_ssa_var_info) -> *mut zend_ssa_range {
-    unsafe {
-    (info as *mut u8).add(SSA_VAR_INFO_RANGE_OFFSET) as *mut zend_ssa_range
+    (info as *mut u8).wrapping_add(SSA_VAR_INFO_RANGE_OFFSET) as *mut zend_ssa_range
     }
-}
 
 /// instanceof_function (Zend/zend_operators.h:
 /// 83-86), static inline upstream, translated
@@ -44959,15 +44905,13 @@ pub fn zend_jit_trace_set_var_range(
     min: zend_long,
     max: zend_long,
 ) {
-    unsafe {
     // info->has_range = 1
     set_ssa_var_info_has_range(info, true);
-    (*ssa_var_info_range(info)).min = min;
-    (*ssa_var_info_range(info)).max = max;
-    (*ssa_var_info_range(info)).underflow = false;
-    (*ssa_var_info_range(info)).overflow = false;
+    php_zend_helpers::ptr_mut(ssa_var_info_range(info)).min = min;
+    php_zend_helpers::ptr_mut(ssa_var_info_range(info)).max = max;
+    php_zend_helpers::ptr_mut(ssa_var_info_range(info)).underflow = false;
+    php_zend_helpers::ptr_mut(ssa_var_info_range(info)).overflow = false;
     }
-}
 
 // zend_jit_trace.c:3743-3853
 pub fn zend_jit_trace_update_condition_ranges(
@@ -45949,17 +45893,15 @@ fn jit_op_reg_addr(
     op: znode_op,
     ssa_var: c_int,
 ) -> zend_jit_addr {
-    unsafe {
     if php_zend_type_core::ptr_is_present(ra.is_null())
         && php_zend_type_core::value_is_nonnegative(ssa_var)
-        && (*ra.add(ssa_var as usize)).ref_ != 0
+        && php_zend_helpers::ptr_mut(ra.wrapping_add(ssa_var as usize)).ref_ != 0
     {
         zend_addr_reg(ssa_var)
     } else {
         jit_op_addr(opline, type_, op)
     }
     }
-}
 
 // OP_RANGE(ssa_op, opN) (zend_jit.c:786-793):
 // &ssa->var_info[use].range when the operand is
@@ -46791,22 +46733,20 @@ pub fn zend_may_overflow(
         res: c_int,
         overflow: bool,
     ) -> bool {
-        unsafe {
         if php_zend_type_core::value_is_negative(res) {
             return true;
         }
-        let info = (*ssa).var_info.add(res as usize);
+        let info = php_zend_helpers::ptr_mut(ssa).var_info.wrapping_add(res as usize);
         if !ssa_var_info_has_range(info) {
             return true;
         }
         let range = ssa_var_info_range(info);
         if overflow {
-            (*range).overflow
+            php_zend_helpers::ptr_mut(range).overflow
         } else {
-            (*range).underflow
+            php_zend_helpers::ptr_mut(range).underflow
         }
-            }
-    }
+                }
     match (*opline).opcode {
         ZEND_PRE_INC | ZEND_POST_INC => {
             let res = (*ssa_op).op1_def;
@@ -62256,11 +62196,9 @@ fn run_time_cache(
 fn zend_counter_info_ptr(
     op_array: *const zend_op_array,
 ) -> *mut *mut c_void {
-    unsafe {
     run_time_cache(op_array)
-        .offset(zend_jit_profile_counter_rid.get() as isize)
+        .wrapping_offset(zend_jit_profile_counter_rid.get() as isize)
     }
-}
 
 // zend_jit.c:1161-1352.
 pub fn zend_jit_allocate_registers(
@@ -69096,10 +69034,9 @@ pub fn zend_jit_op_array(
 pub fn zend_jit_link_func_info(
     op_array: *mut zend_op_array,
 ) {
-    unsafe {
     if zend_func_info_of(op_array).is_null() {
         let jit_extension = zend_shared_alloc_get_xlat_entry(
-            (*op_array).opcodes as *const c_void,
+            php_zend_helpers::ptr_mut(op_array).opcodes as *const c_void,
         );
 
         if php_zend_type_core::ptr_is_present(jit_extension.is_null()) {
@@ -69107,7 +69044,6 @@ pub fn zend_jit_link_func_info(
         }
     }
     }
-}
 
 // zend_jit.c:3487-3616. No #[no_mangle]: the
 // exported symbol stays the gen-shim abort stub
@@ -70406,17 +70342,15 @@ pub fn zend_jit_shutdown() {
 
 // zend_jit.c:4005-4013 (static upstream).
 pub fn zend_jit_reset_counters() {
-    unsafe {
     let mut i: c_int;
 
     i = 0;
     while i < ZEND_HOT_COUNTERS_COUNT as c_int {
-        (*zend_jit_hot_counters.as_ptr())[i as usize] =
+        php_zend_helpers::ptr_mut(zend_jit_hot_counters.as_ptr())[i as usize] =
             ZEND_JIT_COUNTER_INIT;
         i += 1;
     }
     }
-}
 
 // zend_jit.c:4015-4031. Module-internal body; the
 // exported zend_jit_activate is still the shim

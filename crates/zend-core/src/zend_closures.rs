@@ -1684,11 +1684,9 @@ fn zend_closure_compare(
 pub fn zend_get_closure_method_def(
     mut obj: *mut zend_object,
 ) -> *const zend_function {
-    unsafe {
     let mut closure: *mut zend_closure = obj as *mut zend_closure;
-    return &raw mut (*closure).func;
+    return &raw mut php_zend_helpers::ptr_mut(closure).func;
     }
-}
 pub fn zend_get_closure_this_ptr(mut obj: *mut zval) -> *mut zval {
     unsafe {
     let mut closure: *mut zend_closure = (*obj).value.obj as *mut zend_closure;

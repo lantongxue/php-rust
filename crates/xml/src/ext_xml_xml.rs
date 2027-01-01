@@ -1084,11 +1084,9 @@ static php_xml_mem_hdlrs: php_zend_helpers::SyncCell<XML_Memory_Handling_Suite> 
     free_fcn: None,
 });
 pub fn zm_globals_ctor_xml(mut xml_globals_0: *mut zend_xml_globals) {
-    unsafe {
-    (*xml_globals_0).default_encoding = b"UTF-8\0" as *const u8
+    php_zend_helpers::ptr_mut(xml_globals_0).default_encoding = b"UTF-8\0" as *const u8
         as *const ::core::ffi::c_char as *mut XML_Char;
     }
-}
 fn php_xml_malloc_wrapper(mut sz: size_t) -> *mut ::core::ffi::c_void {
     unsafe {
     return if false {

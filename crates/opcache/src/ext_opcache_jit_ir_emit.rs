@@ -392,19 +392,17 @@ pub fn ir_jmp_addr(
     insn: *mut ir_insn,
     addr_insn: *mut ir_insn,
 ) -> *mut c_void {
-    unsafe {
     let mut addr = ir_call_addr(ctx, insn, addr_insn);
-    if (*(*ctx).ir_base.offset((*insn).op1 as isize)).op == IR_SNAPSHOT {
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut(insn).op1 as isize)).op == IR_SNAPSHOT {
         addr = zend_jit_snapshot_handler(
             ctx,
-            (*insn).op1,
-            (*ctx).ir_base.offset((*insn).op1 as isize),
+            php_zend_helpers::ptr_mut(insn).op1,
+            php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut(insn).op1 as isize),
             addr,
         );
     }
     addr
     }
-}
 
 /// ir_get_fused_reg (ir_emit.c:290-305).
 pub fn ir_get_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref) -> i8 {
@@ -468,14 +466,12 @@ pub struct ir_backend_data {
 
 /// ir_get_const_label (ir_emit.c:340-348).
 pub fn ir_get_const_label(ctx: *mut ir_ctx, ref_: ir_ref) -> c_int {
-    unsafe {
-    let data = (*ctx).data as *mut ir_common_backend_data;
-    let label = (*ctx).cfg_blocks_count as i32 - ref_;
+    let data = php_zend_helpers::ptr_mut(ctx).data as *mut ir_common_backend_data;
+    let label = php_zend_helpers::ptr_mut(ctx).cfg_blocks_count as i32 - ref_;
     debug_assert!(ir_is_const_ref(ref_));
-    ir_bitset_incl((*data).emit_constants, (-ref_) as u32);
+    ir_bitset_incl(php_zend_helpers::ptr_mut(data).emit_constants, (-ref_) as u32);
     label
     }
-}
 
 /// ir_emit_osr_entry_loads (ir_emit.c:358-395).
 pub fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_block) {
@@ -1371,10 +1367,8 @@ fn ir_is_fp_zero(mut insn: *const ir_insn) -> bool {
 }
 
 fn base_m(ctx: *mut ir_ctx, ref_: ir_ref) -> *mut ir_insn {
-    unsafe {
-    (*ctx).ir_base.offset(ref_ as isize)
+    php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(ref_ as isize)
     }
-}
 fn rule_at(mut ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
     unsafe {
     *(*ctx).rules.wrapping_offset(ref_ as isize)
@@ -1386,31 +1380,26 @@ fn set_rule(mut ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
     }
 }
 fn use_count(mut ctx: *mut ir_ctx, ref_: ir_ref) -> ir_ref {
-    unsafe {
-    (*(*ctx).use_lists.wrapping_offset(ref_ as isize)).count
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).use_lists.wrapping_offset(ref_ as isize)).count
     }
-}
 
 /// ir_swap_ops (ir_emit_x86.h:3239-3242).
 fn ir_swap_ops(insn: *mut ir_insn) {
-    unsafe {
-    core::mem::swap(&mut (*insn).op1, &mut (*insn).op2);
+    core::mem::swap(&mut php_zend_helpers::ptr_mut(insn).op1, &mut php_zend_helpers::ptr_mut(insn).op2);
     }
-}
 
 /// ir_match_try_revert_lea_to_add
 /// (ir_emit_x86.h:3244-3261).
 fn ir_match_try_revert_lea_to_add(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
-    unsafe {
     let insn = base_m(ctx, ref_);
     // TODO: This optimization makes sense only if the
     // other operand is killed
-    if (*insn).op1 == (*insn).op2 {
+    if php_zend_helpers::ptr_mut(insn).op1 == php_zend_helpers::ptr_mut(insn).op2 {
         // pass
-    } else if ir_match_try_fuse_load(ctx, (*insn).op2, ref_) {
+    } else if ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, ref_) {
         set_rule(ctx, ref_, IR_BINOP_INT | IR_MAY_SWAP);
         return true;
-    } else if ir_match_try_fuse_load(ctx, (*insn).op1, ref_) {
+    } else if ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, ref_) {
         // swap for better load fusion
         ir_swap_ops(insn);
         set_rule(ctx, ref_, IR_BINOP_INT | IR_MAY_SWAP);
@@ -1418,7 +1407,6 @@ fn ir_match_try_revert_lea_to_add(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
     }
     false
     }
-}
 
 /// ir_match_fuse_addr (ir_emit_x86.h:3263-3298).
 fn ir_match_fuse_addr(ctx: *mut ir_ctx, addr_ref: ir_ref) {
@@ -1638,18 +1626,16 @@ fn ir_match_fuse_load_commutative_int(
     insn: *mut ir_insn,
     root: ir_ref,
 ) {
-    unsafe {
-    if ir_is_const_ref((*insn).op2)
-        && ir_may_fuse_imm(ctx, base_m(ctx, (*insn).op2))
+    if ir_is_const_ref(php_zend_helpers::ptr_mut(insn).op2)
+        && ir_may_fuse_imm(ctx, base_m(ctx, php_zend_helpers::ptr_mut(insn).op2))
     {
         return;
-    } else if ir_match_try_fuse_load(ctx, (*insn).op2, root) {
+    } else if ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, root) {
         return;
-    } else if ir_match_try_fuse_load(ctx, (*insn).op1, root) {
+    } else if ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, root) {
         ir_swap_ops(insn);
     }
     }
-}
 
 /// ir_match_fuse_load_commutative_fp
 /// (ir_emit_x86.h:3466-3473).
@@ -1658,82 +1644,74 @@ fn ir_match_fuse_load_commutative_fp(
     insn: *mut ir_insn,
     root: ir_ref,
 ) {
-    unsafe {
-    if !ir_is_const_ref((*insn).op2)
-        && !ir_match_try_fuse_load(ctx, (*insn).op2, root)
-        && (ir_is_const_ref((*insn).op1)
-            || ir_match_try_fuse_load(ctx, (*insn).op1, root))
+    if !ir_is_const_ref(php_zend_helpers::ptr_mut(insn).op2)
+        && !ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, root)
+        && (ir_is_const_ref(php_zend_helpers::ptr_mut(insn).op1)
+            || ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, root))
     {
         ir_swap_ops(insn);
     }
     }
-}
 
 /// ir_match_fuse_load_cmp_int (ir_emit_x86.h:3475-3487).
 fn ir_match_fuse_load_cmp_int(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref) {
-    unsafe {
-    if ir_is_const_ref((*insn).op2)
-        && ir_may_fuse_imm(ctx, base_m(ctx, (*insn).op2))
+    if ir_is_const_ref(php_zend_helpers::ptr_mut(insn).op2)
+        && ir_may_fuse_imm(ctx, base_m(ctx, php_zend_helpers::ptr_mut(insn).op2))
     {
-        ir_match_fuse_load(ctx, (*insn).op1, root);
-    } else if !ir_match_try_fuse_load(ctx, (*insn).op2, root)
-        && ir_match_try_fuse_load(ctx, (*insn).op1, root)
+        ir_match_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, root);
+    } else if !ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, root)
+        && ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, root)
     {
         ir_swap_ops(insn);
-        if (*insn).op != IR_EQ && (*insn).op != IR_NE {
-            (*insn).op ^= 3;
+        if php_zend_helpers::ptr_mut(insn).op != IR_EQ && php_zend_helpers::ptr_mut(insn).op != IR_NE {
+            php_zend_helpers::ptr_mut(insn).op ^= 3;
         }
     }
     }
-}
 
 /// ir_match_fuse_load_test_int
 /// (ir_emit_x86.h:3489-3498).
 fn ir_match_fuse_load_test_int(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref) {
-    unsafe {
-    if ir_is_const_ref((*insn).op2)
-        && ir_may_fuse_imm(ctx, base_m(ctx, (*insn).op2))
+    if ir_is_const_ref(php_zend_helpers::ptr_mut(insn).op2)
+        && ir_may_fuse_imm(ctx, base_m(ctx, php_zend_helpers::ptr_mut(insn).op2))
     {
-        ir_match_fuse_load(ctx, (*insn).op1, root);
-    } else if !ir_match_try_fuse_load(ctx, (*insn).op2, root)
-        && ir_match_try_fuse_load(ctx, (*insn).op1, root)
+        ir_match_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, root);
+    } else if !ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, root)
+        && ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, root)
     {
         ir_swap_ops(insn);
     }
     }
-}
 
 /// ir_match_fuse_load_cmp_fp (ir_emit_x86.h:3500-3520).
 fn ir_match_fuse_load_cmp_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref) {
-    unsafe {
-    if (*insn).op != IR_EQ && (*insn).op != IR_NE {
-        if (*insn).op == IR_LT || (*insn).op == IR_LE {
+    if php_zend_helpers::ptr_mut(insn).op != IR_EQ && php_zend_helpers::ptr_mut(insn).op != IR_NE {
+        if php_zend_helpers::ptr_mut(insn).op == IR_LT || php_zend_helpers::ptr_mut(insn).op == IR_LE {
             // swap operands to avoid P flag check
             ir_swap_ops(insn);
-            (*insn).op ^= 3;
+            php_zend_helpers::ptr_mut(insn).op ^= 3;
         }
-        ir_match_fuse_load(ctx, (*insn).op2, root);
-    } else if ir_is_const_ref((*insn).op2)
-        && !ir_is_fp_zero(base_m(ctx, (*insn).op2))
+        ir_match_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, root);
+    } else if ir_is_const_ref(php_zend_helpers::ptr_mut(insn).op2)
+        && !ir_is_fp_zero(base_m(ctx, php_zend_helpers::ptr_mut(insn).op2))
     {
         // pass
-    } else if ir_match_try_fuse_load(ctx, (*insn).op2, root) {
+    } else if ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, root) {
         // pass
-    } else if (ir_is_const_ref((*insn).op1)
-        && !ir_is_fp_zero(base_m(ctx, (*insn).op1)))
-        || ir_match_try_fuse_load(ctx, (*insn).op1, root)
+    } else if (ir_is_const_ref(php_zend_helpers::ptr_mut(insn).op1)
+        && !ir_is_fp_zero(base_m(ctx, php_zend_helpers::ptr_mut(insn).op1)))
+        || ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, root)
     {
         ir_swap_ops(insn);
-        if (*insn).op != IR_EQ
-            && (*insn).op != IR_NE
-            && (*insn).op != IR_ORDERED
-            && (*insn).op != IR_UNORDERED
+        if (php_zend_helpers::ptr_read(insn)).op != IR_EQ
+            && (php_zend_helpers::ptr_read(insn)).op != IR_NE
+            && (php_zend_helpers::ptr_read(insn)).op != IR_ORDERED
+            && (php_zend_helpers::ptr_read(insn)).op != IR_UNORDERED
         {
-            (*insn).op ^= 3;
+            (php_zend_helpers::ptr_read(insn)).op ^= 3;
         }
     }
     }
-}
 
 /// ir_match_fuse_load_cmp_fp_br
 /// (ir_emit_x86.h:3522-3542).
@@ -1742,35 +1720,33 @@ fn ir_match_fuse_load_cmp_fp_br(
     insn: *mut ir_insn,
     root: ir_ref,
 ) {
-    unsafe {
-    if (*insn).op == IR_LT
-        || (*insn).op == IR_LE
-        || (*insn).op == IR_UGT
-        || (*insn).op == IR_UGE
+    if php_zend_helpers::ptr_mut(insn).op == IR_LT
+        || php_zend_helpers::ptr_mut(insn).op == IR_LE
+        || php_zend_helpers::ptr_mut(insn).op == IR_UGT
+        || php_zend_helpers::ptr_mut(insn).op == IR_UGE
     {
         // swap operands to avoid P flag check
         ir_swap_ops(insn);
-        (*insn).op ^= 3;
+        php_zend_helpers::ptr_mut(insn).op ^= 3;
     }
-    if ir_is_const_ref((*insn).op2) && !ir_is_fp_zero(base_m(ctx, (*insn).op2)) {
+    if ir_is_const_ref(php_zend_helpers::ptr_mut(insn).op2) && !ir_is_fp_zero(base_m(ctx, php_zend_helpers::ptr_mut(insn).op2)) {
         // pass
-    } else if ir_match_try_fuse_load(ctx, (*insn).op2, root) {
+    } else if ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, root) {
         // pass
-    } else if (ir_is_const_ref((*insn).op1)
-        && !ir_is_fp_zero(base_m(ctx, (*insn).op1)))
-        || ir_match_try_fuse_load(ctx, (*insn).op1, root)
+    } else if (ir_is_const_ref(php_zend_helpers::ptr_mut(insn).op1)
+        && !ir_is_fp_zero(base_m(ctx, php_zend_helpers::ptr_mut(insn).op1)))
+        || ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, root)
     {
         ir_swap_ops(insn);
-        if (*insn).op != IR_EQ
-            && (*insn).op != IR_NE
-            && (*insn).op != IR_ORDERED
-            && (*insn).op != IR_UNORDERED
+        if php_zend_helpers::ptr_mut(insn).op != IR_EQ
+            && (php_zend_helpers::ptr_read(insn)).op != IR_NE
+            && (php_zend_helpers::ptr_read(insn)).op != IR_ORDERED
+            && (php_zend_helpers::ptr_read(insn)).op != IR_UNORDERED
         {
-            (*insn).op ^= 3;
+            (php_zend_helpers::ptr_read(insn)).op ^= 3;
         }
     }
     }
-}
 
 /// ir_match_builtin_call (ir_emit_x86.h:3548-3608).
 /// STR_EQUAL/IR_IS_FP_FUNC_1 macros inlined.
@@ -1880,38 +1856,34 @@ fn all_usages_are_fusable(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
 /// The binop_int label of ir_match_insn
 /// (ir_emit_x86.h:3871-3879).
 fn match_binop_int(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) -> u32 {
-    unsafe {
-    if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_COMMUTATIVE) {
+    if php_zend_type_core::flags_any_set(ir_op_flags[php_zend_helpers::ptr_mut(insn).op as usize], IR_OP_FLAG_COMMUTATIVE) {
         ir_match_fuse_load_commutative_int(ctx, insn, ref_);
         IR_BINOP_INT | IR_MAY_SWAP
     } else {
-        ir_match_fuse_load(ctx, (*insn).op2, ref_);
+        ir_match_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, ref_);
         IR_BINOP_INT
     }
     }
-}
 
 /// The binop_fp label of ir_match_insn
 /// (ir_emit_x86.h:3881-3897).
 fn match_binop_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) -> u32 {
-    unsafe {
-    if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_COMMUTATIVE) {
+    if php_zend_type_core::flags_any_set(ir_op_flags[php_zend_helpers::ptr_mut(insn).op as usize], IR_OP_FLAG_COMMUTATIVE) {
         ir_match_fuse_load_commutative_fp(ctx, insn, ref_);
-        if php_zend_type_core::flags_any_set((*ctx).mflags, IR_X86_AVX) {
+        if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(ctx).mflags, IR_X86_AVX) {
             IR_BINOP_AVX
         } else {
             IR_BINOP_SSE2 | IR_MAY_SWAP
         }
     } else {
-        ir_match_fuse_load(ctx, (*insn).op2, ref_);
-        if php_zend_type_core::flags_any_set((*ctx).mflags, IR_X86_AVX) {
+        ir_match_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op2, ref_);
+        if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(ctx).mflags, IR_X86_AVX) {
             IR_BINOP_AVX
         } else {
             IR_BINOP_SSE2
         }
     }
     }
-}
 
 /// The store_int label of ir_match_insn
 /// (ir_emit_x86.h:4072-4172), entered from IR_VSTORE
@@ -3947,21 +3919,19 @@ pub fn ir_load_local_addr(ctx: *mut ir_ctx, reg: ir_reg, src: ir_ref) {
 
 /// ir_resolve_label_syms (ir_emit_x86.h:5395-5408).
 pub fn ir_resolve_label_syms(ctx: *mut ir_ctx) {
-    unsafe {
     let mut b: u32 = 1;
 
-    while b <= (*ctx).cfg_blocks_count {
-        let bb = (*ctx).cfg_blocks.add(b as usize);
-        let insn: *mut ir_insn = (*ctx).ir_base.offset(((*bb).start) as isize);
+    while b <= php_zend_helpers::ptr_mut(ctx).cfg_blocks_count {
+        let bb = php_zend_helpers::ptr_mut(ctx).cfg_blocks.wrapping_add(b as usize);
+        let insn: *mut ir_insn = php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset((php_zend_helpers::ptr_mut(bb).start) as isize);
 
-        if (*insn).op == IR_BEGIN && php_zend_type_core::value_is_nonzero((*insn).op2) {
-            debug_assert!((*(*ctx).ir_base.offset(((*insn).op2) as isize)).op == IR_LABEL);
-            (*(*ctx).ir_base.offset((*insn).op2 as isize)).op3 = b as ir_ref; // val.u32_hi
+        if php_zend_helpers::ptr_mut(insn).op == IR_BEGIN && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(insn).op2) {
+            debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset((php_zend_helpers::ptr_mut(insn).op2) as isize)).op == IR_LABEL);
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut(insn).op2 as isize)).op3 = b as ir_ref; // val.u32_hi
         }
         b += 1;
     }
     }
-}
 
 /// ir_emit_load_label_addr (ir_emit_x86.h:5410-5427).
 pub fn ir_emit_load_label_addr(ctx: *mut ir_ctx, reg: ir_reg, label: *mut ir_insn) {
@@ -4915,20 +4885,18 @@ pub fn ir_fuse_addr(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_mem {
 
 /// ir_fuse_mem (ir_emit_x86.h:6541-6554).
 pub fn ir_fuse_mem(ctx: *mut ir_ctx, root: ir_ref, _ref: ir_ref, mem_insn: *mut ir_insn, mut reg: ir_reg) -> ir_mem {
-    unsafe {
     if reg != IR_REG_NONE {
         if ir_reg_spilled(reg) {
             reg = ir_reg_num(reg);
-            ir_emit_load(ctx, IR_ADDR as ir_type, reg, (*mem_insn).op2);
+            ir_emit_load(ctx, IR_ADDR as ir_type, reg, php_zend_helpers::ptr_mut(mem_insn).op2);
         }
         return ir_mem_b(reg);
-    } else if ir_is_const_ref((*mem_insn).op2) {
-        return ir_fuse_addr_const(ctx, (*mem_insn).op2);
+    } else if ir_is_const_ref(php_zend_helpers::ptr_mut(mem_insn).op2) {
+        return ir_fuse_addr_const(ctx, php_zend_helpers::ptr_mut(mem_insn).op2);
     } else {
-        return ir_fuse_addr(ctx, root, (*mem_insn).op2);
+        return ir_fuse_addr(ctx, root, php_zend_helpers::ptr_mut(mem_insn).op2);
     }
     }
-}
 
 /// ir_fuse_load (ir_emit_x86.h:6556-6569).
 pub fn ir_fuse_load(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_mem {
@@ -21938,31 +21906,27 @@ pub fn ir_emit_test_int_common(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref, op:
 /// ir_emit_testcc_int (ir_emit_x86.h:21050-21060).
 pub fn ir_emit_testcc_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
-    unsafe {
-    let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
+    let def_reg: ir_reg = ir_reg_num(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[0]);
 
     debug_assert!(def_reg != IR_REG_NONE);
-    ir_emit_test_int_common(ctx, def, (*insn).op1, (*insn).op as ir_op);
-    _ir_emit_setcc_int(ctx, (*insn).op, def_reg, false);
-    if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
-        ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
+    ir_emit_test_int_common(ctx, def, php_zend_helpers::ptr_mut(insn).op1, php_zend_helpers::ptr_mut(insn).op as ir_op);
+    _ir_emit_setcc_int(ctx, php_zend_helpers::ptr_mut(insn).op, def_reg, false);
+    if ir_reg_spilled(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[0]) {
+        ir_emit_store(ctx, php_zend_helpers::ptr_mut(insn).type_ as ir_type, def, def_reg);
     }
     }
-}
 
 /// ir_emit_setcc_int (ir_emit_x86.h:21062-21071).
 pub fn ir_emit_setcc_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
-    unsafe {
-    let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
+    let def_reg: ir_reg = ir_reg_num(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[0]);
 
     debug_assert!(def_reg != IR_REG_NONE);
-    _ir_emit_setcc_int(ctx, (*insn).op, def_reg, true);
-    if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
-        ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
+    _ir_emit_setcc_int(ctx, php_zend_helpers::ptr_mut(insn).op, def_reg, true);
+    if ir_reg_spilled(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[0]) {
+        ir_emit_store(ctx, php_zend_helpers::ptr_mut(insn).type_ as ir_type, def, def_reg);
     }
     }
-}
 
 /// ir_emit_cmp_fp_common (ir_emit_x86.h:21073-21342).
 pub fn ir_emit_cmp_fp_common(ctx: *mut ir_ctx, root: ir_ref, cmp_ref: ir_ref, cmp_insn: *mut ir_insn) -> ir_op
@@ -22621,11 +22585,9 @@ pub fn ir_emit_test_and_branch_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: 
 /// ir_emit_cmp_and_branch_fp (ir_emit_x86.h:21728-21732).
 pub fn ir_emit_cmp_and_branch_fp(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
 {
-    unsafe {
-    let op: ir_op = ir_emit_cmp_fp_common(ctx, def, (*insn).op2, (*ctx).ir_base.offset((*insn).op2 as isize));
+    let op: ir_op = ir_emit_cmp_fp_common(ctx, def, php_zend_helpers::ptr_mut(insn).op2, php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut(insn).op2 as isize));
     ir_emit_jcc(ctx, b, def, insn, next_block, op as u8, false, false);
     }
-}
 
 /// ir_emit_if_int (ir_emit_x86.h:21734-21993).
 pub fn ir_emit_if_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
@@ -27625,12 +27587,10 @@ pub fn ir_may_use_32bit_addr(
     code_buffer: *mut ir_code_buffer,
     addr: *mut c_void,
 ) -> bool {
-    unsafe {
     php_zend_type_core::ptr_is_present(code_buffer.is_null())
-        && ir_is_signed_32bit_m(addr as i64 - (*code_buffer).start as i64)
-        && ir_is_signed_32bit_m(addr as i64 - (*code_buffer).end as i64)
+        && ir_is_signed_32bit_m(addr as i64 - php_zend_helpers::ptr_mut(code_buffer).start as i64)
+        && ir_is_signed_32bit_m(addr as i64 - php_zend_helpers::ptr_mut(code_buffer).end as i64)
     }
-}
 
 /// ir_emit_switch (ir_emit_x86.h:26818-27279).
 pub fn ir_emit_switch(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn)
@@ -29966,11 +29926,10 @@ dasm_put(Dst, 28482);
 /// ir_emit_guard_cmp_fp (ir_emit_x86.h:29259-29272).
 pub fn ir_emit_guard_cmp_fp(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
 {
-    unsafe {
-    let mut op: ir_op = ir_emit_cmp_fp_common(ctx, def, (*insn).op2, (*ctx).ir_base.offset((*insn).op2 as isize));
-    let addr: *mut c_void = ir_jmp_addr(ctx, insn, (*ctx).ir_base.offset((*insn).op3 as isize));
+    let mut op: ir_op = ir_emit_cmp_fp_common(ctx, def, php_zend_helpers::ptr_mut(insn).op2, php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut(insn).op2 as isize));
+    let addr: *mut c_void = ir_jmp_addr(ctx, insn, php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut(insn).op3 as isize));
 
-    if (*insn).op == IR_GUARD {
+    if php_zend_helpers::ptr_mut(insn).op == IR_GUARD {
         if op == IR_EQ as ir_op || op == IR_NE as ir_op || op == IR_ORDERED as ir_op || op == IR_UNORDERED as ir_op {
             op ^= 1; // reverse
         } else {
@@ -29979,33 +29938,28 @@ pub fn ir_emit_guard_cmp_fp(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir
     }
     return ir_emit_guard_jcc(ctx, b, def, next_block, op as u8, addr, false, false);
     }
-}
 
 /// ir_emit_guard_test_int (ir_emit_x86.h:29274-29281).
 pub fn ir_emit_guard_test_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
 {
-    unsafe {
-    let addr: *mut c_void = ir_jmp_addr(ctx, insn, (*ctx).ir_base.offset((*insn).op3 as isize));
-    let op: ir_op = if (*insn).op == IR_GUARD { IR_EQ as ir_op } else { IR_NE as ir_op };
+    let addr: *mut c_void = ir_jmp_addr(ctx, insn, php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut(insn).op3 as isize));
+    let op: ir_op = if php_zend_helpers::ptr_mut(insn).op == IR_GUARD { IR_EQ as ir_op } else { IR_NE as ir_op };
 
-    ir_emit_test_int_common(ctx, def, (*insn).op2, op);
+    ir_emit_test_int_common(ctx, def, php_zend_helpers::ptr_mut(insn).op2, op);
     return ir_emit_guard_jcc(ctx, b, def, next_block, op as u8, addr, true, false);
     }
-}
 
 /// ir_emit_guard_jcc_int (ir_emit_x86.h:29283-29292).
 pub fn ir_emit_guard_jcc_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
 {
-    unsafe {
-    let addr: *mut c_void = ir_jmp_addr(ctx, insn, (*ctx).ir_base.offset((*insn).op3 as isize));
-    let mut op: ir_op = (*(*ctx).ir_base.offset((*insn).op2 as isize)).op as ir_op;
+    let addr: *mut c_void = ir_jmp_addr(ctx, insn, php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut(insn).op3 as isize));
+    let mut op: ir_op = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).ir_base.wrapping_offset(php_zend_helpers::ptr_mut(insn).op2 as isize)).op as ir_op;
 
-    if (*insn).op == IR_GUARD {
+    if php_zend_helpers::ptr_mut(insn).op == IR_GUARD {
         op ^= 1; // reverse
     }
     return ir_emit_guard_jcc(ctx, b, def, next_block, op as u8, addr, true, true);
     }
-}
 
 /// ir_emit_guard_overflow (ir_emit_x86.h:29294-29327).
 pub fn ir_emit_guard_overflow(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn) -> bool

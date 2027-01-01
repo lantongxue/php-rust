@@ -719,12 +719,10 @@ pub(crate) fn redis_zval_long_long(
     mut zv: *mut zval,
     mut value: ::core::ffi::c_longlong,
 ) {
-    unsafe {
     let mut __z: *mut zval = zv;
-    (*__z).value.lval = value as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = value as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
-}
 pub const REDIS_REPLY_MAX_DEPTH: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
 pub(crate) fn redis_array_init_reply(
@@ -866,14 +864,12 @@ fn cluster_redir_matches(
 }
 #[inline(always)]
 fn cluster_clear_error(mut c: *mut redisCluster) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*c).err.is_null()) {
-        zend_string_release((*c).err as *mut zend_string);
-        (*c).err = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(c).err.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(c).err as *mut zend_string);
+        php_zend_helpers::ptr_mut(c).err = ::core::ptr::null_mut::<zend_string>();
     }
-    (*c).clusterdown = 0 as ::core::ffi::c_short;
+    php_zend_helpers::ptr_mut(c).clusterdown = 0 as ::core::ffi::c_short;
     }
-}
 #[inline(always)]
 fn cluster_clear_reply(mut c: *mut redisCluster) {
     unsafe {
@@ -2464,10 +2460,8 @@ fn cluster_get_asking_node(
 fn cluster_get_asking_sock(
     mut c: *mut redisCluster,
 ) -> *mut RedisSock {
-    unsafe {
-    return (*cluster_get_asking_node(c)).sock;
+    return php_zend_helpers::ptr_mut(cluster_get_asking_node(c)).sock;
     }
-}
 pub(crate) fn ht_free_seed(mut data: *mut zval) {
     unsafe {
     let mut redis_sock: *mut RedisSock = (*data).value.ptr as *mut RedisSock;
@@ -5905,16 +5899,14 @@ pub fn cluster_variant_raw_resp(
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
     cluster_variant_resp_generic(
         execute_data,
         return_value,
         c,
-        (*(*c).flags).reply_literal as ::core::ffi::c_int,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(c).flags).reply_literal as ::core::ffi::c_int,
         ctx,
     );
     }
-}
 pub fn cluster_variant_resp_strings(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8323,15 +8315,13 @@ pub fn cluster_cache_store(
     mut hash: *mut zend_string,
     mut nodes: *mut HashTable,
 ) {
-    unsafe {
     let mut cc: *mut redisCachedCluster = cluster_cache_create(hash, nodes);
     zend_register_persistent_resource_ex(
-        (*cc).hash,
+        php_zend_helpers::ptr_mut(cc).hash,
         cc as *mut ::core::ffi::c_void,
         le_cluster_slot_cache.get(),
     );
     }
-}
 pub fn cluster_cache_clear(mut c: *const redisCluster) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*c).cache_key.is_null()) {

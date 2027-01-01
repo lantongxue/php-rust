@@ -630,11 +630,9 @@ fn spl_heap_elem(
     mut heap: *mut spl_ptr_heap,
     mut i: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return ((*heap).elements as *mut ::core::ffi::c_char)
-        .offset((*heap).elem_size.wrapping_mul(i) as isize) as *mut ::core::ffi::c_void;
+    return (php_zend_helpers::ptr_mut(heap).elements as *mut ::core::ffi::c_char)
+        .wrapping_offset(php_zend_helpers::ptr_mut(heap).elem_size.wrapping_mul(i) as isize) as *mut ::core::ffi::c_void;
     }
-}
 #[inline(always)]
 fn spl_heap_elem_copy(
     mut heap: *mut spl_ptr_heap,

@@ -2210,21 +2210,19 @@ fn _get_zval_ptr_cv(
     mut type_0: ::core::ffi::c_int,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    unsafe {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
-        .offset(var as ::core::ffi::c_int as isize) as *mut zval;
+        .wrapping_offset(var as ::core::ffi::c_int as isize) as *mut zval;
     if crate::zend_type_core::ztype_is_undef(
         zval_get_type(ret) as ::core::ffi::c_int,
     ) {
         if crate::zend_type_core::cv_write_kind(type_0) {
-            (*ret).u1.type_info = IS_NULL as uint32_t;
+            php_zend_helpers::ptr_mut(ret).u1.type_info = IS_NULL as uint32_t;
         } else {
             return _get_zval_cv_lookup(ret, var, type_0, execute_data);
         }
     }
     return ret;
     }
-}
 #[inline(always)]
 fn _get_zval_ptr_cv_deref(
     mut var: uint32_t,
@@ -2257,9 +2255,8 @@ fn _get_zval_ptr_cv_BP_VAR_R(
     mut var: uint32_t,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    unsafe {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
-        .offset(var as ::core::ffi::c_int as isize) as *mut zval;
+        .wrapping_offset(var as ::core::ffi::c_int as isize) as *mut zval;
     if crate::zend_type_core::ztype_is_undef(
         zval_get_type(ret) as ::core::ffi::c_int,
     ) {
@@ -2267,7 +2264,6 @@ fn _get_zval_ptr_cv_BP_VAR_R(
     }
     return ret;
     }
-}
 #[inline(always)]
 fn _get_zval_ptr_cv_deref_BP_VAR_R(
     mut var: uint32_t,
@@ -2295,35 +2291,31 @@ fn _get_zval_ptr_cv_BP_VAR_RW(
     mut var: uint32_t,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    unsafe {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
-        .offset(var as ::core::ffi::c_int as isize) as *mut zval;
+        .wrapping_offset(var as ::core::ffi::c_int as isize) as *mut zval;
     if crate::zend_type_core::ztype_is_undef(
         zval_get_type(ret) as ::core::ffi::c_int,
     ) {
         zval_undefined_cv(var, execute_data);
-        (*ret).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(ret).u1.type_info = IS_NULL as uint32_t;
         return ret;
     }
     return ret;
     }
-}
 #[inline(always)]
 fn _get_zval_ptr_cv_BP_VAR_W(
     mut var: uint32_t,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    unsafe {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
-        .offset(var as ::core::ffi::c_int as isize) as *mut zval;
+        .wrapping_offset(var as ::core::ffi::c_int as isize) as *mut zval;
     if crate::zend_type_core::ztype_is_undef(
         zval_get_type(ret) as ::core::ffi::c_int,
     ) {
-        (*ret).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(ret).u1.type_info = IS_NULL as uint32_t;
     }
     return ret;
     }
-}
 #[inline(always)]
 fn _get_zval_ptr_tmpvarcv(
     mut op_type: ::core::ffi::c_int,
@@ -10000,14 +9992,13 @@ fn zend_init_cvs(
     mut last: uint32_t,
     mut execute_data: *mut zend_execute_data,
 ) {
-    unsafe {
     if crate::zend_type_core::cv_range_nonempty(first, last) {
         let mut count: uint32_t = last.wrapping_sub(first);
         let mut var: *mut zval = (execute_data as *mut zval)
-            .offset((ZEND_CALL_FRAME_SLOT + first as ::core::ffi::c_int) as isize);
+            .wrapping_offset((ZEND_CALL_FRAME_SLOT + first as ::core::ffi::c_int) as isize);
         loop {
-            (*var).u1.type_info = IS_UNDEF as uint32_t;
-            var = var.offset(1);
+            php_zend_helpers::ptr_mut(var).u1.type_info = IS_UNDEF as uint32_t;
+            var = var.wrapping_offset(1);
             count = count.wrapping_sub(1);
             if !(crate::zend_type_core::count_nonzero(count)) {
                 break;
@@ -10015,7 +10006,6 @@ fn zend_init_cvs(
         }
     }
     }
-}
 #[inline(always)]
 fn i_init_func_execute_data(
     mut op_array: *mut zend_op_array,
@@ -10689,15 +10679,13 @@ fn cleanup_unfinished_calls(
     }
 }
 fn free_unfinished_calls(mut execute_data: *mut zend_execute_data) {
-    unsafe {
-    let mut call: *mut zend_execute_data = (*execute_data).call as *mut zend_execute_data;
+    let mut call: *mut zend_execute_data = php_zend_helpers::ptr_mut(execute_data).call as *mut zend_execute_data;
     while crate::zend_type_core::ptr_is_present(call.is_null()) {
-        (*execute_data).call = (*call).prev_execute_data;
+        php_zend_helpers::ptr_mut(execute_data).call = php_zend_helpers::ptr_mut(call).prev_execute_data;
         zend_vm_stack_free_call_frame(call as *mut zend_execute_data);
-        call = (*execute_data).call as *mut zend_execute_data;
+        call = php_zend_helpers::ptr_mut(execute_data).call as *mut zend_execute_data;
     }
     }
-}
 fn cleanup_live_vars(
     mut execute_data: *mut zend_execute_data,
     mut op_num: uint32_t,
@@ -12274,27 +12262,23 @@ pub fn zend_set_user_opcode_handler(
     mut opcode: zend_uchar,
     mut handler: user_opcode_handler_t,
 ) -> zend_result {
-    unsafe {
     if opcode as ::core::ffi::c_int != ZEND_USER_OPCODE {
         if handler.is_none() {
-            (*zend_user_opcodes.as_ptr())[opcode as usize] = opcode as uint8_t;
+            php_zend_helpers::ptr_mut(zend_user_opcodes.as_ptr())[opcode as usize] = opcode as uint8_t;
         } else {
-            (*zend_user_opcodes.as_ptr())[opcode as usize] = ZEND_USER_OPCODE as uint8_t;
+            php_zend_helpers::ptr_mut(zend_user_opcodes.as_ptr())[opcode as usize] = ZEND_USER_OPCODE as uint8_t;
         }
-        (*zend_user_opcode_handlers.as_ptr())[opcode as usize] = handler;
+        php_zend_helpers::ptr_mut(zend_user_opcode_handlers.as_ptr())[opcode as usize] = handler;
         return SUCCESS;
     }
     return FAILURE;
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_get_user_opcode_handler(
     mut opcode: zend_uchar,
 ) -> user_opcode_handler_t {
-    unsafe {
-    return (*zend_user_opcode_handlers.as_ptr())[opcode as usize];
+    return php_zend_helpers::ptr_mut(zend_user_opcode_handlers.as_ptr())[opcode as usize];
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_get_zval_ptr(
     mut opline: *const zend_op,
@@ -115743,27 +115727,23 @@ fn ZEND_VERIFY_RETURN_TYPE_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
     if IS_UNUSED == IS_UNUSED {
-        (*execute_data).opline = opline as *const zend_op;
-        zend_verify_missing_return_type((*execute_data).func);
-        opline = (*execute_data).opline as *const zend_op;
+        php_zend_helpers::ptr_mut(execute_data).opline = opline as *const zend_op;
+        zend_verify_missing_return_type(php_zend_helpers::ptr_mut(execute_data).func);
+        opline = php_zend_helpers::ptr_mut(execute_data).opline as *const zend_op;
         return opline;
     }
     panic!("Reached end of non-void function without returning");
     }
-}
 fn ZEND_VERIFY_NEVER_TYPE_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
-    (*execute_data).opline = opline as *const zend_op;
-    zend_verify_never_error((*execute_data).func);
-    opline = (*execute_data).opline as *const zend_op;
+    php_zend_helpers::ptr_mut(execute_data).opline = opline as *const zend_op;
+    zend_verify_never_error(php_zend_helpers::ptr_mut(execute_data).func);
+    opline = php_zend_helpers::ptr_mut(execute_data).opline as *const zend_op;
     return opline;
     }
-}
 fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,

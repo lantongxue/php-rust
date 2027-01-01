@@ -475,19 +475,17 @@ pub fn zend_list_free(mut res: *mut zend_resource) {
     }
 }
 fn zend_resource_dtor(mut res: *mut zend_resource) {
-    unsafe {
     let mut ld: *mut zend_rsrc_list_dtors_entry =
         ::core::ptr::null_mut::<zend_rsrc_list_dtors_entry>();
-    let mut r: zend_resource = *res;
-    (*res).type_0 = -(1 as ::core::ffi::c_int);
-    (*res).ptr = NULL;
+    let mut r: zend_resource = php_zend_helpers::ptr_read(res);
+    php_zend_helpers::ptr_mut(res).type_0 = -(1 as ::core::ffi::c_int);
+    php_zend_helpers::ptr_mut(res).ptr = NULL;
     ld = zend_hash_index_find_ptr(list_destructors.as_ptr(), r.type_0 as zend_ulong)
         as *mut zend_rsrc_list_dtors_entry;
-    if (*ld).list_dtor_ex.is_some() {
-        (*ld).list_dtor_ex.expect("non-null function pointer")(&raw mut r);
+    if php_zend_helpers::ptr_mut(ld).list_dtor_ex.is_some() {
+        php_zend_helpers::ptr_mut(ld).list_dtor_ex.expect("non-null function pointer")(&raw mut r);
     }
     }
-}
 pub fn zend_list_close(mut res: *mut zend_resource) {
     unsafe {
     if zend_gc_refcount(&*(&(*res).gc)) <= 0 as uint32_t {
@@ -963,18 +961,16 @@ pub fn zend_destroy_rsrc_list_dtors() {
 pub fn zend_rsrc_list_get_rsrc_type(
     mut res: *mut zend_resource,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
     let mut lde: *mut zend_rsrc_list_dtors_entry =
         ::core::ptr::null_mut::<zend_rsrc_list_dtors_entry>();
-    lde = zend_hash_index_find_ptr(list_destructors.as_ptr(), (*res).type_0 as zend_ulong)
+    lde = zend_hash_index_find_ptr(list_destructors.as_ptr(), php_zend_helpers::ptr_mut(res).type_0 as zend_ulong)
         as *mut zend_rsrc_list_dtors_entry;
     if crate::zend_type_core::ptr_is_present(lde.is_null()) {
-        return (*lde).type_name;
+        return php_zend_helpers::ptr_mut(lde).type_name;
     } else {
         return ::core::ptr::null::<::core::ffi::c_char>();
     };
     }
-}
 pub fn zend_register_persistent_resource_ex(
     mut key: *mut zend_string,
     mut rsrc_pointer: *mut ::core::ffi::c_void,

@@ -71,17 +71,15 @@ pub fn xdebug_set_in_ex(
     mut position: ::core::ffi::c_uint,
     mut noisy: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut byte: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
     let mut bit: ::core::ffi::c_uint = 0;
-    byte = (*set)
+    byte = (php_zend_helpers::ptr_read(set))
         .setinfo
-        .offset(position.wrapping_div(8 as ::core::ffi::c_uint) as isize)
+        .wrapping_offset(position.wrapping_div(8 as ::core::ffi::c_uint) as isize)
         as *mut ::core::ffi::c_uchar;
     bit = position.wrapping_rem(8 as ::core::ffi::c_uint);
-    return *byte as ::core::ffi::c_int & (1 as ::core::ffi::c_int) << bit;
+    return php_zend_helpers::ptr_read(byte) as ::core::ffi::c_int & (1 as ::core::ffi::c_int) << bit;
     }
-}
 

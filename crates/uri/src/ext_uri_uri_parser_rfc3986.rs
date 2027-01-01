@@ -622,16 +622,14 @@ fn get_uri_for_reading(
     mut uriparser_uris: *mut php_uri_parser_rfc3986_uris,
     mut read_mode: php_uri_component_read_mode,
 ) -> *mut UriUriA {
-    unsafe {
     match read_mode as ::core::ffi::c_uint {
-        0 => return &raw mut (*uriparser_uris).uri,
+        0 => return &raw mut php_zend_helpers::ptr_mut(uriparser_uris).uri,
         1 | 2 => return get_normalized_uri(uriparser_uris),
         _ => {
             unreachable!();
         }
     };
     }
-}
 fn get_uri_for_writing(
     uriparser_uris: &mut php_uri_parser_rfc3986_uris,
 ) -> *mut UriUriA {

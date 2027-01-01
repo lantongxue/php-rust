@@ -546,9 +546,8 @@ fn gc_decompress(
     mut ref_0: *mut zend_refcounted,
     mut idx: uint32_t,
 ) -> *mut gc_root_buffer {
-    unsafe {
-    let mut root: *mut gc_root_buffer = (*gc_globals.as_ptr()).buf.offset(idx as isize);
-    if (((*root).ref_0 as uintptr_t & !(0x3 as ::core::ffi::c_int) as uintptr_t)
+    let mut root: *mut gc_root_buffer = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).buf.wrapping_offset(idx as isize);
+    if ((php_zend_helpers::ptr_mut(root).ref_0 as uintptr_t & !(0x3 as ::core::ffi::c_int) as uintptr_t)
         as *mut ::core::ffi::c_void
         == ref_0 as *mut ::core::ffi::c_void)
     {
@@ -556,28 +555,25 @@ fn gc_decompress(
     }
     loop {
         idx = idx.wrapping_add(GC_MAX_UNCOMPRESSED as uint32_t);
-        root = (*gc_globals.as_ptr()).buf.offset(idx as isize);
-        if ((*root).ref_0 as uintptr_t & !GC_BITS as uintptr_t) as *mut ::core::ffi::c_void
+        root = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).buf.wrapping_offset(idx as isize);
+        if (php_zend_helpers::ptr_mut(root).ref_0 as uintptr_t & !GC_BITS as uintptr_t) as *mut ::core::ffi::c_void
             == ref_0 as *mut ::core::ffi::c_void
         {
             return root;
         }
     }
     }
-}
 #[inline(always)]
 fn gc_fetch_unused() -> uint32_t {
-    unsafe {
     let mut idx: uint32_t = 0;
     let mut root: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
-    idx = (*gc_globals.as_ptr()).unused;
-    root = (*gc_globals.as_ptr()).buf.offset(idx as isize);
-    (*gc_globals.as_ptr()).unused = ((*root).ref_0 as uintptr_t as uint32_t as usize)
+    idx = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).unused;
+    root = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).buf.wrapping_offset(idx as isize);
+    php_zend_helpers::ptr_mut(gc_globals.as_ptr()).unused = (php_zend_helpers::ptr_mut(root).ref_0 as uintptr_t as uint32_t as usize)
         .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
         as uint32_t;
     return idx;
     }
-}
 #[inline(always)]
 fn gc_link_unused(mut root: *mut gc_root_buffer) {
     unsafe {
@@ -590,13 +586,11 @@ fn gc_link_unused(mut root: *mut gc_root_buffer) {
 }
 #[inline(always)]
 fn gc_fetch_next_unused() -> uint32_t {
-    unsafe {
     let mut idx: uint32_t = 0;
-    idx = (*gc_globals.as_ptr()).first_unused;
-    (*gc_globals.as_ptr()).first_unused = (*gc_globals.as_ptr()).first_unused.wrapping_add(1 as uint32_t);
+    idx = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).first_unused;
+    php_zend_helpers::ptr_mut(gc_globals.as_ptr()).first_unused = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).first_unused.wrapping_add(1 as uint32_t);
     return idx;
     }
-}
 #[inline(always)]
 fn gc_remove_from_roots(mut root: *mut gc_root_buffer) {
     gc_link_unused(root);

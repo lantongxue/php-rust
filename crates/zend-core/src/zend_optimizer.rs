@@ -3156,15 +3156,13 @@ fn zend_optimize_op_array(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
-    unsafe {
     zend_revert_pass_two(op_array);
     zend_optimize(op_array, ctx);
     zend_redo_pass_two(op_array);
-    if crate::zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(op_array).live_range.is_null()) {
         zend_recalc_live_ranges(op_array, None);
     }
     }
-}
 fn zend_adjust_fcall_stack_size(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
@@ -3740,19 +3738,17 @@ pub fn zend_optimize_script(
 pub fn zend_optimizer_register_pass(
     mut pass: zend_optimizer_pass_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if pass.is_none() {
         return -(1 as ::core::ffi::c_int);
     }
-    if (*zend_optimizer_registered_passes.as_ptr()).last == ZEND_OPTIMIZER_MAX_REGISTERED_PASSES {
+    if php_zend_helpers::ptr_mut(zend_optimizer_registered_passes.as_ptr()).last == ZEND_OPTIMIZER_MAX_REGISTERED_PASSES {
         return -(1 as ::core::ffi::c_int);
     }
-    let fresh0 = (*zend_optimizer_registered_passes.as_ptr()).last;
-    (*zend_optimizer_registered_passes.as_ptr()).last = (*zend_optimizer_registered_passes.as_ptr()).last + 1;
-    (*zend_optimizer_registered_passes.as_ptr()).pass[fresh0 as usize] = pass;
-    return (*zend_optimizer_registered_passes.as_ptr()).last;
+    let fresh0 = php_zend_helpers::ptr_mut(zend_optimizer_registered_passes.as_ptr()).last;
+    php_zend_helpers::ptr_mut(zend_optimizer_registered_passes.as_ptr()).last = php_zend_helpers::ptr_mut(zend_optimizer_registered_passes.as_ptr()).last + 1;
+    php_zend_helpers::ptr_mut(zend_optimizer_registered_passes.as_ptr()).pass[fresh0 as usize] = pass;
+    return php_zend_helpers::ptr_mut(zend_optimizer_registered_passes.as_ptr()).last;
     }
-}
 
 pub fn zend_optimizer_startup() -> zend_result {
     return zend_func_info_startup();

@@ -4568,14 +4568,12 @@ pub extern "C" fn pdo_dbh_new(mut ce: *mut zend_class_entry) -> *mut zend_object
     }
 }
 pub fn php_pdo_pdbh_dtor(mut res: *mut zend_resource) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*res).ptr.is_null()) {
-        let mut dbh: *mut pdo_dbh_t = (*res).ptr as *mut pdo_dbh_t;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(res).ptr.is_null()) {
+        let mut dbh: *mut pdo_dbh_t = php_zend_helpers::ptr_mut(res).ptr as *mut pdo_dbh_t;
         dbh_free(dbh, true);
-        (*res).ptr = NULL_0;
+        php_zend_helpers::ptr_mut(res).ptr = NULL_0;
     }
     }
-}
 pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
     { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::pdo_attr_lval;

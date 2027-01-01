@@ -2801,18 +2801,17 @@ pub fn zim_RedisCluster_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2827,23 +2826,21 @@ pub fn zim_RedisCluster_get(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_getdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GETDEL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2858,23 +2855,21 @@ pub fn zim_RedisCluster_getdel(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_getWithMeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2889,23 +2884,21 @@ pub fn zim_RedisCluster_getWithMeta(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_set_cmd
                ,
@@ -2917,7 +2910,6 @@ pub fn zim_RedisCluster_set(
         0 as ::core::ffi::c_int,
     );
     }
-}
 extern "C" fn cluster_multi_ctx_dtor(mut ptr: *mut ::core::ffi::c_void) {
     unsafe {
     let mut mctx: *mut clusterMultiCtx = ptr as *mut clusterMultiCtx;
@@ -3815,18 +3807,17 @@ pub fn zim_RedisCluster_delex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_delex_cmd
                ,
@@ -3838,23 +3829,21 @@ pub fn zim_RedisCluster_delex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_delifeq(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"DELIFEQ\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3869,7 +3858,6 @@ pub fn zim_RedisCluster_delifeq(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_unlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3888,18 +3876,17 @@ pub fn zim_RedisCluster_msetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_msetex_cmd
                ,
@@ -3911,7 +3898,6 @@ pub fn zim_RedisCluster_msetex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_mget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4301,18 +4287,17 @@ pub fn zim_RedisCluster_getex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_getex_cmd
                ,
@@ -4324,23 +4309,21 @@ pub fn zim_RedisCluster_getex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_setex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SETEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4355,23 +4338,21 @@ pub fn zim_RedisCluster_setex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_psetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"PSETEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4386,23 +4367,21 @@ pub fn zim_RedisCluster_psetex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_setnx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SETNX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4417,23 +4396,21 @@ pub fn zim_RedisCluster_setnx(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_getset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GETSET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4448,23 +4425,21 @@ pub fn zim_RedisCluster_getset(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"EXISTS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4479,23 +4454,21 @@ pub fn zim_RedisCluster_exists(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_touch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"TOUCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4510,7 +4483,6 @@ pub fn zim_RedisCluster_touch(
         0 as ::core::ffi::c_int,
     );
     }
-}
 #[inline(always)]
 fn cluster_send_slot_cmd(
     mut c: *mut redisCluster,
@@ -4703,18 +4675,17 @@ pub fn zim_RedisCluster_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"TYPE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4729,23 +4700,21 @@ pub fn zim_RedisCluster_type(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LPOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4760,23 +4729,21 @@ pub fn zim_RedisCluster_lpop(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_lpos_cmd
                ,
@@ -4788,23 +4755,21 @@ pub fn zim_RedisCluster_lpos(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_rpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"RPOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4819,23 +4784,21 @@ pub fn zim_RedisCluster_rpop(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LSET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4850,7 +4813,6 @@ pub fn zim_RedisCluster_lset(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_spop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4915,18 +4877,17 @@ pub fn zim_RedisCluster_srandmember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SRANDMEMBER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4941,23 +4902,21 @@ pub fn zim_RedisCluster_srandmember(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_strlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"STRLEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4972,23 +4931,21 @@ pub fn zim_RedisCluster_strlen(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LPUSH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5003,23 +4960,21 @@ pub fn zim_RedisCluster_lpush(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_rpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"RPUSH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5034,23 +4989,21 @@ pub fn zim_RedisCluster_rpush(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_blpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"BLPOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5065,23 +5018,21 @@ pub fn zim_RedisCluster_blpop(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_brpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"BRPOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5096,23 +5047,21 @@ pub fn zim_RedisCluster_brpop(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_rpushx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"RPUSHX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5127,23 +5076,21 @@ pub fn zim_RedisCluster_rpushx(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lpushx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LPUSHX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5158,23 +5105,21 @@ pub fn zim_RedisCluster_lpushx(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_linsert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_linsert_cmd
                ,
@@ -5186,23 +5131,21 @@ pub fn zim_RedisCluster_linsert(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lindex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LINDEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5217,23 +5160,21 @@ pub fn zim_RedisCluster_lindex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_lrem_cmd
                ,
@@ -5245,23 +5186,21 @@ pub fn zim_RedisCluster_lrem(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_rpoplpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"RPOPLPUSH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5276,23 +5215,21 @@ pub fn zim_RedisCluster_rpoplpush(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_brpoplpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_brpoplpush_cmd
                ,
@@ -5304,23 +5241,21 @@ pub fn zim_RedisCluster_brpoplpush(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lmove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LMOVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5335,23 +5270,21 @@ pub fn zim_RedisCluster_lmove(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lmovem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LMOVEM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5366,23 +5299,21 @@ pub fn zim_RedisCluster_lmovem(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_blmove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"BLMOVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5397,23 +5328,21 @@ pub fn zim_RedisCluster_blmove(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_blmovem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"BLMOVEM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5428,23 +5357,21 @@ pub fn zim_RedisCluster_blmovem(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_llen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LLEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5459,23 +5386,21 @@ pub fn zim_RedisCluster_llen(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_scard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SCARD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5490,23 +5415,21 @@ pub fn zim_RedisCluster_scard(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_smembers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SMEMBERS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5521,23 +5444,21 @@ pub fn zim_RedisCluster_smembers(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SISMEMBER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5552,23 +5473,21 @@ pub fn zim_RedisCluster_sismember(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_smismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SMISMEMBER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5583,23 +5502,21 @@ pub fn zim_RedisCluster_smismember(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SADD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5614,23 +5531,21 @@ pub fn zim_RedisCluster_sadd(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_saddarray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SADD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5645,23 +5560,21 @@ pub fn zim_RedisCluster_saddarray(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_srem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SREM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5676,23 +5589,21 @@ pub fn zim_RedisCluster_srem(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sunion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SUNION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5707,23 +5618,21 @@ pub fn zim_RedisCluster_sunion(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sunioncard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_sunioncard_cmd
                ,
@@ -5735,23 +5644,21 @@ pub fn zim_RedisCluster_sunioncard(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sdiffcard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_sdiffcard_cmd
                ,
@@ -5763,23 +5670,21 @@ pub fn zim_RedisCluster_sdiffcard(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sunionstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SUNIONSTORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5794,23 +5699,21 @@ pub fn zim_RedisCluster_sunionstore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sinter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SINTER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5825,23 +5728,21 @@ pub fn zim_RedisCluster_sinter(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sintercard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SINTERCARD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5856,23 +5757,21 @@ pub fn zim_RedisCluster_sintercard(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sinterstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SINTERSTORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5887,23 +5786,21 @@ pub fn zim_RedisCluster_sinterstore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sdiff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SDIFF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5918,23 +5815,21 @@ pub fn zim_RedisCluster_sdiff(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sdiffstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SDIFFSTORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5949,23 +5844,21 @@ pub fn zim_RedisCluster_sdiffstore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_smove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_smove_cmd
                ,
@@ -5977,23 +5870,21 @@ pub fn zim_RedisCluster_smove(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_persist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"PERSIST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6008,23 +5899,21 @@ pub fn zim_RedisCluster_persist(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_ttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"TTL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6039,23 +5928,21 @@ pub fn zim_RedisCluster_ttl(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_pttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"PTTL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6070,23 +5957,21 @@ pub fn zim_RedisCluster_pttl(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zcard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZCARD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6101,23 +5986,21 @@ pub fn zim_RedisCluster_zcard(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZSCORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6132,23 +6015,21 @@ pub fn zim_RedisCluster_zscore(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zmscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZMSCORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6163,23 +6044,21 @@ pub fn zim_RedisCluster_zmscore(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zadd_cmd
                ,
@@ -6191,23 +6070,21 @@ pub fn zim_RedisCluster_zadd(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zincrby(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zincrby_cmd
                ,
@@ -6219,23 +6096,21 @@ pub fn zim_RedisCluster_zincrby(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zremrangebyscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZREMRANGEBYSCORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6250,23 +6125,21 @@ pub fn zim_RedisCluster_zremrangebyscore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZCOUNT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6281,23 +6154,21 @@ pub fn zim_RedisCluster_zcount(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZRANK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6312,23 +6183,21 @@ pub fn zim_RedisCluster_zrank(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrevrank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZREVRANK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6343,23 +6212,21 @@ pub fn zim_RedisCluster_zrevrank(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HLEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6374,23 +6241,21 @@ pub fn zim_RedisCluster_hlen(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hkeys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HKEYS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6405,23 +6270,21 @@ pub fn zim_RedisCluster_hkeys(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hvals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HVALS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6436,23 +6299,21 @@ pub fn zim_RedisCluster_hvals(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HGET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6467,23 +6328,21 @@ pub fn zim_RedisCluster_hget(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hgetWithMeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HGET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6498,23 +6357,21 @@ pub fn zim_RedisCluster_hgetWithMeta(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hset_cmd
                ,
@@ -6526,23 +6383,21 @@ pub fn zim_RedisCluster_hset(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hsetnx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hsetnx_cmd
                ,
@@ -6554,23 +6409,21 @@ pub fn zim_RedisCluster_hsetnx(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hgetall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HGETALL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6585,23 +6438,21 @@ pub fn zim_RedisCluster_hgetall(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hexists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HEXISTS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6616,23 +6467,21 @@ pub fn zim_RedisCluster_hexists(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hincrby(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hincrby_cmd
                ,
@@ -6644,23 +6493,21 @@ pub fn zim_RedisCluster_hincrby(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hincrbyfloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hincrbyfloat_cmd
                ,
@@ -6672,23 +6519,21 @@ pub fn zim_RedisCluster_hincrbyfloat(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hmset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hmset_cmd
                ,
@@ -6700,23 +6545,21 @@ pub fn zim_RedisCluster_hmset(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HEXPIRE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6731,23 +6574,21 @@ pub fn zim_RedisCluster_hexpire(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hpexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HPEXPIRE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6762,23 +6603,21 @@ pub fn zim_RedisCluster_hpexpire(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HEXPIREAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6793,23 +6632,21 @@ pub fn zim_RedisCluster_hexpireat(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hpexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HPEXPIREAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6824,23 +6661,21 @@ pub fn zim_RedisCluster_hpexpireat(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_httl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HTTL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6855,23 +6690,21 @@ pub fn zim_RedisCluster_httl(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hpttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HPTTL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6886,23 +6719,21 @@ pub fn zim_RedisCluster_hpttl(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HEXPIRETIME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6917,23 +6748,21 @@ pub fn zim_RedisCluster_hexpiretime(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hpexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HPEXPIRETIME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6948,23 +6777,21 @@ pub fn zim_RedisCluster_hpexpiretime(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hpersist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"HPERSIST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6979,23 +6806,21 @@ pub fn zim_RedisCluster_hpersist(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hrandfield(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hrandfield_cmd
                ,
@@ -7007,23 +6832,21 @@ pub fn zim_RedisCluster_hrandfield(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hdel_cmd
                ,
@@ -7035,23 +6858,21 @@ pub fn zim_RedisCluster_hdel(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hmget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hmget_cmd
                ,
@@ -7063,23 +6884,21 @@ pub fn zim_RedisCluster_hmget(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hgetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hgetex_cmd
                ,
@@ -7091,23 +6910,21 @@ pub fn zim_RedisCluster_hgetex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hsetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hsetex_cmd
                ,
@@ -7119,23 +6936,21 @@ pub fn zim_RedisCluster_hsetex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_himport(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_himport_cmd
                ,
@@ -7147,23 +6962,21 @@ pub fn zim_RedisCluster_himport(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hgetdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hgetdel_cmd
                ,
@@ -7175,23 +6988,21 @@ pub fn zim_RedisCluster_hgetdel(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_hstrlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_hstrlen_cmd
                ,
@@ -7203,23 +7014,21 @@ pub fn zim_RedisCluster_hstrlen(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"DUMP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7234,23 +7043,21 @@ pub fn zim_RedisCluster_dump(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_incr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_incr_cmd
                ,
@@ -7262,23 +7069,21 @@ pub fn zim_RedisCluster_incr(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_incrby(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"INCRBY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7293,23 +7098,21 @@ pub fn zim_RedisCluster_incrby(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_increx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_increx_cmd
                ,
@@ -7321,23 +7124,21 @@ pub fn zim_RedisCluster_increx(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_decr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_decr_cmd
                ,
@@ -7349,23 +7150,21 @@ pub fn zim_RedisCluster_decr(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_decrby(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"DECRBY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7380,23 +7179,21 @@ pub fn zim_RedisCluster_decrby(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_incrbyfloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"INCRBYFLOAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7411,23 +7208,21 @@ pub fn zim_RedisCluster_incrbyfloat(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_decrbyfloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"DECRBYFLOAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7442,23 +7237,21 @@ pub fn zim_RedisCluster_decrbyfloat(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_expire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"EXPIRE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7473,23 +7266,21 @@ pub fn zim_RedisCluster_expire(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_expireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"EXPIREAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7504,23 +7295,21 @@ pub fn zim_RedisCluster_expireat(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_pexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"PEXPIRE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7535,23 +7324,21 @@ pub fn zim_RedisCluster_pexpire(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_pexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"PEXPIREAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7566,23 +7353,21 @@ pub fn zim_RedisCluster_pexpireat(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_expiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"EXPIRETIME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7597,23 +7382,21 @@ pub fn zim_RedisCluster_expiretime(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_pexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"PEXPIRETIME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7628,23 +7411,21 @@ pub fn zim_RedisCluster_pexpiretime(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"APPEND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7659,23 +7440,21 @@ pub fn zim_RedisCluster_append(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_getbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GETBIT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7690,23 +7469,21 @@ pub fn zim_RedisCluster_getbit(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_expiremember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_expiremember_cmd
                ,
@@ -7718,23 +7495,21 @@ pub fn zim_RedisCluster_expiremember(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_expirememberat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_expiremember_cmd
                ,
@@ -7746,23 +7521,21 @@ pub fn zim_RedisCluster_expirememberat(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_setbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_setbit_cmd
                ,
@@ -7774,23 +7547,21 @@ pub fn zim_RedisCluster_setbit(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_bitop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_bitop_cmd
                ,
@@ -7802,23 +7573,21 @@ pub fn zim_RedisCluster_bitop(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_bitcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_bitcount_cmd
                ,
@@ -7830,23 +7599,21 @@ pub fn zim_RedisCluster_bitcount(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_bitpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_bitpos_cmd
                ,
@@ -7858,23 +7625,21 @@ pub fn zim_RedisCluster_bitpos(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_bitrangeintarray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_bitrangeintarray_cmd
                ,
@@ -7886,23 +7651,21 @@ pub fn zim_RedisCluster_bitrangeintarray(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LINDEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7917,23 +7680,21 @@ pub fn zim_RedisCluster_lget(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_getrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GETRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7948,23 +7709,21 @@ pub fn zim_RedisCluster_getrange(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lcs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_lcs_cmd
                ,
@@ -7976,23 +7735,21 @@ pub fn zim_RedisCluster_lcs(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LMPOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8007,23 +7764,21 @@ pub fn zim_RedisCluster_lmpop(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_blmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"BLMPOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8038,23 +7793,21 @@ pub fn zim_RedisCluster_blmpop(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZMPOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8069,23 +7822,21 @@ pub fn zim_RedisCluster_zmpop(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_bzmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"BZMPOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8100,23 +7851,21 @@ pub fn zim_RedisCluster_bzmpop(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_ltrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LTRIM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8131,23 +7880,21 @@ pub fn zim_RedisCluster_ltrim(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_lrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"LRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8162,23 +7909,21 @@ pub fn zim_RedisCluster_lrange(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zremrangebyrank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZREMRANGEBYRANK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8193,23 +7938,21 @@ pub fn zim_RedisCluster_zremrangebyrank(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_publish(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"PUBLISH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8224,23 +7967,21 @@ pub fn zim_RedisCluster_publish(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"RENAME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8255,23 +7996,21 @@ pub fn zim_RedisCluster_rename(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_renamenx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"RENAMENX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8286,23 +8025,21 @@ pub fn zim_RedisCluster_renamenx(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_pfcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_pfcount_cmd
                ,
@@ -8314,23 +8051,21 @@ pub fn zim_RedisCluster_pfcount(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_pfadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_pfadd_cmd
                ,
@@ -8342,23 +8077,21 @@ pub fn zim_RedisCluster_pfadd(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_pfmerge(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_pfmerge_cmd
                ,
@@ -8370,23 +8103,21 @@ pub fn zim_RedisCluster_pfmerge(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_restore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_restore_cmd
                ,
@@ -8398,23 +8129,21 @@ pub fn zim_RedisCluster_restore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_setrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SETRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8429,23 +8158,21 @@ pub fn zim_RedisCluster_setrange(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8460,23 +8187,21 @@ pub fn zim_RedisCluster_zrange(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrangestore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZRANGESTORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8491,23 +8216,21 @@ pub fn zim_RedisCluster_zrangestore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrevrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZREVRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8522,23 +8245,21 @@ pub fn zim_RedisCluster_zrevrange(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrangebyscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZRANGEBYSCORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8553,23 +8274,21 @@ pub fn zim_RedisCluster_zrangebyscore(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zunionstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZUNIONSTORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8584,23 +8303,21 @@ pub fn zim_RedisCluster_zunionstore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zdiff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zdiff_cmd
                ,
@@ -8612,23 +8329,21 @@ pub fn zim_RedisCluster_zdiff(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zdiffstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zdiffstore_cmd
                ,
@@ -8640,23 +8355,21 @@ pub fn zim_RedisCluster_zdiffstore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zinter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZINTER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8671,23 +8384,21 @@ pub fn zim_RedisCluster_zinter(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zunion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZUNION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8702,23 +8413,21 @@ pub fn zim_RedisCluster_zunion(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrandmember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_zrandmember_cmd
                ,
@@ -8730,23 +8439,21 @@ pub fn zim_RedisCluster_zrandmember(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zinterstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZINTERSTORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8761,23 +8468,21 @@ pub fn zim_RedisCluster_zinterstore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zintercard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZINTERCARD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8792,23 +8497,21 @@ pub fn zim_RedisCluster_zintercard(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZREM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8823,23 +8526,21 @@ pub fn zim_RedisCluster_zrem(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrevrangebyscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZREVRANGEBYSCORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8854,23 +8555,21 @@ pub fn zim_RedisCluster_zrevrangebyscore(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrangebylex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZRANGEBYLEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8885,23 +8584,21 @@ pub fn zim_RedisCluster_zrangebylex(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zrevrangebylex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZREVRANGEBYLEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8916,23 +8613,21 @@ pub fn zim_RedisCluster_zrevrangebylex(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zlexcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZLEXCOUNT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8947,23 +8642,21 @@ pub fn zim_RedisCluster_zlexcount(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zremrangebylex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"ZREMRANGEBYLEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8978,7 +8671,6 @@ pub fn zim_RedisCluster_zremrangebylex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_zpopmax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9103,18 +8795,17 @@ pub fn zim_RedisCluster_bzpopmax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"BZPOPMAX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9129,23 +8820,21 @@ pub fn zim_RedisCluster_bzpopmax(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_bzpopmin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"BZPOPMIN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9160,23 +8849,21 @@ pub fn zim_RedisCluster_bzpopmin(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SORT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9191,23 +8878,21 @@ pub fn zim_RedisCluster_sort(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_sort_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SORT_RO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9222,23 +8907,21 @@ pub fn zim_RedisCluster_sort_ro(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_object_cmd
                ,
@@ -9250,23 +8933,21 @@ pub fn zim_RedisCluster_object(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_subscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"SUBSCRIBE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9281,23 +8962,21 @@ pub fn zim_RedisCluster_subscribe(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_psubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"PSUBSCRIBE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9312,7 +8991,6 @@ pub fn zim_RedisCluster_psubscribe(
         0 as ::core::ffi::c_int,
     );
     }
-}
 fn generic_unsub_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9361,62 +9039,57 @@ pub fn zim_RedisCluster_unsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     generic_unsub_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"UNSUBSCRIBE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
     }
-}
 pub fn zim_RedisCluster_punsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     generic_unsub_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"PUNSUBSCRIBE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
     }
-}
 pub fn zim_RedisCluster_eval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"EVAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9431,23 +9104,21 @@ pub fn zim_RedisCluster_eval(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_eval_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"EVAL_RO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9462,23 +9133,21 @@ pub fn zim_RedisCluster_eval_ro(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_evalsha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"EVALSHA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9493,23 +9162,21 @@ pub fn zim_RedisCluster_evalsha(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_evalsha_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"EVALSHA_RO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9524,23 +9191,21 @@ pub fn zim_RedisCluster_evalsha_ro(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_fcall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"FCALL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9555,23 +9220,21 @@ pub fn zim_RedisCluster_fcall(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_fcall_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"FCALL_RO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -9586,7 +9249,6 @@ pub fn zim_RedisCluster_fcall_ro(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_getmode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9830,18 +9492,16 @@ pub fn zim_RedisCluster_setoption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+    let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         })) as *mut ::core::ffi::c_char)
-        .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
-    redis_setoption_handler(execute_data, return_value, (*c).flags, c);
+        .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
+    redis_setoption_handler(execute_data, return_value, php_zend_helpers::ptr_mut(c).flags, c);
     }
-}
 pub fn zim_RedisCluster__prefix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12700,18 +12360,17 @@ pub fn zim_RedisCluster_geoadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_geoadd_cmd
                ,
@@ -12723,23 +12382,21 @@ pub fn zim_RedisCluster_geoadd(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_geohash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GEOHASH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -12754,23 +12411,21 @@ pub fn zim_RedisCluster_geohash(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_geopos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GEOPOS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -12785,23 +12440,21 @@ pub fn zim_RedisCluster_geopos(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_geodist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_geodist_cmd
                ,
@@ -12813,23 +12466,21 @@ pub fn zim_RedisCluster_geodist(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_georadius(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GEORADIUS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -12844,23 +12495,21 @@ pub fn zim_RedisCluster_georadius(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_georadius_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GEORADIUS_RO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -12875,23 +12524,21 @@ pub fn zim_RedisCluster_georadius_ro(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_georadiusbymember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GEORADIUSBYMEMBER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -12906,23 +12553,21 @@ pub fn zim_RedisCluster_georadiusbymember(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_georadiusbymember_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"GEORADIUSBYMEMBER_RO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -12937,23 +12582,21 @@ pub fn zim_RedisCluster_georadiusbymember_ro(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_geosearch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_geosearch_cmd
                ,
@@ -12965,23 +12608,21 @@ pub fn zim_RedisCluster_geosearch(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_geosearchstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_geosearchstore_cmd
                ,
@@ -12993,7 +12634,6 @@ pub fn zim_RedisCluster_geosearchstore(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_role(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13561,18 +13201,17 @@ pub fn zim_RedisCluster_vadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vadd_cmd
                ,
@@ -13584,23 +13223,21 @@ pub fn zim_RedisCluster_vadd(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vsim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vsim_cmd
                ,
@@ -13612,23 +13249,21 @@ pub fn zim_RedisCluster_vsim(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vcard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"VCARD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -13643,23 +13278,21 @@ pub fn zim_RedisCluster_vcard(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vdim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"VDIM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -13674,23 +13307,21 @@ pub fn zim_RedisCluster_vdim(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"VINFO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -13705,23 +13336,21 @@ pub fn zim_RedisCluster_vinfo(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"VISMEMBER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -13736,23 +13365,21 @@ pub fn zim_RedisCluster_vismember(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vemb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vemb_cmd
                ,
@@ -13764,23 +13391,21 @@ pub fn zim_RedisCluster_vemb(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vrandmember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"VRANDMEMBER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -13795,23 +13420,21 @@ pub fn zim_RedisCluster_vrandmember(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"VRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -13826,23 +13449,21 @@ pub fn zim_RedisCluster_vrange(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"VREM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -13857,23 +13478,21 @@ pub fn zim_RedisCluster_vrem(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vlinks(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vlinks_cmd
                ,
@@ -13885,23 +13504,21 @@ pub fn zim_RedisCluster_vlinks(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vgetattr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vgetattr_cmd
                ,
@@ -13913,23 +13530,21 @@ pub fn zim_RedisCluster_vgetattr(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_vsetattr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_vsetattr_cmd
                ,
@@ -13941,23 +13556,21 @@ pub fn zim_RedisCluster_vsetattr(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_gcra(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_gcra_cmd
                ,
@@ -13969,23 +13582,21 @@ pub fn zim_RedisCluster_gcra(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xack_cmd
                ,
@@ -13997,23 +13608,21 @@ pub fn zim_RedisCluster_xack(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xackdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xackdel_cmd
                ,
@@ -14025,23 +13634,21 @@ pub fn zim_RedisCluster_xackdel(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xadd_cmd
                ,
@@ -14053,23 +13660,21 @@ pub fn zim_RedisCluster_xadd(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xclaim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xclaim_cmd
                ,
@@ -14081,23 +13686,21 @@ pub fn zim_RedisCluster_xclaim(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xautoclaim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xautoclaim_cmd
                ,
@@ -14109,23 +13712,21 @@ pub fn zim_RedisCluster_xautoclaim(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"XDEL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -14140,23 +13741,21 @@ pub fn zim_RedisCluster_xdel(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xdelex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xdelex_cmd
                ,
@@ -14168,23 +13767,21 @@ pub fn zim_RedisCluster_xdelex(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xgroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xgroup_cmd
                ,
@@ -14196,23 +13793,21 @@ pub fn zim_RedisCluster_xgroup(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xinfo_cmd
                ,
@@ -14224,23 +13819,21 @@ pub fn zim_RedisCluster_xinfo(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"XLEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -14255,23 +13848,21 @@ pub fn zim_RedisCluster_xlen(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xpending(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xpending_cmd
                ,
@@ -14283,23 +13874,21 @@ pub fn zim_RedisCluster_xpending(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"XRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -14314,23 +13903,21 @@ pub fn zim_RedisCluster_xrange(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xrevrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"XREVRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -14345,23 +13932,21 @@ pub fn zim_RedisCluster_xrevrange(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xread_cmd
                ,
@@ -14373,23 +13958,21 @@ pub fn zim_RedisCluster_xread(
         1 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xreadgroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xreadgroup_cmd
                ,
@@ -14401,23 +13984,21 @@ pub fn zim_RedisCluster_xreadgroup(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_xtrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_xtrim_cmd
                ,
@@ -14429,7 +14010,6 @@ pub fn zim_RedisCluster_xtrim(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_echo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14964,18 +14544,17 @@ pub fn zim_RedisCluster_command(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_command_cmd
                ,
@@ -14987,23 +14566,21 @@ pub fn zim_RedisCluster_command(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_copy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         Some(
             redis_copy_cmd
                ,
@@ -15015,23 +14592,21 @@ pub fn zim_RedisCluster_copy(
         0 as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_RedisCluster_digest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     cluster_process_kw_cmd(
         execute_data,
         return_value,
-        (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
                 == 8 as ::core::ffi::c_int
             {
-                &raw mut (*execute_data).This
+                &raw mut php_zend_helpers::ptr_mut(execute_data).This
             } else {
                 ::core::ptr::null_mut::<zval>()
             })) as *mut ::core::ffi::c_char)
-            .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
+            .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster,
         b"DIGEST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -15046,7 +14621,6 @@ pub fn zim_RedisCluster_digest(
         1 as ::core::ffi::c_int,
     );
     }
-}
 static gperf_downcase: [::core::ffi::c_uchar; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,

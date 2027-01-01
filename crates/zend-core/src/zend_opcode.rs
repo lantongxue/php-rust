@@ -504,26 +504,22 @@ fn zend_extension_op_array_ctor_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
 ) {
-    unsafe {
-    if (*extension).op_array_ctor.is_some() {
-        (*extension)
+    if php_zend_helpers::ptr_mut(extension).op_array_ctor.is_some() {
+        (php_zend_helpers::ptr_read(extension))
             .op_array_ctor
             .expect("non-null function pointer")(op_array);
     }
     }
-}
 fn zend_extension_op_array_dtor_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
 ) {
-    unsafe {
-    if (*extension).op_array_dtor.is_some() {
-        (*extension)
+    if php_zend_helpers::ptr_mut(extension).op_array_dtor.is_some() {
+        (php_zend_helpers::ptr_read(extension))
             .op_array_dtor
             .expect("non-null function pointer")(op_array);
     }
     }
-}
 pub fn init_op_array(
     mut op_array: *mut zend_op_array,
     mut type_0: uint8_t,
@@ -1804,14 +1800,12 @@ fn zend_extension_op_array_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
 ) {
-    unsafe {
-    if (*extension).op_array_handler.is_some() {
-        (*extension)
+    if php_zend_helpers::ptr_mut(extension).op_array_handler.is_some() {
+        (php_zend_helpers::ptr_read(extension))
             .op_array_handler
             .expect("non-null function pointer")(op_array);
     }
     }
-}
 fn zend_check_finally_breakout(
     mut op_array: *mut zend_op_array,
     mut op_num: uint32_t,

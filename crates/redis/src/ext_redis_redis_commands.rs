@@ -31775,12 +31775,10 @@ fn parse_vadd_options(
     }
 }
 fn free_vadd_options(mut o: *mut redisVAddOptions) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*o).attributes.is_null()) {
-        zend_string_release((*o).attributes as *mut zend_string);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(o).attributes.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(o).attributes as *mut zend_string);
     }
     }
-}
 fn redis_cmd_cat_fp32(mut cmd: *mut RedisCmd, mut ht: *mut HashTable) {
     unsafe {
     let mut i: uint32_t = 0 as uint32_t;
@@ -32151,12 +32149,10 @@ pub extern "C" fn redis_vadd_cmd(
     }
 }
 fn free_vsim_options(mut opts: *mut redisVSimOptions) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*opts).filter.is_null()) {
-        zend_string_release((*opts).filter as *mut zend_string);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(opts).filter.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(opts).filter as *mut zend_string);
     }
     }
-}
 fn parse_vsim_options(
     mut dst: *mut redisVSimOptions,
     mut ht: *mut HashTable,

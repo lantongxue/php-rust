@@ -756,20 +756,18 @@ pub fn xdebug_profiler_deinit() {
 }
 #[inline]
 fn xdebug_profiler_function_push(mut fse: *mut function_stack_entry) {
-    unsafe {
-    (*fse).profile.nanotime = (*fse)
+    php_zend_helpers::ptr_mut(fse).profile.nanotime = (php_zend_helpers::ptr_read(fse))
         .profile
         .nanotime
-        .wrapping_add(xdebug_get_nanotime().wrapping_sub((*fse).profile.nanotime_mark));
-    (*fse).profile.nanotime_mark = 0 as uint64_t;
-    (*fse).profile.memory = ((*fse).profile.memory as size_t)
+        .wrapping_add(xdebug_get_nanotime().wrapping_sub(php_zend_helpers::ptr_mut(fse).profile.nanotime_mark));
+    php_zend_helpers::ptr_mut(fse).profile.nanotime_mark = 0 as uint64_t;
+    php_zend_helpers::ptr_mut(fse).profile.memory = (php_zend_helpers::ptr_mut(fse).profile.memory as size_t)
         .wrapping_add(
             zend_memory_usage(false)
-                .wrapping_sub((*fse).profile.mem_mark as size_t),
+                .wrapping_sub(php_zend_helpers::ptr_mut(fse).profile.mem_mark as size_t),
         ) as ::core::ffi::c_long as ::core::ffi::c_long;
-    (*fse).profile.mem_mark = 0 as ::core::ffi::c_long;
+    php_zend_helpers::ptr_mut(fse).profile.mem_mark = 0 as ::core::ffi::c_long;
     }
-}
 
 
 #[inline]

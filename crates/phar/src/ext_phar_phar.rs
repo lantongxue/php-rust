@@ -7394,25 +7394,21 @@ fn phar_zend_stream_reader(
 fn phar_zend_stream_fsizer(
     mut handle: *mut ::core::ffi::c_void,
 ) -> size_t {
-    unsafe {
-    return (*(handle as *mut phar_archive_data)).halt_offset.wrapping_add(32 as size_t);
+    return php_zend_helpers::ptr_mut((handle as *mut phar_archive_data)).halt_offset.wrapping_add(32 as size_t);
     }
-}
 pub static phar_orig_compile_file: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>> = php_zend_helpers::SyncCell::new(None);
 pub fn phar_resolve_path(
     mut filename: *mut zend_string,
 ) -> *mut zend_string {
-    unsafe {
     let mut ret: *mut zend_string = phar_find_in_include_path(
         filename,
         ::core::ptr::null_mut::<*mut phar_archive_data>(),
     );
     if php_zend_type_core::ptr_is_absent(ret.is_null()) {
-        ret = (*phar_save_resolve_path.as_ptr()).expect("non-null function pointer")(filename);
+        ret = php_zend_helpers::ptr_mut(phar_save_resolve_path.as_ptr()).expect("non-null function pointer")(filename);
     }
     return ret;
     }
-}
 pub fn phar_compile_file(
     mut file_handle: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,

@@ -856,10 +856,8 @@ use php_zend_helpers::zend_hash_move_forward;
 
 #[inline(always)]
 fn zend_hash_move_backwards(mut ht: *mut HashTable) -> zend_result {
-    unsafe {
-    return zend_hash_move_backwards_ex(ht, &raw mut (*ht).nInternalPointer);
+    return zend_hash_move_backwards_ex(ht, &raw mut php_zend_helpers::ptr_mut(ht).nInternalPointer);
     }
-}
 #[inline(always)]
 fn zend_hash_get_current_key_zval(mut ht: *const HashTable, mut key: *mut zval) {
     unsafe {
@@ -872,10 +870,8 @@ use php_zend_helpers::zend_hash_internal_pointer_reset;
 
 #[inline(always)]
 fn zend_hash_internal_pointer_end(mut ht: *mut HashTable) {
-    unsafe {
-    zend_hash_internal_pointer_end_ex(ht, &raw mut (*ht).nInternalPointer);
+    zend_hash_internal_pointer_end_ex(ht, &raw mut php_zend_helpers::ptr_mut(ht).nInternalPointer);
     }
-}
 use php_zend_helpers::zend_hash_sort;
 
 #[inline(always)]
@@ -1570,19 +1566,15 @@ fn php_array_data_compare_string_case_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return string_case_compare_function(&raw mut (*f).val, &raw mut (*s).val);
+    return string_case_compare_function(&raw mut php_zend_helpers::ptr_mut(f).val, &raw mut php_zend_helpers::ptr_mut(s).val);
     }
-}
 #[inline(always)]
 fn php_array_data_compare_string_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return string_compare_function(&raw mut (*f).val, &raw mut (*s).val);
+    return string_compare_function(&raw mut php_zend_helpers::ptr_mut(f).val, &raw mut php_zend_helpers::ptr_mut(s).val);
     }
-}
 fn php_array_natural_general_compare(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
@@ -1623,10 +1615,8 @@ fn php_array_data_compare_string_locale_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return string_locale_compare_function(&raw mut (*f).val, &raw mut (*s).val);
+    return string_locale_compare_function(&raw mut php_zend_helpers::ptr_mut(f).val, &raw mut php_zend_helpers::ptr_mut(s).val);
     }
-}
 #[inline(never)]
 fn php_array_reverse_key_compare_unstable(
     mut a: *mut Bucket,
