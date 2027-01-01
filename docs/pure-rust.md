@@ -8012,3 +8012,48 @@ static mut 只作顺手项；standard offset 2360 起。
   2600 起。可并行分片：dl 登记表、handler
   按扩展、unsafe fn 按 crate；应用验证推送
   单线。php-test 不刷新。
+
+- 第 210 轮（2027-01-01/02，私有/缩进 unsafe fn
+  定义签名 safe 化全树 + 干净 unsafe 块剥离
+  不动点）：主线仍 R630 无新合并。b1 zend-core+
+  opcache 3,298 个 58c58e664 offset2640 双边同
+  38 过/2 跳。b2 standard/dom/mbstring/xdebug/
+  redis/lexbor-html 2,783 个 06f7bec47 offset2680
+  双边同 37 过/1 失败/2 跳。b3 mysqlnd/spl/
+  lexbor/pdo/main/intl/soap/ffi/date 2,481 个
+  285e5efd2 offset2720 双边同 37/1/2。b4 剩余
+  全部 2,982 个（tests/ 26 个本地恢复不推）
+  c6252e63e offset2760 双边同 35/4/1。签名
+  safe 化合计 11,544 个，函数体 unsafe 块隔离
+  字面量净 0 不冒充消除。b5 干净 unsafe 块
+  剥离：候选 1,246，首验失败留存（zend-helpers
+  SyncCell.get unsafe 方法、zend-core union/
+  from_raw_parts/fn 指针 expect、opcache _ir_*
+  unsafe 方法、hash/mbstring SIMD target_feature、
+  CStr::from_ptr 等逐波整文件恢复），保留 870 个
+  def8d932c offset2800 双边同 40 过。b6 泛型/
+  数组分号残余 12 个 717405fca offset2840 双边
+  同 37/3。剩余 unsafe fn 定义以 no_mangle
+  导出 2,117 为主，plain 残余 variadic 56 +
+  where 子句等约 26 + scanner 文件。OptRustFn
+  2,353 处仍 Option<unsafe fn>（zend-layout
+  OptRustFn0..6），赋值面含 no_mangle/extern
+  声明函数，翻 safe 须先导出面收尾，登记续攻。
+  各批 php -m 79 行差仅 oracle 缺 PECL，
+  zend-type-core 测试 239。
+  度量拆分：unsafe 本身 25,939→25,069
+  （-870 为 b5 真块剥离；b1-b4/b6 签名转
+  函数体块净 0）；extern "C" 2,961、
+  no_mangle 2,565、static mut 254、
+  transmute 1,916、export_name 83、
+  *mut 241,534 持平；forbid 15+64、crate 98；
+  VPS 剩 12G/target 893M。尚未真正纯 Rust。
+  dl 217 登记不变（静态 199/不做 6/评估
+  12），三决策仍待定；parse_ini_string_003
+  与 http_response_header_deprecated 待查。
+  下一轮：no_mangle 导出定义签名 safe 化评估
+  （导出面收尾）+ OptRustFn 表型翻 safe +
+  dl 集成续，static mut 只作顺手项；standard
+  offset 2920 起。可并行分片：dl 登记表、
+  handler 按扩展、unsafe fn 按 crate；应用
+  验证推送单线。php-test 不刷新。
