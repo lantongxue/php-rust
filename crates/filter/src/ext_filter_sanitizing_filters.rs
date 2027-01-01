@@ -284,7 +284,7 @@ unsafe fn php_filter_encode_html(
             );
         },
         &|| {
-            executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            (*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
         },
     );

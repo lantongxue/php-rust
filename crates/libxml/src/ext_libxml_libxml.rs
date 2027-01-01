@@ -2883,7 +2883,7 @@ unsafe fn php_libxml_internal_error_handler_ex(
         ::core::ffi::c_char,
     >();
     let mut output: bool = false_0 != 0;
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         return;
@@ -2915,7 +2915,7 @@ unsafe fn php_libxml_internal_error_handler_ex(
                 line,
                 column,
             );
-        } else if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        } else if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             match error_type as ::core::ffi::c_uint {
                 1 => {
                     php_libxml_ctx_error_level(
@@ -3914,7 +3914,7 @@ pub unsafe fn zif_libxml_get_errors(
         let mut error: xmlErrorPtr = zend_llist_get_first((*libxml_globals.as_ptr()).error_list)
             as xmlErrorPtr;
         while php_zend_type_core::ptr_is_present(error.is_null())
-            && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            && ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
         {
             let mut z_error: zval = _zval_struct {

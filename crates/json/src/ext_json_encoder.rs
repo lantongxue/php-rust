@@ -427,7 +427,7 @@ pub const PHP_JSON_INVALID_UTF8_SUBSTITUTE: ::core::ffi::c_int =
 static digits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 unsafe fn php_json_check_stack_limit() -> bool {
-    return zend_call_stack_overflowed(executor_globals.stack_limit);
+    return zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit);
 }
 #[inline]
 unsafe fn php_json_pretty_print_char(
@@ -580,7 +580,7 @@ unsafe fn php_json_encode_array(
                         ) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int
                         {
-                            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
@@ -773,7 +773,7 @@ unsafe fn php_json_encode_array(
                                         true_0 != 0,
                                         &raw mut tmp,
                                     );
-                                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                         if php_zend_type_core::ptr_is_present(recursion_rc.is_null()) {
                                             if php_zend_type_core::flags_are_clear(zval_gc_flags((*recursion_rc).gc.u.type_info), GC_IMMUTABLE as uint32_t)
                                             {
@@ -818,7 +818,7 @@ unsafe fn php_json_encode_array(
                                     ) as ::core::ffi::c_int
                                         == FAILURE as ::core::ffi::c_int
                                     {
-                                        if (executor_globals.delayed_oom.state
+                                        if ((*executor_globals.as_ptr()).delayed_oom.state
                                             as ::core::ffi::c_uint
                                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                                 as ::core::ffi::c_uint)
@@ -1025,7 +1025,7 @@ pub unsafe extern "C" fn php_json_escape_string(
                 break;
             }
         } else {
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 (*(*buf).s).len = checkpoint;
@@ -1352,7 +1352,7 @@ pub unsafe extern "C" fn php_json_encode_zval(
     mut options: ::core::ffi::c_int,
     mut encoder: *mut php_json_encoder,
 ) -> zend_result {
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         return FAILURE;

@@ -462,7 +462,7 @@ unsafe fn php_bz2_decompress_filter(
         let mut desired: size_t = 0;
         bucket = php_stream_bucket_make_writeable((*buckets_in).head);
         while bin < (*bucket).buflen {
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 break;
@@ -556,7 +556,7 @@ unsafe fn php_bz2_decompress_filter(
     {
         status = BZ_OK;
         while status == BZ_OK
-            && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            && ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
         {
             status = BZ2_bzDecompress(&raw mut (*data).strm);

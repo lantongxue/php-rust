@@ -683,7 +683,7 @@ pub unsafe fn php_apc_serializer(
     php_var_serialize(&raw mut strbuf, value as *mut zval, &raw mut var_hash);
     php_var_serialize_destroy(var_hash);
     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         smart_str_free(&raw mut strbuf);
         strbuf.s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -1047,21 +1047,21 @@ pub unsafe fn apc_cache_store(
         free_entry(cache, entry);
         return false;
     }
-    let mut zb: *mut sigjmp_buf = executor_globals.bailout;
+    let mut zb: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut ab: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
     let mut _bailout: zend_bool = false;
-    executor_globals.bailout = &raw mut ab;
+    (*executor_globals.as_ptr()).bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
     {
         ret = apc_cache_wlocked_insert(cache, entry, exclusive);
     } else {
         _bailout = true;
-        executor_globals.bailout = zb;
+        (*executor_globals.as_ptr()).bailout = zb;
     }
     apc_cache_wunlock(cache);
     if ret {
@@ -1069,7 +1069,7 @@ pub unsafe fn apc_cache_store(
     } else {
         free_entry(cache, entry);
     }
-    executor_globals.bailout = zb;
+    (*executor_globals.as_ptr()).bailout = zb;
     if _bailout {
         _zend_bailout(
             b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_cache.c\0"
@@ -9604,24 +9604,24 @@ pub unsafe fn apc_cache_fetch(
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return false;
     }
-    let mut zb: *mut sigjmp_buf = executor_globals.bailout;
+    let mut zb: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut ab: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
     let mut _bailout: zend_bool = false;
-    executor_globals.bailout = &raw mut ab;
+    (*executor_globals.as_ptr()).bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
     {
         retval = apc_cache_entry_fetch_zval(cache, entry, dst);
     } else {
         _bailout = true;
-        executor_globals.bailout = zb;
+        (*executor_globals.as_ptr()).bailout = zb;
     }
     apc_cache_entry_release(cache, entry);
-    executor_globals.bailout = zb;
+    (*executor_globals.as_ptr()).bailout = zb;
     if _bailout {
         _zend_bailout(
             b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_cache.c\0"
@@ -9856,14 +9856,14 @@ pub unsafe fn apc_cache_info(
     if !apc_cache_rlock(cache) {
         return false;
     }
-    let mut zb: *mut sigjmp_buf = executor_globals.bailout;
+    let mut zb: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut ab: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
     let mut _bailout: zend_bool = false;
-    executor_globals.bailout = &raw mut ab;
+    (*executor_globals.as_ptr()).bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
     {
@@ -10019,10 +10019,10 @@ pub unsafe fn apc_cache_info(
         }
     } else {
         _bailout = true;
-        executor_globals.bailout = zb;
+        (*executor_globals.as_ptr()).bailout = zb;
     }
     apc_cache_runlock(cache);
-    executor_globals.bailout = zb;
+    (*executor_globals.as_ptr()).bailout = zb;
     if _bailout {
         _zend_bailout(
             b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_cache.c\0"
@@ -10046,14 +10046,14 @@ pub unsafe fn apc_cache_stat(
     if !apc_cache_rlock(cache) {
         return;
     }
-    let mut zb: *mut sigjmp_buf = executor_globals.bailout;
+    let mut zb: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut ab: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
     let mut _bailout: zend_bool = false;
-    executor_globals.bailout = &raw mut ab;
+    (*executor_globals.as_ptr()).bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
     {
@@ -10096,10 +10096,10 @@ pub unsafe fn apc_cache_stat(
         }
     } else {
         _bailout = true;
-        executor_globals.bailout = zb;
+        (*executor_globals.as_ptr()).bailout = zb;
     }
     apc_cache_runlock(cache);
-    executor_globals.bailout = zb;
+    (*executor_globals.as_ptr()).bailout = zb;
     if _bailout {
         _zend_bailout(
             b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_cache.c\0"
@@ -10154,14 +10154,14 @@ pub unsafe fn apc_cache_entry(
         return;
     }
     (*apcu_globals.as_ptr()).entry_level = (*apcu_globals.as_ptr()).entry_level.wrapping_add(1);
-    let mut zb: *mut sigjmp_buf = executor_globals.bailout;
+    let mut zb: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut ab: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
     let mut _bailout: zend_bool = false;
-    executor_globals.bailout = &raw mut ab;
+    (*executor_globals.as_ptr()).bailout = &raw mut ab;
     if __sigsetjmp(&raw mut ab as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == SUCCESS as ::core::ffi::c_int
     {
@@ -10192,7 +10192,7 @@ pub unsafe fn apc_cache_entry(
                     as *mut zval,
             );
             if result == SUCCESS as ::core::ffi::c_int
-                && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+                && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
             {
                 apc_cache_wlocked_store_internal(
                     cache,
@@ -10208,11 +10208,11 @@ pub unsafe fn apc_cache_entry(
         }
     } else {
         _bailout = true;
-        executor_globals.bailout = zb;
+        (*executor_globals.as_ptr()).bailout = zb;
     }
     (*apcu_globals.as_ptr()).entry_level = (*apcu_globals.as_ptr()).entry_level.wrapping_sub(1);
     apc_cache_wunlock(cache);
-    executor_globals.bailout = zb;
+    (*executor_globals.as_ptr()).bailout = zb;
     if _bailout {
         _zend_bailout(
             b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_cache.c\0"

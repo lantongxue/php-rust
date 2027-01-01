@@ -799,9 +799,9 @@ unsafe fn gmp_zend_parse_arg_into_mpz_ex(
         __gmpz_set_si(*destination_mpz_ptr, (*arg).value.lval as ::core::ffi::c_long);
         return true_0 != 0;
     }
-    if !(php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-        && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
-        && (*(*(*executor_globals.current_execute_data).prev_execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t)
+    if !(php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+        && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null()
+        && (*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t != 0 as uint32_t)
     {
         let mut lval: zend_long = 0 as zend_long;
         if php_zend_type_core::value_is_nonzero(is_operator as ::core::ffi::c_int)
@@ -982,7 +982,7 @@ unsafe fn binop_operator_helper(
         1 as uint32_t,
         true_0 != 0,
     ) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_type_error(
                 b"Number must be of type GMP|string|int, %s given\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -997,7 +997,7 @@ unsafe fn binop_operator_helper(
         2 as uint32_t,
         true_0 != 0,
     ) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_type_error(
                 b"Number must be of type GMP|string|int, %s given\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1085,7 +1085,7 @@ unsafe fn shift_operator_helper(
                         }
                         _ => {
                             shift = zval_get_long(op2);
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                             {
                                 return FAILURE;
                             }
@@ -1112,7 +1112,7 @@ unsafe fn shift_operator_helper(
                         }
                         _ => {
                             shift = zval_get_long(op2);
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                             {
                                 return FAILURE;
                             }
@@ -1378,7 +1378,7 @@ unsafe fn gmp_compare(
         true_0 != 0,
     );
     if !status {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_type_error(
                 b"Number must be of type GMP|string|int, %s given\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1394,7 +1394,7 @@ unsafe fn gmp_compare(
         true_0 != 0,
     );
     if !status {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_type_error(
                 b"Number must be of type GMP|string|int, %s given\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1987,7 +1987,7 @@ pub unsafe fn zif_gmp_export(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnumber, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2184,7 +2184,7 @@ pub unsafe fn zif_gmp_intval(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2260,7 +2260,7 @@ pub unsafe fn zif_gmp_strval(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2379,7 +2379,7 @@ pub unsafe fn zif_gmp_div_qr(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2407,7 +2407,7 @@ pub unsafe fn zif_gmp_div_qr(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2590,7 +2590,7 @@ pub unsafe fn zif_gmp_div_r(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2618,7 +2618,7 @@ pub unsafe fn zif_gmp_div_r(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2770,7 +2770,7 @@ pub unsafe fn zif_gmp_div_q(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2798,7 +2798,7 @@ pub unsafe fn zif_gmp_div_q(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2949,7 +2949,7 @@ pub unsafe fn zif_gmp_mod(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -2977,7 +2977,7 @@ pub unsafe fn zif_gmp_mod(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3069,7 +3069,7 @@ pub unsafe fn zif_gmp_divexact(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3097,7 +3097,7 @@ pub unsafe fn zif_gmp_divexact(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3188,7 +3188,7 @@ pub unsafe fn zif_gmp_neg(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3263,7 +3263,7 @@ pub unsafe fn zif_gmp_abs(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3338,7 +3338,7 @@ pub unsafe fn zif_gmp_com(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3413,7 +3413,7 @@ pub unsafe fn zif_gmp_nextprime(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3489,7 +3489,7 @@ pub unsafe fn zif_gmp_add(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3517,7 +3517,7 @@ pub unsafe fn zif_gmp_add(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3596,7 +3596,7 @@ pub unsafe fn zif_gmp_sub(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3624,7 +3624,7 @@ pub unsafe fn zif_gmp_sub(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3703,7 +3703,7 @@ pub unsafe fn zif_gmp_mul(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3731,7 +3731,7 @@ pub unsafe fn zif_gmp_mul(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3810,7 +3810,7 @@ pub unsafe fn zif_gmp_gcd(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3838,7 +3838,7 @@ pub unsafe fn zif_gmp_gcd(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3917,7 +3917,7 @@ pub unsafe fn zif_gmp_lcm(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -3945,7 +3945,7 @@ pub unsafe fn zif_gmp_lcm(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4024,7 +4024,7 @@ pub unsafe fn zif_gmp_and(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4052,7 +4052,7 @@ pub unsafe fn zif_gmp_and(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4131,7 +4131,7 @@ pub unsafe fn zif_gmp_xor(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4159,7 +4159,7 @@ pub unsafe fn zif_gmp_xor(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4238,7 +4238,7 @@ pub unsafe fn zif_gmp_or(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4266,7 +4266,7 @@ pub unsafe fn zif_gmp_or(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4344,7 +4344,7 @@ pub unsafe fn zif_gmp_fact(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4429,7 +4429,7 @@ pub unsafe fn zif_gmp_binomial(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_n, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4547,7 +4547,7 @@ pub unsafe fn zif_gmp_pow(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_base, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4666,7 +4666,7 @@ pub unsafe fn zif_gmp_powm(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_base, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4698,7 +4698,7 @@ pub unsafe fn zif_gmp_powm(
                             )
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4731,7 +4731,7 @@ pub unsafe fn zif_gmp_powm(
                                         )
                                         {
                                             _error_code = ZPP_ERROR_FAILURE;
-                                            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                                 zend_argument_type_error(
                                                     _i,
                                                     b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4843,7 +4843,7 @@ pub unsafe fn zif_gmp_sqrt(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -4938,7 +4938,7 @@ pub unsafe fn zif_gmp_sqrtrem(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5029,7 +5029,7 @@ pub unsafe fn zif_gmp_root(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5165,7 +5165,7 @@ pub unsafe fn zif_gmp_rootrem(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5300,7 +5300,7 @@ pub unsafe fn zif_gmp_perfect_square(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5379,7 +5379,7 @@ pub unsafe fn zif_gmp_perfect_power(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5459,7 +5459,7 @@ pub unsafe fn zif_gmp_prob_prime(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5591,7 +5591,7 @@ pub unsafe fn zif_gmp_gcdext(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5619,7 +5619,7 @@ pub unsafe fn zif_gmp_gcdext(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5734,7 +5734,7 @@ pub unsafe fn zif_gmp_invert(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5762,7 +5762,7 @@ pub unsafe fn zif_gmp_invert(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5862,7 +5862,7 @@ pub unsafe fn zif_gmp_jacobi(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5890,7 +5890,7 @@ pub unsafe fn zif_gmp_jacobi(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5970,7 +5970,7 @@ pub unsafe fn zif_gmp_legendre(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -5998,7 +5998,7 @@ pub unsafe fn zif_gmp_legendre(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6078,7 +6078,7 @@ pub unsafe fn zif_gmp_kronecker(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6106,7 +6106,7 @@ pub unsafe fn zif_gmp_kronecker(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6186,7 +6186,7 @@ pub unsafe fn zif_gmp_cmp(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6214,7 +6214,7 @@ pub unsafe fn zif_gmp_cmp(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6302,7 +6302,7 @@ pub unsafe fn zif_gmp_sign(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6392,7 +6392,7 @@ pub unsafe fn zif_gmp_random_seed(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_seed, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6502,7 +6502,7 @@ pub unsafe fn zif_gmp_random_range(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_min, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6534,7 +6534,7 @@ pub unsafe fn zif_gmp_random_range(
                             )
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6706,7 +6706,7 @@ pub unsafe fn zif_gmp_testbit(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6831,7 +6831,7 @@ pub unsafe fn zif_gmp_popcount(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6907,7 +6907,7 @@ pub unsafe fn zif_gmp_hamdist(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -6935,7 +6935,7 @@ pub unsafe fn zif_gmp_hamdist(
                             if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_b, _i)
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_argument_type_error(
                                         _i,
                                         b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -7015,7 +7015,7 @@ pub unsafe fn zif_gmp_scan0(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8
@@ -7136,7 +7136,7 @@ pub unsafe fn zif_gmp_scan1(
                 if !gmp_zend_parse_arg_into_mpz(_arg, &raw mut gmpnum_a, _i)
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_argument_type_error(
                             _i,
                             b"must be of type GMP|string|int, %s given\0" as *const u8

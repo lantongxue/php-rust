@@ -2230,7 +2230,7 @@ unsafe fn php_dom_xpath_callback_dispatch(
             fci.function_name.value.str_0 as *mut zend_string,
             false_0 != 0,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;

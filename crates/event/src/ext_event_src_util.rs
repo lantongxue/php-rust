@@ -720,14 +720,14 @@ pub unsafe fn php_event_call_or_break(
         if !(zval_get_type((*fci).retval) as ::core::ffi::c_int == IS_UNDEF) {
             zval_ptr_dtor((*fci).retval as *mut zval);
         }
-        if !executor_globals.exception.is_null() {
-            if !zend_is_unwind_exit(executor_globals.exception) {
+        if !(*executor_globals.as_ptr()).exception.is_null() {
+            if !zend_is_unwind_exit((*executor_globals.as_ptr()).exception) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
                     b"Breaking the loop due to exception %s\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    &raw mut (*(*(*executor_globals.exception).ce).name).val
+                    &raw mut (*(*(*(*executor_globals.as_ptr()).exception).ce).name).val
                         as *mut ::core::ffi::c_char,
                 );
             }

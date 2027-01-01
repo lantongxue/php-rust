@@ -1248,7 +1248,7 @@ pub unsafe fn mysqli_common_connect(
             );
             (*mysql).hash_key = hash_key;
             le = zend_hash_find_ptr(
-                &raw mut executor_globals.persistent_list,
+                &raw mut (*executor_globals.as_ptr()).persistent_list,
                 hash_key as *mut zend_string,
             ) as *mut zend_resource;
             if php_zend_type_core::ptr_is_present(le.is_null()) {

@@ -6488,7 +6488,7 @@ unsafe fn add_assoc_image_info(
                             }
                             _ => {}
                         }
-                        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                 as ::core::ffi::c_uint) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
@@ -6525,7 +6525,7 @@ unsafe fn add_assoc_image_info(
                 }
             }
         }
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             current_block = 9969331099394599648;
@@ -6548,7 +6548,7 @@ unsafe fn add_assoc_image_info(
                     &raw mut tmpi,
                 );
             }
-            return (if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            return (if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 FAILURE as ::core::ffi::c_int
@@ -6784,7 +6784,7 @@ unsafe fn exif_thumbnail_build(mut ImageInfo: *mut image_info_type) {
     {
         return;
     }
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         return;
@@ -8087,7 +8087,7 @@ unsafe fn exif_process_IFD_TAG(
         );
         return false_0 != 0;
     }
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         return false_0 != 0;
@@ -8433,7 +8433,7 @@ unsafe fn exif_scan_JPEG_header(mut ImageInfo: *mut image_info_type) -> bool {
         num_components: 0,
     };
     loop {
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             return false_0 != 0;
@@ -9207,7 +9207,7 @@ unsafe fn exif_process_IFD_in_TIFF(
     if (*ImageInfo).ifd_nesting_level > MAX_IFD_NESTING_LEVEL {
         return false_0 != 0;
     }
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         return false_0 != 0;

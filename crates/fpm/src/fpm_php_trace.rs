@@ -405,7 +405,7 @@ unsafe fn fpm_php_trace_dump(
     );
     if 0 as ::core::ffi::c_int
         > fpm_trace_get_long(
-            &raw mut executor_globals.current_execute_data as ::core::ffi::c_long,
+            &raw mut (*executor_globals.as_ptr()).current_execute_data as ::core::ffi::c_long,
             &raw mut l,
         )
     {

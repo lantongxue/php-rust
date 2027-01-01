@@ -1342,7 +1342,7 @@ unsafe fn dba_close_info(mut info: *mut dba_info) {
     info = ::core::ptr::null_mut::<dba_info>();
 }
 unsafe fn dba_info_shares_stream(mut info: *const dba_info) -> bool {
-    let mut __ht: *const HashTable = &raw mut executor_globals.persistent_list;
+    let mut __ht: *const HashTable = &raw mut (*executor_globals.as_ptr()).persistent_list;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
         .wrapping_add(
@@ -1398,7 +1398,7 @@ unsafe fn dba_close_connection(mut connection: *mut dba_connection) {
         dba_close_info((*connection).info);
     } else if php_zend_type_core::ptr_is_present((*connection).hash.is_null()) {
         let mut le: *mut zend_resource = zend_hash_find_ptr(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             (*connection).hash as *mut zend_string,
         ) as *mut zend_resource;
         if php_zend_type_core::ptr_is_present(le.is_null()) {
@@ -1878,7 +1878,7 @@ unsafe fn php_dba_find(mut path: *const zend_string) -> *mut dba_info {
         }
         _p = _p.offset(1);
     }
-    let mut __ht_0: *const HashTable = &raw mut executor_globals.persistent_list;
+    let mut __ht_0: *const HashTable = &raw mut (*executor_globals.as_ptr()).persistent_list;
     let mut _count: uint32_t = (*__ht_0).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
         .wrapping_add(
@@ -1931,13 +1931,13 @@ unsafe fn php_dba_zend_string_dup_safe(
     };
 }
 unsafe fn php_dba_fixup_regular_list(mut stream: *mut php_stream) {
-    let mut origin_dtor: dtor_func_t = executor_globals.regular_list.pDestructor;
-    executor_globals.regular_list.pDestructor = None;
+    let mut origin_dtor: dtor_func_t = (*executor_globals.as_ptr()).regular_list.pDestructor;
+    (*executor_globals.as_ptr()).regular_list.pDestructor = None;
     zend_hash_index_del(
-        &raw mut executor_globals.regular_list,
+        &raw mut (*executor_globals.as_ptr()).regular_list,
         (*(*stream).res).handle as zend_ulong,
     );
-    executor_globals.regular_list.pDestructor = origin_dtor;
+    (*executor_globals.as_ptr()).regular_list.pDestructor = origin_dtor;
     _efree((*stream).res as *mut ::core::ffi::c_void);
     (*stream).res = ::core::ptr::null_mut::<zend_resource>();
 }
@@ -2045,7 +2045,7 @@ unsafe fn php_dba_open(
     if persistent {
         let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
         le = zend_hash_find_ptr(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             resource_key as *mut zend_string,
         ) as *mut zend_resource;
         if php_zend_type_core::ptr_is_present(le.is_null()) {
@@ -2561,7 +2561,7 @@ unsafe fn php_dba_open(
                             )((*connection_0).info, &raw mut error) as ::core::ffi::c_int
                             == FAILURE as ::core::ffi::c_int
                     {
-                        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
                             if php_zend_type_core::ptr_is_present(error.is_null()) {
@@ -2672,7 +2672,7 @@ pub unsafe fn zif_dba_close(
     let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
     if php_zend_type_core::flags_any_set((*info).flags, DBA_PERSISTENT) && php_zend_type_core::ptr_is_present((*connection).hash.is_null()) {
         le = zend_hash_find_ptr(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             (*connection).hash as *mut zend_string,
         ) as *mut zend_resource;
     }
@@ -2681,7 +2681,7 @@ pub unsafe fn zif_dba_close(
         && !dba_info_shares_stream(info)
     {
         zend_hash_apply_with_argument(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             Some(
                 remove_pconnection_from_list
                    ,
@@ -3009,7 +3009,7 @@ pub unsafe fn zif_dba_fetch(
                 b"Calling dba_fetch() with $dba at the 3rd parameter is deprecated\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 return;

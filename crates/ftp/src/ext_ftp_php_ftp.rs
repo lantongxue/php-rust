@@ -1910,7 +1910,7 @@ pub unsafe fn zif_ftp_fget(
                             )
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     _expected_type = (if false {
                                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                                     } else {
@@ -2189,7 +2189,7 @@ pub unsafe fn zif_ftp_nb_fget(
                             )
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     _expected_type = (if false {
                                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                                     } else {
@@ -2903,7 +2903,7 @@ pub unsafe fn zif_ftp_fput(
                                         )
                                         {
                                             _error_code = ZPP_ERROR_FAILURE;
-                                            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                                 _expected_type = (if false {
                                                     Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                                                 } else {
@@ -3185,7 +3185,7 @@ pub unsafe fn zif_ftp_nb_fput(
                                         )
                                         {
                                             _error_code = ZPP_ERROR_FAILURE;
-                                            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                                 _expected_type = (if false {
                                                     Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                                                 } else {

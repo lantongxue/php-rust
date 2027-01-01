@@ -1024,7 +1024,7 @@ unsafe fn php_stdiop_write(
             (*data).file,
         ) as ssize_t;
     }
-    if executor_globals.active {
+    if (*executor_globals.as_ptr()).active {
         php_clear_stat_cache(
             false,
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1081,7 +1081,7 @@ unsafe fn php_stdiop_read(
         ) as ssize_t;
         (*stream).set_eof(feof((*data).file) as uint16_t as uint16_t);
     }
-    if executor_globals.active {
+    if (*executor_globals.as_ptr()).active {
         php_clear_stat_cache(
             false,
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1144,7 +1144,7 @@ unsafe fn php_stdiop_close(
 unsafe fn php_stdiop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     if php_zend_type_core::ptr_is_present((*data).file.is_null()) {
-        if executor_globals.active {
+        if (*executor_globals.as_ptr()).active {
             php_clear_stat_cache(
                 false,
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1759,7 +1759,7 @@ pub unsafe fn _php_stream_fopen(
                 open_flags & 0o2000 as ::core::ffi::c_int == 0 as ::core::ffi::c_int,
             );
         }
-        if executor_globals.active {
+        if (*executor_globals.as_ptr()).active {
             php_clear_stat_cache(
                 false,
                 ::core::ptr::null::<::core::ffi::c_char>(),

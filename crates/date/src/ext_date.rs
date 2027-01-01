@@ -4754,7 +4754,7 @@ unsafe fn date_interval_has_property(
         return retval;
     }
     prop = date_interval_read_property(object, name, BP_VAR_IS, cache_slot, &raw mut rv);
-    if prop != &raw mut executor_globals.uninitialized_zval {
+    if prop != &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
         if type_0 == 2 as ::core::ffi::c_int {
             retval = 1 as ::core::ffi::c_int;
         } else if type_0 == 1 as ::core::ffi::c_int {
@@ -14223,7 +14223,7 @@ pub unsafe fn zim_DatePeriod___construct(
             b"Calling DatePeriod::__construct(string $isostr, int $options = 0) is deprecated, use DatePeriod::createFromISO8601String() instead\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
         if !date_period_init_iso8601_string(
@@ -16457,7 +16457,7 @@ unsafe fn date_period_read_property(
                 b"DatePeriod\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*name).val as *mut ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
     }
     return zend_std_read_property(object, name, type_0, cache_slot, rv as *mut zval) as *mut zval;
@@ -16488,7 +16488,7 @@ unsafe fn date_period_get_property_ptr_ptr(
             b"DatePeriod\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*name).val as *mut ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.error_zval;
+        return &raw mut (*executor_globals.as_ptr()).error_zval;
     }
     return zend_std_get_property_ptr_ptr(object, name, type_0, cache_slot) as *mut zval;
 }

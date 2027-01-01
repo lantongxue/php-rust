@@ -4703,7 +4703,7 @@ unsafe fn build_mime_structure_from_hash(
                     false,
                     &raw mut rv_0,
                 );
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     current_block = 14112822007580275774;
                     break;
                 }
@@ -4724,7 +4724,7 @@ unsafe fn build_mime_structure_from_hash(
                     false,
                     &raw mut rv_0,
                 );
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     current_block = 14112822007580275774;
                     break;
                 }
@@ -4745,7 +4745,7 @@ unsafe fn build_mime_structure_from_hash(
                     false,
                     &raw mut rv_0,
                 );
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     current_block = 14112822007580275774;
                     break;
                 }
@@ -4960,7 +4960,7 @@ pub unsafe fn zif_curl_copy_handle(
     let mut new_object: *mut zend_object = (*(*(*zid).value.obj).handlers)
         .clone_obj
         .expect("non-null function pointer")((*zid).value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         if php_zend_type_core::ptr_is_present(new_object.is_null()) {
             zend_object_release(new_object);
         }
@@ -5001,7 +5001,7 @@ unsafe fn php_curl_set_callable_handler(
         &raw mut error,
     )
     {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_argument_type_error(
                 (2 as ::core::ffi::c_int + !is_array_config as ::core::ffi::c_int)
                     as uint32_t,

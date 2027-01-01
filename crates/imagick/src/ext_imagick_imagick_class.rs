@@ -2787,7 +2787,7 @@ pub unsafe fn zim_Imagick_pingImageFile(
     }
     result = php_imagick_stream_handler(intern, stream, ImagickPingImageFile);
     if php_zend_type_core::value_is_zero(result as ::core::ffi::c_int) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
                 b"Unable to ping image from the filehandle\0" as *const u8
@@ -5259,7 +5259,7 @@ pub unsafe fn zim_Imagick_writeImageFile(
         MagickRelinquishMemory(orig_name as *mut ::core::ffi::c_void);
     }
     if php_zend_type_core::value_is_zero(result as ::core::ffi::c_int) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
                 b"Unable to write image to the filehandle\0" as *const u8
@@ -5342,7 +5342,7 @@ pub unsafe fn zim_Imagick_writeImagesFile(
         MagickRelinquishMemory(orig_name as *mut ::core::ffi::c_void);
     }
     if php_zend_type_core::value_is_zero(result as ::core::ffi::c_int) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
                 b"Unable to write images to the filehandle\0" as *const u8
@@ -10195,7 +10195,7 @@ pub unsafe fn zim_Imagick_readImageFile(
     }
     result = php_imagick_stream_handler(intern, stream, ImagickReadImageFile);
     if php_zend_type_core::value_is_zero(result as ::core::ffi::c_int) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_imagick_convert_imagick_exception(
                 (*intern).magick_wand,
                 b"Unable to read image from the filehandle\0" as *const u8

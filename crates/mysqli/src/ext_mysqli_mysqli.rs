@@ -1688,7 +1688,7 @@ pub unsafe fn mysqli_read_property(
             {
                 return rv;
             } else {
-                return &raw mut executor_globals.uninitialized_zval;
+                return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
             }
         }
     }
@@ -1714,7 +1714,7 @@ pub unsafe fn mysqli_write_property(
                     &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
                     &raw mut (*name).val as *mut ::core::ffi::c_char,
                 );
-                return &raw mut executor_globals.error_zval;
+                return &raw mut (*executor_globals.as_ptr()).error_zval;
             }
             let mut prop: *mut zend_property_info =
                 zend_get_property_info((*object).ce, name, true_0) as *mut zend_property_info;
@@ -1738,10 +1738,10 @@ pub unsafe fn mysqli_write_property(
                 if !zend_verify_property_type(
                     prop,
                     &raw mut tmp,
-                    php_zend_type_core::flags_any_set((*(*executor_globals.current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
+                    php_zend_type_core::flags_any_set((*(*(*executor_globals.as_ptr()).current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
                 ) {
                     zval_ptr_dtor(&raw mut tmp);
-                    return &raw mut executor_globals.error_zval;
+                    return &raw mut (*executor_globals.as_ptr()).error_zval;
                 }
                 (*hnd).write_func.expect("non-null function pointer")(obj, &raw mut tmp);
                 zval_ptr_dtor(&raw mut tmp);
@@ -1810,7 +1810,7 @@ unsafe fn mysqli_object_has_property(
                 };
                 let mut value: *mut zval =
                     mysqli_read_property(object, name, BP_VAR_IS, cache_slot, &raw mut rv);
-                if value != &raw mut executor_globals.uninitialized_zval {
+                if value != &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
                     has_property = zend_is_true(value);
                     zval_ptr_dtor(value as *mut zval);
                 }
@@ -1823,7 +1823,7 @@ unsafe fn mysqli_object_has_property(
                 };
                 let mut value_0: *mut zval =
                     mysqli_read_property(object, name, BP_VAR_IS, cache_slot, &raw mut rv_0);
-                if value_0 != &raw mut executor_globals.uninitialized_zval {
+                if value_0 != &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
                     has_property = zval_get_type(value_0) as ::core::ffi::c_int != IS_NULL;
                     zval_ptr_dtor(value_0 as *mut zval);
                 }
@@ -1884,7 +1884,7 @@ pub unsafe fn mysqli_object_get_debug_info(
                 ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
                 &raw mut rv,
             );
-            if value != &raw mut executor_globals.uninitialized_zval {
+            if value != &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
                 zend_hash_add(retval, name as *mut zend_string, value as *mut zval);
             }
         }

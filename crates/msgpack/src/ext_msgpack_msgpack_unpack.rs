@@ -908,7 +908,7 @@ unsafe fn msgpack_unserialize_class(
             }
         }
     }
-    if !executor_globals.exception.is_null() {
+    if !(*executor_globals.as_ptr()).exception.is_null() {
         if (*msgpack_globals.as_ptr()).error_display {
             zend_error(
                 E_WARNING,
@@ -1760,7 +1760,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                         ::core::ptr::null_mut::<zval>(),
                         &raw mut param,
                     );
-                    if !executor_globals.exception.is_null() {
+                    if !(*executor_globals.as_ptr()).exception.is_null() {
                         (*(**container).value.obj).gc.u.type_info
                             |= (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
                                 << GC_FLAGS_SHIFT) as uint32_t;
@@ -2435,9 +2435,9 @@ pub unsafe fn msgpack_unserialize_map_item(
                     let mut skey: *mut zend_string = zval_try_get_string(
                         key as *mut zval,
                     );
-                    if skey.is_null() && !executor_globals.exception.is_null() {
-                        zend_object_release(executor_globals.exception);
-                        executor_globals.exception = ::core::ptr::null_mut::<
+                    if skey.is_null() && !(*executor_globals.as_ptr()).exception.is_null() {
+                        zend_object_release((*executor_globals.as_ptr()).exception);
+                        (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<
                             zend_object,
                         >();
                     }
@@ -2577,9 +2577,9 @@ pub unsafe fn msgpack_unserialize_map_item(
                     let mut skey_0: *mut zend_string = zval_try_get_string(
                         key as *mut zval,
                     );
-                    if skey_0.is_null() && !executor_globals.exception.is_null() {
-                        zend_object_release(executor_globals.exception);
-                        executor_globals.exception = ::core::ptr::null_mut::<
+                    if skey_0.is_null() && !(*executor_globals.as_ptr()).exception.is_null() {
+                        zend_object_release((*executor_globals.as_ptr()).exception);
+                        (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<
                             zend_object,
                         >();
                     }

@@ -3158,7 +3158,7 @@ unsafe fn zend_ffi_callback_trampoline(
     if use_heap {
         _efree(params as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zend_error_noreturn(
             E_ERROR,
             b"Throwing from FFI callbacks is not allowed\0" as *const u8
@@ -3734,7 +3734,7 @@ unsafe fn zend_ffi_cdata_get(
             b"Only 'cdata' property may be read\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     zend_ffi_cdata_to_zval(
         cdata,
@@ -3769,7 +3769,7 @@ unsafe fn zend_ffi_cdata_set(
             b"Only 'cdata' property may be set\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     zend_ffi_zval_to_cdata((*cdata).ptr, type_0, value);
     return value;
@@ -3971,7 +3971,7 @@ unsafe fn zend_ffi_cdata_read_field(
                     as *const ::core::ffi::c_char,
                 &raw mut (*field_name).val as *mut ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
         field = zend_hash_find_ptr(
             &raw mut (*type_0).c2rust_unnamed.record.fields,
@@ -3984,7 +3984,7 @@ unsafe fn zend_ffi_cdata_read_field(
                     as *const ::core::ffi::c_char,
                 &raw mut (*field_name).val as *mut ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
         if php_zend_type_core::ptr_is_present(cache_slot.is_null()) {
             *cache_slot = type_0 as *mut ::core::ffi::c_void;
@@ -4002,7 +4002,7 @@ unsafe fn zend_ffi_cdata_read_field(
                 zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
         ptr = *(ptr as *mut *mut ::core::ffi::c_char) as *mut ::core::ffi::c_void;
         if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
@@ -4010,7 +4010,7 @@ unsafe fn zend_ffi_cdata_read_field(
                 zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
         type_0 = ((*type_0).c2rust_unnamed.pointer.type_0 as uintptr_t
             & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
@@ -4185,7 +4185,7 @@ unsafe fn zend_ffi_cdata_read_dim(
                 b"C array index out of bounds\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
         is_const = ((*cdata).flags as ::core::ffi::c_uint
             & ZEND_FFI_FLAG_CONST as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -4230,7 +4230,7 @@ unsafe fn zend_ffi_cdata_read_dim(
                 zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
         ptr = (*((*cdata).ptr as *mut *mut ::core::ffi::c_char))
             .offset((*dim_type).size.wrapping_mul(dim as size_t) as isize)
@@ -4241,7 +4241,7 @@ unsafe fn zend_ffi_cdata_read_dim(
             b"Attempt to read element of non C array\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     zend_ffi_cdata_to_zval(
         ::core::ptr::null_mut::<zend_ffi_cdata>(),
@@ -5183,7 +5183,7 @@ unsafe fn zend_ffi_cdata_it_get_current_data(
             zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     dim_type = (*type_0).c2rust_unnamed.array.type_0;
     if php_zend_type_core::flags_any_set(dim_type as uintptr_t, ZEND_FFI_TYPE_OWNED as uintptr_t) {
@@ -5709,10 +5709,10 @@ unsafe fn zend_ffi_cdata_get_closure(
         }
         return FAILURE;
     }
-    if php_zend_type_core::ptr_is_absent(executor_globals.trampoline.common.function_name.is_null()) as ::core::ffi::c_int
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).trampoline.common.function_name.is_null()) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        func = &raw mut executor_globals.trampoline;
+        func = &raw mut (*executor_globals.as_ptr()).trampoline;
     } else {
         func = _ecalloc(
             1 as size_t,
@@ -6290,7 +6290,7 @@ unsafe fn zend_ffi_read_var(
                 as *const ::core::ffi::c_char,
             &raw mut (*var_name).val as *mut ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     if (*sym).kind as ::core::ffi::c_uint
         == ZEND_FFI_SYM_VAR as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -9175,11 +9175,11 @@ unsafe fn zif_ffi_trampoline(
     );
     if php_zend_type_core::flags_any_set((*(*execute_data).func).common.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t)
     {
-        if (*execute_data).func == &raw mut executor_globals.trampoline {
-            executor_globals.trampoline.common.attributes = ::core::ptr::null_mut::<
+        if (*execute_data).func == &raw mut (*executor_globals.as_ptr()).trampoline {
+            (*executor_globals.as_ptr()).trampoline.common.attributes = ::core::ptr::null_mut::<
                 HashTable,
             >();
-            executor_globals.trampoline.common.function_name = ::core::ptr::null_mut::<
+            (*executor_globals.as_ptr()).trampoline.common.function_name = ::core::ptr::null_mut::<
                 zend_string,
             >();
         } else {
@@ -9289,10 +9289,10 @@ unsafe fn zend_ffi_get_func(
     }
     type_0 = ((*sym).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
-    if php_zend_type_core::ptr_is_absent(executor_globals.trampoline.common.function_name.is_null()) as ::core::ffi::c_int
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).trampoline.common.function_name.is_null()) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        func = &raw mut executor_globals.trampoline;
+        func = &raw mut (*executor_globals.as_ptr()).trampoline;
     } else {
         func = _ecalloc(
             1 as size_t,
@@ -10707,7 +10707,7 @@ unsafe fn zend_ffi_load(
                                             }
                                         }
                                     }
-                                    if php_zend_type_core::ptr_is_present(executor_globals.objects_store.object_buckets.is_null())
+                                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).objects_store.object_buckets.is_null())
                                     {
                                         ffi = zend_ffi_new(zend_ffi_ce.get()) as *mut zend_ffi;
                                     } else {
@@ -10983,7 +10983,7 @@ unsafe extern "C" fn zend_ffi_throw_parser_error(
         return;
     }
     zend_vspprintf(&raw mut message, 0 as size_t, format, args.clone());
-    if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
         zend_throw_exception(zend_ffi_parser_exception_ce.get(), message, 0 as zend_long);
     } else {
         zend_error(
@@ -11509,7 +11509,7 @@ pub unsafe fn zim_FFI_new(
             b"Calling FFI::new() statically is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
     }
@@ -12000,7 +12000,7 @@ pub unsafe fn zim_FFI_cast(
             b"Calling FFI::cast() statically is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
     }
@@ -12420,7 +12420,7 @@ pub unsafe fn zim_FFI_type(
             b"Calling FFI::type() statically is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
     }
@@ -15465,7 +15465,7 @@ unsafe fn zend_fake_read_property(
     mut rv: *mut zval,
 ) -> *mut zval {
     zend_bad_property_access((*obj).ce as *mut zend_class_entry);
-    return &raw mut executor_globals.uninitialized_zval;
+    return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
 }
 unsafe fn zend_fake_write_property(
     mut obj: *mut zend_object,
@@ -15592,7 +15592,7 @@ unsafe fn zend_ffi_free_read_property(
     mut rv: *mut zval,
 ) -> *mut zval {
     zend_ffi_use_after_free();
-    return &raw mut executor_globals.uninitialized_zval;
+    return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
 }
 unsafe fn zend_ffi_free_write_property(
     mut obj: *mut zend_object,
@@ -16389,11 +16389,11 @@ pub unsafe fn zm_startup_ffi(
         // real object, efreed it, and left a dangling bucket
         // that segfaulted in zend_call_destructors. Present
         // the C MINIT environment for the preload call.
-        let saved_buckets = executor_globals.objects_store.object_buckets;
-        executor_globals.objects_store.object_buckets =
+        let saved_buckets = (*executor_globals.as_ptr()).objects_store.object_buckets;
+        (*executor_globals.as_ptr()).objects_store.object_buckets =
             ::core::ptr::null_mut::<*mut zend_object>();
         let result = zend_ffi_preload(ffi_globals.preload);
-        executor_globals.objects_store.object_buckets = saved_buckets;
+        (*executor_globals.as_ptr()).objects_store.object_buckets = saved_buckets;
         return result;
     }
     return SUCCESS;
@@ -16795,7 +16795,7 @@ pub unsafe extern "C" fn zend_ffi_parser_error(
             ::core::ffi::c_char,
         >();
         zend_vspprintf(&raw mut message, 0 as size_t, format, args.clone());
-        if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
             zend_throw_exception(zend_ffi_parser_exception_ce.get(), message, 0 as zend_long);
         } else {
             zend_error(

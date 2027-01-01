@@ -6701,7 +6701,7 @@ unsafe fn bcmath_number_write_property(
             &raw mut (*(*(*obj).ce).name).val as *mut ::core::ffi::c_char,
             &raw mut (*name).val as *mut ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.error_zval;
+        return &raw mut (*executor_globals.as_ptr()).error_zval;
     }
     return zend_std_write_property(obj, name, value as *mut zval, cache_slot)
         as *mut zval;

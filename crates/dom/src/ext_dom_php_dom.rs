@@ -2769,7 +2769,7 @@ pub unsafe fn dom_read_property(
         if ret == SUCCESS as ::core::ffi::c_int {
             retval = rv;
         } else {
-            retval = &raw mut executor_globals.uninitialized_zval;
+            retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
     } else {
         retval = zend_std_read_property(
@@ -2797,7 +2797,7 @@ pub unsafe fn dom_write_property(
                 &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
                 &raw mut (*name).val as *mut ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.error_zval;
+            return &raw mut (*executor_globals.as_ptr()).error_zval;
         }
         let mut prop: *mut zend_property_info = ::core::ptr::null_mut::<
             zend_property_info,
@@ -2832,10 +2832,10 @@ pub unsafe fn dom_write_property(
         if !zend_verify_property_type(
             prop,
             &raw mut tmp,
-            php_zend_type_core::flags_any_set((*(*executor_globals.current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
+            php_zend_type_core::flags_any_set((*(*(*executor_globals.as_ptr()).current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
         ) {
             zval_ptr_dtor(&raw mut tmp);
-            return &raw mut executor_globals.error_zval;
+            return &raw mut (*executor_globals.as_ptr()).error_zval;
         }
         (*hnd).write_func.expect("non-null function pointer")(obj, &raw mut tmp);
         zval_ptr_dtor(&raw mut tmp);
@@ -8128,10 +8128,10 @@ unsafe fn dom_merge_adjacent_exclusive_text_nodes(mut node: xmlNodePtr) {
 }
 #[inline(always)]
 unsafe fn dom_normalize_check_stack_limit() -> bool {
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Maximum call stack size reached. Infinite recursion?\0" as *const u8

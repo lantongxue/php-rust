@@ -5762,14 +5762,14 @@ unsafe fn main_0(
                            ,
                     ));
                     request = fpm_init_request(fcgi_fd);
-                    executor_globals.bailout = ::core::ptr::null_mut::<sigjmp_buf>();
-                    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+                    (*executor_globals.as_ptr()).bailout = ::core::ptr::null_mut::<sigjmp_buf>();
+                    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                         __jmpbuf: [0; 8],
                         __mask_was_saved: 0,
                         __saved_mask: __sigset_t { __val: [0; 16] },
                     }; 1];
-                    executor_globals.bailout = &raw mut __bailout;
+                    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                     if __sigsetjmp(
                         &raw mut __bailout as *mut __jmp_buf_tag,
                         0 as ::core::ffi::c_int,
@@ -5801,14 +5801,14 @@ unsafe fn main_0(
                                 {
                                     if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.path_translated.is_null())
                                     {
-                                        let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals
+                                        let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals.get()
                                             .bailout;
                                         let mut __bailout_0: sigjmp_buf = [__jmp_buf_tag {
                                             __jmpbuf: [0; 8],
                                             __mask_was_saved: 0,
                                             __saved_mask: __sigset_t { __val: [0; 16] },
                                         }; 1];
-                                        executor_globals.bailout = &raw mut __bailout_0;
+                                        (*executor_globals.as_ptr()).bailout = &raw mut __bailout_0;
                                         if __sigsetjmp(
                                             &raw mut __bailout_0 as *mut __jmp_buf_tag,
                                             0 as ::core::ffi::c_int,
@@ -5827,9 +5827,9 @@ unsafe fn main_0(
                                                 as *const u8 as *const ::core::ffi::c_char;
                                             php_output_write(__str, strlen(__str));
                                         } else {
-                                            executor_globals.bailout = __orig_bailout_0;
+                                            (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
                                         }
-                                        executor_globals.bailout = __orig_bailout_0;
+                                        (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
                                     } else if (fpm_php_limit_extensions(
                                         sapi_globals.request_info.path_translated,
                                     ) != 0)
@@ -5847,14 +5847,14 @@ unsafe fn main_0(
                                             == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
                                             as ::core::ffi::c_long != 0
                                         {
-                                            let mut __orig_bailout_1: *mut sigjmp_buf = executor_globals
+                                            let mut __orig_bailout_1: *mut sigjmp_buf = executor_globals.get()
                                                 .bailout;
                                             let mut __bailout_1: sigjmp_buf = [__jmp_buf_tag {
                                                 __jmpbuf: [0; 8],
                                                 __mask_was_saved: 0,
                                                 __saved_mask: __sigset_t { __val: [0; 16] },
                                             }; 1];
-                                            executor_globals.bailout = &raw mut __bailout_1;
+                                            (*executor_globals.as_ptr()).bailout = &raw mut __bailout_1;
                                             if __sigsetjmp(
                                                 &raw mut __bailout_1 as *mut __jmp_buf_tag,
                                                 0 as ::core::ffi::c_int,
@@ -5883,12 +5883,12 @@ unsafe fn main_0(
                                                     php_output_write(__str_2, strlen(__str_2));
                                                 }
                                             } else {
-                                                executor_globals.bailout = __orig_bailout_1;
+                                                (*executor_globals.as_ptr()).bailout = __orig_bailout_1;
                                             }
-                                            executor_globals.bailout = __orig_bailout_1;
+                                            (*executor_globals.as_ptr()).bailout = __orig_bailout_1;
                                         } else {
                                             fpm_request_executing();
-                                            executor_globals.exit_status = 0 as ::core::ffi::c_int;
+                                            (*executor_globals.as_ptr()).exit_status = 0 as ::core::ffi::c_int;
                                             php_execute_script(&raw mut file_handle);
                                         }
                                         if !file_handle.in_list {
@@ -5907,7 +5907,7 @@ unsafe fn main_0(
                                 close(request_body_fd.get());
                             }
                             request_body_fd.set(-(2 as ::core::ffi::c_int));
-                            if (executor_globals.exit_status
+                            if ((*executor_globals.as_ptr()).exit_status
                                 == 255 as ::core::ffi::c_int) as ::core::ffi::c_int
                                 as ::core::ffi::c_long != 0
                             {
@@ -5964,10 +5964,10 @@ unsafe fn main_0(
                         }
                         php_ini_builder_deinit(&raw mut ini_builder);
                     } else {
-                        executor_globals.bailout = __orig_bailout;
+                        (*executor_globals.as_ptr()).bailout = __orig_bailout;
                         exit_status = FPM_EXIT_SOFTWARE;
                     }
-                    executor_globals.bailout = __orig_bailout;
+                    (*executor_globals.as_ptr()).bailout = __orig_bailout;
                 }
             }
         }

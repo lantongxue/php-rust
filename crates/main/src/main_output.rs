@@ -1260,7 +1260,7 @@ pub unsafe fn php_output_handler_conflict_register(
     mut check_func: php_output_handler_conflict_check_t,
 ) -> zend_result {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if php_zend_type_core::ptr_is_absent(executor_globals.current_module.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_module.is_null()) {
         zend_error_noreturn(
             E_ERROR,
             b"Cannot register an output handler conflict outside of MINIT\0" as *const u8
@@ -1297,7 +1297,7 @@ pub unsafe fn php_output_handler_alias_register(
     mut func: php_output_handler_alias_ctor_t,
 ) -> zend_result {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if php_zend_type_core::ptr_is_absent(executor_globals.current_module.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_module.is_null()) {
         zend_error_noreturn(
             E_ERROR,
             b"Cannot register an output handler alias outside of MINIT\0" as *const u8

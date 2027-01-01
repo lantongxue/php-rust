@@ -1713,7 +1713,7 @@ unsafe fn php_json_parser_object_update(
         if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_delref_p(_pz as *mut zval);
         }
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             return FAILURE as ::core::ffi::c_int;

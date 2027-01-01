@@ -1157,7 +1157,7 @@ unsafe fn php_xpath_eval(
     }
     if php_zend_type_core::ptr_is_absent(xpathobjp.is_null()) {
         if modern {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Could not evaluate XPath expression\0" as *const u8
@@ -1230,7 +1230,7 @@ unsafe fn php_xpath_eval(
                                 as ::core::ffi::c_uint
                         {
                             if modern {
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     php_dom_throw_error_with_message(
                                         NOT_SUPPORTED_ERR,
                                         b"The namespace axis is not well-defined in the living DOM specification. Use Dom\\Element::getInScopeNamespaces() or Dom\\Element::getDescendantNamespaces() instead.\0"
@@ -1275,7 +1275,7 @@ unsafe fn php_xpath_eval(
                             php_dom_create_object(node, &raw mut child, parent);
                         }
                         add_next_index_zval(&raw mut retval, &raw mut child);
-                        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                 as ::core::ffi::c_uint) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
@@ -1814,7 +1814,7 @@ pub unsafe fn zim_DOMXPath_quote(
             smart_str_appendc(&raw mut output_1, quote_method);
             ptr = ptr.offset(bytes_until_quote as isize);
             smart_str_appendc(&raw mut output_1, ',' as i32 as ::core::ffi::c_char);
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 smart_str_free(&raw mut output_1);

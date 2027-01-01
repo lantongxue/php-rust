@@ -610,13 +610,13 @@ pub unsafe fn _php_stream_xport_create(
         context,
     );
     if php_zend_type_core::ptr_is_present(stream.is_null()) {
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(
             &raw mut __bailout as *mut __jmp_buf_tag,
             0 as ::core::ffi::c_int,
@@ -762,10 +762,10 @@ pub unsafe fn _php_stream_xport_create(
                 }
             }
         } else {
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
             bailout = true_0 != 0;
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
     if failed as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(bailout as ::core::ffi::c_int) {
         if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {

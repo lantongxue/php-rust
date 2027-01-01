@@ -780,7 +780,7 @@ pub unsafe fn php_imagick_stream_handler(
         return false;
     }
     zend_restore_error_handling(&raw mut error_handling);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return false;
     }
     match type_0 as ::core::ffi::c_uint {

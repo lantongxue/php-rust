@@ -696,7 +696,7 @@ unsafe fn load_from_helper(
     );
     if (php_zend_type_core::ptr_is_absent(lxml_doc.is_null()) || lxml_doc == -(1 as ::core::ffi::c_int) as xmlDocPtr)
     {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             if lxml_doc == DOM_DOCUMENT_MALFORMED {
                 php_dom_throw_error_with_message(
                     SYNTAX_ERR,

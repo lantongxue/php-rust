@@ -1614,7 +1614,7 @@ unsafe fn php_imagick_read_property(
         }
     }
     if php_zend_type_core::ptr_is_absent(retval.is_null()) {
-        retval = &raw mut executor_globals.uninitialized_zval;
+        retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     return retval;
 }

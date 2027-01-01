@@ -570,7 +570,7 @@ pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry)
     } else {
         module_number = 0 as ::core::ffi::c_int;
     }
-    let mut __ht: *const HashTable = executor_globals.ini_directives;
+    let mut __ht: *const HashTable = (*executor_globals.as_ptr()).ini_directives;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

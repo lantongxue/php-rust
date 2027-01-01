@@ -4848,7 +4848,7 @@ pub unsafe fn zif_mb_str_split(
                 }) as size_t,
             );
             p = p.offset(chunk_len as isize);
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 return;
@@ -4883,7 +4883,7 @@ pub unsafe fn zif_mb_str_split(
                 chunk as *const ::core::ffi::c_char,
                 p.offset_from(chunk) as ::core::ffi::c_long as size_t,
             );
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 return;
@@ -4916,7 +4916,7 @@ pub unsafe fn zif_mb_str_split(
             str_0: ::core::ptr::null_mut::<zend_string>(),
         };
         while php_zend_type_core::value_is_nonzero(in_len) {
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 return;
@@ -4954,7 +4954,7 @@ pub unsafe fn zif_mb_str_split(
                 }
             }
             while i < out_len {
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     return;
@@ -8015,7 +8015,7 @@ pub unsafe fn php_mb_convert_encoding(
 }
 #[inline(always)]
 unsafe fn mb_check_stack_limit() -> bool {
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -8171,7 +8171,7 @@ pub unsafe fn php_mb_convert_encoding_recursive(
                                     let mut __z_1: *mut zval = &raw mut entry_tmp;
                                     (*__z_1).value.arr = __arr as *mut zend_array;
                                     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-                                } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                                } else if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                                     as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
@@ -11104,7 +11104,7 @@ unsafe fn mb_recursive_convert_variable(
             } else {
                 IS_STRING_EX
             }) as uint32_t;
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             return php_zend_type_core::value_is_nonzero(true_0);
@@ -11426,7 +11426,7 @@ pub unsafe fn zif_mb_convert_variables(
                 _efree(elist as *mut ::core::ffi::c_void);
                 _efree(val_list as *mut ::core::ffi::c_void);
                 _efree(len_list as *mut ::core::ffi::c_void);
-                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -11470,7 +11470,7 @@ pub unsafe fn zif_mb_convert_variables(
             zv_1 = &raw mut (*(*zv_1).value.ref_0).val as *mut zval;
         }
         if mb_recursive_convert_variable(zv_1, from_encoding, to_encoding) {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -12832,7 +12832,7 @@ pub unsafe fn zif_mb_send_mail(
         );
     } else if php_zend_type_core::ptr_is_present(headers_ht.is_null()) {
         str_headers = php_mail_build_headers(headers_ht);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
     }
@@ -13922,7 +13922,7 @@ unsafe fn php_mb_check_encoding_recursive(
                         (*entry).value.arr as *mut HashTable,
                         encoding,
                     ) {
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long
                             != 0
                         {

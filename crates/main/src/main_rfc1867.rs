@@ -667,7 +667,7 @@ unsafe fn add_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool 
         varname,
         strlen(varname),
     );
-    return (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    return ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
 }
 unsafe fn is_protected_variable(mut varname: *mut ::core::ffi::c_char) -> bool {
@@ -688,7 +688,7 @@ unsafe fn safe_php_register_variable(
     if override_protection as ::core::ffi::c_int != 0 || !is_protected_variable(var) {
         php_register_variable_safe(var, strval, val_len, track_vars_array);
     }
-    return (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    return ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
 }
 unsafe fn safe_php_register_variable_ex(
@@ -700,7 +700,7 @@ unsafe fn safe_php_register_variable_ex(
     if override_protection as ::core::ffi::c_int != 0 || !is_protected_variable(var) {
         php_register_variable_ex(var, val, track_vars_array);
     }
-    return (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    return ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false;
 }
 unsafe fn register_http_post_files_variable(
@@ -1080,7 +1080,7 @@ unsafe fn multipart_buffer_headers(
                 false,
             );
         }
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             current_block = 8045175088174514976;
@@ -1836,7 +1836,7 @@ pub unsafe fn rfc1867_post_handler(
             == FAILURE as ::core::ffi::c_int
         {
             current_block = 3918111823007403713;
-        } else if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        } else if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             current_block = 3918111823007403713;
@@ -1877,7 +1877,7 @@ pub unsafe fn rfc1867_post_handler(
                 let mut wlen: size_t = 0 as size_t;
                 let mut offset: zend_off_t = 0;
                 zend_llist_clean(&raw mut header);
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     current_block = 3918111823007403713;
@@ -1940,7 +1940,7 @@ pub unsafe fn rfc1867_post_handler(
                         let mut key: *mut ::core::ffi::c_char =
                             ::core::ptr::null_mut::<::core::ffi::c_char>();
                         let mut word: *mut ::core::ffi::c_char = pair;
-                        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                         {
                             _efree(word as *mut ::core::ffi::c_void);
@@ -1961,7 +1961,7 @@ pub unsafe fn rfc1867_post_handler(
                                     &raw mut pair,
                                     '=' as i32 as ::core::ffi::c_char,
                                 );
-                                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                         as ::core::ffi::c_uint)
                                     as ::core::ffi::c_int
@@ -2037,7 +2037,7 @@ pub unsafe fn rfc1867_post_handler(
                                             }
                                         }
                                     }
-                                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                             as ::core::ffi::c_uint)
                                         as ::core::ffi::c_int
@@ -2056,7 +2056,7 @@ pub unsafe fn rfc1867_post_handler(
                             _efree(word as *mut ::core::ffi::c_void);
                         }
                     }
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                     {
                         if php_zend_type_core::ptr_is_present(filename.is_null()) {
@@ -2071,7 +2071,7 @@ pub unsafe fn rfc1867_post_handler(
                         let mut value: *mut ::core::ffi::c_char =
                             multipart_buffer_read_body(mbuff, &raw mut value_len);
                         let mut new_val_len: size_t = 0;
-                        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                         {
                             if php_zend_type_core::ptr_is_present(value.is_null()) {
@@ -2113,7 +2113,7 @@ pub unsafe fn rfc1867_post_handler(
                                     &raw mut new_val_len,
                                 ) != 0
                             {
-                                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                         as ::core::ffi::c_uint)
                                     as ::core::ffi::c_int
@@ -2157,7 +2157,7 @@ pub unsafe fn rfc1867_post_handler(
                                             _efree(value as *mut ::core::ffi::c_void);
                                             current_block = 5854763015135596753;
                                             continue;
-                                        } else if (executor_globals.delayed_oom.state
+                                        } else if ((*executor_globals.as_ptr()).delayed_oom.state
                                             as ::core::ffi::c_uint
                                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                                 as ::core::ffi::c_uint)
@@ -2227,7 +2227,7 @@ pub unsafe fn rfc1867_post_handler(
                                         &raw mut event_formdata_0 as *mut ::core::ffi::c_void,
                                         &raw mut event_extra_data,
                                     );
-                                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                             as ::core::ffi::c_uint)
                                         as ::core::ffi::c_int
@@ -2456,7 +2456,7 @@ pub unsafe fn rfc1867_post_handler(
                                     _efree(filename as *mut ::core::ffi::c_void);
                                     current_block = 5854763015135596753;
                                     continue;
-                                } else if (executor_globals.delayed_oom.state
+                                } else if ((*executor_globals.as_ptr()).delayed_oom.state
                                     as ::core::ffi::c_uint
                                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                         as ::core::ffi::c_uint)
@@ -2545,7 +2545,7 @@ pub unsafe fn rfc1867_post_handler(
                                         {
                                             cancel_upload = PHP_UPLOAD_ERROR_X;
                                             continue;
-                                        } else if (executor_globals.delayed_oom.state
+                                        } else if ((*executor_globals.as_ptr()).delayed_oom.state
                                             as ::core::ffi::c_uint
                                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                                 as ::core::ffi::c_uint)
@@ -2627,7 +2627,7 @@ pub unsafe fn rfc1867_post_handler(
                                     {
                                         cancel_upload = PHP_UPLOAD_ERROR_X;
                                     }
-                                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                             as ::core::ffi::c_uint)
                                         as ::core::ffi::c_int
@@ -2658,7 +2658,7 @@ pub unsafe fn rfc1867_post_handler(
                                         temp_filename as *mut ::core::ffi::c_void,
                                     );
                                 }
-                                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                         as ::core::ffi::c_uint)
                                     as ::core::ffi::c_int
@@ -2687,7 +2687,7 @@ pub unsafe fn rfc1867_post_handler(
                                             start_arr.offset(1 as ::core::ffi::c_int as isize),
                                             array_len.wrapping_sub(2 as size_t),
                                         );
-                                        if (executor_globals.delayed_oom.state
+                                        if ((*executor_globals.as_ptr()).delayed_oom.state
                                             as ::core::ffi::c_uint
                                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                                 as ::core::ffi::c_uint)
@@ -2752,7 +2752,7 @@ pub unsafe fn rfc1867_post_handler(
                                         }
                                         abuf =
                                             _estrndup(param, strlen(param).wrapping_sub(array_len));
-                                        if (executor_globals.delayed_oom.state
+                                        if ((*executor_globals.as_ptr()).delayed_oom.state
                                             as ::core::ffi::c_uint
                                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                                 as ::core::ffi::c_uint)

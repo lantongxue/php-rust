@@ -1222,13 +1222,13 @@ pub unsafe fn php_iconv_string(
     out_left = in_len.wrapping_add(32 as size_t);
     out_size = 0 as size_t;
     bsz = out_left;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -1334,7 +1334,7 @@ pub unsafe fn php_iconv_string(
                 }
             }
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         iconv_close(cd);
         if result == -(1 as ::core::ffi::c_int) as size_t {
             match *__errno_location() {
@@ -1360,7 +1360,7 @@ pub unsafe fn php_iconv_string(
         *out = out_buf;
         return retval;
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         iconv_close(cd);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/iconv/iconv.c\0" as *const u8
@@ -1526,13 +1526,13 @@ unsafe fn _php_iconv_substr(
     *__errno_location() = 0 as ::core::ffi::c_int;
     more = php_zend_type_core::value_is_positive(nbytes) && php_zend_type_core::value_is_positive(len);
     let mut bailout: bool = false_0 != 0;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -1615,10 +1615,10 @@ unsafe fn _php_iconv_substr(
             smart_str_0(pretval);
         }
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         bailout = true_0 != 0;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     if cd1 != NULL_0 {
         iconv_close(cd1);
     }
@@ -2138,13 +2138,13 @@ unsafe fn _php_iconv_mime_encode(
                     err = PHP_ICONV_ERR_CONVERTER;
                 }
             } else {
-                let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+                let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                 let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                     __jmpbuf: [0; 8],
                     __mask_was_saved: 0,
                     __saved_mask: __sigset_t { __val: [0; 16] },
                 }; 1];
-                executor_globals.bailout = &raw mut __bailout;
+                (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                 if __sigsetjmp(
                     &raw mut __bailout as *mut __jmp_buf_tag,
                     0 as ::core::ffi::c_int,
@@ -2497,7 +2497,7 @@ unsafe fn _php_iconv_mime_encode(
                                 _ => {}
                             }
                             if !(php_zend_type_core::value_is_positive(in_left)
-                                && (executor_globals.delayed_oom.state
+                                && ((*executor_globals.as_ptr()).delayed_oom.state
                                     as ::core::ffi::c_uint
                                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                         as ::core::ffi::c_uint) as ::core::ffi::c_int
@@ -2515,10 +2515,10 @@ unsafe fn _php_iconv_mime_encode(
                         }
                     }
                 } else {
-                    executor_globals.bailout = __orig_bailout;
+                    (*executor_globals.as_ptr()).bailout = __orig_bailout;
                     bailout = true_0 != 0;
                 }
-                executor_globals.bailout = __orig_bailout;
+                (*executor_globals.as_ptr()).bailout = __orig_bailout;
             }
         }
     }
@@ -2589,13 +2589,13 @@ unsafe fn _php_iconv_mime_decode(
         }
     } else {
         p1 = str;
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
@@ -3301,10 +3301,10 @@ unsafe fn _php_iconv_mime_decode(
                 }
             }
         } else {
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
             bailout = true_0 != 0;
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
     if cd != -(1 as ::core::ffi::c_int) as iconv_t {
         iconv_close(cd);
@@ -3975,7 +3975,7 @@ pub unsafe fn zif_iconv_mime_decode_headers(
     enc_str_tmp = &raw mut (*encoded_str).val as *mut ::core::ffi::c_char;
     enc_str_len_tmp = (*encoded_str).len;
     while php_zend_type_core::value_is_positive(enc_str_len_tmp)
-        && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        && ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
     {
         let mut decoded_header: smart_str = smart_str {
@@ -5128,7 +5128,7 @@ unsafe fn php_iconv_stream_filter_do_filter(
     while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
         bucket = (*buckets_in).head;
         php_stream_bucket_unlink(bucket);
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
             && php_iconv_stream_filter_append_bucket(
                 self_0,

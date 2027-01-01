@@ -1921,7 +1921,7 @@ unsafe fn php_ldap_control_from_array(
         return -(1 as ::core::ffi::c_int);
     }
     control_oid = zval_get_string(val as *mut zval);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     let mut control_iscritical: bool = false_0 != 0;
@@ -1948,7 +1948,7 @@ unsafe fn php_ldap_control_from_array(
     if php_zend_type_core::ptr_is_present(val.is_null()) {
         if zval_get_type(val) as ::core::ffi::c_int != IS_ARRAY {
             tmpstring = zval_get_string(val as *mut zval);
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 rc = -(1 as ::core::ffi::c_int);
                 current_block = 11108253384268600595;
             } else {
@@ -1986,7 +1986,7 @@ unsafe fn php_ldap_control_from_array(
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(tmp.is_null()) {
                 tmpstring = zval_get_string(tmp as *mut zval);
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     rc = -(1 as ::core::ffi::c_int);
                     current_block = 11108253384268600595;
                 } else {
@@ -2044,7 +2044,7 @@ unsafe fn php_ldap_control_from_array(
                 current_block = 10091327613172628239;
             } else {
                 let mut assert: *mut zend_string = zval_get_string(tmp_0 as *mut zval);
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     rc = -(1 as ::core::ffi::c_int);
                     current_block = 11108253384268600595;
                 } else {
@@ -2108,7 +2108,7 @@ unsafe fn php_ldap_control_from_array(
                     current_block = 10091327613172628239;
                 } else {
                     tmpstring = zval_get_string(tmp_1 as *mut zval);
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         rc = -(1 as ::core::ffi::c_int);
                         current_block = 11108253384268600595;
                     } else {
@@ -2212,7 +2212,7 @@ unsafe fn php_ldap_control_from_array(
                             let ref mut fresh2 = *tmpstrings1
                                 .offset(num_tmpstrings1 as isize);
                             *fresh2 = zval_get_string(attr as *mut zval);
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                 rc = -(1 as ::core::ffi::c_int);
                                 current_block = 11108253384268600595;
                                 break;
@@ -2479,7 +2479,7 @@ unsafe fn php_ldap_control_from_array(
                         let ref mut fresh6 = *tmpstrings1
                             .offset(num_tmpstrings1 as isize);
                         *fresh6 = zval_get_string(tmp_3 as *mut zval);
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             rc = -(1 as ::core::ffi::c_int);
                             current_block = 11108253384268600595;
                             break;
@@ -2501,7 +2501,7 @@ unsafe fn php_ldap_control_from_array(
                                 let ref mut fresh8 = *tmpstrings2
                                     .offset(num_tmpstrings2 as isize);
                                 *fresh8 = zval_get_string(tmp_3 as *mut zval);
-                                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                     rc = -(1 as ::core::ffi::c_int);
                                     current_block = 11108253384268600595;
                                     break;
@@ -2611,7 +2611,7 @@ unsafe fn php_ldap_control_from_array(
                     ) as *mut zval;
                     if php_zend_type_core::ptr_is_present(tmp_4.is_null()) {
                         tmpstring = zval_get_string(tmp_4 as *mut zval);
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             rc = -(1 as ::core::ffi::c_int);
                             current_block = 11108253384268600595;
                         } else {
@@ -2674,7 +2674,7 @@ unsafe fn php_ldap_control_from_array(
                             ) as *mut zval;
                             if php_zend_type_core::ptr_is_present(tmp_4.is_null()) {
                                 context_str = zval_get_string(tmp_4 as *mut zval);
-                                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                     rc = -(1 as ::core::ffi::c_int);
                                     current_block = 11108253384268600595;
                                 } else {
@@ -7162,7 +7162,7 @@ pub unsafe fn zif_ldap_modify_batch(
                         let mut modval: *mut zend_string = zval_get_string(
                             modification_value_zv as *mut zval,
                         );
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             (*return_value).u1.type_info = IS_FALSE as uint32_t;
                             let ref mut fresh33 = *(**ldap_mods
                                 .offset(modification_index as isize))
@@ -9477,7 +9477,7 @@ unsafe fn php_ldap_exop(
             b"Calling ldap_exop() with more than 4 arguments is deprecated, use ldap_exop_sync() instead\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return;

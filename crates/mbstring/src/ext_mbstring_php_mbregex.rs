@@ -1448,7 +1448,7 @@ unsafe fn mb_regex_substitute(
     p = replace;
     eos = replace.offset(replace_len as isize);
     while p < eos {
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             return;
@@ -2274,7 +2274,7 @@ pub unsafe fn zif_mb_split(
             pos = pos.offset(1);
         }
         onig_region_free(regs, 0 as ::core::ffi::c_int);
-        if !((executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if !(((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint))
         {
             continue;

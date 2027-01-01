@@ -1278,7 +1278,7 @@ unsafe fn php_hash_do_hash(
     }
     context = php_hash_alloc_context(ops);
     (*ops).hash_init.expect("non-null function pointer")(context, args);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         php_hash_free_context(ops, context);
         if php_zend_type_core::ptr_is_present(stream.is_null()) {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
@@ -2388,7 +2388,7 @@ pub unsafe fn zif_hash_update_stream(
                                 != 0
                             {
                                 _error_code = ZPP_ERROR_FAILURE;
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     _expected_type = (if false {
                                         Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                                     } else {

@@ -1979,7 +1979,7 @@ unsafe fn read_property(
     if !hnd.is_null() {
         retval = (*hnd).read_func.expect("non-null function pointer")(obj, rv);
         if retval.is_null() {
-            retval = &raw mut executor_globals.uninitialized_zval;
+            retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
     } else {
         let mut std_hnd: *const zend_object_handlers = &raw const std_object_handlers as *const _;
@@ -2051,7 +2051,7 @@ unsafe fn object_has_property(
                     obj,
                     prop_handler,
                 );
-                if value != &raw mut executor_globals.uninitialized_zval {
+                if value != &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
                     convert_to_boolean(value as *mut zval);
                     ret = if zval_get_type(value) as ::core::ffi::c_int == IS_TRUE {
                         1 as ::core::ffi::c_int
@@ -2075,7 +2075,7 @@ unsafe fn object_has_property(
                     obj,
                     prop_handler,
                 );
-                if value_0 != &raw mut executor_globals.uninitialized_zval {
+                if value_0 != &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
                     ret = if zval_get_type(value_0) as ::core::ffi::c_int != IS_NULL {
                         1 as ::core::ffi::c_int
                     } else {
@@ -2235,7 +2235,7 @@ unsafe fn object_get_debug_info(
                 obj,
                 prop_handler,
             );
-            if value != &raw mut executor_globals.uninitialized_zval {
+            if value != &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
                 zend_hash_add(
                     retval,
                     member.value.str_0 as *mut zend_string,

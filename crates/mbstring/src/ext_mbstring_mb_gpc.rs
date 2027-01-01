@@ -852,7 +852,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                             n = n.wrapping_add(1);
                         }
                         _efree(val as *mut ::core::ffi::c_void);
-                        if !((executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                        if !(((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                             as ::core::ffi::c_int
                             as ::core::ffi::c_long

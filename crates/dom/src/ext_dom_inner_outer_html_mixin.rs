@@ -1205,7 +1205,7 @@ unsafe fn dom_element_html_fragment_serialize(
             as ::core::ffi::c_long != 0
         {
             smart_str_free_ex(&raw mut str, false_0 != 0);
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 php_dom_throw_error_with_message(
                     SYNTAX_ERR,
                     b"The resulting XML serialization is not well-formed\0" as *const u8

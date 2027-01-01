@@ -1565,7 +1565,7 @@ unsafe fn igbinary_finish_deferred_calls(
                     ::core::ptr::null_mut::<zval>(),
                     &raw mut (*unserialize_call).param,
                 );
-                if !executor_globals.exception.is_null() {
+                if !(*executor_globals.as_ptr()).exception.is_null() {
                     delayed_call_failed = 1 as ::core::ffi::c_int != 0;
                     (*obj).gc.u.type_info
                         |= (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
@@ -3711,7 +3711,7 @@ unsafe fn igbinary_serialize_get_sleep_props(
                 );
             }
             zend_string_release(name as *mut zend_string);
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if !(*executor_globals.as_ptr()).exception.is_null() as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 retval = FAILURE as ::core::ffi::c_int;
@@ -3882,7 +3882,7 @@ unsafe fn igbinary_serialize_object_old_serializer_class(
         &raw mut serialized_data,
         &raw mut serialized_len,
         NULL_0 as *mut zend_serialize_data,
-    ) == SUCCESS as ::core::ffi::c_int && executor_globals.exception.is_null()
+    ) == SUCCESS as ::core::ffi::c_int && (*executor_globals.as_ptr()).exception.is_null()
     {
         if (igbinary_serialize_object_name(igsd, (*ce).name) != 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -3955,7 +3955,7 @@ unsafe fn igbinary_serialize_object_old_serializer_class(
                 }
             }
         }
-    } else if !executor_globals.exception.is_null() {
+    } else if !(*executor_globals.as_ptr()).exception.is_null() {
         current_block = 4141648987625289644;
     } else {
         r = igbinary_serialize_object_as_null(igsd, z);
@@ -3984,7 +3984,7 @@ unsafe fn igbinary_var_serialize_call_magic_serialize(
         retval,
     );
     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
-    if !executor_globals.exception.is_null() {
+    if !(*executor_globals.as_ptr()).exception.is_null() {
         zval_ptr_dtor(retval as *mut zval);
         return 1 as ::core::ffi::c_int;
     }
@@ -4012,7 +4012,7 @@ unsafe fn igbinary_serialize_object_new_serializer(
     };
     let mut r: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if igbinary_var_serialize_call_magic_serialize(&raw mut retval, z) != 0 {
-        if executor_globals.exception.is_null() {
+        if (*executor_globals.as_ptr()).exception.is_null() {
             return igbinary_serialize_object_as_null(igsd, z);
         }
         return 1 as ::core::ffi::c_int;
@@ -4034,7 +4034,7 @@ unsafe fn igbinary_serialize_object_new_serializer(
     if (r != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return 1 as ::core::ffi::c_int;
     }
-    return (executor_globals.exception != NULL_0 as *mut zend_object)
+    return ((*executor_globals.as_ptr()).exception != NULL_0 as *mut zend_object)
         as ::core::ffi::c_int;
 }
 #[inline]
@@ -4170,7 +4170,7 @@ unsafe fn igbinary_serialize_object_sleep(
         ::core::ptr::null_mut::<zval>(),
     );
     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
-    if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+    if !(*executor_globals.as_ptr()).exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         zval_ptr_dtor(&raw mut retval);
@@ -4195,7 +4195,7 @@ unsafe fn igbinary_serialize_object_sleep(
                 as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
         );
-        if !executor_globals.exception.is_null() {
+        if !(*executor_globals.as_ptr()).exception.is_null() {
             return 1 as ::core::ffi::c_int;
         }
         return igbinary_serialize_object_as_null(igsd, z);
@@ -4350,12 +4350,12 @@ unsafe fn igbinary_warn_serialize_resource(
             as *const u8 as *const ::core::ffi::c_char,
         resource_type,
     );
-    return (executor_globals.exception != NULL_0 as *mut zend_object)
+    return ((*executor_globals.as_ptr()).exception != NULL_0 as *mut zend_object)
         as ::core::ffi::c_int;
 }
 #[inline(always)]
 unsafe fn igbinary_serialize_check_stack_limit() -> bool {
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_throw_error(
@@ -6559,7 +6559,7 @@ unsafe fn igbinary_unserialize_object_properties(
                             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
                             zend_get_unmangled_property_name(key_str),
                         );
-                        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+                        if !(*executor_globals.as_ptr()).exception.is_null() as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
                             zend_string_release(key_str as *mut zend_string);
@@ -6888,7 +6888,7 @@ unsafe fn igbinary_unserialize_object_ser(
         &raw mut var_hash as *mut zend_unserialize_data,
     );
     php_var_unserialize_destroy(var_hash);
-    if ret != SUCCESS as ::core::ffi::c_int || !executor_globals.exception.is_null() {
+    if ret != SUCCESS as ::core::ffi::c_int || !(*executor_globals.as_ptr()).exception.is_null() {
         return 1 as ::core::ffi::c_int;
     }
     (*igsd).buffer_ptr = (*igsd).buffer_ptr.offset(n as isize);
@@ -6972,7 +6972,7 @@ unsafe fn igbinary_unserialize_object_enum_case(
     let mut value: *mut zval = &raw mut (*c).value;
     if zval_get_type(value) as ::core::ffi::c_int == IS_CONSTANT_AST {
         zval_update_constant_ex(value, (*c).ce);
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int
+        if !(*executor_globals.as_ptr()).exception.is_null() as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return 1 as ::core::ffi::c_int;
@@ -7112,7 +7112,7 @@ unsafe fn igbinary_unserialize_object(
         ce = zend_lookup_class(class_name);
         basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
         if !(!ce.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0) {
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int
+            if !(*executor_globals.as_ptr()).exception.is_null() as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 zend_string_release(class_name as *mut zend_string);
@@ -7178,7 +7178,7 @@ unsafe fn igbinary_unserialize_object(
                     zval_ptr_dtor_nogc(&raw mut user_func);
                 } else {
                     zval_ptr_dtor(&raw mut retval);
-                    if !executor_globals.exception.is_null() {
+                    if !(*executor_globals.as_ptr()).exception.is_null() {
                         zend_string_release_ex(
                             class_name as *mut zend_string,
                             0 as ::core::ffi::c_int != 0,

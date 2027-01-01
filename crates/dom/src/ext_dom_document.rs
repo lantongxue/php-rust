@@ -1054,7 +1054,7 @@ pub unsafe fn dom_document_actual_encoding_read(
             b"Property DOMDocument::$actualEncoding is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;
@@ -1447,7 +1447,7 @@ pub unsafe fn dom_document_config_read(
             b"Property DOMDocument::$config is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;
@@ -3508,14 +3508,14 @@ pub unsafe fn dom_document_parser(
     php_libxml_sanitize_parse_ctxt_options(ctxt);
     xmlCtxtUseOptions(ctxt, options as ::core::ffi::c_int);
     if php_zend_type_core::value_is_nonzero(recover) {
-        old_error_reporting = executor_globals.error_reporting;
-        executor_globals.error_reporting = old_error_reporting | E_WARNING;
+        old_error_reporting = (*executor_globals.as_ptr()).error_reporting;
+        (*executor_globals.as_ptr()).error_reporting = old_error_reporting | E_WARNING;
     }
     xmlParseDocument(ctxt);
     if php_zend_type_core::value_is_nonzero((*ctxt).wellFormed) || php_zend_type_core::value_is_nonzero(recover) {
         ret = (*ctxt).myDoc;
         if php_zend_type_core::value_is_nonzero(recover) {
-            executor_globals.error_reporting = old_error_reporting;
+            (*executor_globals.as_ptr()).error_reporting = old_error_reporting;
         }
         if php_zend_type_core::ptr_is_present(ret.is_null()) && php_zend_type_core::ptr_is_absent((*ret).URL.is_null()) && php_zend_type_core::ptr_is_present((*ctxt).directory.is_null()) {
             (*ret).URL = xmlStrdup((*ctxt).directory as *mut xmlChar);
@@ -3824,7 +3824,7 @@ unsafe fn dom_document_save_xml(
         *__xmlSaveNoEmptyTags() = old_xml_save_no_empty_tags;
     }
     if php_zend_type_core::ptr_is_absent(res.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -4342,7 +4342,7 @@ unsafe fn dom_document_schema_validate(
     xmlLineNumbersDefault(xml_old_linenrs_new_parser_ctxt);
     xmlKeepBlanksDefault(xml_old_blanks_new_parser_ctxt);
     if php_zend_type_core::ptr_is_absent(sptr.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,

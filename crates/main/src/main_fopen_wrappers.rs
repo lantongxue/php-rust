@@ -1118,7 +1118,7 @@ pub unsafe fn php_resolve_path(
                             false,
                         ) as *mut zend_string;
                     }
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         return ::core::ptr::null_mut::<zend_string>();
                     }
                 }
@@ -1238,7 +1238,7 @@ pub unsafe fn php_resolve_path(
                                 false,
                             ) as *mut zend_string;
                         }
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             return ::core::ptr::null_mut::<zend_string>();
                         }
                     }

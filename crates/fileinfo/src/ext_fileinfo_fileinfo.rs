@@ -765,7 +765,7 @@ pub unsafe fn zif_finfo_open(
     }
     if php_zend_type_core::ptr_is_present(object.is_null()) {
         zend_restore_error_handling(&raw mut zeh);
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_exception(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Constructor failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1030,7 +1030,7 @@ pub unsafe fn zif_finfo_buffer(
             b"The $context parameter has no effect for finfo_buffer()\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return;

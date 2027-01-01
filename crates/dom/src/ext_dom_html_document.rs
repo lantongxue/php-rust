@@ -2185,8 +2185,8 @@ unsafe fn dom_should_register_error_handlers(mut options: zend_long) -> bool {
         return false_0 != 0;
     }
     return php_zend_type_core::value_is_nonzero(php_libxml_uses_internal_errors() as ::core::ffi::c_int)
-        || (executor_globals.error_reporting
-            | executor_globals.user_error_handler_error_reporting) & E_WARNING != 0;
+        || ((*executor_globals.as_ptr()).error_reporting
+            | (*executor_globals.as_ptr()).user_error_handler_error_reporting) & E_WARNING != 0;
 }
 pub unsafe fn zim_Dom_HTMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
@@ -2630,7 +2630,7 @@ pub unsafe fn zim_Dom_HTMLDocument_createFromFile(
         php_libxml_get_stream_context(),
     );
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_exception_ex(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 0 as zend_long,

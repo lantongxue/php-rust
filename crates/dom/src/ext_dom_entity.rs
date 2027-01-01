@@ -426,7 +426,7 @@ pub unsafe fn dom_entity_actual_encoding_read(
             b"Property DOMEntity::$actualEncoding is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;
@@ -445,7 +445,7 @@ pub unsafe fn dom_entity_encoding_read(
             b"Property DOMEntity::$encoding is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;
@@ -464,7 +464,7 @@ pub unsafe fn dom_entity_version_read(
             b"Property DOMEntity::$version is deprecated\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return FAILURE;

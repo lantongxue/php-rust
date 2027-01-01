@@ -828,7 +828,7 @@ unsafe fn msgpack_serialize_class(
                         MAGIC_MEMBER.as_ptr(),
                     ) == 0 as ::core::ffi::c_int)
                 {
-                    if !executor_globals.exception.is_null() {
+                    if !(*executor_globals.as_ptr()).exception.is_null() {
                         return;
                     }
                     if zval_get_type(value) as ::core::ffi::c_int != IS_STRING {
@@ -1153,7 +1153,7 @@ unsafe fn msgpack_serialize_array(
                             MAGIC_MEMBER.as_ptr(),
                         ) == 0 as ::core::ffi::c_int)
                     {
-                        if !executor_globals.exception.is_null() {
+                        if !(*executor_globals.as_ptr()).exception.is_null() {
                             break;
                         }
                         if !key_str.is_null() && hash as ::core::ffi::c_int != 0 {
@@ -1226,7 +1226,7 @@ unsafe fn msgpack_serialize_array(
                     }
                     msgpack_pack_nil(buf);
                 } else {
-                    if !executor_globals.exception.is_null() {
+                    if !(*executor_globals.as_ptr()).exception.is_null() {
                         break;
                     }
                     if zval_get_type(data) as ::core::ffi::c_int == IS_REFERENCE {
@@ -1383,7 +1383,7 @@ unsafe fn msgpack_serialize_object(
             obj.value.obj as *mut zend_object,
             &raw mut retval_0,
         );
-        if executor_globals.exception.is_null() {
+        if (*executor_globals.as_ptr()).exception.is_null() {
             if zval_get_type(&raw mut retval_0) as ::core::ffi::c_int == IS_ARRAY {
                 msgpack_pack_map(buf, 2 as size_t);
                 msgpack_pack_nil(buf);
@@ -1427,7 +1427,7 @@ unsafe fn msgpack_serialize_object(
             &raw mut serialized_data,
             &raw mut serialized_length,
             var_hash as *mut zend_serialize_data,
-        ) == SUCCESS as ::core::ffi::c_int && executor_globals.exception.is_null()
+        ) == SUCCESS as ::core::ffi::c_int && (*executor_globals.as_ptr()).exception.is_null()
         {
             msgpack_pack_map(buf, 2 as size_t);
             msgpack_pack_nil(buf);
@@ -1490,7 +1490,7 @@ unsafe fn msgpack_serialize_object(
             ::core::ptr::null_mut::<HashTable>(),
         ) as ::core::ffi::c_int;
         if res == SUCCESS as ::core::ffi::c_int {
-            if !executor_globals.exception.is_null() {
+            if !(*executor_globals.as_ptr()).exception.is_null() {
                 zval_ptr_dtor(&raw mut retval);
                 zval_ptr_dtor(&raw mut fname);
                 zend_string_release_ex(

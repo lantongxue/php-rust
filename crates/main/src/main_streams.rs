@@ -736,7 +736,7 @@ unsafe fn forget_persistent_resource_id_numbers(
 }
 pub unsafe fn zm_post_zend_deactivate_streams() -> zend_result {
     let mut el: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut __ht: *const HashTable = &raw mut executor_globals.persistent_list;
+    let mut __ht: *const HashTable = &raw mut (*executor_globals.as_ptr()).persistent_list;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(
         ((!(*__ht).u.flags & HASH_FLAG_PACKED as uint32_t) as size_t).wrapping_mul(
@@ -772,7 +772,7 @@ pub unsafe fn php_stream_from_persistent_id(
 ) -> ::core::ffi::c_int {
     let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
     le = zend_hash_str_find_ptr(
-        &raw mut executor_globals.persistent_list,
+        &raw mut (*executor_globals.as_ptr()).persistent_list,
         persistent_id,
         strlen(persistent_id),
     ) as *mut zend_resource;
@@ -781,7 +781,7 @@ pub unsafe fn php_stream_from_persistent_id(
             if php_zend_type_core::ptr_is_present(stream.is_null()) {
                 let mut regentry: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
                 *stream = (*le).ptr as *mut php_stream;
-                let mut __ht: *const HashTable = &raw mut executor_globals.regular_list;
+                let mut __ht: *const HashTable = &raw mut (*executor_globals.as_ptr()).regular_list;
                 let mut _count: uint32_t = (*__ht).nNumUsed;
                 let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t).wrapping_add(
                     ((!(*__ht).u.flags & HASH_FLAG_PACKED as uint32_t) as size_t).wrapping_mul(
@@ -875,7 +875,7 @@ unsafe fn php_stream_display_wrapper_errors(
     let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut errstr: [::core::ffi::c_char; 256] = [0; 256];
     let mut free_msg: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     tmp = _estrdup(path);
@@ -1339,7 +1339,7 @@ pub unsafe extern "C" fn _php_stream_free(
         };
     let mut release_cast: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
-    if php_zend_type_core::flags_any_set(executor_globals.flags as ::core::ffi::c_int, EG_FLAGS_IN_RESOURCE_SHUTDOWN)
+    if php_zend_type_core::flags_any_set((*executor_globals.as_ptr()).flags as ::core::ffi::c_int, EG_FLAGS_IN_RESOURCE_SHUTDOWN)
         && close_options & (PHP_STREAM_FREE_RSRC_DTOR | PHP_STREAM_FREE_IGNORE_ENCLOSING) == 0
     {
         return 1 as ::core::ffi::c_int;
@@ -1464,7 +1464,7 @@ pub unsafe extern "C" fn _php_stream_free(
             && php_zend_type_core::flags_any_set(close_options, PHP_STREAM_FREE_PERSISTENT)
         {
             zend_hash_apply_with_argument(
-                &raw mut executor_globals.persistent_list,
+                &raw mut (*executor_globals.as_ptr()).persistent_list,
                 Some(
                     _php_stream_free_persistent
                        ,
@@ -2155,7 +2155,7 @@ pub unsafe extern "C" fn _php_stream_get_line(
                 cpysz = avail;
             }
             if php_zend_type_core::value_is_nonzero(grow_mode) {
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     break;
@@ -2849,7 +2849,7 @@ pub unsafe fn _php_stream_passthru(mut stream: *mut php_stream) -> ssize_t {
             &raw mut mapped,
         );
         if php_zend_type_core::ptr_is_present(p.is_null()) {
-            while !((executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            while !(((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint))
             {
                 b = php_output_write(
@@ -2880,7 +2880,7 @@ pub unsafe fn _php_stream_passthru(mut stream: *mut php_stream) -> ssize_t {
         if !(php_zend_type_core::value_is_positive(b)) {
             break;
         }
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             break;
@@ -3862,7 +3862,7 @@ pub unsafe fn _php_stream_open_wrapper_ex(
             options |= STREAM_ASSUME_REALPATH;
             options &= !USE_PATH;
         }
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             if php_zend_type_core::ptr_is_present(resolved_path.is_null()) {
                 zend_string_release_ex(resolved_path as *mut zend_string, false_0 != 0);
             }

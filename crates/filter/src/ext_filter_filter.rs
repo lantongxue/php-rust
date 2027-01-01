@@ -1330,7 +1330,7 @@ unsafe fn php_sapi_filter(
             return 0 as ::core::ffi::c_uint;
         }
         php_register_variable_ex(var, &raw mut raw_var, array_ptr);
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             return 0 as ::core::ffi::c_uint;
@@ -1350,7 +1350,7 @@ unsafe fn php_sapi_filter(
                 ::core::ptr::null_mut::<zval>(),
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
             );
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 return 0 as ::core::ffi::c_uint;
@@ -1480,7 +1480,7 @@ unsafe fn php_zval_filter_recursive(
 ) {
     if zval_get_type(value) as ::core::ffi::c_int == IS_ARRAY {
         let mut element: *mut zval = ::core::ptr::null_mut::<zval>();
-        if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+        if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             zend_call_stack_size_error();
@@ -1526,7 +1526,7 @@ unsafe fn php_zval_filter_recursive(
                         zend_gc_try_delref(&mut (*_arr).gc);
                     }
                     php_zval_filter_recursive(element, filter, flags, options, charset);
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         (*(*value).value.counted).gc.u.type_info = php_zend_type_core::TypeInfo::new((*(*value).value.counted).gc.u.type_info).with_bits_cleared(1 << 5).bits();
                         return;
                     }
@@ -1614,7 +1614,7 @@ pub unsafe fn zif_filter_has_var(
         return;
     }
     array_ptr = php_filter_get_storage(arg);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if php_zend_type_core::ptr_is_present(array_ptr.is_null())
@@ -1746,7 +1746,7 @@ unsafe fn php_filter_call(
         return;
     }
     php_zval_filter(filtered, filter, filter_flags, options, charset);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if php_zend_type_core::flags_any_set(filter_flags, FILTER_FORCE_ARRAY as zend_long) {
@@ -1959,7 +1959,7 @@ unsafe fn php_filter_array_handler(
                         FILTER_REQUIRE_SCALAR as zend_long,
                         2 as uint32_t,
                     );
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         zval_ptr_dtor(&raw mut nval);
                         return;
                     }
@@ -2175,7 +2175,7 @@ pub unsafe fn zif_filter_input(
         return;
     }
     input = php_filter_get_storage(fetch_from);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if php_zend_type_core::ptr_is_absent(input.is_null())
@@ -2630,7 +2630,7 @@ pub unsafe fn zif_filter_input_array(
         return;
     }
     array_input = php_filter_get_storage(fetch_from);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if php_zend_type_core::ptr_is_absent(array_input.is_null()) {

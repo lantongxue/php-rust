@@ -607,7 +607,7 @@ unsafe fn user_stream_create_object(
             b"context\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zval_ptr_dtor(object as *mut zval);
         (*object).u1.type_info = IS_UNDEF as uint32_t;
         return;
@@ -827,7 +827,7 @@ unsafe fn user_wrapper_opener(
         zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
         (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
         let mut _z1: *mut zval = &raw mut (*_ref).val;
-        let mut _z2: *const zval = &raw mut executor_globals.uninitialized_zval;
+        let mut _z2: *const zval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;

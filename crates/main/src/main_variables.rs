@@ -904,10 +904,10 @@ pub unsafe fn php_register_variable_ex(
     }
     if var_len
         == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize).wrapping_sub(1 as usize)
-        && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+        && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
     {
         let mut ex: *mut zend_execute_data =
-            executor_globals.current_execute_data as *mut zend_execute_data;
+            (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
         while php_zend_type_core::ptr_is_present(ex.is_null()) {
             if php_zend_type_core::ptr_is_present((*ex).func.is_null())
                 && (*(*ex).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
@@ -940,7 +940,7 @@ pub unsafe fn php_register_variable_ex(
             }
         }
     }
-    if symtable1 == &raw mut executor_globals.symbol_table
+    if symtable1 == &raw mut (*executor_globals.as_ptr()).symbol_table
         && var_len
             == (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
                 .wrapping_sub(1 as usize)
@@ -987,7 +987,7 @@ pub unsafe fn php_register_variable_ex(
                 }
                 return;
             }
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 zval_ptr_dtor_nogc(val as *mut zval);
@@ -1188,7 +1188,7 @@ unsafe fn add_post_var(
     }
     php_url_decode((*var).ptr, klen);
     val = _estrndup(ksep, vlen);
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         _efree(val as *mut ::core::ffi::c_void);
@@ -1207,7 +1207,7 @@ unsafe fn add_post_var(
     {
         php_register_variable_safe((*var).ptr, val, new_vlen, arr);
     }
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         _efree(val as *mut ::core::ffi::c_void);
@@ -1250,13 +1250,13 @@ unsafe fn add_post_vars(
             );
             return FAILURE;
         }
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             return FAILURE;
         }
     }
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         return FAILURE;
@@ -9500,7 +9500,7 @@ pub unsafe fn php_std_post_handler(
                     &raw mut buf as *mut ::core::ffi::c_char,
                     len as size_t,
                 );
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     smart_str_free(&raw mut post_data.str_0);
@@ -9900,12 +9900,12 @@ pub unsafe fn php_build_argv(
     if php_zend_type_core::value_is_nonzero(sapi_globals.request_info.argc) {
         zval_addref_p(&raw mut arr);
         zend_hash_update(
-            &raw mut executor_globals.symbol_table,
+            &raw mut (*executor_globals.as_ptr()).symbol_table,
             *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
             &raw mut arr,
         );
         zend_hash_update(
-            &raw mut executor_globals.symbol_table,
+            &raw mut (*executor_globals.as_ptr()).symbol_table,
             *zend_known_strings.offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
             &raw mut argc,
         );
@@ -10026,7 +10026,7 @@ unsafe fn php_autoglobal_merge(mut dest: *mut HashTable, mut src: *mut HashTable
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut num_key: zend_ulong = 0;
     let mut globals_check: ::core::ffi::c_int =
-        (dest == &raw mut executor_globals.symbol_table) as ::core::ffi::c_int;
+        (dest == &raw mut (*executor_globals.as_ptr()).symbol_table) as ::core::ffi::c_int;
     let mut __ht: *const HashTable = src;
     let mut __h: zend_ulong = 0;
     let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -10168,7 +10168,7 @@ unsafe fn php_auto_globals_create_get(mut name: *mut zend_string) -> bool {
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
     zend_hash_update(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         name as *mut zend_string,
         (&raw mut core_globals.http_globals as *mut zval).offset(TRACK_VARS_GET as isize)
             as *mut zval,
@@ -10215,7 +10215,7 @@ unsafe fn php_auto_globals_create_post(mut name: *mut zend_string) -> bool {
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
     zend_hash_update(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         name as *mut zend_string,
         (&raw mut core_globals.http_globals as *mut zval).offset(TRACK_VARS_POST as isize)
             as *mut zval,
@@ -10256,7 +10256,7 @@ unsafe fn php_auto_globals_create_cookie(mut name: *mut zend_string) -> bool {
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
     zend_hash_update(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         name as *mut zend_string,
         (&raw mut core_globals.http_globals as *mut zval).offset(TRACK_VARS_COOKIE as isize)
             as *mut zval,
@@ -10287,7 +10287,7 @@ unsafe fn php_auto_globals_create_files(mut name: *mut zend_string) -> bool {
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
     zend_hash_update(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         name as *mut zend_string,
         (&raw mut core_globals.http_globals as *mut zval).offset(TRACK_VARS_FILES as isize)
             as *mut zval,
@@ -10345,13 +10345,13 @@ unsafe fn php_auto_globals_create_server(mut name: *mut zend_string) -> bool {
             let mut argc: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut argv: *mut zval = ::core::ptr::null_mut::<zval>();
             argc = zend_hash_find_ex_ind(
-                &raw mut executor_globals.symbol_table,
+                &raw mut (*executor_globals.as_ptr()).symbol_table,
                 *zend_known_strings.offset(ZEND_STR_ARGC as ::core::ffi::c_int as isize),
                 true,
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(argc.is_null()) && {
                 argv = zend_hash_find_ex_ind(
-                    &raw mut executor_globals.symbol_table,
+                    &raw mut (*executor_globals.as_ptr()).symbol_table,
                     *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
                     true,
                 ) as *mut zval;
@@ -10415,7 +10415,7 @@ unsafe fn php_auto_globals_create_server(mut name: *mut zend_string) -> bool {
             .arr as *mut HashTable,
     );
     zend_hash_update(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         name as *mut zend_string,
         (&raw mut core_globals.http_globals as *mut zval).offset(TRACK_VARS_SERVER as isize)
             as *mut zval,
@@ -10459,7 +10459,7 @@ unsafe fn php_auto_globals_create_env(mut name: *mut zend_string) -> bool {
             .arr as *mut HashTable,
     );
     zend_hash_update(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         name as *mut zend_string,
         (&raw mut core_globals.http_globals as *mut zval).offset(TRACK_VARS_ENV as isize)
             as *mut zval,
@@ -10539,7 +10539,7 @@ unsafe fn php_auto_globals_create_request(mut name: *mut zend_string) -> bool {
         p = p.offset(1);
     }
     zend_hash_update(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         name as *mut zend_string,
         &raw mut form_variables,
     );

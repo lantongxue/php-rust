@@ -1609,7 +1609,7 @@ pub unsafe fn php_mysqli_close(
     } else {
         let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
         le = zend_hash_find_ptr(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             (*mysql).hash_key as *mut zend_string,
         ) as *mut zend_resource;
         if php_zend_type_core::ptr_is_present(le.is_null()) {
@@ -6720,7 +6720,7 @@ pub unsafe fn zif_mysqli_store_result(
             b"Passing the $mode parameter is deprecated since 8.4, as it has been ignored since 8.1\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
     }

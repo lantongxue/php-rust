@@ -376,7 +376,7 @@ unsafe fn fpm_php_zend_ini_alter_master(
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     let mut duplicate: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     ini_entry = zend_hash_str_find_ptr(
-        executor_globals.ini_directives,
+        (*executor_globals.as_ptr()).ini_directives,
         name,
         name_length as size_t,
     ) as *mut zend_ini_entry;
@@ -629,7 +629,7 @@ pub unsafe extern "C" fn fpm_php_is_key_in_table(
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     zend_is_auto_global(table);
     data = zend_hash_find(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         table as *mut zend_string,
     ) as *mut zval;
     if php_zend_type_core::ptr_is_absent(data.is_null()) || zval_get_type(data) as ::core::ffi::c_int != IS_ARRAY {

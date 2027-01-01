@@ -2276,7 +2276,7 @@ unsafe fn lxb_selectors_pseudo_class(
             return false_0 != 0;
         }
         3 => {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 php_dom_throw_error_with_message(
                     NOT_SUPPORTED_ERR,
                     b":blank selector is not implemented because CSSWG has not yet decided its semantics (https://github.com/w3c/csswg-drafts/issues/1967)\0"

@@ -3629,7 +3629,7 @@ unsafe fn php_dom_is_equal_attr(
 }
 #[inline(always)]
 pub(crate) unsafe fn php_dom_node_is_equal_node_check_stack_limit() -> bool {
-    return zend_call_stack_overflowed(executor_globals.stack_limit);
+    return zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit);
 }
 unsafe fn php_dom_node_is_equal_node(
     mut this: *const xmlNode,
@@ -3639,7 +3639,7 @@ unsafe fn php_dom_node_is_equal_node(
     if php_dom_node_is_equal_node_check_stack_limit() as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Maximum call stack size reached.\0" as *const u8
@@ -3875,7 +3875,7 @@ unsafe fn dom_node_is_equal_node_common(
         otherp as *const xmlNode,
         modern,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
     {
         return;
     }

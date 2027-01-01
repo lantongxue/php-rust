@@ -487,7 +487,7 @@ pub unsafe fn php_filter_int(
     option_flags = flags;
     len = (*(*value).value.str_0).len;
     if php_zend_type_core::value_is_zero(len) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -521,7 +521,7 @@ pub unsafe fn php_filter_int(
         len = len.wrapping_sub(1);
     }
     if len < 1 as size_t && 1 as ::core::ffi::c_int != 0 {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -561,7 +561,7 @@ pub unsafe fn php_filter_int(
             p = p.offset(1);
             len = len.wrapping_sub(1);
             if php_zend_type_core::value_is_zero(len) {
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return SUCCESS
                 } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                     zval_ptr_dtor(value as *mut zval);
@@ -586,7 +586,7 @@ pub unsafe fn php_filter_int(
                 p = p.offset(1);
                 len = len.wrapping_sub(1);
                 if php_zend_type_core::value_is_zero(len) {
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         return SUCCESS
                     } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                         zval_ptr_dtor(value as *mut zval);
@@ -614,7 +614,7 @@ pub unsafe fn php_filter_int(
     if error as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(min_range_set) && ctx_value < min_range
         || php_zend_type_core::value_is_nonzero(max_range_set) && ctx_value > max_range
     {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -652,7 +652,7 @@ pub unsafe fn php_filter_boolean(
         |c: u8| *table.offset(c as isize) as u8,
     );
     if ret == -(1 as ::core::ffi::c_int) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -717,7 +717,7 @@ pub unsafe fn php_filter_float(
         len = trimmed.len();
     }
     if len < 1 as size_t && 1 as ::core::ffi::c_int != 0 {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -759,7 +759,7 @@ pub unsafe fn php_filter_float(
                     as *const ::core::ffi::c_char,
                 get_active_function_name(),
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return SUCCESS
             } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                 zval_ptr_dtor(value as *mut zval);
@@ -803,7 +803,7 @@ pub unsafe fn php_filter_float(
                     as *const ::core::ffi::c_char,
                 get_active_function_name(),
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return SUCCESS
             } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                 zval_ptr_dtor(value as *mut zval);
@@ -1070,7 +1070,7 @@ pub unsafe fn php_filter_float(
         _ => {}
     }
     _efree(num as *mut ::core::ffi::c_void);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return SUCCESS
     } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
         zval_ptr_dtor(value as *mut zval);
@@ -1122,7 +1122,7 @@ pub unsafe fn php_filter_validate_regexp(
                 as *const ::core::ffi::c_char,
             get_active_function_name(),
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1139,7 +1139,7 @@ pub unsafe fn php_filter_validate_regexp(
     }
     re = pcre_get_compiled_regex(regexp, &raw mut capture_count);
     if php_zend_type_core::ptr_is_absent(re.is_null()) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1156,7 +1156,7 @@ pub unsafe fn php_filter_validate_regexp(
     }
     match_data = php_pcre_create_match_data(capture_count, re);
     if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1182,7 +1182,7 @@ pub unsafe fn php_filter_validate_regexp(
     );
     php_pcre_free_match_data(match_data);
     if rc < 0 as ::core::ffi::c_int {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1225,7 +1225,7 @@ pub unsafe fn php_filter_validate_domain(
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
     if !php_filter_validate_domain_ex((*value).value.str_0, flags) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1285,7 +1285,7 @@ pub unsafe fn php_filter_validate_url(
     if zval_get_type(value) as ::core::ffi::c_int != IS_STRING
         || old_len != (*(*value).value.str_0).len
     {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1332,7 +1332,7 @@ pub unsafe fn php_filter_validate_url(
                 as *const ::core::ffi::c_char,
             get_active_function_name(),
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1355,7 +1355,7 @@ pub unsafe fn php_filter_validate_url(
         true_0 != 0,
     );
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1405,7 +1405,7 @@ pub unsafe fn php_filter_validate_url(
     );
     php_uri_struct_free(uri);
     if !valid {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1441,7 +1441,7 @@ pub unsafe fn php_filter_validate_email(
         crate::validate_core::EMAIL_REGEXP
     };
     if (*(*value).value.str_0).len > 320 as size_t {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1461,7 +1461,7 @@ pub unsafe fn php_filter_validate_email(
     re = pcre_get_compiled_regex(sregexp, &raw mut capture_count);
     zend_string_release_ex(sregexp as *mut zend_string, false);
     if php_zend_type_core::ptr_is_absent(re.is_null()) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1478,7 +1478,7 @@ pub unsafe fn php_filter_validate_email(
     }
     match_data = php_pcre_create_match_data(capture_count, re);
     if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1504,7 +1504,7 @@ pub unsafe fn php_filter_validate_email(
     );
     php_pcre_free_match_data(match_data);
     if rc < 0 as ::core::ffi::c_int {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1599,7 +1599,7 @@ pub unsafe fn php_filter_validate_ip(
     {
         mode = FORMAT_IPV4;
     } else {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1618,7 +1618,7 @@ pub unsafe fn php_filter_validate_ip(
         && php_zend_type_core::flags_any_set(flags, FILTER_FLAG_IPV6 as zend_long))
     {
         if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_IPV4 as zend_long) && mode == FORMAT_IPV6 {
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return SUCCESS
             } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                 zval_ptr_dtor(value as *mut zval);
@@ -1633,7 +1633,7 @@ pub unsafe fn php_filter_validate_ip(
             }
             return SUCCESS;
         } else if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_IPV6 as zend_long) && mode == FORMAT_IPV4 {
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return SUCCESS
             } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                 zval_ptr_dtor(value as *mut zval);
@@ -1655,7 +1655,7 @@ pub unsafe fn php_filter_validate_ip(
             (*(*value).value.str_0).len,
             &raw mut ip as *mut ::core::ffi::c_int,
         ) {
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return SUCCESS
             } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                 zval_ptr_dtor(value as *mut zval);
@@ -1684,7 +1684,7 @@ pub unsafe fn php_filter_validate_ip(
             (*(*value).value.str_0).len,
             &raw mut ip as *mut ::core::ffi::c_int,
         ) {
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return SUCCESS
             } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                 zval_ptr_dtor(value as *mut zval);
@@ -1711,7 +1711,7 @@ pub unsafe fn php_filter_validate_ip(
     if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_GLOBAL_RANGE as zend_long)
         && flag_global as ::core::ffi::c_int != true_0
     {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1729,7 +1729,7 @@ pub unsafe fn php_filter_validate_ip(
     if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_NO_PRIV_RANGE as zend_long)
         && flag_private as ::core::ffi::c_int == true_0
     {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1747,7 +1747,7 @@ pub unsafe fn php_filter_validate_ip(
     if php_zend_type_core::flags_any_set(flags, FILTER_FLAG_NO_RES_RANGE as zend_long)
         && flag_reserved as ::core::ffi::c_int == true_0
     {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1808,7 +1808,7 @@ pub unsafe fn php_filter_validate_mac(
                 as *const ::core::ffi::c_char,
             get_active_function_name(),
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);
@@ -1830,7 +1830,7 @@ pub unsafe fn php_filter_validate_mac(
         None
     };
     if !crate::validate_core::validate_mac(input_slice, exp_sep) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
         } else if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zval_ptr_dtor(value as *mut zval);

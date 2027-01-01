@@ -2182,7 +2182,7 @@ unsafe fn _php_curl_multi_setopt(
                 &raw mut error_str,
             )
             {
-                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     zend_argument_type_error(
                         3 as uint32_t,
                         b"must be a valid callback for option CURLMOPT_PUSHFUNCTION, %s\0"
