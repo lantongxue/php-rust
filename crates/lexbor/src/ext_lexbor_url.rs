@@ -1930,15 +1930,14 @@ fn lxb_url_log_append(
     mut pos: *const lxb_char_t,
     mut type_0: lxb_url_error_type_t,
 ) -> lxb_status_t {
-    unsafe {
     let mut entry: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
     let mut status: lxb_status_t = 0;
-    if php_zend_type_core::ptr_is_absent((*parser).log.is_null()) {
-        (*parser).log = lexbor_plog_create();
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(parser).log.is_null()) {
+        php_zend_helpers::ptr_mut(parser).log = lexbor_plog_create();
         status = lexbor_plog_init(
-            (*parser).log,
+            php_zend_helpers::ptr_mut(parser).log,
             5 as size_t,
             ::core::mem::size_of::<lexbor_plog_entry_t>() as size_t,
         );
@@ -1946,13 +1945,12 @@ fn lxb_url_log_append(
             return status;
         }
     }
-    entry = lexbor_plog_push((*parser).log, pos, NULL, type_0 as ::core::ffi::c_uint);
+    entry = lexbor_plog_push(php_zend_helpers::ptr_mut(parser).log, pos, NULL, type_0 as ::core::ffi::c_uint);
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 fn lxb_url_str_init(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,

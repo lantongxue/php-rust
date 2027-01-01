@@ -10218,7 +10218,6 @@ fn check_ID(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     return sym;
     }
 fn synpred_1(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10227,19 +10226,17 @@ fn synpred_1(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = (*ffi_globals.as_ptr()).pos;
-    save_text = (*ffi_globals.as_ptr()).text;
-    save_line = (*ffi_globals.as_ptr()).line;
+    save_pos = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos;
+    save_text = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text;
+    save_line = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line;
     ret = (check_type_name_start(sym) != -(1 as ::core::ffi::c_int))
         as ::core::ffi::c_int;
-    (*ffi_globals.as_ptr()).pos = save_pos;
-    (*ffi_globals.as_ptr()).text = save_text;
-    (*ffi_globals.as_ptr()).line = save_line;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos = save_pos;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text = save_text;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line = save_line;
     return ret;
     }
-}
 fn synpred_2(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10248,17 +10245,16 @@ fn synpred_2(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = (*ffi_globals.as_ptr()).pos;
-    save_text = (*ffi_globals.as_ptr()).text;
-    save_line = (*ffi_globals.as_ptr()).line;
+    save_pos = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos;
+    save_text = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text;
+    save_line = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line;
     ret = (check_nested_declarator_start(sym) != -(1 as ::core::ffi::c_int))
         as ::core::ffi::c_int;
-    (*ffi_globals.as_ptr()).pos = save_pos;
-    (*ffi_globals.as_ptr()).text = save_text;
-    (*ffi_globals.as_ptr()).line = save_line;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos = save_pos;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text = save_text;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line = save_line;
     return ret;
     }
-}
 use self::synpred_2 as synpred_3;
 fn _synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     if sym != YY__LPAREN {
@@ -10272,7 +10268,6 @@ fn _synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     return sym;
     }
 fn synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10281,19 +10276,17 @@ fn synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = (*ffi_globals.as_ptr()).pos;
-    save_text = (*ffi_globals.as_ptr()).text;
-    save_line = (*ffi_globals.as_ptr()).line;
+    save_pos = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos;
+    save_text = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text;
+    save_line = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line;
     ret = (_synpred_4(sym) != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int;
-    (*ffi_globals.as_ptr()).pos = save_pos;
-    (*ffi_globals.as_ptr()).text = save_text;
-    (*ffi_globals.as_ptr()).line = save_line;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos = save_pos;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text = save_text;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line = save_line;
     return ret;
     }
-}
 use self::_synpred_4 as _synpred_5;
 fn synpred_5(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10302,19 +10295,17 @@ fn synpred_5(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = (*ffi_globals.as_ptr()).pos;
-    save_text = (*ffi_globals.as_ptr()).text;
-    save_line = (*ffi_globals.as_ptr()).line;
+    save_pos = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos;
+    save_text = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text;
+    save_line = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line;
     ret = (_synpred_5(sym) != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int;
-    (*ffi_globals.as_ptr()).pos = save_pos;
-    (*ffi_globals.as_ptr()).text = save_text;
-    (*ffi_globals.as_ptr()).line = save_line;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos = save_pos;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text = save_text;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line = save_line;
     return ret;
     }
-}
 use self::_synpred_4 as _synpred_6;
 fn synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut save_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
@@ -10323,16 +10314,15 @@ fn synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = (*ffi_globals.as_ptr()).pos;
-    save_text = (*ffi_globals.as_ptr()).text;
-    save_line = (*ffi_globals.as_ptr()).line;
+    save_pos = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos;
+    save_text = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text;
+    save_line = php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line;
     ret = (_synpred_6(sym) != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int;
-    (*ffi_globals.as_ptr()).pos = save_pos;
-    (*ffi_globals.as_ptr()).text = save_text;
-    (*ffi_globals.as_ptr()).line = save_line;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).pos = save_pos;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).text = save_text;
+    php_zend_helpers::ptr_mut(ffi_globals.as_ptr()).line = save_line;
     return ret;
     }
-}
 fn parse_declarations(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -10694,27 +10684,25 @@ fn parse_type_qualifier(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if sym == YY_CONST || sym == YY___CONST || sym == YY___CONST__ {
         sym = get_sym();
-        (*dcl).flags |= ZEND_FFI_DCL_CONST as uint32_t;
-        (*dcl).attr = ((*dcl).attr as ::core::ffi::c_int | ZEND_FFI_ATTR_CONST)
+        php_zend_helpers::ptr_mut(dcl).flags |= ZEND_FFI_DCL_CONST as uint32_t;
+        php_zend_helpers::ptr_mut(dcl).attr = (php_zend_helpers::ptr_mut(dcl).attr as ::core::ffi::c_int | ZEND_FFI_ATTR_CONST)
             as uint16_t;
     } else if sym == YY_RESTRICT || sym == YY___RESTRICT || sym == YY___RESTRICT__ {
         sym = get_sym();
-        (*dcl).flags |= ZEND_FFI_DCL_RESTRICT as uint32_t;
+        php_zend_helpers::ptr_mut(dcl).flags |= ZEND_FFI_DCL_RESTRICT as uint32_t;
     } else if sym == YY_VOLATILE || sym == YY___VOLATILE || sym == YY___VOLATILE__ {
         sym = get_sym();
-        (*dcl).flags |= ZEND_FFI_DCL_VOLATILE as uint32_t;
+        php_zend_helpers::ptr_mut(dcl).flags |= ZEND_FFI_DCL_VOLATILE as uint32_t;
     } else if sym == YY__ATOMIC {
         sym = get_sym();
-        (*dcl).flags |= ZEND_FFI_DCL_ATOMIC as uint32_t;
+        php_zend_helpers::ptr_mut(dcl).flags |= ZEND_FFI_DCL_ATOMIC as uint32_t;
     } else {
         yy_error_sym(b"unexpected\0" as *const u8 as *const ::core::ffi::c_char, sym);
     }
     return sym;
     }
-}
 fn parse_type_specifier(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,

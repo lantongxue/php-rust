@@ -1533,14 +1533,13 @@ pub fn ftp_mlsd_parse_line(
     }
 }
 fn ftp_type(mut ftp: *mut ftpbuf_t, mut type_0: ftptype_t) -> bool {
-    unsafe {
     let mut typechar: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
-    if type_0 as ::core::ffi::c_uint == (*ftp).type_0 as ::core::ffi::c_uint {
+    if type_0 as ::core::ffi::c_uint == php_zend_helpers::ptr_mut(ftp).type_0 as ::core::ffi::c_uint {
         return true_0 != 0;
     }
     if type_0 as ::core::ffi::c_uint
@@ -1564,13 +1563,12 @@ fn ftp_type(mut ftp: *mut ftpbuf_t, mut type_0: ftptype_t) -> bool {
     ) {
         return false_0 != 0;
     }
-    if !ftp_getresp(ftp) || (*ftp).resp != 200 as ::core::ffi::c_int {
+    if !ftp_getresp(ftp) || php_zend_helpers::ptr_mut(ftp).resp != 200 as ::core::ffi::c_int {
         return false_0 != 0;
     }
-    (*ftp).type_0 = type_0;
+    php_zend_helpers::ptr_mut(ftp).type_0 = type_0;
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn ftp_pasv(
     mut ftp: *mut ftpbuf_t,
@@ -2319,7 +2317,6 @@ pub extern "C" fn ftp_rename(
     mut dest: *const ::core::ffi::c_char,
     dest_len: size_t,
 ) -> bool {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -2333,7 +2330,7 @@ pub extern "C" fn ftp_rename(
     ) {
         return false_0 != 0;
     }
-    if !ftp_getresp(ftp) || (*ftp).resp != 350 as ::core::ffi::c_int {
+    if !ftp_getresp(ftp) || php_zend_helpers::ptr_mut(ftp).resp != 350 as ::core::ffi::c_int {
         return false_0 != 0;
     }
     if !ftp_putcmd(
@@ -2346,12 +2343,11 @@ pub extern "C" fn ftp_rename(
     ) {
         return false_0 != 0;
     }
-    if !ftp_getresp(ftp) || (*ftp).resp != 250 as ::core::ffi::c_int {
+    if !ftp_getresp(ftp) || php_zend_helpers::ptr_mut(ftp).resp != 250 as ::core::ffi::c_int {
         return false_0 != 0;
     }
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn ftp_site(
     mut ftp: *mut ftpbuf_t,

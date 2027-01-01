@@ -2091,23 +2091,22 @@ fn php_tcp_sockop_set_option(
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut sock: *mut php_netstream_data_t = (*stream).abstract_0 as *mut php_netstream_data_t;
+    let mut sock: *mut php_netstream_data_t = php_zend_helpers::ptr_mut(stream).abstract_0 as *mut php_netstream_data_t;
     let mut xparam: *mut php_stream_xport_param = ::core::ptr::null_mut::<php_stream_xport_param>();
     match option {
         PHP_STREAM_OPTION_XPORT_API => {
             xparam = ptrparam as *mut php_stream_xport_param;
-            match (*xparam).op as ::core::ffi::c_uint {
+            match php_zend_helpers::ptr_mut(xparam).op as ::core::ffi::c_uint {
                 1 | 4 => {
-                    (*xparam).outputs.returncode = php_tcp_sockop_connect(stream, sock, xparam);
+                    php_zend_helpers::ptr_mut(xparam).outputs.returncode = php_tcp_sockop_connect(stream, sock, xparam);
                     return PHP_STREAM_OPTION_RETURN_OK;
                 }
                 0 => {
-                    (*xparam).outputs.returncode = php_tcp_sockop_bind(stream, sock, xparam);
+                    php_zend_helpers::ptr_mut(xparam).outputs.returncode = php_tcp_sockop_bind(stream, sock, xparam);
                     return PHP_STREAM_OPTION_RETURN_OK;
                 }
                 3 => {
-                    (*xparam).outputs.returncode = php_tcp_sockop_accept(stream, sock, xparam);
+                    php_zend_helpers::ptr_mut(xparam).outputs.returncode = php_tcp_sockop_accept(stream, sock, xparam);
                     return PHP_STREAM_OPTION_RETURN_OK;
                 }
                 _ => {}
@@ -2117,7 +2116,6 @@ fn php_tcp_sockop_set_option(
     }
     return php_sockop_set_option(stream, option, value, ptrparam);
     }
-}
 pub extern "C" fn php_stream_generic_socket_factory(
     mut proto: *const ::core::ffi::c_char,
     mut protolen: size_t,

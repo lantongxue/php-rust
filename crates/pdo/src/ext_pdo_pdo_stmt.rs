@@ -6037,19 +6037,18 @@ fn row_prop_read(
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
-    unsafe {
     let mut row: *mut pdo_row_t = php_pdo_row_fetch_object(object);
-    let mut stmt: *mut pdo_stmt_t = (*row).stmt;
+    let mut stmt: *mut pdo_stmt_t = php_zend_helpers::ptr_mut(row).stmt;
     let mut lval: zend_long = 0;
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
-    (*rv).u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_mut(rv).u1.type_info = IS_NULL as uint32_t;
     if zend_string_equals_cstr(
         name,
         b"queryString\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
     ) {
         return zend_std_read_property(
-            &raw mut (*stmt).std,
+            &raw mut php_zend_helpers::ptr_mut(stmt).std,
             name,
             type_0,
             cache_slot,
@@ -6067,12 +6066,11 @@ fn row_prop_read(
         retval = row_read_column_name(stmt, name, rv);
     }
     if php_zend_type_core::ptr_is_absent(retval.is_null()) {
-        (*rv).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(rv).u1.type_info = IS_NULL as uint32_t;
         return rv;
     }
     return retval;
     }
-}
 fn row_dim_read(
     mut object: *mut zend_object,
     mut offset: *mut zval,
@@ -6160,9 +6158,8 @@ fn row_prop_exists(
     mut check_empty: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut row: *mut pdo_row_t = php_pdo_row_fetch_object(object);
-    let mut stmt: *mut pdo_stmt_t = (*row).stmt;
+    let mut stmt: *mut pdo_stmt_t = php_zend_helpers::ptr_mut(row).stmt;
     let mut lval: zend_long = 0;
     let mut tmp_val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -6192,7 +6189,6 @@ fn row_prop_exists(
     zval_ptr_dtor_nogc(retval as *mut zval);
     return res as ::core::ffi::c_int;
     }
-}
 fn row_dim_exists(
     mut object: *mut zend_object,
     mut offset: *mut zval,

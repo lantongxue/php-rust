@@ -65,23 +65,21 @@ pub fn lexbor_mem_init(
     mut mem: *mut lexbor_mem_t,
     mut min_chunk_size: size_t,
 ) -> lxb_status_t {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(mem.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     if php_zend_type_core::value_is_zero(min_chunk_size) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
-    (*mem).chunk_min_size = lexbor_mem_align(min_chunk_size);
-    (*mem).chunk = lexbor_mem_chunk_make(mem, (*mem).chunk_min_size);
-    if php_zend_type_core::ptr_is_absent((*mem).chunk.is_null()) {
+    php_zend_helpers::ptr_mut(mem).chunk_min_size = lexbor_mem_align(min_chunk_size);
+    php_zend_helpers::ptr_mut(mem).chunk = lexbor_mem_chunk_make(mem, php_zend_helpers::ptr_mut(mem).chunk_min_size);
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(mem).chunk.is_null()) {
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
-    (*mem).chunk_length = 1 as size_t;
-    (*mem).chunk_first = (*mem).chunk;
+    php_zend_helpers::ptr_mut(mem).chunk_length = 1 as size_t;
+    php_zend_helpers::ptr_mut(mem).chunk_first = php_zend_helpers::ptr_mut(mem).chunk;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lexbor_mem_clean(mut mem: *mut lexbor_mem_t) {
     unsafe {
     let mut prev: *mut lexbor_mem_chunk_t = ::core::ptr::null_mut::<

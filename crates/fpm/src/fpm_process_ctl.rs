@@ -520,10 +520,9 @@ pub fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
     }
 }
 fn fpm_pctl_action_next() {
-    unsafe {
     let mut sig: ::core::ffi::c_int = 0;
     let mut timeout: ::core::ffi::c_int = 0;
-    if php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).running_children) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(fpm_globals.as_ptr()).running_children) {
         fpm_pctl_action_last();
     }
     if fpm_signal_sent.get() == 0 as ::core::ffi::c_int {
@@ -532,7 +531,7 @@ fn fpm_pctl_action_next() {
         } else {
             sig = SIGQUIT;
         }
-        timeout = (*fpm_global_config.as_ptr()).process_control_timeout;
+        timeout = php_zend_helpers::ptr_mut(fpm_global_config.as_ptr()).process_control_timeout;
     } else {
         if fpm_signal_sent.get() == SIGQUIT {
             sig = SIGTERM;
@@ -545,7 +544,6 @@ fn fpm_pctl_action_next() {
     fpm_signal_sent.set(sig);
     fpm_pctl_timeout_set(timeout);
     }
-}
 pub fn fpm_pctl(
     mut new_state: ::core::ffi::c_int,
     mut action: ::core::ffi::c_int,

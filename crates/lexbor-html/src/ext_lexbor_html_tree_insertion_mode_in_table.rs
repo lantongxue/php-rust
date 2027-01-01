@@ -1016,10 +1016,9 @@ pub fn lxb_html_tree_insertion_mode_in_table(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
-        match (*token).tag_id {
+        match php_zend_helpers::ptr_mut(token).tag_id {
             178 => return lxb_html_tree_insertion_mode_in_table_table_closed(tree, token),
             31 | 35 | 40 | 41 | 101 | 179 | 180 | 184 | 185 | 186 | 189 => {
                 return lxb_html_tree_insertion_mode_in_table_bcht_closed(tree, token);
@@ -1035,7 +1034,7 @@ pub fn lxb_html_tree_insertion_mode_in_table(
             }
         }
     }
-    match (*token).tag_id {
+    match php_zend_helpers::ptr_mut(token).tag_id {
         2 => return lxb_html_tree_insertion_mode_in_table_text_open(tree, token),
         4 => return lxb_html_tree_insertion_mode_in_table_comment(tree, token),
         5 => return lxb_html_tree_insertion_mode_in_table_doctype(tree, token),
@@ -1058,4 +1057,3 @@ pub fn lxb_html_tree_insertion_mode_in_table(
         _ => return lxb_html_tree_insertion_mode_in_table_anything_else(tree, token),
     };
     }
-}

@@ -965,11 +965,10 @@ pub fn dom_xpath_document_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut docp: *mut xmlDoc = ::core::ptr::null_mut::<xmlDoc>();
-    let mut ctx: xmlXPathContextPtr = (*obj).ptr as xmlXPathContextPtr;
+    let mut ctx: xmlXPathContextPtr = php_zend_helpers::ptr_mut(obj).ptr as xmlXPathContextPtr;
     if php_zend_type_core::ptr_is_present(ctx.is_null()) {
-        docp = (*ctx).doc as *mut xmlDoc;
+        docp = php_zend_helpers::ptr_mut(ctx).doc as *mut xmlDoc;
     }
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -978,7 +977,6 @@ pub fn dom_xpath_document_read(
     php_dom_create_object(docp as xmlNodePtr, retval, obj);
     return SUCCESS;
     }
-}
 #[inline]
 fn php_xpath_obj_from_dom_obj(
     mut obj: *mut dom_object,

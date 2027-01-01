@@ -107,7 +107,6 @@ pub extern "C" fn lexbor_mraw_init(
     mut mraw: *mut lexbor_mraw_t,
     mut chunk_size: size_t,
 ) -> lxb_status_t {
-    unsafe {
     let mut status: lxb_status_t = 0;
     if php_zend_type_core::ptr_is_absent(mraw.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
@@ -115,9 +114,9 @@ pub extern "C" fn lexbor_mraw_init(
     if php_zend_type_core::value_is_zero(chunk_size) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
-    (*mraw).mem = lexbor_mem_create();
+    php_zend_helpers::ptr_mut(mraw).mem = lexbor_mem_create();
     status = lexbor_mem_init(
-        (*mraw).mem,
+        php_zend_helpers::ptr_mut(mraw).mem,
         chunk_size
             .wrapping_add(
                 (if (::core::mem::size_of::<size_t>() as usize)
@@ -139,15 +138,14 @@ pub extern "C" fn lexbor_mraw_init(
     if php_zend_type_core::value_is_nonzero(status) {
         return status;
     }
-    (*mraw).cache = lexbor_bst_create();
-    status = lexbor_bst_init((*mraw).cache, 512 as size_t);
+    php_zend_helpers::ptr_mut(mraw).cache = lexbor_bst_create();
+    status = lexbor_bst_init(php_zend_helpers::ptr_mut(mraw).cache, 512 as size_t);
     if php_zend_type_core::value_is_nonzero(status) {
         return status;
     }
-    (*mraw).ref_count = 0 as size_t;
+    php_zend_helpers::ptr_mut(mraw).ref_count = 0 as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lexbor_mraw_clean(mut mraw: *mut lexbor_mraw_t) {
     if php_zend_type_core::ptr_is_present(mraw.is_null()) {
         lexbor_mem_clean(php_zend_helpers::ptr_mut(mraw).mem);

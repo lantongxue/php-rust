@@ -41,7 +41,6 @@ fn mysqlnd_mempool_get_chunk(
 pub extern "C" fn mysqlnd_mempool_create(
     mut arena_size: size_t,
 ) -> *mut MYSQLND_MEMORY_POOL {
-    unsafe {
     let mut arena: *mut zend_arena = ::core::ptr::null_mut::<zend_arena>();
     let mut ret: *mut MYSQLND_MEMORY_POOL = ::core::ptr::null_mut::<MYSQLND_MEMORY_POOL>();
     DBG_ENTER(b"mysqlnd_mempool_create\0" as *const u8 as *const ::core::ffi::c_char);
@@ -64,16 +63,15 @@ pub extern "C" fn mysqlnd_mempool_create(
         &raw mut arena,
         ::core::mem::size_of::<MYSQLND_MEMORY_POOL>() as size_t,
     ) as *mut MYSQLND_MEMORY_POOL;
-    (*ret).arena = arena;
-    (*ret).checkpoint = NULL_0;
-    (*ret).get_chunk = Some(
+    php_zend_helpers::ptr_mut(ret).arena = arena;
+    php_zend_helpers::ptr_mut(ret).checkpoint = NULL_0;
+    php_zend_helpers::ptr_mut(ret).get_chunk = Some(
         mysqlnd_mempool_get_chunk
            ,
     )
        ;
     return ret;
     }
-}
 pub fn mysqlnd_mempool_destroy(mut pool: *mut MYSQLND_MEMORY_POOL) {
     DBG_ENTER(b"mysqlnd_mempool_destroy\0" as *const u8 as *const ::core::ffi::c_char);
     zend_arena_destroy(php_zend_helpers::ptr_mut(pool).arena);

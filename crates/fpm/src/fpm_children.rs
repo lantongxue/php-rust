@@ -217,18 +217,16 @@ fn fpm_child_close(
     }
 }
 fn fpm_child_link(mut child: *mut fpm_child_s) {
-    unsafe {
-    let mut wp: *mut fpm_worker_pool_s = (*child).wp;
-    (*wp).running_children += 1;
-    (*fpm_globals.as_ptr()).running_children += 1;
-    (*child).next = (*wp).children;
-    if php_zend_type_core::ptr_is_present((*child).next.is_null()) {
-        (*(*child).next).prev = child;
+    let mut wp: *mut fpm_worker_pool_s = php_zend_helpers::ptr_mut(child).wp;
+    php_zend_helpers::ptr_mut(wp).running_children += 1;
+    php_zend_helpers::ptr_mut(fpm_globals.as_ptr()).running_children += 1;
+    php_zend_helpers::ptr_mut(child).next = php_zend_helpers::ptr_mut(wp).children;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(child).next.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(child).next).prev = child;
     }
-    (*child).prev = ::core::ptr::null_mut::<fpm_child_s>();
-    (*wp).children = child;
+    php_zend_helpers::ptr_mut(child).prev = ::core::ptr::null_mut::<fpm_child_s>();
+    php_zend_helpers::ptr_mut(wp).children = child;
     }
-}
 fn fpm_child_unlink(mut child: *mut fpm_child_s) {
     unsafe {
     (*(*child).wp).running_children -= 1;
@@ -244,29 +242,27 @@ fn fpm_child_unlink(mut child: *mut fpm_child_s) {
     }
 }
 pub fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
-    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
-        child = (*wp).children;
+        child = php_zend_helpers::ptr_mut(wp).children;
         while php_zend_type_core::ptr_is_present(child.is_null()) {
-            if (*child).pid == pid {
+            if php_zend_helpers::ptr_mut(child).pid == pid {
                 break;
             }
-            child = (*child).next;
+            child = php_zend_helpers::ptr_mut(child).next;
         }
         if php_zend_type_core::ptr_is_present(child.is_null()) {
             break;
         }
-        wp = (*wp).next;
+        wp = php_zend_helpers::ptr_mut(wp).next;
     }
     if php_zend_type_core::ptr_is_absent(child.is_null()) {
         return ::core::ptr::null_mut::<fpm_child_s>();
     }
     return child;
     }
-}
 fn fpm_child_cloexec() -> ::core::ffi::c_int {
     unsafe {
     let mut attrs: ::core::ffi::c_int = fcntl((*fpm_globals.as_ptr()).listening_socket, F_GETFD);

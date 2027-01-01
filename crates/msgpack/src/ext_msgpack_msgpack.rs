@@ -803,20 +803,18 @@ pub static msgpack_functions: php_zend_helpers::SyncStatic<[zend_function_entry;
 pub fn msgpack_init_globals(
     mut msgpack_globals_0: *mut zend_msgpack_globals,
 ) {
-    unsafe {
-    if (*core_globals.as_ptr()).display_errors != 0 {
-        (*msgpack_globals_0).error_display = 1 as ::core::ffi::c_int != 0;
+    if php_zend_helpers::ptr_mut(core_globals.as_ptr()).display_errors != 0 {
+        php_zend_helpers::ptr_mut(msgpack_globals_0).error_display = 1 as ::core::ffi::c_int != 0;
     } else {
-        (*msgpack_globals_0).error_display = 0 as ::core::ffi::c_int != 0;
+        php_zend_helpers::ptr_mut(msgpack_globals_0).error_display = 0 as ::core::ffi::c_int != 0;
     }
-    (*msgpack_globals_0).php_only = 1 as ::core::ffi::c_int != 0;
-    (*msgpack_globals_0).assoc = 1 as ::core::ffi::c_int != 0;
-    (*msgpack_globals_0).illegal_key_insert = 0 as ::core::ffi::c_int != 0;
-    (*msgpack_globals_0).use_str8_serialization = 1 as ::core::ffi::c_int != 0;
-    (*msgpack_globals_0).serialize.var_hash = NULL;
-    (*msgpack_globals_0).serialize.level = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(msgpack_globals_0).php_only = 1 as ::core::ffi::c_int != 0;
+    php_zend_helpers::ptr_mut(msgpack_globals_0).assoc = 1 as ::core::ffi::c_int != 0;
+    php_zend_helpers::ptr_mut(msgpack_globals_0).illegal_key_insert = 0 as ::core::ffi::c_int != 0;
+    php_zend_helpers::ptr_mut(msgpack_globals_0).use_str8_serialization = 1 as ::core::ffi::c_int != 0;
+    php_zend_helpers::ptr_mut(msgpack_globals_0).serialize.var_hash = NULL;
+    php_zend_helpers::ptr_mut(msgpack_globals_0).serialize.level = 0 as ::core::ffi::c_uint;
     }
-}
 pub fn zm_startup_msgpack(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -954,7 +952,6 @@ pub static msgpack_module_entry: php_zend_helpers::SyncCell<zend_module_entry> =
     }
 });
 pub fn ps_srlzr_encode_msgpack() -> *mut zend_string {
-    unsafe {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -963,14 +960,13 @@ pub fn ps_srlzr_encode_msgpack() -> *mut zend_string {
     msgpack_serialize_var_init(&raw mut var_hash);
     msgpack_serialize_zval(
         &raw mut buf,
-        &raw mut (*ps_globals.as_ptr()).http_session_vars,
+        &raw mut php_zend_helpers::ptr_mut(ps_globals.as_ptr()).http_session_vars,
         var_hash as *mut HashTable,
     );
     msgpack_serialize_var_destroy(&raw mut var_hash);
     smart_str_0(&raw mut buf);
     return buf.s;
     }
-}
 pub fn ps_srlzr_decode_msgpack(
     mut val: *const ::core::ffi::c_char,
     mut vallen: size_t,

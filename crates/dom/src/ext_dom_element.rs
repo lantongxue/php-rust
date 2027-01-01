@@ -820,7 +820,6 @@ pub fn dom_element_tag_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -835,11 +834,10 @@ pub fn dom_element_tag_name_read(
     );
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string = result;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.str_0 = __s as *mut zend_string;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
     }
-}
 fn dom_element_reflected_attribute_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

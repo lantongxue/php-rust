@@ -60,7 +60,6 @@ pub fn lexbor_bst_init(
     mut bst: *mut lexbor_bst_t,
     mut size: size_t,
 ) -> lxb_status_t {
-    unsafe {
     let mut status: lxb_status_t = 0;
     if php_zend_type_core::ptr_is_absent(bst.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
@@ -68,20 +67,19 @@ pub fn lexbor_bst_init(
     if php_zend_type_core::value_is_zero(size) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
-    (*bst).dobject = lexbor_dobject_create();
+    php_zend_helpers::ptr_mut(bst).dobject = lexbor_dobject_create();
     status = lexbor_dobject_init(
-        (*bst).dobject,
+        php_zend_helpers::ptr_mut(bst).dobject,
         size,
         ::core::mem::size_of::<lexbor_bst_entry_t>() as size_t,
     );
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
-    (*bst).root = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
-    (*bst).tree_length = 0 as size_t;
+    php_zend_helpers::ptr_mut(bst).root = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
+    php_zend_helpers::ptr_mut(bst).tree_length = 0 as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lexbor_bst_clean(mut bst: *mut lexbor_bst_t) {
     if php_zend_type_core::ptr_is_present(bst.is_null()) {
         lexbor_dobject_clean(php_zend_helpers::ptr_mut(bst).dobject);

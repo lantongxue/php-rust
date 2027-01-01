@@ -35,36 +35,32 @@ pub fn fpm_cleanup_add(
     mut cleanup: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut c: *mut cleanup_s = ::core::ptr::null_mut::<cleanup_s>();
     c = fpm_array_push(cleanups.as_ptr()) as *mut cleanup_s;
     if php_zend_type_core::ptr_is_absent(c.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
-    (*c).type_0 = type_0;
-    (*c).cleanup = cleanup;
-    (*c).arg = arg;
+    php_zend_helpers::ptr_mut(c).type_0 = type_0;
+    php_zend_helpers::ptr_mut(c).cleanup = cleanup;
+    php_zend_helpers::ptr_mut(c).arg = arg;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn fpm_cleanups_run(mut type_0: ::core::ffi::c_int) {
-    unsafe {
     let mut c: *mut cleanup_s = fpm_array_item_last(cleanups.as_ptr()) as *mut cleanup_s;
-    let mut cl: ::core::ffi::c_int = (*cleanups.as_ptr()).used as ::core::ffi::c_int;
+    let mut cl: ::core::ffi::c_int = php_zend_helpers::ptr_mut(cleanups.as_ptr()).used as ::core::ffi::c_int;
     loop {
         let fresh0 = cl;
         cl = cl - 1;
         if !(php_zend_type_core::value_is_nonzero(fresh0)) {
             break;
         }
-        if (*c).type_0 & type_0 != 0 {
-            (*c).cleanup.expect("non-null function pointer")(type_0, (*c).arg);
+        if php_zend_helpers::ptr_mut(c).type_0 & type_0 != 0 {
+            php_zend_helpers::ptr_mut(c).cleanup.expect("non-null function pointer")(type_0, php_zend_helpers::ptr_mut(c).arg);
         }
-        c = c.offset(-1);
+        c = c.wrapping_offset(-1);
     }
     fpm_array_free(cleanups.as_ptr());
     }
-}
 #[inline]
 pub(crate) fn fpm_array_item(
     mut a: *mut fpm_array_s,

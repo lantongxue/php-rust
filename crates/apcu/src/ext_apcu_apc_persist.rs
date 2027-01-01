@@ -365,17 +365,15 @@ fn apc_persist_init_context(
     mut ctxt: *mut apc_persist_context_t,
     mut serializer: *mut apc_serializer_t,
 ) {
-    unsafe {
-    (*ctxt).serializer = serializer;
-    (*ctxt).size = 0 as size_t;
-    (*ctxt).memoization_needed = false;
-    (*ctxt).use_serialization = false;
-    (*ctxt).serialized_str = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
-    (*ctxt).serialized_str_len = 0 as size_t;
-    (*ctxt).alloc = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*ctxt).alloc_cur = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(ctxt).serializer = serializer;
+    php_zend_helpers::ptr_mut(ctxt).size = 0 as size_t;
+    php_zend_helpers::ptr_mut(ctxt).memoization_needed = false;
+    php_zend_helpers::ptr_mut(ctxt).use_serialization = false;
+    php_zend_helpers::ptr_mut(ctxt).serialized_str = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
+    php_zend_helpers::ptr_mut(ctxt).serialized_str_len = 0 as size_t;
+    php_zend_helpers::ptr_mut(ctxt).alloc = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(ctxt).alloc_cur = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-}
 fn apc_persist_destroy_context(mut ctxt: *mut apc_persist_context_t) {
     unsafe {
     if (*ctxt).memoization_needed {
@@ -494,7 +492,6 @@ fn apc_persist_calc_serialize(
     mut ctxt: *mut apc_persist_context_t,
     mut zv: *const zval,
 ) -> zend_bool {
-    unsafe {
     let mut buf: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -504,9 +501,9 @@ fn apc_persist_calc_serialize(
            ,
     );
     let mut config: *mut ::core::ffi::c_void = NULL_0;
-    if php_zend_type_core::ptr_is_present((*ctxt).serializer.is_null()) {
-        serialize = (*(*ctxt).serializer).serialize;
-        config = (*(*ctxt).serializer).config;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(ctxt).serializer.is_null()) {
+        serialize = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctxt).serializer).serialize;
+        config = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctxt).serializer).config;
     }
     if serialize
         .expect("non-null function pointer")(&raw mut buf, &raw mut buf_len, zv, config)
@@ -514,9 +511,9 @@ fn apc_persist_calc_serialize(
     {
         return false;
     }
-    (*ctxt).serialized_str = buf;
-    (*ctxt).serialized_str_len = buf_len;
-    (*ctxt).size = ((*ctxt).size as ::core::ffi::c_ulong)
+    php_zend_helpers::ptr_mut(ctxt).serialized_str = buf;
+    php_zend_helpers::ptr_mut(ctxt).serialized_str_len = buf_len;
+    php_zend_helpers::ptr_mut(ctxt).size = (php_zend_helpers::ptr_mut(ctxt).size as ::core::ffi::c_ulong)
         .wrapping_add(
             ((24 as size_t)
                 .wrapping_add(buf_len)
@@ -527,7 +524,6 @@ fn apc_persist_calc_serialize(
         ) as size_t as size_t;
     return true;
     }
-}
 fn apc_persist_calc_zval(
     mut ctxt: *mut apc_persist_context_t,
     mut zv: *const zval,

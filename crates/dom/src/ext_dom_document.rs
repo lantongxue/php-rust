@@ -3046,24 +3046,22 @@ fn php_dom_transfer_document_ref_single_aux(
     mut node: xmlNodePtr,
     mut new_document: *mut php_libxml_ref_obj,
 ) {
-    unsafe {
     php_dom_transfer_document_ref_single_node(node, new_document);
-    if (*node).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        let mut attr: xmlAttrPtr = (*node).properties as xmlAttrPtr;
+        let mut attr: xmlAttrPtr = php_zend_helpers::ptr_mut(node).properties as xmlAttrPtr;
         while php_zend_type_core::ptr_is_present(attr.is_null()) {
             php_dom_transfer_document_ref_single_node(attr as xmlNodePtr, new_document);
-            let mut child: xmlNodePtr = (*attr).children as xmlNodePtr;
+            let mut child: xmlNodePtr = php_zend_helpers::ptr_mut(attr).children as xmlNodePtr;
             while php_zend_type_core::ptr_is_present(child.is_null()) {
                 php_dom_transfer_document_ref_single_node(child, new_document);
-                child = (*child).next as xmlNodePtr;
+                child = php_zend_helpers::ptr_mut(child).next as xmlNodePtr;
             }
-            attr = (*attr).next as xmlAttrPtr;
+            attr = php_zend_helpers::ptr_mut(attr).next as xmlAttrPtr;
         }
     }
     }
-}
 fn php_dom_transfer_document_ref(
     mut node: xmlNodePtr,
     mut new_document: *mut php_libxml_ref_obj,
@@ -3127,37 +3125,35 @@ fn libxml_fixup_name_and_content_outer(
     mut dst_doc: xmlDocPtr,
     mut node: xmlNodePtr,
 ) {
-    unsafe {
     libxml_fixup_name_and_content(src_doc, dst_doc, node);
-    if (*node).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        let mut attr: xmlAttrPtr = (*node).properties as xmlAttrPtr;
+        let mut attr: xmlAttrPtr = php_zend_helpers::ptr_mut(node).properties as xmlAttrPtr;
         while php_zend_type_core::ptr_is_present(attr.is_null()) {
             libxml_fixup_name_and_content(src_doc, dst_doc, attr as xmlNodePtr);
-            let mut attr_child: xmlNodePtr = (*attr).children as xmlNodePtr;
+            let mut attr_child: xmlNodePtr = php_zend_helpers::ptr_mut(attr).children as xmlNodePtr;
             while php_zend_type_core::ptr_is_present(attr_child.is_null()) {
                 libxml_fixup_name_and_content(src_doc, dst_doc, attr_child);
-                attr_child = (*attr_child).next as xmlNodePtr;
+                attr_child = php_zend_helpers::ptr_mut(attr_child).next as xmlNodePtr;
             }
-            attr = (*attr).next as xmlAttrPtr;
+            attr = php_zend_helpers::ptr_mut(attr).next as xmlAttrPtr;
         }
     }
-    if (*node).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*node).type_0 as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
             == XML_ATTRIBUTE_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*node).type_0 as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
             == XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        let mut child: xmlNodePtr = (*node).children as xmlNodePtr;
+        let mut child: xmlNodePtr = php_zend_helpers::ptr_mut(node).children as xmlNodePtr;
         while php_zend_type_core::ptr_is_present(child.is_null()) {
             libxml_fixup_name_and_content_outer(src_doc, dst_doc, child);
-            child = (*child).next as xmlNodePtr;
+            child = php_zend_helpers::ptr_mut(child).next as xmlNodePtr;
         }
     }
     }
-}
 pub fn php_dom_adopt_node(
     mut nodep: xmlNodePtr,
     mut dom_object_new_document: *mut dom_object,

@@ -388,7 +388,6 @@ fn lxb_css_selectors_parse_process(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_css_selector_list_t {
-    unsafe {
     let mut rule: *mut lxb_css_syntax_rule_t = ::core::ptr::null_mut::<
         lxb_css_syntax_rule_t,
     >();
@@ -403,13 +402,12 @@ fn lxb_css_selectors_parse_process(
     if php_zend_type_core::ptr_is_absent(rule.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     }
-    (*parser).status = lxb_css_syntax_parser_run(parser);
-    if (*parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+    php_zend_helpers::ptr_mut(parser).status = lxb_css_syntax_parser_run(parser);
+    if php_zend_helpers::ptr_mut(parser).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     }
-    return (*(*parser).selectors).list;
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list;
     }
-}
 fn lxb_css_selectors_parse_finish(parser: &mut lxb_css_parser_t) {
     parser.stage = LXB_CSS_PARSER_END;
 }

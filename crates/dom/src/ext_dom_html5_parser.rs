@@ -1038,20 +1038,18 @@ fn lexbor_libxml2_bridge_work_list_item_push(
     mut lxml_ns: xmlNsPtr,
     mut in_template: bool,
 ) -> bool {
-    unsafe {
     let mut item: *mut work_list_item = lexbor_array_obj_push_wo_cls(array)
         as *mut work_list_item;
     if php_zend_type_core::ptr_is_absent(item.is_null()) {
         return false_0 != 0;
     }
-    (*item).node = node;
-    (*item).current_active_namespace = current_active_namespace;
-    (*item).lxml_parent = lxml_parent;
-    (*item).lxml_ns = lxml_ns;
-    (*item).in_template = in_template;
+    php_zend_helpers::ptr_mut(item).node = node;
+    php_zend_helpers::ptr_mut(item).current_active_namespace = current_active_namespace;
+    php_zend_helpers::ptr_mut(item).lxml_parent = lxml_parent;
+    php_zend_helpers::ptr_mut(item).lxml_ns = lxml_ns;
+    php_zend_helpers::ptr_mut(item).in_template = in_template;
     return true_0 != 0;
     }
-}
 fn sanitize_line_nr(mut line: size_t) -> ::core::ffi::c_ushort {
     if line > USHRT_MAX as size_t {
         return USHRT_MAX as ::core::ffi::c_ushort;

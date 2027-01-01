@@ -459,33 +459,30 @@ pub fn php_random_mt19937_seed32(
     mut state: *mut php_random_status_state_mt19937,
     mut seed: uint32_t,
 ) {
-    unsafe {
     let mut i: uint32_t = 0;
     let mut prev_state: uint32_t = 0;
-    (*state).state[0 as ::core::ffi::c_int as usize] = seed;
+    php_zend_helpers::ptr_mut(state).state[0 as ::core::ffi::c_int as usize] = seed;
     i = 1 as uint32_t;
     while i < N as uint32_t {
-        prev_state = (*state).state[i.wrapping_sub(1 as uint32_t) as usize];
-        (*state).state[i as usize] = (1812433253 as uint32_t)
+        prev_state = php_zend_helpers::ptr_mut(state).state[i.wrapping_sub(1 as uint32_t) as usize];
+        php_zend_helpers::ptr_mut(state).state[i as usize] = (1812433253 as uint32_t)
             .wrapping_mul(prev_state ^ prev_state >> 30 as ::core::ffi::c_int)
             .wrapping_add(i)
             & 0xffffffff as uint32_t;
         i = i.wrapping_add(1);
     }
-    (*state).count = i;
+    php_zend_helpers::ptr_mut(state).count = i;
     mt19937_reload(state);
     }
-}
 fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
-    unsafe {
     let mut s: *mut php_random_status_state_mt19937 = state as *mut php_random_status_state_mt19937;
     let mut s1: uint32_t = 0;
-    if (*s).count >= N as uint32_t {
+    if php_zend_helpers::ptr_mut(s).count >= N as uint32_t {
         mt19937_reload(s);
     }
-    let fresh0 = (*s).count;
-    (*s).count = (*s).count.wrapping_add(1);
-    s1 = (*s).state[fresh0 as usize];
+    let fresh0 = php_zend_helpers::ptr_mut(s).count;
+    php_zend_helpers::ptr_mut(s).count = php_zend_helpers::ptr_mut(s).count.wrapping_add(1);
+    s1 = php_zend_helpers::ptr_mut(s).state[fresh0 as usize];
     s1 ^= s1 >> 11 as ::core::ffi::c_int;
     s1 = (s1 as ::core::ffi::c_uint
         ^ (s1 << 7 as ::core::ffi::c_int & 0x9d2c5680 as uint32_t) as ::core::ffi::c_uint)
@@ -498,7 +495,6 @@ fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
         size: ::core::mem::size_of::<uint32_t>() as size_t,
     };
     }
-}
 fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,

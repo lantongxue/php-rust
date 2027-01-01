@@ -1613,25 +1613,23 @@ extern "C" fn ir_edge_info_cmp(b1: *const c_void, b2: *const c_void) -> c_int {
 }
 
 fn ir_chain_head_path_compress(chains: *mut ir_chain, mut src: u32, mut head: u32) -> u32 {
-    unsafe {
     debug_assert!(php_zend_type_core::value_is_nonzero(head));
     loop {
-        head = (*chains.add(head as usize)).head;
-        if (*chains.add(head as usize)).head == head {
+        head = php_zend_helpers::ptr_mut(chains.wrapping_add(head as usize)).head;
+        if php_zend_helpers::ptr_mut(chains.wrapping_add(head as usize)).head == head {
             break;
         }
     }
     loop {
-        let next = (*chains.add(src as usize)).head;
-        (*chains.add(src as usize)).head = head;
+        let next = php_zend_helpers::ptr_mut(chains.wrapping_add(src as usize)).head;
+        php_zend_helpers::ptr_mut(chains.wrapping_add(src as usize)).head = head;
         src = next;
-        if (*chains.add(src as usize)).head == head {
+        if php_zend_helpers::ptr_mut(chains.wrapping_add(src as usize)).head == head {
             break;
         }
     }
     head
     }
-}
 
 fn ir_chain_head(chains: *mut ir_chain, src: u32) -> u32 {
     let head = php_zend_helpers::ptr_mut(chains.wrapping_add(src as usize)).head;
@@ -1643,35 +1641,31 @@ fn ir_chain_head(chains: *mut ir_chain, src: u32) -> u32 {
     }
 
 fn ir_join_chains(chains: *mut ir_chain, src: u32, dst: u32) {
-    unsafe {
-    let dst_tail = (*chains.add(dst as usize)).prev; // tail
-    let src_tail = (*chains.add(src as usize)).prev; // tail
+    let dst_tail = php_zend_helpers::ptr_mut(chains.wrapping_add(dst as usize)).prev; // tail
+    let src_tail = php_zend_helpers::ptr_mut(chains.wrapping_add(src as usize)).prev; // tail
 
-    (*chains.add(dst_tail as usize)).next = src;
-    (*chains.add(dst as usize)).prev = src_tail;
-    (*chains.add(src_tail as usize)).next = dst;
-    (*chains.add(src as usize)).prev = dst_tail; // tail
-    (*chains.add(dst as usize)).head = src;
+    php_zend_helpers::ptr_mut(chains.wrapping_add(dst_tail as usize)).next = src;
+    php_zend_helpers::ptr_mut(chains.wrapping_add(dst as usize)).prev = src_tail;
+    php_zend_helpers::ptr_mut(chains.wrapping_add(src_tail as usize)).next = dst;
+    php_zend_helpers::ptr_mut(chains.wrapping_add(src as usize)).prev = dst_tail; // tail
+    php_zend_helpers::ptr_mut(chains.wrapping_add(dst as usize)).head = src;
     }
-}
 
 fn ir_insert_chain_before(chains: *mut ir_chain, c: u32, before: u32) {
-    unsafe {
-    let this = chains.add(c as usize);
-    let next = chains.add(before as usize);
+    let this = chains.wrapping_add(c as usize);
+    let next = chains.wrapping_add(before as usize);
 
-    debug_assert!((*chains.add(c as usize)).head == c);
-    if (*chains.add(before as usize)).head != before {
-        (*this).head = (*next).head;
+    debug_assert!(php_zend_helpers::ptr_mut(chains.wrapping_add(c as usize)).head == c);
+    if php_zend_helpers::ptr_mut(chains.wrapping_add(before as usize)).head != before {
+        php_zend_helpers::ptr_mut(this).head = php_zend_helpers::ptr_mut(next).head;
     } else {
-        (*next).head = c;
+        php_zend_helpers::ptr_mut(next).head = c;
     }
-    (*this).next = before;
-    (*this).prev = (*next).prev;
-    (*next).prev = c;
-    (*chains.add((*this).prev as usize)).next = c;
+    php_zend_helpers::ptr_mut(this).next = before;
+    php_zend_helpers::ptr_mut(this).prev = php_zend_helpers::ptr_mut(next).prev;
+    php_zend_helpers::ptr_mut(next).prev = c;
+    php_zend_helpers::ptr_mut(chains.wrapping_add(php_zend_helpers::ptr_mut(this).prev as usize)).next = c;
     }
-}
 
 fn ir_should_align_loop(
     ctx: *mut ir_ctx,

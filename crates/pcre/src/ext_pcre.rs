@@ -955,7 +955,6 @@ fn php_pcre_free_char_table(mut data: *mut zval) {
     }
 }
 fn pcre_handle_exec_error(mut pcre_code: ::core::ffi::c_int) {
-    unsafe {
     let mut preg_code: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     match pcre_code {
         PCRE2_ERROR_MATCHLIMIT => {
@@ -978,9 +977,8 @@ fn pcre_handle_exec_error(mut pcre_code: ::core::ffi::c_int) {
             }
         }
     }
-    (*pcre_globals.as_ptr()).error_code = preg_code as php_pcre_error_code;
+    php_zend_helpers::ptr_mut(pcre_globals.as_ptr()).error_code = preg_code as php_pcre_error_code;
     }
-}
 fn php_pcre_get_error_msg(
     mut error_code: php_pcre_error_code,
 ) -> *const ::core::ffi::c_char {
@@ -2205,7 +2203,6 @@ pub extern "C" fn php_pcre_free_match_data(mut match_data: *mut pcre2_match_data
     }
 }
 fn init_unmatched_null_pair(mut pair: *mut zval) {
-    unsafe {
     let mut val1: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2218,14 +2215,13 @@ fn init_unmatched_null_pair(mut pair: *mut zval) {
     };
     val1.u1.type_info = IS_NULL as uint32_t;
     let mut __z: *mut zval = &raw mut val2;
-    (*__z).value.lval = -(1 as ::core::ffi::c_int) as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = -(1 as ::core::ffi::c_int) as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     let mut __arr: *mut zend_array = zend_new_pair(&raw mut val1, &raw mut val2) as *mut zend_array;
     let mut __z_0: *mut zval = pair;
-    (*__z_0).value.arr = __arr as *mut zend_array;
-    (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
+    php_zend_helpers::ptr_mut(__z_0).value.arr = __arr as *mut zend_array;
+    php_zend_helpers::ptr_mut(__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
-}
 fn init_unmatched_empty_pair(mut pair: *mut zval) {
     unsafe {
     let mut val1: zval = _zval_struct {

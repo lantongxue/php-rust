@@ -1018,16 +1018,14 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
         },
     ]);
 pub fn zm_globals_ctor_exif(mut exif_globals_0: *mut zend_exif_globals) {
-    unsafe {
-    (*exif_globals_0).encode_unicode = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*exif_globals_0).decode_unicode_be = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*exif_globals_0).decode_unicode_le = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*exif_globals_0).encode_jis = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*exif_globals_0).decode_jis_be = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*exif_globals_0).decode_jis_le = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*exif_globals_0).tag_table_cache = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(exif_globals_0).encode_unicode = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(exif_globals_0).decode_unicode_be = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(exif_globals_0).decode_unicode_le = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(exif_globals_0).encode_jis = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(exif_globals_0).decode_jis_be = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(exif_globals_0).decode_jis_le = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(exif_globals_0).tag_table_cache = ::core::ptr::null_mut::<HashTable>();
     }
-}
 pub fn zm_startup_exif(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -9341,27 +9339,25 @@ fn exif_isobmff_parse_box(
     mut buf: *mut ::core::ffi::c_uchar,
     mut box_0: *mut isobmff_box_type,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*box_0).size = php_ifd_get32u(
+    php_zend_helpers::ptr_mut(box_0).size = php_ifd_get32u(
         buf as *mut ::core::ffi::c_void,
         1 as ::core::ffi::c_int,
     ) as uint64_t;
-    buf = buf.offset(4 as ::core::ffi::c_int as isize);
-    (*box_0).type_0 = php_ifd_get32u(
+    buf = buf.wrapping_offset(4 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(box_0).type_0 = php_ifd_get32u(
         buf as *mut ::core::ffi::c_void,
         1 as ::core::ffi::c_int,
     ) as uint32_t;
-    if php_zend_type_core::value_is_not_one((*box_0).size) {
+    if php_zend_type_core::value_is_not_one(php_zend_helpers::ptr_mut(box_0).size) {
         return 8 as ::core::ffi::c_int;
     }
-    buf = buf.offset(4 as ::core::ffi::c_int as isize);
-    (*box_0).size = php_ifd_get64u(
+    buf = buf.wrapping_offset(4 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(box_0).size = php_ifd_get64u(
         buf as *mut ::core::ffi::c_void,
         1 as ::core::ffi::c_int,
     );
     return 16 as ::core::ffi::c_int;
     }
-}
 fn exif_isobmff_parse_meta(
     mut data: *mut ::core::ffi::c_uchar,
     mut end: *mut ::core::ffi::c_uchar,

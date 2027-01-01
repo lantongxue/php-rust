@@ -185,22 +185,20 @@ pub extern "C" fn lxb_html_token_attr_append(
     mut token: *mut lxb_html_token_t,
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_attr_t {
-    unsafe {
     let mut attr: *mut lxb_html_token_attr_t = lxb_html_token_attr_create(dobj);
     if php_zend_type_core::ptr_is_absent(attr.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     }
-    if php_zend_type_core::ptr_is_absent((*token).attr_last.is_null()) {
-        (*token).attr_first = attr;
-        (*token).attr_last = attr;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(token).attr_last.is_null()) {
+        php_zend_helpers::ptr_mut(token).attr_first = attr;
+        php_zend_helpers::ptr_mut(token).attr_last = attr;
         return attr;
     }
-    (*(*token).attr_last).next = attr;
-    (*attr).prev = (*token).attr_last;
-    (*token).attr_last = attr;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(token).attr_last).next = attr;
+    php_zend_helpers::ptr_mut(attr).prev = php_zend_helpers::ptr_mut(token).attr_last;
+    php_zend_helpers::ptr_mut(token).attr_last = attr;
     return attr;
     }
-}
 pub fn lxb_html_token_attr_remove(
     mut token: *mut lxb_html_token_t,
     mut attr: *mut lxb_html_token_attr_t,

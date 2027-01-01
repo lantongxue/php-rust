@@ -3698,9 +3698,8 @@ pub fn ir_check_dominating_predicates(
 
 #[export_name = "_ir_IF"]
 pub extern "C" fn _ir_if(ctx: *mut ir_ctx, mut condition: ir_ref) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
-    if php_zend_type_core::flags_are_clear((*ctx).flags, IR_OPT_FOLDING) {
+    if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut(ctx).flags, IR_OPT_FOLDING) {
         let if_ref = ir_emit2(ctx, IR_IF as u32, ctx_control(ctx), condition);
         set_ctx_control(ctx, IR_UNUSED);
         return if_ref;
@@ -3724,7 +3723,6 @@ pub extern "C" fn _ir_if(ctx: *mut ir_ctx, mut condition: ir_ref) -> ir_ref {
     set_ctx_control(ctx, IR_UNUSED);
     if_ref
     }
-}
 
 macro_rules! ir_if_branch {
     ($name:ident, $cname:literal, $op:expr, $cold:expr) => {
@@ -4228,14 +4226,13 @@ pub extern "C" fn _ir_guard(
     mut condition: ir_ref,
     addr: ir_ref,
 ) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     if ir_is_const_ref(condition) {
         if ir_ref_is_true(ctx, condition) {
             return;
         }
         condition = IR_FALSE;
-    } else if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
+    } else if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(ctx).flags, IR_OPT_FOLDING) {
         condition = ir_check_dominating_predicates_i(
             ctx,
             ctx_control(ctx),
@@ -4246,13 +4243,12 @@ pub extern "C" fn _ir_guard(
             return;
         }
     }
-    if let Some(snapshot_create) = (*ctx).snapshot_create {
+    if let Some(snapshot_create) = php_zend_helpers::ptr_mut(ctx).snapshot_create {
         snapshot_create(ctx, addr);
     }
     let ref_ = ir_emit3(ctx, IR_GUARD as u32, ctx_control(ctx), condition, addr);
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_GUARD_NOT"]
 pub extern "C" fn _ir_guard_not(
@@ -4260,14 +4256,13 @@ pub extern "C" fn _ir_guard_not(
     mut condition: ir_ref,
     addr: ir_ref,
 ) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     if ir_is_const_ref(condition) {
         if !ir_ref_is_true(ctx, condition) {
             return;
         }
         condition = IR_TRUE;
-    } else if php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_FOLDING) {
+    } else if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(ctx).flags, IR_OPT_FOLDING) {
         condition = ir_check_dominating_predicates_i(
             ctx,
             ctx_control(ctx),
@@ -4278,13 +4273,12 @@ pub extern "C" fn _ir_guard_not(
             return;
         }
     }
-    if let Some(snapshot_create) = (*ctx).snapshot_create {
+    if let Some(snapshot_create) = php_zend_helpers::ptr_mut(ctx).snapshot_create {
         snapshot_create(ctx, addr);
     }
     let ref_ = ir_emit3(ctx, IR_GUARD_NOT as u32, ctx_control(ctx), condition, addr);
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_SNAPSHOT"]
 pub extern "C" fn _ir_snapshot(ctx: *mut ir_ctx, n: ir_ref) -> ir_ref {

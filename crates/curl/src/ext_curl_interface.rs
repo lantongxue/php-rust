@@ -2579,17 +2579,16 @@ fn php_curl_call_callback(
     mut argc: uint32_t,
     mut argv: *mut zval,
 ) {
-    unsafe {
-    let mut object: *mut zend_object = (*fcc).object;
-    let mut closure: *mut zend_object = (*fcc).closure;
+    let mut object: *mut zend_object = php_zend_helpers::ptr_mut(fcc).object;
+    let mut closure: *mut zend_object = php_zend_helpers::ptr_mut(fcc).closure;
     if php_zend_type_core::ptr_is_present(object.is_null()) {
-        zend_gc_addref(&mut (*object).gc);
+        zend_gc_addref(&mut php_zend_helpers::ptr_mut(object).gc);
     }
     if php_zend_type_core::ptr_is_present(closure.is_null()) {
-        zend_gc_addref(&mut (*closure).gc);
+        zend_gc_addref(&mut php_zend_helpers::ptr_mut(closure).gc);
     }
-    let mut was_in_callback: bool = (*ch).in_callback;
-    (*ch).in_callback = true_0 != 0;
+    let mut was_in_callback: bool = php_zend_helpers::ptr_mut(ch).in_callback;
+    php_zend_helpers::ptr_mut(ch).in_callback = true_0 != 0;
     zend_call_known_fcc(fcc, retval, argc, argv, ::core::ptr::null_mut::<HashTable>());
     if php_zend_type_core::ptr_is_present(object.is_null()) {
         zend_object_release(object);
@@ -2597,9 +2596,8 @@ fn php_curl_call_callback(
     if php_zend_type_core::ptr_is_present(closure.is_null()) {
         zend_object_release(closure);
     }
-    (*ch).in_callback = was_in_callback;
+    php_zend_helpers::ptr_mut(ch).in_callback = was_in_callback;
     }
-}
 fn curl_write(
     mut data: *mut ::core::ffi::c_char,
     mut size: size_t,

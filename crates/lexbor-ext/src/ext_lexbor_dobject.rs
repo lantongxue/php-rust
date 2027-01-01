@@ -80,7 +80,6 @@ pub fn lexbor_dobject_init(
     mut chunk_size: size_t,
     mut struct_size: size_t,
 ) -> lxb_status_t {
-    unsafe {
     let mut status: lxb_status_t = 0;
     if php_zend_type_core::ptr_is_absent(dobject.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
@@ -88,24 +87,23 @@ pub fn lexbor_dobject_init(
     if php_zend_type_core::value_is_zero(chunk_size) || php_zend_type_core::value_is_zero(struct_size) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
-    (*dobject).allocated = 0 as ::core::ffi::c_ulong as size_t;
-    (*dobject).struct_size = struct_size;
-    (*dobject).mem = lexbor_mem_create();
+    php_zend_helpers::ptr_mut(dobject).allocated = 0 as ::core::ffi::c_ulong as size_t;
+    php_zend_helpers::ptr_mut(dobject).struct_size = struct_size;
+    php_zend_helpers::ptr_mut(dobject).mem = lexbor_mem_create();
     status = lexbor_mem_init(
-        (*dobject).mem,
-        lexbor_mem_align(chunk_size.wrapping_mul((*dobject).struct_size)),
+        php_zend_helpers::ptr_mut(dobject).mem,
+        lexbor_mem_align(chunk_size.wrapping_mul(php_zend_helpers::ptr_mut(dobject).struct_size)),
     );
     if php_zend_type_core::value_is_nonzero(status) {
         return status;
     }
-    (*dobject).cache = lexbor_array_create();
-    status = lexbor_array_init((*dobject).cache, chunk_size);
+    php_zend_helpers::ptr_mut(dobject).cache = lexbor_array_create();
+    status = lexbor_array_init(php_zend_helpers::ptr_mut(dobject).cache, chunk_size);
     if php_zend_type_core::value_is_nonzero(status) {
         return status;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lexbor_dobject_clean(mut dobject: *mut lexbor_dobject_t) {
     if php_zend_type_core::ptr_is_present(dobject.is_null()) {
         php_zend_helpers::ptr_mut(dobject).allocated = 0 as ::core::ffi::c_ulong as size_t;

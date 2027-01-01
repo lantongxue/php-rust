@@ -859,21 +859,19 @@ pub fn php_stream_bucket_append(
     mut brigade: *mut php_stream_bucket_brigade,
     mut bucket: *mut php_stream_bucket,
 ) {
-    unsafe {
-    if (*brigade).tail == bucket {
+    if php_zend_helpers::ptr_mut(brigade).tail == bucket {
         return;
     }
-    (*bucket).prev = (*brigade).tail;
-    (*bucket).next = ::core::ptr::null_mut::<php_stream_bucket>();
-    if php_zend_type_core::ptr_is_present((*brigade).tail.is_null()) {
-        (*(*brigade).tail).next = bucket;
+    php_zend_helpers::ptr_mut(bucket).prev = php_zend_helpers::ptr_mut(brigade).tail;
+    php_zend_helpers::ptr_mut(bucket).next = ::core::ptr::null_mut::<php_stream_bucket>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(brigade).tail.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(brigade).tail).next = bucket;
     } else {
-        (*brigade).head = bucket;
+        php_zend_helpers::ptr_mut(brigade).head = bucket;
     }
-    (*brigade).tail = bucket;
-    (*bucket).brigade = brigade;
+    php_zend_helpers::ptr_mut(brigade).tail = bucket;
+    php_zend_helpers::ptr_mut(bucket).brigade = brigade;
     }
-}
 pub fn php_stream_bucket_unlink(mut bucket: *mut php_stream_bucket) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*bucket).prev.is_null()) {

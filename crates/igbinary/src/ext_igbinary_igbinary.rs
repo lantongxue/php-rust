@@ -1504,46 +1504,42 @@ fn igsd_defer_wakeup(
     mut igsd: *mut igbinary_unserialize_data,
     mut object: *mut zend_object,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if (igsd_ensure_defer_capacity(igsd) != 0 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return 1 as ::core::ffi::c_int;
     }
-    let fresh5 = (*igsd).deferred_count;
-    (*igsd).deferred_count = (*igsd).deferred_count.wrapping_add(1);
-    let mut c: *mut deferred_call = (*igsd).deferred.offset(fresh5 as isize)
+    let fresh5 = php_zend_helpers::ptr_mut(igsd).deferred_count;
+    php_zend_helpers::ptr_mut(igsd).deferred_count = php_zend_helpers::ptr_mut(igsd).deferred_count.wrapping_add(1);
+    let mut c: *mut deferred_call = php_zend_helpers::ptr_mut(igsd).deferred.wrapping_offset(fresh5 as isize)
         as *mut deferred_call;
-    zend_gc_addref(&mut (*object).gc);
-    (*c).data.wakeup = object;
-    (*c).is_unserialize = 0 as ::core::ffi::c_int != 0;
+    zend_gc_addref(&mut php_zend_helpers::ptr_mut(object).gc);
+    php_zend_helpers::ptr_mut(c).data.wakeup = object;
+    php_zend_helpers::ptr_mut(c).is_unserialize = 0 as ::core::ffi::c_int != 0;
     return 0 as ::core::ffi::c_int;
     }
-}
 #[inline]
 fn igsd_defer_unserialize(
     mut igsd: *mut igbinary_unserialize_data,
     mut object: *mut zend_object,
     mut param: zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if (igsd_ensure_defer_capacity(igsd) != 0 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return 1 as ::core::ffi::c_int;
     }
-    let fresh6 = (*igsd).deferred_count;
-    (*igsd).deferred_count = (*igsd).deferred_count.wrapping_add(1);
-    let mut c: *mut deferred_call = (*igsd).deferred.offset(fresh6 as isize)
+    let fresh6 = php_zend_helpers::ptr_mut(igsd).deferred_count;
+    php_zend_helpers::ptr_mut(igsd).deferred_count = php_zend_helpers::ptr_mut(igsd).deferred_count.wrapping_add(1);
+    let mut c: *mut deferred_call = php_zend_helpers::ptr_mut(igsd).deferred.wrapping_offset(fresh6 as isize)
         as *mut deferred_call;
-    let mut call: *mut deferred_unserialize_call = &raw mut (*c).data.unserialize;
-    zend_gc_addref(&mut (*object).gc);
-    (*call).object = object;
-    (*call).param = param;
-    (*c).is_unserialize = 1 as ::core::ffi::c_int != 0;
+    let mut call: *mut deferred_unserialize_call = &raw mut php_zend_helpers::ptr_mut(c).data.unserialize;
+    zend_gc_addref(&mut php_zend_helpers::ptr_mut(object).gc);
+    php_zend_helpers::ptr_mut(call).object = object;
+    php_zend_helpers::ptr_mut(call).param = param;
+    php_zend_helpers::ptr_mut(c).is_unserialize = 1 as ::core::ffi::c_int != 0;
     return 0 as ::core::ffi::c_int;
     }
-}
 fn igbinary_finish_deferred_calls(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> ::core::ffi::c_int {

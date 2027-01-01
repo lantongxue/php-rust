@@ -478,7 +478,6 @@ pub fn php_random_pcgoneseq128xslrr64_advance(
     mut state: *mut php_random_status_state_pcgoneseq128xslrr64,
     mut advance: uint64_t,
 ) {
-    unsafe {
     let mut cur_mult: php_random_uint128_t = php_random_uint128_constant(
         2549297995355413924 as uint64_t,
         4865540595714422341 as uint64_t,
@@ -507,12 +506,11 @@ pub fn php_random_pcgoneseq128xslrr64_advance(
         cur_mult = php_random_uint128_multiply(cur_mult, cur_mult);
         advance = advance.wrapping_div(2 as uint64_t);
     }
-    (*state).state = php_random_uint128_add(
-        php_random_uint128_multiply(acc_mult, (*state).state),
+    php_zend_helpers::ptr_mut(state).state = php_random_uint128_add(
+        php_random_uint128_multiply(acc_mult, php_zend_helpers::ptr_mut(state).state),
         acc_plus,
     );
     }
-}
 pub fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

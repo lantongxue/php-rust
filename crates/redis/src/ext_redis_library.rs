@@ -2026,10 +2026,9 @@ pub fn redis_sock_read_multibulk_reply_zval(
     mut redis_sock: *mut RedisSock,
     mut z_tab: *mut zval,
 ) -> *mut zval {
-    unsafe {
     let mut numElems: ::core::ffi::c_int = 0;
     if read_mbulk_header(redis_sock, &raw mut numElems) < 0 as ::core::ffi::c_int {
-        (*z_tab).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(z_tab).u1.type_info = IS_NULL as uint32_t;
         return ::core::ptr::null_mut::<zval>();
     }
     redis_array_init_reply(z_tab, numElems as ::core::ffi::c_longlong);
@@ -2037,12 +2036,11 @@ pub fn redis_sock_read_multibulk_reply_zval(
         != SUCCESS as ::core::ffi::c_int
     {
         zval_ptr_dtor_nogc(z_tab as *mut zval);
-        (*z_tab).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(z_tab).u1.type_info = IS_NULL as uint32_t;
         return ::core::ptr::null_mut::<zval>();
     }
     return z_tab;
     }
-}
 pub fn redis_sock_read_bulk_reply(
     mut redis_sock: *mut RedisSock,
     mut bytes: ::core::ffi::c_int,

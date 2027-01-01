@@ -1139,26 +1139,24 @@ pub fn dom_node_node_type_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    if (*nodep).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(nodep).type_0 as ::core::ffi::c_uint
         == XML_DTD_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut __z: *mut zval = retval;
-        (*__z).value.lval = XML_DOCUMENT_TYPE_NODE as ::core::ffi::c_int as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_mut(__z).value.lval = XML_DOCUMENT_TYPE_NODE as ::core::ffi::c_int as zend_long;
+        php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     } else {
         let mut __z_0: *mut zval = retval;
-        (*__z_0).value.lval = (*nodep).type_0 as zend_long;
-        (*__z_0).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_mut(__z_0).value.lval = php_zend_helpers::ptr_mut(nodep).type_0 as zend_long;
+        php_zend_helpers::ptr_mut(__z_0).u1.type_info = IS_LONG as uint32_t;
     }
     return SUCCESS;
     }
-}
 fn dom_node_parent_get(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1249,7 +1247,6 @@ pub fn dom_node_first_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1257,17 +1254,15 @@ pub fn dom_node_first_child_read(
     }
     let mut first: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     if dom_node_children_valid(nodep as *const xmlNode) {
-        first = (*nodep).children as xmlNodePtr;
+        first = php_zend_helpers::ptr_mut(nodep).children as xmlNodePtr;
     }
     php_dom_create_nullable_object(first, retval, obj);
     return SUCCESS;
     }
-}
 pub fn dom_node_last_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
@@ -1275,12 +1270,11 @@ pub fn dom_node_last_child_read(
     }
     let mut last: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     if dom_node_children_valid(nodep as *const xmlNode) {
-        last = (*nodep).last as xmlNodePtr;
+        last = php_zend_helpers::ptr_mut(nodep).last as xmlNodePtr;
     }
     php_dom_create_nullable_object(last, retval, obj);
     return SUCCESS;
     }
-}
 pub fn dom_node_previous_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1311,44 +1305,40 @@ pub fn dom_node_previous_element_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    let mut prevsib: xmlNodePtr = (*nodep).prev as xmlNodePtr;
+    let mut prevsib: xmlNodePtr = php_zend_helpers::ptr_mut(nodep).prev as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(prevsib.is_null())
-        && (*prevsib).type_0 as ::core::ffi::c_uint
+        && php_zend_helpers::ptr_mut(prevsib).type_0 as ::core::ffi::c_uint
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        prevsib = (*prevsib).prev as xmlNodePtr;
+        prevsib = php_zend_helpers::ptr_mut(prevsib).prev as xmlNodePtr;
     }
     php_dom_create_nullable_object(prevsib, retval, obj);
     return SUCCESS;
     }
-}
 pub fn dom_node_next_element_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    let mut nextsib: xmlNodePtr = (*nodep).next as xmlNodePtr;
+    let mut nextsib: xmlNodePtr = php_zend_helpers::ptr_mut(nodep).next as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(nextsib.is_null())
-        && (*nextsib).type_0 as ::core::ffi::c_uint
+        && php_zend_helpers::ptr_mut(nextsib).type_0 as ::core::ffi::c_uint
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        nextsib = (*nextsib).next as xmlNodePtr;
+        nextsib = php_zend_helpers::ptr_mut(nextsib).next as xmlNodePtr;
     }
     php_dom_create_nullable_object(nextsib, retval, obj);
     return SUCCESS;
     }
-}
 pub fn dom_node_attributes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1402,28 +1392,26 @@ pub fn dom_node_owner_document_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut nodep: xmlNodePtr = dom_object_get_node(obj);
     if php_zend_type_core::ptr_is_absent(nodep.is_null()) {
         php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
         return FAILURE;
     }
-    if (*nodep).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(nodep).type_0 as ::core::ffi::c_uint
         == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*nodep).type_0 as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_mut(nodep).type_0 as ::core::ffi::c_uint
             == XML_HTML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*retval).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(retval).u1.type_info = IS_NULL as uint32_t;
         return SUCCESS;
     }
-    let mut docp: xmlDocPtr = (*nodep).doc as xmlDocPtr;
+    let mut docp: xmlDocPtr = php_zend_helpers::ptr_mut(nodep).doc as xmlDocPtr;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
         return FAILURE;
     }
     php_dom_create_object(docp as xmlNodePtr, retval, obj);
     return SUCCESS;
     }
-}
 pub fn dom_node_namespace_uri_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

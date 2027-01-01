@@ -1556,7 +1556,6 @@ pub fn zm_startup_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     php_date_global_timezone_db.set(::core::ptr::null_mut::<timelib_tzdb>());
     php_date_global_timezone_db_enabled.set(0 as ::core::ffi::c_int);
     zend_register_ini_entries_ex(
@@ -1566,10 +1565,9 @@ pub fn zm_startup_date(
     );
     date_register_classes();
     register_php_date_symbols(module_number);
-    (*date_globals.as_ptr()).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
+    php_zend_helpers::ptr_mut(date_globals.as_ptr()).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
     return SUCCESS;
     }
-}
 pub fn zm_shutdown_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

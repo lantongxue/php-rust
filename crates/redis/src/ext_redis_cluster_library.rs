@@ -4818,34 +4818,32 @@ pub fn cluster_bool_resp(
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
-    if (*c).reply_type as ::core::ffi::c_int != TYPE_LINE as ::core::ffi::c_int
-        || (*c).reply_len != 2 as ::core::ffi::c_longlong
-        || (*c).line_reply[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
+    if php_zend_helpers::ptr_mut(c).reply_type as ::core::ffi::c_int != TYPE_LINE as ::core::ffi::c_int
+        || php_zend_helpers::ptr_mut(c).reply_len != 2 as ::core::ffi::c_longlong
+        || php_zend_helpers::ptr_mut(c).line_reply[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
             != 'O' as i32
-        || (*c).line_reply[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
+        || php_zend_helpers::ptr_mut(c).line_reply[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
             != 'K' as i32
     {
         if cluster_is_atomic(c) {
-            (*return_value).u1.type_info = IS_FALSE as uint32_t;
+            php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, false);
+            add_next_index_bool(&raw mut php_zend_helpers::ptr_mut(c).multi_resp, false);
             return;
         }
     }
     if cluster_is_atomic(c) {
-        (*return_value).u1.type_info = (if true {
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = (if true {
             IS_TRUE
         } else {
             IS_FALSE
         }) as uint32_t;
         return;
     } else {
-        add_next_index_bool(&raw mut (*c).multi_resp, true);
+        add_next_index_bool(&raw mut php_zend_helpers::ptr_mut(c).multi_resp, true);
     };
     }
-}
 pub fn cluster_hrandfield_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5172,30 +5170,28 @@ pub fn cluster_1_resp(
     mut c: *mut redisCluster,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
-    if (*c).reply_type as ::core::ffi::c_int != TYPE_INT as ::core::ffi::c_int
-        || (*c).reply_len == 0 as ::core::ffi::c_longlong
+    if php_zend_helpers::ptr_mut(c).reply_type as ::core::ffi::c_int != TYPE_INT as ::core::ffi::c_int
+        || php_zend_helpers::ptr_mut(c).reply_len == 0 as ::core::ffi::c_longlong
     {
         if cluster_is_atomic(c) {
-            (*return_value).u1.type_info = IS_FALSE as uint32_t;
+            php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         } else {
-            add_next_index_bool(&raw mut (*c).multi_resp, false);
+            add_next_index_bool(&raw mut php_zend_helpers::ptr_mut(c).multi_resp, false);
             return;
         }
     }
     if cluster_is_atomic(c) {
-        (*return_value).u1.type_info = (if true {
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = (if true {
             IS_TRUE
         } else {
             IS_FALSE
         }) as uint32_t;
         return;
     } else {
-        add_next_index_bool(&raw mut (*c).multi_resp, true);
+        add_next_index_bool(&raw mut php_zend_helpers::ptr_mut(c).multi_resp, true);
     };
     }
-}
 pub fn cluster_long_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

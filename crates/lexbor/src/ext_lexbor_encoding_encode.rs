@@ -4202,15 +4202,14 @@ fn lxb_encoding_encode_utf_16_single(
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
-    unsafe {
-    if (*data).offset(2 as ::core::ffi::c_int as isize) > end as *mut lxb_char_t {
+    if php_zend_helpers::ptr_mut(data).wrapping_offset(2 as ::core::ffi::c_int as isize) > end as *mut lxb_char_t {
         return LXB_ENCODING_ENCODE_SMALL_BUFFER as ::core::ffi::c_int as int8_t;
     }
     if cp < 0x10000 as lxb_codepoint_t {
         lxb_encoding_encode_utf_16_write_single(is_be, data, cp);
         return 2 as int8_t;
     }
-    if (*data).offset(4 as ::core::ffi::c_int as isize) > end as *mut lxb_char_t {
+    if php_zend_helpers::ptr_mut(data).wrapping_offset(4 as ::core::ffi::c_int as isize) > end as *mut lxb_char_t {
         return LXB_ENCODING_ENCODE_SMALL_BUFFER as ::core::ffi::c_int as int8_t;
     }
     cp = cp.wrapping_sub(0x10000 as lxb_codepoint_t);
@@ -4218,7 +4217,6 @@ fn lxb_encoding_encode_utf_16_single(
     lxb_encoding_encode_utf_16_write_single(is_be, data, 0xdc00 as lxb_codepoint_t | cp & 0x3ff as lxb_codepoint_t);
     return 4 as int8_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_encode_utf_16be_single(
     mut ctx: *mut lxb_encoding_encode_t,

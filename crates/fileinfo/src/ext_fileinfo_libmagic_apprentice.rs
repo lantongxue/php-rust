@@ -1556,21 +1556,19 @@ fn mlist_free_one(mut ml: *mut mlist) {
     }
 }
 fn mlist_free(mut mlist: *mut mlist) {
-    unsafe {
     let mut ml: *mut mlist = ::core::ptr::null_mut::<mlist>();
     let mut next: *mut mlist = ::core::ptr::null_mut::<mlist>();
     if php_zend_type_core::ptr_is_absent(mlist.is_null()) {
         return;
     }
-    ml = (*mlist).next;
+    ml = php_zend_helpers::ptr_mut(mlist).next;
     while ml != mlist {
-        next = (*ml).next;
+        next = php_zend_helpers::ptr_mut(ml).next;
         mlist_free_one(ml);
         ml = next;
     }
     mlist_free_one(mlist);
     }
-}
 #[no_mangle]
 pub extern "C" fn file_apprentice(
     mut ms: *mut magic_set,

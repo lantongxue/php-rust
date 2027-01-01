@@ -726,8 +726,7 @@ pub fn ir_gdb_register(
     sp_offset: u32,
     sp_adjustment: u32,
 ) -> c_int {
-    unsafe {
-    let mut ctx: ir_gdbjit_ctx = ::core::mem::zeroed();
+    let mut ctx: ir_gdbjit_ctx = php_zend_helpers::zeroed();
 
     ctx.mcaddr = start as usize;
     ctx.szmcode = size as u32;
@@ -742,6 +741,5 @@ pub fn ir_gdb_register(
         ctx.objsize,
     ) as c_int
     }
-}
 
 

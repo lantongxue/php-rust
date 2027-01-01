@@ -1451,29 +1451,27 @@ fn lxb_selectors_run(
     mut selectors: *mut lxb_selectors_t,
     mut node: *const xmlNode,
 ) -> lxb_status_t {
-    unsafe {
     let mut entry: *mut lxb_selectors_entry_t = ::core::ptr::null_mut::<
         lxb_selectors_entry_t,
     >();
-    let mut current: *mut lxb_selectors_nested_t = (*selectors).current;
-    entry = (*current).entry;
-    (*entry).node = node;
-    (*current).root = node;
-    (*selectors).state = Some(
+    let mut current: *mut lxb_selectors_nested_t = php_zend_helpers::ptr_mut(selectors).current;
+    entry = php_zend_helpers::ptr_mut(current).entry;
+    php_zend_helpers::ptr_mut(entry).node = node;
+    php_zend_helpers::ptr_mut(current).root = node;
+    php_zend_helpers::ptr_mut(selectors).state = Some(
         lxb_selectors_state_find
            ,
     );
     loop {
-        entry = (*selectors).state.expect("non-null function pointer")(selectors, entry);
+        entry = php_zend_helpers::ptr_mut(selectors).state.expect("non-null function pointer")(selectors, entry);
         if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             break;
         }
     }
-    (*current).first = (*current).top;
-    (*current).entry = (*current).top;
-    return (*selectors).status;
+    php_zend_helpers::ptr_mut(current).first = php_zend_helpers::ptr_mut(current).top;
+    php_zend_helpers::ptr_mut(current).entry = php_zend_helpers::ptr_mut(current).top;
+    return php_zend_helpers::ptr_mut(selectors).status;
     }
-}
 fn lxb_selectors_state_find(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
@@ -1768,77 +1766,73 @@ fn lxb_selectors_state_not_found(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
-    unsafe {
     let mut current: *mut lxb_selectors_nested_t = ::core::ptr::null_mut::<
         lxb_selectors_nested_t,
     >();
-    current = (*selectors).current;
-    entry = (*current).entry;
+    current = php_zend_helpers::ptr_mut(selectors).current;
+    entry = php_zend_helpers::ptr_mut(current).entry;
     '_try_next: loop {
-        if php_zend_type_core::ptr_is_absent((*entry).next.is_null()) {
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(entry).next.is_null()) {
             return lxb_selectors_next_list(selectors, entry);
         }
-        entry = (*entry).next;
-        while (*entry).combinator as ::core::ffi::c_uint
+        entry = php_zend_helpers::ptr_mut(entry).next;
+        while php_zend_helpers::ptr_mut(entry).combinator as ::core::ffi::c_uint
             == LXB_CSS_SELECTOR_COMBINATOR_CLOSE as ::core::ffi::c_int
                 as ::core::ffi::c_uint
         {
-            if php_zend_type_core::ptr_is_absent((*entry).next.is_null()) {
+            if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(entry).next.is_null()) {
                 continue '_try_next;
             }
-            entry = (*entry).next;
+            entry = php_zend_helpers::ptr_mut(entry).next;
         }
-        match (*entry).combinator as ::core::ffi::c_uint {
+        match php_zend_helpers::ptr_mut(entry).combinator as ::core::ffi::c_uint {
             3 | 2 | 1 => {}
             _ => {
                 break;
             }
         }
     }
-    (*current).entry = entry;
-    (*selectors).state = Some(
+    php_zend_helpers::ptr_mut(current).entry = entry;
+    php_zend_helpers::ptr_mut(selectors).state = Some(
         lxb_selectors_state_find
            ,
     );
     return entry;
     }
-}
 fn lxb_selectors_state_not_found_forward(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
-    unsafe {
     '_try_next: loop {
-        if php_zend_type_core::ptr_is_absent((*entry).prev.is_null()) {
+        if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(entry).prev.is_null()) {
             return lxb_selectors_next_list_forward(selectors, entry);
         }
-        while (*entry).combinator as ::core::ffi::c_uint
+        while php_zend_helpers::ptr_mut(entry).combinator as ::core::ffi::c_uint
             == LXB_CSS_SELECTOR_COMBINATOR_CLOSE as ::core::ffi::c_int
                 as ::core::ffi::c_uint
         {
-            if php_zend_type_core::ptr_is_absent((*entry).prev.is_null()) {
+            if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(entry).prev.is_null()) {
                 continue '_try_next;
             }
-            entry = (*entry).prev;
+            entry = php_zend_helpers::ptr_mut(entry).prev;
         }
-        if !((*entry).combinator as ::core::ffi::c_uint
+        if !(php_zend_helpers::ptr_mut(entry).combinator as ::core::ffi::c_uint
             == LXB_CSS_SELECTOR_COMBINATOR_SIBLING as ::core::ffi::c_int
                 as ::core::ffi::c_uint)
         {
             break;
         }
-        if php_zend_type_core::ptr_is_present((*entry).prev.is_null()) {
-            entry = (*entry).prev;
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(entry).prev.is_null()) {
+            entry = php_zend_helpers::ptr_mut(entry).prev;
         }
     }
-    (*(*selectors).current).entry = entry;
-    (*selectors).state = Some(
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(selectors).current).entry = entry;
+    php_zend_helpers::ptr_mut(selectors).state = Some(
         lxb_selectors_state_find_forward
            ,
     );
     return entry;
     }
-}
 fn lxb_selectors_next_list(
     mut selectors: *mut lxb_selectors_t,
     mut entry: *mut lxb_selectors_entry_t,

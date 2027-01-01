@@ -1270,21 +1270,19 @@ pub fn lxb_css_syntax_tokenizer_init(
 pub fn lxb_css_syntax_tokenizer_clean(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> lxb_status_t {
-    unsafe {
-    lexbor_mraw_clean((*tkz).mraw);
-    lexbor_array_obj_clean((*tkz).parse_errors);
-    lexbor_dobject_clean((*tkz).tokens);
-    (*tkz).in_begin = ::core::ptr::null::<lxb_char_t>();
-    (*tkz).in_p = ::core::ptr::null::<lxb_char_t>();
-    (*tkz).in_end = ::core::ptr::null::<lxb_char_t>();
-    (*tkz).first = ::core::ptr::null_mut::<lxb_css_syntax_token_t>();
-    (*tkz).last = ::core::ptr::null_mut::<lxb_css_syntax_token_t>();
-    (*tkz).pos = (*tkz).start;
-    (*tkz).offset = 0 as size_t;
-    (*tkz).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    lexbor_mraw_clean(php_zend_helpers::ptr_mut(tkz).mraw);
+    lexbor_array_obj_clean(php_zend_helpers::ptr_mut(tkz).parse_errors);
+    lexbor_dobject_clean(php_zend_helpers::ptr_mut(tkz).tokens);
+    php_zend_helpers::ptr_mut(tkz).in_begin = ::core::ptr::null::<lxb_char_t>();
+    php_zend_helpers::ptr_mut(tkz).in_p = ::core::ptr::null::<lxb_char_t>();
+    php_zend_helpers::ptr_mut(tkz).in_end = ::core::ptr::null::<lxb_char_t>();
+    php_zend_helpers::ptr_mut(tkz).first = ::core::ptr::null_mut::<lxb_css_syntax_token_t>();
+    php_zend_helpers::ptr_mut(tkz).last = ::core::ptr::null_mut::<lxb_css_syntax_token_t>();
+    php_zend_helpers::ptr_mut(tkz).pos = php_zend_helpers::ptr_mut(tkz).start;
+    php_zend_helpers::ptr_mut(tkz).offset = 0 as size_t;
+    php_zend_helpers::ptr_mut(tkz).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lxb_css_syntax_tokenizer_destroy(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_tokenizer_t {

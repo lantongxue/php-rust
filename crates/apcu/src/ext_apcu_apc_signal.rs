@@ -564,9 +564,8 @@ fn apc_register_signal(
     }
 }
 pub fn apc_set_signals() {
-    unsafe {
-    if (*apc_signal_info.as_ptr()).installed == 0 as ::core::ffi::c_int {
-        if (*apcu_globals.as_ptr()).coredump_unmap {
+    if php_zend_helpers::ptr_mut(apc_signal_info.as_ptr()).installed == 0 as ::core::ffi::c_int {
+        if php_zend_helpers::ptr_mut(apcu_globals.as_ptr()).coredump_unmap {
             apc_register_signal(
                 SIGSEGV,
                 Some(
@@ -647,7 +646,6 @@ pub fn apc_set_signals() {
         }
     }
     }
-}
 pub fn apc_shutdown_signals() {
     unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

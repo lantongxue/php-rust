@@ -685,23 +685,21 @@ pub extern "C" fn lxb_html_tokenizer_unref(
 }
 #[no_mangle]
 pub extern "C" fn lxb_html_tokenizer_clean(mut tkz: *mut lxb_html_tokenizer_t) {
-    unsafe {
-    (*tkz).tree = ::core::ptr::null_mut::<lxb_html_tree_t>();
-    (*tkz).state = Some(
+    php_zend_helpers::ptr_mut(tkz).tree = ::core::ptr::null_mut::<lxb_html_tree_t>();
+    php_zend_helpers::ptr_mut(tkz).state = Some(
         lxb_html_tokenizer_state_data_before
            ,
     );
-    (*tkz).state_return = None;
-    (*tkz).is_eof = false_0 != 0;
-    (*tkz).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-    (*tkz).utf8_buf_len = 0 as ::core::ffi::c_uint;
-    (*tkz).pos = (*tkz).start;
-    lexbor_mraw_clean((*tkz).mraw);
-    lexbor_dobject_clean((*tkz).dobj_token);
-    lexbor_dobject_clean((*tkz).dobj_token_attr);
-    lexbor_array_obj_clean((*tkz).parse_errors);
+    php_zend_helpers::ptr_mut(tkz).state_return = None;
+    php_zend_helpers::ptr_mut(tkz).is_eof = false_0 != 0;
+    php_zend_helpers::ptr_mut(tkz).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    php_zend_helpers::ptr_mut(tkz).utf8_buf_len = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(tkz).pos = php_zend_helpers::ptr_mut(tkz).start;
+    lexbor_mraw_clean(php_zend_helpers::ptr_mut(tkz).mraw);
+    lexbor_dobject_clean(php_zend_helpers::ptr_mut(tkz).dobj_token);
+    lexbor_dobject_clean(php_zend_helpers::ptr_mut(tkz).dobj_token_attr);
+    lexbor_array_obj_clean(php_zend_helpers::ptr_mut(tkz).parse_errors);
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_html_tokenizer_destroy(
     mut tkz: *mut lxb_html_tokenizer_t,

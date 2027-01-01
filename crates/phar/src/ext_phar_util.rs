@@ -652,21 +652,20 @@ fn phar_follow_one_link(
 pub fn phar_get_link_source(
     mut entry: *mut phar_entry_info,
 ) -> *mut phar_entry_info {
-    unsafe {
     let mut slow: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
     let mut fast: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
-    if php_zend_type_core::ptr_is_absent((*entry).link.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(entry).link.is_null()) {
         return entry;
     }
     fast = entry;
     slow = fast;
     loop {
         fast = phar_follow_one_link(fast);
-        if php_zend_type_core::ptr_is_absent(fast.is_null()) || php_zend_type_core::ptr_is_absent((*fast).link.is_null()) {
+        if php_zend_type_core::ptr_is_absent(fast.is_null()) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(fast).link.is_null()) {
             return fast;
         }
         fast = phar_follow_one_link(fast);
-        if php_zend_type_core::ptr_is_absent(fast.is_null()) || php_zend_type_core::ptr_is_absent((*fast).link.is_null()) {
+        if php_zend_type_core::ptr_is_absent(fast.is_null()) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(fast).link.is_null()) {
             return fast;
         }
         slow = phar_follow_one_link(slow);
@@ -675,7 +674,6 @@ pub fn phar_get_link_source(
         }
     };
     }
-}
 fn phar_get_entrypufp(
     mut entry: *const phar_entry_info,
 ) -> *mut php_stream {
@@ -2859,12 +2857,11 @@ pub fn phar_decompress_filter(
     mut entry: *mut phar_entry_info,
     mut return_unknown: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     let mut flags: uint32_t = 0;
-    if (*entry).is_modified() != 0 {
-        flags = (*entry).old_flags;
+    if php_zend_helpers::ptr_mut(entry).is_modified() != 0 {
+        flags = php_zend_helpers::ptr_mut(entry).old_flags;
     } else {
-        flags = (*entry).flags;
+        flags = php_zend_helpers::ptr_mut(entry).flags;
     }
     match flags & PHAR_ENT_COMPRESSION_MASK as uint32_t {
         4096 => {
@@ -2884,7 +2881,6 @@ pub fn phar_decompress_filter(
         }
     };
     }
-}
 pub fn phar_get_entry_info(
     mut phar: *mut phar_archive_data,
     mut path: *mut ::core::ffi::c_char,

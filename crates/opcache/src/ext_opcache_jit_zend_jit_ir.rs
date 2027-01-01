@@ -58053,15 +58053,14 @@ pub fn zend_jit_stop_persistent_op_array(
 pub fn zend_jit_stop_persistent_script(
     script: *mut zend_persistent_script,
 ) {
-    unsafe {
     zend_jit_stop_persistent_op_array(
-        &raw mut (*script).main_op_array,
+        &raw mut php_zend_helpers::ptr_mut(script).main_op_array,
     );
 
     // ZEND_HASH_FOREACH_PTR(
     //   &script->script.function_table, op_array)
     zend_hash_foreach_ptr(
-        &raw const (*script).function_table,
+        &raw const php_zend_helpers::ptr_mut(script).function_table,
         |ptr| {
             zend_jit_stop_persistent_op_array(ptr as *mut zend_op_array);
         },
@@ -58069,12 +58068,12 @@ pub fn zend_jit_stop_persistent_script(
 
     // ZEND_HASH_FOREACH_PTR(
     //   &script->script.class_table, ce)
-    zend_hash_foreach_ptr(&raw const (*script).class_table, |ptr| {
+    zend_hash_foreach_ptr(&raw const php_zend_helpers::ptr_mut(script).class_table, |ptr| {
         let ce = ptr as *mut zend_class_entry;
         // ZEND_HASH_FOREACH_PTR(
         //   &ce->function_table, op_array)
         zend_hash_foreach_ptr(
-            &raw const (*ce).function_table,
+            &raw const php_zend_helpers::ptr_mut(ce).function_table,
             |ptr| {
                 let op_array = ptr as *mut zend_op_array;
                 if op_array_type(op_array) == ZEND_USER_FUNCTION {
@@ -58084,7 +58083,6 @@ pub fn zend_jit_stop_persistent_script(
         );
     });
     }
-}
 
 /* Get all scripts which are accelerated by JIT */
 // zend_jit_trace.c:7732-7757.

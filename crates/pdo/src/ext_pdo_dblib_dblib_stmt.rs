@@ -932,9 +932,8 @@ fn pdo_dblib_stmt_should_stringify_col(
     mut stmt: *mut pdo_stmt_t,
     mut coltype: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut S: *mut pdo_dblib_stmt = (*stmt).driver_data as *mut pdo_dblib_stmt;
-    let mut H: *mut pdo_dblib_db_handle = (*S).H;
+    let mut S: *mut pdo_dblib_stmt = php_zend_helpers::ptr_mut(stmt).driver_data as *mut pdo_dblib_stmt;
+    let mut H: *mut pdo_dblib_db_handle = php_zend_helpers::ptr_mut(S).H;
     match coltype {
         SQLDECIMAL
         | SQLNUMERIC
@@ -947,12 +946,12 @@ fn pdo_dblib_stmt_should_stringify_col(
         | SQLINT2
         | SQLINT1
         | SQLBIT => {
-            if (*(*stmt).dbh).stringify() {
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(stmt).dbh).stringify() {
                 return 1 as ::core::ffi::c_int;
             }
         }
         SQLINT8 => {
-            if (*(*stmt).dbh).stringify() {
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(stmt).dbh).stringify() {
                 return 1 as ::core::ffi::c_int;
             }
             if (::core::mem::size_of::<zend_long>() as usize)
@@ -962,7 +961,7 @@ fn pdo_dblib_stmt_should_stringify_col(
             }
         }
         SQLMSDATETIME2 | 61 | SQLDATETIM4 => {
-            if (*H).datetime_convert() != 0 {
+            if php_zend_helpers::ptr_mut(H).datetime_convert() != 0 {
                 return 1 as ::core::ffi::c_int;
             }
         }
@@ -970,7 +969,6 @@ fn pdo_dblib_stmt_should_stringify_col(
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 fn pdo_dblib_stmt_stringify_col(
     mut coltype: ::core::ffi::c_int,
     mut data: LPBYTE,

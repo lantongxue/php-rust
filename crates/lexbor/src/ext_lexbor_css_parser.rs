@@ -503,18 +503,16 @@ pub extern "C" fn lxb_css_parser_init(
 
 
 pub fn lxb_css_parser_clean(mut parser: *mut lxb_css_parser_t) {
-    unsafe {
-    lxb_css_syntax_tokenizer_clean((*parser).tkz);
-    lxb_css_log_clean((*parser).log);
-    (*parser).rules = (*parser).rules_begin;
-    (*parser).states = (*parser).states_begin;
-    (*parser).types_pos = (*parser).types_begin;
-    (*parser).stage = LXB_CSS_PARSER_CLEAN;
-    (*parser).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-    (*parser).str_0.length = 0 as size_t;
-    (*parser).fake_null = false_0 != 0;
+    lxb_css_syntax_tokenizer_clean(php_zend_helpers::ptr_mut(parser).tkz);
+    lxb_css_log_clean(php_zend_helpers::ptr_mut(parser).log);
+    php_zend_helpers::ptr_mut(parser).rules = php_zend_helpers::ptr_mut(parser).rules_begin;
+    php_zend_helpers::ptr_mut(parser).states = php_zend_helpers::ptr_mut(parser).states_begin;
+    php_zend_helpers::ptr_mut(parser).types_pos = php_zend_helpers::ptr_mut(parser).types_begin;
+    php_zend_helpers::ptr_mut(parser).stage = LXB_CSS_PARSER_CLEAN;
+    php_zend_helpers::ptr_mut(parser).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    php_zend_helpers::ptr_mut(parser).str_0.length = 0 as size_t;
+    php_zend_helpers::ptr_mut(parser).fake_null = false_0 != 0;
     }
-}
 
 #[no_mangle]
 pub extern "C" fn lxb_css_parser_destroy(

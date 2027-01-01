@@ -5228,13 +5228,12 @@ pub fn redis_sock_read_multibulk_multi_reply_loop(
     mut redis_sock: *mut RedisSock,
     mut z_tab: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut items: *mut fold_item = (*redis_sock).reply_callback as *mut fold_item;
-    let mut count: size_t = (*redis_sock).reply_callback_count;
+    let mut items: *mut fold_item = php_zend_helpers::ptr_mut(redis_sock).reply_callback as *mut fold_item;
+    let mut count: size_t = php_zend_helpers::ptr_mut(redis_sock).reply_callback_count;
     let mut ret: ::core::ffi::c_int = 0;
-    (*redis_sock).reply_callback = ::core::ptr::null_mut::<fold_item>();
-    (*redis_sock).reply_callback_count = 0 as size_t;
-    (*redis_sock).reply_callback_capacity = 0 as size_t;
+    php_zend_helpers::ptr_mut(redis_sock).reply_callback = ::core::ptr::null_mut::<fold_item>();
+    php_zend_helpers::ptr_mut(redis_sock).reply_callback_count = 0 as size_t;
+    php_zend_helpers::ptr_mut(redis_sock).reply_callback_capacity = 0 as size_t;
     ret = read_multi_reply_items(
         execute_data,
         return_value,
@@ -5246,7 +5245,6 @@ pub fn redis_sock_read_multibulk_multi_reply_loop(
     redis_free_fold_items(items, count);
     return ret;
     }
-}
 pub fn zim_Redis_pipeline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

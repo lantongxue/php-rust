@@ -980,21 +980,19 @@ pub static mysqlnd_globals: php_zend_helpers::SyncCell<zend_mysqlnd_globals> = p
     collect_memory_statistics: false,
 });
 pub fn zm_globals_ctor_mysqlnd(mut mysqlnd_globals_0: *mut zend_mysqlnd_globals) {
-    unsafe {
-    (*mysqlnd_globals_0).collect_statistics = php_zend_type_core::value_is_nonzero(TRUE);
-    (*mysqlnd_globals_0).collect_memory_statistics = php_zend_type_core::value_is_nonzero(FALSE);
-    (*mysqlnd_globals_0).debug = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*mysqlnd_globals_0).dbg = ::core::ptr::null_mut::<MYSQLND_DEBUG>();
-    (*mysqlnd_globals_0).trace_alloc_settings = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*mysqlnd_globals_0).trace_alloc = ::core::ptr::null_mut::<MYSQLND_DEBUG>();
-    (*mysqlnd_globals_0).net_cmd_buffer_size = MYSQLND_NET_CMD_BUFFER_MIN_SIZE as zend_long;
-    (*mysqlnd_globals_0).net_read_buffer_size = 32768 as zend_long;
-    (*mysqlnd_globals_0).net_read_timeout = 31536000 as zend_long;
-    (*mysqlnd_globals_0).log_mask = 0 as zend_long;
-    (*mysqlnd_globals_0).mempool_default_size = 16000 as zend_long;
-    (*mysqlnd_globals_0).sha256_server_public_key = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).collect_statistics = php_zend_type_core::value_is_nonzero(TRUE);
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).collect_memory_statistics = php_zend_type_core::value_is_nonzero(FALSE);
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).debug = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).dbg = ::core::ptr::null_mut::<MYSQLND_DEBUG>();
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).trace_alloc_settings = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).trace_alloc = ::core::ptr::null_mut::<MYSQLND_DEBUG>();
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).net_cmd_buffer_size = MYSQLND_NET_CMD_BUFFER_MIN_SIZE as zend_long;
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).net_read_buffer_size = 32768 as zend_long;
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).net_read_timeout = 31536000 as zend_long;
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).log_mask = 0 as zend_long;
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).mempool_default_size = 16000 as zend_long;
+    php_zend_helpers::ptr_mut(mysqlnd_globals_0).sha256_server_public_key = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-}
 fn OnUpdateNetCmdBufferSize(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,

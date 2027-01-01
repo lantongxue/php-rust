@@ -119,26 +119,24 @@ pub fn sapi_deactivate_module() {
 }
 
 pub fn sapi_deactivate_destroy() {
-    unsafe {
     let sg = sapi_globals.as_ptr();
-    if php_zend_type_core::ptr_is_present((*sg).rfc1867_uploaded_files.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(sg).rfc1867_uploaded_files.is_null()) {
         destroy_uploaded_files_hash();
     }
-    if php_zend_type_core::ptr_is_present((*sg).sapi_headers.mimetype.is_null()) {
-        efree((*sg).sapi_headers.mimetype as *mut c_void);
-        (*sg).sapi_headers.mimetype = std::ptr::null_mut();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(sg).sapi_headers.mimetype.is_null()) {
+        efree(php_zend_helpers::ptr_mut(sg).sapi_headers.mimetype as *mut c_void);
+        php_zend_helpers::ptr_mut(sg).sapi_headers.mimetype = std::ptr::null_mut();
     }
     // sapi_send_headers_free (main/SAPI.c:492-500).
-    if php_zend_type_core::ptr_is_present((*sg).sapi_headers.http_status_line.is_null()) {
-        efree((*sg).sapi_headers.http_status_line as *mut c_void);
-        (*sg).sapi_headers.http_status_line = std::ptr::null_mut();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(sg).sapi_headers.http_status_line.is_null()) {
+        efree(php_zend_helpers::ptr_mut(sg).sapi_headers.http_status_line as *mut c_void);
+        php_zend_helpers::ptr_mut(sg).sapi_headers.http_status_line = std::ptr::null_mut();
     }
-    (*sg).sapi_started = false;
-    (*sg).headers_sent = 0;
-    (*sg).request_info.headers_read = false;
-    (*sg).global_request_time = 0.0;
+    php_zend_helpers::ptr_mut(sg).sapi_started = false;
+    php_zend_helpers::ptr_mut(sg).headers_sent = 0;
+    php_zend_helpers::ptr_mut(sg).request_info.headers_read = false;
+    php_zend_helpers::ptr_mut(sg).global_request_time = 0.0;
     }
-}
 
 pub fn sapi_deactivate() {
     sapi_deactivate_module();
@@ -147,16 +145,14 @@ pub fn sapi_deactivate() {
 
 // main/SAPI.c:565-572 (sapi_initialize_empty_request).
 pub fn sapi_initialize_empty_request() {
-    unsafe {
     let sg = sapi_globals.as_ptr();
-    (*sg).server_context = std::ptr::null_mut();
-    (*sg).request_info.request_method = std::ptr::null_mut();
-    (*sg).request_info.auth_digest = std::ptr::null_mut();
-    (*sg).request_info.auth_user = std::ptr::null_mut();
-    (*sg).request_info.auth_password = std::ptr::null_mut();
-    (*sg).request_info.content_type_dup = std::ptr::null_mut();
+    php_zend_helpers::ptr_mut(sg).server_context = std::ptr::null_mut();
+    php_zend_helpers::ptr_mut(sg).request_info.request_method = std::ptr::null_mut();
+    php_zend_helpers::ptr_mut(sg).request_info.auth_digest = std::ptr::null_mut();
+    php_zend_helpers::ptr_mut(sg).request_info.auth_user = std::ptr::null_mut();
+    php_zend_helpers::ptr_mut(sg).request_info.auth_password = std::ptr::null_mut();
+    php_zend_helpers::ptr_mut(sg).request_info.content_type_dup = std::ptr::null_mut();
     }
-}
 
 // main/php_ini_builder.c (82 lines) hand-translated whole:
 // php_ini_builder_prepend / _unquoted / _quoted / _define.

@@ -937,17 +937,15 @@ fn apc_cache_set_entry_values(
     ttl: zend_long,
     t: time_t,
 ) {
-    unsafe {
-    (*entry).ttl = ttl;
-    (*entry).next = 0 as uintptr_t;
-    (*entry).prev = 0 as uintptr_t;
-    (*entry).nhits = 0 as zend_long;
-    (*entry).ctime = t;
-    (*entry).mtime = t;
-    (*entry).atime = t;
-    (*entry).dtime = 0 as time_t;
+    php_zend_helpers::ptr_mut(entry).ttl = ttl;
+    php_zend_helpers::ptr_mut(entry).next = 0 as uintptr_t;
+    php_zend_helpers::ptr_mut(entry).prev = 0 as uintptr_t;
+    php_zend_helpers::ptr_mut(entry).nhits = 0 as zend_long;
+    php_zend_helpers::ptr_mut(entry).ctime = t;
+    php_zend_helpers::ptr_mut(entry).mtime = t;
+    php_zend_helpers::ptr_mut(entry).atime = t;
+    php_zend_helpers::ptr_mut(entry).dtime = 0 as time_t;
     }
-}
 #[inline]
 fn apc_cache_wlocked_store_internal(
     mut cache: *mut apc_cache_t,
@@ -9553,7 +9551,6 @@ fn apc_cache_wlocked_real_expunge(mut cache: *mut apc_cache_t) {
     }
 }
 pub fn apc_cache_clear(mut cache: *mut apc_cache_t) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return;
     }
@@ -9562,12 +9559,11 @@ pub fn apc_cache_clear(mut cache: *mut apc_cache_t) {
     }
     apc_cache_wlocked_real_expunge(cache);
     apc_cache_wlocked_gc(cache);
-    (*(*cache).header).ncleanups = 0 as zend_long;
-    (*(*cache).header).ndefragmentations = 0 as zend_long;
-    (*(*cache).header).nexpunges = 0 as zend_long;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(cache).header).ncleanups = 0 as zend_long;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(cache).header).ndefragmentations = 0 as zend_long;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(cache).header).nexpunges = 0 as zend_long;
     apc_cache_wunlock(cache);
     }
-}
 pub fn apc_cache_default_expunge(
     mut cache: *mut apc_cache_t,
     mut size: size_t,

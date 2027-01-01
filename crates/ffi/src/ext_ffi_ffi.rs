@@ -1522,17 +1522,15 @@ fn zend_ffi_object_init(
     mut object: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) {
-    unsafe {
-    zend_gc_set_refcount(&mut (*object).gc, 1 as uint32_t);
-    (*object).gc.u.type_info = (GC_OBJECT | IS_OBJ_DESTRUCTOR_CALLED << GC_FLAGS_SHIFT)
+    zend_gc_set_refcount(&mut php_zend_helpers::ptr_mut(object).gc, 1 as uint32_t);
+    php_zend_helpers::ptr_mut(object).gc.u.type_info = (GC_OBJECT | IS_OBJ_DESTRUCTOR_CALLED << GC_FLAGS_SHIFT)
         as uint32_t;
-    (*object).extra_flags = 0 as uint32_t;
-    (*object).ce = ce as *mut zend_class_entry;
-    (*object).handlers = (*ce).default_object_handlers;
-    (*object).properties = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(object).extra_flags = 0 as uint32_t;
+    php_zend_helpers::ptr_mut(object).ce = ce as *mut zend_class_entry;
+    php_zend_helpers::ptr_mut(object).handlers = php_zend_helpers::ptr_mut(ce).default_object_handlers;
+    php_zend_helpers::ptr_mut(object).properties = ::core::ptr::null_mut::<HashTable>();
     zend_objects_store_put(object);
     }
-}
 fn zend_ffi_cdata_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
