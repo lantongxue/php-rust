@@ -68,7 +68,7 @@ pub unsafe fn uriIsWellFormedHostIpFutureMmA(
         return URI_ERROR_NULL;
     }
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
@@ -196,7 +196,7 @@ pub unsafe fn uriIsWellFormedHostIpFutureMmW(
         return URI_ERROR_NULL;
     }
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }

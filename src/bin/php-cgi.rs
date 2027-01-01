@@ -960,23 +960,23 @@ enum FcgiSetup {
 // parent flag, exit_signal, parent_waiting, process group and
 // the saved signal actions fastcgi_cleanup / the children
 // restore.
-static mut FCGI_CHILDREN: c_int = 0;
+static FCGI_CHILDREN: php_zend_helpers::SyncCell<c_int> = php_zend_helpers::SyncCell::new(0);
 static FCGI_PARENT_FLAG: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true);
 static FCGI_EXIT_SIGNAL: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 static FCGI_PARENT_WAITING: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
-static mut FCGI_PGROUP: libc::pid_t = 0;
-static mut FCGI_OLD_TERM: Option<libc::sigaction> = None;
-static mut FCGI_OLD_INT: Option<libc::sigaction> = None;
-static mut FCGI_OLD_QUIT: Option<libc::sigaction> = None;
+static FCGI_PGROUP: php_zend_helpers::SyncCell<libc::pid_t> = php_zend_helpers::SyncCell::new(0);
+static FCGI_OLD_TERM: php_zend_helpers::SyncCell<Option<libc::sigaction>> = php_zend_helpers::SyncCell::new(None);
+static FCGI_OLD_INT: php_zend_helpers::SyncCell<Option<libc::sigaction>> = php_zend_helpers::SyncCell::new(None);
+static FCGI_OLD_QUIT: php_zend_helpers::SyncCell<Option<libc::sigaction>> = php_zend_helpers::SyncCell::new(None);
 
 /// fastcgi_cleanup (cgi_main.c:1458-1474): kill the process
 /// group; the waiting parent records the exit signal and
 /// returns from wait(), everyone else _exit(0)s.
 unsafe fn fastcgi_cleanup(_signal: c_int) {
-    if let Some(old) = FCGI_OLD_TERM {
+    if let Some(old) = FCGI_OLD_TERM.get() {
         libc::sigaction(libc::SIGTERM, &old, std::ptr::null_mut());
     }
-    libc::kill(-FCGI_PGROUP, libc::SIGTERM);
+    libc::kill(-FCGI_PGROUP.get(), libc::SIGTERM);
     if FCGI_PARENT_FLAG.get() && FCGI_PARENT_WAITING.get() {
         FCGI_EXIT_SIGNAL.set(true);
     } else {
@@ -1016,7 +1016,7 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
             return FcgiSetup::Fail;
         }
         unsafe {
-            FCGI_CHILDREN = children;
+            FCGI_CHILDREN.set(children);
             let cs = CString::new(children_str.as_str()).unwrap();
             fcgi::fcgi_set_mgmt_var(
                 b"FCGI_MAX_CONNS\0".as_ptr() as *const c_char,
@@ -1063,7 +1063,7 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
     // Pre-fork (cgi_main.c:2004-2091).
     unsafe {
         libc::setsid();
-        FCGI_PGROUP = libc::getpgrp();
+        FCGI_PGROUP.set(libc::getpgrp());
         let mut act: libc::sigaction = std::mem::zeroed();
         act.sa_sigaction =
             fastcgi_cleanup as usize;
@@ -1082,9 +1082,9 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
             );
             std::process::exit(1);
         }
-        FCGI_OLD_TERM = Some(old_term);
-        FCGI_OLD_INT = Some(old_int);
-        FCGI_OLD_QUIT = Some(old_quit);
+        FCGI_OLD_TERM.set(Some(old_term));
+        FCGI_OLD_INT.set(Some(old_int));
+        FCGI_OLD_QUIT.set(Some(old_quit));
         if fcgi::fcgi_in_shutdown() != 0 {
             return FcgiSetup::ParentExit(0);
         }
@@ -1100,21 +1100,21 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
                         FCGI_PARENT_FLAG.set(false);
                         php_c2rust::cgi::set_fcgi_parent(false);
                         php_c2rust::main_main::php_child_init();
-                        if let Some(old) = FCGI_OLD_TERM {
+                        if let Some(old) = FCGI_OLD_TERM.get() {
                             libc::sigaction(
                                 libc::SIGTERM,
                                 &old,
                                 std::ptr::null_mut(),
                             );
                         }
-                        if let Some(old) = FCGI_OLD_QUIT {
+                        if let Some(old) = FCGI_OLD_QUIT.get() {
                             libc::sigaction(
                                 libc::SIGQUIT,
                                 &old,
                                 std::ptr::null_mut(),
                             );
                         }
-                        if let Some(old) = FCGI_OLD_INT {
+                        if let Some(old) = FCGI_OLD_INT.get() {
                             libc::sigaction(
                                 libc::SIGINT,
                                 &old,

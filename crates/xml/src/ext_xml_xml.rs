@@ -951,9 +951,9 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_function_attribute;
 
-pub static mut xml_globals: zend_xml_globals = _zend_xml_globals {
+pub static xml_globals: php_zend_helpers::SyncCell<zend_xml_globals> = php_zend_helpers::SyncCell::new(_zend_xml_globals {
     default_encoding: ::core::ptr::null::<XML_Char>() as *mut XML_Char,
-};
+});
 pub const XML_MAXLEVEL: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
 static xml_parser_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
@@ -1022,7 +1022,7 @@ pub static mut xml_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_XML_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_xml_globals>() as size_t,
-        globals_ptr: &raw const xml_globals as *mut zend_xml_globals
+        globals_ptr: (xml_globals.as_ptr() as *const _) as *mut zend_xml_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_xml_globals, ()>,
@@ -1079,11 +1079,11 @@ static xml_encodings: php_zend_helpers::SyncStatic<[xml_encoding; 4]> = php_zend
         },
     ]
 });
-static mut php_xml_mem_hdlrs: XML_Memory_Handling_Suite = XML_Memory_Handling_Suite {
+static php_xml_mem_hdlrs: php_zend_helpers::SyncCell<XML_Memory_Handling_Suite> = php_zend_helpers::SyncCell::new(XML_Memory_Handling_Suite {
     malloc_fcn: None,
     realloc_fcn: None,
     free_fcn: None,
-};
+});
 pub unsafe fn zm_globals_ctor_xml(mut xml_globals_0: *mut zend_xml_globals) {
     (*xml_globals_0).default_encoding = b"UTF-8\0" as *const u8
         as *const ::core::ffi::c_char as *mut XML_Char;
@@ -1204,16 +1204,16 @@ pub unsafe fn zm_startup_xml(
            ,
     );
     register_xml_symbols(module_number);
-    php_xml_mem_hdlrs.malloc_fcn = Some(
+    (*php_xml_mem_hdlrs.as_ptr()).malloc_fcn = Some(
         php_xml_malloc_wrapper
            ,
     );
-    php_xml_mem_hdlrs.realloc_fcn = Some(
+    (*php_xml_mem_hdlrs.as_ptr()).realloc_fcn = Some(
         php_xml_realloc_wrapper
            ,
     )
        ;
-    php_xml_mem_hdlrs.free_fcn = Some(
+    (*php_xml_mem_hdlrs.as_ptr()).free_fcn = Some(
         php_xml_free_wrapper,
     );
     return SUCCESS;
@@ -2908,7 +2908,7 @@ unsafe fn php_xml_parser_create_impl(
     }
     if php_zend_type_core::ptr_is_present(encoding_param.is_null()) {
         if php_zend_type_core::value_is_zero((*encoding_param).len) {
-            encoding = xml_globals.default_encoding;
+            encoding = (*xml_globals.as_ptr()).default_encoding;
             auto_detect = 1 as ::core::ffi::c_int;
         } else if (*encoding_param).len
             == (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as usize)
@@ -2958,7 +2958,7 @@ unsafe fn php_xml_parser_create_impl(
             return;
         }
     } else {
-        encoding = xml_globals.default_encoding;
+        encoding = (*xml_globals.as_ptr()).default_encoding;
     }
     if php_zend_type_core::value_is_nonzero(ns_support) && php_zend_type_core::ptr_is_absent(ns_param.is_null()) {
         ns_param = b":\0" as *const u8 as *const ::core::ffi::c_char
@@ -2968,7 +2968,7 @@ unsafe fn php_xml_parser_create_impl(
     parser = xml_parser_from_obj((*return_value).value.obj as *mut zend_object);
     (*parser).parser = php_XML_ParserCreate_MM(
         if php_zend_type_core::value_is_nonzero(auto_detect) { ::core::ptr::null_mut::<XML_Char>() } else { encoding },
-        &raw mut php_xml_mem_hdlrs,
+        php_xml_mem_hdlrs.as_ptr(),
         ns_param as *mut XML_Char,
     );
     (*parser).target_encoding = encoding;

@@ -4937,7 +4937,7 @@ pub unsafe extern "C" fn zend_register_module_ex(
     );
     let mut module_number: ::core::ffi::c_int = zend_next_free_module();
     lcname =
-        zend_new_interned_string.expect("non-null function pointer")(lcname as *mut zend_string)
+        (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(lcname as *mut zend_string)
             as *mut zend_string;
     module_ptr = zend_hash_add_ptr(
         &raw mut module_registry,
@@ -5558,7 +5558,7 @@ unsafe fn zend_normalize_internal_type(mut type_0: *mut zend_type) {
     loop {
         current = _cur;
         if (*current).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
-            let mut name: *mut zend_string = zend_new_interned_string
+            let mut name: *mut zend_string = zend_new_interned_string.get()
                 .expect("non-null function pointer")(
                 (*current).ptr as *mut zend_string
             ) as *mut zend_string;
@@ -5579,7 +5579,7 @@ unsafe fn zend_normalize_internal_type(mut type_0: *mut zend_type) {
             loop {
                 inner = _cur_0;
                 if (*inner).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
-                    let mut name_0: *mut zend_string = zend_new_interned_string
+                    let mut name_0: *mut zend_string = zend_new_interned_string.get()
                         .expect("non-null function pointer")(
                         (*inner).ptr as *mut zend_string
                     ) as *mut zend_string;
@@ -5891,7 +5891,7 @@ pub unsafe extern "C" fn zend_register_functions(
             (*internal_function).function_name,
             type_0 == MODULE_PERSISTENT,
         );
-        lowercase_name = zend_new_interned_string.expect("non-null function pointer")(
+        lowercase_name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
             lowercase_name as *mut zend_string,
         ) as *mut zend_string;
         reg_function = malloc(::core::mem::size_of::<zend_internal_function>() as size_t)
@@ -6639,7 +6639,7 @@ unsafe fn do_register_internal_class(
         (*orig_class_entry).name,
         (*executor_globals.current_module).type_0 as ::core::ffi::c_int == MODULE_PERSISTENT,
     );
-    lowercase_name = zend_new_interned_string.expect("non-null function pointer")(
+    lowercase_name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
         lowercase_name as *mut zend_string,
     ) as *mut zend_string;
     zend_hash_update_ptr(
@@ -6802,7 +6802,7 @@ pub unsafe extern "C" fn zend_register_class_alias_ex(
         b"a class alias\0" as *const u8 as *const ::core::ffi::c_char,
     );
     lcname =
-        zend_new_interned_string.expect("non-null function pointer")(lcname as *mut zend_string)
+        (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(lcname as *mut zend_string)
             as *mut zend_string;
     zv.value.ptr = ce as *mut ::core::ffi::c_void;
     zv.u1.type_info = IS_ALIAS_PTR as uint32_t;
@@ -9195,7 +9195,7 @@ pub unsafe extern "C" fn zend_declare_typed_property(
     }
     if crate::zend_type_core::flags_any_set((*ce).type_0 as ::core::ffi::c_int, ZEND_INTERNAL_CLASS) {
         if is_persistent_class(ce) {
-            name = zend_new_interned_string.expect("non-null function pointer")(zend_string_copy(
+            name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(zend_string_copy(
                 name as *mut zend_string,
             )) as *mut zend_string;
         }
@@ -9225,7 +9225,7 @@ pub unsafe extern "C" fn zend_declare_typed_property(
             is_persistent_class(ce),
         );
     }
-    (*property_info).name = zend_new_interned_string.expect("non-null function pointer")(
+    (*property_info).name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
         (*property_info).name as *mut zend_string,
     ) as *mut zend_string;
     (*property_info).flags = access_type as uint32_t;

@@ -968,10 +968,10 @@ pub const ZEND_INI_STAGE_SHUTDOWN: ::core::ffi::c_int =
 pub const ZEND_MAX_ALLOWED_STACK_SIZE_UNCHECKED: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut global_map_ptr_last: size_t = 0 as size_t;
 static mut startup_done: bool = false_0 != 0;
-pub static mut zend_uv: zend_utility_values = _zend_utility_values { html_errors: false };
+pub static zend_uv: php_zend_helpers::SyncCell<zend_utility_values> = php_zend_helpers::SyncCell::new(_zend_utility_values { html_errors: false });
 pub static zend_dtrace_enabled: bool = false;
 pub static zend_version_info: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
-pub static mut zend_version_info_length: uint32_t = 0;
+pub static zend_version_info_length: php_zend_helpers::SyncCell<uint32_t> = php_zend_helpers::SyncCell::new(0);
 pub const ZEND_CORE_VERSION_INFO: [::core::ffi::c_char; 58] = { const __S: &[u8; 58] = b"Zend Engine v4.5.14-dev, Copyright (c) Zend Technologies\n\0"; let mut __a = [0 as ::core::ffi::c_char; 58]; let mut __i = 0usize; while __i < 58 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PRINT_ZVAL_INDENT: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[no_mangle]
@@ -1377,7 +1377,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 14]> = php
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_signal_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_signal_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2196,8 +2196,8 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
        ;
     zend_vm_init();
     zend_version_info.set(strdup(ZEND_CORE_VERSION_INFO.as_ptr()));
-    zend_version_info_length = (::core::mem::size_of::<[::core::ffi::c_char; 58]>() as usize)
-        .wrapping_sub(1 as usize) as uint32_t;
+    zend_version_info_length.set((::core::mem::size_of::<[::core::ffi::c_char; 58]>() as usize)
+        .wrapping_sub(1 as usize) as uint32_t);
     compiler_globals.function_table =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
     compiler_globals.class_table =
@@ -2237,7 +2237,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
         true,
     );
     zend_init_rsrc_list_dtors();
-    ini_scanner_globals_ctor((&raw mut ini_scanner_globals) as *mut _);
+    ini_scanner_globals_ctor((ini_scanner_globals.as_ptr()) as *mut _);
     php_scanner_globals_ctor(&raw mut language_scanner_globals);
     zend_set_default_compile_time_values();
     compiler_globals.map_ptr_real_base = NULL_0;
@@ -2384,7 +2384,7 @@ pub unsafe fn zend_shutdown() {
     startup_done = false_0 != 0;
 }
 pub unsafe fn zend_set_utility_values(mut utility_values: *mut zend_utility_values) {
-    zend_uv = *utility_values;
+    zend_uv.set(*utility_values);
 }
 pub unsafe fn zenderror(mut error: *const ::core::ffi::c_char) {
     compiler_globals.parse_error = 0 as uint8_t;
@@ -2451,12 +2451,12 @@ pub unsafe extern "C" fn zend_append_version_info(mut extension: *const zend_ext
     );
     zend_version_info.set(realloc(
         zend_version_info.get() as *mut ::core::ffi::c_void,
-        zend_version_info_length
+        zend_version_info_length.get()
             .wrapping_add(new_info_length)
             .wrapping_add(1 as uint32_t) as size_t,
     ) as *mut ::core::ffi::c_char);
     strncat(zend_version_info.get(), new_info, new_info_length as size_t);
-    zend_version_info_length = zend_version_info_length.wrapping_add(new_info_length);
+    zend_version_info_length.set((*zend_version_info_length.as_ptr()).wrapping_add(new_info_length));
     free(new_info as *mut ::core::ffi::c_void);
 }
 pub unsafe fn get_zend_version() -> *const ::core::ffi::c_char {

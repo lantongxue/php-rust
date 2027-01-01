@@ -38,4 +38,4 @@ pub type _php_stream_context = php_zend_layout::PhpStreamContext<zval, zend_reso
 pub type php_stream_context = _php_stream_context;
 pub type hostent = php_zend_layout::Hostent;
 pub type php_file_globals = php_zend_layout::PhpFileGlobals<HashTable, php_stream_context, hostent>;
-pub static mut file_globals: php_file_globals = unsafe { ::core::mem::zeroed() };
+pub static file_globals: php_zend_helpers::SyncCell<php_file_globals> = php_zend_helpers::SyncCell::new(unsafe { ::core::mem::zeroed() });

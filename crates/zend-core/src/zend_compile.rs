@@ -1824,7 +1824,7 @@ unsafe fn zend_build_runtime_definition_key(
         start_lineno,
         fresh25,
     );
-    return zend_new_interned_string.expect("non-null function pointer")(result as *mut zend_string)
+    return (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(result as *mut zend_string)
         as *mut zend_string;
 }
 unsafe fn zend_get_unqualified_name(
@@ -2741,7 +2741,7 @@ unsafe fn lookup_cv(mut name: *mut zend_string) -> ::core::ffi::c_int {
         as ::core::ffi::c_int;
 }
 pub unsafe fn zval_make_interned_string(mut zv: *mut zval) -> *mut zend_string {
-    (*zv).value.str_0 = zend_new_interned_string.expect("non-null function pointer")(
+    (*zv).value.str_0 = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
         (*zv).value.str_0 as *mut zend_string,
     ) as *mut zend_string;
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*(*zv).value.str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
@@ -6080,7 +6080,7 @@ unsafe fn zend_try_compile_cv(
         {
             name = zval_make_interned_string(zv);
         } else {
-            name = zend_new_interned_string.expect("non-null function pointer")(
+            name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
                 zval_get_string_func(zv) as *mut zend_string,
             ) as *mut zend_string;
         }
@@ -13329,7 +13329,7 @@ unsafe fn zend_compile_single_typename(mut ast: *mut zend_ast) -> zend_type {
                     );
                 }
             }
-            class_name = zend_new_interned_string.expect("non-null function pointer")(
+            class_name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
                 class_name as *mut zend_string,
             ) as *mut zend_string;
             zend_alloc_ce_cache(class_name as *mut zend_string);
@@ -15545,7 +15545,7 @@ unsafe fn zend_begin_method_decl(
     (*op_array).function_name = zend_string_copy(name as *mut zend_string);
     lcname = zend_string_tolower(name);
     lcname =
-        zend_new_interned_string.expect("non-null function pointer")(lcname as *mut zend_string)
+        (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(lcname as *mut zend_string)
             as *mut zend_string;
     if zend_hash_add_ptr(
         &raw mut (*ce).function_table,
@@ -17421,7 +17421,7 @@ unsafe fn zend_generate_anon_class_name(
         fresh28,
     );
     zend_string_release(prefix as *mut zend_string);
-    return zend_new_interned_string.expect("non-null function pointer")(result as *mut zend_string)
+    return (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(result as *mut zend_string)
         as *mut zend_string;
 }
 unsafe fn zend_compile_enum_backing_type(
@@ -17489,7 +17489,7 @@ unsafe fn zend_compile_class_decl(
         zend_assert_valid_class_name(unqualified_name, type_0);
         name = zend_prefix_with_ns(unqualified_name);
         name =
-            zend_new_interned_string.expect("non-null function pointer")(name as *mut zend_string)
+            (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(name as *mut zend_string)
                 as *mut zend_string;
         lcname = zend_string_tolower(name);
         if crate::zend_type_core::ptr_is_present(compiler_globals.file_context.imports.is_null()) {
@@ -17529,7 +17529,7 @@ unsafe fn zend_compile_class_decl(
         }
     }
     lcname =
-        zend_new_interned_string.expect("non-null function pointer")(lcname as *mut zend_string)
+        (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(lcname as *mut zend_string)
             as *mut zend_string;
     (*ce).type_0 = ZEND_USER_CLASS as ::core::ffi::c_char;
     (*ce).name = name;
@@ -18243,7 +18243,7 @@ unsafe fn zend_compile_use(mut ast: *mut zend_ast) {
             zend_check_already_in_use(type_0, old_name, new_name, lookup_name);
         }
         zend_string_addref(old_name as *mut zend_string);
-        old_name = zend_new_interned_string.expect("non-null function pointer")(
+        old_name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
             old_name as *mut zend_string,
         ) as *mut zend_string;
         if zend_hash_add_ptr(
@@ -18364,7 +18364,7 @@ unsafe fn zend_compile_const_decl(mut ast: *mut zend_ast) {
                 );
             }
             name = zend_prefix_with_ns(unqualified_name);
-            name = zend_new_interned_string.expect("non-null function pointer")(
+            name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
                 name as *mut zend_string,
             ) as *mut zend_string;
             if crate::zend_type_core::ptr_is_present(compiler_globals.file_context.imports_const.is_null()) {

@@ -695,14 +695,14 @@ pub const ZEND_DUMP_BEFORE_OPTIMIZER: ::core::ffi::c_int =
 pub const ZEND_DUMP_AFTER_OPTIMIZER: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int;
 pub const ZEND_OPTIMIZER_MAX_REGISTERED_PASSES: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-pub static mut zend_optimizer_registered_passes: C2RustUnnamed_15 = C2RustUnnamed_15 {
+pub static zend_optimizer_registered_passes: php_zend_helpers::SyncCell<C2RustUnnamed_15> = php_zend_helpers::SyncCell::new(C2RustUnnamed_15 {
     pass: [
         None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
         None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
         None, None,
     ],
     last: 0 as ::core::ffi::c_int,
-};
+});
 pub unsafe fn zend_optimizer_collect_constant(
     mut ctx: *mut zend_optimizer_ctx,
     mut name: *mut zval,
@@ -3348,9 +3348,9 @@ unsafe fn zend_optimizer_call_registered_passes(
     mut ctx: *mut ::core::ffi::c_void,
 ) {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    while i < zend_optimizer_registered_passes.last {
-        if !zend_optimizer_registered_passes.pass[i as usize].is_none() {
-            zend_optimizer_registered_passes.pass[i as usize].expect("non-null function pointer")(
+    while i < (*zend_optimizer_registered_passes.as_ptr()).last {
+        if !(*zend_optimizer_registered_passes.as_ptr()).pass[i as usize].is_none() {
+            (*zend_optimizer_registered_passes.as_ptr()).pass[i as usize].expect("non-null function pointer")(
                 script, ctx,
             );
         }
@@ -3667,13 +3667,13 @@ pub unsafe fn zend_optimizer_register_pass(
     if pass.is_none() {
         return -(1 as ::core::ffi::c_int);
     }
-    if zend_optimizer_registered_passes.last == ZEND_OPTIMIZER_MAX_REGISTERED_PASSES {
+    if (*zend_optimizer_registered_passes.as_ptr()).last == ZEND_OPTIMIZER_MAX_REGISTERED_PASSES {
         return -(1 as ::core::ffi::c_int);
     }
-    let fresh0 = zend_optimizer_registered_passes.last;
-    zend_optimizer_registered_passes.last = zend_optimizer_registered_passes.last + 1;
-    zend_optimizer_registered_passes.pass[fresh0 as usize] = pass;
-    return zend_optimizer_registered_passes.last;
+    let fresh0 = (*zend_optimizer_registered_passes.as_ptr()).last;
+    (*zend_optimizer_registered_passes.as_ptr()).last = (*zend_optimizer_registered_passes.as_ptr()).last + 1;
+    (*zend_optimizer_registered_passes.as_ptr()).pass[fresh0 as usize] = pass;
+    return (*zend_optimizer_registered_passes.as_ptr()).last;
 }
 
 pub unsafe fn zend_optimizer_startup() -> zend_result {

@@ -481,15 +481,15 @@ unsafe fn zend_test_fiber_resume(
     mut value: *mut zval,
     mut exception: bool,
 ) -> zend_fiber_transfer {
-    let mut previous: *mut zend_test_fiber = zend_test_globals.active_fiber;
+    let mut previous: *mut zend_test_fiber = (*zend_test_globals.as_ptr()).active_fiber;
     (*fiber).caller = executor_globals.current_fiber_context;
-    zend_test_globals.active_fiber = fiber;
+    (*zend_test_globals.as_ptr()).active_fiber = fiber;
     let mut transfer: zend_fiber_transfer = zend_test_fiber_switch_to(
         (*fiber).previous,
         value,
         exception,
     );
-    zend_test_globals.active_fiber = previous;
+    (*zend_test_globals.as_ptr()).active_fiber = previous;
     return transfer;
 }
 unsafe fn zend_test_fiber_suspend(
@@ -502,7 +502,7 @@ unsafe fn zend_test_fiber_suspend(
     return zend_test_fiber_switch_to(caller, value, false_0 != 0);
 }
 unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
-    let mut fiber: *mut zend_test_fiber = zend_test_globals.active_fiber;
+    let mut fiber: *mut zend_test_fiber = (*zend_test_globals.as_ptr()).active_fiber;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -617,7 +617,7 @@ unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
         (*(*fiber).target).fci.params = &raw mut (*(*fiber).target).result;
         (*(*fiber).target).fci.param_count = 1 as uint32_t;
         (*(*fiber).target).caller = (*fiber).caller;
-        zend_test_globals.active_fiber = (*fiber).target;
+        (*zend_test_globals.as_ptr()).active_fiber = (*fiber).target;
     } else {
         (*transfer).context = (*fiber).caller;
     }
@@ -1024,7 +1024,7 @@ unsafe fn zim__ZendTestFiber_suspend(
         }
         return;
     }
-    let mut fiber: *mut zend_test_fiber = zend_test_globals.active_fiber;
+    let mut fiber: *mut zend_test_fiber = (*zend_test_globals.as_ptr()).active_fiber;
     let mut transfer: zend_fiber_transfer = zend_test_fiber_suspend(fiber, value);
     if php_zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int)
     {

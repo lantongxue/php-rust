@@ -486,7 +486,7 @@ unsafe fn error_message_from_code(
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
-static mut ctrl_commands: [xdebug_ctrl_cmd; 3] = {
+static ctrl_commands: php_zend_helpers::SyncCell<[xdebug_ctrl_cmd; 3]> = php_zend_helpers::SyncCell::new({
     [
         xdebug_ctrl_cmd {
             name: b"ps\0" as *const u8 as *const ::core::ffi::c_char,
@@ -510,11 +510,11 @@ static mut ctrl_commands: [xdebug_ctrl_cmd; 3] = {
             flags: 0,
         },
     ]
-};
+});
 unsafe fn lookup_cmd(
     mut cmd: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_ctrl_cmd {
-    let mut ptr: *mut xdebug_ctrl_cmd = &raw mut ctrl_commands as *mut xdebug_ctrl_cmd;
+    let mut ptr: *mut xdebug_ctrl_cmd = ctrl_commands.as_ptr() as *mut xdebug_ctrl_cmd;
     while php_zend_type_core::ptr_is_present((*ptr).name.is_null()) {
         if strcmp((*ptr).name, cmd) == 0 as ::core::ffi::c_int {
             return ptr;

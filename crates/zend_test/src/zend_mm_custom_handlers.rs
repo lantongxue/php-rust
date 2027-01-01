@@ -212,12 +212,12 @@ pub type zend_zend_test_globals = _zend_zend_test_globals;
 pub const MODULE_TEMPORARY: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub unsafe fn observe_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut ptr: *mut ::core::ffi::c_void = NULL;
-    if zend_test_globals.custom_malloc.is_some() {
-        zend_mm_set_heap(zend_test_globals.original_heap);
-        ptr = zend_test_globals.custom_malloc.expect("non-null function pointer")(size);
-        zend_mm_set_heap(zend_test_globals.observed_heap);
+    if (*zend_test_globals.as_ptr()).custom_malloc.is_some() {
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
+        ptr = (*zend_test_globals.as_ptr()).custom_malloc.expect("non-null function pointer")(size);
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).observed_heap);
     } else {
-        ptr = _zend_mm_alloc(zend_test_globals.original_heap, size);
+        ptr = _zend_mm_alloc((*zend_test_globals.as_ptr()).original_heap, size);
     }
     printf(
         b"Allocated %zu bytes at %p\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -227,12 +227,12 @@ pub unsafe fn observe_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     return ptr;
 }
 pub unsafe fn observe_free(mut ptr: *mut ::core::ffi::c_void) {
-    if zend_test_globals.custom_free.is_some() {
-        zend_mm_set_heap(zend_test_globals.original_heap);
-        zend_test_globals.custom_free.expect("non-null function pointer")(ptr);
-        zend_mm_set_heap(zend_test_globals.observed_heap);
+    if (*zend_test_globals.as_ptr()).custom_free.is_some() {
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
+        (*zend_test_globals.as_ptr()).custom_free.expect("non-null function pointer")(ptr);
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).observed_heap);
     } else {
-        _zend_mm_free(zend_test_globals.original_heap, ptr);
+        _zend_mm_free((*zend_test_globals.as_ptr()).original_heap, ptr);
     }
     printf(b"Freed memory at %p\n\0" as *const u8 as *const ::core::ffi::c_char, ptr);
 }
@@ -243,14 +243,14 @@ pub unsafe fn observe_realloc(
     let mut new_ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
-    if zend_test_globals.custom_realloc.is_some() {
-        zend_mm_set_heap(zend_test_globals.original_heap);
-        new_ptr = zend_test_globals
+    if (*zend_test_globals.as_ptr()).custom_realloc.is_some() {
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
+        new_ptr = zend_test_globals.get()
             .custom_realloc
             .expect("non-null function pointer")(ptr, size);
-        zend_mm_set_heap(zend_test_globals.observed_heap);
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).observed_heap);
     } else {
-        new_ptr = _zend_mm_realloc(zend_test_globals.original_heap, ptr, size);
+        new_ptr = _zend_mm_realloc((*zend_test_globals.as_ptr()).original_heap, ptr, size);
     }
     printf(
         b"Realloc of %zu bytes from %p to %p\n\0" as *const u8
@@ -263,12 +263,12 @@ pub unsafe fn observe_realloc(
 }
 pub unsafe fn observe_gc() -> size_t {
     let mut size: size_t = 0 as size_t;
-    if zend_test_globals.custom_gc.is_some() {
-        zend_mm_set_heap(zend_test_globals.original_heap);
-        size = zend_test_globals.custom_gc.expect("non-null function pointer")();
-        zend_mm_set_heap(zend_test_globals.observed_heap);
+    if (*zend_test_globals.as_ptr()).custom_gc.is_some() {
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
+        size = (*zend_test_globals.as_ptr()).custom_gc.expect("non-null function pointer")();
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).observed_heap);
     } else {
-        size = zend_mm_gc(zend_test_globals.original_heap);
+        size = zend_mm_gc((*zend_test_globals.as_ptr()).original_heap);
     }
     printf(
         b"ZendMM GC freed %zu bytes\0" as *const u8 as *const ::core::ffi::c_char,
@@ -277,14 +277,14 @@ pub unsafe fn observe_gc() -> size_t {
     return size;
 }
 pub unsafe fn observe_shutdown(mut full: bool, mut silent: bool) {
-    if zend_test_globals.custom_shutdown.is_some() {
-        zend_mm_set_heap(zend_test_globals.original_heap);
-        zend_test_globals
+    if (*zend_test_globals.as_ptr()).custom_shutdown.is_some() {
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
+        zend_test_globals.get()
             .custom_shutdown
             .expect("non-null function pointer")(full, silent);
-        zend_mm_set_heap(zend_test_globals.observed_heap);
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).observed_heap);
     } else {
-        zend_mm_shutdown(zend_test_globals.original_heap, full, silent);
+        zend_mm_shutdown((*zend_test_globals.as_ptr()).original_heap, full, silent);
     }
     printf(
         b"Shutdown happened: full -> %d, silent -> %d\n\0" as *const u8
@@ -294,32 +294,32 @@ pub unsafe fn observe_shutdown(mut full: bool, mut silent: bool) {
     );
 }
 pub unsafe fn zend_test_mm_custom_handlers_init() {
-    if php_zend_type_core::ptr_is_present(zend_test_globals.observed_heap.is_null()) {
+    if php_zend_type_core::ptr_is_present((*zend_test_globals.as_ptr()).observed_heap.is_null()) {
         return;
     }
-    zend_test_globals.original_heap = zend_mm_get_heap();
-    if zend_mm_is_custom_heap(zend_test_globals.original_heap) {
+    (*zend_test_globals.as_ptr()).original_heap = zend_mm_get_heap();
+    if zend_mm_is_custom_heap((*zend_test_globals.as_ptr()).original_heap) {
         zend_mm_get_custom_handlers_ex(
-            zend_test_globals.original_heap,
-            &raw mut zend_test_globals.custom_malloc,
-            &raw mut zend_test_globals.custom_free,
-            &raw mut zend_test_globals.custom_realloc,
-            &raw mut zend_test_globals.custom_gc,
-            &raw mut zend_test_globals.custom_shutdown,
+            (*zend_test_globals.as_ptr()).original_heap,
+            &raw mut (*zend_test_globals.as_ptr()).custom_malloc,
+            &raw mut (*zend_test_globals.as_ptr()).custom_free,
+            &raw mut (*zend_test_globals.as_ptr()).custom_realloc,
+            &raw mut (*zend_test_globals.as_ptr()).custom_gc,
+            &raw mut (*zend_test_globals.as_ptr()).custom_shutdown,
         );
     }
     printf(
         b"Prev handlers at %p, %p, %p, %p, %p\n\0" as *const u8
             as *const ::core::ffi::c_char,
-        zend_test_globals.custom_malloc,
-        zend_test_globals.custom_free,
-        zend_test_globals.custom_realloc,
-        zend_test_globals.custom_gc,
-        zend_test_globals.custom_shutdown,
+        (*zend_test_globals.as_ptr()).custom_malloc,
+        (*zend_test_globals.as_ptr()).custom_free,
+        (*zend_test_globals.as_ptr()).custom_realloc,
+        (*zend_test_globals.as_ptr()).custom_gc,
+        (*zend_test_globals.as_ptr()).custom_shutdown,
     );
-    zend_test_globals.observed_heap = zend_mm_startup();
+    (*zend_test_globals.as_ptr()).observed_heap = zend_mm_startup();
     zend_mm_set_custom_handlers_ex(
-        zend_test_globals.observed_heap,
+        (*zend_test_globals.as_ptr()).observed_heap,
         Some(observe_malloc),
         Some(observe_free),
         Some(
@@ -329,40 +329,40 @@ pub unsafe fn zend_test_mm_custom_handlers_init() {
         Some(observe_gc),
         Some(observe_shutdown),
     );
-    zend_mm_set_heap(zend_test_globals.observed_heap);
+    zend_mm_set_heap((*zend_test_globals.as_ptr()).observed_heap);
     printf(
         b"Heap at %p installed in ZendMM (orig at %p)\n\0" as *const u8
             as *const ::core::ffi::c_char,
-        zend_test_globals.observed_heap,
-        zend_test_globals.original_heap,
+        (*zend_test_globals.as_ptr()).observed_heap,
+        (*zend_test_globals.as_ptr()).original_heap,
     );
 }
 pub unsafe fn zend_test_mm_custom_handlers_shutdown() {
-    if php_zend_type_core::ptr_is_absent(zend_test_globals.observed_heap.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*zend_test_globals.as_ptr()).observed_heap.is_null()) {
         return;
     }
-    zend_mm_set_heap(zend_test_globals.original_heap);
+    zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
     zend_mm_set_custom_handlers_ex(
-        zend_test_globals.observed_heap,
+        (*zend_test_globals.as_ptr()).observed_heap,
         None,
         None,
         None,
         None,
         None,
     );
-    zend_mm_shutdown(zend_test_globals.observed_heap, true_0 != 0, true_0 != 0);
-    zend_test_globals.observed_heap = ::core::ptr::null_mut::<zend_mm_heap>();
+    zend_mm_shutdown((*zend_test_globals.as_ptr()).observed_heap, true_0 != 0, true_0 != 0);
+    (*zend_test_globals.as_ptr()).observed_heap = ::core::ptr::null_mut::<zend_mm_heap>();
     printf(
         b"Prev heap at %p restored in ZendMM\n\0" as *const u8
             as *const ::core::ffi::c_char,
-        zend_test_globals.original_heap,
+        (*zend_test_globals.as_ptr()).original_heap,
     );
 }
 pub unsafe fn zend_test_mm_custom_handlers_rshutdown() {
     zend_test_mm_custom_handlers_shutdown();
 }
 pub unsafe fn zend_test_mm_custom_handlers_rinit() {
-    if php_zend_type_core::value_is_nonzero(zend_test_globals.zend_mm_custom_handlers_enabled) {
+    if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).zend_mm_custom_handlers_enabled) {
         zend_test_mm_custom_handlers_init();
     }
 }
@@ -395,7 +395,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_
                    ,
             ),
             mh_arg1: 184 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(

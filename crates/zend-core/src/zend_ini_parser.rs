@@ -480,7 +480,7 @@ unsafe fn zend_ini_do_op(
             i_result = 0 as ::core::ffi::c_int;
         }
     }
-    if ini_scanner_globals.scanner_mode != ZEND_INI_SCANNER_TYPED {
+    if (*ini_scanner_globals.as_ptr()).scanner_mode != ZEND_INI_SCANNER_TYPED {
         str_len = sprintf(
             &raw mut str_result as *mut ::core::ffi::c_char,
             b"%d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -899,7 +899,7 @@ unsafe fn convert_to_number(
     return FAILURE;
 }
 unsafe fn normalize_value(mut zv: *mut zval) {
-    if ini_scanner_globals.scanner_mode != ZEND_INI_SCANNER_TYPED {
+    if (*ini_scanner_globals.as_ptr()).scanner_mode != ZEND_INI_SCANNER_TYPED {
         return;
     }
     if (*zv).u2.extra == INI_ZVAL_IS_NUMBER as uint32_t

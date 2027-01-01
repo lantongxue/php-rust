@@ -941,7 +941,7 @@ pub static xdebug_breakpoint_types: php_zend_helpers::SyncStatic<[xdebug_breakpo
     },
 ]);
 pub const XDEBUG_DBGP_SCAN_RANGE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = {
+static dbgp_commands: php_zend_helpers::SyncCell<[xdebug_dbgp_cmd; 29]> = php_zend_helpers::SyncCell::new({
     [
         xdebug_dbgp_cmd {
             name: b"breakpoint_get\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1203,7 +1203,7 @@ static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = {
             flags: 0,
         },
     ]
-};
+});
 unsafe fn add_path_map_action_facet(
     mut container: *mut xdebug_xml_node,
     mut action: ::core::ffi::c_int,
@@ -1376,7 +1376,7 @@ unsafe fn map_remote_brkinfo_to_local(
 unsafe fn lookup_cmd(
     mut cmd: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_dbgp_cmd {
-    let mut ptr: *mut xdebug_dbgp_cmd = &raw mut dbgp_commands as *mut xdebug_dbgp_cmd;
+    let mut ptr: *mut xdebug_dbgp_cmd = dbgp_commands.as_ptr() as *mut xdebug_dbgp_cmd;
     while !(*ptr).name.is_null() {
         if strcmp((*ptr).name, cmd) == 0 as ::core::ffi::c_int {
             return ptr;

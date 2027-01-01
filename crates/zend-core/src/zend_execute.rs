@@ -12180,8 +12180,7 @@ pub const SPEC_RULE_COMMUTATIVE: ::core::ffi::c_int = 0x800000 as ::core::ffi::c
 pub const SPEC_RULE_ISSET: ::core::ffi::c_int = 0x1000000 as ::core::ffi::c_int;
 pub const SPEC_RULE_OBSERVER: ::core::ffi::c_int = 0x2000000 as ::core::ffi::c_int;
 static zend_spec_handlers: php_zend_helpers::SyncCell<*const uint32_t> = php_zend_helpers::SyncCell::new(::core::ptr::null::<uint32_t>());
-static mut zend_opcode_handlers: *const zend_vm_opcode_handler_t =
-    ::core::ptr::null::<zend_vm_opcode_handler_t>();
+static zend_opcode_handlers: php_zend_helpers::SyncCell<*const zend_vm_opcode_handler_t> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_vm_opcode_handler_t>());
 static zend_handlers_count: ::core::ffi::c_int = (::core::mem::size_of::<[zend_vm_opcode_handler_func_t; 3494]>() as usize)
         .wrapping_div(::core::mem::size_of::<zend_vm_opcode_handler_func_t>() as usize)
         as ::core::ffi::c_int;
@@ -161782,7 +161781,7 @@ unsafe fn ZEND_NULL_HANDLER(
 // ZEND_VM_ENTER_BIT marking frame switches). The bridge below
 // presents the HYBRID convention at every handler address stored
 // in an opline:
-// - zend_vm_init fills zend_opcode_handlers with per-handler
+// - zend_vm_init fills zend_opcode_handlers.get() with per-handler
 //   trampolines (mmap'd: mov rax, imm64 rust_handler; jmp generic)
 //   instead of the raw Rust handler addresses, so opline->handler
 //   is always HYBRID-convention (JIT orig_handler fallbacks,
@@ -162090,8 +162089,7 @@ unsafe fn zend_vm_init_hybrid_trampolines(
     hybrid_halt_op.handler = ::core::mem::transmute::<usize, zend_vm_opcode_handler_t>(
         php_rust_halt_trampoline as usize,
     );
-    zend_opcode_handlers =
-        &raw const hybrid_trampoline_handlers as *const zend_vm_opcode_handler_t;
+    zend_opcode_handlers.set(&raw const hybrid_trampoline_handlers as *const zend_vm_opcode_handler_t);
 }
 
 #[no_mangle]
@@ -176482,7 +176480,7 @@ unsafe fn init_opcode_serialiser() {
         zend_hash_index_add(
             zend_handlers_table.get(),
             ::core::mem::transmute::<zend_vm_opcode_handler_t, uintptr_t>(
-                *zend_opcode_handlers.offset(i as isize),
+                *(*zend_opcode_handlers.as_ptr()).offset(i as isize),
             ) as zend_long as zend_ulong,
             &raw mut tmp,
         );
@@ -176506,7 +176504,7 @@ pub unsafe extern "C" fn zend_serialize_opcode_handler(mut op: *mut zend_op) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_deserialize_opcode_handler(mut op: *mut zend_op) {
-    (*op).handler = *zend_opcode_handlers
+    (*op).handler = *zend_opcode_handlers.get()
         .offset(
             ::core::mem::transmute::<zend_vm_opcode_handler_t, uintptr_t>((*op).handler) as isize,
         );
@@ -176609,7 +176607,7 @@ unsafe fn zend_vm_get_opcode_handler(
     mut opcode: uint8_t,
     mut op: *const zend_op,
 ) -> zend_vm_opcode_handler_t {
-    return *zend_opcode_handlers.offset(zend_vm_get_opcode_handler_idx(
+    return *(*zend_opcode_handlers.as_ptr()).offset(zend_vm_get_opcode_handler_idx(
         *zend_spec_handlers.get().offset(opcode as isize),
         op,
     ) as isize);
@@ -176622,7 +176620,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler(mut op: *mut zend_op) {
             zend_swap_operands(&mut *(op));
         }
     }
-    (*op).handler = *zend_opcode_handlers.offset(zend_vm_get_opcode_handler_idx(
+    (*op).handler = *(*zend_opcode_handlers.as_ptr()).offset(zend_vm_get_opcode_handler_idx(
         *zend_spec_handlers.get().offset(opcode as isize),
         op,
     ) as isize);
@@ -177114,7 +177112,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
         }
         _ => {}
     }
-    (*op).handler = *zend_opcode_handlers.offset(zend_vm_get_opcode_handler_idx(spec, op) as isize);
+    (*op).handler = *(*zend_opcode_handlers.as_ptr()).offset(zend_vm_get_opcode_handler_idx(spec, op) as isize);
 }
 #[no_mangle]
 pub unsafe fn zend_vm_call_opcode_handler(

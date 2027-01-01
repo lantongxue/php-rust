@@ -1101,7 +1101,7 @@ unsafe fn zend_optimize_block(
                             (*op_array).literals.offset((*opline).op1.constant as isize)
                                 as *mut zval;
                         let mut __s: *mut zend_string =
-                            zend_new_interned_string.expect("non-null function pointer")(
+                            (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
                                 (*(*op_array)
                                     .literals
                                     .offset((*last_op).op1.constant as isize))
@@ -1812,7 +1812,7 @@ unsafe fn zend_optimize_block(
                             let mut __z_0: *mut zval =
                                 (*op_array).literals.offset((*opline).op2.constant as isize)
                                     as *mut zval;
-                            let mut __s_0: *mut zend_string = zend_new_interned_string
+                            let mut __s_0: *mut zend_string = zend_new_interned_string.get()
                                 .expect("non-null function pointer")(
                                 (*(*op_array).literals.offset((*src).op2.constant as isize))
                                     .value

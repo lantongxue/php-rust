@@ -1020,7 +1020,7 @@ fn zend_call_stack_limit(
 }
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const LOG_DEBUG: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
-pub static mut zend_test_globals: zend_zend_test_globals = _zend_zend_test_globals {
+pub static zend_test_globals: php_zend_helpers::SyncCell<zend_zend_test_globals> = php_zend_helpers::SyncCell::new(_zend_zend_test_globals {
     observer_enabled: 0,
     observer_show_output: 0,
     observer_observe_all: 0,
@@ -1067,7 +1067,7 @@ pub static mut zend_test_globals: zend_zend_test_globals = _zend_zend_test_globa
     custom_gc: None,
     custom_shutdown: None,
     observed_heap: ::core::ptr::null::<zend_mm_heap>() as *mut zend_mm_heap,
-};
+});
 static zend_test_interface: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -3133,7 +3133,7 @@ unsafe fn zif_zend_weakmap_attach(
         }
         return;
     }
-    if !zend_weakrefs_hash_add(zend_test_globals.global_weakmap, obj, value).is_null() {
+    if !zend_weakrefs_hash_add((*zend_test_globals.as_ptr()).global_weakmap, obj, value).is_null() {
         let mut _pz: *mut zval = value;
         if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
@@ -3217,7 +3217,7 @@ unsafe fn zif_zend_weakmap_remove(
         return;
     }
     (*return_value).u1.type_info = (if zend_weakrefs_hash_del(
-        zend_test_globals.global_weakmap,
+        (*zend_test_globals.as_ptr()).global_weakmap,
         obj,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
@@ -3236,7 +3236,7 @@ unsafe fn zif_zend_weakmap_dump(
         zend_wrong_parameters_none_error();
         return;
     }
-    let mut __arr: *mut zend_array = zend_array_dup(zend_test_globals.global_weakmap)
+    let mut __arr: *mut zend_array = zend_array_dup((*zend_test_globals.as_ptr()).global_weakmap)
         as *mut zend_array;
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
@@ -4452,7 +4452,7 @@ unsafe fn zif_zend_test_zend_ini_str(
         return;
     }
     let mut __z: *mut zval = return_value;
-    let mut __s: *mut zend_string = zend_test_globals.str_test;
+    let mut __s: *mut zend_string = (*zend_test_globals.as_ptr()).str_test;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
     {
@@ -5419,18 +5419,18 @@ pub unsafe fn zend_test_custom_malloc(
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
     has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
-    return _zend_mm_alloc(zend_test_globals.zend_orig_heap, len);
+    return _zend_mm_alloc((*zend_test_globals.as_ptr()).zend_orig_heap, len);
 }
 pub unsafe fn zend_test_custom_free(mut ptr: *mut ::core::ffi::c_void) {
     has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
-    _zend_mm_free(zend_test_globals.zend_orig_heap, ptr);
+    _zend_mm_free((*zend_test_globals.as_ptr()).zend_orig_heap, ptr);
 }
 pub unsafe fn zend_test_custom_realloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
     has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
-    return _zend_mm_realloc(zend_test_globals.zend_orig_heap, ptr, len);
+    return _zend_mm_realloc((*zend_test_globals.as_ptr()).zend_orig_heap, ptr, len);
 }
 unsafe fn zend_test_reset_heap(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
@@ -5455,14 +5455,14 @@ unsafe fn OnUpdateZendTestObserveOplineInZendMM(
     let mut int_value: ::core::ffi::c_int = zend_ini_parse_bool(new_value)
         as ::core::ffi::c_int;
     if int_value == 1 as ::core::ffi::c_int {
-        zend_test_globals.zend_test_heap = malloc(4096 as size_t) as *mut zend_mm_heap;
+        (*zend_test_globals.as_ptr()).zend_test_heap = malloc(4096 as size_t) as *mut zend_mm_heap;
         memset(
-            zend_test_globals.zend_test_heap as *mut ::core::ffi::c_void,
+            (*zend_test_globals.as_ptr()).zend_test_heap as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             4096 as size_t,
         );
         zend_mm_set_custom_handlers(
-            zend_test_globals.zend_test_heap,
+            (*zend_test_globals.as_ptr()).zend_test_heap,
             Some(
                 zend_test_custom_malloc
                    ,
@@ -5476,10 +5476,10 @@ unsafe fn OnUpdateZendTestObserveOplineInZendMM(
                    ,
             ),
         );
-        zend_test_globals.zend_orig_heap = zend_mm_get_heap();
-        zend_mm_set_heap(zend_test_globals.zend_test_heap);
+        (*zend_test_globals.as_ptr()).zend_orig_heap = zend_mm_get_heap();
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).zend_test_heap);
     } else {
-        zend_test_reset_heap(&raw mut zend_test_globals);
+        zend_test_reset_heap(zend_test_globals.as_ptr());
     }
     return OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
 }
@@ -5959,8 +5959,8 @@ unsafe fn zif_zend_test_log_err_debug(
         LOG_DEBUG,
     );
 }
-static mut zend_test_post_stream: *mut php_stream = ::core::ptr::null::<php_stream>()
-    as *mut php_stream;
+static zend_test_post_stream: php_zend_helpers::SyncCell<*mut php_stream> = php_zend_helpers::SyncCell::new(::core::ptr::null::<php_stream>()
+    as *mut php_stream);
 unsafe fn zend_test_reset_track_vars(
     mut track_vars: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
@@ -6003,7 +6003,7 @@ unsafe fn zend_test_read_post(
     mut count_bytes: size_t,
 ) -> size_t {
     let mut read_bytes: ssize_t = _php_stream_read(
-        zend_test_post_stream,
+        zend_test_post_stream.get(),
         buffer,
         count_bytes,
     );
@@ -6180,12 +6180,12 @@ unsafe fn zif_zend_test_handle_post_data(
     if php_zend_type_core::ptr_is_present(sapi_globals.rfc1867_uploaded_files.is_null()) {
         destroy_uploaded_files_hash();
     }
-    let mut old_stream: *mut php_stream = zend_test_post_stream;
+    let mut old_stream: *mut php_stream = zend_test_post_stream.get();
     let mut old_read_post: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_char, size_t, size_t> = sapi_module.read_post;
     let mut old_request_info: sapi_request_info = sapi_globals.request_info;
     let mut old_read_post_bytes: int64_t = sapi_globals.read_post_bytes;
     let mut old_post_read: ::core::ffi::c_uchar = sapi_globals.post_read;
-    zend_test_post_stream = stream;
+    zend_test_post_stream.set(stream);
     sapi_module.read_post = Some(
         zend_test_read_post
            ,
@@ -6244,7 +6244,7 @@ unsafe fn zif_zend_test_handle_post_data(
     if php_zend_type_core::ptr_is_present(sapi_globals.request_info.content_type_dup.is_null()) {
         _efree(sapi_globals.request_info.content_type_dup as *mut ::core::ffi::c_void);
     }
-    zend_test_post_stream = old_stream;
+    zend_test_post_stream.set(old_stream);
     sapi_module.read_post = old_read_post;
     sapi_globals.request_info = old_request_info;
     sapi_globals.read_post_bytes = old_read_post_bytes;
@@ -7656,7 +7656,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 104 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -7677,7 +7677,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 108 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -7698,7 +7698,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 112 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -7719,7 +7719,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 113 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -7740,7 +7740,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 120 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -7760,7 +7760,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 160 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -7779,7 +7779,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 168 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -7799,7 +7799,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 176 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"val\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -7819,7 +7819,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 128 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -7842,7 +7842,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
                    ,
             ),
             mh_arg1: 114 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zend_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zend_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -8359,13 +8359,13 @@ pub unsafe fn zm_startup_zend_test(
             );
         }
     }
-    if php_zend_type_core::value_is_nonzero(zend_test_globals.replace_zend_execute_ex) {
+    if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).replace_zend_execute_ex) {
         old_zend_execute_ex.set(zend_execute_ex);
         zend_execute_ex = Some(
             custom_zend_execute_ex,
         );
     }
-    if php_zend_type_core::value_is_nonzero(zend_test_globals.register_passes) {
+    if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).register_passes) {
         zend_optimizer_register_pass(
             Some(
                 pass1
@@ -8379,7 +8379,7 @@ pub unsafe fn zm_startup_zend_test(
             ),
         );
     }
-    if zend_test_globals.rearm_vm_interrupt {
+    if (*zend_test_globals.as_ptr()).rearm_vm_interrupt {
         zend_test_prev_interrupt_function = zend_interrupt_function;
         zend_interrupt_function = Some(
             zend_test_rearm_interrupt_function
@@ -8418,7 +8418,7 @@ pub unsafe fn zm_shutdown_zend_test(
         zend_interrupt_function = zend_test_prev_interrupt_function;
         zend_test_prev_interrupt_function = None;
     }
-    if zend_test_globals.print_stderr_mshutdown {
+    if (*zend_test_globals.as_ptr()).print_stderr_mshutdown {
         fprintf(
             stderr,
             b"[zend_test] MSHUTDOWN\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8430,7 +8430,7 @@ pub unsafe fn zm_activate_zend_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_test_globals.global_weakmap = (if false {
+    (*zend_test_globals.as_ptr()).global_weakmap = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -8501,15 +8501,15 @@ pub unsafe fn zm_activate_zend_test(
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
     _zend_hash_init(
-        zend_test_globals.global_weakmap,
+        (*zend_test_globals.as_ptr()).global_weakmap,
         8 as uint32_t,
         Some(zval_ptr_dtor),
         false,
     );
-    zend_test_globals.observer_nesting_depth = 0 as ::core::ffi::c_int;
-    zend_test_globals.observer_throw_on_vm_interrupt = false_0 != 0;
+    (*zend_test_globals.as_ptr()).observer_nesting_depth = 0 as ::core::ffi::c_int;
+    (*zend_test_globals.as_ptr()).observer_throw_on_vm_interrupt = false_0 != 0;
     zend_test_mm_custom_handlers_rinit();
-    if zend_test_globals.rearm_vm_interrupt {
+    if (*zend_test_globals.as_ptr()).rearm_vm_interrupt {
         zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
     }
     return SUCCESS;
@@ -8518,87 +8518,87 @@ pub unsafe fn zm_deactivate_zend_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_weakrefs_hash_destroy(zend_test_globals.global_weakmap);
+    zend_weakrefs_hash_destroy((*zend_test_globals.as_ptr()).global_weakmap);
     if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
-            _efree_8(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_8((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
-            _efree_16(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_16((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 24 as usize {
-            _efree_24(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_24((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 32 as usize {
-            _efree_32(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_32((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 40 as usize {
-            _efree_40(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_40((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 48 as usize {
-            _efree_48(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_48((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 56 as usize {
-            _efree_56(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_56((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 64 as usize {
-            _efree_64(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_64((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 80 as usize {
-            _efree_80(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_80((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 96 as usize {
-            _efree_96(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_96((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 112 as usize {
-            _efree_112(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_112((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 128 as usize {
-            _efree_128(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_128((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 160 as usize {
-            _efree_160(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_160((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 192 as usize {
-            _efree_192(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_192((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 224 as usize {
-            _efree_224(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_224((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 256 as usize {
-            _efree_256(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_256((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 320 as usize {
-            _efree_320(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_320((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 384 as usize {
-            _efree_384(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_384((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 448 as usize {
-            _efree_448(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_448((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 512 as usize {
-            _efree_512(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_512((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 640 as usize {
-            _efree_640(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_640((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 768 as usize {
-            _efree_768(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_768((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 896 as usize {
-            _efree_896(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_896((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1024 as usize {
-            _efree_1024(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_1024((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1280 as usize {
-            _efree_1280(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_1280((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1536 as usize {
-            _efree_1536(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_1536((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 1792 as usize {
-            _efree_1792(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_1792((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 2048 as usize {
-            _efree_2048(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_2048((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 2560 as usize {
-            _efree_2560(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_2560((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= 3072 as usize {
-            _efree_3072(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+            _efree_3072((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
         } else if ::core::mem::size_of::<HashTable>() as usize <= ZEND_MM_MAX_LARGE_SIZE
         {
             _efree_large(
-                zend_test_globals.global_weakmap as *mut ::core::ffi::c_void,
+                (*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<HashTable>() as size_t,
             );
         } else {
             _efree_huge(
-                zend_test_globals.global_weakmap as *mut ::core::ffi::c_void,
+                (*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void,
                 ::core::mem::size_of::<HashTable>() as size_t,
             );
         }
     } else {
-        _efree(zend_test_globals.global_weakmap as *mut ::core::ffi::c_void);
+        _efree((*zend_test_globals.as_ptr()).global_weakmap as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present(zend_test_globals.zend_test_heap.is_null()) {
-        free(zend_test_globals.zend_test_heap as *mut ::core::ffi::c_void);
-        zend_test_globals.zend_test_heap = ::core::ptr::null_mut::<zend_mm_heap>();
-        zend_mm_set_heap(zend_test_globals.zend_orig_heap);
+    if php_zend_type_core::ptr_is_present((*zend_test_globals.as_ptr()).zend_test_heap.is_null()) {
+        free((*zend_test_globals.as_ptr()).zend_test_heap as *mut ::core::ffi::c_void);
+        (*zend_test_globals.as_ptr()).zend_test_heap = ::core::ptr::null_mut::<zend_mm_heap>();
+        zend_mm_set_heap((*zend_test_globals.as_ptr()).zend_orig_heap);
     }
     zend_test_mm_custom_handlers_rshutdown();
     return SUCCESS;
@@ -8660,7 +8660,7 @@ pub static zend_test_module_entry: php_zend_helpers::SyncCell<zend_module_entry>
         ),
         version: PHP_ZEND_TEST_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_zend_test_globals>() as size_t,
-        globals_ptr: &raw const zend_test_globals as *mut zend_zend_test_globals
+        globals_ptr: (zend_test_globals.as_ptr() as *const _) as *mut zend_zend_test_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_zend_test_globals, ()>,
@@ -8747,8 +8747,8 @@ pub unsafe extern "C" fn copy_file_range(
         *mut ::core::ffi::c_void,
         php_zend_layout::OptRustFn6<::core::ffi::c_int, *mut off64_t, ::core::ffi::c_int, *mut off64_t, size_t, ::core::ffi::c_uint, ssize_t>,
     >(dlsym(RTLD_NEXT, b"copy_file_range\0" as *const u8 as *const ::core::ffi::c_char));
-    if php_zend_type_core::value_is_nonnegative(zend_test_globals.limit_copy_file_range) {
-        len = zend_test_globals.limit_copy_file_range as size_t;
+    if php_zend_type_core::value_is_nonnegative((*zend_test_globals.as_ptr()).limit_copy_file_range) {
+        len = (*zend_test_globals.as_ptr()).limit_copy_file_range as size_t;
     }
     return original_copy_file_range
         .expect("non-null function pointer")(fd_in, off_in, fd_out, off_out, len, flags);

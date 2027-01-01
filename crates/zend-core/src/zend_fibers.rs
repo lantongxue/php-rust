@@ -510,9 +510,9 @@ static zend_fiber_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = p
     compare: None,
     get_properties_for: None,
 });
-static mut zend_fiber_function: zend_function = _zend_function {
+static zend_fiber_function: php_zend_helpers::SyncCell<zend_function> = php_zend_helpers::SyncCell::new(_zend_function {
     type_0: ZEND_INTERNAL_FUNCTION as uint8_t,
-};
+});
 static zend_fiber_switch_blocking: php_zend_helpers::SyncCell<uint32_t> = php_zend_helpers::SyncCell::new(0 as uint32_t);
 pub const ZEND_FIBER_DEFAULT_PAGE_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 unsafe fn zend_fiber_get_page_size() -> size_t {
@@ -872,7 +872,7 @@ unsafe fn zend_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
             0 as ::core::ffi::c_int,
             ::core::mem::size_of::<zend_execute_data>() as size_t,
         );
-        (*(*fiber).execute_data).func = &raw mut zend_fiber_function;
+        (*(*fiber).execute_data).func = zend_fiber_function.as_ptr();
         (*(*fiber).stack_bottom).prev_execute_data =
             executor_globals.current_execute_data as *mut zend_execute_data;
         executor_globals.current_execute_data = (*fiber).execute_data as *mut _zend_execute_data;

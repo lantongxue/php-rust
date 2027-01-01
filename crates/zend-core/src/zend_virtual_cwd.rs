@@ -123,7 +123,7 @@ pub const CWD_REALPATH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const REALPATH_CACHE_TTL: ::core::ffi::c_int =
     2 as ::core::ffi::c_int * 60 as ::core::ffi::c_int;
 pub const REALPATH_CACHE_SIZE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub static mut cwd_globals: virtual_cwd_globals = _virtual_cwd_globals {
+pub static cwd_globals: php_zend_helpers::SyncCell<virtual_cwd_globals> = php_zend_helpers::SyncCell::new(_virtual_cwd_globals {
     cwd: _cwd_state {
         cwd: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
         cwd_length: 0,
@@ -133,88 +133,88 @@ pub static mut cwd_globals: virtual_cwd_globals = _virtual_cwd_globals {
     realpath_cache_ttl: 0,
     realpath_cache: [::core::ptr::null::<realpath_cache_bucket>() as *mut realpath_cache_bucket;
         1024],
-};
-static mut main_cwd_state: cwd_state = _cwd_state {
+});
+static main_cwd_state: php_zend_helpers::SyncCell<cwd_state> = php_zend_helpers::SyncCell::new(_cwd_state {
     cwd: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     cwd_length: 0,
-};
+});
 
 
 unsafe fn cwd_globals_ctor(mut cwd_g: *mut virtual_cwd_globals) {
-    (*cwd_g).cwd.cwd_length = main_cwd_state.cwd_length;
+    (*cwd_g).cwd.cwd_length = (*main_cwd_state.as_ptr()).cwd_length;
     (*cwd_g).cwd.cwd = (if false {
-        if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
+        if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
             _emalloc_8()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
             _emalloc_16()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 24 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 24 as size_t {
             _emalloc_24()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 32 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 32 as size_t {
             _emalloc_32()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 40 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 40 as size_t {
             _emalloc_40()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 48 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 48 as size_t {
             _emalloc_48()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 56 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 56 as size_t {
             _emalloc_56()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 64 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 64 as size_t {
             _emalloc_64()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 80 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 80 as size_t {
             _emalloc_80()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 96 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 96 as size_t {
             _emalloc_96()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 112 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 112 as size_t {
             _emalloc_112()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 128 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 128 as size_t {
             _emalloc_128()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 160 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 160 as size_t {
             _emalloc_160()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 192 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 192 as size_t {
             _emalloc_192()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 224 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 224 as size_t {
             _emalloc_224()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 256 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 256 as size_t {
             _emalloc_256()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 320 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 320 as size_t {
             _emalloc_320()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 384 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 384 as size_t {
             _emalloc_384()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 448 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 448 as size_t {
             _emalloc_448()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 512 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 512 as size_t {
             _emalloc_512()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 640 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 640 as size_t {
             _emalloc_640()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 768 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 768 as size_t {
             _emalloc_768()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 896 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 896 as size_t {
             _emalloc_896()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 1024 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1024 as size_t {
             _emalloc_1024()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 1280 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1280 as size_t {
             _emalloc_1280()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 1536 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1536 as size_t {
             _emalloc_1536()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 1792 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1792 as size_t {
             _emalloc_1792()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 2048 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 2048 as size_t {
             _emalloc_2048()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 2560 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 2560 as size_t {
             _emalloc_2560()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 3072 as size_t {
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 3072 as size_t {
             _emalloc_3072()
-        } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= ZEND_MM_MAX_LARGE_SIZE {
-            _emalloc_large(main_cwd_state.cwd_length.wrapping_add(1 as size_t))
+        } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= ZEND_MM_MAX_LARGE_SIZE {
+            _emalloc_large((*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
         } else {
-            _emalloc_huge(main_cwd_state.cwd_length.wrapping_add(1 as size_t))
+            _emalloc_huge((*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
         }
     } else {
-        _emalloc(main_cwd_state.cwd_length.wrapping_add(1 as size_t))
+        _emalloc((*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
     }) as *mut ::core::ffi::c_char;
     memcpy(
         (*cwd_g).cwd.cwd as *mut ::core::ffi::c_void,
-        main_cwd_state.cwd as *const ::core::ffi::c_void,
-        main_cwd_state.cwd_length.wrapping_add(1 as size_t),
+        (*main_cwd_state.as_ptr()).cwd as *const ::core::ffi::c_void,
+        (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t),
     );
     (*cwd_g).realpath_cache_size = 0 as zend_long;
     (*cwd_g).realpath_cache_size_limit = REALPATH_CACHE_SIZE as zend_long;
@@ -259,7 +259,7 @@ pub unsafe fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
     let mut cwd: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut result: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if crate::zend_type_core::value_is_nonzero(reinit) {
-        free(main_cwd_state.cwd as *mut ::core::ffi::c_void);
+        free((*main_cwd_state.as_ptr()).cwd as *mut ::core::ffi::c_void);
     }
     result = getcwd(
         &raw mut cwd as *mut ::core::ffi::c_char,
@@ -268,107 +268,107 @@ pub unsafe fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
     if crate::zend_type_core::ptr_is_absent(result.is_null()) {
         cwd[0 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
-    main_cwd_state.cwd_length = strlen(&raw mut cwd as *mut ::core::ffi::c_char);
-    main_cwd_state.cwd = strdup(&raw mut cwd as *mut ::core::ffi::c_char);
+    (*main_cwd_state.as_ptr()).cwd_length = strlen(&raw mut cwd as *mut ::core::ffi::c_char);
+    (*main_cwd_state.as_ptr()).cwd = strdup(&raw mut cwd as *mut ::core::ffi::c_char);
 }
 pub unsafe fn virtual_cwd_startup() {
     virtual_cwd_main_cwd_init(0 as uint8_t);
-    cwd_globals_ctor(&raw mut cwd_globals);
+    cwd_globals_ctor(cwd_globals.as_ptr());
 }
 pub unsafe fn virtual_cwd_shutdown() {
-    cwd_globals_dtor(&raw mut cwd_globals);
-    free(main_cwd_state.cwd as *mut ::core::ffi::c_void);
+    cwd_globals_dtor(cwd_globals.as_ptr());
+    free((*main_cwd_state.as_ptr()).cwd as *mut ::core::ffi::c_void);
 }
 pub unsafe fn virtual_cwd_activate() {
-    if crate::zend_type_core::ptr_is_absent(cwd_globals.cwd.cwd.is_null()) {
-        cwd_globals.cwd.cwd_length = main_cwd_state.cwd_length;
-        cwd_globals.cwd.cwd = (if false {
-            if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
+    if crate::zend_type_core::ptr_is_absent((*cwd_globals.as_ptr()).cwd.cwd.is_null()) {
+        (*cwd_globals.as_ptr()).cwd.cwd_length = (*main_cwd_state.as_ptr()).cwd_length;
+        (*cwd_globals.as_ptr()).cwd.cwd = (if false {
+            if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 8 as size_t {
                 _emalloc_8()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 16 as size_t {
                 _emalloc_16()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 24 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 24 as size_t {
                 _emalloc_24()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 32 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 32 as size_t {
                 _emalloc_32()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 40 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 40 as size_t {
                 _emalloc_40()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 48 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 48 as size_t {
                 _emalloc_48()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 56 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 56 as size_t {
                 _emalloc_56()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 64 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 64 as size_t {
                 _emalloc_64()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 80 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 80 as size_t {
                 _emalloc_80()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 96 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 96 as size_t {
                 _emalloc_96()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 112 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 112 as size_t {
                 _emalloc_112()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 128 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 128 as size_t {
                 _emalloc_128()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 160 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 160 as size_t {
                 _emalloc_160()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 192 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 192 as size_t {
                 _emalloc_192()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 224 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 224 as size_t {
                 _emalloc_224()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 256 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 256 as size_t {
                 _emalloc_256()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 320 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 320 as size_t {
                 _emalloc_320()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 384 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 384 as size_t {
                 _emalloc_384()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 448 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 448 as size_t {
                 _emalloc_448()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 512 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 512 as size_t {
                 _emalloc_512()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 640 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 640 as size_t {
                 _emalloc_640()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 768 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 768 as size_t {
                 _emalloc_768()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 896 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 896 as size_t {
                 _emalloc_896()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 1024 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1024 as size_t {
                 _emalloc_1024()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 1280 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1280 as size_t {
                 _emalloc_1280()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 1536 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1536 as size_t {
                 _emalloc_1536()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 1792 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 1792 as size_t {
                 _emalloc_1792()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 2048 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 2048 as size_t {
                 _emalloc_2048()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 2560 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 2560 as size_t {
                 _emalloc_2560()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= 3072 as size_t {
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= 3072 as size_t {
                 _emalloc_3072()
-            } else if main_cwd_state.cwd_length.wrapping_add(1 as size_t) <= ZEND_MM_MAX_LARGE_SIZE
+            } else if (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t) <= ZEND_MM_MAX_LARGE_SIZE
             {
-                _emalloc_large(main_cwd_state.cwd_length.wrapping_add(1 as size_t))
+                _emalloc_large((*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
             } else {
-                _emalloc_huge(main_cwd_state.cwd_length.wrapping_add(1 as size_t))
+                _emalloc_huge((*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
             }
         } else {
-            _emalloc(main_cwd_state.cwd_length.wrapping_add(1 as size_t))
+            _emalloc((*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t))
         }) as *mut ::core::ffi::c_char;
         memcpy(
-            cwd_globals.cwd.cwd as *mut ::core::ffi::c_void,
-            main_cwd_state.cwd as *const ::core::ffi::c_void,
-            main_cwd_state.cwd_length.wrapping_add(1 as size_t),
+            (*cwd_globals.as_ptr()).cwd.cwd as *mut ::core::ffi::c_void,
+            (*main_cwd_state.as_ptr()).cwd as *const ::core::ffi::c_void,
+            (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t),
         );
     }
 }
 pub unsafe fn virtual_cwd_deactivate() {
-    if crate::zend_type_core::ptr_is_present(cwd_globals.cwd.cwd.is_null()) {
-        _efree(cwd_globals.cwd.cwd as *mut ::core::ffi::c_void);
-        cwd_globals.cwd.cwd_length = 0 as size_t;
-        cwd_globals.cwd.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if crate::zend_type_core::ptr_is_present((*cwd_globals.as_ptr()).cwd.cwd.is_null()) {
+        _efree((*cwd_globals.as_ptr()).cwd.cwd as *mut ::core::ffi::c_void);
+        (*cwd_globals.as_ptr()).cwd.cwd_length = 0 as size_t;
+        (*cwd_globals.as_ptr()).cwd.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
 pub unsafe fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::core::ffi::c_char {
     let mut state: *mut cwd_state = ::core::ptr::null_mut::<cwd_state>();
-    state = &raw mut cwd_globals.cwd;
+    state = &raw mut (*cwd_globals.as_ptr()).cwd;
     if crate::zend_type_core::value_is_zero((*state).cwd_length) {
         let mut retval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         *length = 1 as size_t;
@@ -475,8 +475,8 @@ pub unsafe fn realpath_cache_clean() {
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as usize)
             .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as usize)
             as uint32_t,
-        &raw mut cwd_globals.realpath_cache as *mut *mut realpath_cache_bucket,
-        &raw mut cwd_globals.realpath_cache_size,
+        &raw mut (*cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket,
+        &raw mut (*cwd_globals.as_ptr()).realpath_cache_size,
     );
 }
 #[no_mangle]
@@ -490,7 +490,7 @@ pub unsafe extern "C" fn realpath_cache_del(
             .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as zend_ulong),
     );
     let mut bucket: *mut *mut realpath_cache_bucket =
-        (&raw mut cwd_globals.realpath_cache as *mut *mut realpath_cache_bucket).offset(n as isize)
+        (&raw mut (*cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket).offset(n as isize)
             as *mut *mut realpath_cache_bucket;
     while crate::zend_type_core::ptr_is_present((*bucket).is_null()) {
         if key == (**bucket).key
@@ -504,16 +504,16 @@ pub unsafe extern "C" fn realpath_cache_del(
             let mut r: *mut realpath_cache_bucket = *bucket;
             *bucket = (**bucket).next as *mut realpath_cache_bucket;
             if (*r).path == (*r).realpath {
-                cwd_globals.realpath_cache_size =
-                    (cwd_globals.realpath_cache_size as ::core::ffi::c_ulong).wrapping_sub(
+                (*cwd_globals.as_ptr()).realpath_cache_size =
+                    ((*cwd_globals.as_ptr()).realpath_cache_size as ::core::ffi::c_ulong).wrapping_sub(
                         (::core::mem::size_of::<realpath_cache_bucket>() as usize)
                             .wrapping_add((*r).path_len as usize)
                             .wrapping_add(1 as usize)
                             as ::core::ffi::c_ulong,
                     ) as zend_long as zend_long;
             } else {
-                cwd_globals.realpath_cache_size =
-                    (cwd_globals.realpath_cache_size as ::core::ffi::c_ulong).wrapping_sub(
+                (*cwd_globals.as_ptr()).realpath_cache_size =
+                    ((*cwd_globals.as_ptr()).realpath_cache_size as ::core::ffi::c_ulong).wrapping_sub(
                         (::core::mem::size_of::<realpath_cache_bucket>() as usize)
                             .wrapping_add((*r).path_len as usize)
                             .wrapping_add(1 as usize)
@@ -553,7 +553,7 @@ unsafe fn realpath_cache_add(
             as zend_long;
         same = 0 as ::core::ffi::c_int;
     }
-    if cwd_globals.realpath_cache_size + size <= cwd_globals.realpath_cache_size_limit {
+    if (*cwd_globals.as_ptr()).realpath_cache_size + size <= (*cwd_globals.as_ptr()).realpath_cache_size_limit {
         let mut bucket: *mut realpath_cache_bucket =
             malloc(size as size_t) as *mut realpath_cache_bucket;
         let mut n: zend_ulong = 0;
@@ -583,14 +583,14 @@ unsafe fn realpath_cache_add(
         }
         (*bucket).realpath_len = realpath_len as uint16_t;
         (*bucket).is_dir = (is_dir > 0 as ::core::ffi::c_int) as uint8_t;
-        (*bucket).expires = (t as zend_long + cwd_globals.realpath_cache_ttl) as time_t;
+        (*bucket).expires = (t as zend_long + (*cwd_globals.as_ptr()).realpath_cache_ttl) as time_t;
         n = (*bucket).key.wrapping_rem(
             (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as zend_ulong)
                 .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as zend_ulong),
         );
-        (*bucket).next = cwd_globals.realpath_cache[n as usize] as *mut _realpath_cache_bucket;
-        cwd_globals.realpath_cache[n as usize] = bucket;
-        cwd_globals.realpath_cache_size += size;
+        (*bucket).next = (*cwd_globals.as_ptr()).realpath_cache[n as usize] as *mut _realpath_cache_bucket;
+        (*cwd_globals.as_ptr()).realpath_cache[n as usize] = bucket;
+        (*cwd_globals.as_ptr()).realpath_cache_size += size;
     }
 }
 #[inline]
@@ -605,23 +605,23 @@ unsafe fn realpath_cache_find(
             .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as zend_ulong),
     );
     let mut bucket: *mut *mut realpath_cache_bucket =
-        (&raw mut cwd_globals.realpath_cache as *mut *mut realpath_cache_bucket).offset(n as isize)
+        (&raw mut (*cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket).offset(n as isize)
             as *mut *mut realpath_cache_bucket;
     while crate::zend_type_core::ptr_is_present((*bucket).is_null()) {
-        if crate::zend_type_core::value_is_nonzero(cwd_globals.realpath_cache_ttl) && (**bucket).expires < t {
+        if crate::zend_type_core::value_is_nonzero((*cwd_globals.as_ptr()).realpath_cache_ttl) && (**bucket).expires < t {
             let mut r: *mut realpath_cache_bucket = *bucket;
             *bucket = (**bucket).next as *mut realpath_cache_bucket;
             if (*r).path == (*r).realpath {
-                cwd_globals.realpath_cache_size =
-                    (cwd_globals.realpath_cache_size as ::core::ffi::c_ulong).wrapping_sub(
+                (*cwd_globals.as_ptr()).realpath_cache_size =
+                    ((*cwd_globals.as_ptr()).realpath_cache_size as ::core::ffi::c_ulong).wrapping_sub(
                         (::core::mem::size_of::<realpath_cache_bucket>() as usize)
                             .wrapping_add((*r).path_len as usize)
                             .wrapping_add(1 as usize)
                             as ::core::ffi::c_ulong,
                     ) as zend_long as zend_long;
             } else {
-                cwd_globals.realpath_cache_size =
-                    (cwd_globals.realpath_cache_size as ::core::ffi::c_ulong).wrapping_sub(
+                (*cwd_globals.as_ptr()).realpath_cache_size =
+                    ((*cwd_globals.as_ptr()).realpath_cache_size as ::core::ffi::c_ulong).wrapping_sub(
                         (::core::mem::size_of::<realpath_cache_bucket>() as usize)
                             .wrapping_add((*r).path_len as usize)
                             .wrapping_add(1 as usize)
@@ -649,7 +649,7 @@ unsafe fn realpath_cache_find(
 
 #[no_mangle]
 pub unsafe fn realpath_cache_size() -> zend_long {
-    return cwd_globals.realpath_cache_size;
+    return (*cwd_globals.as_ptr()).realpath_cache_size;
 }
 #[no_mangle]
 pub extern "C" fn realpath_cache_max_buckets() -> zend_long {
@@ -659,7 +659,7 @@ pub extern "C" fn realpath_cache_max_buckets() -> zend_long {
 }
 #[no_mangle]
 pub unsafe extern "C" fn realpath_cache_get_buckets() -> *mut *mut realpath_cache_bucket {
-    return &raw mut cwd_globals.realpath_cache as *mut *mut realpath_cache_bucket;
+    return &raw mut (*cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket;
 }
 pub const LINK_MAX: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 unsafe fn tsrm_realpath_r(
@@ -810,7 +810,7 @@ unsafe fn tsrm_realpath_r(
             }
             *path.offset(len as isize) = 0 as ::core::ffi::c_char;
             save = (use_realpath != CWD_EXPAND) as ::core::ffi::c_int;
-            if crate::zend_type_core::value_is_nonzero(start) && crate::zend_type_core::value_is_nonzero(save) && crate::zend_type_core::value_is_nonzero(cwd_globals.realpath_cache_size_limit) {
+            if crate::zend_type_core::value_is_nonzero(start) && crate::zend_type_core::value_is_nonzero(save) && crate::zend_type_core::value_is_nonzero((*cwd_globals.as_ptr()).realpath_cache_size_limit) {
                 if *t == 0 {
                     *t = time(::core::ptr::null_mut::<time_t>());
                 }
@@ -1045,7 +1045,7 @@ unsafe fn tsrm_realpath_r(
                 );
                 j = j.wrapping_add(len.wrapping_sub(i));
             }
-            if crate::zend_type_core::value_is_nonzero(save) && crate::zend_type_core::value_is_nonzero(start) && crate::zend_type_core::value_is_nonzero(cwd_globals.realpath_cache_size_limit) {
+            if crate::zend_type_core::value_is_nonzero(save) && crate::zend_type_core::value_is_nonzero(start) && crate::zend_type_core::value_is_nonzero((*cwd_globals.as_ptr()).realpath_cache_size_limit) {
                 realpath_cache_add(tmp, len, path, j, directory, *t);
             }
             if use_heap {
@@ -1132,7 +1132,7 @@ pub unsafe fn virtual_file_ex(
         && crate::zend_type_core::value_is_positive(path_length)
         && resolved_path[path_length.wrapping_sub(1 as size_t) as usize] as ::core::ffi::c_int
             == '/' as i32;
-    t = (if crate::zend_type_core::value_is_nonzero(cwd_globals.realpath_cache_ttl) {
+    t = (if crate::zend_type_core::value_is_nonzero((*cwd_globals.as_ptr()).realpath_cache_ttl) {
         0 as ::core::ffi::c_int
     } else {
         -(1 as ::core::ffi::c_int)

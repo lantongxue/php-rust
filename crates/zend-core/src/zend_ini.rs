@@ -738,7 +738,7 @@ pub unsafe fn zend_register_ini_entries_ex(
                 ) == SUCCESS as ::core::ffi::c_int)
         {
             if (*p).value == prev_value {
-                (*p).value = zend_new_interned_string.expect("non-null function pointer")(
+                (*p).value = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
                     zend_string_copy((*default_value).value.str_0 as *mut zend_string),
                 ) as *mut zend_string;
             }
@@ -1368,7 +1368,7 @@ pub unsafe fn zend_ini_color_displayer_cb(
         value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     if crate::zend_type_core::ptr_is_present(value.is_null()) {
-        if zend_uv.html_errors {
+        if (*zend_uv.as_ptr()).html_errors {
             zend_printf.expect("non-null function pointer")(
                 b"<span style=\"color: %s\">%s</span>\0" as *const u8 as *const ::core::ffi::c_char,
                 value,
@@ -1377,7 +1377,7 @@ pub unsafe fn zend_ini_color_displayer_cb(
         } else {
             zend_write.expect("non-null function pointer")(value, strlen(value));
         }
-    } else if zend_uv.html_errors {
+    } else if (*zend_uv.as_ptr()).html_errors {
         zend_write.expect("non-null function pointer")(
             b"<i>no value</i>\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"<i>no value</i>\0" as *const u8 as *const ::core::ffi::c_char),

@@ -2998,8 +2998,7 @@ static class_SensitiveParameter_methods: php_zend_helpers::SyncStatic<[zend_func
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_SensitiveParameterValue_methods: [zend_function_entry; 4] =
-    [_zend_function_entry {
+static class_SensitiveParameterValue_methods: php_zend_helpers::SyncCell<[zend_function_entry; 4]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -3007,7 +3006,7 @@ static mut class_SensitiveParameterValue_methods: [zend_function_entry; 4] =
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 4];
+    }; 4]);
 static class_Override_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 2]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4198,7 +4197,7 @@ unsafe fn register_class_SensitiveParameterValue() -> *mut zend_class_entry {
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_SensitiveParameterValue_methods
+    ce.info.internal.builtin_functions = (class_SensitiveParameterValue_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -5042,7 +5041,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 unsafe fn run_static_initializers() {
-    class_SensitiveParameterValue_methods = [
+    class_SensitiveParameterValue_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -5097,7 +5096,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

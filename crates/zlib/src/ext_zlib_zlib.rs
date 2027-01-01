@@ -4427,7 +4427,7 @@ unsafe fn register_class_DeflateContext() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-pub static mut zlib_globals: zend_zlib_globals = _zend_zlib_globals {
+pub static zlib_globals: php_zend_helpers::SyncCell<zend_zlib_globals> = php_zend_helpers::SyncCell::new(_zend_zlib_globals {
     output_compression: 0,
     output_compression_level: 0,
     output_handler: ::core::ptr::null::<::core::ffi::c_char>()
@@ -4436,7 +4436,7 @@ pub static mut zlib_globals: zend_zlib_globals = _zend_zlib_globals {
     output_compression_default: 0,
     handler_registered: false,
     compression_coding: 0,
-};
+});
 pub static inflate_context_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -4624,7 +4624,7 @@ unsafe fn php_zlib_output_conflict_check(
 }
 unsafe fn php_zlib_output_encoding() -> ::core::ffi::c_int {
     let mut enc: *mut zval = ::core::ptr::null_mut::<zval>();
-    if php_zend_type_core::value_is_zero(zlib_globals.compression_coding) {
+    if php_zend_type_core::value_is_zero((*zlib_globals.as_ptr()).compression_coding) {
         if !executor_globals.active {
             return 0 as ::core::ffi::c_int;
         }
@@ -4657,18 +4657,18 @@ unsafe fn php_zlib_output_encoding() -> ::core::ffi::c_int {
                 )
                 .is_null()
             {
-                zlib_globals.compression_coding = PHP_ZLIB_ENCODING_GZIP;
+                (*zlib_globals.as_ptr()).compression_coding = PHP_ZLIB_ENCODING_GZIP;
             } else if !strstr(
                     &raw mut (*(*enc).value.str_0).val as *mut ::core::ffi::c_char,
                     b"deflate\0" as *const u8 as *const ::core::ffi::c_char,
                 )
                 .is_null()
             {
-                zlib_globals.compression_coding = PHP_ZLIB_ENCODING_DEFLATE;
+                (*zlib_globals.as_ptr()).compression_coding = PHP_ZLIB_ENCODING_DEFLATE;
             }
         }
     }
-    return zlib_globals.compression_coding;
+    return (*zlib_globals.as_ptr()).compression_coding;
 }
 unsafe fn php_zlib_output_handler_ex(
     mut ctx: *mut php_zlib_context,
@@ -4679,9 +4679,9 @@ unsafe fn php_zlib_output_handler_ex(
         if Z_OK
             != deflateInit2_(
                 &raw mut (*ctx).Z,
-                zlib_globals.output_compression_level as ::core::ffi::c_int,
+                (*zlib_globals.as_ptr()).output_compression_level as ::core::ffi::c_int,
                 8 as ::core::ffi::c_int,
-                zlib_globals.compression_coding,
+                (*zlib_globals.as_ptr()).compression_coding,
                 9 as ::core::ffi::c_int,
                 0 as ::core::ffi::c_int,
                 ZLIB_VERSION.as_ptr(),
@@ -4699,9 +4699,9 @@ unsafe fn php_zlib_output_handler_ex(
             if Z_OK
                 != deflateInit2_(
                     &raw mut (*ctx).Z,
-                    zlib_globals.output_compression_level as ::core::ffi::c_int,
+                    (*zlib_globals.as_ptr()).output_compression_level as ::core::ffi::c_int,
                     8 as ::core::ffi::c_int,
-                    zlib_globals.compression_coding,
+                    (*zlib_globals.as_ptr()).compression_coding,
                     9 as ::core::ffi::c_int,
                     0 as ::core::ffi::c_int,
                     ZLIB_VERSION.as_ptr(),
@@ -4913,12 +4913,12 @@ unsafe fn php_zlib_output_handler(
         {
             if php_zend_type_core::flags_are_clear(flags, PHP_OUTPUT_HANDLER_STARTED) {
                 if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
-                    || php_zend_type_core::value_is_zero(zlib_globals.output_compression)
+                    || php_zend_type_core::value_is_zero((*zlib_globals.as_ptr()).output_compression)
                 {
                     deflateEnd(&raw mut (*ctx).Z);
                     return FAILURE;
                 }
-                match zlib_globals.compression_coding {
+                match (*zlib_globals.as_ptr()).compression_coding {
                     PHP_ZLIB_ENCODING_GZIP => {
                         sapi_add_header_ex(
                             b"Content-Encoding: gzip\0" as *const u8
@@ -4989,14 +4989,14 @@ unsafe fn php_zlib_output_handler_init(
     mut flags: ::core::ffi::c_int,
 ) -> *mut php_output_handler {
     let mut h: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
-    if php_zend_type_core::value_is_zero(zlib_globals.output_compression) {
-        zlib_globals.output_compression = (if php_zend_type_core::value_is_nonzero(chunk_size) {
+    if php_zend_type_core::value_is_zero((*zlib_globals.as_ptr()).output_compression) {
+        (*zlib_globals.as_ptr()).output_compression = (if php_zend_type_core::value_is_nonzero(chunk_size) {
             chunk_size
         } else {
             PHP_OUTPUT_HANDLER_DEFAULT_SIZE as size_t
         }) as zend_long;
     }
-    zlib_globals.handler_registered = true;
+    (*zlib_globals.as_ptr()).handler_registered = true;
     h = php_zend_helpers::transmute_const::<_, *mut php_output_handler>(php_output_handler_create_internal(
         handler_name,
         handler_name_len,
@@ -5027,12 +5027,12 @@ unsafe fn php_zlib_output_compression_start() {
     };
     let mut h: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     let mut current_block_15: u64;
-    match zlib_globals.output_compression {
+    match (*zlib_globals.as_ptr()).output_compression {
         0 => {
             current_block_15 = 17833034027772472439;
         }
         1 => {
-            zlib_globals.output_compression = PHP_OUTPUT_HANDLER_DEFAULT_SIZE
+            (*zlib_globals.as_ptr()).output_compression = PHP_OUTPUT_HANDLER_DEFAULT_SIZE
                 as zend_long;
             current_block_15 = 14083972530165045934;
         }
@@ -5049,7 +5049,7 @@ unsafe fn php_zlib_output_compression_start() {
                             as *const ::core::ffi::c_char,
                         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
                             .wrapping_sub(1 as size_t),
-                        zlib_globals.output_compression as size_t,
+                        (*zlib_globals.as_ptr()).output_compression as size_t,
                         PHP_OUTPUT_HANDLER_STDFLAGS,
                     );
                     php_zend_type_core::ptr_is_present(h.is_null())
@@ -5057,10 +5057,10 @@ unsafe fn php_zlib_output_compression_start() {
                 && SUCCESS as ::core::ffi::c_int
                     == php_output_handler_start(php_zend_helpers::transmute_const(h as *const ())) as ::core::ffi::c_int
             {
-                if php_zend_type_core::ptr_is_present(zlib_globals.output_handler.is_null())
-                    && php_zend_type_core::value_is_nonzero(*zlib_globals.output_handler as ::core::ffi::c_int)
+                if php_zend_type_core::ptr_is_present((*zlib_globals.as_ptr()).output_handler.is_null())
+                    && php_zend_type_core::value_is_nonzero(*(*zlib_globals.as_ptr()).output_handler as ::core::ffi::c_int)
                 {
-                    let mut _s: *const ::core::ffi::c_char = zlib_globals.output_handler;
+                    let mut _s: *const ::core::ffi::c_char = (*zlib_globals.as_ptr()).output_handler;
                     let mut __z: *mut zval = &raw mut zoh;
                     let mut __s: *mut zend_string = zend_string_init(
                         _s,
@@ -5071,7 +5071,7 @@ unsafe fn php_zlib_output_compression_start() {
                     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                     php_output_start_user(
                         &raw mut zoh,
-                        zlib_globals.output_compression as size_t,
+                        (*zlib_globals.as_ptr()).output_compression as size_t,
                         PHP_OUTPUT_HANDLER_STDFLAGS,
                     );
                     zval_ptr_dtor(&raw mut zoh);
@@ -5308,12 +5308,12 @@ unsafe fn php_zlib_decode(
     FAILURE as ::core::ffi::c_int
 }
 unsafe fn php_zlib_cleanup_ob_gzhandler_mess() {
-    if php_zend_type_core::ptr_is_present(zlib_globals.ob_gzhandler.is_null()) {
-        deflateEnd(&raw mut (*zlib_globals.ob_gzhandler).Z);
+    if php_zend_type_core::ptr_is_present((*zlib_globals.as_ptr()).ob_gzhandler.is_null()) {
+        deflateEnd(&raw mut (*(*zlib_globals.as_ptr()).ob_gzhandler).Z);
         php_zlib_output_handler_context_dtor(
-            zlib_globals.ob_gzhandler as *mut ::core::ffi::c_void,
+            (*zlib_globals.as_ptr()).ob_gzhandler as *mut ::core::ffi::c_void,
         );
-        zlib_globals.ob_gzhandler = ::core::ptr::null_mut::<php_zlib_context>();
+        (*zlib_globals.as_ptr()).ob_gzhandler = ::core::ptr::null_mut::<php_zlib_context>();
     }
 }
 pub unsafe fn zif_ob_gzhandler(
@@ -5376,14 +5376,14 @@ pub unsafe fn zif_ob_gzhandler(
             false,
         );
     }
-    if php_zend_type_core::ptr_is_absent(zlib_globals.ob_gzhandler.is_null()) {
-        zlib_globals.ob_gzhandler = php_zlib_output_handler_context_init();
+    if php_zend_type_core::ptr_is_absent((*zlib_globals.as_ptr()).ob_gzhandler.is_null()) {
+        (*zlib_globals.as_ptr()).ob_gzhandler = php_zlib_output_handler_context_init();
     }
     ctx.op = flags as ::core::ffi::c_int;
     ctx.in_0.data = in_str;
     ctx.in_0.used = in_len;
     let mut rv: zend_result = php_zlib_output_handler_ex(
-        zlib_globals.ob_gzhandler,
+        (*zlib_globals.as_ptr()).ob_gzhandler,
         &raw mut ctx,
     );
     if SUCCESS as ::core::ffi::c_int != rv as ::core::ffi::c_int {
@@ -5428,7 +5428,7 @@ pub unsafe fn zif_zlib_get_coding_type(
     {
         return;
     }
-    match crate::zlib_core::coding_name(zlib_globals.compression_coding) {
+    match crate::zlib_core::coding_name((*zlib_globals.as_ptr()).compression_coding) {
         Some(name) => {
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string = zend_string_init(
@@ -13681,11 +13681,11 @@ pub unsafe fn zif_gzfile(
         } else {
             (if false {
                 ::core::ptr::null_mut::<php_stream_context>()
-            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                file_globals.default_context
+            } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                (*file_globals.as_ptr()).default_context
             } else {
-                file_globals.default_context = php_stream_context_alloc();
-                file_globals.default_context
+                (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                (*file_globals.as_ptr()).default_context
             }) as *mut ::core::ffi::c_void
         }) as *mut php_stream_context,
     );
@@ -13781,11 +13781,11 @@ pub unsafe fn zif_gzopen(
         } else {
             (if false {
                 ::core::ptr::null_mut::<php_stream_context>()
-            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                file_globals.default_context
+            } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                (*file_globals.as_ptr()).default_context
             } else {
-                file_globals.default_context = php_stream_context_alloc();
-                file_globals.default_context
+                (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                (*file_globals.as_ptr()).default_context
             }) as *mut ::core::ffi::c_void
         }) as *mut php_stream_context,
     );
@@ -13838,11 +13838,11 @@ pub unsafe fn zif_readgzfile(
         } else {
             (if false {
                 ::core::ptr::null_mut::<php_stream_context>()
-            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                file_globals.default_context
+            } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                (*file_globals.as_ptr()).default_context
             } else {
-                file_globals.default_context = php_stream_context_alloc();
-                file_globals.default_context
+                (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                (*file_globals.as_ptr()).default_context
             }) as *mut ::core::ffi::c_void
         }) as *mut php_stream_context,
     );
@@ -15347,7 +15347,7 @@ unsafe fn OnUpdate_zlib_output_compression(
     let mut p: *mut zend_long = (mh_arg2 as *mut ::core::ffi::c_char)
         .offset(mh_arg1 as size_t as isize) as *mut zend_long;
     *p = int_value as zend_long;
-    zlib_globals.output_compression = zlib_globals.output_compression_default;
+    (*zlib_globals.as_ptr()).output_compression = (*zlib_globals.as_ptr()).output_compression_default;
     if stage == PHP_INI_STAGE_RUNTIME && php_zend_type_core::value_is_nonzero(int_value) {
         if !php_output_handler_started(
             b"zlib output compression\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15387,7 +15387,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zlib_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zlib_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -15410,7 +15410,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zlib_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zlib_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -15429,7 +15429,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut zlib_globals as *mut ::core::ffi::c_void,
+            mh_arg2: zlib_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -15464,7 +15464,7 @@ pub unsafe fn zm_startup_zlib(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_zlib(&raw mut zlib_globals);
+        zm_globals_ctor_zlib(zlib_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -15578,9 +15578,9 @@ pub unsafe fn zm_activate_zlib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zlib_globals.compression_coding = 0 as ::core::ffi::c_int;
-    if !zlib_globals.handler_registered {
-        zlib_globals.output_compression = zlib_globals.output_compression_default;
+    (*zlib_globals.as_ptr()).compression_coding = 0 as ::core::ffi::c_int;
+    if !(*zlib_globals.as_ptr()).handler_registered {
+        (*zlib_globals.as_ptr()).output_compression = (*zlib_globals.as_ptr()).output_compression_default;
         php_zlib_output_compression_start();
     }
     return SUCCESS;
@@ -15590,7 +15590,7 @@ pub unsafe fn zm_deactivate_zlib(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_zlib_cleanup_ob_gzhandler_mess();
-    zlib_globals.handler_registered = false;
+    (*zlib_globals.as_ptr()).handler_registered = false;
     return SUCCESS;
 }
 unsafe fn zm_info_zlib(mut zend_module: *mut zend_module_entry) {
@@ -15659,7 +15659,7 @@ pub static mut php_zlib_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_ZLIB_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_zlib_globals>() as size_t,
-        globals_ptr: &raw const zlib_globals as *mut zend_zlib_globals
+        globals_ptr: (zlib_globals.as_ptr() as *const _) as *mut zend_zlib_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_zlib_globals, ()>,
