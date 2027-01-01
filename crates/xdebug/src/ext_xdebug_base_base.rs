@@ -2554,15 +2554,11 @@ unsafe fn xdebug_error_cb(
     };
 }
 pub fn xdebug_base_use_original_error_cb() {
-    unsafe {
     zend_error_cb.set(xdebug_old_error_cb.get());
     }
-}
 pub fn xdebug_base_use_xdebug_error_cb() {
-    unsafe {
     zend_error_cb.set(xdebug_new_error_cb.get());
     }
-}
 unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
     let mut code: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut message: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2695,12 +2691,10 @@ unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
     }
 }
 pub fn xdebug_base_use_xdebug_throw_exception_hook() {
-    unsafe {
     zend_throw_exception_hook.set(Some(
         xdebug_throw_exception_hook,
     ));
     }
-}
 pub fn zif_xdebug_set_time_limit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

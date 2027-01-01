@@ -173,7 +173,6 @@ pub fn uriIsWellFormedHostIp6MmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return uriParseIpSixAddressMmA(
         ::core::ptr::null_mut::<UriIp6>(),
         first,
@@ -181,7 +180,6 @@ pub fn uriIsWellFormedHostIp6MmA(
         memory,
     );
     }
-}
 
 
 
@@ -303,7 +301,6 @@ pub fn uriIsWellFormedHostIp6MmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return uriParseIpSixAddressMmW(
         ::core::ptr::null_mut::<UriIp6>(),
         first,
@@ -311,7 +308,6 @@ pub fn uriIsWellFormedHostIp6MmW(
         memory,
     );
     }
-}
 
 
 

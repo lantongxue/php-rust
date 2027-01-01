@@ -347,10 +347,8 @@ pub fn make_digest(
     mut md5str: *mut ::core::ffi::c_char,
     mut digest: *const ::core::ffi::c_uchar,
 ) {
-    unsafe {
     make_digest_ex(md5str, digest, 16 as size_t);
     }
-}
 pub fn make_digest_ex(
     mut md5str: *mut ::core::ffi::c_char,
     mut digest: *const ::core::ffi::c_uchar,

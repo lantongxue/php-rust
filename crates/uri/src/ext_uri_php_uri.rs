@@ -2091,7 +2091,6 @@ pub fn zim_Uri_Rfc3986_Uri_getScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2099,12 +2098,10 @@ pub fn zim_Uri_Rfc3986_Uri_getScheme(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getRawScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2112,19 +2109,16 @@ pub fn zim_Uri_Rfc3986_Uri_getRawScheme(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_withScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_write_str_or_null_helper(
         execute_data,
         return_value,
         PHP_URI_PROPERTY_NAME_SCHEME,
     );
     }
-}
 unsafe fn rfc3986_userinfo_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2280,7 +2274,6 @@ pub fn zim_Uri_Rfc3986_Uri_getUsername(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2288,12 +2281,10 @@ pub fn zim_Uri_Rfc3986_Uri_getUsername(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getRawUsername(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2301,12 +2292,10 @@ pub fn zim_Uri_Rfc3986_Uri_getRawUsername(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getPassword(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2314,12 +2303,10 @@ pub fn zim_Uri_Rfc3986_Uri_getPassword(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getRawPassword(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2327,12 +2314,10 @@ pub fn zim_Uri_Rfc3986_Uri_getRawPassword(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2340,12 +2325,10 @@ pub fn zim_Uri_Rfc3986_Uri_getHost(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getRawHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2353,24 +2336,20 @@ pub fn zim_Uri_Rfc3986_Uri_getRawHost(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_withHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_write_str_or_null_helper(
         execute_data,
         return_value,
         PHP_URI_PROPERTY_NAME_HOST,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getPort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2378,24 +2357,20 @@ pub fn zim_Uri_Rfc3986_Uri_getPort(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_withPort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_write_long_or_null_helper(
         execute_data,
         return_value,
         PHP_URI_PROPERTY_NAME_PORT,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2403,12 +2378,10 @@ pub fn zim_Uri_Rfc3986_Uri_getPath(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getRawPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2416,20 +2389,16 @@ pub fn zim_Uri_Rfc3986_Uri_getRawPath(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_withPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_write_str_helper(execute_data, return_value, PHP_URI_PROPERTY_NAME_PATH);
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getQuery(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2437,12 +2406,10 @@ pub fn zim_Uri_Rfc3986_Uri_getQuery(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getRawQuery(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2450,24 +2417,20 @@ pub fn zim_Uri_Rfc3986_Uri_getRawQuery(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_withQuery(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_write_str_or_null_helper(
         execute_data,
         return_value,
         PHP_URI_PROPERTY_NAME_QUERY,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getFragment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2475,12 +2438,10 @@ pub fn zim_Uri_Rfc3986_Uri_getFragment(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_getRawFragment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -2488,19 +2449,16 @@ pub fn zim_Uri_Rfc3986_Uri_getRawFragment(
         PHP_URI_COMPONENT_READ_MODE_RAW,
     );
     }
-}
 pub fn zim_Uri_Rfc3986_Uri_withFragment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_write_str_or_null_helper(
         execute_data,
         return_value,
         PHP_URI_PROPERTY_NAME_FRAGMENT,
     );
     }
-}
 unsafe fn throw_cannot_recompose_uri_to_string(mut object: *mut php_uri_object) {
     if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
@@ -3142,7 +3100,6 @@ pub fn zim_Uri_WhatWg_Url_getScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -3150,44 +3107,36 @@ pub fn zim_Uri_WhatWg_Url_getScheme(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_WhatWg_Url_withScheme(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_write_str_helper(execute_data, return_value, PHP_URI_PROPERTY_NAME_SCHEME);
     }
-}
 pub fn zim_Uri_WhatWg_Url_withUsername(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_write_str_or_null_helper(
         execute_data,
         return_value,
         PHP_URI_PROPERTY_NAME_USERNAME,
     );
     }
-}
 pub fn zim_Uri_WhatWg_Url_withPassword(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_write_str_or_null_helper(
         execute_data,
         return_value,
         PHP_URI_PROPERTY_NAME_PASSWORD,
     );
     }
-}
 pub fn zim_Uri_WhatWg_Url_getAsciiHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -3195,12 +3144,10 @@ pub fn zim_Uri_WhatWg_Url_getAsciiHost(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII,
     );
     }
-}
 pub fn zim_Uri_WhatWg_Url_getUnicodeHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_uri_property_read_helper(
         execute_data,
         return_value,
@@ -3208,7 +3155,6 @@ pub fn zim_Uri_WhatWg_Url_getUnicodeHost(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_UNICODE,
     );
     }
-}
 
 pub fn zim_Uri_WhatWg_Url_equals(
     mut execute_data: *mut zend_execute_data,
@@ -3808,7 +3754,6 @@ pub fn zm_activate_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     if zm_activate_uri_parser_whatwg(type_0, module_number) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -3816,9 +3761,7 @@ pub fn zm_activate_uri(
     }
     return SUCCESS;
     }
-}
 pub fn zm_post_zend_deactivate_uri() -> zend_result {
-    unsafe {
     if zm_post_zend_deactivate_uri_parser_whatwg() as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -3826,7 +3769,6 @@ pub fn zm_post_zend_deactivate_uri() -> zend_result {
     }
     return SUCCESS;
     }
-}
 pub static uri_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

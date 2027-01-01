@@ -2315,11 +2315,9 @@ pub unsafe extern "C" fn zend_post_startup() -> zend_result {
 // zend_deactivate's zend_map_ptr_reset restores. The harness
 // calls this once, when its first module-startup region ends.
 pub fn php_harness_post_startup_map_ptr(base: size_t) {
-    unsafe {
     startup_done.set(true);
     global_map_ptr_last.set(base);
     }
-}
 // Round 557 (harness): zend_post_startup sets startup_done=true
 // BEFORE dispatching the post-startup cb (Zend/zend.c), i.e.
 // before the OPcache preload cycle runs. The harness only set it
@@ -2334,10 +2332,8 @@ pub fn php_harness_post_startup_map_ptr(base: size_t) {
 // (measured segfault). Set it before the cb, like C; the
 // boundary call above still records the final base.
 pub fn php_harness_set_startup_done() {
-    unsafe {
     startup_done.set(true);
     }
-}
 pub fn zend_shutdown() {
     unsafe {
     zend_vm_dtor();
@@ -2479,10 +2475,8 @@ pub unsafe extern "C" fn zend_append_version_info(mut extension: *const zend_ext
     free(new_info as *mut ::core::ffi::c_void);
 }
 pub fn get_zend_version() -> *const ::core::ffi::c_char {
-    unsafe {
     return zend_version_info.get();
     }
-}
 pub fn zend_activate() {
     unsafe {
     gc_reset();

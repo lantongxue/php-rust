@@ -6512,7 +6512,6 @@ pub fn php_copy_file_ex(
     mut dest: *const ::core::ffi::c_char,
     mut src_flags: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     return php_copy_file_ctx(
         src,
         dest,
@@ -6520,7 +6519,6 @@ pub fn php_copy_file_ex(
         ::core::ptr::null_mut::<php_stream_context>(),
     );
     }
-}
 pub fn php_copy_file_ctx(
     mut src: *const ::core::ffi::c_char,
     mut dest: *const ::core::ffi::c_char,

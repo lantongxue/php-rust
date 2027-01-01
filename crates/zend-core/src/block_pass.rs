@@ -552,13 +552,11 @@ pub fn zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {
-    unsafe {
     if name_len == 4 as size_t || name_len == 5 as size_t {
         return _zend_get_special_const(name, name_len);
     }
     return ::core::ptr::null_mut::<zend_constant>();
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_DUMP_HIDE_UNREACHABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

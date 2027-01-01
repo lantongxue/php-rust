@@ -5785,11 +5785,9 @@ pub fn zm_shutdown_sqlite3(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 pub fn zm_info_sqlite3(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();

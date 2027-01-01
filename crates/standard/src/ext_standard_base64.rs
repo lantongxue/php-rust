@@ -399,37 +399,29 @@ pub fn php_base64_encode_avx512(
     mut length: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
-    unsafe {
     php_base64_encode_default(str, length, flags)
     }
-}
 pub fn php_base64_decode_ex_avx512(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut strict: bool,
 ) -> *mut zend_string {
-    unsafe {
     php_base64_decode_ex_default(str, length, strict)
     }
-}
 pub fn php_base64_encode_avx512_vbmi(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
-    unsafe {
     php_base64_encode_default(str, length, flags)
     }
-}
 pub fn php_base64_decode_ex_avx512_vbmi(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut strict: bool,
 ) -> *mut zend_string {
-    unsafe {
     php_base64_decode_ex_default(str, length, strict)
     }
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn php_base64_encode_ex(

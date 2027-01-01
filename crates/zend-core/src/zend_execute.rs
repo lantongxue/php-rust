@@ -9172,7 +9172,6 @@ pub fn zend_verify_prop_assignable_by_ref(
     mut orig_val: *mut zval,
     mut strict: bool,
 ) -> bool {
-    unsafe {
     return zend_verify_prop_assignable_by_ref_ex(
         prop_info,
         orig_val,
@@ -9180,7 +9179,6 @@ pub fn zend_verify_prop_assignable_by_ref(
         ZEND_VERIFY_PROP_ASSIGNABLE_BY_REF_CONTEXT_ASSIGNMENT,
     );
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn zend_ref_add_type_source(
     mut source_list: *mut zend_property_info_source_list,

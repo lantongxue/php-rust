@@ -829,18 +829,14 @@ pub fn xdebug_init_gc_stats_globals(
     }
 }
 pub fn xdebug_gcstats_minit() {
-    unsafe {
     xdebug_old_gc_collect_cycles.set(gc_collect_cycles.get());
     gc_collect_cycles.set(Some(
         xdebug_gc_collect_cycles,
     ));
     }
-}
 pub fn xdebug_gcstats_mshutdown() {
-    unsafe {
     gc_collect_cycles.set(xdebug_old_gc_collect_cycles.get());
     }
-}
 pub fn xdebug_gcstats_rinit() {
     unsafe {
     xdebug_init_gc_stats_globals(&raw mut (*xdebug_globals.as_ptr()).globals.gc_stats);

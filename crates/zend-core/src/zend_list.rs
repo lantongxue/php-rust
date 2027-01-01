@@ -829,10 +829,8 @@ pub fn zend_close_rsrc_list(mut ht: *mut HashTable) {
     }
 }
 pub fn zend_destroy_rsrc_list(mut ht: *mut HashTable) {
-    unsafe {
     zend_hash_graceful_reverse_destroy(ht);
     }
-}
 unsafe fn clean_module_resource(
     mut zv: *mut zval,
     mut arg: *mut ::core::ffi::c_void,

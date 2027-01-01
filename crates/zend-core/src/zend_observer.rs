@@ -386,7 +386,6 @@ pub fn zend_observer_fcall_register(mut init: zend_observer_fcall_init) {
     }
 }
 pub fn zend_observer_startup() {
-    unsafe {
     zend_llist_init(
         zend_observers_fcall_list.as_ptr(),
         ::core::mem::size_of::<zend_observer_fcall_init>() as size_t,
@@ -432,7 +431,6 @@ pub fn zend_observer_startup() {
     zend_observer_fcall_op_array_extension.set(-(1 as ::core::ffi::c_int));
     zend_observer_fcall_internal_function_extension.set(-(1 as ::core::ffi::c_int));
     }
-}
 pub fn zend_observer_post_startup() {
     unsafe {
     if crate::zend_type_core::value_is_nonzero((*zend_observers_fcall_list.as_ptr()).count) {
@@ -530,7 +528,6 @@ pub fn zend_observer_activate() {
     }
 }
 pub fn zend_observer_shutdown() {
-    unsafe {
     zend_llist_destroy(zend_observers_fcall_list.as_ptr());
     zend_llist_destroy(zend_observer_function_declared_callbacks.as_ptr());
     zend_llist_destroy(zend_observer_class_linked_callbacks.as_ptr());
@@ -539,7 +536,6 @@ pub fn zend_observer_shutdown() {
     zend_llist_destroy(zend_observer_fiber_switch.as_ptr());
     zend_llist_destroy(zend_observer_fiber_destroy.as_ptr());
     }
-}
 unsafe fn zend_observer_fcall_install(mut execute_data: *mut zend_execute_data) {
     let mut list: *mut zend_llist = zend_observers_fcall_list.as_ptr();
     let mut function: *mut zend_function = (*execute_data).func;

@@ -373,10 +373,8 @@ pub fn zend_test_mm_custom_handlers_shutdown() {
     }
 }
 pub fn zend_test_mm_custom_handlers_rshutdown() {
-    unsafe {
     zend_test_mm_custom_handlers_shutdown();
     }
-}
 pub fn zend_test_mm_custom_handlers_rinit() {
     unsafe {
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).zend_mm_custom_handlers_enabled) {

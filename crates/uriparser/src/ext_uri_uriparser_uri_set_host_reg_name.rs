@@ -93,10 +93,8 @@ pub fn uriSetHostRegNameMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return uriInternalSetHostMmA(uri, URI_HOST_TYPE_REGNAME, first, afterLast, memory);
     }
-}
 
 pub fn uriIsWellFormedHostRegNameW(
     mut first: *const wchar_t,
@@ -145,10 +143,8 @@ pub fn uriSetHostRegNameMmW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return uriInternalSetHostMmW(uri, URI_HOST_TYPE_REGNAME, first, afterLast, memory);
     }
-}
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

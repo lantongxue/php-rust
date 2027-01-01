@@ -24,10 +24,8 @@ pub fn zend_ptr_stack_init_ex(
     }
 }
 pub fn zend_ptr_stack_init(mut stack: *mut zend_ptr_stack) {
-    unsafe {
     zend_ptr_stack_init_ex(stack, false);
     }
-}
 
 
 pub fn zend_ptr_stack_destroy(mut stack: *mut zend_ptr_stack) {

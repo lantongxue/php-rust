@@ -565,10 +565,8 @@ pub fn zend_llist_destroy(mut l: *mut zend_llist) {
     }
 }
 pub fn zend_llist_clean(mut l: *mut zend_llist) {
-    unsafe {
     zend_llist_destroy(l);
     }
-}
 pub fn zend_llist_remove_tail(mut l: *mut zend_llist) {
     unsafe {
     let mut old_tail: *mut zend_llist_element = (*l).tail;

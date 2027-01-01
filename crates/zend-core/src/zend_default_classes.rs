@@ -18,7 +18,6 @@ use crate::zend_weakrefs::zend_register_weakref_ce;
 extern "C" {
 }
 pub fn zend_register_default_classes() {
-    unsafe {
     zend_register_interfaces();
     zend_register_default_exception();
     zend_register_iterator_wrapper();
@@ -29,4 +28,3 @@ pub fn zend_register_default_classes() {
     zend_register_enum_ce();
     zend_register_fiber_ce();
     }
-}

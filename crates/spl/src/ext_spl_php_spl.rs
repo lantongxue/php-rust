@@ -3600,7 +3600,6 @@ pub fn zm_startup_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_autoload.set(Some(
         spl_perform_autoload
            ,
@@ -3616,17 +3615,14 @@ pub fn zm_startup_spl(
     zm_startup_spl_observer(type_0, module_number);
     return SUCCESS;
     }
-}
 pub fn zm_activate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     spl_autoload_extensions.set(::core::ptr::null_mut::<zend_string>());
     spl_autoload_functions.set(::core::ptr::null_mut::<HashTable>());
     return SUCCESS;
     }
-}
 pub fn zm_deactivate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

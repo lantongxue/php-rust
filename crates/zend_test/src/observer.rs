@@ -1667,7 +1667,6 @@ pub fn zend_test_observer_shutdown(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    unsafe {
     if zend_interrupt_function.get()
         == Some(
             zend_test_interrupt_function
@@ -1681,7 +1680,6 @@ pub fn zend_test_observer_shutdown(
         zend_unregister_ini_entries_ex(module_number, type_0);
     }
     }
-}
 pub fn zend_test_observer_ginit(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {

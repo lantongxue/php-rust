@@ -437,10 +437,8 @@ use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 pub fn zend_get_object_type_uc(
     mut ce: *const zend_class_entry,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
     return zend_get_object_type_case(ce, true_0 != 0);
     }
-}
 use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
@@ -2907,15 +2905,11 @@ pub fn zend_throw_exception_object(mut exception: *mut zval) {
     }
 }
 pub fn zend_create_unwind_exit() -> *mut zend_object {
-    unsafe {
     return zend_objects_new(zend_ce_unwind_exit.as_ptr());
     }
-}
 pub fn zend_create_graceful_exit() -> *mut zend_object {
-    unsafe {
     return zend_objects_new(zend_ce_graceful_exit.as_ptr());
     }
-}
 pub fn zend_throw_unwind_exit() {
     unsafe {
     (*executor_globals.as_ptr()).exception = zend_create_unwind_exit();

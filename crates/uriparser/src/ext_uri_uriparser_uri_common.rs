@@ -1422,7 +1422,6 @@ pub fn uriHexToLetterExW(
     mut value: ::core::ffi::c_uint,
     mut uppercase: UriBool,
 ) -> wchar_t {
-    unsafe {
     match value {
         0 => return '0' as i32,
         1 => return '1' as i32,
@@ -1442,7 +1441,6 @@ pub fn uriHexToLetterExW(
         _ => return if uppercase == URI_TRUE { 'F' as i32 } else { 'f' as i32 },
     };
     }
-}
 pub fn uriHasHostW(mut uri: *const UriUriW) -> UriBool {
     unsafe {
     return (php_zend_type_core::ptr_is_present(uri.is_null())

@@ -73,18 +73,14 @@ pub fn xdebug_brk_info_dtor(mut brk_info: *mut xdebug_brk_info) {
     }
 }
 pub fn xdebug_hash_brk_dtor(mut brk_info: *mut xdebug_brk_info) {
-    unsafe {
     xdebug_brk_info_dtor(brk_info);
     }
-}
 pub fn xdebug_llist_brk_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut brk_info: *mut xdebug_brk_info,
 ) {
-    unsafe {
     xdebug_brk_info_dtor(brk_info);
     }
-}
 pub fn xdebug_hash_eval_info_dtor(mut ei: *mut xdebug_eval_info) {
     unsafe {
     (*ei).refcount -= 1;

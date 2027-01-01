@@ -3589,7 +3589,6 @@ pub fn zm_deactivate_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return SUCCESS;
     }
@@ -3614,7 +3613,6 @@ pub fn zm_deactivate_xdebug(
     xdebug_base_rshutdown();
     return SUCCESS;
     }
-}
 pub fn zm_info_xdebug(mut zend_module: *mut zend_module_entry) {
     unsafe {
     xdebug_print_info();
@@ -3707,7 +3705,6 @@ pub fn xdebug_zend_shutdown(mut extension: *mut zend_extension) {
     }
 }
 pub fn xdebug_init_oparray(mut op_array: *mut zend_op_array) {
-    unsafe {
     if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return;
     }
@@ -3721,7 +3718,6 @@ pub fn xdebug_init_oparray(mut op_array: *mut zend_op_array) {
         xdebug_coverage_init_oparray(op_array);
     }
     }
-}
 pub static extension_version_info: php_zend_helpers::SyncCell<zend_extension_version_info> = php_zend_helpers::SyncCell::new(_zend_extension_version_info {
     zend_extension_api_no: ZEND_EXTENSION_API_NO,
     build_id: b"API420250925,NTS\0" as *const u8 as *const ::core::ffi::c_char

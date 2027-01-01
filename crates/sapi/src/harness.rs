@@ -8200,10 +8200,8 @@ pub fn run_interactive_shell(
 /// C's php_module_shutdown at process exit; lib-test callers
 /// never call it (their process runs many requests).
 pub fn shared_module_shutdown() {
-    unsafe {
     api::zend_shutdown_shared_modules();
     }
-}
 
 pub unsafe fn run_script_file(
     code: &str,
@@ -12971,10 +12969,8 @@ static MODULE_STARTUP_ONLY: std::sync::atomic::AtomicBool =
 /// E_CORE_ERROR there (browscap MINIT failure) exits -2 directly
 /// in cli_error_cb, matching the oracle's 254.
 pub fn server_module_startup() {
-    unsafe {
     module_startup_only();
     }
-}
 
 /// Round 547: the module-startup-only call shared by the -S
 /// server (server_module_startup above) and the php-cgi driver
@@ -13204,10 +13200,8 @@ pub fn server_discard_headers() -> bool {
 /// — marks PG(connection_status) aborted, disables output,
 /// and bails out of the script unless ignore_user_abort.
 pub fn handle_aborted_connection() {
-    unsafe {
     mm::php_handle_aborted_connection();
     }
-}
 
 /// Round 49: whether any output was written to the capture during
 /// request_startup's sapi_activate() — i.e. the post_max_size
@@ -13486,12 +13480,10 @@ pub(crate) fn clear_sent_status_line() {
 /// exactly like C. Called by the -S server after run_script_file
 /// returns, next to server_response_headers.
 pub fn server_has_date_header() -> bool {
-    unsafe {
     server_response_header_lines().iter().any(|l| {
         l.len() > 5 && l.as_bytes()[..5].eq_ignore_ascii_case(b"Date:")
     })
     }
-}
 
 /// Round 19: read the response back after run_script_named
 /// returns — the status code plus the SAPI headers in list order
@@ -13571,7 +13563,5 @@ pub fn server_response_header_lines() -> Vec<String> {
 /// listed it in the following request. Deactivate is a no-op when
 /// openlog was never called, so this is safe for every request.
 pub fn server_after_request() {
-    unsafe {
     php_c2rust_standard::ext_standard_syslog::zm_deactivate_syslog(0, 0);
     }
-}
