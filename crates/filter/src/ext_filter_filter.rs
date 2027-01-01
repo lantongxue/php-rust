@@ -630,7 +630,7 @@ use php_zend_helpers::zend_call_stack_overflowed;
 
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const TRACK_VARS_ENV: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-pub static mut filter_globals: zend_filter_globals = _zend_filter_globals {
+pub static filter_globals: php_zend_helpers::SyncCell<zend_filter_globals> = php_zend_helpers::SyncCell::new(_zend_filter_globals {
     post_array: _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -658,7 +658,7 @@ pub static mut filter_globals: zend_filter_globals = _zend_filter_globals {
     },
     default_filter: 0,
     default_filter_flags: 0,
-};
+});
 static filter_list: php_zend_helpers::SyncStatic<[filter_list_entry; 21]> = php_zend_helpers::SyncStatic({
     [
         filter_list_entry {
@@ -892,8 +892,8 @@ unsafe fn UpdateDefaultFilter(
         ),
     ) {
         {
-            filter_globals.default_filter = found_id as zend_long;
-            if filter_globals.default_filter != FILTER_DEFAULT as zend_long {
+            (*filter_globals.as_ptr()).default_filter = found_id as zend_long;
+            if (*filter_globals.as_ptr()).default_filter != FILTER_DEFAULT as zend_long {
                 zend_error(
                     E_DEPRECATED,
                     b"The filter.default ini setting is deprecated\0" as *const u8
@@ -903,7 +903,7 @@ unsafe fn UpdateDefaultFilter(
             return SUCCESS as ::core::ffi::c_int;
         }
     }
-    filter_globals.default_filter = FILTER_DEFAULT as zend_long;
+    (*filter_globals.as_ptr()).default_filter = FILTER_DEFAULT as zend_long;
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe fn OnUpdateFlags(
@@ -915,9 +915,9 @@ unsafe fn OnUpdateFlags(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
-        filter_globals.default_filter_flags = FILTER_FLAG_NO_ENCODE_QUOTES as zend_long;
+        (*filter_globals.as_ptr()).default_filter_flags = FILTER_FLAG_NO_ENCODE_QUOTES as zend_long;
     } else {
-        filter_globals.default_filter_flags = atoi(
+        (*filter_globals.as_ptr()).default_filter_flags = atoi(
             &raw mut (*new_value).val as *mut ::core::ffi::c_char,
         ) as zend_long;
     }
@@ -931,7 +931,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
                    ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut filter_globals as *mut ::core::ffi::c_void,
+            mh_arg2: filter_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"unsafe_raw\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -993,7 +993,7 @@ pub unsafe fn zm_startup_filter(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        php_filter_init_globals(&mut filter_globals);
+        php_filter_init_globals(&mut *filter_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -1025,35 +1025,35 @@ pub unsafe fn zm_deactivate_filter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if !(zval_get_type(&raw mut filter_globals.get_array) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*filter_globals.as_ptr()).get_array) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut filter_globals.get_array);
-        filter_globals.get_array.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*filter_globals.as_ptr()).get_array);
+        (*filter_globals.as_ptr()).get_array.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut filter_globals.post_array) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*filter_globals.as_ptr()).post_array) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut filter_globals.post_array);
-        filter_globals.post_array.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*filter_globals.as_ptr()).post_array);
+        (*filter_globals.as_ptr()).post_array.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut filter_globals.cookie_array) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*filter_globals.as_ptr()).cookie_array) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut filter_globals.cookie_array);
-        filter_globals.cookie_array.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*filter_globals.as_ptr()).cookie_array);
+        (*filter_globals.as_ptr()).cookie_array.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut filter_globals.server_array) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*filter_globals.as_ptr()).server_array) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut filter_globals.server_array);
-        filter_globals.server_array.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*filter_globals.as_ptr()).server_array);
+        (*filter_globals.as_ptr()).server_array.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut filter_globals.env_array) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*filter_globals.as_ptr()).env_array) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut filter_globals.env_array);
-        filter_globals.env_array.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*filter_globals.as_ptr()).env_array);
+        (*filter_globals.as_ptr()).env_array.u1.type_info = IS_UNDEF as uint32_t;
     }
     return SUCCESS;
 }
@@ -1071,11 +1071,11 @@ fn php_find_filter(mut id: zend_long) -> filter_list_entry {
     filter_list[crate::filter_core::find_filter_index(id as i64)]
 }
 unsafe fn php_sapi_filter_init() -> ::core::ffi::c_uint {
-    filter_globals.get_array.u1.type_info = IS_UNDEF as uint32_t;
-    filter_globals.post_array.u1.type_info = IS_UNDEF as uint32_t;
-    filter_globals.cookie_array.u1.type_info = IS_UNDEF as uint32_t;
-    filter_globals.server_array.u1.type_info = IS_UNDEF as uint32_t;
-    filter_globals.env_array.u1.type_info = IS_UNDEF as uint32_t;
+    (*filter_globals.as_ptr()).get_array.u1.type_info = IS_UNDEF as uint32_t;
+    (*filter_globals.as_ptr()).post_array.u1.type_info = IS_UNDEF as uint32_t;
+    (*filter_globals.as_ptr()).cookie_array.u1.type_info = IS_UNDEF as uint32_t;
+    (*filter_globals.as_ptr()).server_array.u1.type_info = IS_UNDEF as uint32_t;
+    (*filter_globals.as_ptr()).env_array.u1.type_info = IS_UNDEF as uint32_t;
     return SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
 unsafe fn php_zval_filter(
@@ -1206,7 +1206,7 @@ unsafe fn php_sapi_filter(
     let mut retval: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     match arg {
         0 => {
-            if zval_get_type(&raw mut filter_globals.post_array) as ::core::ffi::c_int
+            if zval_get_type(&raw mut (*filter_globals.as_ptr()).post_array) as ::core::ffi::c_int
                 == IS_UNDEF
             {
                 let mut __arr: *mut zend_array = if false {
@@ -1218,16 +1218,16 @@ unsafe fn php_sapi_filter(
                 } else {
                     _zend_new_array(0 as uint32_t) as *mut zend_array
                 };
-                let mut __z: *mut zval = &raw mut filter_globals.post_array;
+                let mut __z: *mut zval = &raw mut (*filter_globals.as_ptr()).post_array;
                 (*__z).value.arr = __arr as *mut zend_array;
                 (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
-            array_ptr = &raw mut filter_globals.post_array;
+            array_ptr = &raw mut (*filter_globals.as_ptr()).post_array;
             orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
         }
         1 => {
-            if zval_get_type(&raw mut filter_globals.get_array) as ::core::ffi::c_int
+            if zval_get_type(&raw mut (*filter_globals.as_ptr()).get_array) as ::core::ffi::c_int
                 == IS_UNDEF
             {
                 let mut __arr_0: *mut zend_array = if false {
@@ -1239,16 +1239,16 @@ unsafe fn php_sapi_filter(
                 } else {
                     _zend_new_array(0 as uint32_t) as *mut zend_array
                 };
-                let mut __z_0: *mut zval = &raw mut filter_globals.get_array;
+                let mut __z_0: *mut zval = &raw mut (*filter_globals.as_ptr()).get_array;
                 (*__z_0).value.arr = __arr_0 as *mut zend_array;
                 (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
-            array_ptr = &raw mut filter_globals.get_array;
+            array_ptr = &raw mut (*filter_globals.as_ptr()).get_array;
             orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
                 .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
         }
         2 => {
-            if zval_get_type(&raw mut filter_globals.cookie_array) as ::core::ffi::c_int
+            if zval_get_type(&raw mut (*filter_globals.as_ptr()).cookie_array) as ::core::ffi::c_int
                 == IS_UNDEF
             {
                 let mut __arr_1: *mut zend_array = if false {
@@ -1260,16 +1260,16 @@ unsafe fn php_sapi_filter(
                 } else {
                     _zend_new_array(0 as uint32_t) as *mut zend_array
                 };
-                let mut __z_1: *mut zval = &raw mut filter_globals.cookie_array;
+                let mut __z_1: *mut zval = &raw mut (*filter_globals.as_ptr()).cookie_array;
                 (*__z_1).value.arr = __arr_1 as *mut zend_array;
                 (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
-            array_ptr = &raw mut filter_globals.cookie_array;
+            array_ptr = &raw mut (*filter_globals.as_ptr()).cookie_array;
             orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
                 .offset(2 as ::core::ffi::c_int as isize) as *mut zval;
         }
         5 => {
-            if zval_get_type(&raw mut filter_globals.server_array) as ::core::ffi::c_int
+            if zval_get_type(&raw mut (*filter_globals.as_ptr()).server_array) as ::core::ffi::c_int
                 == IS_UNDEF
             {
                 let mut __arr_2: *mut zend_array = if false {
@@ -1281,16 +1281,16 @@ unsafe fn php_sapi_filter(
                 } else {
                     _zend_new_array(0 as uint32_t) as *mut zend_array
                 };
-                let mut __z_2: *mut zval = &raw mut filter_globals.server_array;
+                let mut __z_2: *mut zval = &raw mut (*filter_globals.as_ptr()).server_array;
                 (*__z_2).value.arr = __arr_2 as *mut zend_array;
                 (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
-            array_ptr = &raw mut filter_globals.server_array;
+            array_ptr = &raw mut (*filter_globals.as_ptr()).server_array;
             orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
                 .offset(3 as ::core::ffi::c_int as isize) as *mut zval;
         }
         4 => {
-            if zval_get_type(&raw mut filter_globals.env_array) as ::core::ffi::c_int
+            if zval_get_type(&raw mut (*filter_globals.as_ptr()).env_array) as ::core::ffi::c_int
                 == IS_UNDEF
             {
                 let mut __arr_3: *mut zend_array = if false {
@@ -1302,11 +1302,11 @@ unsafe fn php_sapi_filter(
                 } else {
                     _zend_new_array(0 as uint32_t) as *mut zend_array
                 };
-                let mut __z_3: *mut zval = &raw mut filter_globals.env_array;
+                let mut __z_3: *mut zval = &raw mut (*filter_globals.as_ptr()).env_array;
                 (*__z_3).value.arr = __arr_3 as *mut zend_array;
                 (*__z_3).u1.type_info = IS_ARRAY_EX as uint32_t;
             }
-            array_ptr = &raw mut filter_globals.env_array;
+            array_ptr = &raw mut (*filter_globals.as_ptr()).env_array;
             orig_array_ptr = (&raw mut core_globals.http_globals as *mut zval)
                 .offset(4 as ::core::ffi::c_int as isize) as *mut zval;
         }
@@ -1343,11 +1343,11 @@ unsafe fn php_sapi_filter(
         {
             return 0 as ::core::ffi::c_uint;
         }
-        if filter_globals.default_filter != FILTER_UNSAFE_RAW as zend_long {
+        if (*filter_globals.as_ptr()).default_filter != FILTER_UNSAFE_RAW as zend_long {
             php_zval_filter(
                 &raw mut new_var,
-                filter_globals.default_filter,
-                filter_globals.default_filter_flags,
+                (*filter_globals.as_ptr()).default_filter,
+                (*filter_globals.as_ptr()).default_filter_flags,
                 ::core::ptr::null_mut::<zval>(),
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
             );
@@ -1547,13 +1547,13 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
     let mut array_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     match arg {
         1 => {
-            array_ptr = &raw mut filter_globals.get_array;
+            array_ptr = &raw mut (*filter_globals.as_ptr()).get_array;
         }
         0 => {
-            array_ptr = &raw mut filter_globals.post_array;
+            array_ptr = &raw mut (*filter_globals.as_ptr()).post_array;
         }
         2 => {
-            array_ptr = &raw mut filter_globals.cookie_array;
+            array_ptr = &raw mut (*filter_globals.as_ptr()).cookie_array;
         }
         5 => {
             if core_globals.auto_globals_jit {
@@ -1564,7 +1564,7 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
                         ) as *mut zend_string,
                 );
             }
-            array_ptr = &raw mut filter_globals.server_array;
+            array_ptr = &raw mut (*filter_globals.as_ptr()).server_array;
         }
         4 => {
             if core_globals.auto_globals_jit {
@@ -1574,10 +1574,10 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
                         as *mut zend_string,
                 );
             }
-            array_ptr = if !(zval_get_type(&raw mut filter_globals.env_array)
+            array_ptr = if !(zval_get_type(&raw mut (*filter_globals.as_ptr()).env_array)
                 as ::core::ffi::c_int == IS_UNDEF)
             {
-                &raw mut filter_globals.env_array
+                &raw mut (*filter_globals.as_ptr()).env_array
             } else {
                 (&raw mut core_globals.http_globals as *mut zval)
                     .offset(TRACK_VARS_ENV as isize) as *mut zval

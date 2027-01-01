@@ -324,8 +324,8 @@ unsafe fn ps_call_handler(
     mut retval: *mut zval,
 ) {
     let mut i: ::core::ffi::c_int = 0;
-    if ps_globals.in_save_handler {
-        ps_globals.in_save_handler = false;
+    if (*ps_globals.as_ptr()).in_save_handler {
+        (*ps_globals.as_ptr()).in_save_handler = false;
         (*retval).u1.type_info = IS_UNDEF as uint32_t;
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -334,7 +334,7 @@ unsafe fn ps_call_handler(
                 as *const ::core::ffi::c_char,
         );
     } else {
-        ps_globals.in_save_handler = true;
+        (*ps_globals.as_ptr()).in_save_handler = true;
         if _call_user_function_impl(
             ::core::ptr::null_mut::<zval>(),
             func,
@@ -349,7 +349,7 @@ unsafe fn ps_call_handler(
         } else if zval_get_type(retval) as ::core::ffi::c_int == IS_UNDEF {
             (*retval).u1.type_info = IS_NULL as uint32_t;
         }
-        ps_globals.in_save_handler = false;
+        (*ps_globals.as_ptr()).in_save_handler = false;
     }
     i = 0 as ::core::ffi::c_int;
     while i < argc {
@@ -453,14 +453,14 @@ pub unsafe fn ps_open_user(
         == 0 as ::core::ffi::c_int
     {
         ps_call_handler(
-            &raw mut ps_globals.mod_user_names.ps_open,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open,
             2 as ::core::ffi::c_int,
             &raw mut args as *mut zval,
             &raw mut retval,
         );
     } else {
         executor_globals.bailout = __orig_bailout;
-        ps_globals.session_status = php_session_none;
+        (*ps_globals.as_ptr()).session_status = php_session_none;
         if !(zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF) {
             zval_ptr_dtor(&raw mut retval);
         }
@@ -471,7 +471,7 @@ pub unsafe fn ps_open_user(
         );
     }
     executor_globals.bailout = __orig_bailout;
-    ps_globals.mod_user_implemented = true;
+    (*ps_globals.as_ptr()).mod_user_implemented = true;
     ret = verify_bool_return_type_userland_calls(&raw mut retval);
     zval_ptr_dtor(&raw mut retval);
     return ret;
@@ -486,7 +486,7 @@ pub unsafe fn ps_close_user(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut ret: zend_result = FAILURE;
-    if !ps_globals.mod_user_implemented {
+    if !(*ps_globals.as_ptr()).mod_user_implemented {
         return SUCCESS;
     }
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
@@ -500,7 +500,7 @@ pub unsafe fn ps_close_user(
         == 0 as ::core::ffi::c_int
     {
         ps_call_handler(
-            &raw mut ps_globals.mod_user_names.ps_close,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close,
             0 as ::core::ffi::c_int,
             ::core::ptr::null_mut::<zval>(),
             &raw mut retval,
@@ -510,7 +510,7 @@ pub unsafe fn ps_close_user(
         bailout = true;
     }
     executor_globals.bailout = __orig_bailout;
-    ps_globals.mod_user_implemented = false;
+    (*ps_globals.as_ptr()).mod_user_implemented = false;
     if bailout {
         if !(zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF) {
             zval_ptr_dtor(&raw mut retval);
@@ -553,7 +553,7 @@ pub unsafe fn ps_read_user(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     ps_call_handler(
-        &raw mut ps_globals.mod_user_names.ps_read,
+        &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read,
         1 as ::core::ffi::c_int,
         &raw mut args as *mut zval,
         &raw mut retval,
@@ -606,7 +606,7 @@ pub unsafe fn ps_write_user(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     ps_call_handler(
-        &raw mut ps_globals.mod_user_names.ps_write,
+        &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write,
         2 as ::core::ffi::c_int,
         &raw mut args as *mut zval,
         &raw mut retval,
@@ -641,7 +641,7 @@ pub unsafe fn ps_delete_user(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     ps_call_handler(
-        &raw mut ps_globals.mod_user_names.ps_destroy,
+        &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy,
         1 as ::core::ffi::c_int,
         &raw mut args as *mut zval,
         &raw mut retval,
@@ -670,7 +670,7 @@ pub unsafe fn ps_gc_user(
     (*__z).value.lval = maxlifetime;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     ps_call_handler(
-        &raw mut ps_globals.mod_user_names.ps_gc,
+        &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc,
         1 as ::core::ffi::c_int,
         &raw mut args as *mut zval,
         &raw mut retval,
@@ -688,7 +688,7 @@ pub unsafe fn ps_gc_user(
 pub unsafe fn ps_create_sid_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_create_sid)
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid)
         as ::core::ffi::c_int == IS_UNDEF)
     {
         let mut id: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -698,7 +698,7 @@ pub unsafe fn ps_create_sid_user(
             u2: C2RustUnnamed { next: 0 },
         };
         ps_call_handler(
-            &raw mut ps_globals.mod_user_names.ps_create_sid,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid,
             0 as ::core::ffi::c_int,
             ::core::ptr::null_mut::<zval>(),
             &raw mut retval,
@@ -737,7 +737,7 @@ pub unsafe fn ps_validate_sid_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_validate_sid)
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid)
         as ::core::ffi::c_int == IS_UNDEF)
     {
         let mut args: [zval; 1] = [_zval_struct {
@@ -762,7 +762,7 @@ pub unsafe fn ps_validate_sid_user(
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
         ps_call_handler(
-            &raw mut ps_globals.mod_user_names.ps_validate_sid,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid,
             1 as ::core::ffi::c_int,
             &raw mut args as *mut zval,
             &raw mut retval,
@@ -810,18 +810,18 @@ pub unsafe fn ps_update_timestamp_user(
         zend_gc_addref(&mut (*__s_0).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_update_timestamp)
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp)
         as ::core::ffi::c_int == IS_UNDEF)
     {
         ps_call_handler(
-            &raw mut ps_globals.mod_user_names.ps_update_timestamp,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp,
             2 as ::core::ffi::c_int,
             &raw mut args as *mut zval,
             &raw mut retval,
         );
     } else {
         ps_call_handler(
-            &raw mut ps_globals.mod_user_names.ps_write,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write,
             2 as ::core::ffi::c_int,
             &raw mut args as *mut zval,
             &raw mut retval,

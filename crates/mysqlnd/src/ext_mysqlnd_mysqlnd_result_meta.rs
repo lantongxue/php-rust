@@ -897,7 +897,7 @@ unsafe fn mysqlnd_mysqlnd_res_meta_read_metadata_pub(
             }
             return FAIL;
         }
-        if mysqlnd_ps_fetch_functions[(*(*meta).fields.offset(i as isize)).type_0 as usize]
+        if (*mysqlnd_ps_fetch_functions.as_ptr())[(*(*meta).fields.offset(i as isize)).type_0 as usize]
             .func
             .is_none()
         {

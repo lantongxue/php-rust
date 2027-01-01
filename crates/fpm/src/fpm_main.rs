@@ -2550,7 +2550,7 @@ unsafe fn php_cgi_startup(
     return php_module_startup(sapi_module_0, &raw mut cgi_module_entry)
         as ::core::ffi::c_int;
 }
-static mut cgi_sapi_module: sapi_module_struct = {
+static cgi_sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zend_helpers::SyncCell::new({
     _sapi_module_struct {
         name: b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -2628,7 +2628,7 @@ static mut cgi_sapi_module: sapi_module_struct = {
         input_filter_init: None,
         pre_request_init: None,
     }
-};
+});
 unsafe fn php_cgi_usage(mut argv0: *mut ::core::ffi::c_char) {
     let mut prog: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -5480,12 +5480,12 @@ unsafe fn main_0(
         b"Blocked some signals\0" as *const u8 as *const ::core::ffi::c_char,
     );
     zend_signal_startup();
-    sapi_startup(&raw mut cgi_sapi_module);
-    cgi_sapi_module.php_ini_path_override = ::core::ptr::null_mut::<
+    sapi_startup(cgi_sapi_module.as_ptr());
+    (*cgi_sapi_module.as_ptr()).php_ini_path_override = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    cgi_sapi_module.php_ini_ignore_cwd = 1 as ::core::ffi::c_int;
-    cgi_sapi_module.pre_request_init = Some(
+    (*cgi_sapi_module.as_ptr()).php_ini_ignore_cwd = 1 as ::core::ffi::c_int;
+    (*cgi_sapi_module.as_ptr()).pre_request_init = Some(
         sapi_cgi_pre_request_init,
     );
     fcgi_init();
@@ -5506,19 +5506,19 @@ unsafe fn main_0(
         }
         match c {
             99 => {
-                if php_zend_type_core::ptr_is_present(cgi_sapi_module.php_ini_path_override.is_null()) {
+                if php_zend_type_core::ptr_is_present((*cgi_sapi_module.as_ptr()).php_ini_path_override.is_null()) {
                     free(
-                        cgi_sapi_module.php_ini_path_override as *mut ::core::ffi::c_void,
+                        (*cgi_sapi_module.as_ptr()).php_ini_path_override as *mut ::core::ffi::c_void,
                     );
                 }
-                cgi_sapi_module.php_ini_path_override = strdup(php_optarg);
+                (*cgi_sapi_module.as_ptr()).php_ini_path_override = strdup(php_optarg);
             }
             110 => {
-                cgi_sapi_module.php_ini_ignore = 1 as ::core::ffi::c_int;
+                (*cgi_sapi_module.as_ptr()).php_ini_ignore = 1 as ::core::ffi::c_int;
             }
             100 => {
                 php_ini_builder_define(&raw mut ini_builder, php_optarg);
-                cgi_sapi_module.ini_entries = php_ini_builder_finish(
+                (*cgi_sapi_module.as_ptr()).ini_entries = php_ini_builder_finish(
                     &raw mut ini_builder,
                 );
             }
@@ -5538,9 +5538,9 @@ unsafe fn main_0(
                 test_conf += 1;
             }
             109 => {
-                cgi_sapi_module
+                cgi_sapi_module.get()
                     .startup
-                    .expect("non-null function pointer")(&raw mut cgi_sapi_module);
+                    .expect("non-null function pointer")(cgi_sapi_module.as_ptr());
                 php_output_activate();
                 sapi_globals.headers_sent = 1 as ::core::ffi::c_uchar;
                 php_printf(
@@ -5575,9 +5575,9 @@ unsafe fn main_0(
                 force_stderr = 1 as ::core::ffi::c_int;
             }
             118 => {
-                cgi_sapi_module
+                cgi_sapi_module.get()
                     .startup
-                    .expect("non-null function pointer")(&raw mut cgi_sapi_module);
+                    .expect("non-null function pointer")(cgi_sapi_module.as_ptr());
                 if php_request_startup() as ::core::ffi::c_int
                     == FAILURE as ::core::ffi::c_int
                 {
@@ -5595,9 +5595,9 @@ unsafe fn main_0(
                 break;
             }
             104 | 63 | PHP_GETOPT_INVALID_ARG | _ => {
-                cgi_sapi_module
+                cgi_sapi_module.get()
                     .startup
-                    .expect("non-null function pointer")(&raw mut cgi_sapi_module);
+                    .expect("non-null function pointer")(cgi_sapi_module.as_ptr());
                 php_output_activate();
                 sapi_globals.headers_sent = 1 as ::core::ffi::c_uchar;
                 php_cgi_usage(*argv.offset(0 as ::core::ffi::c_int as isize));
@@ -5616,12 +5616,12 @@ unsafe fn main_0(
     }
     match current_block {
         2706659501864706830 => {
-            cgi_sapi_module.ini_entries = php_ini_builder_finish(&raw mut ini_builder);
+            (*cgi_sapi_module.as_ptr()).ini_entries = php_ini_builder_finish(&raw mut ini_builder);
             if php_zend_type_core::value_is_nonzero(php_information) {
-                cgi_sapi_module.phpinfo_as_text = 1 as ::core::ffi::c_int;
-                cgi_sapi_module
+                (*cgi_sapi_module.as_ptr()).phpinfo_as_text = 1 as ::core::ffi::c_int;
+                cgi_sapi_module.get()
                     .startup
-                    .expect("non-null function pointer")(&raw mut cgi_sapi_module);
+                    .expect("non-null function pointer")(cgi_sapi_module.as_ptr());
                 if php_request_startup() as ::core::ffi::c_int
                     == FAILURE as ::core::ffi::c_int
                 {
@@ -5636,9 +5636,9 @@ unsafe fn main_0(
                 fcgi_shutdown();
                 exit_status = FPM_EXIT_OK;
             } else if argc != php_optind {
-                cgi_sapi_module
+                cgi_sapi_module.get()
                     .startup
-                    .expect("non-null function pointer")(&raw mut cgi_sapi_module);
+                    .expect("non-null function pointer")(cgi_sapi_module.as_ptr());
                 php_output_activate();
                 sapi_globals.headers_sent = 1 as ::core::ffi::c_uchar;
                 php_cgi_usage(*argv.offset(0 as ::core::ffi::c_int as isize));
@@ -5649,14 +5649,14 @@ unsafe fn main_0(
             } else {
                 php_optind = orig_optind;
                 php_optarg = orig_optarg;
-                cgi_sapi_module.additional_functions = ::core::ptr::null::<
+                (*cgi_sapi_module.as_ptr()).additional_functions = ::core::ptr::null::<
                     zend_function_entry,
                 >();
-                cgi_sapi_module.executable_location = *argv
+                (*cgi_sapi_module.as_ptr()).executable_location = *argv
                     .offset(0 as ::core::ffi::c_int as isize);
-                if cgi_sapi_module
+                if cgi_sapi_module.get()
                     .startup
-                    .expect("non-null function pointer")(&raw mut cgi_sapi_module)
+                    .expect("non-null function pointer")(cgi_sapi_module.as_ptr())
                     == FAILURE as ::core::ffi::c_int
                 {
                     return FPM_EXIT_SOFTWARE;
@@ -5683,7 +5683,7 @@ unsafe fn main_0(
                 if ret as ::core::ffi::c_uint
                     == FPM_INIT_ERROR as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
-                    if fpm_globals.send_config_pipe[1 as ::core::ffi::c_int as usize]
+                    if (*fpm_globals.as_ptr()).send_config_pipe[1 as ::core::ffi::c_int as usize]
                         != 0
                     {
                         let mut writeval: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5693,19 +5693,19 @@ unsafe fn main_0(
                             ZLOG_DEBUG as ::core::ffi::c_int,
                             b"Sending \"0\" (error) to parent via fd=%d\0" as *const u8
                                 as *const ::core::ffi::c_char,
-                            fpm_globals
+                            fpm_globals.get()
                                 .send_config_pipe[1 as ::core::ffi::c_int as usize],
                         );
                         ({
                             let mut __x: ssize_t = write(
-                                fpm_globals
+                                fpm_globals.get()
                                     .send_config_pipe[1 as ::core::ffi::c_int as usize],
                                 &raw mut writeval as *const ::core::ffi::c_void,
                                 ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
                             ) as ssize_t;
                         });
                         close(
-                            fpm_globals
+                            fpm_globals.get()
                                 .send_config_pipe[1 as ::core::ffi::c_int as usize],
                         );
                     }
@@ -5715,7 +5715,7 @@ unsafe fn main_0(
                 {
                     exit_status = FPM_EXIT_OK;
                 } else {
-                    if fpm_globals.send_config_pipe[1 as ::core::ffi::c_int as usize]
+                    if (*fpm_globals.as_ptr()).send_config_pipe[1 as ::core::ffi::c_int as usize]
                         != 0
                     {
                         let mut writeval_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -5725,19 +5725,19 @@ unsafe fn main_0(
                             ZLOG_DEBUG as ::core::ffi::c_int,
                             b"Sending \"1\" (OK) to parent via fd=%d\0" as *const u8
                                 as *const ::core::ffi::c_char,
-                            fpm_globals
+                            fpm_globals.get()
                                 .send_config_pipe[1 as ::core::ffi::c_int as usize],
                         );
                         ({
                             let mut __x: ssize_t = write(
-                                fpm_globals
+                                fpm_globals.get()
                                     .send_config_pipe[1 as ::core::ffi::c_int as usize],
                                 &raw mut writeval_0 as *const ::core::ffi::c_void,
                                 ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
                             ) as ssize_t;
                         });
                         close(
-                            fpm_globals
+                            fpm_globals.get()
                                 .send_config_pipe[1 as ::core::ffi::c_int as usize],
                         );
                     }
@@ -5954,9 +5954,9 @@ unsafe fn main_0(
                         }
                         fcgi_destroy_request(request);
                         fcgi_shutdown();
-                        if php_zend_type_core::ptr_is_present(cgi_sapi_module.php_ini_path_override.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*cgi_sapi_module.as_ptr()).php_ini_path_override.is_null()) {
                             free(
-                                cgi_sapi_module.php_ini_path_override
+                                (*cgi_sapi_module.as_ptr()).php_ini_path_override
                                     as *mut ::core::ffi::c_void,
                             );
                         }

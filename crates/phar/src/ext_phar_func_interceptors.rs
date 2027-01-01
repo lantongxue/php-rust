@@ -438,7 +438,7 @@ pub unsafe fn zif_phar_opendir(
     if phar_globals.intercepted {
         if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
             && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
-            && !(php_zend_type_core::flags_are_clear(cached_phars.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
+            && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if zend_parse_parameters(
                 (*execute_data).This.u2.num_args,
@@ -702,7 +702,7 @@ pub unsafe fn zif_phar_file_get_contents(
     if phar_globals.intercepted {
         if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
             && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
-            && !(php_zend_type_core::flags_are_clear(cached_phars.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
+            && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
                 ZEND_PARSE_PARAMS_QUIET,
@@ -847,7 +847,7 @@ pub unsafe fn zif_phar_readfile(
     if phar_globals.intercepted {
         if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
             && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
-            && !(php_zend_type_core::flags_are_clear(cached_phars.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
+            && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
                 ZEND_PARSE_PARAMS_QUIET,
@@ -936,7 +936,7 @@ pub unsafe fn zif_phar_fopen(
     if phar_globals.intercepted {
         if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
             && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
-            && !(php_zend_type_core::flags_are_clear(cached_phars.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
+            && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
                 ZEND_PARSE_PARAMS_QUIET,
@@ -2290,7 +2290,7 @@ pub unsafe fn zif_phar_is_file(
     if phar_globals.intercepted {
         if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
             && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
-            && !(php_zend_type_core::flags_are_clear(cached_phars.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
+            && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
                 ZEND_PARSE_PARAMS_QUIET,
@@ -2429,7 +2429,7 @@ pub unsafe fn zif_phar_is_link(
     if phar_globals.intercepted {
         if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
             && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
-            && !(php_zend_type_core::flags_are_clear(cached_phars.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
+            && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
                 ZEND_PARSE_PARAMS_QUIET,

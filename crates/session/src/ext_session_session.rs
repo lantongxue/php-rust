@@ -955,7 +955,7 @@ fn php_random_uint128_constant(
     return r;
 }
 pub const PHP_SESSION_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
-pub static mut ps_globals: zend_ps_globals = _php_ps_globals {
+pub static ps_globals: php_zend_helpers::SyncCell<zend_ps_globals> = php_zend_helpers::SyncCell::new(_php_ps_globals {
     save_path: ::core::ptr::null::<zend_string>() as *mut zend_string,
     session_name: ::core::ptr::null::<zend_string>() as *mut zend_string,
     id: ::core::ptr::null::<zend_string>() as *mut zend_string,
@@ -1066,7 +1066,7 @@ pub static mut ps_globals: zend_ps_globals = _php_ps_globals {
     random_seeded: false,
     session_vars: ::core::ptr::null::<zend_string>() as *mut zend_string,
     in_rfc1867_update: false,
-};
+});
 static php_session_rfc1867_orig_callback: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub static php_session_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -1085,19 +1085,19 @@ pub const SESSION_FORBIDDEN_CHARS: [::core::ffi::c_char; 12] = { const __S: &[u8
 static my_module_number: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 #[inline]
 unsafe fn php_rinit_session_globals() {
-    ps_globals.id = ::core::ptr::null_mut::<zend_string>();
-    ps_globals.session_status = php_session_none;
-    ps_globals.in_save_handler = false;
-    ps_globals.set_handler = false;
-    ps_globals.mod_data = NULL_1;
-    ps_globals.mod_user_is_open = false;
-    ps_globals.define_sid = true;
-    ps_globals.session_vars = ::core::ptr::null_mut::<zend_string>();
-    ps_globals.module_number = my_module_number.get();
-    ps_globals.in_rfc1867_update = false_0 != 0;
-    ps_globals.http_session_vars.u1.type_info = IS_UNDEF as uint32_t;
-    ps_globals.session_started_filename = ::core::ptr::null_mut::<zend_string>();
-    ps_globals.session_started_lineno = 0 as uint32_t;
+    (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
+    (*ps_globals.as_ptr()).session_status = php_session_none;
+    (*ps_globals.as_ptr()).in_save_handler = false;
+    (*ps_globals.as_ptr()).set_handler = false;
+    (*ps_globals.as_ptr()).mod_data = NULL_1;
+    (*ps_globals.as_ptr()).mod_user_is_open = false;
+    (*ps_globals.as_ptr()).define_sid = true;
+    (*ps_globals.as_ptr()).session_vars = ::core::ptr::null_mut::<zend_string>();
+    (*ps_globals.as_ptr()).module_number = my_module_number.get();
+    (*ps_globals.as_ptr()).in_rfc1867_update = false_0 != 0;
+    (*ps_globals.as_ptr()).http_session_vars.u1.type_info = IS_UNDEF as uint32_t;
+    (*ps_globals.as_ptr()).session_started_filename = ::core::ptr::null_mut::<zend_string>();
+    (*ps_globals.as_ptr()).session_started_lineno = 0 as uint32_t;
 }
 #[inline]
 unsafe fn php_session_headers_already_sent_error(
@@ -1129,18 +1129,18 @@ unsafe fn php_session_session_already_started_error(
     mut severity: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,
 ) {
-    if php_zend_type_core::ptr_is_present(ps_globals.session_started_filename.is_null()) {
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).session_started_filename.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             severity,
             b"%s (started from %s on line %u)\0" as *const u8
                 as *const ::core::ffi::c_char,
             message,
-            &raw mut (*ps_globals.session_started_filename).val
+            &raw mut (*(*ps_globals.as_ptr()).session_started_filename).val
                 as *mut ::core::ffi::c_char,
-            ps_globals.session_started_lineno,
+            (*ps_globals.as_ptr()).session_started_lineno,
         );
-    } else if ps_globals.auto_start {
+    } else if (*ps_globals.as_ptr()).auto_start {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             severity,
@@ -1159,21 +1159,21 @@ unsafe fn php_session_session_already_started_error(
 }
 #[inline]
 unsafe fn php_session_cleanup_filename() {
-    if php_zend_type_core::ptr_is_present(ps_globals.session_started_filename.is_null()) {
-        zend_string_release(ps_globals.session_started_filename as *mut zend_string);
-        ps_globals.session_started_filename = ::core::ptr::null_mut::<zend_string>();
-        ps_globals.session_started_lineno = 0 as uint32_t;
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).session_started_filename.is_null()) {
+        zend_string_release((*ps_globals.as_ptr()).session_started_filename as *mut zend_string);
+        (*ps_globals.as_ptr()).session_started_filename = ::core::ptr::null_mut::<zend_string>();
+        (*ps_globals.as_ptr()).session_started_lineno = 0 as uint32_t;
     }
 }
 unsafe fn php_rshutdown_session_globals() {
-    if !(zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.http_session_vars);
-        ps_globals.http_session_vars.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).http_session_vars);
+        (*ps_globals.as_ptr()).http_session_vars.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.mod_data.is_null())
-        || php_zend_type_core::value_is_nonzero(ps_globals.mod_user_implemented as ::core::ffi::c_int)
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_data.is_null())
+        || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).mod_user_implemented as ::core::ffi::c_int)
     {
         let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -1185,36 +1185,36 @@ unsafe fn php_rshutdown_session_globals() {
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
-            (*ps_globals.mod_0)
+            (*(*ps_globals.as_ptr()).mod_0)
                 .s_close
-                .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
+                .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
         }
         executor_globals.bailout = __orig_bailout;
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.id.is_null()) {
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null()) {
         zend_string_release_ex(
-            ps_globals.id as *mut zend_string,
+            (*ps_globals.as_ptr()).id as *mut zend_string,
             false,
         );
-        ps_globals.id = ::core::ptr::null_mut::<zend_string>();
+        (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.session_vars.is_null()) {
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).session_vars.is_null()) {
         zend_string_release_ex(
-            ps_globals.session_vars as *mut zend_string,
+            (*ps_globals.as_ptr()).session_vars as *mut zend_string,
             false,
         );
-        ps_globals.session_vars = ::core::ptr::null_mut::<zend_string>();
+        (*ps_globals.as_ptr()).session_vars = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.mod_user_class_name.is_null()) {
-        zend_string_release(ps_globals.mod_user_class_name as *mut zend_string);
-        ps_globals.mod_user_class_name = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_user_class_name.is_null()) {
+        zend_string_release((*ps_globals.as_ptr()).mod_user_class_name as *mut zend_string);
+        (*ps_globals.as_ptr()).mod_user_class_name = ::core::ptr::null_mut::<zend_string>();
     }
     php_session_cleanup_filename();
-    ps_globals.session_status = php_session_none;
+    (*ps_globals.as_ptr()).session_status = php_session_none;
 }
 pub unsafe fn php_session_destroy() -> zend_result {
     let mut retval: zend_result = SUCCESS;
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_error_docref(
@@ -1225,12 +1225,12 @@ pub unsafe fn php_session_destroy() -> zend_result {
         );
         return FAILURE;
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.id.is_null())
-        && (*ps_globals.mod_0)
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null())
+        && (*(*ps_globals.as_ptr()).mod_0)
             .s_destroy
             .expect(
                 "non-null function pointer",
-            )(&raw mut ps_globals.mod_data, ps_globals.id) as ::core::ffi::c_int
+            )(&raw mut (*ps_globals.as_ptr()).mod_data, (*ps_globals.as_ptr()).id) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
     {
         retval = FAILURE;
@@ -1248,12 +1248,12 @@ pub unsafe fn php_session_destroy() -> zend_result {
     return retval;
 }
 pub unsafe fn php_add_session_var(mut name: *mut zend_string) {
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
-        let mut sess_var: *mut zval = &raw mut (*ps_globals
+        let mut sess_var: *mut zval = &raw mut (*ps_globals.get()
             .http_session_vars
             .value
             .ref_0)
@@ -1289,12 +1289,12 @@ pub unsafe fn php_set_session_var(
     mut state_val: *mut zval,
     mut var_hash: *mut php_unserialize_data_t,
 ) -> *mut zval {
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
-        let mut sess_var: *mut zval = &raw mut (*ps_globals
+        let mut sess_var: *mut zval = &raw mut (*ps_globals.get()
             .http_session_vars
             .value
             .ref_0)
@@ -1319,13 +1319,13 @@ pub unsafe fn php_set_session_var(
     return ::core::ptr::null_mut::<zval>();
 }
 pub unsafe fn php_get_session_var(mut name: *mut zend_string) -> *mut zval {
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
         return zend_hash_find(
-            (*ps_globals.http_session_vars.value.ref_0).val.value.arr,
+            (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val.value.arr,
             name as *mut zend_string,
         ) as *mut zval;
     }
@@ -1335,13 +1335,13 @@ pub unsafe fn php_get_session_var_str(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zval {
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
         return zend_hash_str_find(
-            (*ps_globals.http_session_vars.value.ref_0).val.value.arr,
+            (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val.value.arr,
             name,
             name_len,
         ) as *mut zval;
@@ -1360,10 +1360,10 @@ unsafe fn php_session_track_init() {
         false,
     ) as *mut zend_string;
     zend_delete_global_variable(var_name);
-    if !(zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.http_session_vars);
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).http_session_vars);
     }
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -1457,23 +1457,23 @@ unsafe fn php_session_track_init() {
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t as uint32_t;
     (*_ref).sources.ptr = ::core::ptr::null_mut::<_zend_property_info>();
-    ps_globals.http_session_vars.value.ref_0 = _ref;
-    ps_globals.http_session_vars.u1.type_info = IS_REFERENCE_EX as uint32_t;
-    zval_addref_p(&raw mut ps_globals.http_session_vars);
+    (*ps_globals.as_ptr()).http_session_vars.value.ref_0 = _ref;
+    (*ps_globals.as_ptr()).http_session_vars.u1.type_info = IS_REFERENCE_EX as uint32_t;
+    zval_addref_p(&raw mut (*ps_globals.as_ptr()).http_session_vars);
     zend_hash_update_ind(
         &raw mut executor_globals.symbol_table,
         var_name as *mut zend_string,
-        &raw mut ps_globals.http_session_vars,
+        &raw mut (*ps_globals.as_ptr()).http_session_vars,
     );
     zend_string_release_ex(var_name as *mut zend_string, false);
 }
 unsafe fn php_session_encode() -> *mut zend_string {
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
-        return (*ps_globals.serializer).encode.expect("non-null function pointer")()
+        return (*(*ps_globals.as_ptr()).serializer).encode.expect("non-null function pointer")()
     } else {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1506,7 +1506,7 @@ unsafe fn php_session_decode(mut data: *mut zend_string) -> zend_result {
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
-        if (*ps_globals.serializer)
+        if (*(*ps_globals.as_ptr()).serializer)
             .decode
             .expect(
                 "non-null function pointer",
@@ -1584,21 +1584,21 @@ pub unsafe fn php_session_create_id(
     let mut outid: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_random_bytes_throw(
         &raw mut rbuf as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ps_globals.sid_length as size_t,
+        (*ps_globals.as_ptr()).sid_length as size_t,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
     outid = zend_string_alloc(
-        ps_globals.sid_length as size_t,
+        (*ps_globals.as_ptr()).sid_length as size_t,
         false,
     ) as *mut zend_string;
     bin_to_readable(
         &raw mut rbuf as *mut ::core::ffi::c_uchar,
-        ps_globals.sid_length as size_t,
+        (*ps_globals.as_ptr()).sid_length as size_t,
         &raw mut (*outid).val as *mut ::core::ffi::c_char,
         (*outid).len,
-        ps_globals.sid_bits_per_character as ::core::ffi::c_char,
+        (*ps_globals.as_ptr()).sid_bits_per_character as ::core::ffi::c_char,
     );
     return outid;
 }
@@ -1641,11 +1641,11 @@ pub unsafe fn php_session_valid_key(
 unsafe fn php_session_gc(mut immediate: bool) -> zend_long {
     let mut sessions_deleted: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     let mut collect: bool = immediate;
-    if php_zend_type_core::ptr_is_present(ps_globals.mod_data.is_null())
-        || php_zend_type_core::value_is_nonzero(ps_globals.mod_user_implemented as ::core::ffi::c_int)
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_data.is_null())
+        || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).mod_user_implemented as ::core::ffi::c_int)
     {
-        if !collect && php_zend_type_core::value_is_positive(ps_globals.gc_probability) {
-            if !ps_globals.random_seeded as ::core::ffi::c_int as ::core::ffi::c_long
+        if !collect && php_zend_type_core::value_is_positive((*ps_globals.as_ptr()).gc_probability) {
+            if !(*ps_globals.as_ptr()).random_seeded as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 let mut seed: php_random_uint128_t = 0;
@@ -1660,26 +1660,26 @@ unsafe fn php_session_gc(mut immediate: bool) -> zend_long {
                     );
                 }
                 php_random_pcgoneseq128xslrr64_seed128(
-                    ps_globals.random.state
+                    (*ps_globals.as_ptr()).random.state
                         as *mut php_random_status_state_pcgoneseq128xslrr64,
                     seed,
                 );
-                ps_globals.random_seeded = true_0 != 0;
+                (*ps_globals.as_ptr()).random_seeded = true_0 != 0;
             }
             collect = php_random_range(
-                ps_globals.random,
+                (*ps_globals.as_ptr()).random,
                 0 as zend_long,
-                ps_globals.gc_divisor - 1 as zend_long,
-            ) < ps_globals.gc_probability;
+                (*ps_globals.as_ptr()).gc_divisor - 1 as zend_long,
+            ) < (*ps_globals.as_ptr()).gc_probability;
         }
         if collect {
-            (*ps_globals.mod_0)
+            (*(*ps_globals.as_ptr()).mod_0)
                 .s_gc
                 .expect(
                     "non-null function pointer",
                 )(
-                &raw mut ps_globals.mod_data,
-                ps_globals.gc_maxlifetime,
+                &raw mut (*ps_globals.as_ptr()).mod_data,
+                (*ps_globals.as_ptr()).gc_maxlifetime,
                 &raw mut sessions_deleted,
             );
         }
@@ -1688,9 +1688,9 @@ unsafe fn php_session_gc(mut immediate: bool) -> zend_long {
 }
 unsafe fn php_session_initialize() -> zend_result {
     let mut val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    ps_globals.session_status = php_session_active;
-    if php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) {
-        ps_globals.session_status = php_session_disabled;
+    (*ps_globals.as_ptr()).session_status = php_session_active;
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).mod_0.is_null()) {
+        (*ps_globals.as_ptr()).session_status = php_session_disabled;
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -1699,8 +1699,8 @@ unsafe fn php_session_initialize() -> zend_result {
         );
         return FAILURE;
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.serializer.is_null()) {
-        ps_globals.session_status = php_session_disabled;
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).serializer.is_null()) {
+        (*ps_globals.as_ptr()).session_status = php_session_disabled;
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -1709,14 +1709,14 @@ unsafe fn php_session_initialize() -> zend_result {
         );
         return FAILURE;
     }
-    if (*ps_globals.mod_0)
+    if (*(*ps_globals.as_ptr()).mod_0)
         .s_open
         .expect(
             "non-null function pointer",
         )(
-        &raw mut ps_globals.mod_data,
-        &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
-        &raw mut (*ps_globals.session_name).val as *mut ::core::ffi::c_char,
+        &raw mut (*ps_globals.as_ptr()).mod_data,
+        &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
+        &raw mut (*(*ps_globals.as_ptr()).session_name).val as *mut ::core::ffi::c_char,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         php_session_abort();
@@ -1726,76 +1726,76 @@ unsafe fn php_session_initialize() -> zend_result {
                 E_WARNING,
                 b"Failed to initialize storage module: %s (path: %s)\0" as *const u8
                     as *const ::core::ffi::c_char,
-                (*ps_globals.mod_0).s_name,
-                &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                (*(*ps_globals.as_ptr()).mod_0).s_name,
+                &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
             );
         }
         return FAILURE;
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.id.is_null())
-        || *(&raw mut (*ps_globals.id).val as *mut ::core::ffi::c_char)
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).id.is_null())
+        || *(&raw mut (*(*ps_globals.as_ptr()).id).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) == 0
     {
-        if php_zend_type_core::ptr_is_present(ps_globals.id.is_null()) {
+        if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null()) {
             zend_string_release_ex(
-                ps_globals.id as *mut zend_string,
+                (*ps_globals.as_ptr()).id as *mut zend_string,
                 false,
             );
-            ps_globals.id = ::core::ptr::null_mut::<zend_string>();
+            (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
         }
-        ps_globals.id = (*ps_globals.mod_0)
+        (*ps_globals.as_ptr()).id = (*(*ps_globals.as_ptr()).mod_0)
             .s_create_sid
-            .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
-        if php_zend_type_core::ptr_is_absent(ps_globals.id.is_null()) {
+            .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
+        if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).id.is_null()) {
             php_session_abort();
             if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Failed to create session ID: %s (path: %s)\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    (*ps_globals.mod_0).s_name,
-                    &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                    (*(*ps_globals.as_ptr()).mod_0).s_name,
+                    &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
                 );
             }
             return FAILURE;
         }
-        if ps_globals.use_cookies {
-            ps_globals.send_cookie = true;
+        if (*ps_globals.as_ptr()).use_cookies {
+            (*ps_globals.as_ptr()).send_cookie = true;
         }
-    } else if php_zend_type_core::value_is_nonzero(ps_globals.use_strict_mode as ::core::ffi::c_int)
-        && (*ps_globals.mod_0).s_validate_sid.is_some()
-        && (*ps_globals.mod_0)
+    } else if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_strict_mode as ::core::ffi::c_int)
+        && (*(*ps_globals.as_ptr()).mod_0).s_validate_sid.is_some()
+        && (*(*ps_globals.as_ptr()).mod_0)
             .s_validate_sid
             .expect(
                 "non-null function pointer",
-            )(&raw mut ps_globals.mod_data, ps_globals.id) as ::core::ffi::c_int
+            )(&raw mut (*ps_globals.as_ptr()).mod_data, (*ps_globals.as_ptr()).id) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
     {
-        if php_zend_type_core::ptr_is_present(ps_globals.id.is_null()) {
+        if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null()) {
             zend_string_release_ex(
-                ps_globals.id as *mut zend_string,
+                (*ps_globals.as_ptr()).id as *mut zend_string,
                 false,
             );
-            ps_globals.id = ::core::ptr::null_mut::<zend_string>();
+            (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
         }
-        ps_globals.id = (*ps_globals.mod_0)
+        (*ps_globals.as_ptr()).id = (*(*ps_globals.as_ptr()).mod_0)
             .s_create_sid
-            .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
-        if php_zend_type_core::ptr_is_absent(ps_globals.id.is_null()) {
+            .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
+        if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).id.is_null()) {
             php_session_abort();
             if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Failed to create session ID: %s (path: %s)\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    (*ps_globals.mod_0).s_name,
-                    &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                    (*(*ps_globals.as_ptr()).mod_0).s_name,
+                    &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
                 );
             }
             return FAILURE;
         }
-        if ps_globals.use_cookies {
-            ps_globals.send_cookie = true;
+        if (*ps_globals.as_ptr()).use_cookies {
+            (*ps_globals.as_ptr()).send_cookie = true;
         }
     }
     if php_session_reset_id() as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
@@ -1803,15 +1803,15 @@ unsafe fn php_session_initialize() -> zend_result {
         return FAILURE;
     }
     php_session_track_init();
-    if (*ps_globals.mod_0)
+    if (*(*ps_globals.as_ptr()).mod_0)
         .s_read
         .expect(
             "non-null function pointer",
         )(
-        &raw mut ps_globals.mod_data,
-        ps_globals.id,
+        &raw mut (*ps_globals.as_ptr()).mod_data,
+        (*ps_globals.as_ptr()).id,
         &raw mut val,
-        ps_globals.gc_maxlifetime,
+        (*ps_globals.as_ptr()).gc_maxlifetime,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         php_session_abort();
@@ -1821,23 +1821,23 @@ unsafe fn php_session_initialize() -> zend_result {
                 E_WARNING,
                 b"Failed to read session data: %s (path: %s)\0" as *const u8
                     as *const ::core::ffi::c_char,
-                (*ps_globals.mod_0).s_name,
-                &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                (*(*ps_globals.as_ptr()).mod_0).s_name,
+                &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
             );
         }
         return FAILURE;
     }
     php_session_gc(false);
-    if php_zend_type_core::ptr_is_present(ps_globals.session_vars.is_null()) {
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).session_vars.is_null()) {
         zend_string_release_ex(
-            ps_globals.session_vars as *mut zend_string,
+            (*ps_globals.as_ptr()).session_vars as *mut zend_string,
             false,
         );
-        ps_globals.session_vars = ::core::ptr::null_mut::<zend_string>();
+        (*ps_globals.as_ptr()).session_vars = ::core::ptr::null_mut::<zend_string>();
     }
     if php_zend_type_core::ptr_is_present(val.is_null()) {
-        if ps_globals.lazy_write {
-            ps_globals.session_vars = zend_string_copy(val as *mut zend_string)
+        if (*ps_globals.as_ptr()).lazy_write {
+            (*ps_globals.as_ptr()).session_vars = zend_string_copy(val as *mut zend_string)
                 as *mut zend_string;
         }
         php_session_decode(val);
@@ -1846,51 +1846,51 @@ unsafe fn php_session_initialize() -> zend_result {
     php_session_cleanup_filename();
     let mut session_started_filename: *mut zend_string = zend_get_executed_filename_ex();
     if php_zend_type_core::ptr_is_present(session_started_filename.is_null()) {
-        ps_globals.session_started_filename = zend_string_copy(
+        (*ps_globals.as_ptr()).session_started_filename = zend_string_copy(
             session_started_filename as *mut zend_string,
         ) as *mut zend_string;
-        ps_globals.session_started_lineno = zend_get_executed_lineno();
+        (*ps_globals.as_ptr()).session_started_lineno = zend_get_executed_lineno();
     }
     return SUCCESS;
 }
 unsafe fn php_session_save_current_state(mut write: ::core::ffi::c_int) {
     let mut ret: zend_result = FAILURE;
     if php_zend_type_core::value_is_nonzero(write) {
-        if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+        if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
             == IS_REFERENCE
-            && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+            && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
                 as ::core::ffi::c_int == IS_ARRAY
         {
-            let mut handler_class_name: *mut zend_string = ps_globals
+            let mut handler_class_name: *mut zend_string = ps_globals.get()
                 .mod_user_class_name;
             let mut handler_function_name: *const ::core::ffi::c_char = b"write\0"
                 as *const u8 as *const ::core::ffi::c_char;
-            if php_zend_type_core::ptr_is_present(ps_globals.mod_data.is_null())
-                || php_zend_type_core::value_is_nonzero(ps_globals.mod_user_implemented as ::core::ffi::c_int)
+            if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_data.is_null())
+                || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).mod_user_implemented as ::core::ffi::c_int)
             {
                 let mut val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
                 val = php_session_encode();
                 if php_zend_type_core::ptr_is_present(val.is_null()) {
-                    if php_zend_type_core::value_is_nonzero(ps_globals.lazy_write as ::core::ffi::c_int)
-                        && php_zend_type_core::ptr_is_present(ps_globals.session_vars.is_null())
-                        && (*ps_globals.mod_0).s_update_timestamp.is_some()
-                        && (*ps_globals.mod_0).s_update_timestamp
+                    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).lazy_write as ::core::ffi::c_int)
+                        && php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).session_vars.is_null())
+                        && (*(*ps_globals.as_ptr()).mod_0).s_update_timestamp.is_some()
+                        && (*(*ps_globals.as_ptr()).mod_0).s_update_timestamp
                             != Some(
                                 php_session_update_timestamp
                                    ,
                             )
-                        && zend_string_equals(val, ps_globals.session_vars)
+                        && zend_string_equals(val, (*ps_globals.as_ptr()).session_vars)
                             as ::core::ffi::c_int != 0
                     {
-                        ret = (*ps_globals.mod_0)
+                        ret = (*(*ps_globals.as_ptr()).mod_0)
                             .s_update_timestamp
                             .expect(
                                 "non-null function pointer",
                             )(
-                            &raw mut ps_globals.mod_data,
-                            ps_globals.id,
+                            &raw mut (*ps_globals.as_ptr()).mod_data,
+                            (*ps_globals.as_ptr()).id,
                             val,
-                            ps_globals.gc_maxlifetime,
+                            (*ps_globals.as_ptr()).gc_maxlifetime,
                         );
                         handler_function_name = if php_zend_type_core::ptr_is_present(handler_class_name.is_null()) {
                             b"updateTimestamp\0" as *const u8
@@ -1900,15 +1900,15 @@ unsafe fn php_session_save_current_state(mut write: ::core::ffi::c_int) {
                                 as *const ::core::ffi::c_char
                         };
                     } else {
-                        ret = (*ps_globals.mod_0)
+                        ret = (*(*ps_globals.as_ptr()).mod_0)
                             .s_write
                             .expect(
                                 "non-null function pointer",
                             )(
-                            &raw mut ps_globals.mod_data,
-                            ps_globals.id,
+                            &raw mut (*ps_globals.as_ptr()).mod_data,
+                            (*ps_globals.as_ptr()).id,
                             val,
-                            ps_globals.gc_maxlifetime,
+                            (*ps_globals.as_ptr()).gc_maxlifetime,
                         );
                     }
                     zend_string_release_ex(
@@ -1916,29 +1916,29 @@ unsafe fn php_session_save_current_state(mut write: ::core::ffi::c_int) {
                         false,
                     );
                 } else {
-                    ret = (*ps_globals.mod_0)
+                    ret = (*(*ps_globals.as_ptr()).mod_0)
                         .s_write
                         .expect(
                             "non-null function pointer",
                         )(
-                        &raw mut ps_globals.mod_data,
-                        ps_globals.id,
+                        &raw mut (*ps_globals.as_ptr()).mod_data,
+                        (*ps_globals.as_ptr()).id,
                         zend_empty_string as *mut zend_string,
-                        ps_globals.gc_maxlifetime,
+                        (*ps_globals.as_ptr()).gc_maxlifetime,
                     );
                 }
             }
             if ret as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
                 && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
             {
-                if !ps_globals.mod_user_implemented {
+                if !(*ps_globals.as_ptr()).mod_user_implemented {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
                         b"Failed to write session data (%s). Please verify that the current setting of session.save_path is correct (%s)\0"
                             as *const u8 as *const ::core::ffi::c_char,
-                        (*ps_globals.mod_0).s_name,
-                        &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                        (*(*ps_globals.as_ptr()).mod_0).s_name,
+                        &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
                     );
                 } else if php_zend_type_core::ptr_is_present(handler_class_name.is_null()) {
                     php_error_docref(
@@ -1946,7 +1946,7 @@ unsafe fn php_session_save_current_state(mut write: ::core::ffi::c_int) {
                         E_WARNING,
                         b"Failed to write session data using user defined save handler. (session.save_path: %s, handler: %s::%s)\0"
                             as *const u8 as *const ::core::ffi::c_char,
-                        &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                        &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
                         &raw mut (*handler_class_name).val as *mut ::core::ffi::c_char,
                         handler_function_name,
                     );
@@ -1956,28 +1956,28 @@ unsafe fn php_session_save_current_state(mut write: ::core::ffi::c_int) {
                         E_WARNING,
                         b"Failed to write session data using user defined save handler. (session.save_path: %s, handler: %s)\0"
                             as *const u8 as *const ::core::ffi::c_char,
-                        &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                        &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
                         handler_function_name,
                     );
                 }
             }
         }
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.mod_data.is_null())
-        || php_zend_type_core::value_is_nonzero(ps_globals.mod_user_implemented as ::core::ffi::c_int)
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_data.is_null())
+        || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).mod_user_implemented as ::core::ffi::c_int)
     {
-        (*ps_globals.mod_0)
+        (*(*ps_globals.as_ptr()).mod_0)
             .s_close
-            .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
+            .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
     }
 }
 unsafe fn php_session_normalize_vars() {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut num_key: zend_ulong = 0;
     let mut struc: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
         let mut _zv: zval = _zval_struct {
@@ -1986,7 +1986,7 @@ unsafe fn php_session_normalize_vars() {
             u2: C2RustUnnamed { next: 0 },
         };
         let mut _z1: *mut zval = &raw mut _zv;
-        let mut _z2: *const zval = &raw mut (*ps_globals.http_session_vars.value.ref_0)
+        let mut _z2: *const zval = &raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0)
             .val;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
         let mut _t: uint32_t = (*_z2).u1.type_info as uint32_t;
@@ -2076,7 +2076,7 @@ unsafe fn OnUpdateSaveHandler(
 ) -> ::core::ffi::c_int {
     let mut tmp: *const ps_module = ::core::ptr::null::<ps_module>();
     let mut err_type: ::core::ffi::c_int = E_ERROR;
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2086,7 +2086,7 @@ unsafe fn OnUpdateSaveHandler(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2122,7 +2122,7 @@ unsafe fn OnUpdateSaveHandler(
         }
         return FAILURE as ::core::ffi::c_int;
     }
-    if !ps_globals.set_handler && tmp == &raw const ps_mod_user as *const _ {
+    if !(*ps_globals.as_ptr()).set_handler && tmp == &raw const ps_mod_user as *const _ {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             err_type,
@@ -2131,8 +2131,8 @@ unsafe fn OnUpdateSaveHandler(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    ps_globals.default_mod = ps_globals.mod_0;
-    ps_globals.mod_0 = tmp;
+    (*ps_globals.as_ptr()).default_mod = (*ps_globals.as_ptr()).mod_0;
+    (*ps_globals.as_ptr()).mod_0 = tmp;
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe fn OnUpdateSerializer(
@@ -2144,7 +2144,7 @@ unsafe fn OnUpdateSerializer(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut tmp: *const ps_serializer = ::core::ptr::null::<ps_serializer>();
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2154,7 +2154,7 @@ unsafe fn OnUpdateSerializer(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2193,7 +2193,7 @@ unsafe fn OnUpdateSerializer(
         }
         return FAILURE as ::core::ffi::c_int;
     }
-    ps_globals.serializer = tmp as *const ps_serializer_struct;
+    (*ps_globals.as_ptr()).serializer = tmp as *const ps_serializer_struct;
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe fn OnUpdateSaveDir(
@@ -2204,7 +2204,7 @@ unsafe fn OnUpdateSaveDir(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2214,7 +2214,7 @@ unsafe fn OnUpdateSaveDir(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2277,7 +2277,7 @@ unsafe fn OnUpdateName(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2287,7 +2287,7 @@ unsafe fn OnUpdateName(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2349,7 +2349,7 @@ unsafe fn OnUpdateCookieLifetime(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2359,7 +2359,7 @@ unsafe fn OnUpdateCookieLifetime(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2404,7 +2404,7 @@ unsafe fn OnUpdateSessionLong(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2414,7 +2414,7 @@ unsafe fn OnUpdateSessionLong(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2444,7 +2444,7 @@ unsafe fn OnUpdateSessionStr(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2454,7 +2454,7 @@ unsafe fn OnUpdateSessionStr(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2484,7 +2484,7 @@ unsafe fn OnUpdateSessionBool(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2494,7 +2494,7 @@ unsafe fn OnUpdateSessionBool(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2528,7 +2528,7 @@ unsafe fn OnUpdateSidLength(
     let mut endptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2538,7 +2538,7 @@ unsafe fn OnUpdateSidLength(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2574,7 +2574,7 @@ unsafe fn OnUpdateSidLength(
     if php_zend_type_core::ptr_is_present(endptr.is_null()) && *endptr as ::core::ffi::c_int == '\0' as i32
         && crate::session_core::sid_length_valid(val)
     {
-        ps_globals.sid_length = val;
+        (*ps_globals.as_ptr()).sid_length = val;
         return SUCCESS as ::core::ffi::c_int;
     }
     php_error_docref(
@@ -2597,7 +2597,7 @@ unsafe fn OnUpdateSidBits(
     let mut endptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2607,7 +2607,7 @@ unsafe fn OnUpdateSidBits(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2643,7 +2643,7 @@ unsafe fn OnUpdateSidBits(
     if php_zend_type_core::ptr_is_present(endptr.is_null()) && *endptr as ::core::ffi::c_int == '\0' as i32
         && crate::session_core::sid_bits_valid(val)
     {
-        ps_globals.sid_bits_per_character = val;
+        (*ps_globals.as_ptr()).sid_bits_per_character = val;
         return SUCCESS as ::core::ffi::c_int;
     }
     php_error_docref(
@@ -2662,7 +2662,7 @@ unsafe fn OnUpdateSessionGcProbability(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2672,7 +2672,7 @@ unsafe fn OnUpdateSessionGcProbability(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2715,7 +2715,7 @@ unsafe fn OnUpdateSessionDivisor(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2725,7 +2725,7 @@ unsafe fn OnUpdateSessionDivisor(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2794,9 +2794,9 @@ unsafe fn OnUpdateRfc1867Freq(
             );
             return FAILURE as ::core::ffi::c_int;
         }
-        ps_globals.rfc1867_freq = -tmp as zend_long;
+        (*ps_globals.as_ptr()).rfc1867_freq = -tmp as zend_long;
     } else {
-        ps_globals.rfc1867_freq = tmp as zend_long;
+        (*ps_globals.as_ptr()).rfc1867_freq = tmp as zend_long;
     }
     return SUCCESS as ::core::ffi::c_int;
 }
@@ -2808,7 +2808,7 @@ unsafe fn OnUpdateUseOnlyCookies(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2818,7 +2818,7 @@ unsafe fn OnUpdateUseOnlyCookies(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2859,7 +2859,7 @@ unsafe fn OnUpdateUseTransSid(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2869,7 +2869,7 @@ unsafe fn OnUpdateUseTransSid(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2910,7 +2910,7 @@ unsafe fn OnUpdateRefererCheck(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(ps_globals.rfc1867_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).rfc1867_enabled as ::core::ffi::c_int)
         && stage == ZEND_INI_STAGE_RUNTIME
     {
         zend_throw_error(
@@ -2920,7 +2920,7 @@ unsafe fn OnUpdateRefererCheck(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -2958,7 +2958,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2977,7 +2977,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"PHPSESSID\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3015,7 +3015,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 346 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3035,7 +3035,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 160 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3054,7 +3054,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 168 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"100\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3073,7 +3073,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 176 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1440\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3113,7 +3113,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3132,7 +3132,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"/\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3151,7 +3151,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3170,7 +3170,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3193,7 +3193,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 74 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3216,7 +3216,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 73 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3239,7 +3239,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3258,7 +3258,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 347 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3281,7 +3281,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 348 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3304,7 +3304,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 434 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3326,7 +3326,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3345,7 +3345,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"nocache\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3364,7 +3364,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 184 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"180\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3383,7 +3383,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 349 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3444,7 +3444,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 435 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3467,7 +3467,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 432 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3488,7 +3488,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 433 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3509,7 +3509,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 400 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"upload_progress_\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3527,7 +3527,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 408 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"PHP_SESSION_UPLOAD_PROGRESS\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3546,7 +3546,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 416 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1%\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3564,7 +3564,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 32]> =
                    ,
             ),
             mh_arg1: 424 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ps_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ps_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3591,7 +3591,7 @@ unsafe fn php_session_unserialize_init(
     mut var_hash: *mut php_unserialize_data_t,
 ) {
     *var_hash = php_var_unserialize_init();
-    if ps_globals.in_rfc1867_update {
+    if (*ps_globals.as_ptr()).in_rfc1867_update {
         php_var_unserialize_set_incomplete_classes_only(*var_hash, true_0 != 0);
     }
 }
@@ -3599,7 +3599,7 @@ unsafe fn php_session_serialize_init(
     mut var_hash: *mut php_serialize_data_t,
 ) {
     *var_hash = php_var_serialize_init();
-    if ps_globals.in_rfc1867_update {
+    if (*ps_globals.as_ptr()).in_rfc1867_update {
         php_var_serialize_set_incomplete_classes_only(*var_hash, true_0 != 0);
     }
 }
@@ -3611,15 +3611,15 @@ pub unsafe fn ps_srlzr_encode_php_serialize() -> *mut zend_string {
     let mut var_hash: php_serialize_data_t = ::core::ptr::null_mut::<
         php_serialize_data,
     >();
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
         php_session_serialize_init(&raw mut var_hash);
         php_var_serialize(
             &raw mut buf,
-            &raw mut (*ps_globals.http_session_vars.value.ref_0).val,
+            &raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val,
             &raw mut var_hash,
         );
         php_var_serialize_destroy(var_hash);
@@ -3658,10 +3658,10 @@ pub unsafe fn ps_srlzr_decode_php_serialize(
         zval_ptr_dtor(&raw mut session_vars);
         session_vars.u1.type_info = IS_NULL as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.http_session_vars);
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).http_session_vars);
     }
     if zval_get_type(&raw mut session_vars) as ::core::ffi::c_int == IS_NULL {
         let mut __arr: *mut zend_array = if false {
@@ -3757,13 +3757,13 @@ pub unsafe fn ps_srlzr_decode_php_serialize(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t as uint32_t;
     (*_ref).sources.ptr = ::core::ptr::null_mut::<_zend_property_info>();
-    ps_globals.http_session_vars.value.ref_0 = _ref;
-    ps_globals.http_session_vars.u1.type_info = IS_REFERENCE_EX as uint32_t;
-    zval_addref_p(&raw mut ps_globals.http_session_vars);
+    (*ps_globals.as_ptr()).http_session_vars.value.ref_0 = _ref;
+    (*ps_globals.as_ptr()).http_session_vars.u1.type_info = IS_REFERENCE_EX as uint32_t;
+    zval_addref_p(&raw mut (*ps_globals.as_ptr()).http_session_vars);
     zend_hash_update_ind(
         &raw mut executor_globals.symbol_table,
         var_name as *mut zend_string,
-        &raw mut ps_globals.http_session_vars,
+        &raw mut (*ps_globals.as_ptr()).http_session_vars,
     );
     zend_string_release_ex(var_name as *mut zend_string, false);
     return (if result as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_zero(vallen) {
@@ -3794,7 +3794,7 @@ pub unsafe fn ps_srlzr_encode_php_binary() -> *mut zend_string {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut _z1: *mut zval = &raw mut _zv;
-    let mut _z2: *const zval = &raw mut (*ps_globals.http_session_vars.value.ref_0).val;
+    let mut _z2: *const zval = &raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
     let mut _t: uint32_t = (*_z2).u1.type_info as uint32_t;
     (*_z1).value.counted = _gc;
@@ -3952,7 +3952,7 @@ pub unsafe fn ps_srlzr_encode_php() -> *mut zend_string {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut _z1: *mut zval = &raw mut _zv;
-    let mut _z2: *const zval = &raw mut (*ps_globals.http_session_vars.value.ref_0).val;
+    let mut _z2: *const zval = &raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
     let mut _t: uint32_t = (*_z2).u1.type_info as uint32_t;
     (*_z1).value.counted = _gc;
@@ -4117,7 +4117,7 @@ pub unsafe fn ps_srlzr_decode_php(
 }
 pub const MAX_SERIALIZERS: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const PREDEFINED_SERIALIZERS: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-static mut ps_serializers: [ps_serializer; 33] = {
+static ps_serializers: php_zend_helpers::SyncCell<[ps_serializer; 33]> = php_zend_helpers::SyncCell::new({
     [
         ps_serializer_struct {
             name: b"php_serialize\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4301,7 +4301,7 @@ static mut ps_serializers: [ps_serializer; 33] = {
             decode: None,
         },
     ]
-};
+});
 pub unsafe fn php_session_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut encode: php_zend_layout::OptRustFn0<*mut zend_string>,
@@ -4310,11 +4310,11 @@ pub unsafe fn php_session_register_serializer(
     let mut ret: zend_result = FAILURE;
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < MAX_SERIALIZERS {
-        if ps_serializers[i as usize].name.is_null() {
-            ps_serializers[i as usize].name = name;
-            ps_serializers[i as usize].encode = encode;
-            ps_serializers[i as usize].decode = decode;
-            ps_serializers[(i + 1 as ::core::ffi::c_int) as usize].name = ::core::ptr::null::<
+        if (*ps_serializers.as_ptr())[i as usize].name.is_null() {
+            (*ps_serializers.as_ptr())[i as usize].name = name;
+            (*ps_serializers.as_ptr())[i as usize].encode = encode;
+            (*ps_serializers.as_ptr())[i as usize].decode = decode;
+            (*ps_serializers.as_ptr())[(i + 1 as ::core::ffi::c_int) as usize].name = ::core::ptr::null::<
                 ::core::ffi::c_char,
             >();
             ret = SUCCESS;
@@ -4327,7 +4327,7 @@ pub unsafe fn php_session_register_serializer(
 }
 pub const MAX_MODULES: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const PREDEFINED_MODULES: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut ps_modules: [*const ps_module; 33] = {
+static ps_modules: php_zend_helpers::SyncCell<[*const ps_module; 33]> = php_zend_helpers::SyncCell::new({
     [
         &raw const ps_mod_files as *const _,
         &raw const ps_mod_user as *const _,
@@ -4363,15 +4363,15 @@ static mut ps_modules: [*const ps_module; 33] = {
         ::core::ptr::null::<ps_module>(),
         ::core::ptr::null::<ps_module>(),
     ]
-};
+});
 pub unsafe fn php_session_register_module(
     mut ptr: *const ps_module,
 ) -> zend_result {
     let mut ret: zend_result = FAILURE;
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < MAX_MODULES {
-        if ps_modules[i as usize].is_null() {
-            ps_modules[i as usize] = ptr;
+        if (*ps_modules.as_ptr())[i as usize].is_null() {
+            (*ps_modules.as_ptr())[i as usize] = ptr;
             ret = SUCCESS;
             break;
         } else {
@@ -4522,7 +4522,7 @@ unsafe fn _php_cache_limiter_public() {
     let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     let mut now: time_t = 0;
     gettimeofday(&raw mut tv, NULL_1);
-    now = (tv.tv_sec as zend_long + ps_globals.cache_expire * 60 as zend_long) as time_t;
+    now = (tv.tv_sec as zend_long + (*ps_globals.as_ptr()).cache_expire * 60 as zend_long) as time_t;
     memcpy(
         &raw mut buf as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         EXPIRES.as_ptr() as *const ::core::ffi::c_void,
@@ -4548,7 +4548,7 @@ unsafe fn _php_cache_limiter_public() {
         ::core::mem::size_of::<[::core::ffi::c_char; 513]>() as size_t,
         b"Cache-Control: public, max-age=%ld\0" as *const u8
             as *const ::core::ffi::c_char,
-        ps_globals.cache_expire * 60 as zend_long,
+        (*ps_globals.as_ptr()).cache_expire * 60 as zend_long,
     );
     sapi_add_header_ex(
         &raw mut buf as *mut ::core::ffi::c_char,
@@ -4565,7 +4565,7 @@ unsafe fn _php_cache_limiter_private_no_expire() {
         ::core::mem::size_of::<[::core::ffi::c_char; 513]>() as size_t,
         b"Cache-Control: private, max-age=%ld\0" as *const u8
             as *const ::core::ffi::c_char,
-        ps_globals.cache_expire * 60 as zend_long,
+        (*ps_globals.as_ptr()).cache_expire * 60 as zend_long,
     );
     sapi_add_header_ex(
         &raw mut buf as *mut ::core::ffi::c_char,
@@ -4650,10 +4650,10 @@ unsafe fn php_session_cache_limiter() -> ::core::ffi::c_int {
     let mut lim: *const php_session_cache_limiter_t = ::core::ptr::null::<
         php_session_cache_limiter_t,
     >();
-    if php_zend_type_core::value_is_zero((*ps_globals.cache_limiter).len) {
+    if php_zend_type_core::value_is_zero((*(*ps_globals.as_ptr()).cache_limiter).len) {
         return 0 as ::core::ffi::c_int;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return -(1 as ::core::ffi::c_int);
@@ -4671,7 +4671,7 @@ unsafe fn php_session_cache_limiter() -> ::core::ffi::c_int {
     while php_zend_type_core::ptr_is_present((*lim).name.is_null()) {
         if strcasecmp(
             (*lim).name,
-            &raw mut (*ps_globals.cache_limiter).val as *mut ::core::ffi::c_char,
+            &raw mut (*(*ps_globals.as_ptr()).cache_limiter).val as *mut ::core::ffi::c_char,
         ) == 0
         {
             (*lim).func.expect("non-null function pointer")();
@@ -4697,7 +4697,7 @@ unsafe fn php_session_remove_cookie() {
         &raw mut session_cookie,
         0 as size_t,
         b"Set-Cookie: %s=\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut (*ps_globals.session_name).val as *mut ::core::ffi::c_char,
+        &raw mut (*(*ps_globals.as_ptr()).session_name).val as *mut ::core::ffi::c_char,
     );
     header_line.line = session_cookie;
     header_line.line_len = session_cookie_len;
@@ -4726,8 +4726,8 @@ unsafe fn php_session_send_cookie() -> zend_result {
         );
         return FAILURE;
     }
-    if (php_zend_type_core::value_is_nonzero(ps_globals.cookie_partitioned as ::core::ffi::c_int)
-        && !ps_globals.cookie_secure)
+    if (php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).cookie_partitioned as ::core::ffi::c_int)
+        && !(*ps_globals.as_ptr()).cookie_secure)
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4738,22 +4738,22 @@ unsafe fn php_session_send_cookie() -> zend_result {
         return FAILURE;
     }
     e_id = php_url_encode(
-        &raw mut (*ps_globals.id).val as *mut ::core::ffi::c_char,
-        (*ps_globals.id).len,
+        &raw mut (*(*ps_globals.as_ptr()).id).val as *mut ::core::ffi::c_char,
+        (*(*ps_globals.as_ptr()).id).len,
     );
     smart_str_appends(
         &raw mut ncookie,
         b"Set-Cookie: \0" as *const u8 as *const ::core::ffi::c_char,
     );
-    smart_str_append(&raw mut ncookie, ps_globals.session_name);
+    smart_str_append(&raw mut ncookie, (*ps_globals.as_ptr()).session_name);
     smart_str_appendc(&raw mut ncookie, '=' as i32 as ::core::ffi::c_char);
     smart_str_append(&raw mut ncookie, e_id);
     zend_string_release_ex(e_id as *mut zend_string, false);
-    if php_zend_type_core::value_is_positive(ps_globals.cookie_lifetime) {
+    if php_zend_type_core::value_is_positive((*ps_globals.as_ptr()).cookie_lifetime) {
         let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
         let mut t: time_t = 0;
         gettimeofday(&raw mut tv, NULL_1);
-        t = (tv.tv_sec as zend_long + ps_globals.cookie_lifetime) as time_t;
+        t = (tv.tv_sec as zend_long + (*ps_globals.as_ptr()).cookie_lifetime) as time_t;
         if php_zend_type_core::value_is_positive(t) {
             date_fmt = php_format_date(
                 b"D, d M Y H:i:s \\G\\M\\T\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4769,29 +4769,29 @@ unsafe fn php_session_send_cookie() -> zend_result {
                 false,
             );
             smart_str_appends(&raw mut ncookie, COOKIE_MAX_AGE.as_ptr());
-            smart_str_append_long(&raw mut ncookie, ps_globals.cookie_lifetime);
+            smart_str_append_long(&raw mut ncookie, (*ps_globals.as_ptr()).cookie_lifetime);
         }
     }
-    if php_zend_type_core::value_is_nonzero((*ps_globals.cookie_path).len) {
+    if php_zend_type_core::value_is_nonzero((*(*ps_globals.as_ptr()).cookie_path).len) {
         smart_str_appends(&raw mut ncookie, COOKIE_PATH.as_ptr());
-        smart_str_append(&raw mut ncookie, ps_globals.cookie_path);
+        smart_str_append(&raw mut ncookie, (*ps_globals.as_ptr()).cookie_path);
     }
-    if php_zend_type_core::value_is_nonzero((*ps_globals.cookie_domain).len) {
+    if php_zend_type_core::value_is_nonzero((*(*ps_globals.as_ptr()).cookie_domain).len) {
         smart_str_appends(&raw mut ncookie, COOKIE_DOMAIN.as_ptr());
-        smart_str_append(&raw mut ncookie, ps_globals.cookie_domain);
+        smart_str_append(&raw mut ncookie, (*ps_globals.as_ptr()).cookie_domain);
     }
-    if ps_globals.cookie_secure {
+    if (*ps_globals.as_ptr()).cookie_secure {
         smart_str_appends(&raw mut ncookie, COOKIE_SECURE.as_ptr());
     }
-    if ps_globals.cookie_partitioned {
+    if (*ps_globals.as_ptr()).cookie_partitioned {
         smart_str_appends(&raw mut ncookie, COOKIE_PARTITIONED.as_ptr());
     }
-    if ps_globals.cookie_httponly {
+    if (*ps_globals.as_ptr()).cookie_httponly {
         smart_str_appends(&raw mut ncookie, COOKIE_HTTPONLY.as_ptr());
     }
-    if php_zend_type_core::value_is_nonzero((*ps_globals.cookie_samesite).len) {
+    if php_zend_type_core::value_is_nonzero((*(*ps_globals.as_ptr()).cookie_samesite).len) {
         smart_str_appends(&raw mut ncookie, COOKIE_SAMESITE.as_ptr());
-        smart_str_append(&raw mut ncookie, ps_globals.cookie_samesite);
+        smart_str_append(&raw mut ncookie, (*ps_globals.as_ptr()).cookie_samesite);
     }
     smart_str_0(&raw mut ncookie);
     php_session_remove_cookie();
@@ -4816,7 +4816,7 @@ pub unsafe fn _php_find_ps_module(
     >();
     let mut module_index: ::core::ffi::c_int = 0;
     module_index = 0 as ::core::ffi::c_int;
-    current_module = &raw mut ps_modules as *mut *const ps_module;
+    current_module = ps_modules.as_ptr() as *mut *const ps_module;
     while module_index < MAX_MODULES {
         if php_zend_type_core::ptr_is_present((*current_module).is_null())
             && strcasecmp(name, (**current_module).s_name) == 0
@@ -4839,7 +4839,7 @@ pub unsafe fn _php_find_ps_serializer(
     let mut current_serializer: *const ps_serializer = ::core::ptr::null::<
         ps_serializer,
     >();
-    current_serializer = &raw mut ps_serializers as *mut ps_serializer;
+    current_serializer = ps_serializers.as_ptr() as *mut ps_serializer;
     while php_zend_type_core::ptr_is_present((*current_serializer).name.is_null()) {
         if strcasecmp(name, (*current_serializer).name) == 0 {
             found_serializer = current_serializer;
@@ -4852,8 +4852,8 @@ pub unsafe fn _php_find_ps_serializer(
 }
 unsafe fn should_invalidate_session_for_external_referer() -> bool {
     let mut referer_data: *mut zval = ::core::ptr::null_mut::<zval>();
-    if php_zend_type_core::ptr_is_absent(ps_globals.id.is_null())
-        || *ps_globals.extern_referer_chk.offset(0 as ::core::ffi::c_int as isize)
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).id.is_null())
+        || *(*ps_globals.as_ptr()).extern_referer_chk.offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int == '\0' as i32
     {
         return false_0 != 0;
@@ -4877,7 +4877,7 @@ unsafe fn should_invalidate_session_for_external_referer() -> bool {
     }
     return strstr(
             &raw mut (*(*referer_data).value.str_0).val as *mut ::core::ffi::c_char,
-            ps_globals.extern_referer_chk,
+            (*ps_globals.as_ptr()).extern_referer_chk,
         )
         .is_null();
 }
@@ -4887,7 +4887,7 @@ unsafe fn try_find_session_id_in_global(
 ) {
     let mut global_data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut potential_session_id: *mut zval = ::core::ptr::null_mut::<zval>();
-    if php_zend_type_core::ptr_is_present(ps_globals.id.is_null()) {
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null()) {
         return;
     }
     global_data = zend_hash_str_find(
@@ -4907,7 +4907,7 @@ unsafe fn try_find_session_id_in_global(
     }
     potential_session_id = zend_hash_find(
         (*global_data).value.arr,
-        ps_globals.session_name as *mut zend_string,
+        (*ps_globals.as_ptr()).session_name as *mut zend_string,
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(potential_session_id.is_null()) {
         proposed_session_id_to_session_id(potential_session_id);
@@ -4917,7 +4917,7 @@ unsafe fn php_can_change_session_setting(
     mut setting_name: *const ::core::ffi::c_char,
     mut check_cookies: bool,
 ) -> bool {
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut error_msg: [::core::ffi::c_char; 256] = [0; 256];
@@ -4935,7 +4935,7 @@ unsafe fn php_can_change_session_setting(
         return false_0 != 0;
     }
     if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
-        && (!check_cookies || php_zend_type_core::value_is_nonzero(ps_globals.use_cookies as ::core::ffi::c_int))
+        && (!check_cookies || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_cookies as ::core::ffi::c_int))
     {
         let mut error_msg_0: [::core::ffi::c_char; 256] = [0; 256];
         ap_php_snprintf(
@@ -4956,7 +4956,7 @@ unsafe fn php_can_change_session_setting(
 unsafe fn try_find_session_id_in_cookies() {
     let mut cookie_data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut potential_session_id: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !ps_globals.use_cookies || php_zend_type_core::ptr_is_present(ps_globals.id.is_null()) {
+    if !(*ps_globals.as_ptr()).use_cookies || php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null()) {
         return;
     }
     cookie_data = zend_hash_str_find(
@@ -4977,12 +4977,12 @@ unsafe fn try_find_session_id_in_cookies() {
     }
     potential_session_id = zend_hash_find(
         (*cookie_data).value.arr,
-        ps_globals.session_name as *mut zend_string,
+        (*ps_globals.as_ptr()).session_name as *mut zend_string,
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(potential_session_id.is_null()) {
         proposed_session_id_to_session_id(potential_session_id);
-        ps_globals.send_cookie = false;
-        ps_globals.define_sid = false;
+        (*ps_globals.as_ptr()).send_cookie = false;
+        (*ps_globals.as_ptr()).define_sid = false;
     }
 }
 unsafe fn proposed_session_id_to_session_id(
@@ -4995,22 +4995,22 @@ unsafe fn proposed_session_id_to_session_id(
             as *mut zval;
     }
     if zval_get_type(proposed_session_id) as ::core::ffi::c_int == IS_STRING {
-        ps_globals.id = zend_string_copy(
+        (*ps_globals.as_ptr()).id = zend_string_copy(
             (*proposed_session_id).value.str_0 as *mut zend_string,
         ) as *mut zend_string;
-        ps_globals.send_cookie = false;
+        (*ps_globals.as_ptr()).send_cookie = false;
     } else {
-        ps_globals.id = ::core::ptr::null_mut::<zend_string>();
-        ps_globals.send_cookie = true;
+        (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
+        (*ps_globals.as_ptr()).send_cookie = true;
     };
 }
 pub unsafe fn php_session_reset_id() -> zend_result {
-    let mut module_number: ::core::ffi::c_int = ps_globals.module_number;
+    let mut module_number: ::core::ffi::c_int = (*ps_globals.as_ptr()).module_number;
     let mut sid: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut potential_session_id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut apply_trans_sid: bool = false;
-    if php_zend_type_core::ptr_is_absent(ps_globals.id.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).id.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5019,15 +5019,15 @@ pub unsafe fn php_session_reset_id() -> zend_result {
         );
         return FAILURE;
     }
-    if php_zend_type_core::value_is_nonzero(ps_globals.use_cookies as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(ps_globals.send_cookie as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_cookies as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).send_cookie as ::core::ffi::c_int)
     {
         let mut cookies_sent: zend_result = php_session_send_cookie();
         if (cookies_sent as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
         {
             return FAILURE;
         }
-        ps_globals.send_cookie = false;
+        (*ps_globals.as_ptr()).send_cookie = false;
     }
     sid = zend_get_constant_str(
         b"SID\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5037,14 +5037,14 @@ pub unsafe fn php_session_reset_id() -> zend_result {
     let mut new_sid_constant: *mut zend_constant = ::core::ptr::null_mut::<
         zend_constant,
     >();
-    if ps_globals.define_sid {
+    if (*ps_globals.as_ptr()).define_sid {
         let mut var: smart_str = smart_str {
             s: ::core::ptr::null_mut::<zend_string>(),
             a: 0,
         };
-        smart_str_append(&raw mut var, ps_globals.session_name);
+        smart_str_append(&raw mut var, (*ps_globals.as_ptr()).session_name);
         smart_str_appendc(&raw mut var, '=' as i32 as ::core::ffi::c_char);
-        smart_str_append(&raw mut var, ps_globals.id);
+        smart_str_append(&raw mut var, (*ps_globals.as_ptr()).id);
         smart_str_0(&raw mut var);
         if php_zend_type_core::ptr_is_present(sid.is_null()) {
             zval_ptr_dtor(sid as *mut zval);
@@ -5145,11 +5145,11 @@ pub unsafe fn php_session_reset_id() -> zend_result {
             .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     }
     apply_trans_sid = false;
-    if php_zend_type_core::value_is_nonzero(ps_globals.use_trans_sid as ::core::ffi::c_int)
-        && !ps_globals.use_only_cookies
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_trans_sid as ::core::ffi::c_int)
+        && !(*ps_globals.as_ptr()).use_only_cookies
     {
         apply_trans_sid = true;
-        if php_zend_type_core::value_is_nonzero(ps_globals.use_cookies as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_cookies as ::core::ffi::c_int)
             && {
                 data = zend_hash_str_find(
                     &raw mut executor_globals.symbol_table,
@@ -5168,7 +5168,7 @@ pub unsafe fn php_session_reset_id() -> zend_result {
                 && {
                     potential_session_id = zend_hash_find(
                         (*data).value.arr,
-                        ps_globals.session_name as *mut zend_string,
+                        (*ps_globals.as_ptr()).session_name as *mut zend_string,
                     ) as *mut zval;
                     php_zend_type_core::ptr_is_present(potential_session_id.is_null())
                 }
@@ -5187,12 +5187,12 @@ pub unsafe fn php_session_reset_id() -> zend_result {
         }
     }
     if apply_trans_sid {
-        php_url_scanner_reset_session_var(ps_globals.session_name, true_0);
+        php_url_scanner_reset_session_var((*ps_globals.as_ptr()).session_name, true_0);
         php_url_scanner_add_session_var(
-            &raw mut (*ps_globals.session_name).val as *mut ::core::ffi::c_char,
-            (*ps_globals.session_name).len,
-            &raw mut (*ps_globals.id).val as *mut ::core::ffi::c_char,
-            (*ps_globals.id).len,
+            &raw mut (*(*ps_globals.as_ptr()).session_name).val as *mut ::core::ffi::c_char,
+            (*(*ps_globals.as_ptr()).session_name).len,
+            &raw mut (*(*ps_globals.as_ptr()).id).val as *mut ::core::ffi::c_char,
+            (*(*ps_globals.as_ptr()).id).len,
             true_0 != 0,
         );
     }
@@ -5202,7 +5202,7 @@ pub unsafe fn php_session_start() -> zend_result {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    match ps_globals.session_status as ::core::ffi::c_uint {
+    match (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint {
         2 => {
             php_session_session_already_started_error(
                 E_NOTICE,
@@ -5218,9 +5218,9 @@ pub unsafe fn php_session_start() -> zend_result {
                     .wrapping_sub(1 as size_t),
                 false_0,
             );
-            if php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) && php_zend_type_core::ptr_is_present(value.is_null()) {
-                ps_globals.mod_0 = _php_find_ps_module(value);
-                if php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).mod_0.is_null()) && php_zend_type_core::ptr_is_present(value.is_null()) {
+                (*ps_globals.as_ptr()).mod_0 = _php_find_ps_module(value);
+                if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).mod_0.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -5238,10 +5238,10 @@ pub unsafe fn php_session_start() -> zend_result {
                     .wrapping_sub(1 as size_t),
                 false_0,
             );
-            if php_zend_type_core::ptr_is_absent(ps_globals.serializer.is_null()) && php_zend_type_core::ptr_is_present(value.is_null()) {
-                ps_globals.serializer = _php_find_ps_serializer(value)
+            if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).serializer.is_null()) && php_zend_type_core::ptr_is_present(value.is_null()) {
+                (*ps_globals.as_ptr()).serializer = _php_find_ps_serializer(value)
                     as *const ps_serializer_struct;
-                if php_zend_type_core::ptr_is_absent(ps_globals.serializer.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).serializer.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -5252,16 +5252,16 @@ pub unsafe fn php_session_start() -> zend_result {
                     return FAILURE;
                 }
             }
-            ps_globals.session_status = php_session_none;
+            (*ps_globals.as_ptr()).session_status = php_session_none;
         }
         1 | _ => {}
     }
-    ps_globals.define_sid = !ps_globals.use_only_cookies;
-    ps_globals.send_cookie = php_zend_type_core::value_is_nonzero(ps_globals.use_cookies as ::core::ffi::c_int)
-        || php_zend_type_core::value_is_nonzero(ps_globals.use_only_cookies as ::core::ffi::c_int);
-    if php_zend_type_core::ptr_is_absent(ps_globals.id.is_null()) {
+    (*ps_globals.as_ptr()).define_sid = !(*ps_globals.as_ptr()).use_only_cookies;
+    (*ps_globals.as_ptr()).send_cookie = php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_cookies as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_only_cookies as ::core::ffi::c_int);
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).id.is_null()) {
         try_find_session_id_in_cookies();
-        if !ps_globals.use_only_cookies {
+        if !(*ps_globals.as_ptr()).use_only_cookies {
             try_find_session_id_in_global(
                 b"_GET\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -5274,36 +5274,36 @@ pub unsafe fn php_session_start() -> zend_result {
             );
             if should_invalidate_session_for_external_referer() {
                 zend_string_release_ex(
-                    ps_globals.id as *mut zend_string,
+                    (*ps_globals.as_ptr()).id as *mut zend_string,
                     false,
                 );
-                ps_globals.id = ::core::ptr::null_mut::<zend_string>();
+                (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
             }
         }
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.id.is_null())
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null())
         && !strpbrk(
-                &raw mut (*ps_globals.id).val as *mut ::core::ffi::c_char,
+                &raw mut (*(*ps_globals.as_ptr()).id).val as *mut ::core::ffi::c_char,
                 b"\r\n\t <>'\"\\\0" as *const u8 as *const ::core::ffi::c_char,
             )
             .is_null()
     {
         zend_string_release_ex(
-            ps_globals.id as *mut zend_string,
+            (*ps_globals.as_ptr()).id as *mut zend_string,
             false,
         );
-        ps_globals.id = ::core::ptr::null_mut::<zend_string>();
+        (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
     }
     if php_session_initialize() as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
         || php_session_cache_limiter() == -(2 as ::core::ffi::c_int)
     {
-        ps_globals.session_status = php_session_none;
-        if php_zend_type_core::ptr_is_present(ps_globals.id.is_null()) {
+        (*ps_globals.as_ptr()).session_status = php_session_none;
+        if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null()) {
             zend_string_release_ex(
-                ps_globals.id as *mut zend_string,
+                (*ps_globals.as_ptr()).id as *mut zend_string,
                 false,
             );
-            ps_globals.id = ::core::ptr::null_mut::<zend_string>();
+            (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
         }
         return FAILURE;
     }
@@ -5312,36 +5312,36 @@ pub unsafe fn php_session_start() -> zend_result {
 pub unsafe fn php_session_flush(
     mut write: ::core::ffi::c_int,
 ) -> zend_result {
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_save_current_state(write);
-        ps_globals.session_status = php_session_none;
+        (*ps_globals.as_ptr()).session_status = php_session_none;
         return SUCCESS;
     }
     return FAILURE;
 }
 pub unsafe fn php_get_session_status() -> php_session_status {
-    return ps_globals.session_status;
+    return (*ps_globals.as_ptr()).session_status;
 }
 unsafe fn php_session_abort() -> zend_result {
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if php_zend_type_core::ptr_is_present(ps_globals.mod_data.is_null())
-            || php_zend_type_core::value_is_nonzero(ps_globals.mod_user_implemented as ::core::ffi::c_int)
+        if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_data.is_null())
+            || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).mod_user_implemented as ::core::ffi::c_int)
         {
-            (*ps_globals.mod_0)
+            (*(*ps_globals.as_ptr()).mod_0)
                 .s_close
-                .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
+                .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
         }
-        ps_globals.session_status = php_session_none;
+        (*ps_globals.as_ptr()).session_status = php_session_none;
         return SUCCESS;
     }
     return FAILURE;
 }
 unsafe fn php_session_reset() -> zend_result {
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
         && php_session_initialize() as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int
@@ -5588,7 +5588,7 @@ pub unsafe fn zif_session_set_cookie_params(
         }
         return;
     }
-    if !ps_globals.use_cookies {
+    if !(*ps_globals.as_ptr()).use_cookies {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -5598,7 +5598,7 @@ pub unsafe fn zif_session_set_cookie_params(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -6071,39 +6071,39 @@ pub unsafe fn zif_session_get_cookie_params(
     add_assoc_long(
         return_value,
         b"lifetime\0" as *const u8 as *const ::core::ffi::c_char,
-        ps_globals.cookie_lifetime,
+        (*ps_globals.as_ptr()).cookie_lifetime,
     );
     add_assoc_str(
         return_value,
         b"path\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_string_dup(ps_globals.cookie_path as *mut zend_string, false_0 != 0)
+        zend_string_dup((*ps_globals.as_ptr()).cookie_path as *mut zend_string, false_0 != 0)
             as *mut zend_string,
     );
     add_assoc_str(
         return_value,
         b"domain\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_string_dup(ps_globals.cookie_domain as *mut zend_string, false_0 != 0)
+        zend_string_dup((*ps_globals.as_ptr()).cookie_domain as *mut zend_string, false_0 != 0)
             as *mut zend_string,
     );
     add_assoc_bool(
         return_value,
         b"secure\0" as *const u8 as *const ::core::ffi::c_char,
-        ps_globals.cookie_secure,
+        (*ps_globals.as_ptr()).cookie_secure,
     );
     add_assoc_bool(
         return_value,
         b"partitioned\0" as *const u8 as *const ::core::ffi::c_char,
-        ps_globals.cookie_partitioned,
+        (*ps_globals.as_ptr()).cookie_partitioned,
     );
     add_assoc_bool(
         return_value,
         b"httponly\0" as *const u8 as *const ::core::ffi::c_char,
-        ps_globals.cookie_httponly,
+        (*ps_globals.as_ptr()).cookie_httponly,
     );
     add_assoc_str(
         return_value,
         b"samesite\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_string_dup(ps_globals.cookie_samesite as *mut zend_string, false_0 != 0)
+        zend_string_dup((*ps_globals.as_ptr()).cookie_samesite as *mut zend_string, false_0 != 0)
             as *mut zend_string,
     );
 }
@@ -6131,8 +6131,8 @@ pub unsafe fn zif_session_name(
     }
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_string_init(
-        &raw mut (*ps_globals.session_name).val as *mut ::core::ffi::c_char,
-        (*ps_globals.session_name).len,
+        &raw mut (*(*ps_globals.as_ptr()).session_name).val as *mut ::core::ffi::c_char,
+        (*(*ps_globals.as_ptr()).session_name).len,
         false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -6173,8 +6173,8 @@ pub unsafe fn zif_session_module_name(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.mod_0.is_null()) && php_zend_type_core::ptr_is_present((*ps_globals.mod_0).s_name.is_null()) {
-        let mut _s: *const ::core::ffi::c_char = (*ps_globals.mod_0).s_name;
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_0.is_null()) && php_zend_type_core::ptr_is_present((*(*ps_globals.as_ptr()).mod_0).s_name.is_null()) {
+        let mut _s: *const ::core::ffi::c_char = (*(*ps_globals.as_ptr()).mod_0).s_name;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
             _s,
@@ -6225,14 +6225,14 @@ pub unsafe fn zif_session_module_name(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        if php_zend_type_core::ptr_is_present(ps_globals.mod_data.is_null())
-            || php_zend_type_core::value_is_nonzero(ps_globals.mod_user_implemented as ::core::ffi::c_int)
+        if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_data.is_null())
+            || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).mod_user_implemented as ::core::ffi::c_int)
         {
-            (*ps_globals.mod_0)
+            (*(*ps_globals.as_ptr()).mod_0)
                 .s_close
-                .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
+                .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
         }
-        ps_globals.mod_data = NULL_1;
+        (*ps_globals.as_ptr()).mod_data = NULL_1;
         ini_name = zend_string_init(
             b"session.save_handler\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"session.save_handler\0" as *const u8 as *const ::core::ffi::c_char),
@@ -6246,7 +6246,7 @@ pub unsafe fn zif_session_module_name(
     }
 }
 unsafe fn can_session_handler_be_changed() -> bool {
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -6277,9 +6277,9 @@ unsafe fn set_user_save_handler_ini() {
     ) as *mut zend_string;
     ini_val = *zend_known_strings.offset(ZEND_STR_USER as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    ps_globals.set_handler = true;
+    (*ps_globals.as_ptr()).set_handler = true;
     zend_alter_ini_entry(ini_name, ini_val, PHP_INI_USER, PHP_INI_STAGE_RUNTIME);
-    ps_globals.set_handler = false;
+    (*ps_globals.as_ptr()).set_handler = false;
     zend_string_release_ex(ini_val as *mut zend_string, false);
     zend_string_release_ex(ini_name as *mut zend_string, false);
 }
@@ -6304,16 +6304,16 @@ pub unsafe fn zif_session_set_save_handler(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        if php_zend_type_core::ptr_is_present(ps_globals.mod_user_class_name.is_null()) {
-            zend_string_release(ps_globals.mod_user_class_name as *mut zend_string);
+        if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_user_class_name.is_null()) {
+            zend_string_release((*ps_globals.as_ptr()).mod_user_class_name as *mut zend_string);
         }
-        ps_globals.mod_user_class_name = zend_string_copy(
+        (*ps_globals.as_ptr()).mod_user_class_name = zend_string_copy(
             (*(*(*obj).value.obj).ce).name as *mut zend_string,
         ) as *mut zend_string;
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_open)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_open);
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open);
         }
         let mut __arr: *mut zend_array = if false {
             if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -6324,23 +6324,23 @@ pub unsafe fn zif_session_set_save_handler(
         } else {
             _zend_new_array(2 as uint32_t) as *mut zend_array
         };
-        let mut __z: *mut zval = &raw mut ps_globals.mod_user_names.ps_open;
+        let mut __z: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open;
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
         zval_addref_p(obj as *mut zval);
-        add_next_index_zval(&raw mut ps_globals.mod_user_names.ps_open, obj);
+        add_next_index_zval(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open, obj);
         add_next_index_str(
-            &raw mut ps_globals.mod_user_names.ps_open,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open,
             zend_string_init(
                 b"open\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"open\0" as *const u8 as *const ::core::ffi::c_char),
                 false_0 != 0,
             ) as *mut zend_string,
         );
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_close)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_close);
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close);
         }
         let mut __arr_0: *mut zend_array = if false {
             if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -6351,23 +6351,23 @@ pub unsafe fn zif_session_set_save_handler(
         } else {
             _zend_new_array(2 as uint32_t) as *mut zend_array
         };
-        let mut __z_0: *mut zval = &raw mut ps_globals.mod_user_names.ps_close;
+        let mut __z_0: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close;
         (*__z_0).value.arr = __arr_0 as *mut zend_array;
         (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
         zval_addref_p(obj as *mut zval);
-        add_next_index_zval(&raw mut ps_globals.mod_user_names.ps_close, obj);
+        add_next_index_zval(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close, obj);
         add_next_index_str(
-            &raw mut ps_globals.mod_user_names.ps_close,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close,
             zend_string_init(
                 b"close\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"close\0" as *const u8 as *const ::core::ffi::c_char),
                 false_0 != 0,
             ) as *mut zend_string,
         );
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_read)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_read);
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read);
         }
         let mut __arr_1: *mut zend_array = if false {
             if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -6378,23 +6378,23 @@ pub unsafe fn zif_session_set_save_handler(
         } else {
             _zend_new_array(2 as uint32_t) as *mut zend_array
         };
-        let mut __z_1: *mut zval = &raw mut ps_globals.mod_user_names.ps_read;
+        let mut __z_1: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read;
         (*__z_1).value.arr = __arr_1 as *mut zend_array;
         (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
         zval_addref_p(obj as *mut zval);
-        add_next_index_zval(&raw mut ps_globals.mod_user_names.ps_read, obj);
+        add_next_index_zval(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read, obj);
         add_next_index_str(
-            &raw mut ps_globals.mod_user_names.ps_read,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read,
             zend_string_init(
                 b"read\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"read\0" as *const u8 as *const ::core::ffi::c_char),
                 false_0 != 0,
             ) as *mut zend_string,
         );
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_write)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_write);
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write);
         }
         let mut __arr_2: *mut zend_array = if false {
             if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -6405,23 +6405,23 @@ pub unsafe fn zif_session_set_save_handler(
         } else {
             _zend_new_array(2 as uint32_t) as *mut zend_array
         };
-        let mut __z_2: *mut zval = &raw mut ps_globals.mod_user_names.ps_write;
+        let mut __z_2: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write;
         (*__z_2).value.arr = __arr_2 as *mut zend_array;
         (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
         zval_addref_p(obj as *mut zval);
-        add_next_index_zval(&raw mut ps_globals.mod_user_names.ps_write, obj);
+        add_next_index_zval(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write, obj);
         add_next_index_str(
-            &raw mut ps_globals.mod_user_names.ps_write,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write,
             zend_string_init(
                 b"write\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"write\0" as *const u8 as *const ::core::ffi::c_char),
                 false_0 != 0,
             ) as *mut zend_string,
         );
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_destroy)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_destroy);
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy);
         }
         let mut __arr_3: *mut zend_array = if false {
             if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -6432,23 +6432,23 @@ pub unsafe fn zif_session_set_save_handler(
         } else {
             _zend_new_array(2 as uint32_t) as *mut zend_array
         };
-        let mut __z_3: *mut zval = &raw mut ps_globals.mod_user_names.ps_destroy;
+        let mut __z_3: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy;
         (*__z_3).value.arr = __arr_3 as *mut zend_array;
         (*__z_3).u1.type_info = IS_ARRAY_EX as uint32_t;
         zval_addref_p(obj as *mut zval);
-        add_next_index_zval(&raw mut ps_globals.mod_user_names.ps_destroy, obj);
+        add_next_index_zval(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy, obj);
         add_next_index_str(
-            &raw mut ps_globals.mod_user_names.ps_destroy,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy,
             zend_string_init(
                 b"destroy\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"destroy\0" as *const u8 as *const ::core::ffi::c_char),
                 false_0 != 0,
             ) as *mut zend_string,
         );
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_gc)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_gc);
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc);
         }
         let mut __arr_4: *mut zend_array = if false {
             if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -6459,13 +6459,13 @@ pub unsafe fn zif_session_set_save_handler(
         } else {
             _zend_new_array(2 as uint32_t) as *mut zend_array
         };
-        let mut __z_4: *mut zval = &raw mut ps_globals.mod_user_names.ps_gc;
+        let mut __z_4: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc;
         (*__z_4).value.arr = __arr_4 as *mut zend_array;
         (*__z_4).u1.type_info = IS_ARRAY_EX as uint32_t;
         zval_addref_p(obj as *mut zval);
-        add_next_index_zval(&raw mut ps_globals.mod_user_names.ps_gc, obj);
+        add_next_index_zval(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc, obj);
         add_next_index_str(
-            &raw mut ps_globals.mod_user_names.ps_gc,
+            &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc,
             zend_string_init(
                 b"gc\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"gc\0" as *const u8 as *const ::core::ffi::c_char),
@@ -6474,11 +6474,11 @@ pub unsafe fn zif_session_set_save_handler(
         );
         let mut object_methods: *mut HashTable = &raw mut (*(*(*obj).value.obj).ce)
             .function_table;
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_create_sid)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_create_sid);
-            ps_globals.mod_user_names.ps_create_sid.u1.type_info = IS_UNDEF as uint32_t;
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid);
+            (*ps_globals.as_ptr()).mod_user_names.ps_create_sid.u1.type_info = IS_UNDEF as uint32_t;
         }
         let mut create_sid_name: *mut zend_string = zend_string_init(
             b"create_sid\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6495,13 +6495,13 @@ pub unsafe fn zif_session_set_save_handler(
             } else {
                 _zend_new_array(2 as uint32_t) as *mut zend_array
             };
-            let mut __z_5: *mut zval = &raw mut ps_globals.mod_user_names.ps_create_sid;
+            let mut __z_5: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid;
             (*__z_5).value.arr = __arr_5 as *mut zend_array;
             (*__z_5).u1.type_info = IS_ARRAY_EX as uint32_t;
             zval_addref_p(obj as *mut zval);
-            add_next_index_zval(&raw mut ps_globals.mod_user_names.ps_create_sid, obj);
+            add_next_index_zval(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid, obj);
             add_next_index_str(
-                &raw mut ps_globals.mod_user_names.ps_create_sid,
+                &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid,
                 zend_string_copy(create_sid_name as *mut zend_string) as *mut zend_string,
             );
         } else if !zend_hash_find_ptr(
@@ -6519,29 +6519,29 @@ pub unsafe fn zif_session_set_save_handler(
             } else {
                 _zend_new_array(2 as uint32_t) as *mut zend_array
             };
-            let mut __z_6: *mut zval = &raw mut ps_globals.mod_user_names.ps_create_sid;
+            let mut __z_6: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid;
             (*__z_6).value.arr = __arr_6 as *mut zend_array;
             (*__z_6).u1.type_info = IS_ARRAY_EX as uint32_t;
             zval_addref_p(obj as *mut zval);
-            add_next_index_zval(&raw mut ps_globals.mod_user_names.ps_create_sid, obj);
+            add_next_index_zval(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid, obj);
             add_next_index_str(
-                &raw mut ps_globals.mod_user_names.ps_create_sid,
+                &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid,
                 zend_string_copy(create_sid_name as *mut zend_string) as *mut zend_string,
             );
         }
         zend_string_release_ex(create_sid_name as *mut zend_string, false_0 != 0);
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_validate_sid)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_validate_sid);
-            ps_globals.mod_user_names.ps_validate_sid.u1.type_info = IS_UNDEF
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid);
+            (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid.u1.type_info = IS_UNDEF
                 as uint32_t;
         }
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_update_timestamp)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_update_timestamp);
-            ps_globals.mod_user_names.ps_update_timestamp.u1.type_info = IS_UNDEF
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp);
+            (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp.u1.type_info = IS_UNDEF
                 as uint32_t;
         }
         let mut validate_sid_name: *mut zend_string = zend_string_init(
@@ -6567,15 +6567,15 @@ pub unsafe fn zif_session_set_save_handler(
             } else {
                 _zend_new_array(2 as uint32_t) as *mut zend_array
             };
-            let mut __z_7: *mut zval = &raw mut ps_globals
+            let mut __z_7: *mut zval = &raw mut (*ps_globals.as_ptr())
                 .mod_user_names
                 .ps_validate_sid;
             (*__z_7).value.arr = __arr_7 as *mut zend_array;
             (*__z_7).u1.type_info = IS_ARRAY_EX as uint32_t;
             zval_addref_p(obj as *mut zval);
-            add_next_index_zval(&raw mut ps_globals.mod_user_names.ps_validate_sid, obj);
+            add_next_index_zval(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid, obj);
             add_next_index_str(
-                &raw mut ps_globals.mod_user_names.ps_validate_sid,
+                &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid,
                 zend_string_copy(validate_sid_name as *mut zend_string)
                     as *mut zend_string,
             );
@@ -6588,18 +6588,18 @@ pub unsafe fn zif_session_set_save_handler(
             } else {
                 _zend_new_array(2 as uint32_t) as *mut zend_array
             };
-            let mut __z_8: *mut zval = &raw mut ps_globals
+            let mut __z_8: *mut zval = &raw mut (*ps_globals.as_ptr())
                 .mod_user_names
                 .ps_update_timestamp;
             (*__z_8).value.arr = __arr_8 as *mut zend_array;
             (*__z_8).u1.type_info = IS_ARRAY_EX as uint32_t;
             zval_addref_p(obj as *mut zval);
             add_next_index_zval(
-                &raw mut ps_globals.mod_user_names.ps_update_timestamp,
+                &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp,
                 obj,
             );
             add_next_index_str(
-                &raw mut ps_globals.mod_user_names.ps_update_timestamp,
+                &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp,
                 zend_string_copy(update_timestamp_name as *mut zend_string)
                     as *mut zend_string,
             );
@@ -6616,18 +6616,18 @@ pub unsafe fn zif_session_set_save_handler(
                 } else {
                     _zend_new_array(2 as uint32_t) as *mut zend_array
                 };
-                let mut __z_9: *mut zval = &raw mut ps_globals
+                let mut __z_9: *mut zval = &raw mut (*ps_globals.as_ptr())
                     .mod_user_names
                     .ps_validate_sid;
                 (*__z_9).value.arr = __arr_9 as *mut zend_array;
                 (*__z_9).u1.type_info = IS_ARRAY_EX as uint32_t;
                 zval_addref_p(obj as *mut zval);
                 add_next_index_zval(
-                    &raw mut ps_globals.mod_user_names.ps_validate_sid,
+                    &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid,
                     obj,
                 );
                 add_next_index_str(
-                    &raw mut ps_globals.mod_user_names.ps_validate_sid,
+                    &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid,
                     zend_string_copy(validate_sid_name as *mut zend_string)
                         as *mut zend_string,
                 );
@@ -6647,18 +6647,18 @@ pub unsafe fn zif_session_set_save_handler(
                 } else {
                     _zend_new_array(2 as uint32_t) as *mut zend_array
                 };
-                let mut __z_10: *mut zval = &raw mut ps_globals
+                let mut __z_10: *mut zval = &raw mut (*ps_globals.as_ptr())
                     .mod_user_names
                     .ps_update_timestamp;
                 (*__z_10).value.arr = __arr_10 as *mut zend_array;
                 (*__z_10).u1.type_info = IS_ARRAY_EX as uint32_t;
                 zval_addref_p(obj as *mut zval);
                 add_next_index_zval(
-                    &raw mut ps_globals.mod_user_names.ps_update_timestamp,
+                    &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp,
                     obj,
                 );
                 add_next_index_str(
-                    &raw mut ps_globals.mod_user_names.ps_update_timestamp,
+                    &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp,
                     zend_string_copy(update_timestamp_name as *mut zend_string)
                         as *mut zend_string,
                 );
@@ -6701,9 +6701,9 @@ pub unsafe fn zif_session_set_save_handler(
                 strlen(b"session_shutdown\0" as *const u8 as *const ::core::ffi::c_char),
             );
         }
-        if ps_globals.session_status as ::core::ffi::c_uint
+        if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
             != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
-            && (php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) || ps_globals.mod_0 != &raw const ps_mod_user as *const _)
+            && (php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).mod_0.is_null()) || (*ps_globals.as_ptr()).mod_0 != &raw const ps_mod_user as *const _)
         {
             set_user_save_handler_ini();
         }
@@ -6929,23 +6929,23 @@ pub unsafe fn zif_session_set_save_handler(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.mod_user_class_name.is_null()) {
-        zend_string_release(ps_globals.mod_user_class_name as *mut zend_string);
-        ps_globals.mod_user_class_name = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).mod_user_class_name.is_null()) {
+        zend_string_release((*ps_globals.as_ptr()).mod_user_class_name as *mut zend_string);
+        (*ps_globals.as_ptr()).mod_user_class_name = ::core::ptr::null_mut::<zend_string>();
     }
     remove_user_shutdown_function(
         b"session_shutdown\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"session_shutdown\0" as *const u8 as *const ::core::ffi::c_char),
     );
-    if php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) || ps_globals.mod_0 != &raw const ps_mod_user as *const _ {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).mod_0.is_null()) || (*ps_globals.as_ptr()).mod_0 != &raw const ps_mod_user as *const _ {
         set_user_save_handler_ini();
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_open) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_open);
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open);
     }
-    let mut _z1: *mut zval = &raw mut ps_globals.mod_user_names.ps_open;
+    let mut _z1: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open;
     let mut _z2: *const zval = &raw mut open_fci.function_name;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
     let mut _t: uint32_t = (*_z2).u1.type_info as uint32_t;
@@ -6954,12 +6954,12 @@ pub unsafe fn zif_session_set_save_handler(
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_close) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_close);
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close);
     }
-    let mut _z1_0: *mut zval = &raw mut ps_globals.mod_user_names.ps_close;
+    let mut _z1_0: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close;
     let mut _z2_0: *const zval = &raw mut close_fci.function_name;
     let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
     let mut _t_0: uint32_t = (*_z2_0).u1.type_info as uint32_t;
@@ -6968,12 +6968,12 @@ pub unsafe fn zif_session_set_save_handler(
     if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc_0).gc);
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_read) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_read);
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read);
     }
-    let mut _z1_1: *mut zval = &raw mut ps_globals.mod_user_names.ps_read;
+    let mut _z1_1: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read;
     let mut _z2_1: *const zval = &raw mut read_fci.function_name;
     let mut _gc_1: *mut zend_refcounted = (*_z2_1).value.counted;
     let mut _t_1: uint32_t = (*_z2_1).u1.type_info as uint32_t;
@@ -6982,12 +6982,12 @@ pub unsafe fn zif_session_set_save_handler(
     if php_zend_type_core::flags_any_set(_t_1, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc_1).gc);
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_write) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_write);
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write);
     }
-    let mut _z1_2: *mut zval = &raw mut ps_globals.mod_user_names.ps_write;
+    let mut _z1_2: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write;
     let mut _z2_2: *const zval = &raw mut write_fci.function_name;
     let mut _gc_2: *mut zend_refcounted = (*_z2_2).value.counted;
     let mut _t_2: uint32_t = (*_z2_2).u1.type_info as uint32_t;
@@ -6996,12 +6996,12 @@ pub unsafe fn zif_session_set_save_handler(
     if php_zend_type_core::flags_any_set(_t_2, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc_2).gc);
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_destroy)
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy)
         as ::core::ffi::c_int == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_destroy);
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy);
     }
-    let mut _z1_3: *mut zval = &raw mut ps_globals.mod_user_names.ps_destroy;
+    let mut _z1_3: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy;
     let mut _z2_3: *const zval = &raw mut destroy_fci.function_name;
     let mut _gc_3: *mut zend_refcounted = (*_z2_3).value.counted;
     let mut _t_3: uint32_t = (*_z2_3).u1.type_info as uint32_t;
@@ -7010,12 +7010,12 @@ pub unsafe fn zif_session_set_save_handler(
     if php_zend_type_core::flags_any_set(_t_3, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc_3).gc);
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_gc) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_gc);
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc);
     }
-    let mut _z1_4: *mut zval = &raw mut ps_globals.mod_user_names.ps_gc;
+    let mut _z1_4: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc;
     let mut _z2_4: *const zval = &raw mut gc_fci.function_name;
     let mut _gc_4: *mut zend_refcounted = (*_z2_4).value.counted;
     let mut _t_4: uint32_t = (*_z2_4).u1.type_info as uint32_t;
@@ -7025,12 +7025,12 @@ pub unsafe fn zif_session_set_save_handler(
         zend_gc_addref(&mut (*_gc_4).gc);
     }
     if php_zend_type_core::value_is_nonzero(create_id_fci.size) {
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_create_sid)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_create_sid);
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid);
         }
-        let mut _z1_5: *mut zval = &raw mut ps_globals.mod_user_names.ps_create_sid;
+        let mut _z1_5: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid;
         let mut _z2_5: *const zval = &raw mut create_id_fci.function_name;
         let mut _gc_5: *mut zend_refcounted = (*_z2_5).value.counted;
         let mut _t_5: uint32_t = (*_z2_5).u1.type_info as uint32_t;
@@ -7041,12 +7041,12 @@ pub unsafe fn zif_session_set_save_handler(
         }
     }
     if php_zend_type_core::value_is_nonzero(validate_id_fci.size) {
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_validate_sid)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_validate_sid);
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid);
         }
-        let mut _z1_6: *mut zval = &raw mut ps_globals.mod_user_names.ps_validate_sid;
+        let mut _z1_6: *mut zval = &raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid;
         let mut _z2_6: *const zval = &raw mut validate_id_fci.function_name;
         let mut _gc_6: *mut zend_refcounted = (*_z2_6).value.counted;
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info as uint32_t;
@@ -7057,12 +7057,12 @@ pub unsafe fn zif_session_set_save_handler(
         }
     }
     if php_zend_type_core::value_is_nonzero(update_timestamp_fci.size) {
-        if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_update_timestamp)
+        if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp)
             as ::core::ffi::c_int == IS_UNDEF)
         {
-            zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_update_timestamp);
+            zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp);
         }
-        let mut _z1_7: *mut zval = &raw mut ps_globals
+        let mut _z1_7: *mut zval = &raw mut (*ps_globals.as_ptr())
             .mod_user_names
             .ps_update_timestamp;
         let mut _z2_7: *const zval = &raw mut update_timestamp_fci.function_name;
@@ -7100,8 +7100,8 @@ pub unsafe fn zif_session_save_path(
     }
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_string_init(
-        &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
-        (*ps_globals.save_path).len,
+        &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
+        (*(*ps_globals.as_ptr()).save_path).len,
         false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -7138,15 +7138,15 @@ pub unsafe fn zif_session_id(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.id.is_null()) {
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null()) {
         let mut len: size_t = strlen(
-            &raw mut (*ps_globals.id).val as *mut ::core::ffi::c_char,
+            &raw mut (*(*ps_globals.as_ptr()).id).val as *mut ::core::ffi::c_char,
         );
-        if (len != (*ps_globals.id).len)
+        if (len != (*(*ps_globals.as_ptr()).id).len)
         {
             let mut __z: *mut zval = return_value;
             let mut __s: *mut zend_string = zend_string_init(
-                &raw mut (*ps_globals.id).val as *mut ::core::ffi::c_char,
+                &raw mut (*(*ps_globals.as_ptr()).id).val as *mut ::core::ffi::c_char,
                 len,
                 false,
             ) as *mut zend_string;
@@ -7154,7 +7154,7 @@ pub unsafe fn zif_session_id(
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         } else {
             let mut __z_0: *mut zval = return_value;
-            let mut __s_0: *mut zend_string = ps_globals.id;
+            let mut __s_0: *mut zend_string = (*ps_globals.as_ptr()).id;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
             {
@@ -7171,13 +7171,13 @@ pub unsafe fn zif_session_id(
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     if php_zend_type_core::ptr_is_present(name.is_null()) {
-        if php_zend_type_core::ptr_is_present(ps_globals.id.is_null()) {
+        if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).id.is_null()) {
             zend_string_release_ex(
-                ps_globals.id as *mut zend_string,
+                (*ps_globals.as_ptr()).id as *mut zend_string,
                 false,
             );
         }
-        ps_globals.id = zend_string_copy(name as *mut zend_string) as *mut zend_string;
+        (*ps_globals.as_ptr()).id = zend_string_copy(name as *mut zend_string) as *mut zend_string;
     }
 }
 pub unsafe fn zif_session_regenerate_id(
@@ -7194,7 +7194,7 @@ pub unsafe fn zif_session_regenerate_id(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -7215,25 +7215,25 @@ pub unsafe fn zif_session_regenerate_id(
         return;
     }
     if del_ses {
-        if (*ps_globals.mod_0)
+        if (*(*ps_globals.as_ptr()).mod_0)
             .s_destroy
             .expect(
                 "non-null function pointer",
-            )(&raw mut ps_globals.mod_data, ps_globals.id) as ::core::ffi::c_int
+            )(&raw mut (*ps_globals.as_ptr()).mod_data, (*ps_globals.as_ptr()).id) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
-            (*ps_globals.mod_0)
+            (*(*ps_globals.as_ptr()).mod_0)
                 .s_close
-                .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
-            ps_globals.session_status = php_session_none;
+                .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
+            (*ps_globals.as_ptr()).session_status = php_session_none;
             if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
                     b"Session object destruction failed. ID: %s (path: %s)\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    (*ps_globals.mod_0).s_name,
-                    &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                    (*(*ps_globals.as_ptr()).mod_0).s_name,
+                    &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
                 );
             }
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -7243,53 +7243,53 @@ pub unsafe fn zif_session_regenerate_id(
         let mut ret: zend_result = SUCCESS;
         data = php_session_encode();
         if php_zend_type_core::ptr_is_present(data.is_null()) {
-            ret = (*ps_globals.mod_0)
+            ret = (*(*ps_globals.as_ptr()).mod_0)
                 .s_write
                 .expect(
                     "non-null function pointer",
                 )(
-                &raw mut ps_globals.mod_data,
-                ps_globals.id,
+                &raw mut (*ps_globals.as_ptr()).mod_data,
+                (*ps_globals.as_ptr()).id,
                 data,
-                ps_globals.gc_maxlifetime,
+                (*ps_globals.as_ptr()).gc_maxlifetime,
             );
             zend_string_release_ex(
                 data as *mut zend_string,
                 false,
             );
         } else {
-            ret = (*ps_globals.mod_0)
+            ret = (*(*ps_globals.as_ptr()).mod_0)
                 .s_write
                 .expect(
                     "non-null function pointer",
                 )(
-                &raw mut ps_globals.mod_data,
-                ps_globals.id,
+                &raw mut (*ps_globals.as_ptr()).mod_data,
+                (*ps_globals.as_ptr()).id,
                 zend_empty_string as *mut zend_string,
-                ps_globals.gc_maxlifetime,
+                (*ps_globals.as_ptr()).gc_maxlifetime,
             );
         }
         if ret as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
-            (*ps_globals.mod_0)
+            (*(*ps_globals.as_ptr()).mod_0)
                 .s_close
-                .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
-            ps_globals.session_status = php_session_none;
+                .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
+            (*ps_globals.as_ptr()).session_status = php_session_none;
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
                 b"Session write failed. ID: %s (path: %s)\0" as *const u8
                     as *const ::core::ffi::c_char,
-                (*ps_globals.mod_0).s_name,
-                &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                (*(*ps_globals.as_ptr()).mod_0).s_name,
+                &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
             );
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
     }
-    (*ps_globals.mod_0)
+    (*(*ps_globals.as_ptr()).mod_0)
         .s_close
-        .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
-    if ps_globals.session_status as ::core::ffi::c_uint
+        .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_error_docref(
@@ -7301,60 +7301,60 @@ pub unsafe fn zif_session_regenerate_id(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_present(ps_globals.session_vars.is_null()) {
+    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).session_vars.is_null()) {
         zend_string_release_ex(
-            ps_globals.session_vars as *mut zend_string,
+            (*ps_globals.as_ptr()).session_vars as *mut zend_string,
             false,
         );
-        ps_globals.session_vars = ::core::ptr::null_mut::<zend_string>();
+        (*ps_globals.as_ptr()).session_vars = ::core::ptr::null_mut::<zend_string>();
     }
     zend_string_release_ex(
-        ps_globals.id as *mut zend_string,
+        (*ps_globals.as_ptr()).id as *mut zend_string,
         false,
     );
-    ps_globals.id = ::core::ptr::null_mut::<zend_string>();
-    if (*ps_globals.mod_0)
+    (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
+    if (*(*ps_globals.as_ptr()).mod_0)
         .s_open
         .expect(
             "non-null function pointer",
         )(
-        &raw mut ps_globals.mod_data,
-        &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
-        &raw mut (*ps_globals.session_name).val as *mut ::core::ffi::c_char,
+        &raw mut (*ps_globals.as_ptr()).mod_data,
+        &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
+        &raw mut (*(*ps_globals.as_ptr()).session_name).val as *mut ::core::ffi::c_char,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        ps_globals.session_status = php_session_none;
+        (*ps_globals.as_ptr()).session_status = php_session_none;
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Failed to open session: %s (path: %s)\0" as *const u8
                     as *const ::core::ffi::c_char,
-                (*ps_globals.mod_0).s_name,
-                &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                (*(*ps_globals.as_ptr()).mod_0).s_name,
+                &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
             );
         }
         return;
     }
-    ps_globals.id = (*ps_globals.mod_0)
+    (*ps_globals.as_ptr()).id = (*(*ps_globals.as_ptr()).mod_0)
         .s_create_sid
-        .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
-    if php_zend_type_core::ptr_is_absent(ps_globals.id.is_null()) {
-        ps_globals.session_status = php_session_none;
+        .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).id.is_null()) {
+        (*ps_globals.as_ptr()).session_status = php_session_none;
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Failed to create new session ID: %s (path: %s)\0" as *const u8
                     as *const ::core::ffi::c_char,
-                (*ps_globals.mod_0).s_name,
-                &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                (*(*ps_globals.as_ptr()).mod_0).s_name,
+                &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
             );
         }
         return;
     }
-    if ps_globals.use_strict_mode {
-        if !ps_globals.mod_user_implemented
-            && (*ps_globals.mod_0).s_validate_sid.is_some()
-            || !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_validate_sid)
+    if (*ps_globals.as_ptr()).use_strict_mode {
+        if !(*ps_globals.as_ptr()).mod_user_implemented
+            && (*(*ps_globals.as_ptr()).mod_0).s_validate_sid.is_some()
+            || !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid)
                 as ::core::ffi::c_int == IS_UNDEF)
         {
             let mut limit: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
@@ -7362,37 +7362,37 @@ pub unsafe fn zif_session_regenerate_id(
                 let fresh2 = limit;
                 limit = limit - 1;
                 if !(php_zend_type_core::value_is_nonzero(fresh2)
-                    && (*ps_globals.mod_0)
+                    && (*(*ps_globals.as_ptr()).mod_0)
                         .s_validate_sid
                         .expect(
                             "non-null function pointer",
-                        )(&raw mut ps_globals.mod_data, ps_globals.id)
+                        )(&raw mut (*ps_globals.as_ptr()).mod_data, (*ps_globals.as_ptr()).id)
                         as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int)
                 {
                     break;
                 }
                 zend_string_release_ex(
-                    ps_globals.id as *mut zend_string,
+                    (*ps_globals.as_ptr()).id as *mut zend_string,
                     false,
                 );
-                ps_globals.id = ::core::ptr::null_mut::<zend_string>();
-                ps_globals.id = (*ps_globals.mod_0)
+                (*ps_globals.as_ptr()).id = ::core::ptr::null_mut::<zend_string>();
+                (*ps_globals.as_ptr()).id = (*(*ps_globals.as_ptr()).mod_0)
                     .s_create_sid
-                    .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
-                if php_zend_type_core::ptr_is_absent(ps_globals.id.is_null()) {
-                    (*ps_globals.mod_0)
+                    .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
+                if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).id.is_null()) {
+                    (*(*ps_globals.as_ptr()).mod_0)
                         .s_close
                         .expect(
                             "non-null function pointer",
-                        )(&raw mut ps_globals.mod_data);
-                    ps_globals.session_status = php_session_none;
+                        )(&raw mut (*ps_globals.as_ptr()).mod_data);
+                    (*ps_globals.as_ptr()).session_status = php_session_none;
                     if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
                             b"Failed to create session ID by collision: %s (path: %s)\0"
                                 as *const u8 as *const ::core::ffi::c_char,
-                            (*ps_globals.mod_0).s_name,
-                            &raw mut (*ps_globals.save_path).val
+                            (*(*ps_globals.as_ptr()).mod_0).s_name,
+                            &raw mut (*(*ps_globals.as_ptr()).save_path).val
                                 as *mut ::core::ffi::c_char,
                         );
                     }
@@ -7401,28 +7401,28 @@ pub unsafe fn zif_session_regenerate_id(
             }
         }
     }
-    if (*ps_globals.mod_0)
+    if (*(*ps_globals.as_ptr()).mod_0)
         .s_read
         .expect(
             "non-null function pointer",
         )(
-        &raw mut ps_globals.mod_data,
-        ps_globals.id,
+        &raw mut (*ps_globals.as_ptr()).mod_data,
+        (*ps_globals.as_ptr()).id,
         &raw mut data,
-        ps_globals.gc_maxlifetime,
+        (*ps_globals.as_ptr()).gc_maxlifetime,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        (*ps_globals.mod_0)
+        (*(*ps_globals.as_ptr()).mod_0)
             .s_close
-            .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
-        ps_globals.session_status = php_session_none;
+            .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
+        (*ps_globals.as_ptr()).session_status = php_session_none;
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Failed to create(read) session ID: %s (path: %s)\0" as *const u8
                     as *const ::core::ffi::c_char,
-                (*ps_globals.mod_0).s_name,
-                &raw mut (*ps_globals.save_path).val as *mut ::core::ffi::c_char,
+                (*(*ps_globals.as_ptr()).mod_0).s_name,
+                &raw mut (*(*ps_globals.as_ptr()).save_path).val as *mut ::core::ffi::c_char,
             );
         }
         return;
@@ -7430,8 +7430,8 @@ pub unsafe fn zif_session_regenerate_id(
     if php_zend_type_core::ptr_is_present(data.is_null()) {
         zend_string_release_ex(data as *mut zend_string, false);
     }
-    if ps_globals.use_cookies {
-        ps_globals.send_cookie = true;
+    if (*ps_globals.as_ptr()).use_cookies {
+        (*ps_globals.as_ptr()).send_cookie = true;
     }
     if php_session_reset_id() as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -7482,8 +7482,8 @@ pub unsafe fn zif_session_create_id(
             smart_str_append(&raw mut id, prefix);
         }
     }
-    if !ps_globals.in_save_handler
-        && ps_globals.session_status as ::core::ffi::c_uint
+    if !(*ps_globals.as_ptr()).in_save_handler
+        && (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
             == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut limit: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
@@ -7493,24 +7493,24 @@ pub unsafe fn zif_session_create_id(
             if !(php_zend_type_core::value_is_nonzero(fresh3)) {
                 break;
             }
-            new_id = (*ps_globals.mod_0)
+            new_id = (*(*ps_globals.as_ptr()).mod_0)
                 .s_create_sid
-                .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
+                .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
             if php_zend_type_core::ptr_is_absent(new_id.is_null()) {
                 break;
             }
-            if (*ps_globals.mod_0).s_validate_sid.is_none()
-                || php_zend_type_core::value_is_nonzero(ps_globals.mod_user_implemented as ::core::ffi::c_int)
-                    && zval_get_type(&raw mut ps_globals.mod_user_names.ps_validate_sid)
+            if (*(*ps_globals.as_ptr()).mod_0).s_validate_sid.is_none()
+                || php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).mod_user_implemented as ::core::ffi::c_int)
+                    && zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid)
                         as ::core::ffi::c_int == IS_UNDEF
             {
                 break;
             }
-            if !((*ps_globals.mod_0)
+            if !((*(*ps_globals.as_ptr()).mod_0)
                 .s_validate_sid
                 .expect(
                     "non-null function pointer",
-                )(&raw mut ps_globals.mod_data, new_id) as ::core::ffi::c_int
+                )(&raw mut (*ps_globals.as_ptr()).mod_data, new_id) as ::core::ffi::c_int
                 == SUCCESS as ::core::ffi::c_int)
             {
                 break;
@@ -7567,7 +7567,7 @@ pub unsafe fn zif_session_cache_limiter(
         return;
     }
     if php_zend_type_core::ptr_is_present(limiter.is_null())
-        && ps_globals.session_status as ::core::ffi::c_uint
+        && (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
             == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -7589,8 +7589,8 @@ pub unsafe fn zif_session_cache_limiter(
     }
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_string_init(
-        &raw mut (*ps_globals.cache_limiter).val as *mut ::core::ffi::c_char,
-        (*ps_globals.cache_limiter).len,
+        &raw mut (*(*ps_globals.as_ptr()).cache_limiter).val as *mut ::core::ffi::c_char,
+        (*(*ps_globals.as_ptr()).cache_limiter).len,
         false,
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -7626,7 +7626,7 @@ pub unsafe fn zif_session_cache_expire(
         return;
     }
     if !expires_is_null
-        && ps_globals.session_status as ::core::ffi::c_uint
+        && (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
             == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -7635,7 +7635,7 @@ pub unsafe fn zif_session_cache_expire(
                 as *const u8 as *const ::core::ffi::c_char,
         );
         let mut __z: *mut zval = return_value;
-        (*__z).value.lval = ps_globals.cache_expire;
+        (*__z).value.lval = (*ps_globals.as_ptr()).cache_expire;
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     }
@@ -7649,7 +7649,7 @@ pub unsafe fn zif_session_cache_expire(
         return;
     }
     let mut __z_0: *mut zval = return_value;
-    (*__z_0).value.lval = ps_globals.cache_expire;
+    (*__z_0).value.lval = (*ps_globals.as_ptr()).cache_expire;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     if !expires_is_null {
         let mut ini_name: *mut zend_string = zend_string_init(
@@ -7713,7 +7713,7 @@ pub unsafe fn zif_session_decode(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_error_docref(
@@ -7773,7 +7773,7 @@ pub unsafe fn zif_session_start(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -7784,7 +7784,7 @@ pub unsafe fn zif_session_start(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
-    if php_zend_type_core::value_is_nonzero(ps_globals.use_cookies as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*ps_globals.as_ptr()).use_cookies as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
     {
         php_session_headers_already_sent_error(
@@ -7911,15 +7911,15 @@ pub unsafe fn zif_session_start(
         }
     }
     php_session_start();
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+        if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
             == IS_REFERENCE
-            && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+            && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
                 as ::core::ffi::c_int == IS_ARRAY
         {
-            let mut sess_var: *mut zval = &raw mut (*ps_globals
+            let mut sess_var: *mut zval = &raw mut (*ps_globals.get()
                 .http_session_vars
                 .value
                 .ref_0)
@@ -7982,18 +7982,18 @@ pub unsafe fn zif_session_unset(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
-        let mut sess_var: *mut zval = &raw mut (*ps_globals
+        let mut sess_var: *mut zval = &raw mut (*ps_globals.get()
             .http_session_vars
             .value
             .ref_0)
@@ -8029,7 +8029,7 @@ pub unsafe fn zif_session_gc(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_error_docref(
@@ -8065,7 +8065,7 @@ pub unsafe fn zif_session_write_close(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -8089,7 +8089,7 @@ pub unsafe fn zif_session_abort(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -8113,7 +8113,7 @@ pub unsafe fn zif_session_reset(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -8138,7 +8138,7 @@ pub unsafe fn zif_session_status(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = ps_globals.session_status as zend_long;
+    (*__z).value.lval = (*ps_globals.as_ptr()).session_status as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 pub unsafe fn zif_session_register_shutdown(
@@ -8175,7 +8175,7 @@ pub unsafe fn zif_session_register_shutdown(
 }
 unsafe fn php_rinit_session(mut auto_start: bool) -> zend_result {
     php_rinit_session_globals();
-    ps_globals.mod_0 = ::core::ptr::null::<ps_module>();
+    (*ps_globals.as_ptr()).mod_0 = ::core::ptr::null::<ps_module>();
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -8186,9 +8186,9 @@ unsafe fn php_rinit_session(mut auto_start: bool) -> zend_result {
         false_0,
     );
     if php_zend_type_core::ptr_is_present(value.is_null()) {
-        ps_globals.mod_0 = _php_find_ps_module(value);
+        (*ps_globals.as_ptr()).mod_0 = _php_find_ps_module(value);
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.serializer.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).serializer.is_null()) {
         let mut value_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
@@ -8199,12 +8199,12 @@ unsafe fn php_rinit_session(mut auto_start: bool) -> zend_result {
             false_0,
         );
         if php_zend_type_core::ptr_is_present(value_0.is_null()) {
-            ps_globals.serializer = _php_find_ps_serializer(value_0)
+            (*ps_globals.as_ptr()).serializer = _php_find_ps_serializer(value_0)
                 as *const ps_serializer_struct;
         }
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) || php_zend_type_core::ptr_is_absent(ps_globals.serializer.is_null()) {
-        ps_globals.session_status = php_session_disabled;
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).mod_0.is_null()) || php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).serializer.is_null()) {
+        (*ps_globals.as_ptr()).session_status = php_session_disabled;
         return SUCCESS;
     }
     if auto_start {
@@ -8216,13 +8216,13 @@ pub unsafe fn zm_activate_session(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    return php_rinit_session(ps_globals.auto_start);
+    return php_rinit_session((*ps_globals.as_ptr()).auto_start);
 }
 pub unsafe fn zm_deactivate_session(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
@@ -8240,59 +8240,59 @@ pub unsafe fn zm_deactivate_session(
         executor_globals.bailout = __orig_bailout;
     }
     php_rshutdown_session_globals();
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_open) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_open);
-        ps_globals.mod_user_names.ps_open.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_open);
+        (*ps_globals.as_ptr()).mod_user_names.ps_open.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_close) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_close);
-        ps_globals.mod_user_names.ps_close.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_close);
+        (*ps_globals.as_ptr()).mod_user_names.ps_close.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_read) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_read);
-        ps_globals.mod_user_names.ps_read.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_read);
+        (*ps_globals.as_ptr()).mod_user_names.ps_read.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_write) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_write);
-        ps_globals.mod_user_names.ps_write.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_write);
+        (*ps_globals.as_ptr()).mod_user_names.ps_write.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_destroy)
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy)
         as ::core::ffi::c_int == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_destroy);
-        ps_globals.mod_user_names.ps_destroy.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_destroy);
+        (*ps_globals.as_ptr()).mod_user_names.ps_destroy.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_gc) as ::core::ffi::c_int
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc) as ::core::ffi::c_int
         == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_gc);
-        ps_globals.mod_user_names.ps_gc.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_gc);
+        (*ps_globals.as_ptr()).mod_user_names.ps_gc.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_create_sid)
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid)
         as ::core::ffi::c_int == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_create_sid);
-        ps_globals.mod_user_names.ps_create_sid.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid);
+        (*ps_globals.as_ptr()).mod_user_names.ps_create_sid.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_validate_sid)
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid)
         as ::core::ffi::c_int == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_validate_sid);
-        ps_globals.mod_user_names.ps_validate_sid.u1.type_info = IS_UNDEF as uint32_t;
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid);
+        (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid.u1.type_info = IS_UNDEF as uint32_t;
     }
-    if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_update_timestamp)
+    if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp)
         as ::core::ffi::c_int == IS_UNDEF)
     {
-        zval_ptr_dtor(&raw mut ps_globals.mod_user_names.ps_update_timestamp);
-        ps_globals.mod_user_names.ps_update_timestamp.u1.type_info = IS_UNDEF
+        zval_ptr_dtor(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp);
+        (*ps_globals.as_ptr()).mod_user_names.ps_update_timestamp.u1.type_info = IS_UNDEF
             as uint32_t;
     }
     return SUCCESS;
@@ -8342,7 +8342,7 @@ pub unsafe fn zm_startup_session(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_ps(&raw mut ps_globals);
+        zm_globals_ctor_ps(ps_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -8363,8 +8363,8 @@ pub unsafe fn zm_startup_session(
         None,
     );
     my_module_number.set(module_number);
-    ps_globals.module_number = module_number;
-    ps_globals.session_status = php_session_none;
+    (*ps_globals.as_ptr()).module_number = module_number;
+    (*ps_globals.as_ptr()).session_status = php_session_none;
     // Round 489: REGISTER_INI_ENTRIES stripped; harness registers
     // the ini table Once (round-20 pattern).
     php_session_rfc1867_orig_callback.set(php_rfc1867_callback.get());
@@ -8397,11 +8397,11 @@ pub unsafe fn zm_shutdown_session(
     {
         php_rfc1867_callback.set(None);
     }
-    ps_serializers[PREDEFINED_SERIALIZERS as usize].name = ::core::ptr::null::<
+    (*ps_serializers.as_ptr())[PREDEFINED_SERIALIZERS as usize].name = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
     memset(
-        (&raw mut ps_modules as *mut *const ps_module)
+        (ps_modules.as_ptr() as *mut *const ps_module)
             .offset(2 as ::core::ffi::c_int as isize) as *mut *const ps_module
             as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -8427,7 +8427,7 @@ pub unsafe fn zm_info_session(mut zend_module: *mut zend_module_entry) {
     };
     let mut handler_index: ::core::ffi::c_int = 0;
     handler_index = 0 as ::core::ffi::c_int;
-    current_save_handler = &raw mut ps_modules as *mut *const ps_module;
+    current_save_handler = ps_modules.as_ptr() as *mut *const ps_module;
     while handler_index < MAX_MODULES {
         if php_zend_type_core::ptr_is_present((*current_save_handler).is_null())
             && !(**current_save_handler).s_name.is_null()
@@ -8439,7 +8439,7 @@ pub unsafe fn zm_info_session(mut zend_module: *mut zend_module_entry) {
         current_save_handler = current_save_handler.offset(1);
     }
     handler_index = 0 as ::core::ffi::c_int;
-    current_serializer = &raw mut ps_serializers as *mut ps_serializer;
+    current_serializer = ps_serializers.as_ptr() as *mut ps_serializer;
     while handler_index < MAX_SERIALIZERS {
         if php_zend_type_core::ptr_is_present((*current_serializer).name.is_null()) {
             smart_str_appends(&raw mut ser_handlers, (*current_serializer).name);
@@ -8516,7 +8516,7 @@ unsafe fn early_find_sid_in(
     }
     potential_session_id = zend_hash_find(
         core_globals.http_globals[where_0 as usize].value.arr,
-        ps_globals.session_name as *mut zend_string,
+        (*ps_globals.as_ptr()).session_name as *mut zend_string,
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(potential_session_id.is_null())
         && zval_get_type(potential_session_id) as ::core::ffi::c_int == IS_STRING
@@ -8547,7 +8547,7 @@ unsafe fn early_find_sid_in(
 unsafe fn php_session_rfc1867_early_find_sid(
     mut progress: *mut php_session_rfc1867_progress,
 ) {
-    if ps_globals.use_cookies {
+    if (*ps_globals.as_ptr()).use_cookies {
         sapi_module
             .treat_data
             .expect(
@@ -8562,7 +8562,7 @@ unsafe fn php_session_rfc1867_early_find_sid(
             return;
         }
     }
-    if ps_globals.use_only_cookies {
+    if (*ps_globals.as_ptr()).use_only_cookies {
         return;
     }
     sapi_module
@@ -8582,7 +8582,7 @@ unsafe fn php_check_cancel_upload(
     let mut progress_ary: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cancel_upload: *mut zval = ::core::ptr::null_mut::<zval>();
     progress_ary = zend_symtable_find(
-        (*ps_globals.http_session_vars.value.ref_0).val.value.arr,
+        (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val.value.arr,
         (*progress).key.s as *mut zend_string,
     ) as *mut zval;
     if php_zend_type_core::ptr_is_absent(progress_ary.is_null()) {
@@ -8610,7 +8610,7 @@ unsafe fn php_session_rfc1867_update(
         if (*(*progress).post_bytes_processed).value.lval < (*progress).next_update {
             return;
         }
-        if ps_globals.rfc1867_min_freq > 0.0f64 {
+        if (*ps_globals.as_ptr()).rfc1867_min_freq > 0.0f64 {
             let mut tv: timeval = timeval {
                 tv_sec: 0 as __time_t,
                 tv_usec: 0,
@@ -8622,25 +8622,25 @@ unsafe fn php_session_rfc1867_update(
             if dtv < (*progress).next_update_time {
                 return;
             }
-            (*progress).next_update_time = dtv + ps_globals.rfc1867_min_freq;
+            (*progress).next_update_time = dtv + (*ps_globals.as_ptr()).rfc1867_min_freq;
         }
         (*progress).next_update = (*(*progress).post_bytes_processed).value.lval
             + (*progress).update_step;
     }
-    ps_globals.in_rfc1867_update = true_0 != 0;
+    (*ps_globals.as_ptr()).in_rfc1867_update = true_0 != 0;
     if php_session_initialize() as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
-        || ps_globals.session_status as ::core::ffi::c_uint
+        || (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
             != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        ps_globals.in_rfc1867_update = false_0 != 0;
+        (*ps_globals.as_ptr()).in_rfc1867_update = false_0 != 0;
         return;
     }
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
-        let mut sess_var: *mut zval = &raw mut (*ps_globals
+        let mut sess_var: *mut zval = &raw mut (*ps_globals.get()
             .http_session_vars
             .value
             .ref_0)
@@ -8669,25 +8669,25 @@ unsafe fn php_session_rfc1867_update(
         );
     }
     php_session_flush(1 as ::core::ffi::c_int);
-    ps_globals.in_rfc1867_update = false_0 != 0;
+    (*ps_globals.as_ptr()).in_rfc1867_update = false_0 != 0;
 }
 unsafe fn php_session_rfc1867_cleanup(
     mut progress: *mut php_session_rfc1867_progress,
 ) {
-    ps_globals.in_rfc1867_update = true_0 != 0;
+    (*ps_globals.as_ptr()).in_rfc1867_update = true_0 != 0;
     if php_session_initialize() as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
-        || ps_globals.session_status as ::core::ffi::c_uint
+        || (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
             != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        ps_globals.in_rfc1867_update = false_0 != 0;
+        (*ps_globals.as_ptr()).in_rfc1867_update = false_0 != 0;
         return;
     }
-    if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
+    if zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
-        && zval_get_type(&raw mut (*ps_globals.http_session_vars.value.ref_0).val)
+        && zval_get_type(&raw mut (*(*ps_globals.as_ptr()).http_session_vars.value.ref_0).val)
             as ::core::ffi::c_int == IS_ARRAY
     {
-        let mut sess_var: *mut zval = &raw mut (*ps_globals
+        let mut sess_var: *mut zval = &raw mut (*ps_globals.get()
             .http_session_vars
             .value
             .ref_0)
@@ -8709,7 +8709,7 @@ unsafe fn php_session_rfc1867_cleanup(
         );
     }
     php_session_flush(1 as ::core::ffi::c_int);
-    ps_globals.in_rfc1867_update = false_0 != 0;
+    (*ps_globals.as_ptr()).in_rfc1867_update = false_0 != 0;
 }
 unsafe fn php_session_rfc1867_callback(
     mut event: ::core::ffi::c_uint,
@@ -8724,13 +8724,13 @@ unsafe fn php_session_rfc1867_callback(
         retval = php_session_rfc1867_orig_callback.get()
             .expect("non-null function pointer")(event, event_data, extra);
     }
-    if !ps_globals.rfc1867_enabled {
+    if !(*ps_globals.as_ptr()).rfc1867_enabled {
         return retval;
     }
     if core_globals.modules_activated {
         return retval;
     }
-    progress = ps_globals.rfc1867_progress;
+    progress = (*ps_globals.as_ptr()).rfc1867_progress;
     match event {
         0 => {
             let mut data: *mut multipart_event_start = event_data
@@ -8741,7 +8741,7 @@ unsafe fn php_session_rfc1867_callback(
                 ::core::mem::size_of::<php_session_rfc1867_progress>() as size_t,
             ) as *mut php_session_rfc1867_progress;
             (*progress).content_length = (*data).content_length;
-            ps_globals.rfc1867_progress = progress;
+            (*ps_globals.as_ptr()).rfc1867_progress = progress;
         }
         1 => {
             let mut data_0: *mut multipart_event_formdata = event_data
@@ -8759,9 +8759,9 @@ unsafe fn php_session_rfc1867_callback(
                     && php_zend_type_core::value_is_nonzero(value_len)
                 {
                     let mut name_len: size_t = strlen((*data_0).name);
-                    if !ps_globals.use_only_cookies
+                    if !(*ps_globals.as_ptr()).use_only_cookies
                         && zend_string_equals_cstr(
-                            ps_globals.session_name,
+                            (*ps_globals.as_ptr()).session_name,
                             (*data_0).name,
                             name_len,
                         ) as ::core::ffi::c_int != 0
@@ -8776,14 +8776,14 @@ unsafe fn php_session_rfc1867_callback(
                         (*__z).value.str_0 = __s as *mut zend_string;
                         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
                     } else if zend_string_equals_cstr(
-                        ps_globals.rfc1867_name,
+                        (*ps_globals.as_ptr()).rfc1867_name,
                         (*data_0).name,
                         name_len,
                     ) {
                         smart_str_free(&raw mut (*progress).key);
                         smart_str_append(
                             &raw mut (*progress).key,
-                            ps_globals.rfc1867_prefix,
+                            (*ps_globals.as_ptr()).rfc1867_prefix,
                         );
                         smart_str_appendl(
                             &raw mut (*progress).key,
@@ -8791,8 +8791,8 @@ unsafe fn php_session_rfc1867_callback(
                             value_len,
                         );
                         smart_str_0(&raw mut (*progress).key);
-                        (*progress).apply_trans_sid = ps_globals.use_trans_sid
-                            as ::core::ffi::c_int != 0 && !ps_globals.use_only_cookies;
+                        (*progress).apply_trans_sid = (*ps_globals.as_ptr()).use_trans_sid
+                            as ::core::ffi::c_int != 0 && !(*ps_globals.as_ptr()).use_only_cookies;
                         php_session_rfc1867_early_find_sid(progress);
                     }
                 }
@@ -8807,12 +8807,12 @@ unsafe fn php_session_rfc1867_callback(
                 if zval_get_type(&raw mut (*progress).data) as ::core::ffi::c_int
                     == IS_UNDEF
                 {
-                    if php_zend_type_core::value_is_nonnegative(ps_globals.rfc1867_freq) {
-                        (*progress).update_step = ps_globals.rfc1867_freq;
-                    } else if php_zend_type_core::value_is_negative(ps_globals.rfc1867_freq) {
+                    if php_zend_type_core::value_is_nonnegative((*ps_globals.as_ptr()).rfc1867_freq) {
+                        (*progress).update_step = (*ps_globals.as_ptr()).rfc1867_freq;
+                    } else if php_zend_type_core::value_is_negative((*ps_globals.as_ptr()).rfc1867_freq) {
                         (*progress).update_step = (*progress)
                             .content_length
-                            .wrapping_mul(-ps_globals.rfc1867_freq as size_t)
+                            .wrapping_mul(-(*ps_globals.as_ptr()).rfc1867_freq as size_t)
                             .wrapping_div(100 as size_t) as zend_long;
                     }
                     (*progress).next_update = 0 as zend_long;
@@ -8883,14 +8883,14 @@ unsafe fn php_session_rfc1867_callback(
                             .wrapping_sub(1 as size_t),
                     ) as *mut zval;
                     php_rinit_session(false);
-                    ps_globals.id = zend_string_copy(
+                    (*ps_globals.as_ptr()).id = zend_string_copy(
                         (*progress).sid.value.str_0 as *mut zend_string,
                     ) as *mut zend_string;
                     if (*progress).apply_trans_sid {
-                        ps_globals.use_trans_sid = true;
-                        ps_globals.use_only_cookies = false;
+                        (*ps_globals.as_ptr()).use_trans_sid = true;
+                        (*ps_globals.as_ptr()).use_only_cookies = false;
                     }
-                    ps_globals.send_cookie = false;
+                    (*ps_globals.as_ptr()).send_cookie = false;
                 }
                 let mut __arr_1: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -9023,7 +9023,7 @@ unsafe fn php_session_rfc1867_callback(
                 && !(zval_get_type(&raw mut (*progress).data) as ::core::ffi::c_int
                     == IS_UNDEF)
             {
-                if ps_globals.rfc1867_cleanup {
+                if (*ps_globals.as_ptr()).rfc1867_cleanup {
                     php_session_rfc1867_cleanup(progress);
                 } else {
                     let mut __zv: *mut zval = &raw mut (*progress).data;
@@ -9059,7 +9059,7 @@ unsafe fn php_session_rfc1867_callback(
             smart_str_free(&raw mut (*progress).key);
             _efree(progress as *mut ::core::ffi::c_void);
             progress = ::core::ptr::null_mut::<php_session_rfc1867_progress>();
-            ps_globals.rfc1867_progress = ::core::ptr::null_mut::<
+            (*ps_globals.as_ptr()).rfc1867_progress = ::core::ptr::null_mut::<
                 php_session_rfc1867_progress,
             >();
             let mut session_var_name: *mut zend_string = zend_string_init(
@@ -9112,7 +9112,7 @@ pub static mut session_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_SESSION_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_ps_globals>() as size_t,
-        globals_ptr: &raw const ps_globals as *mut zend_ps_globals
+        globals_ptr: (ps_globals.as_ptr() as *const _) as *mut zend_ps_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_ps_globals, ()>,

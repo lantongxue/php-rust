@@ -510,7 +510,7 @@ pub unsafe fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
 unsafe fn fpm_pctl_action_next() {
     let mut sig: ::core::ffi::c_int = 0;
     let mut timeout: ::core::ffi::c_int = 0;
-    if php_zend_type_core::value_is_zero(fpm_globals.running_children) {
+    if php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).running_children) {
         fpm_pctl_action_last();
     }
     if fpm_signal_sent.get() == 0 as ::core::ffi::c_int {
@@ -626,7 +626,7 @@ pub unsafe fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
     if fpm_state.get() == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_zero(fpm_globals.running_children) {
+    if php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).running_children) {
         fpm_pctl(
             FPM_PCTL_STATE_UNSPECIFIED as ::core::ffi::c_int,
             FPM_PCTL_ACTION_LAST_CHILD_EXITED as ::core::ffi::c_int,
@@ -636,7 +636,7 @@ pub unsafe fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
 }
 pub unsafe fn fpm_pctl_init_main() -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;
-    saved_argc.set(fpm_globals.argc);
+    saved_argc.set((*fpm_globals.as_ptr()).argc);
     saved_argv.set(malloc(
         (::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
             .wrapping_mul((saved_argc.get() + 1 as ::core::ffi::c_int) as size_t),
@@ -647,7 +647,7 @@ pub unsafe fn fpm_pctl_init_main() -> ::core::ffi::c_int {
     i = 0 as ::core::ffi::c_int;
     while i < saved_argc.get() {
         let ref mut fresh0 = *saved_argv.get().offset(i as isize);
-        *fresh0 = strdup(*fpm_globals.argv.offset(i as isize));
+        *fresh0 = strdup(*(*fpm_globals.as_ptr()).argv.offset(i as isize));
         if (*saved_argv.get().offset(i as isize)).is_null() {
             return -(1 as ::core::ffi::c_int);
         }
@@ -901,7 +901,7 @@ unsafe fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut timeval) {
                                 children_to_fork,
                                 1 as ::core::ffi::c_int,
                             );
-                            if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
+                            if php_zend_type_core::value_is_nonzero((*fpm_globals.as_ptr()).is_child) {
                                 return;
                             }
                             zlog_ex(
@@ -944,7 +944,7 @@ pub unsafe fn fpm_pctl_heartbeat(
         which: 0,
     };
     let mut now: timeval = timeval { tv_sec: 0, tv_usec: 0 };
-    if fpm_globals.parent_pid != getpid() {
+    if (*fpm_globals.as_ptr()).parent_pid != getpid() {
         return;
     }
     if which as ::core::ffi::c_int == FPM_EV_TIMEOUT {
@@ -952,8 +952,8 @@ pub unsafe fn fpm_pctl_heartbeat(
         fpm_pctl_check_request_timeout(&raw mut now);
         return;
     }
-    fpm_globals.heartbeat = if fpm_globals.heartbeat > 130 as ::core::ffi::c_int {
-        fpm_globals.heartbeat
+    (*fpm_globals.as_ptr()).heartbeat = if (*fpm_globals.as_ptr()).heartbeat > 130 as ::core::ffi::c_int {
+        (*fpm_globals.as_ptr()).heartbeat
     } else {
         130 as ::core::ffi::c_int
     };
@@ -963,7 +963,7 @@ pub unsafe fn fpm_pctl_heartbeat(
         ZLOG_DEBUG as ::core::ffi::c_int,
         b"heartbeat have been set up with a timeout of %dms\0" as *const u8
             as *const ::core::ffi::c_char,
-        fpm_globals.heartbeat,
+        (*fpm_globals.as_ptr()).heartbeat,
     );
     fpm_event_set(
         &raw mut heartbeat,
@@ -975,7 +975,7 @@ pub unsafe fn fpm_pctl_heartbeat(
         ),
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     );
-    fpm_event_add(&raw mut heartbeat, fpm_globals.heartbeat as ::core::ffi::c_ulong);
+    fpm_event_add(&raw mut heartbeat, (*fpm_globals.as_ptr()).heartbeat as ::core::ffi::c_ulong);
 }
 pub unsafe fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
     mut ev: *mut fpm_event_s,
@@ -993,14 +993,14 @@ pub unsafe fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
         which: 0,
     };
     let mut now: timeval = timeval { tv_sec: 0, tv_usec: 0 };
-    if fpm_globals.parent_pid != getpid() {
+    if (*fpm_globals.as_ptr()).parent_pid != getpid() {
         return;
     }
     if which as ::core::ffi::c_int == FPM_EV_TIMEOUT {
         fpm_clock_get(&raw mut now);
         if fpm_pctl_can_spawn_children() != 0 {
             fpm_pctl_perform_idle_server_maintenance(&raw mut now);
-            if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
+            if php_zend_type_core::value_is_nonzero((*fpm_globals.as_ptr()).is_child) {
                 return;
             }
         }
@@ -1028,7 +1028,7 @@ pub unsafe fn fpm_pctl_on_socket_accept(
 ) {
     let mut wp: *mut fpm_worker_pool_s = arg as *mut fpm_worker_pool_s;
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
-    if fpm_globals.parent_pid != getpid() {
+    if (*fpm_globals.as_ptr()).parent_pid != getpid() {
         return;
     }
     (*wp).socket_event_set = 0 as ::core::ffi::c_int;
@@ -1074,7 +1074,7 @@ pub unsafe fn fpm_pctl_on_socket_accept(
         1 as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
     );
-    if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
+    if php_zend_type_core::value_is_nonzero((*fpm_globals.as_ptr()).is_child) {
         return;
     }
     zlog_ex(

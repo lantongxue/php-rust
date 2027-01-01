@@ -178,7 +178,7 @@ extern "C" {
     ) -> *const ::core::ffi::c_char;
 }
 
-pub static mut NumberFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static NumberFormatter_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static NUMBERFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
@@ -336,7 +336,7 @@ pub unsafe fn zif_numfmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    object_init_ex(return_value, NumberFormatter_ce_ptr);
+    object_init_ex(return_value, NumberFormatter_ce_ptr.get());
     if numfmt_ctor(execute_data, return_value) == FAILURE {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
@@ -370,7 +370,7 @@ pub unsafe fn zif_numfmt_get_error_code(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        NumberFormatter_ce_ptr,
+        NumberFormatter_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -391,7 +391,7 @@ pub unsafe fn zif_numfmt_get_error_message(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        NumberFormatter_ce_ptr,
+        NumberFormatter_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -420,7 +420,7 @@ pub unsafe fn zif_numfmt_format(
         this_ptr(execute_data),
         b"On|l\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        NumberFormatter_ce_ptr,
+        NumberFormatter_ce_ptr.get(),
         &raw mut number,
         &raw mut type_,
     ) == FAILURE
@@ -534,7 +534,7 @@ pub unsafe fn zif_numfmt_format_currency(
         this_ptr(execute_data),
         b"Ods\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        NumberFormatter_ce_ptr,
+        NumberFormatter_ce_ptr.get(),
         &raw mut number,
         &raw mut currency,
         &raw mut currency_len,
@@ -592,7 +592,7 @@ pub unsafe fn zif_numfmt_parse(
         this_ptr(execute_data),
         b"Os|lz\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        NumberFormatter_ce_ptr,
+        NumberFormatter_ce_ptr.get(),
         &raw mut str_,
         &raw mut str_len,
         &raw mut type_,
@@ -693,7 +693,7 @@ pub unsafe fn zif_numfmt_parse_currency(
         this_ptr(execute_data),
         b"Osz|z\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        NumberFormatter_ce_ptr,
+        NumberFormatter_ce_ptr.get(),
         &raw mut str_,
         &raw mut str_len,
         &raw mut zcurrency,
@@ -759,7 +759,7 @@ pub unsafe fn zif_numfmt_get_attribute(
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut attribute: i64 = 0;
     reset_global_error();
-    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ol\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut attribute) == FAILURE {
+    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ol\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get(), &raw mut attribute) == FAILURE {
         return;
     }
     let nfo = fetch_fmt(object);
@@ -795,7 +795,7 @@ pub unsafe fn zif_numfmt_set_attribute(
     let mut attribute: i64 = 0;
     let mut value: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
-    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Oln\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut attribute, &raw mut value) == FAILURE {
+    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Oln\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get(), &raw mut attribute, &raw mut value) == FAILURE {
         return;
     }
     let nfo = fetch_fmt(object);
@@ -854,7 +854,7 @@ pub unsafe fn zif_numfmt_get_text_attribute(
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut attribute: i64 = 0;
     reset_global_error();
-    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ol\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut attribute) == FAILURE {
+    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ol\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get(), &raw mut attribute) == FAILURE {
         return;
     }
     let nfo = fetch_fmt(object);
@@ -876,7 +876,7 @@ pub unsafe fn zif_numfmt_set_text_attribute(
     let mut svalue: *mut u16 = ::core::ptr::null_mut();
     let mut slength: i32 = 0;
     reset_global_error();
-    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ols\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut attribute, &raw mut value, &raw mut len) == FAILURE {
+    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ols\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get(), &raw mut attribute, &raw mut value, &raw mut len) == FAILURE {
         return;
     }
     let nfo = fetch_fmt(object);
@@ -905,7 +905,7 @@ pub unsafe fn zif_numfmt_get_symbol(
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut symbol: i64 = 0;
     reset_global_error();
-    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ol\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut symbol) == FAILURE {
+    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ol\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get(), &raw mut symbol) == FAILURE {
         return;
     }
     if symbol >= UNUM_FORMAT_SYMBOL_COUNT || php_zend_type_core::value_is_negative(symbol) {
@@ -932,7 +932,7 @@ pub unsafe fn zif_numfmt_set_symbol(
     let mut svalue: *mut u16 = ::core::ptr::null_mut();
     let mut slength: i32 = 0;
     reset_global_error();
-    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ols\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut symbol, &raw mut value, &raw mut value_len) == FAILURE {
+    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Ols\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get(), &raw mut symbol, &raw mut value, &raw mut value_len) == FAILURE {
         return;
     }
     if symbol >= UNUM_FORMAT_SYMBOL_COUNT || php_zend_type_core::value_is_negative(symbol) {
@@ -965,7 +965,7 @@ pub unsafe fn zif_numfmt_get_pattern(
 ) {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
-    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"O\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr) == FAILURE {
+    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"O\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get()) == FAILURE {
         return;
     }
     let nfo = fetch_fmt(object);
@@ -987,7 +987,7 @@ pub unsafe fn zif_numfmt_set_pattern(
     let mut svalue: *mut u16 = ::core::ptr::null_mut();
     let mut spattern_error = UParseError { line: 0, offset: 0, pre_context: [0; 16], post_context: [0; 16] };
     reset_global_error();
-    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Os\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut value, &raw mut value_len) == FAILURE {
+    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"Os\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get(), &raw mut value, &raw mut value_len) == FAILURE {
         return;
     }
     let nfo = fetch_fmt(object);
@@ -1021,7 +1021,7 @@ pub unsafe fn zif_numfmt_get_locale(
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut type_: i64 = 0; // ULOC_ACTUAL_LOCALE
     reset_global_error();
-    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"O|l\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr, &raw mut type_) == FAILURE {
+    if zend_parse_method_parameters(num_args(execute_data), this_ptr(execute_data), b"O|l\0".as_ptr() as *const ::core::ffi::c_char, &raw mut object, NumberFormatter_ce_ptr.get(), &raw mut type_) == FAILURE {
         return;
     }
     let nfo = fetch_fmt(object);
@@ -1065,7 +1065,7 @@ pub unsafe fn formatter_register_class() {
         &raw const CLASS_NUMBERFORMATTER_METHODS as *const zend_function_entry,
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    NumberFormatter_ce_ptr = ce;
+    NumberFormatter_ce_ptr.set(ce);
     // 83 typed int constants (formatter_arginfo.h order, ICU
     // values measured from oracle --re intl).
     for (name, value) in [

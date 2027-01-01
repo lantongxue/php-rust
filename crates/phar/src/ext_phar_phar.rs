@@ -901,7 +901,7 @@ pub unsafe fn phar_ini_modify_handler(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub static mut cached_phars: HashTable = _zend_array {
+pub static cached_phars: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -924,7 +924,7 @@ pub static mut cached_phars: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub static cached_alias: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -989,7 +989,7 @@ unsafe fn phar_split_cache_list() {
             .wrapping_sub(1 as size_t),
     );
     _zend_hash_init(
-        &raw mut cached_phars,
+        cached_phars.as_ptr(),
         ::core::mem::size_of::<*mut phar_archive_data>() as uint32_t,
         Some(destroy_phar_data),
         true,
@@ -1047,7 +1047,7 @@ unsafe fn phar_split_cache_list() {
             phar_globals.phar_fname_map.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
             zend_hash_destroy(&raw mut phar_globals.phar_alias_map);
             phar_globals.phar_alias_map.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
-            zend_hash_destroy(&raw mut cached_phars);
+            zend_hash_destroy(cached_phars.as_ptr());
             zend_hash_destroy(cached_alias.as_ptr());
             zend_hash_graceful_reverse_destroy(&raw mut executor_globals.regular_list);
             memset(
@@ -1066,9 +1066,9 @@ unsafe fn phar_split_cache_list() {
     }
     phar_globals.persist = false;
     phar_globals.request_init = false;
-    zend_hash_destroy(&raw mut cached_phars);
+    zend_hash_destroy(cached_phars.as_ptr());
     zend_hash_destroy(cached_alias.as_ptr());
-    cached_phars = phar_globals.phar_fname_map;
+    cached_phars.set(phar_globals.phar_fname_map);
     cached_alias.set(phar_globals.phar_alias_map);
     phar_globals.phar_fname_map.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
     phar_globals.phar_alias_map.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
@@ -4666,7 +4666,7 @@ unsafe fn phar_analyze_path(
             return SUCCESS;
         }
         if phar_globals.manifest_cached as ::core::ffi::c_int != 0
-            && zend_hash_str_exists(&raw mut cached_phars, realpath, strlen(realpath))
+            && zend_hash_str_exists(cached_phars.as_ptr(), realpath, strlen(realpath))
                 as ::core::ffi::c_int != 0
         {
             _efree(realpath as *mut ::core::ffi::c_void);
@@ -4905,7 +4905,7 @@ pub unsafe fn phar_detect_phar_fname_ext(
             } else if phar_globals.manifest_cached as ::core::ffi::c_int != 0
                 && {
                     pphar = zend_hash_str_find_ptr(
-                        &raw mut cached_phars,
+                        cached_phars.as_ptr(),
                         filename as *mut ::core::ffi::c_char,
                         filename_len,
                     ) as *mut phar_archive_data;
@@ -4975,7 +4975,7 @@ pub unsafe fn phar_detect_phar_fname_ext(
                 17415735570104966931 => {}
                 _ => {
                     if phar_globals.manifest_cached {
-                        let mut __ht_0: *const HashTable = &raw mut cached_phars;
+                        let mut __ht_0: *const HashTable = cached_phars.as_ptr();
                         let mut _p_0: *mut Bucket = (*__ht_0)
                             .c2rust_unnamed
                             .arData
@@ -8089,7 +8089,7 @@ pub unsafe fn zm_shutdown_phar(
         zend_compile_file = phar_orig_compile_file.get();
     }
     if phar_globals.manifest_cached {
-        zend_hash_destroy(&raw mut cached_phars);
+        zend_hash_destroy(cached_phars.as_ptr());
         zend_hash_destroy(cached_alias.as_ptr());
     }
     zend_unregister_ini_entries_ex(module_number, type_0);
@@ -8138,10 +8138,10 @@ pub unsafe fn phar_request_initialize() {
                 phar_archive_data,
             >();
             let mut stuff: *mut phar_entry_fp = _ecalloc(
-                zend_hash_num_elements(&cached_phars) as size_t,
+                zend_hash_num_elements(&*cached_phars.as_ptr()) as size_t,
                 ::core::mem::size_of::<phar_entry_fp>() as size_t,
             ) as *mut phar_entry_fp;
-            let mut __ht: *const HashTable = &raw mut cached_phars;
+            let mut __ht: *const HashTable = cached_phars.as_ptr();
             let mut _p: *mut Bucket = (*__ht)
                 .c2rust_unnamed
                 .arData
@@ -8193,7 +8193,7 @@ pub unsafe fn zm_deactivate_phar(
         phar_globals.phar_SERVER_mung_list = 0 as ::core::ffi::c_int;
         if php_zend_type_core::ptr_is_present(phar_globals.cached_fp.is_null()) {
             let mut i: uint32_t = 0 as uint32_t;
-            while i < zend_hash_num_elements(&cached_phars) {
+            while i < zend_hash_num_elements(&*cached_phars.as_ptr()) {
                 if !(*phar_globals.cached_fp.offset(i as isize)).fp.is_null() {
                     _php_stream_free(
                         (*phar_globals.cached_fp.offset(i as isize)).fp,

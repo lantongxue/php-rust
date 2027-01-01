@@ -116,7 +116,7 @@ unsafe fn fpm_event_select_wait(
                         as __fd_mask != 0 as __fd_mask
                 {
                     fpm_event_fire((*q).ev);
-                    if fpm_globals.parent_pid != getpid() {
+                    if (*fpm_globals.as_ptr()).parent_pid != getpid() {
                         return -(2 as ::core::ffi::c_int);
                     }
                 }

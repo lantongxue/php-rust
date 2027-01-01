@@ -2645,7 +2645,7 @@ pub unsafe fn phpdbg_do_run(
                     as *const ::core::ffi::c_char,
             ) == SUCCESS as ::core::ffi::c_int
             {
-                phpdbg_startup_run += 1;
+                phpdbg_startup_run.set(phpdbg_startup_run.get() + (1));
                 phpdbg_clean(true, true);
             }
             return SUCCESS as ::core::ffi::c_int;

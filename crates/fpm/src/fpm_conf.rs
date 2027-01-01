@@ -467,11 +467,11 @@ pub static mut fpm_global_config: fpm_global_config_s = fpm_global_config_s {
 };
 static current_wp: php_zend_helpers::SyncCell<*mut fpm_worker_pool_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<fpm_worker_pool_s>()
     as *mut fpm_worker_pool_s);
-static mut ini_recursion: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static ini_recursion: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static mut ini_filename: *mut ::core::ffi::c_char = ::core::ptr::null::<
     ::core::ffi::c_char,
 >() as *mut ::core::ffi::c_char;
-static mut ini_lineno: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static ini_lineno: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static ini_include: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
 >() as *mut ::core::ffi::c_char);
@@ -2011,7 +2011,7 @@ unsafe fn fpm_evaluate_full_path(
         prefix = (*(*wp).config).prefix;
     }
     if php_zend_type_core::ptr_is_absent(prefix.is_null()) {
-        prefix = fpm_globals.prefix;
+        prefix = (*fpm_globals.as_ptr()).prefix;
     }
     if php_zend_type_core::ptr_is_absent(prefix.is_null()) {
         prefix = (if php_zend_type_core::ptr_is_present(default_prefix.is_null()) {
@@ -2121,7 +2121,7 @@ unsafe fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
             }
         }
         if (*(*wp).config).user.is_null() && geteuid() == 0
-            && php_zend_type_core::value_is_zero(fpm_globals.run_as_root)
+            && php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).run_as_root)
         {
             zlog_ex(
                 b"fpm_conf_process_all_pools\0" as *const u8
@@ -2528,12 +2528,12 @@ unsafe fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
             }
         }
         if (*(*wp).config).request_terminate_timeout != 0 {
-            fpm_globals.heartbeat = if php_zend_type_core::value_is_nonzero(fpm_globals.heartbeat) {
-                if fpm_globals.heartbeat
+            (*fpm_globals.as_ptr()).heartbeat = if php_zend_type_core::value_is_nonzero((*fpm_globals.as_ptr()).heartbeat) {
+                if (*fpm_globals.as_ptr()).heartbeat
                     < (*(*wp).config).request_terminate_timeout
                         * 1000 as ::core::ffi::c_int / 3 as ::core::ffi::c_int
                 {
-                    fpm_globals.heartbeat
+                    (*fpm_globals.as_ptr()).heartbeat
                 } else {
                     (*(*wp).config).request_terminate_timeout
                         * 1000 as ::core::ffi::c_int / 3 as ::core::ffi::c_int
@@ -2591,12 +2591,12 @@ unsafe fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
                 }
                 close(fd);
             }
-            fpm_globals.heartbeat = if php_zend_type_core::value_is_nonzero(fpm_globals.heartbeat) {
-                if fpm_globals.heartbeat
+            (*fpm_globals.as_ptr()).heartbeat = if php_zend_type_core::value_is_nonzero((*fpm_globals.as_ptr()).heartbeat) {
+                if (*fpm_globals.as_ptr()).heartbeat
                     < (*(*wp).config).request_slowlog_timeout
                         * 1000 as ::core::ffi::c_int / 3 as ::core::ffi::c_int
                 {
-                    fpm_globals.heartbeat
+                    (*fpm_globals.as_ptr()).heartbeat
                 } else {
                     (*(*wp).config).request_slowlog_timeout * 1000 as ::core::ffi::c_int
                         / 3 as ::core::ffi::c_int
@@ -2969,7 +2969,7 @@ pub unsafe fn fpm_conf_write_pid() -> ::core::ffi::c_int {
             &raw mut buf as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 64]>() as size_t,
             b"%d\0" as *const u8 as *const ::core::ffi::c_char,
-            fpm_globals.parent_pid,
+            (*fpm_globals.as_ptr()).parent_pid,
         );
         if len as ssize_t
             != write(
@@ -3007,8 +3007,8 @@ unsafe fn fpm_conf_post_process(
     if force_daemon >= 0 as ::core::ffi::c_int {
         fpm_global_config.daemonize = force_daemon;
     }
-    fpm_globals.log_level = fpm_global_config.log_level;
-    zlog_set_level(fpm_globals.log_level);
+    (*fpm_globals.as_ptr()).log_level = fpm_global_config.log_level;
+    zlog_set_level((*fpm_globals.as_ptr()).log_level);
     if fpm_global_config.log_limit < ZLOG_MIN_LIMIT {
         zlog_ex(
             b"fpm_conf_post_process\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3119,7 +3119,7 @@ unsafe fn fpm_conf_cleanup(
     fpm_global_config.log_limit = ZLOG_DEFAULT_LIMIT;
     free(fpm_global_config.syslog_ident as *mut ::core::ffi::c_void);
     fpm_global_config.syslog_ident = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    free(fpm_globals.config as *mut ::core::ffi::c_void);
+    free((*fpm_globals.as_ptr()).config as *mut ::core::ffi::c_void);
 }
 unsafe fn fpm_conf_ini_parser_include(
     mut inc: *mut ::core::ffi::c_char,
@@ -3161,7 +3161,7 @@ unsafe fn fpm_conf_ini_parser_include(
                     as *const u8 as *const ::core::ffi::c_char,
                 inc,
                 filename,
-                ini_lineno,
+                ini_lineno.get(),
             );
             return;
         }
@@ -3174,7 +3174,7 @@ unsafe fn fpm_conf_ini_parser_include(
             inc,
             i,
             filename,
-            ini_lineno,
+            ini_lineno.get(),
         );
         *error = 1 as ::core::ffi::c_int;
         return;
@@ -3199,7 +3199,7 @@ unsafe fn fpm_conf_ini_parser_include(
                             as *const ::core::ffi::c_char,
                         *g.gl_pathv.offset(i as isize),
                         filename,
-                        ini_lineno,
+                        ini_lineno.get(),
                     );
                     *error = 1 as ::core::ffi::c_int;
                     return;
@@ -3258,7 +3258,7 @@ unsafe fn fpm_conf_ini_parser_section(
             b"[%s:%d] Unable to alloc a new WorkerPool for worker '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             ini_filename,
-            ini_lineno,
+            ini_lineno.get(),
             &raw mut (*(*section).value.str_0).val as *mut ::core::ffi::c_char,
         );
         *error = 1 as ::core::ffi::c_int;
@@ -3275,7 +3275,7 @@ unsafe fn fpm_conf_ini_parser_section(
             b"[%s:%d] Unable to alloc memory for configuration name for worker '%s'\0"
                 as *const u8 as *const ::core::ffi::c_char,
             ini_filename,
-            ini_lineno,
+            ini_lineno.get(),
             &raw mut (*(*section).value.str_0).val as *mut ::core::ffi::c_char,
         );
         *error = 1 as ::core::ffi::c_int;
@@ -3300,7 +3300,7 @@ unsafe fn fpm_conf_ini_parser_entry(
             b"[%s:%d] value is NULL for a ZEND_INI_PARSER_ENTRY\0" as *const u8
                 as *const ::core::ffi::c_char,
             ini_filename,
-            ini_lineno,
+            ini_lineno.get(),
         );
         *error = 1 as ::core::ffi::c_int;
         return;
@@ -3320,7 +3320,7 @@ unsafe fn fpm_conf_ini_parser_entry(
                 b"[%s:%d] two includes at the same time !\0" as *const u8
                     as *const ::core::ffi::c_char,
                 ini_filename,
-                ini_lineno,
+                ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
             return;
@@ -3355,7 +3355,7 @@ unsafe fn fpm_conf_ini_parser_entry(
                     b"[%s:%d] the parser for entry '%s' is not defined\0" as *const u8
                         as *const ::core::ffi::c_char,
                     ini_filename,
-                    ini_lineno,
+                    ini_lineno.get(),
                     (*parser).name,
                 );
                 *error = 1 as ::core::ffi::c_int;
@@ -3375,7 +3375,7 @@ unsafe fn fpm_conf_ini_parser_entry(
                     b"[%s:%d] unable to parse value for entry '%s': %s\0" as *const u8
                         as *const ::core::ffi::c_char,
                     ini_filename,
-                    ini_lineno,
+                    ini_lineno.get(),
                     (*parser).name,
                     ret,
                 );
@@ -3392,7 +3392,7 @@ unsafe fn fpm_conf_ini_parser_entry(
         ZLOG_ERROR as ::core::ffi::c_int,
         b"[%s:%d] unknown entry '%s'\0" as *const u8 as *const ::core::ffi::c_char,
         ini_filename,
-        ini_lineno,
+        ini_lineno.get(),
         &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
     );
     *error = 1 as ::core::ffi::c_int;
@@ -3427,7 +3427,7 @@ unsafe fn fpm_conf_ini_parser_array(
                 b"[%s:%d] Keys provided to field 'access.suppress_path' are ignored\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 ini_filename,
-                ini_lineno,
+                ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
         }
@@ -3443,7 +3443,7 @@ unsafe fn fpm_conf_ini_parser_array(
                 b"[%s:%d] Values provided to field 'access.suppress_path' must begin with '/'\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 ini_filename,
-                ini_lineno,
+                ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
         }
@@ -3458,7 +3458,7 @@ unsafe fn fpm_conf_ini_parser_array(
             b"[%s:%d] You must provide a key for field '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             ini_filename,
-            ini_lineno,
+            ini_lineno.get(),
             &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
         );
         *error = 1 as ::core::ffi::c_int;
@@ -3472,7 +3472,7 @@ unsafe fn fpm_conf_ini_parser_array(
             b"[%s:%d] Array are not allowed in the global section\0" as *const u8
                 as *const ::core::ffi::c_char,
             ini_filename,
-            ini_lineno,
+            ini_lineno.get(),
         );
         *error = 1 as ::core::ffi::c_int;
         return;
@@ -3491,7 +3491,7 @@ unsafe fn fpm_conf_ini_parser_array(
                 ZLOG_ERROR as ::core::ffi::c_int,
                 b"[%s:%d] empty value\0" as *const u8 as *const ::core::ffi::c_char,
                 ini_filename,
-                ini_lineno,
+                ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
             return;
@@ -3557,7 +3557,7 @@ unsafe fn fpm_conf_ini_parser_array(
             b"[%s:%d] unknown directive '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             ini_filename,
-            ini_lineno,
+            ini_lineno.get(),
             &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
         );
         *error = 1 as ::core::ffi::c_int;
@@ -3571,7 +3571,7 @@ unsafe fn fpm_conf_ini_parser_array(
             b"[%s:%d] error while parsing '%s[%s]' : %s\0" as *const u8
                 as *const ::core::ffi::c_char,
             ini_filename,
-            ini_lineno,
+            ini_lineno.get(),
             &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
             &raw mut (*(*key).value.str_0).val as *mut ::core::ffi::c_char,
             err,
@@ -3620,7 +3620,7 @@ unsafe fn fpm_conf_ini_parser(
                 b"[%s:%d] Unknown INI syntax\0" as *const u8
                     as *const ::core::ffi::c_char,
                 ini_filename,
-                ini_lineno,
+                ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
         }
@@ -3664,8 +3664,8 @@ unsafe fn fpm_conf_load_ini_file(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    let fresh3 = ini_recursion;
-    ini_recursion = ini_recursion + 1;
+    let fresh3 = ini_recursion.get();
+    ini_recursion.set(ini_recursion.get() + 1);
     if fresh3 > 4 as ::core::ffi::c_int {
         zlog_ex(
             b"fpm_conf_load_ini_file\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3677,10 +3677,10 @@ unsafe fn fpm_conf_load_ini_file(
         close(fd);
         return -(1 as ::core::ffi::c_int);
     }
-    ini_lineno = 0 as ::core::ffi::c_int;
+    ini_lineno.set(0 as ::core::ffi::c_int);
     while nb_read > 0 as ::core::ffi::c_int {
         let mut tmp: ::core::ffi::c_int = 0;
-        ini_lineno += 1;
+        ini_lineno.set(ini_lineno.get() + (1));
         ini_filename = filename;
         n = 0 as ::core::ffi::c_int;
         loop {
@@ -3703,7 +3703,7 @@ unsafe fn fpm_conf_load_ini_file(
                         .wrapping_mul((bufsize + 2 as ::core::ffi::c_int) as size_t),
                 ) as *mut ::core::ffi::c_char;
                 if php_zend_type_core::ptr_is_absent(newbuf.is_null()) {
-                    ini_recursion -= 1;
+                    ini_recursion.set(ini_recursion.get() - (1));
                     close(fd);
                     free(buf as *mut ::core::ffi::c_void);
                     return -(1 as ::core::ffi::c_int);
@@ -3741,7 +3741,7 @@ unsafe fn fpm_conf_load_ini_file(
                 free(ini_include.get() as *mut ::core::ffi::c_void);
                 ini_include.set(::core::ptr::null_mut::<::core::ffi::c_char>());
             }
-            ini_recursion -= 1;
+            ini_recursion.set(ini_recursion.get() - (1));
             close(fd);
             free(buf as *mut ::core::ffi::c_void);
             return -(1 as ::core::ffi::c_int);
@@ -3761,7 +3761,7 @@ unsafe fn fpm_conf_load_ini_file(
             );
             if php_zend_type_core::value_is_nonzero(error) {
                 free(tmp_0 as *mut ::core::ffi::c_void);
-                ini_recursion -= 1;
+                ini_recursion.set(ini_recursion.get() - (1));
                 close(fd);
                 free(buf as *mut ::core::ffi::c_void);
                 return -(1 as ::core::ffi::c_int);
@@ -3770,7 +3770,7 @@ unsafe fn fpm_conf_load_ini_file(
         }
     }
     free(buf as *mut ::core::ffi::c_void);
-    ini_recursion -= 1;
+    ini_recursion.set(ini_recursion.get() - (1));
     close(fd);
     return ret;
 }
@@ -3838,7 +3838,7 @@ unsafe fn fpm_conf_dump() {
         1722 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tlog_level = %s\0" as *const u8 as *const ::core::ffi::c_char,
-        zlog_get_level_name(fpm_globals.log_level),
+        zlog_get_level_name((*fpm_globals.as_ptr()).log_level),
     );
     zlog_ex(
         b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4394,27 +4394,27 @@ pub unsafe extern "C" fn fpm_conf_init_main(
     mut force_daemon: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
-    if php_zend_type_core::ptr_is_present(fpm_globals.prefix.is_null()) && php_zend_type_core::value_is_nonzero(*fpm_globals.prefix as ::core::ffi::c_int) {
-        if fpm_conf_is_dir(fpm_globals.prefix) == 0 {
+    if php_zend_type_core::ptr_is_present((*fpm_globals.as_ptr()).prefix.is_null()) && php_zend_type_core::value_is_nonzero(*(*fpm_globals.as_ptr()).prefix as ::core::ffi::c_int) {
+        if fpm_conf_is_dir((*fpm_globals.as_ptr()).prefix) == 0 {
             zlog_ex(
                 b"fpm_conf_init_main\0" as *const u8 as *const ::core::ffi::c_char,
                 1824 as ::core::ffi::c_int,
                 ZLOG_ERROR as ::core::ffi::c_int,
                 b"the global prefix '%s' does not exist or is not a directory\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                fpm_globals.prefix,
+                (*fpm_globals.as_ptr()).prefix,
             );
             return -(1 as ::core::ffi::c_int);
         }
     }
-    if php_zend_type_core::ptr_is_present(fpm_globals.pid.is_null()) && php_zend_type_core::value_is_nonzero(*fpm_globals.pid as ::core::ffi::c_int) {
-        fpm_global_config.pid_file = strdup(fpm_globals.pid);
+    if php_zend_type_core::ptr_is_present((*fpm_globals.as_ptr()).pid.is_null()) && php_zend_type_core::value_is_nonzero(*(*fpm_globals.as_ptr()).pid as ::core::ffi::c_int) {
+        fpm_global_config.pid_file = strdup((*fpm_globals.as_ptr()).pid);
     }
-    if php_zend_type_core::ptr_is_absent(fpm_globals.config.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*fpm_globals.as_ptr()).config.is_null()) {
         let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
-        if php_zend_type_core::ptr_is_absent(fpm_globals.prefix.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*fpm_globals.as_ptr()).prefix.is_null()) {
             zend_spprintf(
                 &raw mut tmp,
                 0 as size_t,
@@ -4426,7 +4426,7 @@ pub unsafe extern "C" fn fpm_conf_init_main(
                 &raw mut tmp,
                 0 as size_t,
                 b"%s/etc/php-fpm.conf\0" as *const u8 as *const ::core::ffi::c_char,
-                fpm_globals.prefix,
+                (*fpm_globals.as_ptr()).prefix,
             );
         }
         if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
@@ -4434,25 +4434,25 @@ pub unsafe extern "C" fn fpm_conf_init_main(
                 b"fpm_conf_init_main\0" as *const u8 as *const ::core::ffi::c_char,
                 1843 as ::core::ffi::c_int,
                 ZLOG_ERROR as ::core::ffi::c_int | 0x100 as ::core::ffi::c_int,
-                b"spprintf() failed (tmp for fpm_globals.config)\0" as *const u8
+                b"spprintf() failed (tmp for (*fpm_globals.as_ptr()).config)\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
             return -(1 as ::core::ffi::c_int);
         }
-        fpm_globals.config = strdup(tmp);
+        (*fpm_globals.as_ptr()).config = strdup(tmp);
         _efree(tmp as *mut ::core::ffi::c_void);
-        if php_zend_type_core::ptr_is_absent(fpm_globals.config.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*fpm_globals.as_ptr()).config.is_null()) {
             zlog_ex(
                 b"fpm_conf_init_main\0" as *const u8 as *const ::core::ffi::c_char,
                 1851 as ::core::ffi::c_int,
                 ZLOG_ERROR as ::core::ffi::c_int | 0x100 as ::core::ffi::c_int,
-                b"spprintf() failed (fpm_globals.config)\0" as *const u8
+                b"spprintf() failed ((*fpm_globals.as_ptr()).config)\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
             return -(1 as ::core::ffi::c_int);
         }
     }
-    ret = fpm_conf_load_ini_file(fpm_globals.config);
+    ret = fpm_conf_load_ini_file((*fpm_globals.as_ptr()).config);
     if 0 as ::core::ffi::c_int > ret {
         zlog_ex(
             b"fpm_conf_init_main\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4460,7 +4460,7 @@ pub unsafe extern "C" fn fpm_conf_init_main(
             ZLOG_ERROR as ::core::ffi::c_int,
             b"failed to load configuration file '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
-            fpm_globals.config,
+            (*fpm_globals.as_ptr()).config,
         );
         return -(1 as ::core::ffi::c_int);
     }
@@ -4491,9 +4491,9 @@ pub unsafe extern "C" fn fpm_conf_init_main(
             ZLOG_NOTICE as ::core::ffi::c_int,
             b"configuration file %s test is successful\0" as *const u8
                 as *const ::core::ffi::c_char,
-            fpm_globals.config,
+            (*fpm_globals.as_ptr()).config,
         );
-        fpm_globals.test_successful = 1 as ::core::ffi::c_int;
+        (*fpm_globals.as_ptr()).test_successful = 1 as ::core::ffi::c_int;
         return -(1 as ::core::ffi::c_int);
     }
     if 0 as ::core::ffi::c_int

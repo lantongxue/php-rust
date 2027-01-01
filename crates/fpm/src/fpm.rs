@@ -97,7 +97,7 @@ pub const FPM_PCTL_ACTION_TIMEOUT: C2RustUnnamed_4 = 1;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub static mut fpm_globals: fpm_globals_s = fpm_globals_s {
+pub static fpm_globals: php_zend_helpers::SyncCell<fpm_globals_s> = php_zend_helpers::SyncCell::new(fpm_globals_s {
     parent_pid: 0 as pid_t,
     argc: 0 as ::core::ffi::c_int,
     argv: ::core::ptr::null::<*mut ::core::ffi::c_char>()
@@ -116,7 +116,7 @@ pub static mut fpm_globals: fpm_globals_s = fpm_globals_s {
     run_as_root: 0 as ::core::ffi::c_int,
     force_stderr: 0 as ::core::ffi::c_int,
     send_config_pipe: [0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int],
-};
+});
 pub unsafe fn fpm_init(
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut ::core::ffi::c_char,
@@ -128,15 +128,15 @@ pub unsafe fn fpm_init(
     mut force_daemon: ::core::ffi::c_int,
     mut force_stderr: ::core::ffi::c_int,
 ) -> fpm_init_return_status {
-    fpm_globals.argc = argc;
-    fpm_globals.argv = argv;
+    (*fpm_globals.as_ptr()).argc = argc;
+    (*fpm_globals.as_ptr()).argv = argv;
     if php_zend_type_core::ptr_is_present(config.is_null()) && php_zend_type_core::value_is_nonzero(*config as ::core::ffi::c_int) {
-        fpm_globals.config = strdup(config);
+        (*fpm_globals.as_ptr()).config = strdup(config);
     }
-    fpm_globals.prefix = prefix;
-    fpm_globals.pid = pid;
-    fpm_globals.run_as_root = run_as_root;
-    fpm_globals.force_stderr = force_stderr;
+    (*fpm_globals.as_ptr()).prefix = prefix;
+    (*fpm_globals.as_ptr()).pid = pid;
+    (*fpm_globals.as_ptr()).run_as_root = run_as_root;
+    (*fpm_globals.as_ptr()).force_stderr = force_stderr;
     if 0 as ::core::ffi::c_int > fpm_php_init_main()
         || 0 as ::core::ffi::c_int > fpm_stdio_init_main()
         || 0 as ::core::ffi::c_int > fpm_conf_init_main(test_conf, force_daemon)
@@ -150,7 +150,7 @@ pub unsafe fn fpm_init(
         || 0 as ::core::ffi::c_int > fpm_worker_pool_init_main()
         || 0 as ::core::ffi::c_int > fpm_event_init_main()
     {
-        if php_zend_type_core::value_is_nonzero(fpm_globals.test_successful) {
+        if php_zend_type_core::value_is_nonzero((*fpm_globals.as_ptr()).test_successful) {
             return FPM_INIT_EXIT_OK
         } else {
             zlog_ex(
@@ -177,7 +177,7 @@ pub unsafe fn fpm_init(
         83 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"fpm is running, pid %d\0" as *const u8 as *const ::core::ffi::c_char,
-        fpm_globals.parent_pid,
+        (*fpm_globals.as_ptr()).parent_pid,
     );
     return FPM_INIT_CONTINUE;
 }
@@ -215,6 +215,6 @@ pub unsafe extern "C" fn fpm_run(
         _ => {}
     }
     fpm_cleanups_run(FPM_CLEANUP_CHILD as ::core::ffi::c_int);
-    *max_requests = fpm_globals.max_requests;
-    return fpm_globals.listening_socket;
+    *max_requests = (*fpm_globals.as_ptr()).max_requests;
+    return (*fpm_globals.as_ptr()).listening_socket;
 }

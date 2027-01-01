@@ -269,7 +269,7 @@ unsafe fn sma_deallocate(
             __assert_fail(
                 b"offset >= ALIGNWORD(sizeof(block_t))\0" as *const u8
                     as *const ::core::ffi::c_char,
-                b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_sma.c\0"
+                b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/(*apc_sma.as_ptr()).c\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 212 as ::core::ffi::c_uint,
                 b"size_t sma_deallocate(sma_header_t *, size_t)\0" as *const u8
@@ -310,7 +310,7 @@ unsafe fn sma_deallocate(
                 __assert_fail(
                     b"NEXT_SBLOCK(NEXT_SBLOCK(cur))->prev_size == nxt->size\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_sma.c\0"
+                    b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/(*apc_sma.as_ptr()).c\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     236 as ::core::ffi::c_uint,
                     b"size_t sma_deallocate(sma_header_t *, size_t)\0" as *const u8
@@ -432,7 +432,7 @@ pub unsafe fn apc_sma_detach(mut sma: *mut apc_sma_t) {
         if (*sma).initialized {} else {
             __assert_fail(
                 b"sma->initialized\0" as *const u8 as *const ::core::ffi::c_char,
-                b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_sma.c\0"
+                b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/(*apc_sma.as_ptr()).c\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 305 as ::core::ffi::c_uint,
                 b"void apc_sma_detach(apc_sma_t *)\0" as *const u8
@@ -456,7 +456,7 @@ pub unsafe extern "C" fn apc_sma_malloc(
             if (*sma).initialized {} else {
                 __assert_fail(
                     b"sma->initialized\0" as *const u8 as *const ::core::ffi::c_char,
-                    b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_sma.c\0"
+                    b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/(*apc_sma.as_ptr()).c\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     320 as ::core::ffi::c_uint,
                     b"void *apc_sma_malloc(apc_sma_t *, size_t, apc_sma_malloc_init_f)\0"
@@ -502,7 +502,7 @@ pub unsafe extern "C" fn apc_sma_free(
         if (*sma).initialized {} else {
             __assert_fail(
                 b"sma->initialized\0" as *const u8 as *const ::core::ffi::c_char,
-                b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/apc_sma.c\0"
+                b"/home/hatch/workspace/php-rust/tmp/r553/apcu-build/(*apc_sma.as_ptr()).c\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 367 as ::core::ffi::c_uint,
                 b"void apc_sma_free(apc_sma_t *, void *)\0" as *const u8

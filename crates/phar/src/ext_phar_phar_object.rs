@@ -1566,7 +1566,7 @@ unsafe fn phar_postprocess_ru_web(
         fname_len,
     ) as *mut phar_archive_data;
     if php_zend_type_core::ptr_is_absent(pphar.is_null()) && phar_globals.manifest_cached as ::core::ffi::c_int != 0 {
-        pphar = zend_hash_str_find_ptr(&raw mut cached_phars, fname, fname_len)
+        pphar = zend_hash_str_find_ptr(cached_phars.as_ptr(), fname, fname_len)
             as *mut phar_archive_data;
     }
     loop {
@@ -1787,7 +1787,7 @@ pub unsafe fn zim_Phar_mount(
         current_block = 8530471584333274978;
     } else if phar_globals.manifest_cached as ::core::ffi::c_int != 0
         && {
-            pphar = zend_hash_str_find_ptr(&raw mut cached_phars, fname, fname_len)
+            pphar = zend_hash_str_find_ptr(cached_phars.as_ptr(), fname, fname_len)
                 as *mut phar_archive_data;
             php_zend_type_core::ptr_is_present(pphar.is_null())
         }
@@ -1831,7 +1831,7 @@ pub unsafe fn zim_Phar_mount(
                 if phar_globals.manifest_cached as ::core::ffi::c_int != 0
                     && {
                         pphar = zend_hash_str_find_ptr(
-                            &raw mut cached_phars,
+                            cached_phars.as_ptr(),
                             arch,
                             arch_len,
                         ) as *mut phar_archive_data;
@@ -5125,7 +5125,7 @@ unsafe fn phar_rename_archive(
     if phar_globals.manifest_cached as ::core::ffi::c_int != 0
         && {
             pphar = zend_hash_str_find_ptr(
-                &raw mut cached_phars,
+                cached_phars.as_ptr(),
                 newpath,
                 (*phar).fname_len as size_t,
             ) as *mut phar_archive_data;

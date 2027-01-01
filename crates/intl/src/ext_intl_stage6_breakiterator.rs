@@ -74,7 +74,7 @@ pub static BreakIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entr
 pub static RuleBasedBreakIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 pub static CodePointBreakIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static IntlPartsIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
-static mut BI_HANDLERS: zend_object_handlers = handlers_box();
+static BI_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(handlers_box());
 
 fn bio_from_zo(zo: &mut ::core::ffi::c_void) -> *mut breakiter_layout {
     ((zo as *mut ::core::ffi::c_void) as *mut u8).wrapping_sub(BI_ZO_OFFSET) as *mut breakiter_layout
@@ -138,7 +138,7 @@ unsafe fn bi_create_object(
     (*bio).compiled_rules = ::core::ptr::null_mut();
     (*bio).text.u1 = IS_UNDEF;
     let zo = obj.add(BI_ZO_OFFSET);
-    set_handlers(zo, &raw const BI_HANDLERS);
+    set_handlers(zo, (BI_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
 }
 
@@ -506,17 +506,17 @@ pub unsafe fn breakiterator_register_BreakIterator_class() {
         declare_long_const(ce, name, *value);
     }
     (*ce).create_object = Some(bi_create_object);
-    (*ce).default_object_handlers = &raw const BI_HANDLERS as *const ::core::ffi::c_void;
+    (*ce).default_object_handlers = (BI_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     ce_set_get_iterator(ce, bi_get_iterator);
     init_handlers(
-        &raw mut BI_HANDLERS,
+        BI_HANDLERS.as_ptr(),
         BI_ZO_OFFSET as i32,
         Some(bi_free_obj),
         None,
         Some(bi_clone_obj),
     );
-    handler_set_debug(&mut BI_HANDLERS, bi_get_debug_info);
-    handler_set_compare(&mut BI_HANDLERS, bi_compare_objects);
+    handler_set_debug(&mut *BI_HANDLERS.as_ptr(), bi_get_debug_info);
+    handler_set_compare(&mut *BI_HANDLERS.as_ptr(), bi_compare_objects);
 
     let rbbi = register_subclass(
         b"IntlRuleBasedBreakIterator\0",
@@ -526,7 +526,7 @@ pub unsafe fn breakiterator_register_BreakIterator_class() {
     );
     RuleBasedBreakIterator_ce_ptr.set(rbbi);
     (*rbbi).create_object = Some(bi_create_object);
-    (*rbbi).default_object_handlers = &raw const BI_HANDLERS as *const ::core::ffi::c_void;
+    (*rbbi).default_object_handlers = (BI_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     ce_set_get_iterator(rbbi, bi_get_iterator);
 
     let cpbi = register_subclass(
@@ -537,7 +537,7 @@ pub unsafe fn breakiterator_register_BreakIterator_class() {
     );
     CodePointBreakIterator_ce_ptr.set(cpbi);
     (*cpbi).create_object = Some(bi_create_object);
-    (*cpbi).default_object_handlers = &raw const BI_HANDLERS as *const ::core::ffi::c_void;
+    (*cpbi).default_object_handlers = (BI_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     ce_set_get_iterator(cpbi, bi_get_iterator);
 }
 

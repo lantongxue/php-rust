@@ -30579,7 +30579,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
 // ---- Emit tail (round 580): ir_emit_x86.h:30292-31209 ----
 // _ir_next_block, ir_emit_code, ir_emit_exitgroup,
 // ir_needs_thunk, ir_emit_thunk, ir_fix_thunk, plus the
-// dasm_labels global-label array (ir_emit_x86.h:30290)
+// dasm_labels.get() global-label array (ir_emit_x86.h:30290)
 // and the flag/error constants they read. This completes
 // the generated header; the module is wired into lib.rs
 // this round. The JIT stays degraded-disabled (the
@@ -30603,10 +30603,9 @@ pub const IR_ERROR_TOO_LARGE: i32 = 6; // ir.h:1081
 /// ir_lb_MAX (ir_emit_x86.h:1457-1466, .globals ir_lb).
 pub const ir_lb_MAX: usize = 7;
 
-/// static void *dasm_labels[ir_lb_MAX]
+/// static void *(*dasm_labels.as_ptr())[ir_lb_MAX]
 /// (ir_emit_x86.h:30290).
-static mut dasm_labels: [*mut c_void; ir_lb_MAX] =
-    [core::ptr::null_mut(); ir_lb_MAX];
+static dasm_labels: php_zend_helpers::SyncCell<[*mut c_void; ir_lb_MAX]> = php_zend_helpers::SyncCell::new([core::ptr::null_mut(); ir_lb_MAX]);
 
 /// IR_IS_SIGNED_32BIT (ir_emit_x86.h:1515).
 pub fn ir_is_signed_32bit(val: isize) -> bool {
@@ -30713,7 +30712,7 @@ pub unsafe fn ir_emit_code(
     dasm_init(&mut data.dasm_state, DASM_MAXSECTION);
     dasm_setupglobal(
         &mut data.dasm_state,
-        core::ptr::addr_of_mut!(dasm_labels) as *mut *mut c_void,
+        dasm_labels.as_ptr() as *mut *mut c_void,
         ir_lb_MAX as u32,
     );
     dasm_setup(
@@ -31568,7 +31567,7 @@ pub unsafe fn ir_emit_exitgroup(
     dasm_init(&mut dasm_state, DASM_MAXSECTION);
     dasm_setupglobal(
         &mut dasm_state,
-        core::ptr::addr_of_mut!(dasm_labels) as *mut *mut c_void,
+        dasm_labels.as_ptr() as *mut *mut c_void,
         ir_lb_MAX as u32,
     );
     dasm_setup(&mut dasm_state, dasm_actions.as_ptr() as *const c_void);
@@ -31656,7 +31655,7 @@ pub unsafe fn ir_emit_thunk(
     dasm_init(&mut dasm_state, DASM_MAXSECTION);
     dasm_setupglobal(
         &mut dasm_state,
-        core::ptr::addr_of_mut!(dasm_labels) as *mut *mut c_void,
+        dasm_labels.as_ptr() as *mut *mut c_void,
         ir_lb_MAX as u32,
     );
     dasm_setup(&mut dasm_state, dasm_actions.as_ptr() as *const c_void);

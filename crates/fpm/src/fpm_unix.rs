@@ -473,7 +473,7 @@ unsafe fn fpm_unix_conf_wp(
                 (*wp).set_gid = (*grp).gr_gid as gid_t;
             }
         }
-        if php_zend_type_core::value_is_zero(fpm_globals.run_as_root) {
+        if php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).run_as_root) {
             if php_zend_type_core::value_is_zero((*wp).set_uid) || php_zend_type_core::value_is_zero((*wp).set_gid) {
                 zlog_ex(
                     b"fpm_unix_conf_wp\0" as *const u8 as *const ::core::ffi::c_char,
@@ -768,7 +768,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
         let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
         let mut rfds: fd_set = fd_set { fds_bits: [0; 16] };
         let mut ret: ::core::ffi::c_int = 0;
-        if pipe(&raw mut fpm_globals.send_config_pipe as *mut ::core::ffi::c_int)
+        if pipe(&raw mut (*fpm_globals.as_ptr()).send_config_pipe as *mut ::core::ffi::c_int)
             == -(1 as ::core::ffi::c_int)
         {
             zlog_ex(
@@ -791,10 +791,10 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
                 return -(1 as ::core::ffi::c_int);
             }
             0 => {
-                close(fpm_globals.send_config_pipe[0 as ::core::ffi::c_int as usize]);
+                close((*fpm_globals.as_ptr()).send_config_pipe[0 as ::core::ffi::c_int as usize]);
             }
             _ => {
-                close(fpm_globals.send_config_pipe[1 as ::core::ffi::c_int as usize]);
+                close((*fpm_globals.as_ptr()).send_config_pipe[1 as ::core::ffi::c_int as usize]);
                 let mut __i: ::core::ffi::c_uint = 0;
                 let mut __arr: *mut fd_set = &raw mut rfds;
                 __i = 0 as ::core::ffi::c_uint;
@@ -806,11 +806,11 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
                     __i = __i.wrapping_add(1);
                 }
                 rfds
-                    .fds_bits[(fpm_globals
+                    .fds_bits[(fpm_globals.get()
                     .send_config_pipe[0 as ::core::ffi::c_int as usize] / __NFDBITS)
                     as usize]
                     |= ((1 as ::core::ffi::c_ulong)
-                        << fpm_globals.send_config_pipe[0 as ::core::ffi::c_int as usize]
+                        << (*fpm_globals.as_ptr()).send_config_pipe[0 as ::core::ffi::c_int as usize]
                             % __NFDBITS) as __fd_mask;
                 tv.tv_sec = 10 as __time_t;
                 tv.tv_usec = 0 as __suseconds_t;
@@ -820,10 +820,10 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
                     ZLOG_DEBUG as ::core::ffi::c_int,
                     b"The calling process is waiting for the master process to ping via fd=%d\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    fpm_globals.send_config_pipe[0 as ::core::ffi::c_int as usize],
+                    (*fpm_globals.as_ptr()).send_config_pipe[0 as ::core::ffi::c_int as usize],
                 );
                 ret = select(
-                    fpm_globals.send_config_pipe[0 as ::core::ffi::c_int as usize]
+                    (*fpm_globals.as_ptr()).send_config_pipe[0 as ::core::ffi::c_int as usize]
                         + 1 as ::core::ffi::c_int,
                     &raw mut rfds,
                     ::core::ptr::null_mut::<fd_set>(),
@@ -843,7 +843,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
                 if php_zend_type_core::value_is_nonzero(ret) {
                     let mut readval: ::core::ffi::c_int = 0;
                     ret = read(
-                        fpm_globals.send_config_pipe[0 as ::core::ffi::c_int as usize],
+                        (*fpm_globals.as_ptr()).send_config_pipe[0 as ::core::ffi::c_int as usize],
                         &raw mut readval as *mut ::core::ffi::c_void,
                         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
                     ) as ::core::ffi::c_int;
@@ -933,7 +933,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
             );
         }
     }
-    fpm_globals.parent_pid = getpid() as pid_t;
+    (*fpm_globals.as_ptr()).parent_pid = getpid() as pid_t;
     wp = fpm_worker_all_pools;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if 0 as ::core::ffi::c_int > fpm_unix_conf_wp(wp) {

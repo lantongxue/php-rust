@@ -37,7 +37,7 @@ const RB_ZO_OFFSET: usize = 32;
 const RB_OBJECT_SIZE: usize = 88;
 
 pub static ResourceBundle_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
-static mut RB_HANDLERS: zend_object_handlers = handlers_box();
+static RB_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(handlers_box());
 
 fn rb_from_zo(zo: &mut ::core::ffi::c_void) -> *mut resourcebundle_layout {
     ((zo as *mut ::core::ffi::c_void) as *mut u8).wrapping_sub(RB_ZO_OFFSET) as *mut resourcebundle_layout
@@ -69,7 +69,7 @@ unsafe fn rb_create_object(
     (*rb).me = ::core::ptr::null_mut();
     (*rb).child = ::core::ptr::null_mut();
     let zo = obj.add(RB_ZO_OFFSET);
-    set_handlers(zo, &raw const RB_HANDLERS);
+    set_handlers(zo, (RB_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
 }
 
@@ -789,17 +789,17 @@ pub unsafe fn resourcebundle_register_class() {
     zend_class_implements(ce, 2, zend_ce_aggregate, zend_ce_countable);
     ResourceBundle_ce_ptr.set(ce);
     (*ce).create_object = Some(rb_create_object);
-    (*ce).default_object_handlers = &raw const RB_HANDLERS as *const ::core::ffi::c_void;
+    (*ce).default_object_handlers = (RB_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     ce_set_get_iterator(ce, rb_get_iterator);
     init_handlers(
-        &raw mut RB_HANDLERS,
+        RB_HANDLERS.as_ptr(),
         RB_ZO_OFFSET as i32,
         Some(rb_free_obj),
         None,
         None, // clone_obj NULL: ICU ResourceBundle has no clone
     );
-    handler_set_read_dimension(&mut RB_HANDLERS, rb_read_dimension);
-    handler_set_count_elements(&mut RB_HANDLERS, rb_count_elements);
+    handler_set_read_dimension(&mut *RB_HANDLERS.as_ptr(), rb_read_dimension);
+    handler_set_count_elements(&mut *RB_HANDLERS.as_ptr(), rb_count_elements);
 }
 
 // ================= IntlDatePatternGenerator =================

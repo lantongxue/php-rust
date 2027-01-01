@@ -666,10 +666,10 @@ pub unsafe fn zm_startup_dir(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    dirsep_str[0 as ::core::ffi::c_int as usize] = DEFAULT_SLASH as ::core::ffi::c_char;
-    dirsep_str[1 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
-    pathsep_str[0 as ::core::ffi::c_int as usize] = ZEND_PATHS_SEPARATOR as ::core::ffi::c_char;
-    pathsep_str[1 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
+    (*dirsep_str.as_ptr())[0 as ::core::ffi::c_int as usize] = DEFAULT_SLASH as ::core::ffi::c_char;
+    (*dirsep_str.as_ptr())[1 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
+    (*pathsep_str.as_ptr())[0 as ::core::ffi::c_int as usize] = ZEND_PATHS_SEPARATOR as ::core::ffi::c_char;
+    (*pathsep_str.as_ptr())[1 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
     register_dir_symbols(module_number);
     dir_class_entry_ptr.set(register_class_Directory());
     (*dir_class_entry_ptr.get()).default_object_handlers = dir_class_object_handlers.as_ptr();
@@ -2008,8 +2008,8 @@ pub const PHP_GLOB_AVAILABLE_FLAGS: ::core::ffi::c_int = 0 as ::core::ffi::c_int
     | PHP_GLOB_NOESCAPE
     | PHP_GLOB_ERR
     | PHP_GLOB_ONLYDIR;
-pub static mut dirsep_str: [::core::ffi::c_char; 2] = [0; 2];
-pub static mut pathsep_str: [::core::ffi::c_char; 2] = [0; 2];
+pub static dirsep_str: php_zend_helpers::SyncCell<[::core::ffi::c_char; 2]> = php_zend_helpers::SyncCell::new([0; 2]);
+pub static pathsep_str: php_zend_helpers::SyncCell<[::core::ffi::c_char; 2]> = php_zend_helpers::SyncCell::new([0; 2]);
 static arginfo_class_Directory_close: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
@@ -2132,14 +2132,14 @@ unsafe fn register_dir_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"DIRECTORY_SEPARATOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
-        &raw mut dirsep_str as *mut ::core::ffi::c_char,
+        dirsep_str.as_ptr() as *mut ::core::ffi::c_char,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
     zend_register_string_constant(
         b"PATH_SEPARATOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
-        &raw mut pathsep_str as *mut ::core::ffi::c_char,
+        pathsep_str.as_ptr() as *mut ::core::ffi::c_char,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );

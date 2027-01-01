@@ -182,7 +182,7 @@ pub static fpm_signal_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c
 ]);
 unsafe fn sig_soft_quit(mut signo: ::core::ffi::c_int) {
     let mut saved_errno: ::core::ffi::c_int = *__errno_location();
-    close(fpm_globals.listening_socket);
+    close((*fpm_globals.as_ptr()).listening_socket);
     if 0 as ::core::ffi::c_int
         > socket(AF_UNIX, SOCK_STREAM as ::core::ffi::c_int, 0 as ::core::ffi::c_int)
     {
@@ -267,7 +267,7 @@ unsafe fn sig_handler(mut signo: ::core::ffi::c_int) {
     ];
     let mut s: ::core::ffi::c_char = 0;
     let mut saved_errno: ::core::ffi::c_int = 0;
-    if fpm_globals.parent_pid != getpid() {
+    if (*fpm_globals.as_ptr()).parent_pid != getpid() {
         return;
     }
     saved_errno = *__errno_location();

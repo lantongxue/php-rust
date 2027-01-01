@@ -249,12 +249,12 @@ unsafe fn zlog_buf_prefix(
                 );
         }
     } else {
-        if php_zend_type_core::value_is_zero(fpm_globals.is_child) {
+        if php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).is_child) {
             gettimeofday(&raw mut tv, ::core::ptr::null_mut::<::core::ffi::c_void>());
             len = zlog_print_time(&raw mut tv, buf, buf_size);
         }
         if zlog_level.get() == ZLOG_DEBUG as ::core::ffi::c_int {
-            if php_zend_type_core::value_is_zero(fpm_globals.is_child) {
+            if php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).is_child) {
                 len = len
                     .wrapping_add(
                         ap_php_snprintf(

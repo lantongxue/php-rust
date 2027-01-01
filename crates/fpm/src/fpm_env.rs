@@ -176,16 +176,16 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
         ::core::ffi::c_char,
     >();
     i = 0 as ::core::ffi::c_int;
-    while i < fpm_globals.argc {
+    while i < (*fpm_globals.as_ptr()).argc {
         if php_zend_type_core::ptr_is_absent(first.is_null()) {
-            first = *fpm_globals.argv.offset(i as isize);
+            first = *(*fpm_globals.as_ptr()).argv.offset(i as isize);
         }
         if php_zend_type_core::ptr_is_absent(last.is_null())
-            || *fpm_globals.argv.offset(i as isize)
+            || *(*fpm_globals.as_ptr()).argv.offset(i as isize)
                 == last.offset(1 as ::core::ffi::c_int as isize)
         {
-            last = (*fpm_globals.argv.offset(i as isize))
-                .offset(strlen(*fpm_globals.argv.offset(i as isize)) as isize);
+            last = (*(*fpm_globals.as_ptr()).argv.offset(i as isize))
+                .offset(strlen(*(*fpm_globals.as_ptr()).argv.offset(i as isize)) as isize);
         }
         i += 1;
     }
@@ -209,7 +209,7 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
     fpm_env_argv_len.set(last.offset_from(first) as ::core::ffi::c_long as size_t);
-    fpm_env_argv.set(fpm_globals.argv);
+    fpm_env_argv.set((*fpm_globals.as_ptr()).argv);
     if php_zend_type_core::ptr_is_present(environ.is_null()) {
         let mut new_environ: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             *mut ::core::ffi::c_char,
@@ -252,7 +252,7 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
         &raw mut title,
         0 as size_t,
         b"master process (%s)\0" as *const u8 as *const ::core::ffi::c_char,
-        fpm_globals.config,
+        (*fpm_globals.as_ptr()).config,
     );
     fpm_env_setproctitle(title);
     _efree(title as *mut ::core::ffi::c_void);

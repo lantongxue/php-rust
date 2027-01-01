@@ -31,22 +31,22 @@ pub unsafe fn timezone_ce() -> *mut zend_class_entry {
     TimeZone_ce_ptr.get()
 }
 
-static mut TIMEZONE_HANDLERS: zend_object_handlers = zend_object_handlers {
+static TIMEZONE_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
     free_obj: None,
     dtor_obj: None,
     clone_obj: None,
     rest: [::core::ptr::null_mut(); 22],
-};
-static mut INTLITERATOR_HANDLERS: zend_object_handlers = zend_object_handlers {
+});
+static INTLITERATOR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
     free_obj: None,
     dtor_obj: None,
     clone_obj: None,
     rest: [::core::ptr::null_mut(); 22],
-};
+});
 
 // ---- IntlTimeZone object plumbing ----
 
@@ -103,7 +103,7 @@ unsafe fn timezone_create_object(
     (*to).handle = ::core::ptr::null_mut();
     (*to).should_delete = false;
     let zo = obj.add(TIMEZONE_ZO_OFFSET);
-    set_handlers(zo, &raw const TIMEZONE_HANDLERS);
+    set_handlers(zo, (TIMEZONE_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
 }
 
@@ -245,9 +245,9 @@ pub unsafe fn timezone_register_IntlTimeZone_class() {
     }
     (*ce).create_object = Some(timezone_create_object);
     (*ce).default_object_handlers =
-        &raw const TIMEZONE_HANDLERS as *const ::core::ffi::c_void;
+        (TIMEZONE_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     init_handlers(
-        &raw mut TIMEZONE_HANDLERS,
+        TIMEZONE_HANDLERS.as_ptr(),
         TIMEZONE_ZO_OFFSET as i32,
         Some(timezone_free_obj),
         None,
@@ -255,8 +255,8 @@ pub unsafe fn timezone_register_IntlTimeZone_class() {
     );
     // dtor_obj stays std (memcpy'd); upstream only overrides
     // clone/compare/get_debug_info/free.
-    handler_set_debug(&mut TIMEZONE_HANDLERS, timezone_get_debug_info);
-    handler_set_compare(&mut TIMEZONE_HANDLERS, timezone_compare_objects);
+    handler_set_debug(&mut *TIMEZONE_HANDLERS.as_ptr(), timezone_get_debug_info);
+    handler_set_compare(&mut *TIMEZONE_HANDLERS.as_ptr(), timezone_compare_objects);
 }
 
 // ---- IntlTimeZone methods/functions ----
@@ -1476,7 +1476,7 @@ pub unsafe fn intliterator_create_object(
     intl_error_init(&raw mut (*ii).err);
     (*ii).handle = ::core::ptr::null_mut();
     let zo = obj.add(INTL_OBJECT_ZO_OFFSET);
-    set_handlers(zo, &raw const INTLITERATOR_HANDLERS);
+    set_handlers(zo, (INTLITERATOR_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
 }
 unsafe fn intliterator_get_iterator(
@@ -1526,18 +1526,18 @@ pub unsafe fn intl_register_intliterator_class() {
     IntlIterator_ce_ptr.set(class_entry);
     (*class_entry).create_object = Some(intliterator_create_object);
     (*class_entry).default_object_handlers =
-        &raw const INTLITERATOR_HANDLERS as *const ::core::ffi::c_void;
+        (INTLITERATOR_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     // ce->get_iterator @392
     *((class_entry as *mut u8).add(392)
         as *mut php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zval, i32, *mut ::core::ffi::c_void>) = Some(intliterator_get_iterator);
     init_handlers(
-        &raw mut INTLITERATOR_HANDLERS,
+        INTLITERATOR_HANDLERS.as_ptr(),
         INTL_OBJECT_ZO_OFFSET as i32,
         Some(intliterator_free_obj),
         Some(intliterator_dtor_obj),
         None,
     );
-    handler_set_get_gc(&mut INTLITERATOR_HANDLERS, intliterator_get_gc);
+    handler_set_get_gc(&mut *INTLITERATOR_HANDLERS.as_ptr(), intliterator_get_gc);
 }
 
 unsafe fn iterator_fetch_constructed(
@@ -1660,5 +1660,5 @@ pub unsafe fn zim_IntlIterator_valid(
 /// Accessor for IntlPartsIterator registration (stage 6):
 /// subclass shares IntlIterator handlers.
 pub fn intliterator_handlers_ptr() -> *const zend_object_handlers {
-    &raw const INTLITERATOR_HANDLERS
+    (INTLITERATOR_HANDLERS.as_ptr() as *const _)
 }

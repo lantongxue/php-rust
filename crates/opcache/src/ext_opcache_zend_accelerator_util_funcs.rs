@@ -1345,8 +1345,8 @@ pub unsafe fn zend_accel_load_script(
     }) as *mut zend_op_array;
     *op_array = (*persistent_script).script.main_op_array;
     if (php_zend_type_core::value_is_nonzero(from_shared_memory)) {
-        if (*accel_shared_globals).map_ptr_last > compiler_globals.map_ptr_last {
-            zend_map_ptr_extend((*accel_shared_globals).map_ptr_last);
+        if (*accel_shared_globals.get()).map_ptr_last > compiler_globals.map_ptr_last {
+            zend_map_ptr_extend((*accel_shared_globals.get()).map_ptr_last);
         }
         if php_zend_type_core::value_is_nonzero((*persistent_script).compiler_halt_offset)
             && php_zend_type_core::ptr_is_present((*persistent_script).script.filename.is_null())

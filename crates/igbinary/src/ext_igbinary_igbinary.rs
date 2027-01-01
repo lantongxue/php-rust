@@ -2574,7 +2574,7 @@ pub unsafe fn ps_srlzr_encode_igbinary() -> *mut zend_string {
             capacity: 0,
         },
     };
-    session_vars = &raw mut ps_globals.http_session_vars;
+    session_vars = &raw mut (*ps_globals.as_ptr()).http_session_vars;
     if zval_get_type(session_vars) as ::core::ffi::c_int == IS_REFERENCE {
         session_vars = &raw mut (*(*session_vars).value.ref_0).val as *mut zval;
     }

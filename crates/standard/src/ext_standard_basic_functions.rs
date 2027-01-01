@@ -3990,7 +3990,7 @@ pub unsafe fn zif_getopt(
             continue;
         }
         if o == 0 as ::core::ffi::c_int {
-            optname = (*opts.offset(php_optidx as isize)).opt_name;
+            optname = (*opts.offset(php_optidx.get() as isize)).opt_name;
         } else {
             if o == 1 as ::core::ffi::c_int {
                 o = '-' as i32;

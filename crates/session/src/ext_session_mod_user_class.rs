@@ -272,7 +272,7 @@ pub unsafe fn zim_SessionHandler_open(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
@@ -281,7 +281,7 @@ pub unsafe fn zim_SessionHandler_open(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -299,14 +299,14 @@ pub unsafe fn zim_SessionHandler_open(
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
-        ret = (*ps_globals.default_mod)
+        ret = (*(*ps_globals.as_ptr()).default_mod)
             .s_open
             .expect(
                 "non-null function pointer",
-            )(&raw mut ps_globals.mod_data, save_path, session_name);
+            )(&raw mut (*ps_globals.as_ptr()).mod_data, save_path, session_name);
     } else {
         executor_globals.bailout = __orig_bailout;
-        ps_globals.session_status = php_session_none;
+        (*ps_globals.as_ptr()).session_status = php_session_none;
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/session/mod_user_class.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -315,7 +315,7 @@ pub unsafe fn zim_SessionHandler_open(
     }
     executor_globals.bailout = __orig_bailout;
     if SUCCESS as ::core::ffi::c_int == ret as ::core::ffi::c_int {
-        ps_globals.mod_user_is_open = true;
+        (*ps_globals.as_ptr()).mod_user_is_open = true;
     }
     (*return_value).u1.type_info = (if SUCCESS as ::core::ffi::c_int
         == ret as ::core::ffi::c_int
@@ -335,7 +335,7 @@ pub unsafe fn zim_SessionHandler_close(
     {} else {
         zend_wrong_parameters_none_error();
     };
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
@@ -344,7 +344,7 @@ pub unsafe fn zim_SessionHandler_close(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -352,7 +352,7 @@ pub unsafe fn zim_SessionHandler_close(
         );
         return;
     }
-    if !ps_globals.mod_user_is_open {
+    if !(*ps_globals.as_ptr()).mod_user_is_open {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -362,7 +362,7 @@ pub unsafe fn zim_SessionHandler_close(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    ps_globals.mod_user_is_open = false;
+    (*ps_globals.as_ptr()).mod_user_is_open = false;
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
@@ -373,12 +373,12 @@ pub unsafe fn zim_SessionHandler_close(
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
-        ret = (*ps_globals.default_mod)
+        ret = (*(*ps_globals.as_ptr()).default_mod)
             .s_close
-            .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
+            .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
     } else {
         executor_globals.bailout = __orig_bailout;
-        ps_globals.session_status = php_session_none;
+        (*ps_globals.as_ptr()).session_status = php_session_none;
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/session/mod_user_class.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -408,7 +408,7 @@ pub unsafe fn zim_SessionHandler_read(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
@@ -417,7 +417,7 @@ pub unsafe fn zim_SessionHandler_read(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -425,7 +425,7 @@ pub unsafe fn zim_SessionHandler_read(
         );
         return;
     }
-    if !ps_globals.mod_user_is_open {
+    if !(*ps_globals.as_ptr()).mod_user_is_open {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -435,11 +435,11 @@ pub unsafe fn zim_SessionHandler_read(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*ps_globals.default_mod)
+    if (*(*ps_globals.as_ptr()).default_mod)
         .s_read
         .expect(
             "non-null function pointer",
-        )(&raw mut ps_globals.mod_data, key, &raw mut val, ps_globals.gc_maxlifetime)
+        )(&raw mut (*ps_globals.as_ptr()).mod_data, key, &raw mut val, (*ps_globals.as_ptr()).gc_maxlifetime)
         as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -470,7 +470,7 @@ pub unsafe fn zim_SessionHandler_write(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
@@ -479,7 +479,7 @@ pub unsafe fn zim_SessionHandler_write(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -487,7 +487,7 @@ pub unsafe fn zim_SessionHandler_write(
         );
         return;
     }
-    if !ps_globals.mod_user_is_open {
+    if !(*ps_globals.as_ptr()).mod_user_is_open {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -498,11 +498,11 @@ pub unsafe fn zim_SessionHandler_write(
         return;
     }
     (*return_value).u1.type_info = (if SUCCESS as ::core::ffi::c_int
-        == (*ps_globals.default_mod)
+        == (*(*ps_globals.as_ptr()).default_mod)
             .s_write
             .expect(
                 "non-null function pointer",
-            )(&raw mut ps_globals.mod_data, key, val, ps_globals.gc_maxlifetime)
+            )(&raw mut (*ps_globals.as_ptr()).mod_data, key, val, (*ps_globals.as_ptr()).gc_maxlifetime)
             as ::core::ffi::c_int
     {
         IS_TRUE
@@ -523,7 +523,7 @@ pub unsafe fn zim_SessionHandler_destroy(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
@@ -532,7 +532,7 @@ pub unsafe fn zim_SessionHandler_destroy(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -540,7 +540,7 @@ pub unsafe fn zim_SessionHandler_destroy(
         );
         return;
     }
-    if !ps_globals.mod_user_is_open {
+    if !(*ps_globals.as_ptr()).mod_user_is_open {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -551,9 +551,9 @@ pub unsafe fn zim_SessionHandler_destroy(
         return;
     }
     (*return_value).u1.type_info = (if SUCCESS as ::core::ffi::c_int
-        == (*ps_globals.default_mod)
+        == (*(*ps_globals.as_ptr()).default_mod)
             .s_destroy
-            .expect("non-null function pointer")(&raw mut ps_globals.mod_data, key)
+            .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data, key)
             as ::core::ffi::c_int
     {
         IS_TRUE
@@ -575,7 +575,7 @@ pub unsafe fn zim_SessionHandler_gc(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
@@ -584,7 +584,7 @@ pub unsafe fn zim_SessionHandler_gc(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -592,7 +592,7 @@ pub unsafe fn zim_SessionHandler_gc(
         );
         return;
     }
-    if !ps_globals.mod_user_is_open {
+    if !(*ps_globals.as_ptr()).mod_user_is_open {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -602,11 +602,11 @@ pub unsafe fn zim_SessionHandler_gc(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*ps_globals.default_mod)
+    if (*(*ps_globals.as_ptr()).default_mod)
         .s_gc
         .expect(
             "non-null function pointer",
-        )(&raw mut ps_globals.mod_data, maxlifetime, &raw mut nrdels)
+        )(&raw mut (*ps_globals.as_ptr()).mod_data, maxlifetime, &raw mut nrdels)
         == FAILURE as ::core::ffi::c_int as zend_long
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -632,7 +632,7 @@ pub unsafe fn zim_SessionHandler_create_sid(
     {
         return;
     }
-    if ps_globals.session_status as ::core::ffi::c_uint
+    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
@@ -641,7 +641,7 @@ pub unsafe fn zim_SessionHandler_create_sid(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(ps_globals.default_mod.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*ps_globals.as_ptr()).default_mod.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot call default session handler\0" as *const u8
@@ -649,16 +649,16 @@ pub unsafe fn zim_SessionHandler_create_sid(
         );
         return;
     }
-    id = (*ps_globals.default_mod)
+    id = (*(*ps_globals.as_ptr()).default_mod)
         .s_create_sid
-        .expect("non-null function pointer")(&raw mut ps_globals.mod_data);
+        .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
     if php_zend_type_core::ptr_is_absent(id.is_null()) {
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Failed to create session ID: %s\0" as *const u8
                     as *const ::core::ffi::c_char,
-                (*ps_globals.default_mod).s_name,
+                (*(*ps_globals.as_ptr()).default_mod).s_name,
             );
         }
         return;

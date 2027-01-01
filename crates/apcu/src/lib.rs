@@ -2,7 +2,7 @@
 //!
 //! 13 C translation units of APCu (apc.c, apc_lock.c,
 //! apc_mutex.c, php_apc.c, apc_cache.c, apc_mmap.c, apc_shm.c,
-//! apc_sma.c, apc_stack.c, apc_signal.c, apc_time.c,
+//! (*apc_sma.as_ptr()).c, apc_stack.c, apc_signal.c, apc_time.c,
 //! apc_iterator.c, apc_persist.c; apc_windows_srwlock_kernel.c
 //! is Windows-only and not in the Linux build), c2rust-translated
 //! from the oracle build's compile commands (shared apcu.so via

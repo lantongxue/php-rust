@@ -192,7 +192,7 @@ unsafe fn fpm_event_epoll_wait(
     while i < ret {
         if !(*(*epollfds.as_ptr()).offset(i as isize)).data.ptr.is_null() {
             fpm_event_fire((*(*epollfds.as_ptr()).offset(i as isize)).data.ptr as *mut fpm_event_s);
-            if fpm_globals.parent_pid != getpid() {
+            if (*fpm_globals.as_ptr()).parent_pid != getpid() {
                 return -(2 as ::core::ffi::c_int);
             }
         }

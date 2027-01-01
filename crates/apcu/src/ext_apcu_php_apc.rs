@@ -507,7 +507,7 @@ pub static apcu_globals: php_zend_helpers::SyncCell<zend_apcu_globals> = php_zen
 });
 pub static apc_user_cache: php_zend_helpers::SyncCell<*mut apc_cache_t> = php_zend_helpers::SyncCell::new(::core::ptr::null::<apc_cache_t>()
     as *mut apc_cache_t);
-pub static mut apc_sma: apc_sma_t = _apc_sma_t {
+pub static apc_sma: php_zend_helpers::SyncCell<apc_sma_t> = php_zend_helpers::SyncCell::new(_apc_sma_t {
     initialized: false,
     expunge: None,
     data: ::core::ptr::null::<*mut ::core::ffi::c_void>()
@@ -515,7 +515,7 @@ pub static mut apc_sma: apc_sma_t = _apc_sma_t {
     size: 0,
     max_alloc_size: 0,
     shmaddr: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
-};
+});
 pub static apc_str_key: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
     as *mut zend_string);
 pub static apc_str_mem_size: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
@@ -1196,7 +1196,7 @@ pub unsafe fn zm_startup_apcu(
             mmap_hugepage_size = (*apcu_globals.as_ptr()).mmap_hugepage_size;
             (*apcu_globals.as_ptr()).initialized = true;
             apc_sma_init(
-                &raw mut apc_sma,
+                apc_sma.as_ptr(),
                 apc_user_cache.as_ptr() as *mut *mut ::core::ffi::c_void,
                 ::core::mem::transmute::<
                     php_zend_layout::OptRustFn2<*mut apc_cache_t, size_t, zend_bool>,
@@ -1259,7 +1259,7 @@ pub unsafe fn zm_startup_apcu(
                 }
             };
             apc_user_cache.set(apc_cache_create(
-                &raw mut apc_sma,
+                apc_sma.as_ptr(),
                 apc_find_serializer((*apcu_globals.as_ptr()).serializer_name),
                 (*apcu_globals.as_ptr()).entries_hint,
                 (*apcu_globals.as_ptr()).gc_ttl,
@@ -1300,7 +1300,7 @@ unsafe fn zm_shutdown_apcu(
     if (*apcu_globals.as_ptr()).enabled {
         if (*apcu_globals.as_ptr()).initialized {
             apc_cache_detach(apc_user_cache.get());
-            apc_sma_detach(&raw mut apc_sma);
+            apc_sma_detach(apc_sma.as_ptr());
             (*apcu_globals.as_ptr()).initialized = false;
         }
         apc_shutdown_signals();
@@ -1576,7 +1576,7 @@ pub unsafe fn zif_apcu_sma_info(
         }
         return;
     }
-    let mut info: *mut apc_sma_info_t = apc_sma_info(&raw mut apc_sma, limited);
+    let mut info: *mut apc_sma_info_t = apc_sma_info(apc_sma.as_ptr(), limited);
     if php_zend_type_core::ptr_is_absent(info.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1612,10 +1612,10 @@ pub unsafe fn zif_apcu_sma_info(
     add_assoc_double(
         return_value,
         b"avail_mem\0" as *const u8 as *const ::core::ffi::c_char,
-        apc_sma_get_avail_mem(&raw mut apc_sma) as ::core::ffi::c_double,
+        apc_sma_get_avail_mem(apc_sma.as_ptr()) as ::core::ffi::c_double,
     );
     if limited {
-        apc_sma_free_info(&raw mut apc_sma, info);
+        apc_sma_free_info(apc_sma.as_ptr(), info);
         return;
     }
     let mut p: *mut apc_sma_link_t = ::core::ptr::null_mut::<apc_sma_link_t>();
@@ -1691,7 +1691,7 @@ pub unsafe fn zif_apcu_sma_info(
         b"block_lists\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut block_lists,
     );
-    apc_sma_free_info(&raw mut apc_sma, info);
+    apc_sma_free_info(apc_sma.as_ptr(), info);
 }
 pub unsafe fn php_apc_update(
     mut key: *mut zend_string,

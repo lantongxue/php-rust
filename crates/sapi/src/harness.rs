@@ -968,7 +968,7 @@ unsafe fn set_current_module(module: *mut c::_zend_module_entry) {
 /// error_reporting=E_ALL` + a runtime error_reporting() call, 5
 /// .phpt tests). At ACTIVATE stage the value is a normal
 /// request string and the release matches. C avoids the hazard
-/// differently: -d values land in configuration_hash at startup
+/// differently: -d values land in configuration_hash.get() at startup
 /// and php_ini_activate_config dups them non-persistent into the
 /// entry at request start — ACTIVATE stage here is the same
 /// outcome. Used by the CLI HARDCODED_INI below and the -d loop
@@ -1008,7 +1008,7 @@ unsafe fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
 /// Round 41: set an ini entry's BASE value without marking it
 /// modified — the registration-time behaviour
 /// (zend_register_ini_entries_ex reads the value from
-/// configuration_hash and installs it with modified=0,
+/// configuration_hash.get() and installs it with modified=0,
 /// orig_value=NULL). This replaces the per-request HARDCODED_INI
 /// loop that used to live in request_startup and called
 /// apply_ini_entry (zend_alter_ini_entry): the alter marks
@@ -1017,7 +1017,7 @@ unsafe fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
 /// showed five spurious Default lines on Rust while the oracle
 /// shows none. Deleting the loop outright fixed --re but broke 8
 /// lib tests: lib-test requests run with an empty
-/// configuration_hash, so registration leaves the five at their
+/// configuration_hash.get(), so registration leaves the five at their
 /// compiled-in defaults (html_errors=1, implicit_flush=0,
 /// max_execution_time=30) and the tests' captured error output
 /// came out HTML-formatted (display_errors_gate,
@@ -1102,7 +1102,7 @@ unsafe fn set_ini_base_value(name: &str, value: &str) {
 
 /// Resolve one `-d name=value` pair to the value C applies (round 25).
 /// The CLI parses -d pairs as ini syntax at startup (php_init_config
-/// -> configuration_hash): bare bool words become "1"/"" (the ini
+/// -> configuration_hash.get()): bare bool words become "1"/"" (the ini
 /// scanner's BOOL_TRUE/BOOL_FALSE tokens) and bare constants /
 /// expressions are evaluated (error_reporting=E_ALL -> "30719"). The
 /// per-request loop used to apply the RAW pair, so `-d
@@ -1128,7 +1128,7 @@ fn resolve_ini_value(name: &str, raw_value: &str) -> (Option<String>, bool) {
         let found = ini::cfg_get_entry_ex(std::mem::transmute(name_zstr));
         zend_string_release(name_zstr);
         if crate::zend_type_core::ptr_is_present(found.is_null()) {
-            // configuration_hash holds parsed strings for top-level
+            // configuration_hash.get() holds parsed strings for top-level
             // entries (a `foo[bar]=baz` pair would be an array).
             let zv: *mut z::zval = std::mem::transmute(found);
             if ((*zv).u1.type_info & 0xFF) as i32 == z::IS_STRING {
@@ -1322,13 +1322,13 @@ pub unsafe fn set_executable_location(path: &str) {
 ///   php.ini file and no scan dir, like C).
 /// - `set_ini_entries`: the `sapi_module.ini_entries` buffer C builds
 ///   from HARDCODED_INI + the `-d` pairs (see `build_ini_entries`);
-///   `php_init_config` parses it last into `configuration_hash`, so
+///   `php_init_config` parses it last into `configuration_hash.get()`, so
 ///   `-d` overrides php.ini, and `zend_register_ini_entries_ex`
 ///   picks the values up as the entries' initial (global) values.
 ///   The CStrings are leaked, like `set_executable_location` above.
 ///   The e2e tests never call these (no php.ini, no -d at startup),
 ///   so `php_init_config` runs with a NULL override / NULL entries
-///   there and only fills `configuration_hash` if a php.ini happens
+///   there and only fills `configuration_hash.get()` if a php.ini happens
 ///   to be found on the search path (none is, in this tree).
 pub unsafe fn set_ini_file(path: &str) {
     let c = CString::new(path).unwrap().into_raw();
@@ -2293,7 +2293,7 @@ pub unsafe fn request_startup() {
     // Round 19: wire `zend_get_configuration_directive_p.get()` (the
     // zend_startup equivalent, Zend/zend.c:968 — the harness never
     // calls zend_startup). `zend_register_ini_entries_ex` reads each
-    // entry's initial value from `configuration_hash` through this
+    // entry's initial value from `configuration_hash.get()` through this
     // pointer (zend.rs:4010); with it NULL every entry registered
     // with its compiled-in default, so `-d include_path=.` was lost
     // on `ini_restore()` and `ini_get("date.timezone")` ignored the
@@ -2310,7 +2310,7 @@ pub unsafe fn request_startup() {
     }
     z::zend_get_configuration_directive_p.set(Some(get_configuration_directive_for_zend));
     // Round 27 (moved up from below, where round 25 put it):
-    // `zend_startup` (Zend/zend.c:974) sets `zend_getenv` from the
+    // `zend_startup` (Zend/zend.c:974) sets `zend_getenv.get()` from the
     // utility table (`zuf.getenv_function = sapi_getenv`,
     // main/main.c:2284) — before php_module_startup runs
     // php_init_config. The round-25 placement was AFTER the
@@ -2318,7 +2318,7 @@ pub unsafe fn request_startup() {
     // line) containing `${VAR}` aborted the process at startup:
     // php_init_config parses -d pairs through the real ini
     // parser, which expands `${VAR}` via `zend_ini_get_var` ->
-    // `zend_getenv.expect("non-null function pointer")` while the
+    // `(*zend_getenv.as_ptr()).expect("non-null function pointer")` while the
     // pointer was still NULL (e.g. `-d
     // default_charset=${HOME}` -> exit 134, panic in a function
     // that cannot unwind). Same class as the round-19
@@ -2329,7 +2329,7 @@ pub unsafe fn request_startup() {
     // zend_ini_get_var resolves the variable — exactly like the
     // oracle. Same signature, no transmute needed. Idempotent
     // assignment, safe to run on every request_startup.
-    z::zend_getenv = Some(crate::zend_alloc_shim::sapi_getenv);
+    z::zend_getenv.set(Some(crate::zend_alloc_shim::sapi_getenv));
     // Round 30: the main constants (`register_main_symbols`,
     // main/main_arginfo.h — PHP_VERSION/PHP_EOL/PHP_INT_MAX/PHP_OS/
     // PHP_OUTPUT_HANDLER_*/UPLOAD_ERR_* and 73 in all, plus PHP_SAPI
@@ -2353,7 +2353,7 @@ pub unsafe fn request_startup() {
     }
     // Round 19: run the translated `php_init_config` (main/php_ini.c)
     // — the round-9 hash-only init above is subsumed by it: it does
-    // the same `zend_hash_init(&configuration_hash, 8, NULL,
+    // the same `zend_hash_init(&*configuration_hash.as_ptr(), 8, NULL,
     // config_zval_dtor, true)` first (main/php_ini.c:418), which is
     // what keeps `cfg_get_entry("date.timezone")` (called by
     // `guess_timezone()` whenever no default timezone was set) from
@@ -2365,11 +2365,11 @@ pub unsafe fn request_startup() {
     // PHPRC / "." / binary-dir / PHP_CONFIG_FILE_PATH search),
     // the `PHP_INI_SCAN_DIR` scan dir (in alphabetical order,
     // later files overriding earlier ones, building
-    // `php_ini_scanned_files`), and finally `sapi_module.ini_entries`
+    // `php_ini_scanned_files.get()`), and finally `sapi_module.ini_entries`
     // (HARDCODED_INI + `-d` pairs, so `-d` overrides php.ini) —
     // plus `cfg_file_path` and `php_ini_opened_path.get()`. MUST run
     // before INI_INIT below: `zend_register_ini_entries_ex` reads
-    // each entry's initial value from `configuration_hash` via
+    // each entry's initial value from `configuration_hash.get()` via
     // `zend_get_configuration_directive`, so only values present
     // here become the entries' global values (that is what makes
     // `-d include_path=.` survive `ini_restore()`, and what
@@ -2381,7 +2381,7 @@ pub unsafe fn request_startup() {
     // with NULLs and finds no php.ini on the search path.
     // NOTE: `sapi_module.ini_defaults` (the CLI's display_errors=1)
     // is deliberately NOT set: the runner always passes
-    // `-d display_errors=1`, so it lands in `configuration_hash`
+    // `-d display_errors=1`, so it lands in `configuration_hash.get()`
     // via `ini_entries` anyway; a bare `php -n` would report
     // `get_cfg_var("display_errors")` as false instead of "1".
     static PHP_INIT_CONFIG: std::sync::Once = std::sync::Once::new();
@@ -2400,7 +2400,7 @@ pub unsafe fn request_startup() {
     // PG(allow_url_fopen/include) and FG(default_socket_timeout)
     // land on their C defaults — which is what lets the four
     // hand-set mirrors below go away. `zend_get_configuration_directive`
-    // reads `configuration_hash`, filled just above by
+    // reads `configuration_hash.get()`, filled just above by
     // `php_init_config` (round 19), so php.ini / `-d` values override
     // the defaults here. Once-only: re-registering would fail —
     // zend_hash_add_ptr rejects the duplicate name and unregisters
@@ -2530,7 +2530,7 @@ pub unsafe fn request_startup() {
         // Round 488: zlib GINIT, same round-33 rule.
         zb::zm_globals_ctor_zlib(zb::zlib_globals.as_ptr());
         // Round 489: session GINIT (zm_globals_ctor_ps), same rule.
-        sess::zm_globals_ctor_ps(&raw mut sess::ps_globals);
+        sess::zm_globals_ctor_ps(sess::ps_globals.as_ptr());
         // Round 490: sockets GINIT, same rule.
         sock::zm_globals_ctor_sockets(sock::sockets_globals.as_ptr());
         // Round 491: libxml GINIT, same rule.
@@ -2551,7 +2551,7 @@ pub unsafe fn request_startup() {
         // stripped from the per-request MINIT), same round-33
         // rule — before ini registration, whose on_modify handlers
         // write default_filter/default_filter_flags.
-        filt::php_filter_init_globals(&mut filt::filter_globals);
+        filt::php_filter_init_globals(&mut *filt::filter_globals.as_ptr());
         // Round 509: phar GINIT (zm_globals_ctor_phar), same
         // round-33 rule — before ini registration, whose
         // phar.cache_list on_modify writes phar_globals; also
@@ -2689,7 +2689,7 @@ pub unsafe fn request_startup() {
         // (zend_accel_register_ini_entries) after accel_globals_ctor
         // + zend_jit_init, so the on_modify handlers write into
         // freshly-constructed globals and read php.ini/-d values
-        // from configuration_hash. Registering it here (round 15)
+        // from (*configuration_hash.as_ptr()). Registering it here (round 15)
         // left accel_globals zeroed-but-written and, worse, the
         // accelerator itself never started: opcache.enable_cli=1
         // still reported "has not been properly started" (ecosystem
@@ -3094,7 +3094,7 @@ pub unsafe fn request_startup() {
     // apply_ini_entry (zend_alter_ini_entry), which marks
     // modified=1 and left five spurious `Default = ...` lines in
     // `--re Core`; deleting it outright broke 8 lib tests (they
-    // run with an empty configuration_hash, so registration
+    // run with an empty configuration_hash.get(), so registration
     // leaves the compiled-in defaults and error output came out
     // HTML-formatted). The CLI path is a no-op here: the startup
     // buffer already installed the values at registration. Gated
@@ -7072,7 +7072,7 @@ pub unsafe fn request_startup() {
         // zend_get_module_version("standard"), which needs
         // the module registry filled (it is, by MINIT time);
         // zend_register_ini_entries_ex still reads -d/php.ini
-        // values from configuration_hash, so xdebug.mode and
+        // values from configuration_hash.get(), so xdebug.mode and
         // friends apply exactly as in C's MINIT registration.
         xdebug::php_xdebug_init_globals(&raw mut xdebug::xdebug_globals);
         let xdebug_ini =
@@ -7112,7 +7112,7 @@ pub unsafe fn request_startup() {
     // so no hooks were installed and the reset point must not
     // re-install them (xdebug_old_execute_ex would be NULL;
     // C with xdebug.mode=off leaves JIT enabled).
-    if xdebug::xdebug_global_mode != 0 {
+    if xdebug::xdebug_global_mode.get() != 0 {
         XDEBUG_HOOKS_INSTALLED.store(true, std::sync::atomic::Ordering::SeqCst);
     }
     // RINIT runs at the zend_activate_modules site below
@@ -7371,7 +7371,7 @@ pub unsafe fn request_startup() {
     // zend_printf_to_smart_string wiring that used to live here
     // moved up above the php_init_config Once — php_init_config
     // needs zend_printf_to_smart_string wired first.)
-    // (Round 27: the zend_getenv wiring that used to live here
+    // (Round 27: the zend_getenv.get() wiring that used to live here
     // moved up above the php_init_config Once for the same
     // reason — a ${VAR} in a -d pair or php.ini line aborted
     // startup on the None expect; see the note up there.)
@@ -7403,7 +7403,7 @@ pub unsafe fn request_startup() {
     z::zend_message_dispatcher_p.set(Some(mm::php_message_handler_for_zend));
     // Round 11: mirror `zend_startup` (Zend/zend.c) calling
     // `zend_startup_system_id()` — it inits the MD5 context that
-    // the real `zend_add_system_entropy` (zend_system_id.c, landed
+    // the real `zend_add_system_entropy` ((*zend_system_id.as_ptr()).c, landed
     // this round; the round-10 hand-written no-op is deleted) feeds.
     // Must run BEFORE zend_optimizer_startup below:
     // `zend_func_info_startup` calls `zend_add_system_entropy`
@@ -7433,7 +7433,7 @@ pub unsafe fn request_startup() {
     // extension (zm_startup_zend_accelerator ->
     // start_accel_extension), zend_startup_extensions() runs
     // accel_startup (globals ctor, zend_jit_init no-op, ini table
-    // registration reading configuration_hash, the enable_cli CLI
+    // registration reading configuration_hash.get(), the enable_cli CLI
     // check, zend_post_startup_cb = accel_post_startup), then
     // zend_post_startup() dispatches accel_post_startup (SHM,
     // compile/stream/resolve hooks over the phar hooks installed by
@@ -7580,7 +7580,7 @@ pub unsafe fn request_startup() {
         // zend_finalize_system_id, then zend_post_startup
         // (accel_post_startup reads the id for the file cache
         // path/log). The harness only ran startup_system_id, so
-        // zend_system_id stayed all-zero and every file-cache
+        // zend_system_id.get() stayed all-zero and every file-cache
         // path collapsed to the cache directory itself
         // (gh17733). disable_functions must be applied before
         // finalize so the function-table entropy differs per
@@ -7788,7 +7788,7 @@ pub unsafe fn request_startup() {
     // (main/main.c:2426-2497): `module_initialized = true`, then the
     // deprecated/removed-directive check ("Check for deprecated
     // directives"), which reads the php.ini / -d values from
-    // configuration_hash (filled by php_init_config above). It used
+    // configuration_hash.get() (filled by php_init_config above). It used
     // to run in run_script_inner after the -d loop — i.e. after
     // request startup had begun (during_request_startup=true, the
     // capture cleared) — so under -S a removed directive killed the
@@ -9359,7 +9359,7 @@ fn ini_constant_string(name: &str) -> String {
 
 /// Look up one `${VAR}` name the way C's zend_ini_get_var does
 /// (Zend/zend_ini_parser.y:176): a configuration directive first,
-/// then the process environment (via zend_getenv, then libc getenv),
+/// then the process environment (via zend_getenv.get(), then libc getenv),
 /// then the `:-` fallback, else "". In the harness zend_getenv is
 /// sapi_getenv, which returns NULL for the CLI SAPI (sapi_module.
 /// getenv is never set — see its note), so the environment step goes
@@ -11006,7 +11006,7 @@ unsafe fn set_argn_argi(line: &[u8], index: i64) {
 /// of php_module_startup (main/main.c:2432-2497, "Check for deprecated
 /// directives"), AFTER `module_initialized = true` (main.c:2426) and
 /// after every MINIT, reading the php.ini / -d values with
-/// cfg_get_long() from configuration_hash. Once per process, like C's
+/// cfg_get_long() from (*configuration_hash.as_ptr()). Once per process, like C's
 /// one php_module_startup: a second run would re-print the
 /// allow_url_include deprecation (and, in the lib-test process, the
 /// guard also keeps the later run_script_inner calls from re-firing
@@ -11149,11 +11149,11 @@ unsafe fn check_deprecated_removed_directives() {
     ];
     for (level, phrase, name) in directive_checks {
         // Round 19: C reads these with cfg_get_long() (main/main.c),
-        // i.e. from configuration_hash — the raw php.ini / -d values,
+        // i.e. from configuration_hash.get() — the raw php.ini / -d values,
         // NOT the live ini entries. That matters for removed
         // directives, which have no entry at all: -d magic_quotes_gpc=1
         // must still fatal (get_cfg_var_variation8), and it only
-        // lands in configuration_hash (via php_init_config's
+        // lands in configuration_hash.get() (via php_init_config's
         // ini_entries parse). Round 18 used zend_ini_long() on the
         // live table because the hash was never filled; now that
         // php_init_config runs (see request_startup), use the C
@@ -11450,7 +11450,7 @@ unsafe fn run_script_inner(
     mm::php_harness_module_startup_begin();
     for (name, value) in ini {
         // Round 25: resolve the pair through the startup buffer when
-        // it went through php_init_config (configuration_hash holds
+        // it went through php_init_config (configuration_hash.get() holds
         // the parser-normalized value: "on" -> "1", E_ALL -> "30719");
         // fall back to the raw pair for the lib-test path, where the
         // startup buffer never saw it. C's CLI never re-applies -d
@@ -11479,7 +11479,7 @@ unsafe fn run_script_inner(
         {
             continue;
         }
-        // Round 28: a pair NOT in configuration_hash in the CLI /
+        // Round 28: a pair NOT in configuration_hash.get() in the CLI /
         // server path (sapi_module.ini_entries is set: set_ini_entries
         // ran) went through the startup buffer but the parse stored
         // nothing for it — either its own parse failed, or an earlier
@@ -11510,7 +11510,7 @@ unsafe fn run_script_inner(
         }
         // Round 17: a failed -d is SILENT in the C CLI — no
         // "cannot set ini" message. Unknown names are accepted into
-        // configuration_hash, and known names with invalid values
+        // configuration_hash.get(), and known names with invalid values
         // fail inside their own on_modify (which already warned, e.g.
         // the date.timezone "Invalid ... value" warning); the CLI
         // prints nothing extra for either. The harness used to

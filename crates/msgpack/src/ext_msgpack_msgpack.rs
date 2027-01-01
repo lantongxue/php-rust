@@ -954,7 +954,7 @@ pub unsafe fn ps_srlzr_encode_msgpack() -> *mut zend_string {
     msgpack_serialize_var_init(&raw mut var_hash);
     msgpack_serialize_zval(
         &raw mut buf,
-        &raw mut ps_globals.http_session_vars,
+        &raw mut (*ps_globals.as_ptr()).http_session_vars,
         var_hash as *mut HashTable,
     );
     msgpack_serialize_var_destroy(&raw mut var_hash);

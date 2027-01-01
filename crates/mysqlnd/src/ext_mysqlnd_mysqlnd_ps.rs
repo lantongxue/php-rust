@@ -4248,7 +4248,7 @@ pub unsafe fn mysqlnd_mysqlnd_stmt_free_result_bind_pub(
             .expect("non-null function pointer")(result_bind as *mut ::core::ffi::c_void);
     }
 }
-pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
+pub static mysqlnd_mysqlnd_stmt_methods: php_zend_helpers::SyncCell<st_mysqlnd_stmt_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_stmt_methods {
         prepare: Some(
             mysqlnd_mysqlnd_stmt_prepare_pub
@@ -4419,12 +4419,12 @@ pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
                ,
         ),
     }
-};
+});
 pub unsafe fn _mysqlnd_init_ps_subsystem() {
     mysqlnd_plugin_methods_xetters
         .statement
         .set
-        .expect("non-null function pointer")(&raw mut mysqlnd_mysqlnd_stmt_methods);
+        .expect("non-null function pointer")(mysqlnd_mysqlnd_stmt_methods.as_ptr());
     _mysqlnd_init_ps_fetch_subsystem();
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

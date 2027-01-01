@@ -209,7 +209,7 @@ unsafe fn fpm_child_close(
 unsafe fn fpm_child_link(mut child: *mut fpm_child_s) {
     let mut wp: *mut fpm_worker_pool_s = (*child).wp;
     (*wp).running_children += 1;
-    fpm_globals.running_children += 1;
+    (*fpm_globals.as_ptr()).running_children += 1;
     (*child).next = (*wp).children;
     if php_zend_type_core::ptr_is_present((*child).next.is_null()) {
         (*(*child).next).prev = child;
@@ -219,7 +219,7 @@ unsafe fn fpm_child_link(mut child: *mut fpm_child_s) {
 }
 unsafe fn fpm_child_unlink(mut child: *mut fpm_child_s) {
     (*(*child).wp).running_children -= 1;
-    fpm_globals.running_children -= 1;
+    (*fpm_globals.as_ptr()).running_children -= 1;
     if php_zend_type_core::ptr_is_present((*child).prev.is_null()) {
         (*(*child).prev).next = (*child).next;
     } else {
@@ -252,7 +252,7 @@ pub unsafe fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
     return child;
 }
 unsafe fn fpm_child_cloexec() -> ::core::ffi::c_int {
-    let mut attrs: ::core::ffi::c_int = fcntl(fpm_globals.listening_socket, F_GETFD);
+    let mut attrs: ::core::ffi::c_int = fcntl((*fpm_globals.as_ptr()).listening_socket, F_GETFD);
     if 0 as ::core::ffi::c_int > attrs {
         zlog_ex(
             b"fpm_child_cloexec\0" as *const u8 as *const ::core::ffi::c_char,
@@ -265,7 +265,7 @@ unsafe fn fpm_child_cloexec() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     if 0 as ::core::ffi::c_int
-        > fcntl(fpm_globals.listening_socket, F_SETFD, attrs | FD_CLOEXEC)
+        > fcntl((*fpm_globals.as_ptr()).listening_socket, F_SETFD, attrs | FD_CLOEXEC)
     {
         zlog_ex(
             b"fpm_child_cloexec\0" as *const u8 as *const ::core::ffi::c_char,
@@ -279,8 +279,8 @@ unsafe fn fpm_child_cloexec() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 unsafe fn fpm_child_init(mut wp: *mut fpm_worker_pool_s) {
-    fpm_globals.max_requests = (*(*wp).config).pm_max_requests;
-    fpm_globals.listening_socket = dup((*wp).listening_socket);
+    (*fpm_globals.as_ptr()).max_requests = (*(*wp).config).pm_max_requests;
+    (*fpm_globals.as_ptr()).listening_socket = dup((*wp).listening_socket);
     if 0 as ::core::ffi::c_int > fpm_stdio_init_child(wp)
         || 0 as ::core::ffi::c_int > fpm_log_init_child(wp)
         || 0 as ::core::ffi::c_int > fpm_status_init_child(wp)
@@ -480,10 +480,10 @@ pub unsafe fn fpm_children_bury() {
                 1 as ::core::ffi::c_int,
                 0 as ::core::ffi::c_int,
             );
-            if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
+            if php_zend_type_core::value_is_nonzero((*fpm_globals.as_ptr()).is_child) {
                 break;
             }
-        } else if fpm_globals.parent_pid == 1 as ::core::ffi::c_int {
+        } else if (*fpm_globals.as_ptr()).parent_pid == 1 as ::core::ffi::c_int {
             zlog_ex(
                 b"fpm_children_bury\0" as *const u8 as *const ::core::ffi::c_char,
                 351 as ::core::ffi::c_int,
@@ -586,7 +586,7 @@ pub unsafe extern "C" fn fpm_children_make(
     }
     while fpm_pctl_can_spawn_children() != 0 && (*wp).running_children < max
         && (fpm_global_config.process_max < 1 as ::core::ffi::c_int
-            || fpm_globals.running_children < fpm_global_config.process_max)
+            || (*fpm_globals.as_ptr()).running_children < fpm_global_config.process_max)
     {
         warned = 0 as ::core::ffi::c_int;
         child = fpm_resources_prepare(wp);
@@ -612,7 +612,7 @@ pub unsafe extern "C" fn fpm_children_make(
         match pid {
             0 => {
                 fpm_child_resources_use(child);
-                fpm_globals.is_child = 1 as ::core::ffi::c_int;
+                (*fpm_globals.as_ptr()).is_child = 1 as ::core::ffi::c_int;
                 fpm_child_init(wp);
                 return 0 as ::core::ffi::c_int;
             }
@@ -662,7 +662,7 @@ pub unsafe extern "C" fn fpm_children_make(
         }
     }
     if php_zend_type_core::value_is_zero(warned) && fpm_global_config.process_max > 0 as ::core::ffi::c_int
-        && fpm_globals.running_children >= fpm_global_config.process_max
+        && (*fpm_globals.as_ptr()).running_children >= fpm_global_config.process_max
     {
         if (*wp).running_children < max {
             warned = 1 as ::core::ffi::c_int;

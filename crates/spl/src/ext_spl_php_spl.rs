@@ -618,8 +618,7 @@ pub const STREAM_OPEN_FOR_INCLUDE: ::core::ffi::c_int = 0x80 as ::core::ffi::c_i
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 static mut spl_autoload_extensions: *mut zend_string =
     ::core::ptr::null::<zend_string>() as *mut zend_string;
-static mut spl_autoload_functions: *mut HashTable =
-    ::core::ptr::null::<HashTable>() as *mut HashTable;
+static spl_autoload_functions: php_zend_helpers::SyncCell<*mut HashTable> = php_zend_helpers::SyncCell::new(::core::ptr::null::<HashTable>() as *mut HashTable);
 pub const SPL_DEFAULT_FILE_EXTENSIONS: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b".inc,.php\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn spl_find_ce_by_name(
@@ -1597,14 +1596,14 @@ pub unsafe fn spl_perform_autoload(
     mut class_name: *mut zend_string,
     mut lc_name: *mut zend_string,
 ) -> *mut zend_class_entry {
-    if php_zend_type_core::ptr_is_absent(spl_autoload_functions.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*spl_autoload_functions.as_ptr()).is_null()) {
         return ::core::ptr::null_mut::<zend_class_entry>();
     }
     let mut pos: HashPosition = 0;
-    zend_hash_internal_pointer_reset_ex(spl_autoload_functions, &raw mut pos);
+    zend_hash_internal_pointer_reset_ex(spl_autoload_functions.get(), &raw mut pos);
     loop {
         let mut alfi: *mut autoload_func_info =
-            zend_hash_get_current_data_ptr_ex(spl_autoload_functions, &raw mut pos)
+            zend_hash_get_current_data_ptr_ex(spl_autoload_functions.get(), &raw mut pos)
                 as *mut autoload_func_info;
         if php_zend_type_core::ptr_is_absent(alfi.is_null()) {
             break;
@@ -1758,7 +1757,7 @@ pub unsafe fn spl_perform_autoload(
                 return ce;
             }
         }
-        zend_hash_move_forward_ex(spl_autoload_functions, &raw mut pos);
+        zend_hash_move_forward_ex(spl_autoload_functions.get(), &raw mut pos);
     }
     return ::core::ptr::null_mut::<zend_class_entry>();
 }
@@ -1783,11 +1782,11 @@ pub unsafe fn zif_spl_autoload_call(
 unsafe fn spl_find_registered_function(
     mut find_alfi: *mut autoload_func_info,
 ) -> *mut Bucket {
-    if php_zend_type_core::ptr_is_absent(spl_autoload_functions.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*spl_autoload_functions.as_ptr()).is_null()) {
         return ::core::ptr::null_mut::<Bucket>();
     }
     let mut alfi: *mut autoload_func_info = ::core::ptr::null_mut::<autoload_func_info>();
-    let mut __ht: *const HashTable = spl_autoload_functions;
+    let mut __ht: *const HashTable = spl_autoload_functions.get();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -1994,8 +1993,8 @@ pub unsafe fn zif_spl_autoload_register(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if php_zend_type_core::ptr_is_absent(spl_autoload_functions.is_null()) {
-        spl_autoload_functions = (if false {
+    if php_zend_type_core::ptr_is_absent((*spl_autoload_functions.as_ptr()).is_null()) {
+        spl_autoload_functions.set((if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2063,14 +2062,14 @@ pub unsafe fn zif_spl_autoload_register(
             }
         } else {
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
-        }) as *mut HashTable;
+        }) as *mut HashTable);
         _zend_hash_init(
-            spl_autoload_functions,
+            spl_autoload_functions.get(),
             1 as uint32_t,
             Some(autoload_func_info_zval_dtor),
             false,
         );
-        zend_hash_real_init_mixed(spl_autoload_functions);
+        zend_hash_real_init_mixed(spl_autoload_functions.get());
     }
     if php_zend_type_core::value_is_nonzero(fci.size) {
         if php_zend_type_core::ptr_is_absent(fcc.function_handler.is_null()) {
@@ -2267,32 +2266,32 @@ pub unsafe fn zif_spl_autoload_register(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
-    zend_hash_next_index_insert_ptr(spl_autoload_functions, alfi as *mut ::core::ffi::c_void);
+    zend_hash_next_index_insert_ptr(spl_autoload_functions.get(), alfi as *mut ::core::ffi::c_void);
     if php_zend_type_core::value_is_nonzero(prepend as ::core::ffi::c_int)
-        && (*spl_autoload_functions).nNumOfElements > 1 as uint32_t
+        && (*spl_autoload_functions.get()).nNumOfElements > 1 as uint32_t
     {
-        let mut tmp: Bucket = *(*spl_autoload_functions).c2rust_unnamed.arData.offset(
-            (*spl_autoload_functions)
+        let mut tmp: Bucket = *(*spl_autoload_functions.get()).c2rust_unnamed.arData.offset(
+            (*spl_autoload_functions.get())
                 .nNumUsed
                 .wrapping_sub(1 as uint32_t) as isize,
         );
         memmove(
-            (*spl_autoload_functions)
+            (*spl_autoload_functions.get())
                 .c2rust_unnamed
                 .arData
                 .offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-            (*spl_autoload_functions).c2rust_unnamed.arData as *const ::core::ffi::c_void,
+            (*spl_autoload_functions.get()).c2rust_unnamed.arData as *const ::core::ffi::c_void,
             (::core::mem::size_of::<Bucket>() as size_t).wrapping_mul(
-                (*spl_autoload_functions)
+                (*spl_autoload_functions.get())
                     .nNumUsed
                     .wrapping_sub(1 as uint32_t) as size_t,
             ),
         );
-        *(*spl_autoload_functions)
+        *(*spl_autoload_functions.get())
             .c2rust_unnamed
             .arData
             .offset(0 as ::core::ffi::c_int as isize) = tmp;
-        zend_hash_rehash(spl_autoload_functions);
+        zend_hash_rehash(spl_autoload_functions.get());
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
@@ -2410,8 +2409,8 @@ pub unsafe fn zif_spl_autoload_unregister(
         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             return;
         }
-        if php_zend_type_core::ptr_is_present(spl_autoload_functions.is_null()) {
-            zend_hash_clean(spl_autoload_functions);
+        if php_zend_type_core::ptr_is_present((*spl_autoload_functions.as_ptr()).is_null()) {
+            zend_hash_clean(spl_autoload_functions.get());
         }
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
@@ -2430,7 +2429,7 @@ pub unsafe fn zif_spl_autoload_unregister(
     let mut p: *mut Bucket = spl_find_registered_function(alfi);
     autoload_func_info_destroy(alfi);
     if php_zend_type_core::ptr_is_present(p.is_null()) {
-        zend_hash_del_bucket(spl_autoload_functions, p);
+        zend_hash_del_bucket(spl_autoload_functions.get(), p);
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
@@ -2465,8 +2464,8 @@ pub unsafe fn zif_spl_autoload_functions(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if php_zend_type_core::ptr_is_present(spl_autoload_functions.is_null()) {
-        let mut __ht: *const HashTable = spl_autoload_functions;
+    if php_zend_type_core::ptr_is_present((*spl_autoload_functions.as_ptr()).is_null()) {
+        let mut __ht: *const HashTable = spl_autoload_functions.get();
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
@@ -3594,7 +3593,7 @@ pub unsafe fn zm_activate_spl(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     spl_autoload_extensions = ::core::ptr::null_mut::<zend_string>();
-    spl_autoload_functions = ::core::ptr::null_mut::<HashTable>();
+    spl_autoload_functions.set(::core::ptr::null_mut::<HashTable>());
     return SUCCESS;
 }
 pub unsafe fn zm_deactivate_spl(
@@ -3608,84 +3607,84 @@ pub unsafe fn zm_deactivate_spl(
         );
         spl_autoload_extensions = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present(spl_autoload_functions.is_null()) {
-        zend_hash_destroy(spl_autoload_functions);
+    if php_zend_type_core::ptr_is_present((*spl_autoload_functions.as_ptr()).is_null()) {
+        zend_hash_destroy(spl_autoload_functions.get());
         if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
-                _efree_8(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_8(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
-                _efree_16(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_16(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 24 as usize {
-                _efree_24(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_24(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 32 as usize {
-                _efree_32(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_32(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 40 as usize {
-                _efree_40(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_40(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 48 as usize {
-                _efree_48(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_48(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 56 as usize {
-                _efree_56(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_56(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 64 as usize {
-                _efree_64(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_64(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 80 as usize {
-                _efree_80(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_80(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 96 as usize {
-                _efree_96(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_96(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 112 as usize {
-                _efree_112(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_112(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 128 as usize {
-                _efree_128(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_128(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 160 as usize {
-                _efree_160(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_160(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 192 as usize {
-                _efree_192(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_192(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 224 as usize {
-                _efree_224(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_224(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 256 as usize {
-                _efree_256(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_256(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 320 as usize {
-                _efree_320(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_320(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 384 as usize {
-                _efree_384(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_384(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 448 as usize {
-                _efree_448(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_448(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 512 as usize {
-                _efree_512(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_512(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 640 as usize {
-                _efree_640(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_640(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 768 as usize {
-                _efree_768(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_768(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 896 as usize {
-                _efree_896(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_896(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1024 as usize {
-                _efree_1024(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_1024(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1280 as usize {
-                _efree_1280(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_1280(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1536 as usize {
-                _efree_1536(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_1536(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1792 as usize {
-                _efree_1792(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_1792(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 2048 as usize {
-                _efree_2048(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_2048(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 2560 as usize {
-                _efree_2560(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_2560(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 3072 as usize {
-                _efree_3072(spl_autoload_functions as *mut ::core::ffi::c_void);
+                _efree_3072(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= ZEND_MM_MAX_LARGE_SIZE {
                 _efree_large(
-                    spl_autoload_functions as *mut ::core::ffi::c_void,
+                    spl_autoload_functions.get() as *mut ::core::ffi::c_void,
                     ::core::mem::size_of::<HashTable>() as size_t,
                 );
             } else {
                 _efree_huge(
-                    spl_autoload_functions as *mut ::core::ffi::c_void,
+                    spl_autoload_functions.get() as *mut ::core::ffi::c_void,
                     ::core::mem::size_of::<HashTable>() as size_t,
                 );
             }
         } else {
-            _efree(spl_autoload_functions as *mut ::core::ffi::c_void);
+            _efree(spl_autoload_functions.get() as *mut ::core::ffi::c_void);
         }
-        spl_autoload_functions = ::core::ptr::null_mut::<HashTable>();
+        spl_autoload_functions.set(::core::ptr::null_mut::<HashTable>());
     }
     return SUCCESS;
 }

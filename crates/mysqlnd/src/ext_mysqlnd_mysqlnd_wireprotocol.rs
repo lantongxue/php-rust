@@ -4528,7 +4528,7 @@ pub unsafe fn php_mysqlnd_rowp_read_binary_protocol(
                 );
                 return FAIL;
             }
-            mysqlnd_ps_fetch_functions[type_0 as usize]
+            (*mysqlnd_ps_fetch_functions.as_ptr())[type_0 as usize]
                 .func
                 .expect("non-null function pointer")(
                 current_field,
@@ -4740,7 +4740,7 @@ pub unsafe fn php_mysqlnd_rowp_read_text_protocol(
             return FAIL;
         } else {
             let mut perm_bind: st_mysqlnd_perm_bind =
-                mysqlnd_ps_fetch_functions[(*fields_metadata.offset(i as isize)).type_0 as usize];
+                (*mysqlnd_ps_fetch_functions.as_ptr())[(*fields_metadata.offset(i as isize)).type_0 as usize];
             if mysqlnd_globals.collect_statistics {
                 let mut statistic: enum_mysqlnd_collected_stats = STAT_BYTES_SENT;
                 match (*fields_metadata.offset(i as isize)).type_0 as ::core::ffi::c_uint {

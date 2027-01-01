@@ -1130,7 +1130,7 @@ pub unsafe fn phar_find_in_include_path(
         ) as *mut phar_archive_data;
         if php_zend_type_core::ptr_is_absent((*pphar).is_null()) && phar_globals.manifest_cached as ::core::ffi::c_int != 0
         {
-            *pphar = zend_hash_str_find_ptr(&raw mut cached_phars, arch, arch_len)
+            *pphar = zend_hash_str_find_ptr(cached_phars.as_ptr(), arch, arch_len)
                 as *mut phar_archive_data;
         }
         _efree(arch as *mut ::core::ffi::c_void);
@@ -2629,7 +2629,7 @@ pub unsafe fn phar_get_archive(
                         if phar_globals.manifest_cached as ::core::ffi::c_int != 0
                             && {
                                 fd_ptr = zend_hash_str_find_ptr(
-                                    &raw mut cached_phars,
+                                    cached_phars.as_ptr(),
                                     fname,
                                     fname_len,
                                 ) as *mut phar_archive_data;
@@ -2719,7 +2719,7 @@ pub unsafe fn phar_get_archive(
                             if !(phar_globals.manifest_cached as ::core::ffi::c_int != 0
                                 && {
                                     fd_ptr = zend_hash_str_find_ptr(
-                                        &raw mut cached_phars,
+                                        cached_phars.as_ptr(),
                                         fname,
                                         fname_len,
                                     ) as *mut phar_archive_data;

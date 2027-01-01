@@ -985,8 +985,8 @@ pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"Additional .ini files parsed\0" as *const u8 as *const ::core::ffi::c_char,
-            if php_zend_type_core::ptr_is_present(php_ini_scanned_files.is_null()) {
-                php_ini_scanned_files as *const ::core::ffi::c_char
+            if php_zend_type_core::ptr_is_present((*php_ini_scanned_files.as_ptr()).is_null()) {
+                php_ini_scanned_files.get() as *const ::core::ffi::c_char
             } else {
                 b"(none)\0" as *const u8 as *const ::core::ffi::c_char
             },
@@ -2068,8 +2068,8 @@ pub unsafe fn zif_php_ini_scanned_files(
         zend_wrong_parameters_none_error();
         return;
     }
-    if php_zend_type_core::ptr_is_present(php_ini_scanned_files.is_null()) {
-        let mut _s: *const ::core::ffi::c_char = php_ini_scanned_files;
+    if php_zend_type_core::ptr_is_present((*php_ini_scanned_files.as_ptr()).is_null()) {
+        let mut _s: *const ::core::ffi::c_char = php_ini_scanned_files.get();
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
             zend_string_init(_s, strlen(_s), false) as *mut zend_string;

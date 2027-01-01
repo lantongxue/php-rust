@@ -806,10 +806,10 @@ unsafe fn zend_file_cache_serialize_hash(
             if zval_get_type(&raw mut (*p_0).val) as ::core::ffi::c_int != IS_UNDEF {
                 if php_zend_type_core::ptr_is_present((*p_0).key.is_null()) {
                     if (*p_0).key as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*p_0).key as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char
                     {
                         (*p_0).key = zend_file_cache_serialize_interned(
@@ -932,10 +932,10 @@ unsafe fn zend_file_cache_serialize_zval(
             {
                 if php_zend_type_core::ptr_is_present((*zv).value.str_0.is_null()) {
                     if (*zv).value.str_0 as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*zv).value.str_0 as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char
                     {
                         (*zv).value.str_0 = zend_file_cache_serialize_interned(
@@ -1039,9 +1039,9 @@ unsafe fn zend_file_cache_serialize_attribute(
     }
     if php_zend_type_core::ptr_is_present((*attr).name.is_null()) {
         if (*attr).name as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*attr).name as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*attr).name =
                 zend_file_cache_serialize_interned((*attr).name, info) as *mut zend_string;
@@ -1054,9 +1054,9 @@ unsafe fn zend_file_cache_serialize_attribute(
     }
     if php_zend_type_core::ptr_is_present((*attr).lcname.is_null()) {
         if (*attr).lcname as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*attr).lcname as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*attr).lcname =
                 zend_file_cache_serialize_interned((*attr).lcname, info) as *mut zend_string;
@@ -1069,9 +1069,9 @@ unsafe fn zend_file_cache_serialize_attribute(
     }
     if php_zend_type_core::ptr_is_present((*attr).validation_error.is_null()) {
         if (*attr).validation_error as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*attr).validation_error as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*attr).validation_error =
                 zend_file_cache_serialize_interned((*attr).validation_error, info)
@@ -1092,10 +1092,10 @@ unsafe fn zend_file_cache_serialize_attribute(
         {
             if (*(&raw mut (*attr).args as *mut zend_attribute_arg).offset(i as isize)).name
                 as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*(&raw mut (*attr).args as *mut zend_attribute_arg).offset(i as isize)).name
                     as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
             {
                 let ref mut fresh8 =
                     (*(&raw mut (*attr).args as *mut zend_attribute_arg).offset(i as isize)).name;
@@ -1153,9 +1153,9 @@ unsafe fn zend_file_cache_serialize_type(
         let mut type_name: *mut zend_string = (*type_0).ptr as *mut zend_string;
         if php_zend_type_core::ptr_is_present(type_name.is_null()) {
             if type_name as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && (type_name as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
             {
                 type_name = zend_file_cache_serialize_interned(type_name, info) as *mut zend_string;
             } else {
@@ -1221,9 +1221,9 @@ unsafe fn zend_file_cache_serialize_op_array(
             }
             if php_zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
                 if (*op_array).function_name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*op_array).function_name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     (*op_array).function_name =
                         zend_file_cache_serialize_interned((*op_array).function_name, info)
@@ -1238,9 +1238,9 @@ unsafe fn zend_file_cache_serialize_op_array(
             }
             if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
                 if (*op_array).filename as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*op_array).filename as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     (*op_array).filename =
                         zend_file_cache_serialize_interned((*op_array).filename, info)
@@ -1269,9 +1269,9 @@ unsafe fn zend_file_cache_serialize_op_array(
             }
             if php_zend_type_core::ptr_is_present((*op_array).doc_comment.is_null()) {
                 if (*op_array).doc_comment as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*op_array).doc_comment as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     (*op_array).doc_comment =
                         zend_file_cache_serialize_interned((*op_array).doc_comment, info)
@@ -1485,10 +1485,10 @@ unsafe fn zend_file_cache_serialize_op_array(
             {
                 if php_zend_type_core::ptr_is_present((*p_0).name.is_null()) {
                     if (*p_0).name as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*p_0).name as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char
                     {
                         (*p_0).name = zend_file_cache_serialize_interned((*p_0).name, info)
@@ -1525,10 +1525,10 @@ unsafe fn zend_file_cache_serialize_op_array(
             if !(*p_1 as *mut ::core::ffi::c_char <= (*script).size as *mut ::core::ffi::c_char) {
                 if php_zend_type_core::ptr_is_present((*p_1).is_null()) {
                     if *p_1 as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && (*p_1 as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char
                     {
                         *p_1 = zend_file_cache_serialize_interned(*p_1, info) as *mut zend_string;
@@ -1579,9 +1579,9 @@ unsafe fn zend_file_cache_serialize_op_array(
     }
     if php_zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
         if (*op_array).function_name as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*op_array).function_name as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*op_array).function_name =
                 zend_file_cache_serialize_interned((*op_array).function_name, info)
@@ -1596,9 +1596,9 @@ unsafe fn zend_file_cache_serialize_op_array(
     }
     if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
         if (*op_array).filename as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*op_array).filename as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*op_array).filename =
                 zend_file_cache_serialize_interned((*op_array).filename, info) as *mut zend_string;
@@ -1623,9 +1623,9 @@ unsafe fn zend_file_cache_serialize_op_array(
     }
     if php_zend_type_core::ptr_is_present((*op_array).doc_comment.is_null()) {
         if (*op_array).doc_comment as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*op_array).doc_comment as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*op_array).doc_comment =
                 zend_file_cache_serialize_interned((*op_array).doc_comment, info)
@@ -1731,9 +1731,9 @@ unsafe fn zend_file_cache_serialize_prop_info(
             }
             if php_zend_type_core::ptr_is_present((*prop).name.is_null()) {
                 if (*prop).name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*prop).name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     (*prop).name =
                         zend_file_cache_serialize_interned((*prop).name, info) as *mut zend_string;
@@ -1748,10 +1748,10 @@ unsafe fn zend_file_cache_serialize_prop_info(
             if php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null()) {
                 if php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null()) {
                     if (*prop).doc_comment as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*prop).doc_comment as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char
                     {
                         (*prop).doc_comment =
@@ -1876,10 +1876,10 @@ unsafe fn zend_file_cache_serialize_class_constant(
             if php_zend_type_core::ptr_is_present((*c).doc_comment.is_null()) {
                 if php_zend_type_core::ptr_is_present((*c).doc_comment.is_null()) {
                     if (*c).doc_comment as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*c).doc_comment as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char
                     {
                         (*c).doc_comment =
@@ -1945,9 +1945,9 @@ unsafe fn zend_file_cache_serialize_class(
     }
     if php_zend_type_core::ptr_is_present((*ce).name.is_null()) {
         if (*ce).name as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*ce).name as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*ce).name = zend_file_cache_serialize_interned((*ce).name, info) as *mut zend_string;
         } else {
@@ -1961,9 +1961,9 @@ unsafe fn zend_file_cache_serialize_class(
         if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
             if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null()) {
                 if (*ce).c2rust_unnamed.parent_name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*ce).c2rust_unnamed.parent_name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     (*ce).c2rust_unnamed.parent_name =
                         zend_file_cache_serialize_interned((*ce).c2rust_unnamed.parent_name, info)
@@ -2046,9 +2046,9 @@ unsafe fn zend_file_cache_serialize_class(
     );
     if php_zend_type_core::ptr_is_present((*ce).info.user.filename.is_null()) {
         if (*ce).info.user.filename as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*ce).info.user.filename as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*ce).info.user.filename =
                 zend_file_cache_serialize_interned((*ce).info.user.filename, info)
@@ -2063,9 +2063,9 @@ unsafe fn zend_file_cache_serialize_class(
     }
     if php_zend_type_core::ptr_is_present((*ce).doc_comment.is_null()) {
         if (*ce).doc_comment as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*ce).doc_comment as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*ce).doc_comment =
                 zend_file_cache_serialize_interned((*ce).doc_comment, info) as *mut zend_string;
@@ -2161,9 +2161,9 @@ unsafe fn zend_file_cache_serialize_class(
         while i_0 < (*ce).num_interfaces {
             if !(*interface_names.offset(i_0 as isize)).name.is_null() {
                 if (*interface_names.offset(i_0 as isize)).name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*interface_names.offset(i_0 as isize)).name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     let ref mut fresh14 = (*interface_names.offset(i_0 as isize)).name;
                     *fresh14 = zend_file_cache_serialize_interned(
@@ -2181,9 +2181,9 @@ unsafe fn zend_file_cache_serialize_class(
             }
             if !(*interface_names.offset(i_0 as isize)).lc_name.is_null() {
                 if (*interface_names.offset(i_0 as isize)).lc_name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*interface_names.offset(i_0 as isize)).lc_name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     let ref mut fresh16 = (*interface_names.offset(i_0 as isize)).lc_name;
                     *fresh16 = zend_file_cache_serialize_interned(
@@ -2221,9 +2221,9 @@ unsafe fn zend_file_cache_serialize_class(
         while i_1 < (*ce).num_traits {
             if !(*trait_names.offset(i_1 as isize)).name.is_null() {
                 if (*trait_names.offset(i_1 as isize)).name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*trait_names.offset(i_1 as isize)).name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     let ref mut fresh18 = (*trait_names.offset(i_1 as isize)).name;
                     *fresh18 = zend_file_cache_serialize_interned(
@@ -2241,9 +2241,9 @@ unsafe fn zend_file_cache_serialize_class(
             }
             if !(*trait_names.offset(i_1 as isize)).lc_name.is_null() {
                 if (*trait_names.offset(i_1 as isize)).lc_name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*trait_names.offset(i_1 as isize)).lc_name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     let ref mut fresh20 = (*trait_names.offset(i_1 as isize)).lc_name;
                     *fresh20 = zend_file_cache_serialize_interned(
@@ -2294,10 +2294,10 @@ unsafe fn zend_file_cache_serialize_class(
                 if php_zend_type_core::ptr_is_present((*q).trait_method.method_name.is_null()) {
                     if php_zend_type_core::ptr_is_present((*q).trait_method.method_name.is_null()) {
                         if (*q).trait_method.method_name as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && ((*q).trait_method.method_name as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char
                         {
                             (*q).trait_method.method_name = zend_file_cache_serialize_interned(
@@ -2318,10 +2318,10 @@ unsafe fn zend_file_cache_serialize_class(
                 if php_zend_type_core::ptr_is_present((*q).trait_method.class_name.is_null()) {
                     if php_zend_type_core::ptr_is_present((*q).trait_method.class_name.is_null()) {
                         if (*q).trait_method.class_name as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && ((*q).trait_method.class_name as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char
                         {
                             (*q).trait_method.class_name = zend_file_cache_serialize_interned(
@@ -2342,10 +2342,10 @@ unsafe fn zend_file_cache_serialize_class(
                 if php_zend_type_core::ptr_is_present((*q).alias.is_null()) {
                     if php_zend_type_core::ptr_is_present((*q).alias.is_null()) {
                         if (*q).alias as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && ((*q).alias as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char
                         {
                             (*q).alias = zend_file_cache_serialize_interned((*q).alias, info)
@@ -2398,10 +2398,10 @@ unsafe fn zend_file_cache_serialize_class(
                 if php_zend_type_core::ptr_is_present((*q_0).trait_method.method_name.is_null()) {
                     if php_zend_type_core::ptr_is_present((*q_0).trait_method.method_name.is_null()) {
                         if (*q_0).trait_method.method_name as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && ((*q_0).trait_method.method_name as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char
                         {
                             (*q_0).trait_method.method_name = zend_file_cache_serialize_interned(
@@ -2422,10 +2422,10 @@ unsafe fn zend_file_cache_serialize_class(
                 if php_zend_type_core::ptr_is_present((*q_0).trait_method.class_name.is_null()) {
                     if php_zend_type_core::ptr_is_present((*q_0).trait_method.class_name.is_null()) {
                         if (*q_0).trait_method.class_name as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && ((*q_0).trait_method.class_name as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char
                         {
                             (*q_0).trait_method.class_name = zend_file_cache_serialize_interned(
@@ -2452,12 +2452,12 @@ unsafe fn zend_file_cache_serialize_class(
                         if *(&raw mut (*q_0).exclude_class_names as *mut *mut zend_string)
                             .offset(j as isize)
                             as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && (*(&raw mut (*q_0).exclude_class_names as *mut *mut zend_string)
                                 .offset(j as isize)
                                 as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char
                         {
                             let ref mut fresh22 = *(&raw mut (*q_0).exclude_class_names
@@ -2700,9 +2700,9 @@ unsafe fn zend_file_cache_serialize_warnings(
             }
             if php_zend_type_core::ptr_is_present((*warning).filename.is_null()) {
                 if (*warning).filename as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*warning).filename as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     (*warning).filename =
                         zend_file_cache_serialize_interned((*warning).filename, info)
@@ -2717,9 +2717,9 @@ unsafe fn zend_file_cache_serialize_warnings(
             }
             if php_zend_type_core::ptr_is_present((*warning).message.is_null()) {
                 if (*warning).message as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*warning).message as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     (*warning).message =
                         zend_file_cache_serialize_interned((*warning).message, info)
@@ -2759,9 +2759,9 @@ unsafe fn zend_file_cache_serialize_early_bindings(
         while i < (*script).num_early_bindings {
             if !(*early_bindings.offset(i as isize)).lcname.is_null() {
                 if (*early_bindings.offset(i as isize)).lcname as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*early_bindings.offset(i as isize)).lcname as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     let ref mut fresh0 = (*early_bindings.offset(i as isize)).lcname;
                     *fresh0 = zend_file_cache_serialize_interned(
@@ -2779,9 +2779,9 @@ unsafe fn zend_file_cache_serialize_early_bindings(
             }
             if !(*early_bindings.offset(i as isize)).rtd_key.is_null() {
                 if (*early_bindings.offset(i as isize)).rtd_key as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*early_bindings.offset(i as isize)).rtd_key as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     let ref mut fresh2 = (*early_bindings.offset(i as isize)).rtd_key;
                     *fresh2 = zend_file_cache_serialize_interned(
@@ -2802,10 +2802,10 @@ unsafe fn zend_file_cache_serialize_early_bindings(
                 .is_null()
             {
                 if (*early_bindings.offset(i as isize)).lc_parent_name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*early_bindings.offset(i as isize)).lc_parent_name
                         as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
                 {
                     let ref mut fresh4 = (*early_bindings.offset(i as isize)).lc_parent_name;
                     *fresh4 = zend_file_cache_serialize_interned(
@@ -2840,7 +2840,7 @@ unsafe fn zend_file_cache_serialize(
     );
     memcpy(
         &raw mut (*info).system_id as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        &raw mut zend_system_id as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
+        zend_system_id.as_ptr() as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         32 as size_t,
     );
     (*info).mem_size = (*script).size;
@@ -2854,9 +2854,9 @@ unsafe fn zend_file_cache_serialize(
         as *mut zend_persistent_script;
     if php_zend_type_core::ptr_is_present((*new_script).script.filename.is_null()) {
         if (*new_script).script.filename as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*new_script).script.filename as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
         {
             (*new_script).script.filename =
                 zend_file_cache_serialize_interned((*new_script).script.filename, info)
@@ -3151,7 +3151,7 @@ unsafe fn zend_file_cache_get_bin_file_path(
         filename
             .offset(len as isize)
             .offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-        &raw mut zend_system_id as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
+        zend_system_id.as_ptr() as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         32 as size_t,
     );
     memcpy(
@@ -3409,8 +3409,8 @@ unsafe fn zend_file_cache_unserialize_hash(
 ) {
     (*ht).pDestructor = dtor;
     if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
-        if !file_cache_only {
-            (*ht).c2rust_unnamed.arData = (&raw mut (*accel_shared_globals).uninitialized_bucket
+        if !file_cache_only.get() {
+            (*ht).c2rust_unnamed.arData = (&raw mut (*accel_shared_globals.get()).uninitialized_bucket
                 as *mut ::core::ffi::c_char)
                 .offset(
                     ((*ht).nTableMask.wrapping_neg() as size_t)
@@ -3432,9 +3432,9 @@ unsafe fn zend_file_cache_unserialize_hash(
         && (*ht).c2rust_unnamed.arData as *mut ::core::ffi::c_char
             <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
         || (*ht).c2rust_unnamed.arData as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*ht).c2rust_unnamed.arData as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
     {
         return;
     }
@@ -3511,11 +3511,11 @@ unsafe fn zend_file_cache_unserialize_ast(
                             .offset((*script).size as isize)
                     || *(&raw mut (*list).child as *mut *mut zend_ast).offset(i as isize)
                         as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && (*(&raw mut (*list).child as *mut *mut zend_ast).offset(i as isize)
                             as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
             {
                 if !(*(&raw mut (*list).child as *mut *mut zend_ast).offset(i as isize)).is_null() {
@@ -3566,11 +3566,11 @@ unsafe fn zend_file_cache_unserialize_ast(
                             .offset((*script).size as isize)
                     || *(&raw mut (*ast).child as *mut *mut zend_ast).offset(i as isize)
                         as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && (*(&raw mut (*ast).child as *mut *mut zend_ast).offset(i as isize)
                             as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
             {
                 if !(*(&raw mut (*ast).child as *mut *mut zend_ast).offset(i as isize)).is_null() {
@@ -3630,9 +3630,9 @@ unsafe fn zend_file_cache_unserialize_zval(
                 && (*zv).value.arr as *mut ::core::ffi::c_char
                     <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
                 || (*zv).value.arr as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*zv).value.arr as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
                 if php_zend_type_core::ptr_is_present((*zv).value.arr.is_null()) {
@@ -3660,9 +3660,9 @@ unsafe fn zend_file_cache_unserialize_zval(
                 && (*zv).value.ast as *mut ::core::ffi::c_char
                     <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
                 || (*zv).value.ast as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*zv).value.ast as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 if php_zend_type_core::ptr_is_present((*zv).value.ast.is_null()) {
                     (*zv).value.ast = (buf as *mut ::core::ffi::c_char)
@@ -3890,9 +3890,9 @@ unsafe fn zend_file_cache_unserialize_op_array(
         && (*op_array).opcodes as *mut ::core::ffi::c_char
             <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
         || (*op_array).opcodes as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*op_array).opcodes as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char
     {
         return;
     }
@@ -4000,9 +4000,9 @@ unsafe fn zend_file_cache_unserialize_op_array(
                 && (*op_array).attributes as *mut ::core::ffi::c_char
                     <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
                 || (*op_array).attributes as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*op_array).attributes as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
         {
             let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
             if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null()) {
@@ -4112,10 +4112,10 @@ unsafe fn zend_file_cache_unserialize_op_array(
                         <= ((*script).mem as *mut ::core::ffi::c_char)
                             .offset((*script).size as isize)
                     || (*literal).value.ptr as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*literal).value.ptr as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
             {
                 let mut ht_1: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -4167,9 +4167,9 @@ unsafe fn zend_file_cache_unserialize_op_array(
                 && (*p_0).name as *mut ::core::ffi::c_char
                     <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
                 || (*p_0).name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*p_0).name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 if php_zend_type_core::ptr_is_present((*p_0).name.is_null()) {
                     if (*p_0).name as size_t & 1 as size_t != 0 {
@@ -4219,9 +4219,9 @@ unsafe fn zend_file_cache_unserialize_op_array(
                 && *p_1 as *mut ::core::ffi::c_char
                     <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
                 || *p_1 as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && (*p_1 as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 if php_zend_type_core::ptr_is_present((*p_1).is_null()) {
                     if *p_1 as size_t & 1 as size_t != 0 {
@@ -4338,9 +4338,9 @@ unsafe fn zend_file_cache_unserialize_op_array(
             && (*op_array).attributes as *mut ::core::ffi::c_char
                 <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
             || (*op_array).attributes as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*op_array).attributes as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut ht_2: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         if php_zend_type_core::ptr_is_present((*op_array).attributes.is_null()) {
@@ -4400,9 +4400,9 @@ unsafe fn zend_file_cache_unserialize_prop_info(
         && (*zv).value.ptr as *mut ::core::ffi::c_char
             <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
         || (*zv).value.ptr as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*zv).value.ptr as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut prop: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
         if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
@@ -4415,9 +4415,9 @@ unsafe fn zend_file_cache_unserialize_prop_info(
             && (*prop).ce as *mut ::core::ffi::c_char
                 <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
             || (*prop).ce as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*prop).ce as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
         {
             if php_zend_type_core::ptr_is_present((*prop).ce.is_null()) {
                 (*prop).ce = (buf as *mut ::core::ffi::c_char).offset((*prop).ce as size_t as isize)
@@ -4471,10 +4471,10 @@ unsafe fn zend_file_cache_unserialize_prop_info(
                         <= ((*script).mem as *mut ::core::ffi::c_char)
                             .offset((*script).size as isize)
                     || (*prop).attributes as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*prop).attributes as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -4541,9 +4541,9 @@ unsafe fn zend_file_cache_unserialize_class_constant(
         && (*zv).value.ptr as *mut ::core::ffi::c_char
             <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
         || (*zv).value.ptr as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*zv).value.ptr as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
         if php_zend_type_core::ptr_is_present((*zv).value.ptr.is_null()) {
@@ -4556,9 +4556,9 @@ unsafe fn zend_file_cache_unserialize_class_constant(
             && (*c).ce as *mut ::core::ffi::c_char
                 <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
             || (*c).ce as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*c).ce as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
         {
             if php_zend_type_core::ptr_is_present((*c).ce.is_null()) {
                 (*c).ce = (buf as *mut ::core::ffi::c_char).offset((*c).ce as size_t as isize)
@@ -4594,10 +4594,10 @@ unsafe fn zend_file_cache_unserialize_class_constant(
                         <= ((*script).mem as *mut ::core::ffi::c_char)
                             .offset((*script).size as isize)
                     || (*c).attributes as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*c).attributes as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
             {
                 let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -4783,9 +4783,9 @@ unsafe fn zend_file_cache_unserialize_class(
             && (*ce).attributes as *mut ::core::ffi::c_char
                 <= ((*script).mem as *mut ::core::ffi::c_char).offset((*script).size as isize)
             || (*ce).attributes as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*ce).attributes as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
         if php_zend_type_core::ptr_is_present((*ce).attributes.is_null()) {
@@ -5966,7 +5966,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
     }
     if memcmp(
         &raw mut info.system_id as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        &raw mut zend_system_id as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
+        zend_system_id.as_ptr() as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         32 as size_t,
     ) != 0 as ::core::ffi::c_int
     {
@@ -6072,14 +6072,14 @@ pub unsafe fn zend_file_cache_script_load_ex(
         _efree(filename as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<zend_persistent_script>();
     }
-    if !file_cache_only
-        && !(*accel_shared_globals).restart_in_progress
-        && !(*accel_shared_globals).restart_pending
+    if !file_cache_only.get()
+        && !(*accel_shared_globals.get()).restart_in_progress
+        && !(*accel_shared_globals.get()).restart_pending
         && !(*smm_shared_globals.get()).memory_exhausted
         && accelerator_shm_read_lock() as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
         zend_shared_alloc_lock();
-        bucket = zend_accel_hash_find_entry(&raw mut (*accel_shared_globals).hash, full_path);
+        bucket = zend_accel_hash_find_entry(&raw mut (*accel_shared_globals.get()).hash, full_path);
         if php_zend_type_core::ptr_is_present(bucket.is_null()) {
             script = zend_accel_hash_entry_data(bucket) as *mut zend_persistent_script;
             if !(*script).corrupted {
@@ -6089,7 +6089,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
                 return script;
             }
         }
-        if zend_accel_hash_is_full(&mut (*accel_shared_globals).hash) {
+        if zend_accel_hash_is_full(&mut (*accel_shared_globals.get()).hash) {
             zend_accel_error(
                 ACCEL_LOG_DEBUG,
                 b"No more entries in hash table!\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6106,7 +6106,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
                 current_block = 8622135560606794815;
             } else {
                 memcpy(buf, mem, info.mem_size);
-                zend_map_ptr_extend((*accel_shared_globals).map_ptr_last);
+                zend_map_ptr_extend((*accel_shared_globals.get()).map_ptr_last);
                 orig_map_ptr_last = compiler_globals.map_ptr_last;
                 zend_accel_pending_ce_cache_begin();
                 current_block = 8062065914618164218;
@@ -6161,11 +6161,11 @@ pub unsafe fn zend_file_cache_script_load_ex(
                 } else {
                     (*script).corrupted = false_0 != 0;
                     if cache_it {
-                        (*accel_shared_globals).map_ptr_last = compiler_globals.map_ptr_last;
+                        (*accel_shared_globals.get()).map_ptr_last = compiler_globals.map_ptr_last;
                         zend_accel_pending_ce_cache_commit();
                         (*script).dynamic_members.last_used = accel_globals.request_time;
                         zend_accel_hash_update(
-                            &raw mut (*accel_shared_globals).hash,
+                            &raw mut (*accel_shared_globals.get()).hash,
                             (*script).script.filename,
                             false,
                             script as *mut ::core::ffi::c_void,

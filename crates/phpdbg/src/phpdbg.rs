@@ -1205,7 +1205,7 @@ pub static mut phpdbg_globals: zend_phpdbg_globals = _zend_phpdbg_globals {
         as *mut ::core::ffi::c_char,
     lines: 0,
 };
-pub static mut phpdbg_startup_run: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub static phpdbg_startup_run: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static phpdbg_booted: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 static phpdbg_fully_started: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 static use_mm_wrappers: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true);
@@ -3188,7 +3188,7 @@ unsafe fn phpdbg_welcome(mut cleaning: bool) {
             b"Please report bugs to <%s>\0" as *const u8 as *const ::core::ffi::c_char,
             PHPDBG_ISSUES.as_ptr(),
         );
-    } else if phpdbg_startup_run == 0 as ::core::ffi::c_int {
+    } else if phpdbg_startup_run.get() == 0 as ::core::ffi::c_int {
         phpdbg_print(
             P_WRITE as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -3462,7 +3462,7 @@ unsafe fn main_0(
             match opt {
                 114 => {
                     if php_zend_type_core::ptr_is_absent(settings.is_null()) {
-                        phpdbg_startup_run += 1;
+                        phpdbg_startup_run.set(phpdbg_startup_run.get() + (1));
                     }
                 }
                 110 => {
@@ -3554,7 +3554,7 @@ unsafe fn main_0(
         }
         ::core::ptr::write_volatile(
             &mut quit_immediately as *mut bool,
-            phpdbg_startup_run > 1 as ::core::ffi::c_int,
+            phpdbg_startup_run.get() > 1 as ::core::ffi::c_int,
         );
         if php_zend_type_core::ptr_is_absent(read_from_stdin.is_null()) && argc > php_optind {
             if php_zend_type_core::ptr_is_absent(exec.is_null()) && strlen(*argv.offset(php_optind as isize)) != 0 {
@@ -4171,7 +4171,7 @@ unsafe fn main_0(
                                             read_from_stdin,
                                         );
                                     }
-                                    if phpdbg_startup_run > 0 as ::core::ffi::c_int {
+                                    if phpdbg_startup_run.get() > 0 as ::core::ffi::c_int {
                                         phpdbg_globals.flags = (phpdbg_globals.flags
                                             as ::core::ffi::c_ulonglong | PHPDBG_DISCARD_OUTPUT)
                                             as uint64_t;
@@ -4220,7 +4220,7 @@ unsafe fn main_0(
                         } else {
                             if php_zend_type_core::ptr_is_present(phpdbg_globals.exec.is_null()) {
                                 if php_zend_type_core::ptr_is_present(settings.is_null())
-                                    || phpdbg_startup_run > 0 as ::core::ffi::c_int
+                                    || phpdbg_startup_run.get() > 0 as ::core::ffi::c_int
                                 {
                                     phpdbg_globals.flags = (phpdbg_globals.flags
                                         as ::core::ffi::c_ulonglong | PHPDBG_DISCARD_OUTPUT)
@@ -4308,8 +4308,8 @@ unsafe fn main_0(
                                             0 as ::core::ffi::c_int,
                                         ) == 0 as ::core::ffi::c_int
                                         {
-                                            if php_zend_type_core::value_is_nonzero(phpdbg_startup_run) {
-                                                phpdbg_startup_run = 0 as ::core::ffi::c_int;
+                                            if php_zend_type_core::value_is_nonzero(phpdbg_startup_run.get()) {
+                                                phpdbg_startup_run.set(0 as ::core::ffi::c_int);
                                                 if quit_immediately {
                                                     phpdbg_globals.flags = (phpdbg_globals.flags
                                                         as ::core::ffi::c_ulonglong & !PHPDBG_HAS_PAGINATION
@@ -4537,7 +4537,7 @@ unsafe fn main_0(
                     if php_zend_type_core::value_is_nonzero(phpdbg_globals.in_execution as ::core::ffi::c_int)
                         || php_zend_type_core::value_is_nonzero(is_exit as ::core::ffi::c_int)
                     {
-                        if !quit_immediately && php_zend_type_core::value_is_zero(phpdbg_startup_run) {
+                        if !quit_immediately && php_zend_type_core::value_is_zero(phpdbg_startup_run.get()) {
                             phpdbg_globals.flags = (phpdbg_globals.flags
                                 as ::core::ffi::c_ulonglong)
                                 .wrapping_sub(PHPDBG_IS_QUITTING) as uint64_t as uint64_t;

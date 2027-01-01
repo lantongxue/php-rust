@@ -121,7 +121,7 @@ pub unsafe fn fpm_stdio_init_main() -> ::core::ffi::c_int {
 #[inline]
 unsafe fn fpm_use_error_log() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(fpm_global_config.daemonize)
-        || isatty(STDERR_FILENO) == 0 && php_zend_type_core::value_is_zero(fpm_globals.force_stderr)
+        || isatty(STDERR_FILENO) == 0 && php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).force_stderr)
     {
         return 1 as ::core::ffi::c_int;
     }
@@ -187,10 +187,10 @@ pub unsafe fn fpm_stdio_restore_original_stderr(
 }
 pub unsafe fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int {
     if fpm_use_error_log() != 0 {
-        if fpm_globals.error_log_fd > 0 as ::core::ffi::c_int
-            && fpm_globals.error_log_fd != STDERR_FILENO
+        if (*fpm_globals.as_ptr()).error_log_fd > 0 as ::core::ffi::c_int
+            && (*fpm_globals.as_ptr()).error_log_fd != STDERR_FILENO
         {
-            if 0 as ::core::ffi::c_int > dup2(fpm_globals.error_log_fd, STDERR_FILENO) {
+            if 0 as ::core::ffi::c_int > dup2((*fpm_globals.as_ptr()).error_log_fd, STDERR_FILENO) {
                 zlog_ex(
                     b"fpm_stdio_redirect_stderr_to_error_log\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -207,7 +207,7 @@ pub unsafe fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int {
 }
 pub unsafe fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi::c_int {
     if fpm_use_error_log() != 0 {
-        if fpm_globals.error_log_fd == ZLOG_SYSLOG {
+        if (*fpm_globals.as_ptr()).error_log_fd == ZLOG_SYSLOG {
             dup2(STDOUT_FILENO, STDERR_FILENO);
         }
     }
@@ -217,12 +217,12 @@ pub unsafe fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi:
 pub unsafe extern "C" fn fpm_stdio_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
-    if fpm_globals.error_log_fd == ZLOG_SYSLOG {
+    if (*fpm_globals.as_ptr()).error_log_fd == ZLOG_SYSLOG {
         php_closelog();
-    } else if fpm_globals.error_log_fd > 0 as ::core::ffi::c_int {
-        close(fpm_globals.error_log_fd);
+    } else if (*fpm_globals.as_ptr()).error_log_fd > 0 as ::core::ffi::c_int {
+        close((*fpm_globals.as_ptr()).error_log_fd);
     }
-    fpm_globals.error_log_fd = -(1 as ::core::ffi::c_int);
+    (*fpm_globals.as_ptr()).error_log_fd = -(1 as ::core::ffi::c_int);
     zlog_set_fd(-(1 as ::core::ffi::c_int), 0 as zlog_bool);
     return 0 as ::core::ffi::c_int;
 }
@@ -590,9 +590,9 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
             LOG_PID | LOG_CONS,
             fpm_global_config.syslog_facility,
         );
-        fpm_globals.error_log_fd = ZLOG_SYSLOG;
+        (*fpm_globals.as_ptr()).error_log_fd = ZLOG_SYSLOG;
         if fpm_use_error_log() != 0 {
-            zlog_set_fd(fpm_globals.error_log_fd, 0 as zlog_bool);
+            zlog_set_fd((*fpm_globals.as_ptr()).error_log_fd, 0 as zlog_bool);
         }
         return 0 as ::core::ffi::c_int;
     }
@@ -613,11 +613,11 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
         return -(1 as ::core::ffi::c_int);
     }
     if php_zend_type_core::value_is_nonzero(reopen) {
-        dup2(fd, fpm_globals.error_log_fd);
+        dup2(fd, (*fpm_globals.as_ptr()).error_log_fd);
         close(fd);
-        fd = fpm_globals.error_log_fd;
+        fd = (*fpm_globals.as_ptr()).error_log_fd;
     } else {
-        fpm_globals.error_log_fd = fd;
+        (*fpm_globals.as_ptr()).error_log_fd = fd;
         if fpm_use_error_log() != 0 {
             let mut is_stderr: bool = strcmp(
                 fpm_global_config.error_log,
@@ -627,7 +627,7 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
                     fpm_global_config.error_log,
                     b"/proc/self/fd/2\0" as *const u8 as *const ::core::ffi::c_char,
                 ) == 0 as ::core::ffi::c_int;
-            zlog_set_fd(fpm_globals.error_log_fd, is_stderr as zlog_bool);
+            zlog_set_fd((*fpm_globals.as_ptr()).error_log_fd, is_stderr as zlog_bool);
         }
     }
     if 0 as ::core::ffi::c_int > fcntl(fd, F_SETFD, fcntl(fd, F_GETFD) | FD_CLOEXEC) {

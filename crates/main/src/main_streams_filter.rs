@@ -308,7 +308,7 @@ use php_zend_helpers::zend_hash_add_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-static mut stream_filters_hash: HashTable = _zend_array {
+static stream_filters_hash: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -331,16 +331,16 @@ static mut stream_filters_hash: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 #[no_mangle]
 pub extern "C" fn php_get_stream_filters_hash_global() -> *mut HashTable {
-    return &raw mut stream_filters_hash;
+    return stream_filters_hash.as_ptr();
 }
 pub unsafe fn _php_get_stream_filters_hash() -> *mut HashTable {
     return if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_filters.is_null()) {
         (*file_globals.as_ptr()).stream_filters
     } else {
-        &raw mut stream_filters_hash
+        stream_filters_hash.as_ptr()
     };
 }
 pub unsafe fn php_stream_filter_register_factory(
@@ -354,7 +354,7 @@ pub unsafe fn php_stream_filter_register_factory(
         true_0 != 0,
     ) as *mut zend_string;
     ret = (if !zend_hash_add_ptr(
-        &raw mut stream_filters_hash,
+        stream_filters_hash.as_ptr(),
         str as *mut zend_string,
         factory as *mut ::core::ffi::c_void,
     )
@@ -371,7 +371,7 @@ pub unsafe fn php_stream_filter_unregister_factory(
     mut filterpattern: *const ::core::ffi::c_char,
 ) -> zend_result {
     return zend_hash_str_del(
-        &raw mut stream_filters_hash,
+        stream_filters_hash.as_ptr(),
         filterpattern,
         strlen(filterpattern),
     );
@@ -452,13 +452,13 @@ pub unsafe fn php_stream_filter_register_factory_volatile(
         }) as *mut HashTable;
         _zend_hash_init(
             (*file_globals.as_ptr()).stream_filters,
-            zend_hash_num_elements(&stream_filters_hash).wrapping_add(1 as uint32_t),
+            zend_hash_num_elements(&*stream_filters_hash.as_ptr()).wrapping_add(1 as uint32_t),
             None,
             false,
         );
         zend_hash_copy(
             (*file_globals.as_ptr()).stream_filters,
-            &raw mut stream_filters_hash,
+            stream_filters_hash.as_ptr(),
             None,
         );
     }
@@ -884,7 +884,7 @@ pub unsafe extern "C" fn php_stream_filter_create(
     let mut filter_hash: *mut HashTable = if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_filters.is_null()) {
         (*file_globals.as_ptr()).stream_filters
     } else {
-        &raw mut stream_filters_hash
+        stream_filters_hash.as_ptr()
     };
     let mut factory: *const php_stream_filter_factory =
         ::core::ptr::null::<php_stream_filter_factory>();

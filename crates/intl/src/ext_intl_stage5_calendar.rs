@@ -23,14 +23,14 @@ pub unsafe fn calendar_ce() -> *mut zend_class_entry {
     Calendar_ce_ptr.get()
 }
 
-static mut CALENDAR_HANDLERS: zend_object_handlers = zend_object_handlers {
+static CALENDAR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
     free_obj: None,
     dtor_obj: None,
     clone_obj: None,
     rest: [::core::ptr::null_mut(); 22],
-};
+});
 
 pub unsafe fn cal_fetch_no_reset(object: *mut zval) -> *mut intl_object_layout {
     (obj_of_zval(object) as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout
@@ -107,7 +107,7 @@ unsafe fn calendar_create_object(
     intl_error_init(&raw mut (*co).err);
     (*co).handle = ::core::ptr::null_mut();
     let zo = obj.add(INTL_OBJECT_ZO_OFFSET);
-    set_handlers(zo, &raw const CALENDAR_HANDLERS);
+    set_handlers(zo, (CALENDAR_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
 }
 unsafe fn calendar_clone_obj(
@@ -352,15 +352,15 @@ pub unsafe fn calendar_register_IntlCalendar_class() {
     }
     (*ce).create_object = Some(calendar_create_object);
     (*ce).default_object_handlers =
-        &raw const CALENDAR_HANDLERS as *const ::core::ffi::c_void;
+        (CALENDAR_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     init_handlers(
-        &raw mut CALENDAR_HANDLERS,
+        CALENDAR_HANDLERS.as_ptr(),
         INTL_OBJECT_ZO_OFFSET as i32,
         Some(calendar_free_obj),
         None,
         Some(calendar_clone_obj),
     );
-    handler_set_debug(&mut CALENDAR_HANDLERS, calendar_get_debug_info);
+    handler_set_debug(&mut *CALENDAR_HANDLERS.as_ptr(), calendar_get_debug_info);
 
     // IntlGregorianCalendar extends IntlCalendar
     let mut gce: zend_class_entry = ::core::mem::zeroed();
@@ -376,7 +376,7 @@ pub unsafe fn calendar_register_IntlCalendar_class() {
     GregorianCalendar_ce_ptr.set(greg);
     (*greg).create_object = Some(calendar_create_object);
     (*greg).default_object_handlers =
-        &raw const CALENDAR_HANDLERS as *const ::core::ffi::c_void;
+        (CALENDAR_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
 }
 
 // ---- helpers ----

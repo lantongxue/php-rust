@@ -87,9 +87,9 @@ static mut module: *mut fpm_event_module_s = ::core::ptr::null::<fpm_event_modul
 static fpm_event_queue_timer: php_zend_helpers::SyncCell<*mut fpm_event_queue_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     fpm_event_queue_s,
 >() as *mut fpm_event_queue_s);
-static mut fpm_event_queue_fd: *mut fpm_event_queue_s = ::core::ptr::null::<
+static fpm_event_queue_fd: php_zend_helpers::SyncCell<*mut fpm_event_queue_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     fpm_event_queue_s,
->() as *mut fpm_event_queue_s;
+>() as *mut fpm_event_queue_s);
 static children_bury_timer: php_zend_helpers::SyncCell<fpm_event_s> = php_zend_helpers::SyncCell::new(fpm_event_s {
     fd: 0,
     timeout: timeval { tv_sec: 0, tv_usec: 0 },
@@ -105,7 +105,7 @@ unsafe fn fpm_event_cleanup(
     mut arg: *mut ::core::ffi::c_void,
 ) {
     fpm_event_queue_destroy(fpm_event_queue_timer.as_ptr());
-    fpm_event_queue_destroy(&raw mut fpm_event_queue_fd);
+    fpm_event_queue_destroy(fpm_event_queue_fd.as_ptr());
 }
 unsafe fn fpm_postponed_children_bury(
     mut ev: *mut fpm_event_s,
@@ -287,7 +287,7 @@ unsafe fn fpm_got_signal(
             }
             _ => {}
         }
-        if php_zend_type_core::value_is_nonzero(fpm_globals.is_child) {
+        if php_zend_type_core::value_is_nonzero((*fpm_globals.as_ptr()).is_child) {
             break;
         }
     };
@@ -338,7 +338,7 @@ unsafe fn fpm_event_queue_add(
         (*elt).next = *queue;
     }
     *queue = elt;
-    if *queue == fpm_event_queue_fd && (*module).add.is_some() {
+    if *queue == fpm_event_queue_fd.get() && (*module).add.is_some() {
         (*module).add.expect("non-null function pointer")(ev);
     }
     return 0 as ::core::ffi::c_int;
@@ -366,7 +366,7 @@ unsafe fn fpm_event_queue_del(
                     (**queue).prev = ::core::ptr::null_mut::<fpm_event_queue_s>();
                 }
             }
-            if *queue == fpm_event_queue_fd && (*module).remove.is_some() {
+            if *queue == fpm_event_queue_fd.get() && (*module).remove.is_some() {
                 (*module).remove.expect("non-null function pointer")(ev);
             }
             free(q as *mut ::core::ffi::c_void);
@@ -382,7 +382,7 @@ unsafe fn fpm_event_queue_destroy(mut queue: *mut *mut fpm_event_queue_s) {
     if php_zend_type_core::ptr_is_absent(queue.is_null()) {
         return;
     }
-    if *queue == fpm_event_queue_fd && (*module).clean.is_some() {
+    if *queue == fpm_event_queue_fd.get() && (*module).clean.is_some() {
         (*module).clean.expect("non-null function pointer")();
     }
     q = *queue;
@@ -553,7 +553,7 @@ pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         index: 0,
         which: 0,
     };
-    if fpm_globals.parent_pid != getpid() {
+    if (*fpm_globals.as_ptr()).parent_pid != getpid() {
         return;
     }
     fpm_event_set(
@@ -567,7 +567,7 @@ pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         NULL,
     );
     fpm_event_add(&raw mut signal_fd_event, 0 as ::core::ffi::c_ulong);
-    if fpm_globals.heartbeat > 0 as ::core::ffi::c_int {
+    if (*fpm_globals.as_ptr()).heartbeat > 0 as ::core::ffi::c_int {
         fpm_pctl_heartbeat(
             ::core::ptr::null_mut::<fpm_event_s>(),
             0 as ::core::ffi::c_short,
@@ -605,7 +605,7 @@ pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         let mut now: timeval = timeval { tv_sec: 0, tv_usec: 0 };
         let mut timeout: ::core::ffi::c_ulong = 0;
         let mut ret: ::core::ffi::c_int = 0;
-        if fpm_globals.parent_pid != getpid() {
+        if (*fpm_globals.as_ptr()).parent_pid != getpid() {
             return;
         }
         fpm_clock_get(&raw mut now);
@@ -651,7 +651,7 @@ pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         }
         ret = (*module)
             .wait
-            .expect("non-null function pointer")(fpm_event_queue_fd, timeout);
+            .expect("non-null function pointer")(fpm_event_queue_fd.get(), timeout);
         if ret == -(2 as ::core::ffi::c_int) {
             return;
         }
@@ -708,7 +708,7 @@ pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
                         free(q2 as *mut ::core::ffi::c_void);
                     }
                     fpm_event_fire(ev);
-                    if fpm_globals.parent_pid != getpid() {
+                    if (*fpm_globals.as_ptr()).parent_pid != getpid() {
                         return;
                     }
                 }
@@ -757,7 +757,7 @@ pub unsafe fn fpm_event_add(
     (*ev).index = -(1 as ::core::ffi::c_int);
     if php_zend_type_core::flags_any_set((*ev).flags, FPM_EV_READ) {
         (*ev).which = FPM_EV_READ as ::core::ffi::c_short;
-        if fpm_event_queue_add(&raw mut fpm_event_queue_fd, ev)
+        if fpm_event_queue_add(fpm_event_queue_fd.as_ptr(), ev)
             != 0 as ::core::ffi::c_int
         {
             return -(1 as ::core::ffi::c_int);
@@ -791,7 +791,7 @@ pub unsafe fn fpm_event_add(
 }
 pub unsafe fn fpm_event_del(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
     if (*ev).index >= 0 as ::core::ffi::c_int
-        && fpm_event_queue_del(&raw mut fpm_event_queue_fd, ev)
+        && fpm_event_queue_del(fpm_event_queue_fd.as_ptr(), ev)
             != 0 as ::core::ffi::c_int
     {
         return -(1 as ::core::ffi::c_int);

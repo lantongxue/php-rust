@@ -857,11 +857,11 @@ use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-pub static mut mysqlnd_ps_fetch_functions: [st_mysqlnd_perm_bind; 256] = [st_mysqlnd_perm_bind {
+pub static mysqlnd_ps_fetch_functions: php_zend_helpers::SyncCell<[st_mysqlnd_perm_bind; 256]> = php_zend_helpers::SyncCell::new([st_mysqlnd_perm_bind {
     func: None,
     pack_len: 0,
     php_type: 0,
-}; 256];
+}; 256]);
 pub const MYSQLND_PS_SKIP_RESULT_W_LEN: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const MYSQLND_PS_SKIP_RESULT_STR: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 #[inline]
@@ -1850,242 +1850,242 @@ unsafe fn ps_fetch_bit(
 }
 pub unsafe fn _mysqlnd_init_ps_fetch_subsystem() {
     memset(
-        &raw mut mysqlnd_ps_fetch_functions as *mut st_mysqlnd_perm_bind
+        mysqlnd_ps_fetch_functions.as_ptr() as *mut st_mysqlnd_perm_bind
             as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<[st_mysqlnd_perm_bind; 256]>() as size_t,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_NULL as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_NULL as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_null
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_NULL as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_NULL as ::core::ffi::c_int as usize].pack_len =
         0 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_NULL as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_NULL as ::core::ffi::c_int as usize].php_type =
         IS_NULL as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TINY as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int8
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TINY as ::core::ffi::c_int as usize].pack_len =
         1 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TINY as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_SHORT as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_SHORT as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int16
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_SHORT as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_SHORT as ::core::ffi::c_int as usize].pack_len =
         2 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_SHORT as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_SHORT as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_YEAR as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_YEAR as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int16
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_YEAR as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_YEAR as ::core::ffi::c_int as usize].pack_len =
         2 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_YEAR as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_YEAR as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_INT24 as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_INT24 as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int32
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_INT24 as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_INT24 as ::core::ffi::c_int as usize].pack_len =
         4 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_INT24 as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_INT24 as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_LONG as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int32
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_LONG as ::core::ffi::c_int as usize].pack_len =
         4 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_LONG as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_int64
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as usize].pack_len =
         8 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_LONGLONG as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_FLOAT as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_FLOAT as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_float
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_FLOAT as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_FLOAT as ::core::ffi::c_int as usize].pack_len =
         4 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_FLOAT as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_FLOAT as ::core::ffi::c_int as usize].php_type =
         IS_DOUBLE as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DOUBLE as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DOUBLE as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_double
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DOUBLE as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DOUBLE as ::core::ffi::c_int as usize].pack_len =
         8 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DOUBLE as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DOUBLE as ::core::ffi::c_int as usize].php_type =
         IS_DOUBLE as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIME as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TIME as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_time
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIME as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TIME as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIME as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TIME as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATE as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DATE as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_date
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATE as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DATE as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATE as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DATE as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDATE as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_NEWDATE as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDATE as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_NEWDATE as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDATE as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_NEWDATE as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATETIME as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DATETIME as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_datetime
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATETIME as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DATETIME as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DATETIME as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DATETIME as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIMESTAMP as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TIMESTAMP as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_datetime
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIMESTAMP as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TIMESTAMP as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_W_LEN;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TIMESTAMP as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TIMESTAMP as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_VECTOR as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_VECTOR as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_VECTOR as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_VECTOR as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_VECTOR as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_VECTOR as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_JSON as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_JSON as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_JSON as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_JSON as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_JSON as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_JSON as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY_BLOB as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TINY_BLOB as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY_BLOB as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TINY_BLOB as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_TINY_BLOB as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_TINY_BLOB as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_BLOB as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_BLOB as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_BLOB as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_BLOB as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_BLOB as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_BLOB as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_MEDIUM_BLOB as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_MEDIUM_BLOB as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_MEDIUM_BLOB as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_MEDIUM_BLOB as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_MEDIUM_BLOB as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_MEDIUM_BLOB as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG_BLOB as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_LONG_BLOB as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG_BLOB as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_LONG_BLOB as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_LONG_BLOB as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_LONG_BLOB as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_BIT as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_BIT as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_bit
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_BIT as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_BIT as ::core::ffi::c_int as usize].pack_len =
         8 as ::core::ffi::c_int;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_BIT as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_BIT as ::core::ffi::c_int as usize].php_type =
         IS_LONG as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_VAR_STRING as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_VAR_STRING as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_VAR_STRING as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_VAR_STRING as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_VAR_STRING as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_VAR_STRING as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_VARCHAR as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_VARCHAR as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_VARCHAR as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_VARCHAR as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_VARCHAR as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_VARCHAR as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_STRING as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_STRING as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_STRING as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_STRING as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_STRING as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_STRING as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DECIMAL as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DECIMAL as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DECIMAL as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DECIMAL as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_DECIMAL as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_DECIMAL as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDECIMAL as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_NEWDECIMAL as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDECIMAL as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_NEWDECIMAL as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_NEWDECIMAL as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_NEWDECIMAL as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_ENUM as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_ENUM as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_ENUM as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_ENUM as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_ENUM as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_ENUM as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_SET as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_SET as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_SET as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_SET as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_SET as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_SET as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].func = Some(
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].func = Some(
         ps_fetch_string
            ,
     );
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].pack_len =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].pack_len =
         MYSQLND_PS_SKIP_RESULT_STR;
-    mysqlnd_ps_fetch_functions[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].php_type =
+    (*mysqlnd_ps_fetch_functions.as_ptr())[MYSQL_TYPE_GEOMETRY as ::core::ffi::c_int as usize].php_type =
         IS_STRING as ::core::ffi::c_uint;
 }
 unsafe fn mysqlnd_stmt_copy_it(

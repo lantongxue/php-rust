@@ -586,11 +586,11 @@ pub static file_names: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 6
 pub static file_nnames: size_t = FILE_NAMES_SIZE as size_t;
 static magicsize: size_t = ::core::mem::size_of::<magic>() as size_t;
 static usg_hdr: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"cont\toffset\ttype\topcode\tmask\tvalue\tdesc\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut bang: [C2RustUnnamed_19; 5] = [C2RustUnnamed_19 {
+static bang: php_zend_helpers::SyncCell<[C2RustUnnamed_19; 5]> = php_zend_helpers::SyncCell::new([C2RustUnnamed_19 {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     len: 0,
     fun: None,
-}; 5];
+}; 5]);
 static type_tbl: php_zend_helpers::SyncStatic<[type_tbl_s; 61]> = php_zend_helpers::SyncStatic([
         type_tbl_s {
             name: { const __S: &[u8; 16] = b"invalid\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -2221,20 +2221,20 @@ unsafe fn load_1(
                             {
                                 let mut i: size_t = 0;
                                 i = 0 as size_t;
-                                while !bang[i as usize].name.is_null() {
-                                    if len.wrapping_sub(2 as size_t) > bang[i as usize].len
+                                while !(*bang.as_ptr())[i as usize].name.is_null() {
+                                    if len.wrapping_sub(2 as size_t) > (*bang.as_ptr())[i as usize].len
                                         && memcmp(
-                                            bang[i as usize].name as *const ::core::ffi::c_void,
+                                            (*bang.as_ptr())[i as usize].name as *const ::core::ffi::c_void,
                                             line.offset(2 as ::core::ffi::c_int as isize)
                                                 as *const ::core::ffi::c_void,
-                                            bang[i as usize].len,
+                                            (*bang.as_ptr())[i as usize].len,
                                         ) == 0 as ::core::ffi::c_int
                                     {
                                         break;
                                     }
                                     i = i.wrapping_add(1);
                                 }
-                                if bang[i as usize].name.is_null() {
+                                if (*bang.as_ptr())[i as usize].name.is_null() {
                                     file_error(
                                         ms,
                                         0 as ::core::ffi::c_int,
@@ -2249,11 +2249,11 @@ unsafe fn load_1(
                                         0 as ::core::ffi::c_int,
                                         b"No current entry for :!%s type\0" as *const u8
                                             as *const ::core::ffi::c_char,
-                                        bang[i as usize].name,
+                                        (*bang.as_ptr())[i as usize].name,
                                     );
                                     *errs += 1;
                                 } else if Some(
-                                        (*(&raw mut bang as *mut C2RustUnnamed_19)
+                                        (*(bang.as_ptr() as *mut C2RustUnnamed_19)
                                             .offset(i as isize))
                                             .fun
                                             .expect("non-null function pointer"),
@@ -2264,10 +2264,10 @@ unsafe fn load_1(
                                     ms,
                                     &raw mut me,
                                     line
-                                        .offset(bang[i as usize].len as isize)
+                                        .offset((*bang.as_ptr())[i as usize].len as isize)
                                         .offset(2 as ::core::ffi::c_int as isize),
                                     len
-                                        .wrapping_sub(bang[i as usize].len)
+                                        .wrapping_sub((*bang.as_ptr())[i as usize].len)
                                         .wrapping_sub(2 as size_t),
                                 ) != 0 as ::core::ffi::c_int
                                 {
@@ -2309,20 +2309,20 @@ unsafe fn load_1(
                             {
                                 let mut i: size_t = 0;
                                 i = 0 as size_t;
-                                while !bang[i as usize].name.is_null() {
-                                    if len.wrapping_sub(2 as size_t) > bang[i as usize].len
+                                while !(*bang.as_ptr())[i as usize].name.is_null() {
+                                    if len.wrapping_sub(2 as size_t) > (*bang.as_ptr())[i as usize].len
                                         && memcmp(
-                                            bang[i as usize].name as *const ::core::ffi::c_void,
+                                            (*bang.as_ptr())[i as usize].name as *const ::core::ffi::c_void,
                                             line.offset(2 as ::core::ffi::c_int as isize)
                                                 as *const ::core::ffi::c_void,
-                                            bang[i as usize].len,
+                                            (*bang.as_ptr())[i as usize].len,
                                         ) == 0 as ::core::ffi::c_int
                                     {
                                         break;
                                     }
                                     i = i.wrapping_add(1);
                                 }
-                                if bang[i as usize].name.is_null() {
+                                if (*bang.as_ptr())[i as usize].name.is_null() {
                                     file_error(
                                         ms,
                                         0 as ::core::ffi::c_int,
@@ -2337,11 +2337,11 @@ unsafe fn load_1(
                                         0 as ::core::ffi::c_int,
                                         b"No current entry for :!%s type\0" as *const u8
                                             as *const ::core::ffi::c_char,
-                                        bang[i as usize].name,
+                                        (*bang.as_ptr())[i as usize].name,
                                     );
                                     *errs += 1;
                                 } else if Some(
-                                        (*(&raw mut bang as *mut C2RustUnnamed_19)
+                                        (*(bang.as_ptr() as *mut C2RustUnnamed_19)
                                             .offset(i as isize))
                                             .fun
                                             .expect("non-null function pointer"),
@@ -2352,10 +2352,10 @@ unsafe fn load_1(
                                     ms,
                                     &raw mut me,
                                     line
-                                        .offset(bang[i as usize].len as isize)
+                                        .offset((*bang.as_ptr())[i as usize].len as isize)
                                         .offset(2 as ::core::ffi::c_int as isize),
                                     len
-                                        .wrapping_sub(bang[i as usize].len)
+                                        .wrapping_sub((*bang.as_ptr())[i as usize].len)
                                         .wrapping_sub(2 as size_t),
                                 ) != 0 as ::core::ffi::c_int
                                 {
@@ -6437,7 +6437,7 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe fn run_static_initializers() {
-    bang = [
+    bang.set([
         C2RustUnnamed_19 {
             name: b"mime\0" as *const u8 as *const ::core::ffi::c_char,
             len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -6479,7 +6479,7 @@ unsafe fn run_static_initializers() {
             len: 0 as size_t,
             fun: None,
         },
-    ];
+    ]);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

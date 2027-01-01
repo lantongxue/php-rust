@@ -632,9 +632,9 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
                             .wrapping_add(1 as size_t),
                     ) as size_t);
             } else if !((*z).value.str_0 as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*z).value.str_0 as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 let mut tmp: *mut zend_string =
                     accel_new_interned_string((*z).value.str_0 as *mut zend_string);
@@ -751,10 +751,10 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
                                             )
                                                 as size_t);
                                 } else if !((*p).key as *mut ::core::ffi::c_char
-                                    >= (*accel_shared_globals).interned_strings.start
+                                    >= (*accel_shared_globals.get()).interned_strings.start
                                         as *mut ::core::ffi::c_char
                                     && ((*p).key as *mut ::core::ffi::c_char)
-                                        < (*accel_shared_globals).interned_strings.top
+                                        < (*accel_shared_globals.get()).interned_strings.top
                                             as *mut ::core::ffi::c_char)
                                 {
                                     let mut tmp_0: *mut zend_string =
@@ -901,9 +901,9 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                                 .wrapping_add(1 as size_t),
                         ) as size_t);
                 } else if !((*attr).name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*attr).name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
                 {
                     let mut tmp: *mut zend_string = accel_new_interned_string((*attr).name);
                     if tmp != (*attr).name {
@@ -931,9 +931,9 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                                 .wrapping_add(1 as size_t),
                         ) as size_t);
                 } else if !((*attr).lcname as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*attr).lcname as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
                 {
                     let mut tmp_0: *mut zend_string = accel_new_interned_string((*attr).lcname);
                     if tmp_0 != (*attr).lcname {
@@ -962,10 +962,10 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                                     .wrapping_add(1 as size_t),
                             ) as size_t);
                     } else if !((*attr).validation_error as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*attr).validation_error as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
                     {
                         let mut tmp_1: *mut zend_string =
@@ -1013,12 +1013,12 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                         } else if !((*(&raw mut (*attr).args as *mut zend_attribute_arg)
                             .offset(i as isize))
                         .name as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && ((*(&raw mut (*attr).args as *mut zend_attribute_arg)
                                 .offset(i as isize))
                             .name as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char)
                         {
                             let mut tmp_2: *mut zend_string = accel_new_interned_string(
@@ -1126,9 +1126,9 @@ unsafe fn zend_persist_type_calc(mut type_0: *mut zend_type) {
                             .wrapping_add(1 as size_t),
                     ) as size_t);
             } else if !(type_name as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && (type_name as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 let mut tmp: *mut zend_string = accel_new_interned_string(type_name);
                 if tmp != type_name {
@@ -1167,9 +1167,9 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                         .wrapping_add(1 as size_t),
                 ) as size_t);
         } else if !((*op_array).function_name as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*op_array).function_name as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
         {
             let mut tmp: *mut zend_string = accel_new_interned_string((*op_array).function_name);
             if tmp != (*op_array).function_name {
@@ -1302,10 +1302,10 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                                     .wrapping_add(1 as size_t),
                             ) as size_t);
                     } else if !((*p).key as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*p).key as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
                     {
                         let mut tmp_0: *mut zend_string =
@@ -1455,9 +1455,9 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                                 .wrapping_add(1 as size_t),
                         ) as size_t);
                 } else if !((*arg_info.offset(i as isize)).name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*arg_info.offset(i as isize)).name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
                 {
                     let mut tmp_1: *mut zend_string =
                         accel_new_interned_string((*arg_info.offset(i as isize)).name);
@@ -1573,9 +1573,9 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                             .wrapping_add(1 as size_t),
                     ) as size_t);
             } else if !(*(*op_array).vars.offset(i_0 as isize) as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && (*(*op_array).vars.offset(i_0 as isize) as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 let mut tmp_2: *mut zend_string =
                     accel_new_interned_string(*(*op_array).vars.offset(i_0 as isize));
@@ -1796,9 +1796,9 @@ unsafe fn zend_persist_property_info_calc(mut prop: *mut zend_property_info) {
                     .wrapping_add(1 as size_t),
             ) as size_t);
     } else if !((*prop).name as *mut ::core::ffi::c_char
-        >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+        >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
         && ((*prop).name as *mut ::core::ffi::c_char)
-            < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+            < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut tmp: *mut zend_string = accel_new_interned_string((*prop).name);
         if tmp != (*prop).name {
@@ -1955,9 +1955,9 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             .wrapping_add(1 as size_t),
                     ) as size_t);
             } else if !((*ce).name as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*ce).name as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 let mut tmp: *mut zend_string = accel_new_interned_string((*ce).name);
                 if tmp != (*ce).name {
@@ -1988,9 +1988,9 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 .wrapping_add(1 as size_t),
                         ) as size_t);
                 } else if !((*ce).c2rust_unnamed.parent_name as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*ce).c2rust_unnamed.parent_name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
                 {
                     let mut tmp_0: *mut zend_string =
                         accel_new_interned_string((*ce).c2rust_unnamed.parent_name);
@@ -2041,9 +2041,9 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 .wrapping_add(1 as size_t),
                         ) as size_t);
                 } else if !((*p).key as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*p).key as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
                 {
                     let mut tmp_1: *mut zend_string =
                         accel_new_interned_string((*p).key as *mut zend_string);
@@ -2162,9 +2162,9 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 .wrapping_add(1 as size_t),
                         ) as size_t);
                 } else if !((*p).key as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*p).key as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
                 {
                     let mut tmp_2: *mut zend_string =
                         accel_new_interned_string((*p).key as *mut zend_string);
@@ -2219,9 +2219,9 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 .wrapping_add(1 as size_t),
                         ) as size_t);
                 } else if !((*p).key as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*p).key as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
                 {
                     let mut tmp_3: *mut zend_string =
                         accel_new_interned_string((*p).key as *mut zend_string);
@@ -2389,11 +2389,11 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             ) as size_t);
                     } else if !((*(*ce).c2rust_unnamed_1.interface_names.offset(i_1 as isize)).name
                         as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*(*ce).c2rust_unnamed_1.interface_names.offset(i_1 as isize)).name
                             as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
                     {
                         let mut tmp_4: *mut zend_string = accel_new_interned_string(
@@ -2447,11 +2447,11 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             ) as size_t);
                     } else if !((*(*ce).c2rust_unnamed_1.interface_names.offset(i_1 as isize))
                         .lc_name as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((*(*ce).c2rust_unnamed_1.interface_names.offset(i_1 as isize)).lc_name
                             as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
                     {
                         let mut tmp_5: *mut zend_string = accel_new_interned_string(
@@ -2528,9 +2528,9 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                         ) as size_t);
                 } else if !((*(*ce).trait_names.offset(i_2 as isize)).name
                     as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*(*ce).trait_names.offset(i_2 as isize)).name as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
                 {
                     let mut tmp_6: *mut zend_string =
                         accel_new_interned_string((*(*ce).trait_names.offset(i_2 as isize)).name);
@@ -2567,10 +2567,10 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                         ) as size_t);
                 } else if !((*(*ce).trait_names.offset(i_2 as isize)).lc_name
                     as *mut ::core::ffi::c_char
-                    >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                    >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*(*ce).trait_names.offset(i_2 as isize)).lc_name
                         as *mut ::core::ffi::c_char)
-                        < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                        < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
                 {
                     let mut tmp_7: *mut zend_string = accel_new_interned_string(
                         (*(*ce).trait_names.offset(i_2 as isize)).lc_name,
@@ -2646,13 +2646,13 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             .trait_method
                             .method_name
                             as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && ((**(*ce).trait_aliases.offset(i_2 as isize))
                                 .trait_method
                                 .method_name
                                 as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char)
                         {
                             let mut tmp_8: *mut zend_string = accel_new_interned_string(
@@ -2717,13 +2717,13 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             .trait_method
                             .class_name
                             as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && ((**(*ce).trait_aliases.offset(i_2 as isize))
                                 .trait_method
                                 .class_name
                                 as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char)
                         {
                             let mut tmp_9: *mut zend_string = accel_new_interned_string(
@@ -2778,11 +2778,11 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 ) as size_t);
                         } else if !((**(*ce).trait_aliases.offset(i_2 as isize)).alias
                             as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && ((**(*ce).trait_aliases.offset(i_2 as isize)).alias
                                 as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char)
                         {
                             let mut tmp_10: *mut zend_string = accel_new_interned_string(
@@ -2879,12 +2879,12 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     } else if !((**(*ce).trait_precedences.offset(i_2 as isize))
                         .trait_method
                         .method_name as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((**(*ce).trait_precedences.offset(i_2 as isize))
                             .trait_method
                             .method_name as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
                     {
                         let mut tmp_11: *mut zend_string = accel_new_interned_string(
@@ -2942,12 +2942,12 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     } else if !((**(*ce).trait_precedences.offset(i_2 as isize))
                         .trait_method
                         .class_name as *mut ::core::ffi::c_char
-                        >= (*accel_shared_globals).interned_strings.start
+                        >= (*accel_shared_globals.get()).interned_strings.start
                             as *mut ::core::ffi::c_char
                         && ((**(*ce).trait_precedences.offset(i_2 as isize))
                             .trait_method
                             .class_name as *mut ::core::ffi::c_char)
-                            < (*accel_shared_globals).interned_strings.top
+                            < (*accel_shared_globals.get()).interned_strings.top
                                 as *mut ::core::ffi::c_char)
                     {
                         let mut tmp_12: *mut zend_string = accel_new_interned_string(
@@ -3015,14 +3015,14 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             as *mut *mut zend_string)
                             .offset(j as isize)
                             as *mut ::core::ffi::c_char
-                            >= (*accel_shared_globals).interned_strings.start
+                            >= (*accel_shared_globals.get()).interned_strings.start
                                 as *mut ::core::ffi::c_char
                             && (*(&raw mut (**(*ce).trait_precedences.offset(i_2 as isize))
                                 .exclude_class_names
                                 as *mut *mut zend_string)
                                 .offset(j as isize)
                                 as *mut ::core::ffi::c_char)
-                                < (*accel_shared_globals).interned_strings.top
+                                < (*accel_shared_globals.get()).interned_strings.top
                                     as *mut ::core::ffi::c_char)
                         {
                             let mut tmp_13: *mut zend_string = accel_new_interned_string(
@@ -3156,9 +3156,9 @@ unsafe fn zend_accel_persist_class_table_calc(mut class_table: *mut HashTable) {
                             .wrapping_add(1 as size_t),
                     ) as size_t);
             } else if !((*p).key as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*p).key as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 let mut tmp: *mut zend_string =
                     accel_new_interned_string((*p).key as *mut zend_string);
@@ -3281,9 +3281,9 @@ unsafe fn zend_persist_early_bindings_calc(
                         .wrapping_add(1 as size_t),
                 ) as size_t);
         } else if !((*early_binding).lcname as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*early_binding).lcname as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
         {
             let mut tmp: *mut zend_string = accel_new_interned_string((*early_binding).lcname);
             if tmp != (*early_binding).lcname {
@@ -3311,9 +3311,9 @@ unsafe fn zend_persist_early_bindings_calc(
                         .wrapping_add(1 as size_t),
                 ) as size_t);
         } else if !((*early_binding).rtd_key as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*early_binding).rtd_key as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
         {
             let mut tmp_0: *mut zend_string = accel_new_interned_string((*early_binding).rtd_key);
             if tmp_0 != (*early_binding).rtd_key {
@@ -3341,9 +3341,9 @@ unsafe fn zend_persist_early_bindings_calc(
                         .wrapping_add(1 as size_t),
                 ) as size_t);
         } else if !((*early_binding).lc_parent_name as *mut ::core::ffi::c_char
-            >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+            >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
             && ((*early_binding).lc_parent_name as *mut ::core::ffi::c_char)
-                < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
         {
             let mut tmp_1: *mut zend_string =
                 accel_new_interned_string((*early_binding).lc_parent_name);
@@ -3403,9 +3403,9 @@ pub unsafe fn zend_accel_script_persist_calc(
                     .wrapping_add(1 as size_t),
             ) as size_t);
     } else if !((*new_persistent_script).script.filename as *mut ::core::ffi::c_char
-        >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+        >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
         && ((*new_persistent_script).script.filename as *mut ::core::ffi::c_char)
-            < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+            < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
     {
         let mut tmp: *mut zend_string =
             accel_new_interned_string((*new_persistent_script).script.filename);
@@ -3468,9 +3468,9 @@ pub unsafe fn zend_accel_script_persist_calc(
                             .wrapping_add(1 as size_t),
                     ) as size_t);
             } else if !((*p).key as *mut ::core::ffi::c_char
-                >= (*accel_shared_globals).interned_strings.start as *mut ::core::ffi::c_char
+                >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*p).key as *mut ::core::ffi::c_char)
-                    < (*accel_shared_globals).interned_strings.top as *mut ::core::ffi::c_char)
+                    < (*accel_shared_globals.get()).interned_strings.top as *mut ::core::ffi::c_char)
             {
                 let mut tmp_0: *mut zend_string =
                     accel_new_interned_string((*p).key as *mut zend_string);

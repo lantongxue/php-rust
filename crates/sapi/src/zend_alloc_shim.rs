@@ -45,7 +45,7 @@ extern "C" {
 
 // ---------------------------------------------------------------------------
 // (Round 11: the zend_add_system_entropy no-op that lived here was
-// deleted — Zend/zend_system_id.c is now translated and exports the
+// deleted — Zend/(*zend_system_id.as_ptr()).c is now translated and exports the
 // real function with real MD5 calls.)
 // ---------------------------------------------------------------------------
 
@@ -2140,7 +2140,7 @@ pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
 // stubs: reaching one would mean JIT_G(on) leaked true, which must
 // stay loud. Round 557: zend_jit_save_restart_point joins the no-ops
 // — accel_preload calls it unconditionally (HAVE_JIT, not
-// JIT_G(on)-guarded), and with the JIT off dasm_ptr is NULL so the C
+// JIT_G(on)-guarded), and with the JIT off dasm_ptr.get() is NULL so the C
 // body (zend_jit.c:4130) does nothing.
 // ---------------------------------------------------------------------------
 pub unsafe fn zend_jit_init() {
