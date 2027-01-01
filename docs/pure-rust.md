@@ -7964,3 +7964,51 @@ dl 217 登记不变（静态 199/不做 6/评估 12），
 static mut 只作顺手项；standard offset 2360 起。
 可并行分片：dl 登记表、handler 按扩展；
 应用验证推送单线。php-test 不刷新。
+
+- 第 209 轮（2027-01-01，pub unsafe fn 定义签名
+  safe 化全树 + 干净 unsafe 块剥离）：主线仍
+  R630 无新合并。b1 opcache+zend-core 2,033 个
+  pub unsafe fn 定义剥 unsafe 签名、函数体
+  unsafe 块隔离 25c3c0e1d offset2400 oracle
+  39 过/1 失败、Rust 36 过/4 失败（3 个
+  http_response_header_deprecated_* 弃用警告
+  Rust 独有失败，diff 未触及该逻辑，登记待查
+  首跑保留；首验 scanner 两文件括号计数被
+  字符串内括号误导整文件恢复留存）。
+  b2 lexbor/xdebug/redis/dom 1,491 个
+  9e8400b53 offset2440 双边同 38 过/2 失败
+  （首验 xdebug lib 文件字符字面量误伤恢复）。
+  b3 helpers/main/standard/phpdbg/intl/hash/
+  lexbor-html/dba 1,372 个 cd9366f30
+  offset2480 双边同 18 过/14 失败/8 跳。
+  b4 剩余全部 1,498 个 7fde5c600 offset2520
+  双边同 37 过/3 跳（首验 odbc 文件恢复；
+  服务重启丢锁+推送中断段 3，重获 HELD 核
+  远端只续推剩余 195 文件）。pub unsafe fn
+  定义余约 553（no_mangle/变参/scanner/
+  恢复文件）。b5 干净 unsafe 块剥离：候选
+  588，extern 块声明未入 unsafe 名单致
+  逐波 12 波整文件恢复，保留 221 个
+  d39a5ec97 offset2560 双边同 37 过/3 跳。
+  VPS 持锁 cargo clean 盘 8.5G→12G。
+  各批 php -m 79 行差仅 oracle 缺 PECL，
+  zend-type-core 测试 239。
+  度量拆分：unsafe 本身 26,160→25,939
+  （-221 为 b5 真块剥离；b1-b4 签名转函数体
+  块净 0 不冒充消除）；extern "C" 2,961、
+  no_mangle 2,565、static mut 254、
+  transmute 1,916、export_name 83、
+  *mut 241,534；forbid 15+64、crate 98。
+  尚未真正纯 Rust。
+  OptRustFn 表型评估：仍 Option<unsafe fn>，
+  赋值面含 extern 声明函数，翻 safe 须先
+  声明改 use/定义 safe 化收尾，登记续攻。
+  dl 217 登记不变（静态 199/不做 6/评估
+  12），三决策仍待定；parse_ini_string_003
+  与 http_response_header_deprecated 待查。
+  下一轮：私有/缩进 unsafe fn 定义签名
+  safe 化 + 块剥离不动点续 + dl 集成续，
+  static mut 只作顺手项；standard offset
+  2600 起。可并行分片：dl 登记表、handler
+  按扩展、unsafe fn 按 crate；应用验证推送
+  单线。php-test 不刷新。
