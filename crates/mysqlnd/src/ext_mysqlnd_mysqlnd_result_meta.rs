@@ -1220,9 +1220,7 @@ fn mysqlnd_mysqlnd_res_meta_fetch_fields_pub(
 fn mysqlnd_mysqlnd_res_meta_field_tell_pub(
     meta: *const MYSQLND_RES_METADATA,
 ) -> MYSQLND_FIELD_OFFSET {
-    unsafe {
-    return (*meta).current_field as MYSQLND_FIELD_OFFSET;
-    }
+    return php_zend_helpers::ptr_ref(meta).current_field as MYSQLND_FIELD_OFFSET;
 }
 fn mysqlnd_mysqlnd_res_meta_field_seek_pub(
     meta: *mut MYSQLND_RES_METADATA,

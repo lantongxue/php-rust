@@ -455,9 +455,7 @@ pub fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_char) {
     }
 }
 pub fn phpdbg_original_heap_sigsafe_mem() -> *mut zend_mm_heap {
-    unsafe {
-    return (*phpdbg_globals.as_ptr()).sigsafe_mem.old_heap;
-    }
+    return php_zend_helpers::ptr_ref(phpdbg_globals.as_ptr()).sigsafe_mem.old_heap;
 }
 pub fn phpdbg_clear_sigsafe_mem() {
     unsafe {

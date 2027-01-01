@@ -1834,9 +1834,7 @@ fn php_zip_status(mut obj: *mut ze_zip_object) -> zend_long {
     }
 }
 fn php_zip_last_id(mut obj: *mut ze_zip_object) -> zend_long {
-    unsafe {
-    return (*obj).last_id as zend_long;
-    }
+    return php_zend_helpers::ptr_ref(obj).last_id as zend_long;
 }
 fn php_zip_status_sys(mut obj: *mut ze_zip_object) -> zend_long {
     unsafe {

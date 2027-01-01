@@ -327,9 +327,7 @@ fn helpa_zstr_val(str_: *const zend_string) -> *const c_char {
 /// (zend_types.h:1099-1106). The value word is left
 /// untouched, exactly as upstream.
 fn helpa_zval_undef(z: *mut zval) {
-    unsafe {
-    (*z).u1.type_info = IS_UNDEF as u32;
-    }
+    php_zend_helpers::ptr_mut(z).u1.type_info = IS_UNDEF as u32;
 }
 
 // ---- static-inline expansions (no upstream

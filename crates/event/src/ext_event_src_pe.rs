@@ -477,10 +477,8 @@ fn event_bevent_priority_prop_read(
     mut obj: *mut ::core::ffi::c_void,
     mut retval: *mut zval,
 ) -> *mut zval {
-    unsafe {
-    (*retval).u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_mut(retval).u1.type_info = IS_NULL as uint32_t;
     return retval;
-    }
 }
 fn event_bevent_fd_prop_read(
     mut obj: *mut ::core::ffi::c_void,

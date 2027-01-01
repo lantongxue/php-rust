@@ -2538,9 +2538,7 @@ pub fn mysqlnd_mysqlnd_conn_data_list_method_pub(
 fn mysqlnd_mysqlnd_conn_data_err_no_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> ::core::ffi::c_uint {
-    unsafe {
-    return (*(*conn).error_info).error_no;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(conn).error_info).error_no;
 }
 fn mysqlnd_mysqlnd_conn_data_error_pub(
     conn: *const MYSQLND_CONN_DATA,
@@ -2974,37 +2972,27 @@ fn mysqlnd_mysqlnd_conn_data_field_count_pub(
 fn mysqlnd_mysqlnd_conn_data_server_status_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> ::core::ffi::c_uint {
-    unsafe {
-    return (*(*conn).upsert_status).server_status;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(conn).upsert_status).server_status;
 }
 fn mysqlnd_mysqlnd_conn_data_insert_id_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> uint64_t {
-    unsafe {
-    return (*(*conn).upsert_status).last_insert_id;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(conn).upsert_status).last_insert_id;
 }
 fn mysqlnd_mysqlnd_conn_data_affected_rows_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> uint64_t {
-    unsafe {
-    return (*(*conn).upsert_status).affected_rows;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(conn).upsert_status).affected_rows;
 }
 fn mysqlnd_mysqlnd_conn_data_warning_count_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> ::core::ffi::c_uint {
-    unsafe {
-    return (*(*conn).upsert_status).warning_count;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(conn).upsert_status).warning_count;
 }
 fn mysqlnd_mysqlnd_conn_data_info_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    return (*conn).last_message.s;
-    }
+    return php_zend_helpers::ptr_ref(conn).last_message.s;
 }
 pub fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char {
     return b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char;
@@ -3030,9 +3018,7 @@ fn mysqlnd_mysqlnd_conn_data_get_proto_info_pub(
 fn mysqlnd_mysqlnd_conn_data_charset_name_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    return (*(*conn).charset).name;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(conn).charset).name;
 }
 fn mysqlnd_mysqlnd_conn_data_thread_id_pub(
     conn: *const MYSQLND_CONN_DATA,

@@ -788,9 +788,7 @@ pub fn xdebug_lib_set_control_socket_granularity(
     }
 }
 pub fn xdebug_lib_get_start_with_request() -> ::core::ffi::c_int {
-    unsafe {
-    return (*xdebug_globals.as_ptr()).globals.library.start_with_request;
-    }
+    return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.start_with_request;
 }
 pub fn xdebug_lib_set_start_with_request(
     mut value: *mut ::core::ffi::c_char,
@@ -863,9 +861,7 @@ pub fn xdebug_lib_never_start_with_request() -> ::core::ffi::c_int {
     }
 }
 pub fn xdebug_lib_get_start_upon_error() -> ::core::ffi::c_int {
-    unsafe {
-    return (*xdebug_globals.as_ptr()).globals.library.start_upon_error;
-    }
+    return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.start_upon_error;
 }
 pub fn xdebug_lib_set_start_upon_error(
     mut value: *mut ::core::ffi::c_char,
@@ -1421,17 +1417,13 @@ pub extern "C" fn xdebug_lib_set_active_data(
 pub extern "C" fn xdebug_lib_set_active_stack_entry(
     mut fse: *mut function_stack_entry,
 ) {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.library.active_stack_entry = fse;
-    }
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.active_stack_entry = fse;
 }
 #[no_mangle]
 pub extern "C" fn xdebug_lib_set_active_symbol_table(
     mut symbol_table: *mut HashTable,
 ) {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.library.active_symbol_table = symbol_table;
-    }
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.active_symbol_table = symbol_table;
 }
 pub fn xdebug_lib_has_active_data() -> ::core::ffi::c_int {
     unsafe {
@@ -1458,9 +1450,7 @@ pub extern "C" fn xdebug_lib_has_active_symbol_table() -> ::core::ffi::c_int {
     }
 }
 pub fn xdebug_lib_get_active_data() -> *mut zend_execute_data {
-    unsafe {
-    return (*xdebug_globals.as_ptr()).globals.library.active_execute_data;
-    }
+    return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_execute_data;
 }
 pub fn xdebug_lib_get_active_func_oparray() -> *mut zend_op_array {
     unsafe {
@@ -1469,19 +1459,13 @@ pub fn xdebug_lib_get_active_func_oparray() -> *mut zend_op_array {
     }
 }
 pub fn xdebug_lib_get_active_stack_entry() -> *mut function_stack_entry {
-    unsafe {
-    return (*xdebug_globals.as_ptr()).globals.library.active_stack_entry;
-    }
+    return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_stack_entry;
 }
 pub fn xdebug_lib_get_active_symbol_table() -> *mut HashTable {
-    unsafe {
-    return (*xdebug_globals.as_ptr()).globals.library.active_symbol_table;
-    }
+    return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_symbol_table;
 }
 pub fn xdebug_lib_get_active_object() -> *mut zval {
-    unsafe {
-    return (*xdebug_globals.as_ptr()).globals.library.active_object;
-    }
+    return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_object;
 }
 pub fn xdebug_isset_opcode_handler(
     mut opcode: ::core::ffi::c_int,
@@ -1770,9 +1754,7 @@ pub extern "C" fn xdebug_lib_register_compiled_variables(
     }
 }
 pub fn xdebug_lib_path_mapping_enabled() -> bool {
-    unsafe {
-    return (*xdebug_globals.as_ptr()).settings.library.path_mapping;
-    }
+    return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).settings.library.path_mapping;
 }
 pub const XLOG_CRIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XLOG_WARN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

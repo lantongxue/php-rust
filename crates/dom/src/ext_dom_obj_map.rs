@@ -948,9 +948,7 @@ fn dom_map_get_null_item(
     mut index: zend_long,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    (*return_value).u1.type_info = IS_NULL as uint32_t;
-    }
+    php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_NULL as uint32_t;
 }
 pub fn php_dom_get_nodelist_length(
     mut obj: *mut dom_object,

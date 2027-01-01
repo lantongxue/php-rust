@@ -425,10 +425,8 @@ fn php_json_implement_json_serializable(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*class_type).ce_flags |= ZEND_ACC_USE_GUARDS as uint32_t;
+    php_zend_helpers::ptr_mut(class_type).ce_flags |= ZEND_ACC_USE_GUARDS as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
-    }
 }
 pub fn zm_startup_json(
     mut type_0: ::core::ffi::c_int,

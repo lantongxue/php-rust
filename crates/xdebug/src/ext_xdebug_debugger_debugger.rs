@@ -1927,9 +1927,7 @@ pub fn xdebug_debugger_zend_shutdown() {
     xdebug_unhook_output_handlers();
     }
 pub fn xdebug_debugger_minit() {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.debugger.breakpoint_count = 0 as ::core::ffi::c_uint;
-    }
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.breakpoint_count = 0 as ::core::ffi::c_uint;
 }
 pub fn xdebug_debugger_minfo() {
     unsafe {

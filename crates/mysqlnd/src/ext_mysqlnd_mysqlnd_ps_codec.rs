@@ -1344,9 +1344,7 @@ fn ps_fetch_null(
     pack_len: ::core::ffi::c_uint,
     mut row: *mut *const zend_uchar,
 ) {
-    unsafe {
-    (*zv).u1.type_info = IS_NULL as uint32_t;
-    }
+    php_zend_helpers::ptr_mut(zv).u1.type_info = IS_NULL as uint32_t;
 }
 fn ps_fetch_int8(
     mut zv: *mut zval,

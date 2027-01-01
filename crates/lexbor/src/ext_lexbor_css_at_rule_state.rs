@@ -268,9 +268,7 @@ pub(crate) fn lxb_css_syntax_set_return(
 pub(crate) fn lxb_css_syntax_returned(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return (*(*parser).rules).returned;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(parser).rules).returned;
 }
 pub fn lxb_css_at_rule__undef_prelude(
     mut parser: *mut lxb_css_parser_t,

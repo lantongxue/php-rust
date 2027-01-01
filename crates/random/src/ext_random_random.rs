@@ -2020,9 +2020,7 @@ pub extern "C" fn php_random_generate_fallback_seed() -> uint64_t {
     }
 }
 fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals) {
-    unsafe {
-    (*random_globals_0).fallback_seed_state.initialized = false_0 != 0;
-    }
+    php_zend_helpers::ptr_mut(random_globals_0).fallback_seed_state.initialized = false_0 != 0;
 }
 /// Per-request Random class registration (round 14):
 /// extracted from zm_startup_random — the harness rebuilds

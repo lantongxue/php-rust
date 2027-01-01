@@ -1294,9 +1294,7 @@ pub fn file_check_mem(
 }
 #[no_mangle]
 pub extern "C" fn file_printedlen(mut ms: *const magic_set) -> size_t {
-    unsafe {
-    return (*ms).o.blen;
-    }
+    return php_zend_helpers::ptr_ref(ms).o.blen;
 }
 #[no_mangle]
 pub extern "C" fn file_replace(

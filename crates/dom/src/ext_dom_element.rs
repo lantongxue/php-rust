@@ -998,10 +998,8 @@ pub fn dom_element_schema_type_info_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    (*retval).u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_mut(retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
-    }
 }
 fn dom_get_attribute_or_nsdecl(
     mut intern: *mut dom_object,

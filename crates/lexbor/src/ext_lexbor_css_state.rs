@@ -787,9 +787,7 @@ fn lxb_css_syntax_set_return(
 fn lxb_css_syntax_returned(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return (*(*parser).rules).returned;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(parser).rules).returned;
 }
 static lxb_css_state_list_rules: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_list_rules_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_list_rules {

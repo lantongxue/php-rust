@@ -4327,10 +4327,8 @@ fn to_zval_null(
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
-    unsafe {
-    (*ret).u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_mut(ret).u1.type_info = IS_NULL as uint32_t;
     return ret;
-    }
 }
 fn to_xml_null(
     mut type_0: encodeTypePtr,

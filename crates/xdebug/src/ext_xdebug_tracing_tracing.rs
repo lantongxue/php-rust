@@ -2171,9 +2171,7 @@ pub fn xdebug_tracing_save_trace_context(
 pub fn xdebug_tracing_restore_trace_context(
     mut original_trace_context: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = original_trace_context;
-    }
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_context = original_trace_context;
 }
 pub const XLOG_CRIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XLOG_CHAN_TRACE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;

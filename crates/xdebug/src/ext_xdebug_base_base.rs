@@ -2567,9 +2567,7 @@ pub fn xdebug_base_post_deactivate() {
     }
 }
 pub fn xdebug_base_rshutdown() {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.base.in_execution = false;
-    }
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.in_execution = false;
 }
 fn xdebug_error_cb(
     mut orig_type: ::core::ffi::c_int,

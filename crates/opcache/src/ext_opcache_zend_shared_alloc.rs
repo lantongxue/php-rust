@@ -928,9 +928,7 @@ pub fn zend_shared_alloc_clear_xlat_table() {
     }
 }
 pub fn zend_shared_alloc_checkpoint_xlat_table() -> uint32_t {
-    unsafe {
-    return (*accel_globals.as_ptr()).xlat_table.nNumUsed;
-    }
+    return php_zend_helpers::ptr_ref(accel_globals.as_ptr()).xlat_table.nNumUsed;
 }
 pub fn zend_shared_alloc_restore_xlat_table(mut checkpoint: uint32_t) {
     unsafe {

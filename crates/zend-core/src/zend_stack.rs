@@ -57,9 +57,7 @@ pub fn zend_stack_top(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void 
     }
 }
 pub fn zend_stack_del_top(mut stack: *mut zend_stack) {
-    unsafe {
-    (*stack).top -= 1;
-    }
+    php_zend_helpers::ptr_mut(stack).top -= 1;
 }
 pub fn zend_stack_int_top(mut stack: *const zend_stack) -> ::core::ffi::c_int {
     unsafe {

@@ -553,9 +553,7 @@ pub extern "C" fn phpdbg_free_err_buf() {
 }
 #[no_mangle]
 pub extern "C" fn phpdbg_activate_err_buf(mut active: bool) {
-    unsafe {
-    (*phpdbg_globals.as_ptr()).err_buf.active = active;
-    }
+    php_zend_helpers::ptr_mut(phpdbg_globals.as_ptr()).err_buf.active = active;
 }
 pub unsafe extern "C" fn phpdbg_output_err_buf(
     mut strfmt: *const ::core::ffi::c_char,

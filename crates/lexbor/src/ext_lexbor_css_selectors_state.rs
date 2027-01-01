@@ -420,9 +420,7 @@ fn lxb_css_parser_failed_set_by_id(
 fn lxb_css_parser_is_failed(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
-    unsafe {
-    return (*(*parser).rules).failed;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(parser).rules).failed;
 }
 #[inline]
 fn lxb_css_parser_set_ok(mut parser: *mut lxb_css_parser_t) {
@@ -444,9 +442,7 @@ fn lxb_css_parser_state_set(
 fn lxb_css_parser_rule_deep(
     mut parser: *mut lxb_css_parser_t,
 ) -> size_t {
-    unsafe {
-    return (*(*parser).rules).deep;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(parser).rules).deep;
 }
 #[inline]
 fn lxb_css_parser_states_pop(

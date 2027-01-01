@@ -1179,9 +1179,7 @@ pub extern "C" fn php_XML_Parse(
 pub extern "C" fn php_XML_GetErrorCode(
     mut parser: XML_Parser,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return (*(*parser).parser).errNo;
-    }
+    return php_zend_helpers::ptr_ref(php_zend_helpers::ptr_ref(parser).parser).errNo;
 }
 static error_mapping: php_zend_helpers::SyncStatic<[*const XML_Char; 102]> = php_zend_helpers::SyncStatic([
     b"No error\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char,

@@ -1740,10 +1740,8 @@ fn php_json_parser_array_create_validate(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*array).u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_mut(array).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
-    }
 }
 fn php_json_parser_array_append_validate(
     mut parser: *mut php_json_parser,
@@ -1756,10 +1754,8 @@ fn php_json_parser_object_create_validate(
     mut parser: *mut php_json_parser,
     mut object: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*object).u1.type_info = IS_NULL as uint32_t;
+    php_zend_helpers::ptr_mut(object).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
-    }
 }
 fn php_json_parser_object_update_validate(
     mut parser: *mut php_json_parser,
@@ -1812,9 +1808,7 @@ fn php_json_yyerror(
 pub extern "C" fn php_json_parser_error_code(
     mut parser: *const php_json_parser,
 ) -> php_json_error_code {
-    unsafe {
-    return (*parser).scanner.errcode;
-    }
+    return php_zend_helpers::ptr_ref(parser).scanner.errcode;
 }
 static default_parser_methods: php_zend_helpers::SyncStatic<php_json_parser_methods> = php_zend_helpers::SyncStatic({
     _php_json_parser_methods {
