@@ -59,10 +59,8 @@ fn tz_fetch(object: *mut zval) -> *mut timezone_object_layout {
     }
 }
 fn tz_fetch_no_reset(object: *mut zval) -> *mut timezone_object_layout {
-    unsafe {
-    (obj_of_zval(object) as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout
+    (obj_of_zval(object) as *mut u8).wrapping_sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout
     }
-}
 fn tz_id(mut to: *mut timezone_object_layout) -> String {
     unsafe {
     (&*((*to).handle as *const String)).clone()
@@ -1411,23 +1409,19 @@ pub fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layout) {
     }
 }
 pub fn zoi_with_current_valid(iter: *mut zend_object_iterator_layout) -> i32 {
-    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
-    if (*zoi).current.u1 & 0xff == IS_UNDEF {
+    if php_zend_helpers::ptr_mut(zoi).current.u1 & 0xff == IS_UNDEF {
         FAILURE
     } else {
         SUCCESS
     }
     }
-}
 pub fn zoi_with_current_get_current_data(
     iter: *mut zend_object_iterator_layout,
 ) -> *mut zval {
-    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
-    &raw mut (*zoi).current
+    &raw mut php_zend_helpers::ptr_mut(zoi).current
     }
-}
 pub fn zoi_with_current_invalidate_current(
     iter: *mut zend_object_iterator_layout,
 ) {

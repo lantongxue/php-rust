@@ -237,10 +237,8 @@ fn lxb_dom_document_create_text(
 fn lxb_dom_document_owner(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
-    unsafe {
-    return (*(document as *mut lxb_dom_node_t)).owner_document;
+    return php_zend_helpers::ptr_mut((document as *mut lxb_dom_node_t)).owner_document;
     }
-}
 
 #[inline]
 fn lxb_dom_document_type_name(

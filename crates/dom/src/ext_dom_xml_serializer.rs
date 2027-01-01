@@ -618,12 +618,10 @@ fn dom_xml_ns_prefix_map_destroy(mut map: *mut dom_xml_ns_prefix_map) {
 }
 #[inline(always)]
 fn dom_xml_ns_prefix_map_dtor(mut map: *mut dom_xml_ns_prefix_map) {
-    unsafe {
-    if zend_gc_delref(&mut (*(*map).ht).gc) == 0 as uint32_t {
+    if zend_gc_delref(&mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(map).ht).gc) == 0 as uint32_t {
         dom_xml_ns_prefix_map_destroy(map);
     }
     }
-}
 #[inline(always)]
 fn dom_xml_ns_prefix_map_copy(
     mut dst: *mut dom_xml_ns_prefix_map,
@@ -1380,20 +1378,18 @@ fn dom_xml_serialize_text_node(
     mut text: xmlNodePtr,
     mut require_well_formed: bool,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero(require_well_formed as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present((*text).content.is_null()) {
-        if (dom_xml_check_char_production((*text).content) < 0 as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero(require_well_formed as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(text).content.is_null()) {
+        if (dom_xml_check_char_production(php_zend_helpers::ptr_mut(text).content) < 0 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
     }
     return dom_xml_common_text_serialization(
         out,
-        (*text).content as *const ::core::ffi::c_char,
+        php_zend_helpers::ptr_mut(text).content as *const ::core::ffi::c_char,
         false_0 != 0,
     );
     }
-}
 #[inline(always)]
 fn dom_xml_attribute_namespace(
     mut attr: *const xmlAttr,

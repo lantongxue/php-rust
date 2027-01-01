@@ -306,11 +306,9 @@ fn msg_alloc_object(ce: *mut zend_class_entry) -> *mut msg_object_layout {
 fn messageformatter_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     let intern = msg_alloc_object(ce);
-    (intern as *mut u8).add(MSG_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void
+    (intern as *mut u8).wrapping_add(MSG_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void
     }
-}
 fn messageformatter_object_clone(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {

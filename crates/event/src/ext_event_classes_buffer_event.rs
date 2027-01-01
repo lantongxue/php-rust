@@ -611,20 +611,16 @@ fn bevent_read_cb(
     mut bevent: *mut bufferevent,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut bev: *mut php_event_bevent_t = ptr as *mut php_event_bevent_t;
-    bevent_rw_cb(bevent, bev, &raw mut (*bev).cb_read);
+    bevent_rw_cb(bevent, bev, &raw mut php_zend_helpers::ptr_mut(bev).cb_read);
     }
-}
 fn bevent_write_cb(
     mut bevent: *mut bufferevent,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut bev: *mut php_event_bevent_t = ptr as *mut php_event_bevent_t;
-    bevent_rw_cb(bevent, bev, &raw mut (*bev).cb_write);
+    bevent_rw_cb(bevent, bev, &raw mut php_zend_helpers::ptr_mut(bev).cb_write);
     }
-}
 fn bevent_event_cb(
     mut bevent: *mut bufferevent,
     mut events: ::core::ffi::c_short,

@@ -296,9 +296,8 @@ fn mbfl_filt_conv_ascii_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if Some(
-        (*filter)
+        (php_zend_helpers::ptr_read(filter))
             .output_function
             .expect("non-null function pointer"),
     )
@@ -308,14 +307,13 @@ fn mbfl_filt_conv_ascii_wchar(
         } else {
             -(1 as ::core::ffi::c_int)
         }),
-        (*filter).data,
+        php_zend_helpers::ptr_mut(filter).data,
     ) < 0 as ::core::ffi::c_int
     {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 fn mbfl_filt_conv_wchar_ascii(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -490,15 +488,13 @@ fn mbfl_filt_conv_8859_1_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return Some(
-        (*filter)
+        (php_zend_helpers::ptr_read(filter))
             .output_function
             .expect("non-null function pointer"),
     )
-    .expect("non-null function pointer")(c, (*filter).data);
+    .expect("non-null function pointer")(c, php_zend_helpers::ptr_mut(filter).data);
     }
-}
 fn mbfl_filt_conv_wchar_8859_1(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -4963,7 +4959,6 @@ fn mbfl_filt_conv_cp1252_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     if c >= 0x80 as ::core::ffi::c_int && c < 0xa0 as ::core::ffi::c_int {
         s = coalesce(
@@ -4974,18 +4969,17 @@ fn mbfl_filt_conv_cp1252_wchar(
         s = c;
     }
     if Some(
-        (*filter)
+        (php_zend_helpers::ptr_read(filter))
             .output_function
             .expect("non-null function pointer"),
     )
-    .expect("non-null function pointer")(s, (*filter).data)
+    .expect("non-null function pointer")(s, php_zend_helpers::ptr_mut(filter).data)
         < 0 as ::core::ffi::c_int
     {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 fn mb_cp1252_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
@@ -6955,9 +6949,8 @@ fn mbfl_filt_conv_armscii8_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if Some(
-        (*filter)
+        (php_zend_helpers::ptr_read(filter))
             .output_function
             .expect("non-null function pointer"),
     )
@@ -6970,14 +6963,13 @@ fn mbfl_filt_conv_armscii8_wchar(
                 -(1 as ::core::ffi::c_int) as uint32_t,
             )
         }) as ::core::ffi::c_int,
-        (*filter).data,
+        php_zend_helpers::ptr_mut(filter).data,
     ) < 0 as ::core::ffi::c_int
     {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 fn mbfl_filt_conv_wchar_armscii8(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

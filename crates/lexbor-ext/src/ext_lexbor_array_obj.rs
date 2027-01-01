@@ -49,18 +49,16 @@ fn lexbor_array_obj_struct_size(array: &lexbor_array_obj_t) -> size_t {
 fn lexbor_array_obj_last(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*array).length) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(array).length) {
         return NULL;
     }
-    return (*array)
+    return (php_zend_helpers::ptr_read(array))
         .list
-        .offset(
-            (*array).length.wrapping_sub(1 as size_t).wrapping_mul((*array).struct_size)
+        .wrapping_offset(
+            php_zend_helpers::ptr_mut(array).length.wrapping_sub(1 as size_t).wrapping_mul(php_zend_helpers::ptr_mut(array).struct_size)
                 as isize,
         ) as *mut ::core::ffi::c_void;
     }
-}
 #[no_mangle]
 pub extern "C" fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t {
     unsafe {
@@ -171,39 +169,35 @@ pub extern "C" fn lexbor_array_obj_push(
 pub fn lexbor_array_obj_push_wo_cls(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     let mut entry: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
-    if (*array).length >= (*array).size {
+    if php_zend_helpers::ptr_mut(array).length >= php_zend_helpers::ptr_mut(array).size {
         if lexbor_array_obj_expand(array, 128 as size_t).is_null() {
             return NULL;
         }
     }
-    entry = (*array)
+    entry = (php_zend_helpers::ptr_read(array))
         .list
-        .offset((*array).length.wrapping_mul((*array).struct_size) as isize)
+        .wrapping_offset(php_zend_helpers::ptr_mut(array).length.wrapping_mul(php_zend_helpers::ptr_mut(array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
-    (*array).length = (*array).length.wrapping_add(1);
+    php_zend_helpers::ptr_mut(array).length = php_zend_helpers::ptr_mut(array).length.wrapping_add(1);
     return entry;
     }
-}
 
 #[no_mangle]
 pub extern "C" fn lexbor_array_obj_pop(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*array).length) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(array).length) {
         return NULL;
     }
-    (*array).length = (*array).length.wrapping_sub(1);
-    return (*array)
+    php_zend_helpers::ptr_mut(array).length = php_zend_helpers::ptr_mut(array).length.wrapping_sub(1);
+    return (php_zend_helpers::ptr_read(array))
         .list
-        .offset((*array).length.wrapping_mul((*array).struct_size) as isize)
+        .wrapping_offset(php_zend_helpers::ptr_mut(array).length.wrapping_mul(php_zend_helpers::ptr_mut(array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
     }
-}
 
 
 

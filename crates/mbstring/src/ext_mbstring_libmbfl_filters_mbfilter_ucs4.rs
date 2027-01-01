@@ -602,27 +602,25 @@ pub fn mbfl_filt_conv_wchar_ucs4le(
 pub(crate) fn mbfl_filt_conv_ucs4_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*filter).status & 0xf as ::core::ffi::c_int != 0 {
+    if php_zend_helpers::ptr_mut(filter).status & 0xf as ::core::ffi::c_int != 0 {
         if Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
+        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), php_zend_helpers::ptr_mut(filter).data)
             < 0 as ::core::ffi::c_int
         {
             return -(1 as ::core::ffi::c_int);
         }
     }
-    (*filter).status = 0 as ::core::ffi::c_int;
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
+    php_zend_helpers::ptr_mut(filter).status = 0 as ::core::ffi::c_int;
+    if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
+        Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")(php_zend_helpers::ptr_mut(filter).data);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub const DETECTED_BE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const DETECTED_LE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 fn mb_ucs4_to_wchar(

@@ -64,16 +64,14 @@ fn bc_square_vector_ex(
     mut base_arr_size: size_t,
     mut result_vector: *mut *mut BC_VECTOR,
 ) -> size_t {
-    unsafe {
     return bc_multiply_vector_ex(
         base_vector,
         base_arr_size,
-        *base_vector,
+        php_zend_helpers::ptr_read(base_vector),
         base_arr_size,
         result_vector,
     );
     }
-}
 #[inline]
 fn bc_fast_raise(
     mut base_end: *const ::core::ffi::c_char,

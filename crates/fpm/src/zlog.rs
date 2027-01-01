@@ -933,8 +933,7 @@ pub extern "C" fn zlog_stream_set_wrapping(
     mut stream: *mut zlog_stream,
     mut wrap: zlog_bool,
 ) {
-    unsafe {
-    (*stream)
+    (php_zend_helpers::ptr_read(stream))
         .set_wrap(
             (if php_zend_type_core::value_is_nonzero(wrap as ::core::ffi::c_int) {
                 1 as ::core::ffi::c_int
@@ -943,13 +942,11 @@ pub extern "C" fn zlog_stream_set_wrapping(
             }) as ::core::ffi::c_uint as ::core::ffi::c_uint,
         );
     }
-}
 pub fn zlog_stream_set_is_stdout(
     mut stream: *mut zlog_stream,
     mut is_stdout: zlog_bool,
 ) {
-    unsafe {
-    (*stream)
+    (php_zend_helpers::ptr_read(stream))
         .set_is_stdout(
             (if php_zend_type_core::value_is_nonzero(is_stdout as ::core::ffi::c_int) {
                 1 as ::core::ffi::c_int
@@ -958,7 +955,6 @@ pub fn zlog_stream_set_is_stdout(
             }) as ::core::ffi::c_uint as ::core::ffi::c_uint,
         );
     }
-}
 pub fn zlog_stream_set_child_pid(
     mut stream: *mut zlog_stream,
     mut child_pid: ::core::ffi::c_int,
@@ -969,11 +965,10 @@ pub fn zlog_stream_set_msg_quoting(
     mut stream: *mut zlog_stream,
     mut quote: zlog_bool,
 ) {
-    unsafe {
-    (*stream)
+    (php_zend_helpers::ptr_read(stream))
         .set_msg_quote(
             (if php_zend_type_core::value_is_nonzero(quote as ::core::ffi::c_int)
-                && php_zend_type_core::value_is_nonzero((*stream).decorate() as ::core::ffi::c_int)
+                && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(stream).decorate() as ::core::ffi::c_int)
             {
                 1 as ::core::ffi::c_int
             } else {
@@ -981,7 +976,6 @@ pub fn zlog_stream_set_msg_quoting(
             }) as ::core::ffi::c_uint as ::core::ffi::c_uint,
         );
     }
-}
 pub unsafe extern "C" fn zlog_stream_set_msg_prefix(
     mut stream: *mut zlog_stream,
     mut fmt: *const ::core::ffi::c_char,

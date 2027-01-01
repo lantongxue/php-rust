@@ -848,19 +848,17 @@ fn zend_get_typed_property_info_for_slot(
     mut obj: *mut zend_object,
     mut slot: *mut zval,
 ) -> *mut zend_property_info {
-    unsafe {
     let mut prop_info: *mut zend_property_info = zend_get_property_info_for_slot(
         obj,
         slot,
     );
     if !prop_info.is_null()
-        && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
+        && php_zend_helpers::ptr_mut(prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
     {
         return prop_info;
     }
     return ::core::ptr::null_mut::<zend_property_info>();
     }
-}
 // `zend_call_stack_position` failed to translate (Unimplemented builtin
 // `__builtin_frame_address`). Private stub, same as
 // src/ext_json_encoder.rs: the address of a stack slot is a faithful
@@ -5143,12 +5141,10 @@ fn igbinary_unserialize_header(
 fn igbinary_unserialize8(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> uint8_t {
-    unsafe {
-    let fresh0 = (*igsd).buffer_ptr;
-    (*igsd).buffer_ptr = (*igsd).buffer_ptr.wrapping_offset(1);
-    return *fresh0;
+    let fresh0 = php_zend_helpers::ptr_mut(igsd).buffer_ptr;
+    php_zend_helpers::ptr_mut(igsd).buffer_ptr = php_zend_helpers::ptr_mut(igsd).buffer_ptr.wrapping_offset(1);
+    return php_zend_helpers::ptr_read(fresh0);
     }
-}
 #[inline(always)]
 fn igbinary_unserialize16(
     mut igsd: *mut igbinary_unserialize_data,

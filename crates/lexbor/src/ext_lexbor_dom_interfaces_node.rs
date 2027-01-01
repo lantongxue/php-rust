@@ -626,10 +626,8 @@ fn lxb_dom_document_create_text(
 fn lxb_dom_document_owner(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
-    unsafe {
-    return (*(document as *mut lxb_dom_node_t)).owner_document;
+    return php_zend_helpers::ptr_mut((document as *mut lxb_dom_node_t)).owner_document;
     }
-}
 
 #[inline]
 fn lxb_dom_attr_value(
@@ -2011,74 +2009,66 @@ fn lxb_dom_node_by_attr_cmp_end(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*attr).value.is_null()) && (*ctx).value_length <= (*(*attr).value).length {
-        let mut dif: size_t = (*(*attr).value).length.wrapping_sub((*ctx).value_length);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_helpers::ptr_mut(ctx).value_length <= php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).length {
+        let mut dif: size_t = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).length.wrapping_sub(php_zend_helpers::ptr_mut(ctx).value_length);
         if lexbor_str_data_ncmp_end(
-            (*(*attr).value).data.offset(dif as isize) as *mut lxb_char_t,
-            (*ctx).value,
-            (*ctx).value_length,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).data.wrapping_offset(dif as isize) as *mut lxb_char_t,
+            php_zend_helpers::ptr_mut(ctx).value,
+            php_zend_helpers::ptr_mut(ctx).value_length,
         ) {
             return true_0 != 0;
         }
     }
-    return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
+    return php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_type_core::value_is_zero((php_zend_helpers::ptr_read(ctx)).value_length);
     }
-}
 fn lxb_dom_node_by_attr_cmp_end_case(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*attr).value.is_null()) && (*ctx).value_length <= (*(*attr).value).length {
-        let mut dif: size_t = (*(*attr).value).length.wrapping_sub((*ctx).value_length);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_helpers::ptr_mut(ctx).value_length <= php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).length {
+        let mut dif: size_t = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).length.wrapping_sub(php_zend_helpers::ptr_mut(ctx).value_length);
         if lexbor_str_data_ncasecmp_end(
-            (*(*attr).value).data.offset(dif as isize) as *mut lxb_char_t,
-            (*ctx).value,
-            (*ctx).value_length,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).data.wrapping_offset(dif as isize) as *mut lxb_char_t,
+            php_zend_helpers::ptr_mut(ctx).value,
+            php_zend_helpers::ptr_mut(ctx).value_length,
         ) {
             return true_0 != 0;
         }
     }
-    return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
+    return php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_type_core::value_is_zero((php_zend_helpers::ptr_read(ctx)).value_length);
     }
-}
 fn lxb_dom_node_by_attr_cmp_contain(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*attr).value.is_null()) && (*ctx).value_length <= (*(*attr).value).length
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_helpers::ptr_mut(ctx).value_length <= php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).length
         && lexbor_str_data_ncmp_contain(
-            (*(*attr).value).data,
-            (*(*attr).value).length,
-            (*ctx).value,
-            (*ctx).value_length,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).data,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).length,
+            php_zend_helpers::ptr_mut(ctx).value,
+            php_zend_helpers::ptr_mut(ctx).value_length,
         ) as ::core::ffi::c_int != 0
     {
         return true_0 != 0;
     }
-    return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
+    return php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(ctx).value_length);
     }
-}
 fn lxb_dom_node_by_attr_cmp_contain_case(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*attr).value.is_null()) && (*ctx).value_length <= (*(*attr).value).length
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_helpers::ptr_mut(ctx).value_length <= php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).length
         && lexbor_str_data_ncasecmp_contain(
-            (*(*attr).value).data,
-            (*(*attr).value).length,
-            (*ctx).value,
-            (*ctx).value_length,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).data,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).value).length,
+            php_zend_helpers::ptr_mut(ctx).value,
+            php_zend_helpers::ptr_mut(ctx).value_length,
         ) as ::core::ffi::c_int != 0
     {
         return true_0 != 0;
     }
-    return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
+    return php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(ctx).value_length);
     }
-}
 
 
 

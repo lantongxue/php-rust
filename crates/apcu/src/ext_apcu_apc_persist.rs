@@ -607,16 +607,14 @@ fn apc_persist_get_already_allocated(
     mut ctxt: *mut apc_persist_context_t,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if (*ctxt).memoization_needed {
+    if php_zend_helpers::ptr_mut(ctxt).memoization_needed {
         return zend_hash_index_find_ptr(
-            &raw mut (*ctxt).already_allocated,
+            &raw mut php_zend_helpers::ptr_mut(ctxt).already_allocated,
             ptr as zend_ulong,
         );
     }
     return NULL_0;
     }
-}
 #[inline]
 fn apc_persist_add_already_allocated(
     mut ctxt: *mut apc_persist_context_t,
@@ -1182,16 +1180,14 @@ fn apc_unpersist_get_already_copied(
     mut ctxt: *mut apc_unpersist_context_t,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if (*ctxt).memoization_needed {
+    if php_zend_helpers::ptr_mut(ctxt).memoization_needed {
         return zend_hash_index_find_ptr(
-            &raw mut (*ctxt).already_copied,
+            &raw mut php_zend_helpers::ptr_mut(ctxt).already_copied,
             apc_shr3(ptr as uintptr_t as zend_ulong),
         );
     }
     return NULL_0;
     }
-}
 #[inline]
 fn apc_unpersist_add_already_copied(
     mut ctxt: *mut apc_unpersist_context_t,

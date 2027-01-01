@@ -851,17 +851,15 @@ pub extern "C" fn lxb_dom_element_attr_by_id(
     mut element: *mut lxb_dom_element_t,
     mut attr_id: lxb_dom_attr_id_t,
 ) -> *mut lxb_dom_attr_t {
-    unsafe {
-    let mut attr: *mut lxb_dom_attr_t = (*element).first_attr;
+    let mut attr: *mut lxb_dom_attr_t = php_zend_helpers::ptr_mut(element).first_attr;
     while php_zend_type_core::ptr_is_present(attr.is_null()) {
-        if (*attr).node.local_name == attr_id {
+        if php_zend_helpers::ptr_mut(attr).node.local_name == attr_id {
             return attr;
         }
-        attr = (*attr).next;
+        attr = php_zend_helpers::ptr_mut(attr).next;
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_dom_element_compare(
     mut first: *mut lxb_dom_element_t,

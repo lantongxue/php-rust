@@ -938,22 +938,20 @@ pub static vtbl_wchar_utf8_sb: mbfl_convert_vtbl = {
 fn mbfl_filt_put_invalid_char(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*filter).cache = 0 as ::core::ffi::c_int;
-    (*filter).status = (*filter).cache;
+    php_zend_helpers::ptr_mut(filter).cache = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(filter).status = php_zend_helpers::ptr_mut(filter).cache;
     if Some(
-        (*filter)
+        (php_zend_helpers::ptr_read(filter))
             .output_function
             .expect("non-null function pointer"),
     )
-    .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
+    .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), php_zend_helpers::ptr_mut(filter).data)
         < 0 as ::core::ffi::c_int
     {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 fn mbfl_filt_conv_utf8_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -1062,23 +1060,21 @@ fn mbfl_filt_conv_utf8_wchar(
 fn mbfl_filt_conv_utf8_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*filter).status) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(filter).status) {
         Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")(MBFL_BAD_INPUT, (*filter).data);
-        (*filter).status = 0 as ::core::ffi::c_int;
+        .expect("non-null function pointer")(MBFL_BAD_INPUT, php_zend_helpers::ptr_mut(filter).data);
+        php_zend_helpers::ptr_mut(filter).status = 0 as ::core::ffi::c_int;
     }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
+    if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
+        Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")(php_zend_helpers::ptr_mut(filter).data);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 fn mbfl_filt_conv_wchar_utf8(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

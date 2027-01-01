@@ -694,14 +694,13 @@ fn scan_back_for_cased_letter(
     mut begin: *mut uint32_t,
     mut end: *mut uint32_t,
 ) -> bool {
-    unsafe {
     if php_zend_type_core::ptr_is_present(end.is_null()) {
         loop {
-            end = end.offset(-1);
+            end = end.wrapping_offset(-1);
             if !(end >= begin) {
                 break;
             }
-            let mut w: uint32_t = *end;
+            let mut w: uint32_t = php_zend_helpers::ptr_read(end);
             if php_unicode_is_prop1(w as ::core::ffi::c_ulong, UC_CASED) {
                 return php_zend_type_core::value_is_nonzero(true_0);
             }
@@ -712,7 +711,6 @@ fn scan_back_for_cased_letter(
     }
     return php_zend_type_core::value_is_nonzero(false_0);
     }
-}
 #[no_mangle]
 pub extern "C" fn php_unicode_convert_case(
     mut case_mode: php_case_mode,

@@ -1203,7 +1203,6 @@ fn spoof_clone_obj(
 
 /// spoofchecker_register_Spoofchecker_class
 pub fn spoofchecker_register_Spoofchecker_class() {
-    unsafe {
     let ce = register_internal_class(
         b"Spoofchecker\0",
         &raw const CLASS_SPOOFCHECKER_METHODS as *const zend_function_entry,
@@ -1211,10 +1210,10 @@ pub fn spoofchecker_register_Spoofchecker_class() {
     );
     Spoofchecker_ce_ptr.set(ce);
     for (name, value) in SPOOF_CONSTS {
-        declare_long_const(ce, name, *value);
+        declare_long_const(ce, name, php_zend_helpers::ptr_read(value));
     }
-    (*ce).create_object = Some(spoof_create_object);
-    (*ce).default_object_handlers = (SPOOF_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
+    php_zend_helpers::ptr_mut(ce).create_object = Some(spoof_create_object);
+    php_zend_helpers::ptr_mut(ce).default_object_handlers = (SPOOF_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     init_handlers(
         SPOOF_HANDLERS.as_ptr(),
         SPOOF_ZO_OFFSET as i32,
@@ -1223,7 +1222,6 @@ pub fn spoofchecker_register_Spoofchecker_class() {
         Some(spoof_clone_obj),
     );
     }
-}
 
 pub fn zim_Spoofchecker___construct(
     execute_data: *mut zend_execute_data,

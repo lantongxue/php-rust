@@ -676,18 +676,16 @@ use php_lexbor_helpers::lexbor_array_obj_length;
 fn lexbor_array_obj_last(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*array).length) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(array).length) {
         return NULL;
     }
-    return (*array)
+    return (php_zend_helpers::ptr_read(array))
         .list
-        .offset(
-            (*array).length.wrapping_sub(1 as size_t).wrapping_mul((*array).struct_size)
+        .wrapping_offset(
+            php_zend_helpers::ptr_mut(array).length.wrapping_sub(1 as size_t).wrapping_mul(php_zend_helpers::ptr_mut(array).struct_size)
                 as isize,
         ) as *mut ::core::ffi::c_void;
     }
-}
 #[inline]
 fn lxb_html_tokenizer_callback_token_done_set(
     tkz: &mut lxb_html_tokenizer_t,

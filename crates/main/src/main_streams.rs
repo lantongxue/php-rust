@@ -767,13 +767,11 @@ pub fn php_stream_encloses(
     mut enclosing: *mut php_stream,
     mut enclosed: *mut php_stream,
 ) -> *mut php_stream {
-    unsafe {
-    let mut orig: *mut php_stream = (*enclosed).enclosing_stream as *mut php_stream;
-    (*enclosed).set___exposed(1 as uint16_t as uint16_t);
-    (*enclosed).enclosing_stream = enclosing as *mut _php_stream;
+    let mut orig: *mut php_stream = php_zend_helpers::ptr_mut(enclosed).enclosing_stream as *mut php_stream;
+    php_zend_helpers::ptr_mut(enclosed).set___exposed(1 as uint16_t as uint16_t);
+    php_zend_helpers::ptr_mut(enclosed).enclosing_stream = enclosing as *mut _php_stream;
     return orig;
     }
-}
 pub fn php_stream_from_persistent_id(
     mut persistent_id: *const ::core::ffi::c_char,
     mut stream: *mut *mut php_stream,
@@ -868,18 +866,16 @@ pub fn php_stream_escape_persistent_key(
 fn php_get_wrapper_errors_list(
     mut wrapper: *mut php_stream_wrapper,
 ) -> *mut zend_llist {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*file_globals.as_ptr()).wrapper_errors.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(file_globals.as_ptr()).wrapper_errors.is_null()) {
         return ::core::ptr::null_mut::<zend_llist>();
     } else {
         return zend_hash_str_find_ptr(
-            (*file_globals.as_ptr()).wrapper_errors,
+            php_zend_helpers::ptr_mut(file_globals.as_ptr()).wrapper_errors,
             &raw mut wrapper as *const ::core::ffi::c_char,
             ::core::mem::size_of::<*mut php_stream_wrapper>() as size_t,
         ) as *mut zend_llist;
     };
     }
-}
 fn php_stream_display_wrapper_errors(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
@@ -3586,13 +3582,11 @@ pub fn php_register_url_stream_wrapper_volatile(
 pub fn php_unregister_url_stream_wrapper_volatile(
     mut protocol: *mut zend_string,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*file_globals.as_ptr()).stream_wrappers.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(file_globals.as_ptr()).stream_wrappers.is_null()) {
         clone_wrapper_hash();
     }
-    return zend_hash_del((*file_globals.as_ptr()).stream_wrappers, protocol as *mut zend_string);
+    return zend_hash_del(php_zend_helpers::ptr_mut(file_globals.as_ptr()).stream_wrappers, protocol as *mut zend_string);
     }
-}
 #[no_mangle]
 pub extern "C" fn php_stream_locate_url_wrapper(
     mut path: *const ::core::ffi::c_char,

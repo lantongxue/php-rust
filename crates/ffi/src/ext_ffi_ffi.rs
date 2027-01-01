@@ -5312,17 +5312,13 @@ fn zend_ffi_cdata_it_get_current_key(
     }
 }
 fn zend_ffi_cdata_it_move_forward(mut it: *mut zend_object_iterator) {
-    unsafe {
     let mut iter: *mut zend_ffi_cdata_iterator = it as *mut zend_ffi_cdata_iterator;
-    (*iter).key += 1;
+    php_zend_helpers::ptr_mut(iter).key += 1;
     }
-}
 fn zend_ffi_cdata_it_rewind(mut it: *mut zend_object_iterator) {
-    unsafe {
     let mut iter: *mut zend_ffi_cdata_iterator = it as *mut zend_ffi_cdata_iterator;
-    (*iter).key = 0 as zend_long;
+    php_zend_helpers::ptr_mut(iter).key = 0 as zend_long;
     }
-}
 static zend_ffi_cdata_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
@@ -15678,38 +15674,30 @@ fn zend_fake_read_dimension(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    unsafe {
-    zend_bad_array_access((*obj).ce as *mut zend_class_entry);
+    zend_bad_array_access(php_zend_helpers::ptr_mut(obj).ce as *mut zend_class_entry);
     return ::core::ptr::null_mut::<zval>();
     }
-}
 fn zend_fake_write_dimension(
     mut obj: *mut zend_object,
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
-    unsafe {
-    zend_bad_array_access((*obj).ce as *mut zend_class_entry);
+    zend_bad_array_access(php_zend_helpers::ptr_mut(obj).ce as *mut zend_class_entry);
     }
-}
 fn zend_fake_has_dimension(
     mut obj: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    zend_bad_array_access((*obj).ce as *mut zend_class_entry);
+    zend_bad_array_access(php_zend_helpers::ptr_mut(obj).ce as *mut zend_class_entry);
     return 0 as ::core::ffi::c_int;
     }
-}
 fn zend_fake_unset_dimension(
     mut obj: *mut zend_object,
     mut offset: *mut zval,
 ) {
-    unsafe {
-    zend_bad_array_access((*obj).ce as *mut zend_class_entry);
+    zend_bad_array_access(php_zend_helpers::ptr_mut(obj).ce as *mut zend_class_entry);
     }
-}
 #[inline(never)]
 fn zend_bad_property_access(mut ce: *mut zend_class_entry) {
     unsafe {
@@ -15739,31 +15727,25 @@ fn zend_fake_write_property(
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
-    unsafe {
-    zend_bad_array_access((*obj).ce as *mut zend_class_entry);
+    zend_bad_array_access(php_zend_helpers::ptr_mut(obj).ce as *mut zend_class_entry);
     return value;
     }
-}
 fn zend_fake_has_property(
     mut obj: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    zend_bad_array_access((*obj).ce as *mut zend_class_entry);
+    zend_bad_array_access(php_zend_helpers::ptr_mut(obj).ce as *mut zend_class_entry);
     return 0 as ::core::ffi::c_int;
     }
-}
 fn zend_fake_unset_property(
     mut obj: *mut zend_object,
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    zend_bad_array_access((*obj).ce as *mut zend_class_entry);
+    zend_bad_array_access(php_zend_helpers::ptr_mut(obj).ce as *mut zend_class_entry);
     }
-}
 fn zend_fake_get_property_ptr_ptr(
     mut obj: *mut zend_object,
     mut member: *mut zend_string,
@@ -18787,22 +18769,20 @@ pub extern "C" fn zend_ffi_add_bit_field(
 }
 #[no_mangle]
 pub extern "C" fn zend_ffi_adjust_struct_size(mut dcl: *mut zend_ffi_dcl) {
-    unsafe {
-    let mut struct_type: *mut zend_ffi_type = ((*dcl).type_0 as uintptr_t
+    let mut struct_type: *mut zend_ffi_type = (php_zend_helpers::ptr_mut(dcl).type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
-    if (*dcl).align > (*struct_type).align {
-        (*struct_type).align = (*dcl).align;
+    if php_zend_helpers::ptr_mut(dcl).align > php_zend_helpers::ptr_mut(struct_type).align {
+        php_zend_helpers::ptr_mut(struct_type).align = php_zend_helpers::ptr_mut(dcl).align;
     }
-    if php_zend_type_core::flags_are_clear((*struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t) {
-        (*struct_type).size = (*struct_type)
+    if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut(struct_type).attr, ZEND_FFI_ATTR_PACKED as uint32_t) {
+        php_zend_helpers::ptr_mut(struct_type).size = (php_zend_helpers::ptr_read(struct_type))
             .size
-            .wrapping_add((*struct_type).align.wrapping_sub(1 as uint32_t) as size_t)
-            .wrapping_div((*struct_type).align as size_t)
-            .wrapping_mul((*struct_type).align as size_t);
+            .wrapping_add(php_zend_helpers::ptr_mut(struct_type).align.wrapping_sub(1 as uint32_t) as size_t)
+            .wrapping_div(php_zend_helpers::ptr_mut(struct_type).align as size_t)
+            .wrapping_mul(php_zend_helpers::ptr_mut(struct_type).align as size_t);
     }
-    (*dcl).align = 0 as uint32_t;
+    php_zend_helpers::ptr_mut(dcl).align = 0 as uint32_t;
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_ffi_make_pointer_type(mut dcl: *mut zend_ffi_dcl) {
     unsafe {

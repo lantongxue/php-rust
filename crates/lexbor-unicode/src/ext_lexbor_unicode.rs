@@ -1323,14 +1323,12 @@ pub fn lxb_unicode_normalization_entry_by_cp(
 pub fn lxb_unicode_normalization_is_null(
     mut entry: *const lxb_unicode_normalization_entry_t,
 ) -> bool {
-    unsafe {
     return entry
         == (&raw const lxb_unicode_normalization_entries
             as *const lxb_unicode_normalization_entry_t)
-            .offset(0 as ::core::ffi::c_int as isize)
+            .wrapping_offset(0 as ::core::ffi::c_int as isize)
             as *const lxb_unicode_normalization_entry_t;
     }
-}
 pub fn lxb_unicode_full_canonical(
     mut entry: *const lxb_unicode_normalization_entry_t,
     mut out_length: *mut size_t,

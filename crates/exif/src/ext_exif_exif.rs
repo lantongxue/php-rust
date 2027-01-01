@@ -6655,7 +6655,6 @@ fn exif_process_COM(
     mut value: *mut ::core::ffi::c_char,
     mut length: size_t,
 ) {
-    unsafe {
     exif_iif_add_tag(
         image_info,
         SECTION_COMMENT,
@@ -6663,11 +6662,10 @@ fn exif_process_COM(
         TAG_COMPUTED_VALUE,
         TAG_FMT_STRING,
         length.wrapping_sub(2 as size_t),
-        value.offset(2 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
+        value.wrapping_offset(2 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
         length.wrapping_sub(2 as size_t),
     );
     }
-}
 fn exif_process_SOFn(
     mut Data: *mut uchar,
     mut marker: ::core::ffi::c_int,

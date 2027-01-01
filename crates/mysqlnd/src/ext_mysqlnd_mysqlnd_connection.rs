@@ -1237,11 +1237,9 @@ pub fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool) 
     }
 }
 pub fn mysqlnd_error_info_free_contents(info: *mut MYSQLND_ERROR_INFO) {
-    unsafe {
     DBG_ENTER(b"mysqlnd_error_info_free_contents\0" as *const u8 as *const ::core::ffi::c_char);
-    (*(*info).m).reset.expect("non-null function pointer")(info);
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(info).m).reset.expect("non-null function pointer")(info);
     }
-}
 fn mysqlnd_mysqlnd_connection_state_get_pub(
     state_struct: *const st_mysqlnd_connection_state,
 ) -> mysqlnd_connection_state {
@@ -1280,12 +1278,10 @@ pub static mysqlnd_mysqlnd_connection_state_methods: php_zend_helpers::SyncCell<
     }
 });
 pub fn mysqlnd_connection_state_init(state: *mut st_mysqlnd_connection_state) {
-    unsafe {
     DBG_ENTER(b"mysqlnd_connection_state_init\0" as *const u8 as *const ::core::ffi::c_char);
-    (*state).m = mysqlnd_mysqlnd_connection_state_methods.as_ptr();
-    (*state).state = CONN_ALLOCED;
+    php_zend_helpers::ptr_mut(state).m = mysqlnd_mysqlnd_connection_state_methods.as_ptr();
+    php_zend_helpers::ptr_mut(state).state = CONN_ALLOCED;
     }
-}
 fn mysqlnd_mysqlnd_conn_data_free_options_pub(mut conn: *mut MYSQLND_CONN_DATA) {
     unsafe {
     let mut pers: bool = (*conn).persistent;
@@ -3662,9 +3658,8 @@ fn mysqlnd_mysqlnd_conn_data_set_autocommit_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut mode: ::core::ffi::c_uint,
 ) -> enum_func_status {
-    unsafe {
     DBG_ENTER(b"mysqlnd_conn_data::set_autocommit\0" as *const u8 as *const ::core::ffi::c_char);
-    return (*(*conn).m).query.expect("non-null function pointer")(
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).m).query.expect("non-null function pointer")(
         conn,
         if php_zend_type_core::value_is_nonzero(mode) {
             b"SET AUTOCOMMIT=1\0" as *const u8 as *const ::core::ffi::c_char
@@ -3674,7 +3669,6 @@ fn mysqlnd_mysqlnd_conn_data_set_autocommit_pub(
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
     );
     }
-}
 fn mysqlnd_mysqlnd_conn_data_tx_commit_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
@@ -4196,16 +4190,14 @@ fn mysqlnd_mysqlnd_conn_data_get_client_api_capabilities_pub(
 pub fn mysqlnd_mysqlnd_conn_data_stmt_init_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> *mut MYSQLND_STMT {
-    unsafe {
     let mut ret: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
     DBG_ENTER(b"mysqlnd_conn_data::stmt_init\0" as *const u8 as *const ::core::ffi::c_char);
-    ret = (*conn)
+    ret = (php_zend_helpers::ptr_read(conn))
         .object_factory
         .get_prepared_statement
         .expect("non-null function pointer")(conn);
     return ret;
     }
-}
 pub static mysqlnd_mysqlnd_conn_data_methods: php_zend_helpers::SyncCell<st_mysqlnd_conn_data_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_conn_data_methods {
         connect: Some(

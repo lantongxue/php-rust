@@ -2666,26 +2666,22 @@ pub fn dom_get_strict_error(
     }
 }
 pub fn dom_object_get_node(mut obj: *mut dom_object) -> xmlNodePtr {
-    unsafe {
-    if php_zend_type_core::ptr_is_present(obj.is_null()) && php_zend_type_core::ptr_is_present((*obj).ptr.is_null()) {
-        return (*((*obj).ptr as *mut php_libxml_node_ptr)).node
+    if php_zend_type_core::ptr_is_present(obj.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(obj).ptr.is_null()) {
+        return php_zend_helpers::ptr_mut((php_zend_helpers::ptr_mut(obj).ptr as *mut php_libxml_node_ptr)).node
     } else {
         return ::core::ptr::null_mut::<xmlNode>()
     };
     }
-}
 pub fn php_dom_object_get_data(
     mut obj: xmlNodePtr,
 ) -> *mut dom_object {
-    unsafe {
-    if php_zend_type_core::ptr_is_present(obj.is_null()) && php_zend_type_core::ptr_is_present((*obj)._private.is_null()) {
-        return (*((*obj)._private as *mut php_libxml_node_ptr))._private
+    if php_zend_type_core::ptr_is_present(obj.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(obj)._private.is_null()) {
+        return php_zend_helpers::ptr_mut((php_zend_helpers::ptr_mut(obj)._private as *mut php_libxml_node_ptr))._private
             as *mut dom_object
     } else {
         return ::core::ptr::null_mut::<dom_object>()
     };
     }
-}
 fn dom_register_prop_handler(
     mut prop_handler: *mut HashTable,
     mut name: *const ::core::ffi::c_char,
@@ -7750,36 +7746,30 @@ fn dom_objects_set_class(
 pub fn dom_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     let mut intern: *mut dom_object = dom_objects_set_class(class_type);
-    return &raw mut (*intern).std;
+    return &raw mut php_zend_helpers::ptr_mut(intern).std;
     }
-}
 fn dom_objects_namespace_node_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     let mut intern: *mut dom_object_namespace_node = zend_object_alloc(
         ::core::mem::size_of::<dom_object_namespace_node>() as size_t,
         class_type,
     ) as *mut dom_object_namespace_node;
-    dom_objects_set_class_ex(class_type, &raw mut (*intern).dom);
-    return &raw mut (*intern).dom.std;
+    dom_objects_set_class_ex(class_type, &raw mut php_zend_helpers::ptr_mut(intern).dom);
+    return &raw mut php_zend_helpers::ptr_mut(intern).dom.std;
     }
-}
 fn dom_object_namespace_node_free_storage(
     mut object: *mut zend_object,
 ) {
-    unsafe {
     let mut intern: *mut dom_object_namespace_node = php_dom_namespace_node_obj_from_obj(
         object,
     );
-    if php_zend_type_core::ptr_is_present((*intern).parent_intern.is_null()) {
-        zend_object_release(&raw mut (*(*intern).parent_intern).std);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(intern).parent_intern.is_null()) {
+        zend_object_release(&raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(intern).parent_intern).std);
     }
     dom_objects_free_storage(object);
     }
-}
 pub fn dom_xpath_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -7797,12 +7787,10 @@ pub fn dom_xpath_objects_new(
     }
 }
 fn dom_zend_string_release_from_char_pointer(mut ptr: *mut xmlChar) {
-    unsafe {
     zend_string_release(
-        ptr.offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string,
+        ptr.wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string,
     );
     }
-}
 pub fn dom_nnodemap_objects_free_storage(
     mut object: *mut zend_object,
 ) {
@@ -7879,14 +7867,12 @@ pub fn php_dom_create_nullable_object(
     mut return_value: *mut zval,
     mut domobj: *mut dom_object,
 ) -> bool {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(obj.is_null()) {
-        (*return_value).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_NULL as uint32_t;
         return false_0 != 0;
     }
     return php_dom_create_object(obj, return_value, domobj);
     }
-}
 pub fn php_dom_create_object(
     mut obj: xmlNodePtr,
     mut return_value: *mut zval,

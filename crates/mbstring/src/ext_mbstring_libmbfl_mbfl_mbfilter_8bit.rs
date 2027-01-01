@@ -188,15 +188,13 @@ pub(crate) fn mbfl_filt_conv_8bit_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return Some(
-        (*filter)
+        (php_zend_helpers::ptr_read(filter))
             .output_function
             .expect("non-null function pointer"),
     )
-    .expect("non-null function pointer")(c, (*filter).data);
+    .expect("non-null function pointer")(c, php_zend_helpers::ptr_mut(filter).data);
     }
-}
 fn mbfl_filt_conv_wchar_8bit(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

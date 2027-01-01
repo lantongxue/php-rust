@@ -154,13 +154,11 @@ pub fn mbfl_filt_conv_pass(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return Some(
-        (*filter)
+        (php_zend_helpers::ptr_read(filter))
             .output_function
             .expect("non-null function pointer"),
     )
-    .expect("non-null function pointer")(c, (*filter).data);
+    .expect("non-null function pointer")(c, php_zend_helpers::ptr_mut(filter).data);
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

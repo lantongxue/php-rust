@@ -185,9 +185,8 @@ pub fn mbfl_filt_conv_7bit_any(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return Some(
-        (*filter)
+        (php_zend_helpers::ptr_read(filter))
             .output_function
             .expect("non-null function pointer"),
     )
@@ -197,10 +196,9 @@ pub fn mbfl_filt_conv_7bit_any(
         } else {
             MBFL_BAD_INPUT
         },
-        (*filter).data,
+        php_zend_helpers::ptr_mut(filter).data,
     );
     }
-}
 pub fn mbfl_filt_conv_any_7bit(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

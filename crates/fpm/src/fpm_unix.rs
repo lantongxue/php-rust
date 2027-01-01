@@ -265,8 +265,7 @@ fn fpm_unix_check_passwd(
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || *name == 0 {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_helpers::ptr_read(name) == 0 {
         return true_0 != 0;
     }
     if fpm_unix_is_id(name) {
@@ -275,7 +274,6 @@ fn fpm_unix_check_passwd(
     }
     return !fpm_unix_get_passwd(wp, name, flags).is_null();
     }
-}
 fn fpm_unix_get_group(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
@@ -304,8 +302,7 @@ fn fpm_unix_check_group(
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent(name.is_null()) || *name == 0 {
+    if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_helpers::ptr_read(name) == 0 {
         return true_0 != 0;
     }
     if fpm_unix_is_id(name) {
@@ -314,7 +311,6 @@ fn fpm_unix_check_group(
     }
     return !fpm_unix_get_group(wp, name, flags).is_null();
     }
-}
 #[no_mangle]
 pub extern "C" fn fpm_unix_test_config(mut wp: *mut fpm_worker_pool_s) -> bool {
     let mut config: *mut fpm_worker_pool_config_s = php_zend_helpers::ptr_mut(wp).config;

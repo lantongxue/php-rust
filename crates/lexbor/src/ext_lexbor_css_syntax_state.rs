@@ -631,11 +631,9 @@ pub fn lxb_css_syntax_state_delim(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    lxb_css_syntax_state_delim_set(token, data, *data);
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    lxb_css_syntax_state_delim_set(token, data, php_zend_helpers::ptr_read(data));
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 pub fn lxb_css_syntax_state_comment(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
@@ -2055,19 +2053,17 @@ pub fn lxb_css_syntax_state_ident_like_not_url(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
     data = lxb_css_syntax_state_consume_ident(tkz, token, data, end);
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return ::core::ptr::null::<lxb_char_t>();
     }
-    if data < end && *data as ::core::ffi::c_int == '(' as i32 {
-        (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_FUNCTION;
-        return data.offset(1 as ::core::ffi::c_int as isize);
+    if data < end && php_zend_helpers::ptr_read(data) as ::core::ffi::c_int == '(' as i32 {
+        php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_FUNCTION;
+        return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_IDENT;
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_IDENT;
     return data;
     }
-}
 pub fn lxb_css_syntax_state_ident_like_not_url_surrogate(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,

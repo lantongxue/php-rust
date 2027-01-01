@@ -342,9 +342,8 @@ pub fn mbfl_filt_conv_qprintenc(
 pub fn mbfl_filt_conv_qprintenc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if Some(
-        (*filter)
+        (php_zend_helpers::ptr_read(filter))
             .filter_function
             .expect("non-null function pointer"),
     )
@@ -353,15 +352,14 @@ pub fn mbfl_filt_conv_qprintenc_flush(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    (*filter).status &= !(0xffff as ::core::ffi::c_int);
-    (*filter).cache = 0 as ::core::ffi::c_int;
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
+    php_zend_helpers::ptr_mut(filter).status &= !(0xffff as ::core::ffi::c_int);
+    php_zend_helpers::ptr_mut(filter).cache = 0 as ::core::ffi::c_int;
+    if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
+        Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")(php_zend_helpers::ptr_mut(filter).data);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 static hex2code_map: [::core::ffi::c_int; 256] = [
     -(1 as ::core::ffi::c_int),
     -(1 as ::core::ffi::c_int),

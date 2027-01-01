@@ -821,24 +821,20 @@ pub fn collator_convert_hash_from_utf8_to_utf16(
     hash: *mut zend_array,
     status: *mut UErrorCode,
 ) {
-    unsafe {
     hash_foreach_key_val(hash, |idx, key, val| {
         convert_hash_item_utf8_to_utf16(hash, val, key, idx, status);
-        *status <= 0
+        php_zend_helpers::ptr_read(status) <= 0
     });
     }
-}
 pub fn collator_convert_hash_from_utf16_to_utf8(
     hash: *mut zend_array,
     status: *mut UErrorCode,
 ) {
-    unsafe {
     hash_foreach_key_val(hash, |idx, key, val| {
         convert_hash_item_utf16_to_utf8(hash, val, key, idx, status);
-        *status <= 0
+        php_zend_helpers::ptr_read(status) <= 0
     });
     }
-}
 
 pub fn collator_convert_zstr_utf16_to_utf8(
     utf16_zval: *mut zval,

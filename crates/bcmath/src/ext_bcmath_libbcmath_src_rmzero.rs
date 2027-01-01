@@ -15,20 +15,18 @@ pub fn _bc_rm_leading_zeros(mut num: bc_num) {
     }
 }
 pub fn bc_rm_trailing_zeros(mut num: bc_num) {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*num).n_scale) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(num).n_scale) {
         return;
     }
-    let mut end: *mut ::core::ffi::c_char = (*num)
+    let mut end: *mut ::core::ffi::c_char = (php_zend_helpers::ptr_read(num))
         .n_value
-        .offset((*num).n_len as isize)
-        .offset((*num).n_scale as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize));
-    while php_zend_type_core::value_is_zero(*end as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_positive((*num).n_scale)
+        .wrapping_offset(php_zend_helpers::ptr_mut(num).n_len as isize)
+        .wrapping_offset(php_zend_helpers::ptr_mut(num).n_scale as isize)
+        .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
+    while php_zend_type_core::value_is_zero(php_zend_helpers::ptr_read(end) as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_positive(php_zend_helpers::ptr_mut(num).n_scale)
     {
-        (*num).n_scale = (*num).n_scale.wrapping_sub(1);
-        end = end.offset(-1);
+        php_zend_helpers::ptr_mut(num).n_scale = php_zend_helpers::ptr_mut(num).n_scale.wrapping_sub(1);
+        end = end.wrapping_offset(-1);
     }
     }
-}

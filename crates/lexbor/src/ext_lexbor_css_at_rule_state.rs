@@ -249,10 +249,8 @@ pub(crate) fn lxb_css_parser_failed_set(
     mut parser: *mut lxb_css_parser_t,
     mut is: bool,
 ) {
-    unsafe {
-    (*(*parser).rules).failed = is;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules).failed = is;
     }
-}
 #[inline]
 pub(crate) fn lxb_css_syntax_set_return(
     mut parser: *mut lxb_css_parser_t,

@@ -12,11 +12,9 @@
 #![allow(non_camel_case_types, dead_code, non_snake_case)]
 
 pub fn php_dom_obj_from_obj(mut obj: *mut zend_object) -> *mut dom_object {
-    unsafe {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
+        .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_object;
     }
-}
 
 pub fn php_dom_follow_spec_doc_ref(
     mut document: *const php_libxml_ref_obj,
@@ -70,28 +68,24 @@ pub fn php_libxml_invalidate_cache_tag(
 pub fn php_libxml_invalidate_node_list_cache(
     mut doc_ptr: *mut php_libxml_ref_obj,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {
-        php_libxml_invalidate_cache_tag(&mut (*doc_ptr).cache_tag);
+        php_libxml_invalidate_cache_tag(&mut php_zend_helpers::ptr_mut(doc_ptr).cache_tag);
     }
     }
-}
 
 pub fn php_libxml_invalidate_node_list_cache_from_doc(
     mut docp: xmlDocPtr,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present(docp.is_null()) && php_zend_type_core::ptr_is_present((*docp)._private.is_null()) {
-        let mut node_private: *mut php_libxml_node_ptr = (*docp)._private
+    if php_zend_type_core::ptr_is_present(docp.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(docp)._private.is_null()) {
+        let mut node_private: *mut php_libxml_node_ptr = php_zend_helpers::ptr_mut(docp)._private
             as *mut php_libxml_node_ptr;
-        let mut object_private: *mut php_libxml_node_object = (*node_private)._private
+        let mut object_private: *mut php_libxml_node_object = php_zend_helpers::ptr_mut(node_private)._private
             as *mut php_libxml_node_object;
         if php_zend_type_core::ptr_is_present(object_private.is_null()) {
-            php_libxml_invalidate_node_list_cache((*object_private).document);
+            php_libxml_invalidate_node_list_cache(php_zend_helpers::ptr_mut(object_private).document);
         }
     }
     }
-}
 
 pub fn php_libxml_sanitize_parse_ctxt_options(mut ctxt: xmlParserCtxtPtr) {
     unsafe {
@@ -152,10 +146,8 @@ pub fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry {
 pub fn php_dom_get_private_data(
     mut intern: *mut dom_object,
 ) -> *mut php_dom_private_data {
-    unsafe {
-    return (*(*intern).document).private_data as *mut php_dom_private_data;
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(intern).document).private_data as *mut php_dom_private_data;
     }
-}
 
 pub fn php_libxml_node_fetch_object(
     mut obj: *mut zend_object,

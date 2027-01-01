@@ -462,10 +462,8 @@ fn lexbor_plog_create() -> *mut lexbor_plog_t {
 }
 #[inline]
 fn lexbor_plog_clean(mut plog: *mut lexbor_plog_t) {
-    unsafe {
-    lexbor_array_obj_clean(&raw mut (*plog).list);
+    lexbor_array_obj_clean(&raw mut php_zend_helpers::ptr_mut(plog).list);
     }
-}
 #[inline]
 fn lexbor_plog_push(
     mut plog: *mut lexbor_plog_t,
@@ -2250,10 +2248,8 @@ fn lxb_url_path_list_push(
     mut url: *mut lxb_url_t,
     mut data: *mut lexbor_str_t,
 ) -> lxb_status_t {
-    unsafe {
-    return lxb_url_path_append_wo_slash(url, (*data).data, (*data).length);
+    return lxb_url_path_append_wo_slash(url, php_zend_helpers::ptr_mut(data).data, php_zend_helpers::ptr_mut(data).length);
     }
-}
 #[inline]
 fn lxb_url_query_copy(
     mut src: *const lexbor_str_t,
@@ -2352,11 +2348,9 @@ pub fn lxb_url_host_set_empty(
     mut host: *mut lxb_url_host_t,
     mut mraw: *mut lexbor_mraw_t,
 ) {
-    unsafe {
     lxb_url_host_destroy(host, mraw);
-    (*host).type_0 = LXB_URL_HOST_TYPE_EMPTY;
+    php_zend_helpers::ptr_mut(host).type_0 = LXB_URL_HOST_TYPE_EMPTY;
     }
-}
 #[inline]
 fn lxb_url_host_is_empty(mut host: *const lxb_url_host_t) -> bool {
     unsafe {
@@ -2525,14 +2519,12 @@ fn lxb_url_normalized_windows_drive_letter(
 fn lxb_url_cannot_have_user_pass_port(
     mut url: *mut lxb_url_t,
 ) -> bool {
-    unsafe {
-    return php_zend_type_core::value_is_nonzero(lxb_url_host_is_empty(&raw mut (*url).host) as ::core::ffi::c_int)
-        || (*url).host.type_0 as ::core::ffi::c_uint
+    return php_zend_type_core::value_is_nonzero(lxb_url_host_is_empty(&raw mut php_zend_helpers::ptr_mut(url).host) as ::core::ffi::c_int)
+        || php_zend_helpers::ptr_mut(url).host.type_0 as ::core::ffi::c_uint
             == LXB_URL_HOST_TYPE__UNDEF as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*url).scheme.type_0 as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_mut(url).scheme.type_0 as ::core::ffi::c_uint
             == LXB_URL_SCHEMEL_TYPE_FILE as ::core::ffi::c_int as ::core::ffi::c_uint;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_url_parse(
     mut parser: *mut lxb_url_parser_t,
@@ -2540,7 +2532,6 @@ pub extern "C" fn lxb_url_parse(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_url_t {
-    unsafe {
     lxb_url_parse_basic(
         parser,
         ::core::ptr::null_mut::<lxb_url_t>(),
@@ -2550,9 +2541,8 @@ pub extern "C" fn lxb_url_parse(
         LXB_URL_STATE__UNDEF,
         LXB_ENCODING_AUTO,
     );
-    return (*parser).url;
+    return php_zend_helpers::ptr_mut(parser).url;
     }
-}
 pub fn lxb_url_parse_basic(
     mut parser: *mut lxb_url_parser_t,
     mut url: *mut lxb_url_t,

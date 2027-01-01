@@ -81028,15 +81028,13 @@ extern "C" fn lxb_html_tokenizer_state_bogus_comment_before(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*(*tkz).token).tag_id = LXB_TAG__EM_COMMENT as ::core::ffi::c_int as lxb_tag_id_t;
-    (*tkz).state = Some(
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).tag_id = LXB_TAG__EM_COMMENT as ::core::ffi::c_int as lxb_tag_id_t;
+    php_zend_helpers::ptr_mut(tkz).state = Some(
         lxb_html_tokenizer_state_bogus_comment
            ,
     );
     return data;
     }
-}
 extern "C" fn lxb_html_tokenizer_state_bogus_comment(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,

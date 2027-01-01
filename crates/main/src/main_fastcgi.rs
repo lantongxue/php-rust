@@ -2205,15 +2205,13 @@ fn open_packet(
     mut req: *mut fcgi_request,
     mut type_0: fcgi_request_type,
 ) -> *mut fcgi_header {
-    unsafe {
-    (*req).out_hdr = (*req).out_pos as *mut fcgi_header;
-    (*(*req).out_hdr).type_0 = type_0 as ::core::ffi::c_uchar;
-    (*req).out_pos = (*req)
+    php_zend_helpers::ptr_mut(req).out_hdr = php_zend_helpers::ptr_mut(req).out_pos as *mut fcgi_header;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(req).out_hdr).type_0 = type_0 as ::core::ffi::c_uchar;
+    php_zend_helpers::ptr_mut(req).out_pos = (php_zend_helpers::ptr_read(req))
         .out_pos
         .wrapping_offset(::core::mem::size_of::<fcgi_header>() as usize as isize);
-    return (*req).out_hdr;
+    return php_zend_helpers::ptr_mut(req).out_hdr;
     }
-}
 #[inline]
 fn close_packet(mut req: *mut fcgi_request) {
     unsafe {

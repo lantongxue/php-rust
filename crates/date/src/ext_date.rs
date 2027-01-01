@@ -16873,17 +16873,15 @@ fn date_period_write_property(
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
-    unsafe {
     if date_period_is_internal_property(name) {
         zend_readonly_property_modification_error_ex(
             b"DatePeriod\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw mut (*name).val as *mut ::core::ffi::c_char,
+            &raw mut php_zend_helpers::ptr_mut(name).val as *mut ::core::ffi::c_char,
         );
         return value;
     }
     return zend_std_write_property(object, name, value as *mut zval, cache_slot) as *mut zval;
     }
-}
 fn date_period_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,

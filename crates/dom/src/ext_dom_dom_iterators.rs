@@ -354,15 +354,13 @@ fn itemHashScanner(
     mut data: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
 ) {
-    unsafe {
     let mut priv_0: *mut nodeIterator = data as *mut nodeIterator;
-    if (*priv_0).cur < (*priv_0).index {
-        (*priv_0).cur += 1;
-    } else if php_zend_type_core::ptr_is_absent((*priv_0).node.is_null()) {
-        (*priv_0).node = payload as *mut xmlNode;
+    if php_zend_helpers::ptr_mut(priv_0).cur < php_zend_helpers::ptr_mut(priv_0).index {
+        php_zend_helpers::ptr_mut(priv_0).cur += 1;
+    } else if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(priv_0).node.is_null()) {
+        php_zend_helpers::ptr_mut(priv_0).node = payload as *mut xmlNode;
     }
     }
-}
 fn php_dom_iterator_get_nnmap(
     mut iterator: *const php_dom_iterator,
 ) -> *mut dom_nnodemap_object {
@@ -436,28 +434,24 @@ fn php_dom_iterator_dtor(mut iter: *mut zend_object_iterator) {
 fn php_dom_iterator_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
-    unsafe {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
-    if !(zval_get_type(&raw mut (*iterator).curobj) as ::core::ffi::c_int == IS_NULL) {
+    if !(zval_get_type(&raw mut php_zend_helpers::ptr_mut(iterator).curobj) as ::core::ffi::c_int == IS_NULL) {
         return SUCCESS
     } else {
         return FAILURE
     };
     }
-}
 pub fn php_dom_iterator_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
-    unsafe {
     let mut iterator: *mut php_dom_iterator = iter as *mut php_dom_iterator;
-    return if zval_get_type(&raw mut (*iterator).curobj) as ::core::ffi::c_int == IS_NULL
+    return if zval_get_type(&raw mut php_zend_helpers::ptr_mut(iterator).curobj) as ::core::ffi::c_int == IS_NULL
     {
         ::core::ptr::null_mut::<zval>()
     } else {
-        &raw mut (*iterator).curobj
+        &raw mut php_zend_helpers::ptr_mut(iterator).curobj
     };
     }
-}
 fn php_dom_iterator_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,

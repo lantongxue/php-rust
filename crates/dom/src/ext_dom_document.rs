@@ -3030,18 +3030,16 @@ fn php_dom_transfer_document_ref_single_node(
     mut node: xmlNodePtr,
     mut new_document: *mut php_libxml_ref_obj,
 ) {
-    unsafe {
-    let mut iteration_object_ptr: *mut php_libxml_node_ptr = (*node)._private
+    let mut iteration_object_ptr: *mut php_libxml_node_ptr = php_zend_helpers::ptr_mut(node)._private
         as *mut php_libxml_node_ptr;
     if php_zend_type_core::ptr_is_present(iteration_object_ptr.is_null()) {
-        let mut iteration_object: *mut php_libxml_node_object = (*iteration_object_ptr)
+        let mut iteration_object: *mut php_libxml_node_object = (php_zend_helpers::ptr_read(iteration_object_ptr))
             ._private as *mut php_libxml_node_object;
-        (*new_document).refcount = (*new_document).refcount.wrapping_add(1);
+        php_zend_helpers::ptr_mut(new_document).refcount = php_zend_helpers::ptr_mut(new_document).refcount.wrapping_add(1);
         php_libxml_decrement_doc_ref(iteration_object);
-        (*iteration_object).document = new_document;
+        php_zend_helpers::ptr_mut(iteration_object).document = new_document;
     }
     }
-}
 fn php_dom_transfer_document_ref_single_aux(
     mut node: xmlNodePtr,
     mut new_document: *mut php_libxml_ref_obj,
@@ -3100,26 +3098,24 @@ fn libxml_fixup_name_and_content(
     mut dst_doc: xmlDocPtr,
     mut node: xmlNodePtr,
 ) {
-    unsafe {
-    if (*node).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
         == XML_ENTITY_REF_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*node).children = ::core::ptr::null_mut::<_xmlNode>();
+        php_zend_helpers::ptr_mut(node).children = ::core::ptr::null_mut::<_xmlNode>();
     }
-    if php_zend_type_core::ptr_is_present(src_doc.is_null()) && php_zend_type_core::ptr_is_present((*src_doc).dict.is_null()) {
-        (*node).name = libxml_copy_dicted_string(
-            (*src_doc).dict as xmlDictPtr,
-            (*dst_doc).dict as xmlDictPtr,
-            (*node).name as *mut xmlChar,
+    if php_zend_type_core::ptr_is_present(src_doc.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(src_doc).dict.is_null()) {
+        php_zend_helpers::ptr_mut(node).name = libxml_copy_dicted_string(
+            php_zend_helpers::ptr_mut(src_doc).dict as xmlDictPtr,
+            php_zend_helpers::ptr_mut(dst_doc).dict as xmlDictPtr,
+            php_zend_helpers::ptr_mut(node).name as *mut xmlChar,
         );
-        (*node).content = libxml_copy_dicted_string(
-            (*src_doc).dict as xmlDictPtr,
+        php_zend_helpers::ptr_mut(node).content = libxml_copy_dicted_string(
+            php_zend_helpers::ptr_mut(src_doc).dict as xmlDictPtr,
             ::core::ptr::null_mut::<xmlDict>(),
-            (*node).content,
+            php_zend_helpers::ptr_mut(node).content,
         );
     }
     }
-}
 fn libxml_fixup_name_and_content_outer(
     mut src_doc: xmlDocPtr,
     mut dst_doc: xmlDocPtr,

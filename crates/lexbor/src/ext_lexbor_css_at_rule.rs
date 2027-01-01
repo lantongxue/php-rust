@@ -747,7 +747,6 @@ pub fn lxb_css_at_rule_destroy(
     mut type_0: lxb_css_at_rule_type_t,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     let mut data: *const lxb_css_entry_at_rule_data_t = ::core::ptr::null::<
         lxb_css_entry_at_rule_data_t,
     >();
@@ -755,11 +754,10 @@ pub fn lxb_css_at_rule_destroy(
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return value;
     }
-    return (*data)
+    return (php_zend_helpers::ptr_read(data))
         .destroy
         .expect("non-null function pointer")(memory, value, self_destroy);
     }
-}
 pub fn lxb_css_at_rule_convert_to_undef(
     mut parser: *mut lxb_css_parser_t,
     mut at: *mut lxb_css_rule_at_t,

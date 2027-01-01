@@ -583,7 +583,6 @@ pub fn breakiterator_register_BreakIterator_class() {
 
 /// breakiterator_register_IntlPartsIterator_class
 pub fn breakiterator_register_IntlPartsIterator_class() {
-    unsafe {
     let ce = register_subclass(
         b"IntlPartsIterator\0",
         &raw const CLASS_INTLPARTSITERATOR_METHODS as *const zend_function_entry,
@@ -592,13 +591,12 @@ pub fn breakiterator_register_IntlPartsIterator_class() {
     );
     IntlPartsIterator_ce_ptr.set(ce);
     for (name, value) in PARTS_CONSTS {
-        declare_long_const(ce, name, *value);
+        declare_long_const(ce, name, php_zend_helpers::ptr_read(value));
     }
-    (*ce).create_object = Some(intliterator_create_object);
-    (*ce).default_object_handlers =
+    php_zend_helpers::ptr_mut(ce).create_object = Some(intliterator_create_object);
+    php_zend_helpers::ptr_mut(ce).default_object_handlers =
         intliterator_handlers_ptr() as *const ::core::ffi::c_void;
     }
-}
 
 // ---- IntlBreakIterator methods ----
 

@@ -376,21 +376,17 @@ use php_dom_helpers::php_dom_follow_spec_intern;
 fn objmap_cache_release_cached_obj(
     mut objmap: *mut dom_nnodemap_object,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*objmap).cached_obj.is_null()) {
-        zend_object_release(&raw mut (*(*objmap).cached_obj).std);
-        (*objmap).cached_obj = ::core::ptr::null_mut::<dom_object>();
-        (*objmap).cached_obj_index = 0 as zend_long;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(objmap).cached_obj.is_null()) {
+        zend_object_release(&raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(objmap).cached_obj).std);
+        php_zend_helpers::ptr_mut(objmap).cached_obj = ::core::ptr::null_mut::<dom_object>();
+        php_zend_helpers::ptr_mut(objmap).cached_obj_index = 0 as zend_long;
     }
     }
-}
 #[inline(always)]
 fn reset_objmap_cache(mut objmap: *mut dom_nnodemap_object) {
-    unsafe {
     objmap_cache_release_cached_obj(objmap);
-    (*objmap).cached_length = -(1 as ::core::ffi::c_int) as zend_long;
+    php_zend_helpers::ptr_mut(objmap).cached_length = -(1 as ::core::ffi::c_int) as zend_long;
     }
-}
 fn dom_matches_class_name(
     mut map: *const dom_nnodemap_object,
     mut nodep: *const xmlNode,
@@ -777,20 +773,18 @@ fn dom_map_collection_named_item_elements_iter(
     mut map: *mut dom_nnodemap_object,
     mut iter: *mut php_dom_obj_map_collection_iter,
 ) {
-    unsafe {
-    (*iter).candidate = (if php_zend_type_core::ptr_is_present((*iter).candidate.is_null()) {
-        (*(*iter).candidate).next
+    php_zend_helpers::ptr_mut(iter).candidate = (if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(iter).candidate.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(iter).candidate).next
     } else {
-        (*(*iter).basep).children
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(iter).basep).children
     }) as xmlNodePtr;
-    while php_zend_type_core::ptr_is_present((*iter).candidate.is_null())
-        && (*(*iter).candidate).type_0 as ::core::ffi::c_uint
+    while php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(iter).candidate.is_null())
+        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(iter).candidate).type_0 as ::core::ffi::c_uint
             != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*iter).candidate = (*(*iter).candidate).next as xmlNodePtr;
+        php_zend_helpers::ptr_mut(iter).candidate = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(iter).candidate).next as xmlNodePtr;
     }
     }
-}
 fn dom_map_collection_named_item_null(
     mut map: *mut dom_nnodemap_object,
     mut iter: *mut php_dom_obj_map_collection_iter,

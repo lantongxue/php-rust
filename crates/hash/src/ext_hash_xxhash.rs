@@ -874,13 +874,11 @@ pub fn PHP_XXH3_128_Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_XXH3_128_CTX,
 ) {
-    unsafe {
     XXH_INLINE_XXH128_canonicalFromHash(
         digest as *mut XXH_NAMESPACEXXH128_canonical_t,
-        XXH_INLINE_XXH3_128bits_digest(&raw mut (*ctx).s),
+        XXH_INLINE_XXH3_128bits_digest(&raw mut php_zend_helpers::ptr_mut(ctx).s),
     );
     }
-}
 pub fn PHP_XXH3_128_Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_XXH3_128_CTX,
@@ -1313,21 +1311,19 @@ fn XXH3_mix16B(
     mut secret: *const xxh_u8,
     mut seed64: xxh_u64,
 ) -> xxh_u64 {
-    unsafe {
     let input_lo: xxh_u64 = XXH_readLE64(input as *const ::core::ffi::c_void) as xxh_u64;
     let input_hi: xxh_u64 =
-        XXH_readLE64(input.offset(8 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void)
+        XXH_readLE64(input.wrapping_offset(8 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void)
             as xxh_u64;
     return XXH3_mul128_fold64(
         input_lo ^ XXH_readLE64(secret as *const ::core::ffi::c_void).wrapping_add(seed64),
         input_hi
             ^ XXH_readLE64(
-                secret.offset(8 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void
+                secret.wrapping_offset(8 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void
             )
             .wrapping_sub(seed64),
     );
     }
-}
 #[inline(always)]
 fn XXH3_len_17to128_64b(
     mut input: *const xxh_u8,

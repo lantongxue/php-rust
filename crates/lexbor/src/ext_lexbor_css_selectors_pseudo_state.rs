@@ -319,18 +319,16 @@ pub fn lxb_css_selectors_state_pseudo_class_function_current(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_complex_list
                ,
         ));
-    (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
-    (*(*parser).selectors).list_last = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list_last = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_dir(
     mut parser: *mut lxb_css_parser_t,
@@ -350,36 +348,32 @@ pub fn lxb_css_selectors_state_pseudo_class_function_has(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_relative_list
                ,
         ));
-    (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
-    (*(*parser).selectors).list_last = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list_last = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_is(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_complex_list
                ,
         ));
-    (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
-    (*(*parser).selectors).list_last = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list_last = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_lang(
     mut parser: *mut lxb_css_parser_t,
@@ -399,18 +393,16 @@ pub fn lxb_css_selectors_state_pseudo_class_function_not(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_complex_list
                ,
         ));
-    (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
-    (*(*parser).selectors).list_last = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list_last = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_nth_child(
     mut parser: *mut lxb_css_parser_t,
@@ -465,18 +457,16 @@ pub fn lxb_css_selectors_state_pseudo_class_function_where(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_complex_list
                ,
         ));
-    (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
-    (*(*parser).selectors).list_last = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).selectors).list_last = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_element_function__undef(
     mut parser: *mut lxb_css_parser_t,

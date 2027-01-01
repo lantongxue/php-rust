@@ -151,15 +151,13 @@ pub fn num_args(execute_data: *mut zend_execute_data) -> u32 {
     }
 }
 pub fn this_ptr(execute_data: *mut zend_execute_data) -> *mut zval {
-    unsafe {
-    let this_zval = (execute_data as *mut u8).add(32) as *mut zval;
-    if (*this_zval).u1 & 0xff == IS_OBJECT {
+    let this_zval = (execute_data as *mut u8).wrapping_add(32) as *mut zval;
+    if php_zend_helpers::ptr_mut(this_zval).u1 & 0xff == IS_OBJECT {
         this_zval
     } else {
         ::core::ptr::null_mut()
     }
     }
-}
 pub fn eg_exception() -> *mut ::core::ffi::c_void {
     unsafe {
     *((&raw mut executor_globals as *mut u8).add(960) as *const *mut ::core::ffi::c_void)

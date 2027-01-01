@@ -432,9 +432,8 @@ pub fn zm_startup_json(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     php_json_serializable_ce.set(register_class_JsonSerializable());
-    (*php_json_serializable_ce.get())
+    (php_zend_helpers::ptr_read(php_json_serializable_ce.get()))
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         php_json_implement_json_serializable
@@ -445,7 +444,6 @@ pub fn zm_startup_json(
     register_json_symbols(module_number);
     return SUCCESS;
     }
-}
 pub fn zm_globals_ctor_json(mut json_globals_0: *mut zend_json_globals) {
     php_zend_helpers::ptr_mut(json_globals_0).encoder_depth = 0 as ::core::ffi::c_int;
     php_zend_helpers::ptr_mut(json_globals_0).error_code = PHP_JSON_ERROR_NONE;

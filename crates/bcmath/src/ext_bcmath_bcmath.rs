@@ -6649,13 +6649,11 @@ fn get_bcmath_number_from_zval(
 fn bcmath_number_value_to_str(
     mut intern: *mut bcmath_number_obj_t,
 ) -> *mut zend_string {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*intern).value.is_null()) {
-        (*intern).value = bc_num2str_ex((*intern).num, (*intern).scale);
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(intern).value.is_null()) {
+        php_zend_helpers::ptr_mut(intern).value = bc_num2str_ex(php_zend_helpers::ptr_mut(intern).num, php_zend_helpers::ptr_mut(intern).scale);
     }
-    return (*intern).value;
+    return php_zend_helpers::ptr_mut(intern).value;
     }
-}
 fn bcmath_number_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {

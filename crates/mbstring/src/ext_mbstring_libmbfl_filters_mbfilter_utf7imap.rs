@@ -512,23 +512,21 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
 pub(crate) fn mbfl_filt_conv_utf7imap_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*filter).status) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(filter).status) {
         Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")(MBFL_BAD_INPUT, (*filter).data);
-        (*filter).status = 0 as ::core::ffi::c_int;
+        .expect("non-null function pointer")(MBFL_BAD_INPUT, php_zend_helpers::ptr_mut(filter).data);
+        php_zend_helpers::ptr_mut(filter).status = 0 as ::core::ffi::c_int;
     }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
+    if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
+        Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")(php_zend_helpers::ptr_mut(filter).data);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 static mbfl_utf7imap_base64_table: [::core::ffi::c_uchar; 65] = [
     0x41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x42 as ::core::ffi::c_int as ::core::ffi::c_uchar,

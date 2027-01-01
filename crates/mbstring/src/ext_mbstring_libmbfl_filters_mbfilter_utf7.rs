@@ -603,23 +603,21 @@ pub fn mbfl_filt_conv_utf7_wchar(
 fn mbfl_filt_conv_utf7_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*filter).cache) {
-        (*filter).cache = 0 as ::core::ffi::c_int;
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(filter).cache) {
+        php_zend_helpers::ptr_mut(filter).cache = 0 as ::core::ffi::c_int;
         Some(
-            (*filter)
+            (php_zend_helpers::ptr_read(filter))
                 .output_function
                 .expect("non-null function pointer"),
         )
-        .expect("non-null function pointer")(MBFL_BAD_INPUT, (*filter).data);
+        .expect("non-null function pointer")(MBFL_BAD_INPUT, php_zend_helpers::ptr_mut(filter).data);
     }
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
+    if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
+        Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")(php_zend_helpers::ptr_mut(filter).data);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn mbfl_filt_conv_wchar_utf7(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

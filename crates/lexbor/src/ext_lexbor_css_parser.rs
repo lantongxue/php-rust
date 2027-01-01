@@ -353,15 +353,13 @@ fn lxb_css_parser_states_pop(
 fn lxb_css_parser_states_to_root(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
-    unsafe {
-    let mut entry: *mut lxb_css_parser_state_t = (*parser).states;
-    while !(*entry).root {
+    let mut entry: *mut lxb_css_parser_state_t = php_zend_helpers::ptr_mut(parser).states;
+    while !php_zend_helpers::ptr_mut(entry).root {
         entry = entry.wrapping_offset(-1);
     }
-    (*parser).states = entry;
+    php_zend_helpers::ptr_mut(parser).states = entry;
     return entry;
     }
-}
 #[inline]
 fn lxb_css_parser_states_set_back(
     mut parser: *mut lxb_css_parser_t,
@@ -612,7 +610,6 @@ pub fn lxb_css_parser_states_next(
     mut ctx: *mut ::core::ffi::c_void,
     mut root: bool,
 ) -> *mut lxb_css_parser_state_t {
-    unsafe {
     let mut state: *mut lxb_css_parser_state_t = ::core::ptr::null_mut::<
         lxb_css_parser_state_t,
     >();
@@ -620,10 +617,9 @@ pub fn lxb_css_parser_states_next(
     if php_zend_type_core::ptr_is_absent(state.is_null()) {
         return ::core::ptr::null_mut::<lxb_css_parser_state_t>();
     }
-    (*(*parser).rules).state = next;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules).state = next;
     return state;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_parser_types_push(
     mut parser: *mut lxb_css_parser_t,

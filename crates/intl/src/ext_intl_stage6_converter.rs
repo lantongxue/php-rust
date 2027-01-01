@@ -1345,7 +1345,6 @@ pub fn php_converter_minit(
     _type: ::core::ffi::c_int,
     _module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let ce = register_internal_class(
         b"UConverter\0",
         &raw const CLASS_UCONVERTER_METHODS as *const zend_function_entry,
@@ -1353,10 +1352,10 @@ pub fn php_converter_minit(
     );
     UConverter_ce_ptr.set(ce);
     for (name, value) in UCONVERTER_CONSTS {
-        declare_long_const(ce, name, *value);
+        declare_long_const(ce, name, php_zend_helpers::ptr_read(value));
     }
-    (*ce).create_object = Some(conv_create_object);
-    (*ce).default_object_handlers = (CONV_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
+    php_zend_helpers::ptr_mut(ce).create_object = Some(conv_create_object);
+    php_zend_helpers::ptr_mut(ce).default_object_handlers = (CONV_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     init_handlers(
         CONV_HANDLERS.as_ptr(),
         CONV_ZO_OFFSET as i32,
@@ -1366,4 +1365,3 @@ pub fn php_converter_minit(
     );
     SUCCESS
     }
-}
