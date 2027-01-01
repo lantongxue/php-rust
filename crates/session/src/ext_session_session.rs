@@ -5446,17 +5446,15 @@ pub fn php_session_start() -> zend_result {
 pub fn php_session_flush(
     mut write: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_save_current_state(write);
-        (*ps_globals.as_ptr()).session_status = php_session_none;
+        php_zend_helpers::ptr_mut(ps_globals.as_ptr()).session_status = php_session_none;
         return SUCCESS;
     }
     return FAILURE;
     }
-}
 pub fn php_get_session_status() -> php_session_status {
     return php_zend_helpers::ptr_ref(ps_globals.as_ptr()).session_status;
 }
@@ -6392,8 +6390,7 @@ pub fn zif_session_module_name(
     }
 }
 fn can_session_handler_be_changed() -> bool {
-    unsafe {
-    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         php_session_session_already_started_error(
@@ -6403,7 +6400,7 @@ fn can_session_handler_be_changed() -> bool {
         );
         return false_0 != 0;
     }
-    if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(sapi_globals.as_ptr()).headers_sent) {
         php_session_headers_already_sent_error(
             E_WARNING,
             b"Session save handler cannot be changed after headers have already been sent\0"
@@ -6413,7 +6410,6 @@ fn can_session_handler_be_changed() -> bool {
     }
     return true_0 != 0;
     }
-}
 #[inline]
 fn set_user_save_handler_ini() {
     unsafe {

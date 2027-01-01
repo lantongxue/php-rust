@@ -1408,16 +1408,14 @@ fn scan_set_error_return(
     mut numVars: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     if php_zend_type_core::value_is_nonzero(numVars) {
         let mut __z: *mut zval = return_value;
-        (*__z).value.lval = -(1 as ::core::ffi::c_int) as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_mut(__z).value.lval = -(1 as ::core::ffi::c_int) as zend_long;
+        php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     } else {
         convert_to_null(return_value as *mut zval);
     };
     }
-}
 pub const SCAN_MAX_ARGS: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 pub const SCAN_ERROR_EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const SCAN_ERROR_INVALID_FORMAT: ::core::ffi::c_int = SCAN_ERROR_EOF - 1 as ::core::ffi::c_int;

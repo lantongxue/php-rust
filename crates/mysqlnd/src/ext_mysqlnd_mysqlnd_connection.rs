@@ -1094,13 +1094,11 @@ pub static mysqlnd_global_stats: php_zend_helpers::SyncCell<*mut MYSQLND_STATS> 
 pub fn mysqlnd_mysqlnd_upsert_status_reset_pub(
     upsert_status: *mut MYSQLND_UPSERT_STATUS,
 ) {
-    unsafe {
-    (*upsert_status).warning_count = 0 as ::core::ffi::c_uint;
-    (*upsert_status).server_status = 0 as ::core::ffi::c_uint;
-    (*upsert_status).affected_rows = 0 as uint64_t;
-    (*upsert_status).last_insert_id = 0 as uint64_t;
+    php_zend_helpers::ptr_mut(upsert_status).warning_count = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(upsert_status).server_status = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(upsert_status).affected_rows = 0 as uint64_t;
+    php_zend_helpers::ptr_mut(upsert_status).last_insert_id = 0 as uint64_t;
     }
-}
 pub fn mysqlnd_mysqlnd_upsert_status_set_affected_rows_to_error_pub(
     mut upsert_status: *mut MYSQLND_UPSERT_STATUS,
 ) {
@@ -4169,19 +4167,17 @@ fn mysqlnd_mysqlnd_conn_data_negotiate_client_api_capabilities_pub(
     conn: *mut MYSQLND_CONN_DATA,
     flags: size_t,
 ) -> size_t {
-    unsafe {
     let mut ret: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     DBG_ENTER(
         b"mysqlnd_conn_data::negotiate_client_api_capabilities\0" as *const u8
             as *const ::core::ffi::c_char,
     );
     if php_zend_type_core::ptr_is_present(conn.is_null()) {
-        ret = (*conn).client_api_capabilities as ::core::ffi::c_uint;
-        (*conn).client_api_capabilities = flags;
+        ret = php_zend_helpers::ptr_mut(conn).client_api_capabilities as ::core::ffi::c_uint;
+        php_zend_helpers::ptr_mut(conn).client_api_capabilities = flags;
     }
     return ret as size_t;
     }
-}
 fn mysqlnd_mysqlnd_conn_data_get_client_api_capabilities_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> size_t {

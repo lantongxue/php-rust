@@ -818,26 +818,24 @@ fn update_slot(
     mut key: *const ::core::ffi::c_char,
     mut keylen: size_t,
 ) -> zend_bool {
-    unsafe {
     let mut slot: ::core::ffi::c_short = 0;
-    if php_zend_type_core::ptr_is_absent((*cmd).redis_sock.is_null())
-        || (*(*cmd).redis_sock).type_0 as ::core::ffi::c_uint
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(cmd).redis_sock.is_null())
+        || php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(cmd).redis_sock).type_0 as ::core::ffi::c_uint
             != REDIS_SOCK_CLUSTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return true;
     }
     slot = cluster_hash_key(key, keylen as ::core::ffi::c_int) as ::core::ffi::c_short;
-    if (*cmd).slot as ::core::ffi::c_int == -(1 as ::core::ffi::c_int) {
-        (*cmd).slot = slot;
+    if php_zend_helpers::ptr_mut(cmd).slot as ::core::ffi::c_int == -(1 as ::core::ffi::c_int) {
+        php_zend_helpers::ptr_mut(cmd).slot = slot;
         return true;
     }
-    return if (*cmd).slot as ::core::ffi::c_int == slot as ::core::ffi::c_int {
+    return if php_zend_helpers::ptr_mut(cmd).slot as ::core::ffi::c_int == slot as ::core::ffi::c_int {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
     } != 0;
     }
-}
 pub fn redis_cmd_cat_key_str(
     mut cmd: *mut RedisCmd,
     mut key: *const ::core::ffi::c_char,

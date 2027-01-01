@@ -1003,16 +1003,14 @@ fn OnUpdateNetCmdBufferSize(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut long_value: zend_long =
-        atoll(&raw mut (*new_value).val as *mut ::core::ffi::c_char) as zend_long;
+        atoll(&raw mut php_zend_helpers::ptr_mut(new_value).val as *mut ::core::ffi::c_char) as zend_long;
     if long_value < MYSQLND_NET_CMD_BUFFER_MIN_SIZE as zend_long {
         return FAILURE as ::core::ffi::c_int;
     }
-    (*mysqlnd_globals.as_ptr()).net_cmd_buffer_size = long_value;
+    php_zend_helpers::ptr_mut(mysqlnd_globals.as_ptr()).net_cmd_buffer_size = long_value;
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"mysqlnd.collect_statistics\0" as *const u8 as *const ::core::ffi::c_char,

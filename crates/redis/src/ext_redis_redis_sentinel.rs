@@ -404,9 +404,8 @@ pub fn zm_startup_redis_sentinel(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     redis_sentinel_ce.set(register_class_RedisSentinel());
-    (*redis_sentinel_ce.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut(redis_sentinel_ce.get()).c2rust_unnamed_0.create_object = Some(
         create_sentinel_object
            ,
     );
@@ -414,7 +413,6 @@ pub fn zm_startup_redis_sentinel(
     redis_sentinel_init_object_handlers();
     return SUCCESS;
     }
-}
 pub fn zim_RedisSentinel___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

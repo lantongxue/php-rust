@@ -713,10 +713,9 @@ pub fn zm_deactivate_user_filters(
     }
 }
 fn userfilter_release_brigade(mut brigade: *mut php_stream_bucket_brigade) {
-    unsafe {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     loop {
-        bucket = (*brigade).head;
+        bucket = php_zend_helpers::ptr_mut(brigade).head;
         if php_zend_type_core::ptr_is_absent(bucket.is_null()) {
             break;
         }
@@ -724,7 +723,6 @@ fn userfilter_release_brigade(mut brigade: *mut php_stream_bucket_brigade) {
         php_stream_bucket_delref(bucket);
     }
     }
-}
 fn userfilter_dtor(mut thisfilter: *mut php_stream_filter) {
     unsafe {
     let mut obj: *mut zval = &raw mut (*thisfilter).abstract_0;

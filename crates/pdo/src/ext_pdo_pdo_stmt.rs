@@ -1098,18 +1098,16 @@ pub fn php_pdo_stmt_set_column_count(
     mut stmt: *mut pdo_stmt_t,
     mut new_count: ::core::ffi::c_int,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*stmt).columns.is_null()) {
-        (*stmt).column_count = new_count as int32_t;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(stmt).columns.is_null()) {
+        php_zend_helpers::ptr_mut(stmt).column_count = new_count as int32_t;
         return;
     }
-    if new_count as int32_t == (*stmt).column_count {
+    if new_count as int32_t == php_zend_helpers::ptr_mut(stmt).column_count {
         return;
     }
     pdo_stmt_reset_columns(stmt);
-    (*stmt).column_count = new_count as int32_t;
+    php_zend_helpers::ptr_mut(stmt).column_count = new_count as int32_t;
     }
-}
 fn pdo_get_lazy_object(mut stmt: *mut pdo_stmt_t, mut return_value: *mut zval) {
     unsafe {
     if php_zend_type_core::ptr_is_absent((*stmt).lazy_object_ref.is_null()) {
@@ -5885,17 +5883,15 @@ fn pdo_stmt_iter_get_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
-    unsafe {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
-    if (*I).key == -(1 as ::core::ffi::c_int) as zend_ulong {
-        (*key).u1.type_info = IS_NULL as uint32_t;
+    if php_zend_helpers::ptr_mut(I).key == -(1 as ::core::ffi::c_int) as zend_ulong {
+        php_zend_helpers::ptr_mut(key).u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut __z: *mut zval = key;
-        (*__z).value.lval = (*I).key as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut(I).key as zend_long;
+        php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     };
     }
-}
 fn pdo_stmt_iter_move_forwards(mut iter: *mut zend_object_iterator) {
     unsafe {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
@@ -6008,10 +6004,9 @@ fn row_read_column_name(
     mut name: *mut zend_string,
     mut rv: *mut zval,
 ) -> *mut zval {
-    unsafe {
     let mut colno: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    while (colno as int32_t) < (*stmt).column_count {
-        if zend_string_equals((*(*stmt).columns.offset(colno as isize)).name, name) {
+    while (colno as int32_t) < php_zend_helpers::ptr_mut(stmt).column_count {
+        if zend_string_equals(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(stmt).columns.wrapping_offset(colno as isize)).name, name) {
             fetch_value(stmt, rv, colno, ::core::ptr::null_mut::<pdo_param_type>());
             return rv;
         }
@@ -6019,7 +6014,6 @@ fn row_read_column_name(
     }
     return ::core::ptr::null_mut::<zval>();
     }
-}
 fn row_read_column_number(
     mut stmt: *mut pdo_stmt_t,
     mut column: zend_long,

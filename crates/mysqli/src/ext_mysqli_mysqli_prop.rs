@@ -807,13 +807,11 @@ fn link_client_version_read(
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
-    unsafe {
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = 80514 as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = 80514 as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
     }
-}
 fn link_client_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
@@ -835,13 +833,11 @@ fn link_connect_errno_read(
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
-    unsafe {
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = (*mysqli_globals.as_ptr()).error_no;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut(mysqli_globals.as_ptr()).error_no;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
     }
-}
 fn link_connect_error_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,

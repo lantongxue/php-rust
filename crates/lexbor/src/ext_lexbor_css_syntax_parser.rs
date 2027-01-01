@@ -911,16 +911,14 @@ fn lxb_css_syntax_parser_list_rules_back(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
-    (*rule).phase = Some(
+    php_zend_helpers::ptr_mut(rule).phase = Some(
         lxb_css_syntax_parser_list_rules
            ,
     );
-    (*rule).state = (*rule).back_state;
-    (*rule).skip_consume = true_0 != 0;
+    php_zend_helpers::ptr_mut(rule).state = php_zend_helpers::ptr_mut(rule).back_state;
+    php_zend_helpers::ptr_mut(rule).skip_consume = true_0 != 0;
     return token;
     }
-}
 fn lxb_css_syntax_parser_at_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -1192,16 +1190,14 @@ fn lxb_css_syntax_parser_at_back_to_prelude(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
-    (*rule).phase = Some(
+    php_zend_helpers::ptr_mut(rule).phase = Some(
         lxb_css_syntax_parser_at_rule
            ,
     );
-    (*rule).state = (*rule).back_state;
-    (*rule).skip_consume = false_0 != 0;
+    php_zend_helpers::ptr_mut(rule).state = php_zend_helpers::ptr_mut(rule).back_state;
+    php_zend_helpers::ptr_mut(rule).skip_consume = false_0 != 0;
     return token;
     }
-}
 fn lxb_css_syntax_parser_qualified_rule(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -1878,16 +1874,14 @@ fn lxb_css_syntax_parser_qualified_back_to_prelude(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
-    (*rule).phase = Some(
+    php_zend_helpers::ptr_mut(rule).phase = Some(
         lxb_css_syntax_parser_qualified_rule
            ,
     );
-    (*rule).state = (*rule).back_state;
-    (*rule).skip_consume = false_0 != 0;
+    php_zend_helpers::ptr_mut(rule).state = php_zend_helpers::ptr_mut(rule).back_state;
+    php_zend_helpers::ptr_mut(rule).skip_consume = false_0 != 0;
     return token;
     }
-}
 fn lxb_css_syntax_parser_block_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -2131,16 +2125,14 @@ fn lxb_css_syntax_parser_block_back(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
-    (*rule).phase = Some(
+    php_zend_helpers::ptr_mut(rule).phase = Some(
         lxb_css_syntax_parser_block
            ,
     );
-    (*rule).state = (*rule).back_state;
-    (*rule).skip_consume = true_0 != 0;
+    php_zend_helpers::ptr_mut(rule).state = php_zend_helpers::ptr_mut(rule).back_state;
+    php_zend_helpers::ptr_mut(rule).skip_consume = true_0 != 0;
     return token;
     }
-}
 fn lxb_css_syntax_parser_declarations_validate(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3282,16 +3274,14 @@ fn lxb_css_syntax_parser_declaration_back_to_value(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
-    (*rule).phase = Some(
+    php_zend_helpers::ptr_mut(rule).phase = Some(
         lxb_css_syntax_parser_declarations_value
            ,
     );
-    (*rule).state = (*rule).back_state;
-    (*rule).skip_consume = false_0 != 0;
+    php_zend_helpers::ptr_mut(rule).state = php_zend_helpers::ptr_mut(rule).back_state;
+    php_zend_helpers::ptr_mut(rule).skip_consume = false_0 != 0;
     return token;
     }
-}
 fn lxb_css_syntax_parser_declaration_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3619,16 +3609,14 @@ fn lxb_css_syntax_parser_components_back_to_value(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
-    (*rule).phase = Some(
+    php_zend_helpers::ptr_mut(rule).phase = Some(
         lxb_css_syntax_parser_components
            ,
     );
-    (*rule).state = (*rule).back_state;
-    (*rule).skip_consume = false_0 != 0;
+    php_zend_helpers::ptr_mut(rule).state = php_zend_helpers::ptr_mut(rule).back_state;
+    php_zend_helpers::ptr_mut(rule).skip_consume = false_0 != 0;
     return token;
     }
-}
 fn lxb_css_syntax_parser_function(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3716,16 +3704,14 @@ fn lxb_css_syntax_parser_function_back(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
-    (*rule).phase = Some(
+    php_zend_helpers::ptr_mut(rule).phase = Some(
         lxb_css_syntax_parser_function
            ,
     );
-    (*rule).state = (*rule).back_state;
-    (*rule).skip_consume = false_0 != 0;
+    php_zend_helpers::ptr_mut(rule).state = php_zend_helpers::ptr_mut(rule).back_state;
+    php_zend_helpers::ptr_mut(rule).skip_consume = false_0 != 0;
     return token;
     }
-}
 fn lxb_css_syntax_parser_pipe(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3752,16 +3738,14 @@ fn lxb_css_syntax_parser_pipe_back(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
-    (*rule).phase = Some(
+    php_zend_helpers::ptr_mut(rule).phase = Some(
         lxb_css_syntax_parser_pipe
            ,
     );
-    (*rule).state = (*rule).back_state;
-    (*rule).skip_consume = false_0 != 0;
+    php_zend_helpers::ptr_mut(rule).state = php_zend_helpers::ptr_mut(rule).back_state;
+    php_zend_helpers::ptr_mut(rule).skip_consume = false_0 != 0;
     return token;
     }
-}
 fn lxb_css_syntax_parser_end_back(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

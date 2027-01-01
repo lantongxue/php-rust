@@ -11022,16 +11022,14 @@ fn sdl_serialize_resriction_char(
     x: sdlRestrictionCharPtr,
     mut out: *mut smart_str,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(x.is_null()) {
         smart_str_appendc(out, 1 as ::core::ffi::c_char);
-        sdl_serialize_string((*x).value, out);
-        smart_str_appendc(out, (*x).fixed);
+        sdl_serialize_string(php_zend_helpers::ptr_mut(x).value, out);
+        smart_str_appendc(out, php_zend_helpers::ptr_mut(x).fixed);
     } else {
         smart_str_appendc(out, 0 as ::core::ffi::c_char);
     };
     }
-}
 fn sdl_serialize_type(
     type_0: sdlTypePtr,
     mut tmp_encoders: *const HashTable,

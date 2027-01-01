@@ -697,25 +697,23 @@ fn msgpack_stack_pop(
     mut var_hashx: *mut msgpack_var_hash,
     mut v: *mut zval,
 ) {
-    unsafe {
-    let mut var_hash: *mut var_entries = (*var_hashx).last_dtor as *mut var_entries;
-    while !var_hash.is_null() && (*var_hash).used_slots == VAR_ENTRIES_MAX as zend_long {
-        if !(*var_hash).next.is_null() && (*(*var_hash).next).used_slots == 0 {
+    let mut var_hash: *mut var_entries = php_zend_helpers::ptr_mut(var_hashx).last_dtor as *mut var_entries;
+    while !var_hash.is_null() && php_zend_helpers::ptr_mut(var_hash).used_slots == VAR_ENTRIES_MAX as zend_long {
+        if !php_zend_helpers::ptr_mut(var_hash).next.is_null() && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(var_hash).next).used_slots == 0 {
             break;
         }
-        var_hash = (*var_hash).next as *mut var_entries;
+        var_hash = php_zend_helpers::ptr_mut(var_hash).next as *mut var_entries;
     }
-    if var_hash.is_null() || (*var_hash).used_slots == 0 {
+    if var_hash.is_null() || php_zend_helpers::ptr_mut(var_hash).used_slots == 0 {
         return;
     }
-    if (&raw mut (*var_hash).data as *mut zval)
-        .offset(((*var_hash).used_slots - 1 as zend_long) as isize) as *mut zval == v
+    if (&raw mut php_zend_helpers::ptr_mut(var_hash).data as *mut zval)
+        .wrapping_offset((php_zend_helpers::ptr_mut(var_hash).used_slots - 1 as zend_long) as isize) as *mut zval == v
     {
-        (*var_hash).used_slots -= 1;
-        (*v).u1.type_info = IS_UNDEF as uint32_t;
+        php_zend_helpers::ptr_mut(var_hash).used_slots -= 1;
+        php_zend_helpers::ptr_mut(v).u1.type_info = IS_UNDEF as uint32_t;
     }
     }
-}
 #[inline]
 fn update_property(
     mut ce: *const zend_class_entry,
@@ -1022,13 +1020,11 @@ fn msgpack_unserialize_class(
 pub fn msgpack_unserialize_var_init(
     mut var_hashx: *mut msgpack_var_hash,
 ) {
-    unsafe {
-    (*var_hashx).last = NULL_0;
-    (*var_hashx).first = (*var_hashx).last;
-    (*var_hashx).last_dtor = NULL_0;
-    (*var_hashx).first_dtor = (*var_hashx).last_dtor;
+    php_zend_helpers::ptr_mut(var_hashx).last = NULL_0;
+    php_zend_helpers::ptr_mut(var_hashx).first = php_zend_helpers::ptr_mut(var_hashx).last;
+    php_zend_helpers::ptr_mut(var_hashx).last_dtor = NULL_0;
+    php_zend_helpers::ptr_mut(var_hashx).first_dtor = php_zend_helpers::ptr_mut(var_hashx).last_dtor;
     }
-}
 pub fn msgpack_unserialize_var_destroy(
     mut var_hashx: *mut msgpack_var_hash,
     mut err: zend_bool,

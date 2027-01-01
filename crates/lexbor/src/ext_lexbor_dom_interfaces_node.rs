@@ -1513,46 +1513,42 @@ fn lxb_dom_node_by_tag_name_cb_all(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {
-    unsafe {
-    if (*node).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
         != LXB_DOM_NODE_TYPE_ELEMENT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return LEXBOR_ACTION_OK;
     }
     let mut cb_ctx: *mut lxb_dom_node_cb_ctx_t = ctx as *mut lxb_dom_node_cb_ctx_t;
-    (*cb_ctx).status = lxb_dom_collection_append(
-        (*cb_ctx).col,
+    php_zend_helpers::ptr_mut(cb_ctx).status = lxb_dom_collection_append(
+        php_zend_helpers::ptr_mut(cb_ctx).col,
         node as *mut ::core::ffi::c_void,
     );
-    if (*cb_ctx).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+    if php_zend_helpers::ptr_mut(cb_ctx).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return LEXBOR_ACTION_STOP;
     }
     return LEXBOR_ACTION_OK;
     }
-}
 fn lxb_dom_node_by_tag_name_cb(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {
-    unsafe {
-    if (*node).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
         != LXB_DOM_NODE_TYPE_ELEMENT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return LEXBOR_ACTION_OK;
     }
     let mut cb_ctx: *mut lxb_dom_node_cb_ctx_t = ctx as *mut lxb_dom_node_cb_ctx_t;
-    if (*node).local_name == (*cb_ctx).name_id && (*node).prefix == (*cb_ctx).prefix_id {
-        (*cb_ctx).status = lxb_dom_collection_append(
-            (*cb_ctx).col,
+    if php_zend_helpers::ptr_mut(node).local_name == php_zend_helpers::ptr_mut(cb_ctx).name_id && php_zend_helpers::ptr_mut(node).prefix == php_zend_helpers::ptr_mut(cb_ctx).prefix_id {
+        php_zend_helpers::ptr_mut(cb_ctx).status = lxb_dom_collection_append(
+            php_zend_helpers::ptr_mut(cb_ctx).col,
             node as *mut ::core::ffi::c_void,
         );
-        if (*cb_ctx).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
+        if php_zend_helpers::ptr_mut(cb_ctx).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
             return LEXBOR_ACTION_STOP;
         }
     }
     return LEXBOR_ACTION_OK;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_dom_node_by_class_name(
     mut root: *mut lxb_dom_node_t,

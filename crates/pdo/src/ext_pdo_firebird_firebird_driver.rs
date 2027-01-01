@@ -2082,10 +2082,9 @@ fn php_firebird_begin_transaction(
     }
 }
 fn firebird_handle_manually_begin(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
-    let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
+    let mut H: *mut pdo_firebird_db_handle = php_zend_helpers::ptr_mut(dbh).driver_data
         as *mut pdo_firebird_db_handle;
-    if php_zend_type_core::value_is_nonzero((*dbh).auto_commit() as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero((*H).tr) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(dbh).auto_commit() as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(H).tr) {
         if !php_firebird_commit_transaction(dbh, false_0 != 0) {
             return false_0 != 0;
         }
@@ -2093,10 +2092,9 @@ fn firebird_handle_manually_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     if !php_firebird_begin_transaction(dbh, false_0 != 0) {
         return false_0 != 0;
     }
-    (*H).in_manually_txn = true;
+    php_zend_helpers::ptr_mut(H).in_manually_txn = true;
     return true_0 != 0;
     }
-}
 pub fn php_firebird_commit_transaction(
     mut dbh: *mut pdo_dbh_t,
     mut retain: bool,
@@ -2139,21 +2137,19 @@ pub fn php_firebird_commit_transaction(
     }
 }
 fn firebird_handle_manually_commit(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
-    let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
+    let mut H: *mut pdo_firebird_db_handle = php_zend_helpers::ptr_mut(dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if !php_firebird_commit_transaction(dbh, false_0 != 0) {
         return false_0 != 0;
     }
-    if (*dbh).auto_commit() {
+    if php_zend_helpers::ptr_mut(dbh).auto_commit() {
         if !php_firebird_begin_transaction(dbh, true_0 != 0) {
             return false_0 != 0;
         }
     }
-    (*H).in_manually_txn = false;
+    php_zend_helpers::ptr_mut(H).in_manually_txn = false;
     return true_0 != 0;
     }
-}
 fn php_firebird_rollback_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
     unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
@@ -2177,21 +2173,19 @@ fn php_firebird_rollback_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
     }
 }
 fn firebird_handle_manually_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
-    let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
+    let mut H: *mut pdo_firebird_db_handle = php_zend_helpers::ptr_mut(dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if !php_firebird_rollback_transaction(dbh) {
         return false_0 != 0;
     }
-    if (*dbh).auto_commit() {
+    if php_zend_helpers::ptr_mut(dbh).auto_commit() {
         if !php_firebird_begin_transaction(dbh, true_0 != 0) {
             return false_0 != 0;
         }
     }
-    (*H).in_manually_txn = false;
+    php_zend_helpers::ptr_mut(H).in_manually_txn = false;
     return true_0 != 0;
     }
-}
 fn php_firebird_alloc_prepare_stmt(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,

@@ -600,13 +600,11 @@ fn lxb_css_syntax_state_delim_set(
     mut data: *const lxb_char_t,
     mut ch: lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_DELIM;
-    (*(token as *mut lxb_css_syntax_token_delim_t)).character = ch as lxb_codepoint_t;
-    (*(token as *mut lxb_css_syntax_token_base_t)).length = 1 as size_t;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_DELIM;
+    php_zend_helpers::ptr_mut((token as *mut lxb_css_syntax_token_delim_t)).character = ch as lxb_codepoint_t;
+    php_zend_helpers::ptr_mut((token as *mut lxb_css_syntax_token_base_t)).length = 1 as size_t;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 #[inline]
 fn lxb_css_syntax_state_delim_set_cp(
     mut token: *mut lxb_css_syntax_token_t,
@@ -1405,19 +1403,17 @@ pub fn lxb_css_syntax_state_at(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    data = data.offset(1 as ::core::ffi::c_int as isize);
+    data = data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     if lxb_css_syntax_state_start_ident_sequence(data, end) {
-        (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_AT_KEYWORD;
+        php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_AT_KEYWORD;
         return lxb_css_syntax_state_consume_ident(tkz, token, data, end);
     }
     return lxb_css_syntax_state_delim_set(
         token,
-        data.offset(-(1 as ::core::ffi::c_int as isize)),
+        data.wrapping_offset(-(1 as ::core::ffi::c_int as isize)),
         '@' as i32 as lxb_char_t,
     );
     }
-}
 pub fn lxb_css_syntax_state_ls_bracket(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,

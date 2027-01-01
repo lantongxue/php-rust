@@ -2053,27 +2053,25 @@ pub fn redis_sock_get_connected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) -> *mut RedisSock {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get(
-        (if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        (if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         }),
         1 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null())
-        || ((*redis_sock).status as ::core::ffi::c_int)
+        || (php_zend_helpers::ptr_mut(redis_sock).status as ::core::ffi::c_int)
             < REDIS_SOCK_STATUS_CONNECTED as ::core::ffi::c_int
     {
         return ::core::ptr::null_mut::<RedisSock>();
     }
     return redis_sock;
     }
-}
 fn redis_connections_pool_dtor(mut res: *mut zend_resource) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*res).ptr.is_null()) {
@@ -3106,34 +3104,30 @@ pub fn zim_Redis_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     if redis_connect(execute_data, return_value, 0 as ::core::ffi::c_int)
         == FAILURE as ::core::ffi::c_int
     {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
-        (*return_value).u1.type_info = IS_TRUE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
     }
-}
 pub fn zim_Redis_pconnect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     if redis_connect(execute_data, return_value, 1 as ::core::ffi::c_int)
         == FAILURE as ::core::ffi::c_int
     {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
-        (*return_value).u1.type_info = IS_TRUE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
     }
-}
 pub fn redis_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3569,14 +3563,12 @@ fn redis_save_callback(
     mut cb: FailableResultCallback,
     mut ctx: RedisCmdCtx,
 ) {
-    unsafe {
     let mut fi: *mut fold_item = ::core::ptr::null_mut::<fold_item>();
     fi = redis_add_reply_callback(redis_sock);
-    (*fi).fun = cb;
-    (*fi).flags = (*redis_sock).flags;
-    (*fi).ctx = ctx;
+    php_zend_helpers::ptr_mut(fi).fun = cb;
+    php_zend_helpers::ptr_mut(fi).flags = php_zend_helpers::ptr_mut(redis_sock).flags;
+    php_zend_helpers::ptr_mut(fi).ctx = ctx;
     }
-}
 fn redis_process_request_strl(
     mut redis_sock: *mut RedisSock,
     mut cmd: *const ::core::ffi::c_char,
@@ -5343,20 +5335,19 @@ pub fn zim_Redis_getOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_getoption_handler(
@@ -5366,25 +5357,23 @@ pub fn zim_Redis_getOption(
         ::core::ptr::null::<redisCluster>(),
     );
     }
-}
 pub fn zim_Redis_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_setoption_handler(
@@ -5394,71 +5383,65 @@ pub fn zim_Redis_setOption(
         ::core::ptr::null_mut::<redisCluster>(),
     );
     }
-}
 pub fn zim_Redis__prefix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_prefix_handler(execute_data, return_value, redis_sock);
     }
-}
 pub fn zim_Redis__serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_serialize_handler(execute_data, return_value, redis_sock);
     }
-}
 pub fn zim_Redis__unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_unserialize_handler(
@@ -5468,122 +5451,111 @@ pub fn zim_Redis__unserialize(
         redis_exception_ce.get(),
     );
     }
-}
 pub fn zim_Redis__compress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_compress_handler(execute_data, return_value, redis_sock);
     }
-}
 pub fn zim_Redis__uncompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_uncompress_handler(execute_data, return_value, redis_sock, redis_exception_ce.get());
     }
-}
 pub fn zim_Redis__pack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_pack_handler(execute_data, return_value, redis_sock);
     }
-}
 pub fn zim_Redis__digest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_digest_handler(execute_data, return_value, redis_sock, redis_exception_ce.get());
     }
-}
 pub fn zim_Redis__unpack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
         0 as ::core::ffi::c_int,
     );
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     redis_unpack_handler(execute_data, return_value, redis_sock);
     }
-}
 pub fn zim_Redis_getLastError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5966,13 +5938,12 @@ pub fn zim_Redis_clearTransferredBytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut redis_sock: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();
     redis_sock = redis_sock_get_instance(
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+        if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         },
@@ -5981,10 +5952,9 @@ pub fn zim_Redis_clearTransferredBytes(
     if php_zend_type_core::ptr_is_absent(redis_sock.is_null()) {
         return;
     }
-    (*redis_sock).txBytes = 0 as size_t;
-    (*redis_sock).rxBytes = 0 as size_t;
+    php_zend_helpers::ptr_mut(redis_sock).txBytes = 0 as size_t;
+    php_zend_helpers::ptr_mut(redis_sock).rxBytes = 0 as size_t;
     }
-}
 pub fn zim_Redis_getTimeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

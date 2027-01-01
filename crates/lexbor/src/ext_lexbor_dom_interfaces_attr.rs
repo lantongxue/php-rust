@@ -1288,17 +1288,15 @@ pub extern "C" fn lxb_dom_attr_clone_name_value(
     mut attr_from: *mut lxb_dom_attr_t,
     mut attr_to: *mut lxb_dom_attr_t,
 ) -> lxb_status_t {
-    unsafe {
     let mut value: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
-    (*attr_to).node.local_name = (*attr_from).node.local_name;
-    (*attr_to).qualified_name = (*attr_from).qualified_name;
-    value = (*attr_from).value;
-    if php_zend_type_core::ptr_is_present(value.is_null()) && php_zend_type_core::ptr_is_present((*value).data.is_null()) {
-        return lxb_dom_attr_set_value(attr_to, (*value).data, (*value).length);
+    php_zend_helpers::ptr_mut(attr_to).node.local_name = php_zend_helpers::ptr_mut(attr_from).node.local_name;
+    php_zend_helpers::ptr_mut(attr_to).qualified_name = php_zend_helpers::ptr_mut(attr_from).qualified_name;
+    value = php_zend_helpers::ptr_mut(attr_from).value;
+    if php_zend_type_core::ptr_is_present(value.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(value).data.is_null()) {
+        return lxb_dom_attr_set_value(attr_to, php_zend_helpers::ptr_mut(value).data, php_zend_helpers::ptr_mut(value).length);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lxb_dom_attr_compare(
     mut first: *mut lxb_dom_attr_t,
     mut second: *mut lxb_dom_attr_t,

@@ -1935,9 +1935,8 @@ pub fn zm_startup_redis_cluster(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     redis_cluster_ce.set(register_class_RedisCluster());
-    (*redis_cluster_ce.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut(redis_cluster_ce.get()).c2rust_unnamed_0.create_object = Some(
         create_cluster_context
            ,
     );
@@ -1948,7 +1947,6 @@ pub fn zm_startup_redis_cluster(
     redis_cluster_init_object_handlers();
     return SUCCESS;
     }
-}
 fn ht_free_seed(mut data: *mut zval) {
     unsafe {
     let mut redis_sock: *mut RedisSock = (*data).value.ptr as *mut RedisSock;
@@ -9638,22 +9636,20 @@ pub fn zim_RedisCluster_clearlasterror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
+    let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut php_zend_helpers::ptr_mut(execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
-            &raw mut (*execute_data).This
+            &raw mut php_zend_helpers::ptr_mut(execute_data).This
         } else {
             ::core::ptr::null_mut::<zval>()
         })) as *mut ::core::ffi::c_char)
-        .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
-    if php_zend_type_core::ptr_is_present((*c).err.is_null()) {
-        zend_string_release((*c).err as *mut zend_string);
-        (*c).err = ::core::ptr::null_mut::<zend_string>();
+        .wrapping_offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(c).err.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(c).err as *mut zend_string);
+        php_zend_helpers::ptr_mut(c).err = ::core::ptr::null_mut::<zend_string>();
     }
-    (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_TRUE as uint32_t;
     }
-}
 fn redisSumNodeBytes(
     mut node: *const redisClusterNode,
     mut tx: *mut zend_long,

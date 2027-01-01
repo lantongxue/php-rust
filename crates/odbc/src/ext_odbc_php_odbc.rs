@@ -1153,22 +1153,20 @@ fn free_connection(
     }
 }
 fn odbc_link_free(mut link: *mut odbc_link) {
-    unsafe {
-    close_results_with_connection((*link).connection);
-    if !(*link).persistent {
-        free_connection((*link).connection, (*link).persistent);
+    close_results_with_connection(php_zend_helpers::ptr_mut(link).connection);
+    if !php_zend_helpers::ptr_mut(link).persistent {
+        free_connection(php_zend_helpers::ptr_mut(link).connection, php_zend_helpers::ptr_mut(link).persistent);
     }
-    (*link).connection = ::core::ptr::null_mut::<odbc_connection>();
-    if php_zend_type_core::ptr_is_present((*link).hash.is_null()) {
+    php_zend_helpers::ptr_mut(link).connection = ::core::ptr::null_mut::<odbc_connection>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(link).hash.is_null()) {
         zend_hash_del(
-            &raw mut (*odbc_globals.as_ptr()).connections,
-            (*link).hash as *mut zend_string,
+            &raw mut php_zend_helpers::ptr_mut(odbc_globals.as_ptr()).connections,
+            php_zend_helpers::ptr_mut(link).hash as *mut zend_string,
         );
-        zend_string_release_ex((*link).hash as *mut zend_string, (*link).persistent);
-        (*link).hash = ::core::ptr::null_mut::<zend_string>();
+        zend_string_release_ex(php_zend_helpers::ptr_mut(link).hash as *mut zend_string, php_zend_helpers::ptr_mut(link).persistent);
+        php_zend_helpers::ptr_mut(link).hash = ::core::ptr::null_mut::<zend_string>();
     }
     }
-}
 fn odbc_connection_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -1423,13 +1421,11 @@ fn close_results_with_connection(mut conn: *mut odbc_connection) {
     }
 }
 fn _close_odbc_pconn(mut rsrc: *mut zend_resource) {
-    unsafe {
-    let mut conn: *mut odbc_connection = (*rsrc).ptr as *mut odbc_connection;
+    let mut conn: *mut odbc_connection = php_zend_helpers::ptr_mut(rsrc).ptr as *mut odbc_connection;
     close_results_with_connection(conn);
     free_connection(conn, true_0 != 0);
-    (*rsrc).ptr = NULL_1;
+    php_zend_helpers::ptr_mut(rsrc).ptr = NULL_1;
     }
-}
 fn display_link_nums(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,

@@ -12563,20 +12563,19 @@ fn get_function(
     mut function_name: *const ::core::ffi::c_char,
     mut function_name_length: size_t,
 ) -> sdlFunctionPtr {
-    unsafe {
     let mut tmp: sdlFunctionPtr = ::core::ptr::null_mut::<_sdlFunction>();
     if php_zend_type_core::ptr_is_present(sdl.is_null()) {
         tmp = zend_hash_str_find_ptr_lc(
-            &raw mut (*sdl).functions,
+            &raw mut php_zend_helpers::ptr_mut(sdl).functions,
             function_name,
             function_name_length,
         ) as sdlFunctionPtr;
         if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             return tmp
-        } else if php_zend_type_core::ptr_is_present((*sdl).requests.is_null())
+        } else if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(sdl).requests.is_null())
             && {
                 tmp = zend_hash_str_find_ptr_lc(
-                    (*sdl).requests,
+                    php_zend_helpers::ptr_mut(sdl).requests,
                     function_name,
                     function_name_length,
                 ) as sdlFunctionPtr;
@@ -12588,7 +12587,6 @@ fn get_function(
     }
     return ::core::ptr::null_mut::<_sdlFunction>();
     }
-}
 fn get_doc_function(
     mut sdl: sdlPtr,
     mut params: xmlNodePtr,

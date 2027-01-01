@@ -691,18 +691,16 @@ pub fn zend_accel_blacklist_apply(
     mut func: blacklist_apply_func_arg_t,
     mut argument: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
-    while i < (*blacklist).pos {
+    while i < php_zend_helpers::ptr_mut(blacklist).pos {
         func.expect("non-null function pointer")(
-            (*blacklist).entries.offset(i as isize) as *mut zend_blacklist_entry,
+            php_zend_helpers::ptr_mut(blacklist).entries.wrapping_offset(i as isize) as *mut zend_blacklist_entry,
             argument as *mut zval,
         );
         i += 1;
     }
     }
-}
 pub const PCRE2_NO_AUTO_CAPTURE: ::core::ffi::c_uint = 0x2000 as ::core::ffi::c_uint;
 pub const PCRE2_JIT_COMPLETE: ::core::ffi::c_uint = 0x1 as ::core::ffi::c_uint;
 pub const PHP_GLOB_NOMATCH: ::core::ffi::c_int = -(3 as ::core::ffi::c_int);

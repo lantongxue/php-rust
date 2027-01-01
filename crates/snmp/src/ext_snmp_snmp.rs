@@ -6471,17 +6471,15 @@ fn php_snmp_read_max_oids(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*snmp_object).max_oids > 0 as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut(snmp_object).max_oids > 0 as ::core::ffi::c_int {
         let mut __z: *mut zval = retval;
-        (*__z).value.lval = (*snmp_object).max_oids as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
+        php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut(snmp_object).max_oids as zend_long;
+        php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     } else {
-        (*retval).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn php_snmp_read_oid_increasing_check(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
@@ -6519,35 +6517,29 @@ fn php_snmp_read_valueretrieval(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = (*snmp_object).valueretrieval as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut(snmp_object).valueretrieval as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn php_snmp_read_oid_output_format(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = (*snmp_object).oid_output_format as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut(snmp_object).oid_output_format as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn php_snmp_read_exceptions_enabled(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = (*snmp_object).exceptions_enabled as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut(snmp_object).exceptions_enabled as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn php_snmp_write_max_oids(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,

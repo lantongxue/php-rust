@@ -446,15 +446,13 @@ fn lxb_css_parser_states_pop(
 fn lxb_css_parser_states_to_root(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
-    unsafe {
-    let mut entry: *mut lxb_css_parser_state_t = (*parser).states;
-    while !(*entry).root {
+    let mut entry: *mut lxb_css_parser_state_t = php_zend_helpers::ptr_mut(parser).states;
+    while !php_zend_helpers::ptr_mut(entry).root {
         entry = entry.wrapping_offset(-1);
     }
-    (*parser).states = entry;
+    php_zend_helpers::ptr_mut(parser).states = entry;
     return entry;
     }
-}
 #[inline]
 fn lxb_css_parser_states_set_back(
     mut parser: *mut lxb_css_parser_t,
@@ -580,21 +578,19 @@ fn lxb_css_selectors_state_specificity_set_c(
 fn lxb_css_selectors_state_func_specificity(
     mut selectors: *mut lxb_css_selectors_t,
 ) {
-    unsafe {
     let mut prev: *mut lxb_css_selector_list_t = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
     let mut last: *mut lxb_css_selector_list_t = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
-    last = (*selectors).list_last;
-    prev = (*last).prev;
-    if (*prev).specificity > (*last).specificity {
-        (*last).specificity = (*prev).specificity;
+    last = php_zend_helpers::ptr_mut(selectors).list_last;
+    prev = php_zend_helpers::ptr_mut(last).prev;
+    if php_zend_helpers::ptr_mut(prev).specificity > php_zend_helpers::ptr_mut(last).specificity {
+        php_zend_helpers::ptr_mut(last).specificity = php_zend_helpers::ptr_mut(prev).specificity;
     }
-    (*prev).specificity = 0 as lxb_css_selector_specificity_t;
+    php_zend_helpers::ptr_mut(prev).specificity = 0 as lxb_css_selector_specificity_t;
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_complex_list(
     mut parser: *mut lxb_css_parser_t,

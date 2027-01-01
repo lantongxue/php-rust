@@ -1055,17 +1055,15 @@ pub extern "C" fn redis_sock_set_auth_zval(
     }
 }
 pub fn redis_sock_free_auth(mut redis_sock: *mut RedisSock) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*redis_sock).user.is_null()) {
-        zend_string_release((*redis_sock).user as *mut zend_string);
-        (*redis_sock).user = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(redis_sock).user.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(redis_sock).user as *mut zend_string);
+        php_zend_helpers::ptr_mut(redis_sock).user = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present((*redis_sock).pass.is_null()) {
-        zend_string_release((*redis_sock).pass as *mut zend_string);
-        (*redis_sock).pass = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(redis_sock).pass.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(redis_sock).pass as *mut zend_string);
+        php_zend_helpers::ptr_mut(redis_sock).pass = ::core::ptr::null_mut::<zend_string>();
     }
     }
-}
 #[inline]
 fn redis_array_release(mut ht: *mut HashTable) {
     unsafe {
@@ -10395,30 +10393,26 @@ pub extern "C" fn redis_free_fold_items(
     }
 }
 pub fn redis_free_reply_callbacks(mut redis_sock: *mut RedisSock) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*redis_sock).reply_callback.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(redis_sock).reply_callback.is_null()) {
         redis_free_fold_items(
-            (*redis_sock).reply_callback as *mut fold_item,
-            (*redis_sock).reply_callback_count,
+            php_zend_helpers::ptr_mut(redis_sock).reply_callback as *mut fold_item,
+            php_zend_helpers::ptr_mut(redis_sock).reply_callback_count,
         );
-        (*redis_sock).reply_callback = ::core::ptr::null_mut::<fold_item>();
-        (*redis_sock).reply_callback_count = 0 as size_t;
-        (*redis_sock).reply_callback_capacity = 0 as size_t;
+        php_zend_helpers::ptr_mut(redis_sock).reply_callback = ::core::ptr::null_mut::<fold_item>();
+        php_zend_helpers::ptr_mut(redis_sock).reply_callback_count = 0 as size_t;
+        php_zend_helpers::ptr_mut(redis_sock).reply_callback_capacity = 0 as size_t;
     }
     }
-}
 fn redis_sock_release_hello(mut hello: *mut RedisHello) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*hello).server.is_null()) {
-        zend_string_release((*hello).server as *mut zend_string);
-        (*hello).server = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(hello).server.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(hello).server as *mut zend_string);
+        php_zend_helpers::ptr_mut(hello).server = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present((*hello).version.is_null()) {
-        zend_string_release((*hello).version as *mut zend_string);
-        (*hello).version = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(hello).version.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(hello).version as *mut zend_string);
+        php_zend_helpers::ptr_mut(hello).version = ::core::ptr::null_mut::<zend_string>();
     }
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_free_socket(mut redis_sock: *mut RedisSock) {
     unsafe {

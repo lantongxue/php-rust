@@ -1312,15 +1312,13 @@ fn phar_stream_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut data: *mut phar_entry_data = (*stream).abstract_0 as *mut phar_entry_data;
+    let mut data: *mut phar_entry_data = php_zend_helpers::ptr_mut(stream).abstract_0 as *mut phar_entry_data;
     if php_zend_type_core::ptr_is_absent(ssb.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
-    phar_dostat((*data).phar, (*data).internal_file, ssb, false);
+    phar_dostat(php_zend_helpers::ptr_mut(data).phar, php_zend_helpers::ptr_mut(data).internal_file, ssb, false);
     return 0 as ::core::ffi::c_int;
     }
-}
 fn phar_wrapper_stat(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,

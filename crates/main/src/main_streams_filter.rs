@@ -845,18 +845,16 @@ pub fn php_stream_bucket_prepend(
     mut brigade: *mut php_stream_bucket_brigade,
     mut bucket: *mut php_stream_bucket,
 ) {
-    unsafe {
-    (*bucket).next = (*brigade).head;
-    (*bucket).prev = ::core::ptr::null_mut::<php_stream_bucket>();
-    if php_zend_type_core::ptr_is_present((*brigade).head.is_null()) {
-        (*(*brigade).head).prev = bucket;
+    php_zend_helpers::ptr_mut(bucket).next = php_zend_helpers::ptr_mut(brigade).head;
+    php_zend_helpers::ptr_mut(bucket).prev = ::core::ptr::null_mut::<php_stream_bucket>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(brigade).head.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(brigade).head).prev = bucket;
     } else {
-        (*brigade).tail = bucket;
+        php_zend_helpers::ptr_mut(brigade).tail = bucket;
     }
-    (*brigade).head = bucket;
-    (*bucket).brigade = brigade;
+    php_zend_helpers::ptr_mut(brigade).head = bucket;
+    php_zend_helpers::ptr_mut(bucket).brigade = brigade;
     }
-}
 pub fn php_stream_bucket_append(
     mut brigade: *mut php_stream_bucket_brigade,
     mut bucket: *mut php_stream_bucket,
@@ -1078,18 +1076,16 @@ pub fn php_stream_filter_prepend_ex(
     mut chain: *mut php_stream_filter_chain,
     mut filter: *mut php_stream_filter,
 ) {
-    unsafe {
-    (*filter).next = (*chain).head;
-    (*filter).prev = ::core::ptr::null_mut::<php_stream_filter>();
-    if php_zend_type_core::ptr_is_present((*chain).head.is_null()) {
-        (*(*chain).head).prev = filter;
+    php_zend_helpers::ptr_mut(filter).next = php_zend_helpers::ptr_mut(chain).head;
+    php_zend_helpers::ptr_mut(filter).prev = ::core::ptr::null_mut::<php_stream_filter>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(chain).head.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(chain).head).prev = filter;
     } else {
-        (*chain).tail = filter;
+        php_zend_helpers::ptr_mut(chain).tail = filter;
     }
-    (*chain).head = filter;
-    (*filter).chain = chain;
+    php_zend_helpers::ptr_mut(chain).head = filter;
+    php_zend_helpers::ptr_mut(filter).chain = chain;
     }
-}
 
 pub fn php_stream_filter_append_ex(
     mut chain: *mut php_stream_filter_chain,
@@ -1225,20 +1221,18 @@ pub extern "C" fn _php_stream_filter_append(
     mut chain: *mut php_stream_filter_chain,
     mut filter: *mut php_stream_filter,
 ) {
-    unsafe {
     if php_stream_filter_append_ex(chain, filter) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
     {
-        if (*chain).head == filter {
-            (*chain).head = ::core::ptr::null_mut::<php_stream_filter>();
-            (*chain).tail = ::core::ptr::null_mut::<php_stream_filter>();
+        if php_zend_helpers::ptr_mut(chain).head == filter {
+            php_zend_helpers::ptr_mut(chain).head = ::core::ptr::null_mut::<php_stream_filter>();
+            php_zend_helpers::ptr_mut(chain).tail = ::core::ptr::null_mut::<php_stream_filter>();
         } else {
-            (*(*filter).prev).next = ::core::ptr::null_mut::<php_stream_filter>();
-            (*chain).tail = (*filter).prev;
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(filter).prev).next = ::core::ptr::null_mut::<php_stream_filter>();
+            php_zend_helpers::ptr_mut(chain).tail = php_zend_helpers::ptr_mut(filter).prev;
         }
     }
     }
-}
 pub fn _php_stream_filter_flush(
     mut filter: *mut php_stream_filter,
     mut finish: bool,

@@ -1966,16 +1966,14 @@ fn spl_fixedarray_init_elems(
     mut from: zend_long,
     mut to: zend_long,
 ) {
-    unsafe {
-    let mut begin: *mut zval = (*array).elements.offset(from as isize);
-    let mut end: *mut zval = (*array).elements.offset(to as isize);
+    let mut begin: *mut zval = php_zend_helpers::ptr_mut(array).elements.wrapping_offset(from as isize);
+    let mut end: *mut zval = php_zend_helpers::ptr_mut(array).elements.wrapping_offset(to as isize);
     while begin != end {
         let fresh0 = begin;
-        begin = begin.offset(1);
-        (*fresh0).u1.type_info = IS_NULL as uint32_t;
+        begin = begin.wrapping_offset(1);
+        php_zend_helpers::ptr_mut(fresh0).u1.type_info = IS_NULL as uint32_t;
     }
     }
-}
 fn spl_fixedarray_init_non_empty_struct(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
@@ -2054,20 +2052,18 @@ fn spl_fixedarray_copy_ctor(
     mut to: *mut spl_fixedarray,
     mut from: *mut spl_fixedarray,
 ) -> zend_result {
-    unsafe {
-    let mut size: zend_long = (*from).size;
+    let mut size: zend_long = php_zend_helpers::ptr_mut(from).size;
     if (spl_fixedarray_init(to, size) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
     {
         return FAILURE;
     }
     if php_zend_type_core::value_is_nonzero(size) {
-        let mut begin: *mut zval = (*from).elements;
-        let mut end: *mut zval = (*from).elements.offset(size as isize);
+        let mut begin: *mut zval = php_zend_helpers::ptr_mut(from).elements;
+        let mut end: *mut zval = php_zend_helpers::ptr_mut(from).elements.wrapping_offset(size as isize);
         spl_fixedarray_copy_range(to, 0 as zend_long, begin, end);
     }
     return SUCCESS;
     }
-}
 fn spl_fixedarray_dtor_range(
     mut array: *mut spl_fixedarray,
     mut from: zend_long,

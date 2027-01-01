@@ -2631,7 +2631,6 @@ extern "C" fn from_zval_write_name(
     mut msghdr_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
-    unsafe {
     let mut sockaddr: *mut sockaddr = ::core::ptr::null_mut::<sockaddr>();
     let mut sockaddr_len: socklen_t = 0;
     let mut msghdr: *mut msghdr = msghdr_c as *mut msghdr;
@@ -2641,10 +2640,9 @@ extern "C" fn from_zval_write_name(
         &raw mut sockaddr_len,
         ctx,
     );
-    (*msghdr).msg_name = sockaddr as *mut ::core::ffi::c_void;
-    (*msghdr).msg_namelen = sockaddr_len;
+    php_zend_helpers::ptr_mut(msghdr).msg_name = sockaddr as *mut ::core::ffi::c_void;
+    php_zend_helpers::ptr_mut(msghdr).msg_namelen = sockaddr_len;
     }
-}
 extern "C" fn to_zval_read_name(
     mut sockaddr_p: *const ::core::ffi::c_char,
     mut zv: *mut zval,

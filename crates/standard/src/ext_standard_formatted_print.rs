@@ -616,7 +616,6 @@ fn php_sprintf_appendint(
     mut alignment: size_t,
     mut always_sign: ::core::ffi::c_int,
 ) {
-    unsafe {
     let mut numbuf: [u8; 500] = [0; 500];
     if php_zend_type_core::value_is_zero(alignment) && padding as ::core::ffi::c_int == '0' as i32 {
         padding = ' ' as i32 as ::core::ffi::c_char;
@@ -625,7 +624,7 @@ fn php_sprintf_appendint(
     php_sprintf_appendstring(
         buffer,
         pos,
-        numbuf.as_mut_ptr().add(i) as *mut ::core::ffi::c_char,
+        numbuf.as_mut_ptr().wrapping_add(i) as *mut ::core::ffi::c_char,
         width,
         0 as size_t,
         padding,
@@ -636,7 +635,6 @@ fn php_sprintf_appendint(
         always_sign,
     );
     }
-}
 #[inline]
 fn php_sprintf_appenduint(
     mut buffer: *mut *mut zend_string,
@@ -646,7 +644,6 @@ fn php_sprintf_appenduint(
     mut padding: ::core::ffi::c_char,
     mut alignment: size_t,
 ) {
-    unsafe {
     let mut numbuf: [u8; 500] = [0; 500];
     if php_zend_type_core::value_is_zero(alignment) && padding as ::core::ffi::c_int == '0' as i32 {
         padding = ' ' as i32 as ::core::ffi::c_char;
@@ -655,7 +652,7 @@ fn php_sprintf_appenduint(
     php_sprintf_appendstring(
         buffer,
         pos,
-        numbuf.as_mut_ptr().add(i) as *mut ::core::ffi::c_char,
+        numbuf.as_mut_ptr().wrapping_add(i) as *mut ::core::ffi::c_char,
         width,
         0 as size_t,
         padding,
@@ -666,7 +663,6 @@ fn php_sprintf_appenduint(
         0 as ::core::ffi::c_int,
     );
     }
-}
 #[inline]
 fn php_sprintf_appenddouble(
     mut buffer: *mut *mut zend_string,

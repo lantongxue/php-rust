@@ -2837,8 +2837,7 @@ pub fn phar_compress_filter(
     mut entry: *mut phar_entry_info,
     mut return_unknown: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
-    match (*entry).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t {
+    match php_zend_helpers::ptr_mut(entry).flags & PHAR_ENT_COMPRESSION_MASK as uint32_t {
         4096 => {
             return b"zlib.deflate\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char;
@@ -2856,7 +2855,6 @@ pub fn phar_compress_filter(
         }
     };
     }
-}
 pub fn phar_decompress_filter(
     mut entry: *mut phar_entry_info,
     mut return_unknown: ::core::ffi::c_int,

@@ -1055,17 +1055,15 @@ fn mysqlnd_mysqlnd_result_unbuffered_free_result_pub(
     }
 }
 fn mysqlnd_result_free_prev_data(mut result: *mut MYSQLND_RES) {
-    unsafe {
-    if (*result).free_row_data {
+    if php_zend_helpers::ptr_mut(result).free_row_data {
         let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-        while i < (*result).field_count {
-            zval_ptr_dtor_nogc((*result).row_data.offset(i as isize) as *mut zval);
+        while i < php_zend_helpers::ptr_mut(result).field_count {
+            zval_ptr_dtor_nogc(php_zend_helpers::ptr_mut(result).row_data.wrapping_offset(i as isize) as *mut zval);
             i = i.wrapping_add(1);
         }
-        (*result).free_row_data = false;
+        php_zend_helpers::ptr_mut(result).free_row_data = false;
     }
     }
-}
 fn mysqlnd_mysqlnd_result_buffered_free_result_pub(
     set: *mut MYSQLND_RES_BUFFERED,
 ) {
@@ -2535,16 +2533,14 @@ fn mysqlnd_mysqlnd_result_buffered_data_seek_pub(
     result: *mut MYSQLND_RES_BUFFERED,
     row: uint64_t,
 ) -> enum_func_status {
-    unsafe {
     DBG_ENTER(b"mysqlnd_result_buffered::data_seek\0" as *const u8 as *const ::core::ffi::c_char);
-    if row >= (*result).row_count {
-        (*result).current_row = (*result).row_count;
+    if row >= php_zend_helpers::ptr_mut(result).row_count {
+        php_zend_helpers::ptr_mut(result).current_row = php_zend_helpers::ptr_mut(result).row_count;
     } else {
-        (*result).current_row = row;
+        php_zend_helpers::ptr_mut(result).current_row = row;
     }
     return PASS;
     }
-}
 fn mysqlnd_mysqlnd_result_unbuffered_num_rows_pub(
     result: *const MYSQLND_RES_UNBUFFERED,
 ) -> uint64_t {

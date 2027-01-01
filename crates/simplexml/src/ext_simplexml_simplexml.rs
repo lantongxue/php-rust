@@ -4295,7 +4295,6 @@ pub fn zim_SimpleXMLElement___toString(
 fn php_sxe_count_elements_helper(
     mut sxe: *mut php_sxe_object,
 ) -> zend_long {
-    unsafe {
     let mut count: zend_long = 0 as zend_long;
     let mut node: xmlNodePtr = php_sxe_reset_iterator_no_clear_iter_data(
         sxe,
@@ -4305,13 +4304,12 @@ fn php_sxe_count_elements_helper(
         count += 1;
         node = php_sxe_iterator_fetch(
             sxe,
-            (*node).next as xmlNodePtr,
+            php_zend_helpers::ptr_mut(node).next as xmlNodePtr,
             0 as ::core::ffi::c_int,
         );
     }
     return count;
     }
-}
 fn sxe_count_elements(
     mut object: *mut zend_object,
     mut count: *mut zend_long,
@@ -5390,15 +5388,13 @@ fn php_sxe_iterator_valid(
 fn php_sxe_iterator_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
-    unsafe {
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
-    let mut data: *mut zval = &raw mut (*(*iterator).sxe).iter.data;
+    let mut data: *mut zval = &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(iterator).sxe).iter.data;
     if zval_get_type(data) as ::core::ffi::c_int == IS_UNDEF {
         return ::core::ptr::null_mut::<zval>();
     }
     return data;
     }
-}
 fn php_sxe_iterator_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
@@ -5463,13 +5459,11 @@ pub fn php_sxe_rewind_iterator(mut sxe: *mut php_sxe_object) {
     php_sxe_reset_iterator(sxe);
     }
 fn php_sxe_iterator_rewind(mut iter: *mut zend_object_iterator) {
-    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
-    sxe = (*iterator).sxe;
+    sxe = php_zend_helpers::ptr_mut(iterator).sxe;
     php_sxe_reset_iterator(sxe);
     }
-}
 pub fn simplexml_export_node(
     mut object: *mut zval,
 ) -> *mut ::core::ffi::c_void {

@@ -2175,20 +2175,18 @@ fn ir_add_phi_use(
 
 /// ir_add_hint (ir_ra.c:388-405).
 fn ir_add_hint(ctx: *mut ir_ctx, ref_: ir_ref, pos: ir_live_pos, hint: ir_reg) {
-    unsafe {
     let ival = ival_at(ctx, vreg_of(ctx, ref_));
-    if php_zend_type_core::flags_are_clear((*ival).flags, IR_LIVE_INTERVAL_HAS_HINT_REGS) {
-        let mut use_pos = (*ival).use_pos;
+    if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut(ival).flags, IR_LIVE_INTERVAL_HAS_HINT_REGS) {
+        let mut use_pos = php_zend_helpers::ptr_mut(ival).use_pos;
         while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
-            if (*use_pos).pos == pos && (*use_pos).hint == IR_REG_NONE {
-                (*use_pos).hint = hint;
-                (*ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REGS;
+            if php_zend_helpers::ptr_mut(use_pos).pos == pos && php_zend_helpers::ptr_mut(use_pos).hint == IR_REG_NONE {
+                php_zend_helpers::ptr_mut(use_pos).hint = hint;
+                php_zend_helpers::ptr_mut(ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REGS;
             }
-            use_pos = (*use_pos).next;
+            use_pos = php_zend_helpers::ptr_mut(use_pos).next;
         }
     }
     }
-}
 
 /// ir_hint_propagation (ir_ra.c:407-435).
 fn ir_hint_propagation(ctx: *mut ir_ctx) {
@@ -2889,26 +2887,24 @@ fn ir_ivals_overlap(
     mut lrg1: *mut ir_live_range,
     mut lrg2: *mut ir_live_range,
 ) -> ir_live_pos {
-    unsafe {
     loop {
-        if (*lrg2).start < (*lrg1).end {
-            if (*lrg1).start < (*lrg2).end {
-                return core::cmp::max((*lrg1).start, (*lrg2).start);
+        if php_zend_helpers::ptr_mut(lrg2).start < php_zend_helpers::ptr_mut(lrg1).end {
+            if php_zend_helpers::ptr_mut(lrg1).start < php_zend_helpers::ptr_mut(lrg2).end {
+                return core::cmp::max(php_zend_helpers::ptr_mut(lrg1).start, php_zend_helpers::ptr_mut(lrg2).start);
             } else {
-                lrg2 = (*lrg2).next;
+                lrg2 = php_zend_helpers::ptr_mut(lrg2).next;
                 if php_zend_type_core::ptr_is_absent(lrg2.is_null()) {
                     return 0;
                 }
             }
         } else {
-            lrg1 = (*lrg1).next;
+            lrg1 = php_zend_helpers::ptr_mut(lrg1).next;
             if php_zend_type_core::ptr_is_absent(lrg1.is_null()) {
                 return 0;
             }
         }
     }
     }
-}
 
 /// ir_vregs_overlap (ir_ra.c:1589-1601).
 fn ir_vregs_overlap(ctx: *mut ir_ctx, r1: u32, r2: u32) -> ir_live_pos {
@@ -3629,20 +3625,18 @@ pub fn ir_gen_dessa_moves(
 
 /// ir_ival_covers (ir_ra.c:2339-2351).
 fn ir_ival_covers(ival: *mut ir_live_interval, position: ir_live_pos) -> bool {
-    unsafe {
-    let mut live_range: *mut ir_live_range = &mut (*ival).range;
+    let mut live_range: *mut ir_live_range = &mut php_zend_helpers::ptr_mut(ival).range;
     loop {
-        if position < (*live_range).end {
-            return position >= (*live_range).start;
+        if position < php_zend_helpers::ptr_mut(live_range).end {
+            return position >= php_zend_helpers::ptr_mut(live_range).start;
         }
-        live_range = (*live_range).next;
+        live_range = php_zend_helpers::ptr_mut(live_range).next;
         if php_zend_type_core::ptr_is_absent(live_range.is_null()) {
             break;
         }
     }
     false
     }
-}
 
 /// ir_ival_has_hole_between (ir_ra.c:2353-2367).
 fn ir_ival_has_hole_between(
@@ -3650,19 +3644,17 @@ fn ir_ival_has_hole_between(
     from: ir_live_pos,
     to: ir_live_pos,
 ) -> bool {
-    unsafe {
-    let mut r: *mut ir_live_range = &mut (*ival).range;
+    let mut r: *mut ir_live_range = &mut php_zend_helpers::ptr_mut(ival).range;
     while php_zend_type_core::ptr_is_present(r.is_null()) {
-        if from < (*r).start {
+        if from < php_zend_helpers::ptr_mut(r).start {
             return true;
-        } else if to <= (*r).end {
+        } else if to <= php_zend_helpers::ptr_mut(r).end {
             return false;
         }
-        r = (*r).next;
+        r = php_zend_helpers::ptr_mut(r).next;
     }
     false
     }
-}
 
 /// ir_last_use_pos_before (ir_ra.c:2369-2381).
 fn ir_last_use_pos_before(
@@ -4010,18 +4002,16 @@ fn ir_get_first_reg_hint(
     ival: *mut ir_live_interval,
     available: ir_regset,
 ) -> ir_reg {
-    unsafe {
-    let mut use_pos = (*ival).use_pos;
+    let mut use_pos = php_zend_helpers::ptr_mut(ival).use_pos;
     while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
-        let reg = (*use_pos).hint;
+        let reg = php_zend_helpers::ptr_mut(use_pos).hint;
         if php_zend_type_core::value_is_nonnegative(reg) && ir_regset_in(available, reg as i32) {
             return reg;
         }
-        use_pos = (*use_pos).next;
+        use_pos = php_zend_helpers::ptr_mut(use_pos).next;
     }
     IR_REG_NONE
     }
-}
 
 /// ir_try_allocate_preferred_reg (ir_ra.c:2705-2741).
 fn ir_try_allocate_preferred_reg(
@@ -4069,23 +4059,21 @@ fn ir_get_preferred_reg(
     ival: *mut ir_live_interval,
     available: ir_regset,
 ) -> ir_reg {
-    unsafe {
-    let mut use_pos = (*ival).use_pos;
+    let mut use_pos = php_zend_helpers::ptr_mut(ival).use_pos;
     while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
-        let mut reg = (*use_pos).hint;
+        let mut reg = php_zend_helpers::ptr_mut(use_pos).hint;
         if php_zend_type_core::value_is_nonnegative(reg) && ir_regset_in(available, reg as i32) {
             return reg;
-        } else if php_zend_type_core::value_is_positive((*use_pos).hint_ref) {
-            reg = (*ival_at(ctx, vreg_of(ctx, (*use_pos).hint_ref))).reg;
+        } else if php_zend_type_core::value_is_positive(php_zend_helpers::ptr_mut(use_pos).hint_ref) {
+            reg = php_zend_helpers::ptr_mut(ival_at(ctx, vreg_of(ctx, php_zend_helpers::ptr_mut(use_pos).hint_ref))).reg;
             if php_zend_type_core::value_is_nonnegative(reg) && ir_regset_in(available, reg as i32) {
                 return reg;
             }
         }
-        use_pos = (*use_pos).next;
+        use_pos = php_zend_helpers::ptr_mut(use_pos).next;
     }
     IR_REG_NONE
     }
-}
 
 /// ir_add_to_unhandled (ir_ra.c:2765-2796).
 fn ir_add_to_unhandled(

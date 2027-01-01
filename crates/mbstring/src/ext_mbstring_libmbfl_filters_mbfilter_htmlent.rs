@@ -620,16 +620,14 @@ pub fn mbfl_filt_conv_html_enc(
 pub fn mbfl_filt_conv_html_enc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*filter).status = 0 as ::core::ffi::c_int;
-    (*filter).opaque = NULL;
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
+    php_zend_helpers::ptr_mut(filter).status = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(filter).opaque = NULL;
+    if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
+        Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")(php_zend_helpers::ptr_mut(filter).data);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub const html_enc_buffer_size: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 static html_entity_chars: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {

@@ -1042,16 +1042,14 @@ pub extern "C" fn php_random_default_algo() -> *const php_random_algo {
 }
 #[no_mangle]
 pub extern "C" fn php_random_default_status() -> *mut ::core::ffi::c_void {
-    unsafe {
-    let mut state: *mut php_random_status_state_mt19937 = &raw mut (*random_globals.as_ptr()).mt19937;
-    if !(*random_globals.as_ptr()).mt19937_seeded {
-        (*state).mode = MT_RAND_MT19937;
+    let mut state: *mut php_random_status_state_mt19937 = &raw mut php_zend_helpers::ptr_mut(random_globals.as_ptr()).mt19937;
+    if !php_zend_helpers::ptr_mut(random_globals.as_ptr()).mt19937_seeded {
+        php_zend_helpers::ptr_mut(state).mode = MT_RAND_MT19937;
         php_random_mt19937_seed_default(state);
-        (*random_globals.as_ptr()).mt19937_seeded = true_0 != 0;
+        php_zend_helpers::ptr_mut(random_globals.as_ptr()).mt19937_seeded = true_0 != 0;
     }
     return state as *mut ::core::ffi::c_void;
     }
-}
 static hexconvtab: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub fn php_random_bin2hex_le(
     mut ptr: *const ::core::ffi::c_void,

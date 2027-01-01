@@ -4765,9 +4765,8 @@ fn spl_filesystem_file_read_line(
     mut intern: *mut spl_filesystem_object,
     mut silent: bool,
 ) -> zend_result {
-    unsafe {
     let mut ret: zend_result = spl_filesystem_file_read_line_ex(this_ptr, intern, silent);
-    while (if (*intern).flags & 0x4 as zend_long != 0 {
+    while (if php_zend_helpers::ptr_mut(intern).flags & 0x4 as zend_long != 0 {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
@@ -4780,7 +4779,6 @@ fn spl_filesystem_file_read_line(
     }
     return ret;
     }
-}
 fn spl_filesystem_file_rewind(
     mut this_ptr: *mut zval,
     mut intern: *mut spl_filesystem_object,

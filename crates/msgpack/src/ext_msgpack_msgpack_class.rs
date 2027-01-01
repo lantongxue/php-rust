@@ -470,23 +470,19 @@ pub const MSGPACK_EMBED_STACK_SIZE: ::core::ffi::c_int = 1024 as ::core::ffi::c_
 fn msgpack_unserialize_root(
     mut unpack: *mut msgpack_unpack_data,
 ) -> *mut zval {
-    unsafe {
-    (*unpack).deps = 0 as ::core::ffi::c_long;
-    (*unpack).type_0 = MSGPACK_SERIALIZE_TYPE_NONE as ::core::ffi::c_int;
-    msgpack_unserialize_var_init(&raw mut (*unpack).var_hash);
+    php_zend_helpers::ptr_mut(unpack).deps = 0 as ::core::ffi::c_long;
+    php_zend_helpers::ptr_mut(unpack).type_0 = MSGPACK_SERIALIZE_TYPE_NONE as ::core::ffi::c_int;
+    msgpack_unserialize_var_init(&raw mut php_zend_helpers::ptr_mut(unpack).var_hash);
     return ::core::ptr::null_mut::<zval>();
     }
-}
 fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_context) {
-    unsafe {
-    (*ctx).cs = MSGPACK_CS_HEADER as ::core::ffi::c_int as ::core::ffi::c_uint;
-    (*ctx).trail = 0 as ::core::ffi::c_uint;
-    (*ctx).top = 0 as ::core::ffi::c_uint;
-    (*ctx).stack[0 as ::core::ffi::c_int as usize].obj = msgpack_unserialize_root(
-        &raw mut (*ctx).user,
+    php_zend_helpers::ptr_mut(ctx).cs = MSGPACK_CS_HEADER as ::core::ffi::c_int as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(ctx).trail = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(ctx).top = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(ctx).stack[0 as ::core::ffi::c_int as usize].obj = msgpack_unserialize_root(
+        &raw mut php_zend_helpers::ptr_mut(ctx).user,
     );
     }
-}
 fn msgpack_unserialize_execute(
     mut ctx: *mut msgpack_unpack_context,
     mut data: *const ::core::ffi::c_char,

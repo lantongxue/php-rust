@@ -1401,17 +1401,15 @@ fn OnSetSerializePrecision(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut i: zend_long =
-        atoll(&raw mut (*new_value).val as *mut ::core::ffi::c_char) as zend_long;
+        atoll(&raw mut php_zend_helpers::ptr_mut(new_value).val as *mut ::core::ffi::c_char) as zend_long;
     if i >= -(1 as ::core::ffi::c_int) as zend_long {
-        (*core_globals.as_ptr()).serialize_precision = i;
+        php_zend_helpers::ptr_mut(core_globals.as_ptr()).serialize_precision = i;
         return SUCCESS as ::core::ffi::c_int;
     } else {
         return FAILURE as ::core::ffi::c_int;
     };
     }
-}
 fn OnChangeMemoryLimit(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -2053,15 +2051,13 @@ fn OnUpdateInternalEncoding(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
-    if (*php_internal_encoding_changed.as_ptr()).is_some() {
-        (*php_internal_encoding_changed.as_ptr()).expect("non-null function pointer")();
+    if php_zend_helpers::ptr_mut(php_internal_encoding_changed.as_ptr()).is_some() {
+        php_zend_helpers::ptr_mut(php_internal_encoding_changed.as_ptr()).expect("non-null function pointer")();
     }
     php_zend_type_core::ptr_is_present(new_value.is_null());
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 use self::OnUpdateInternalEncoding as OnUpdateInputEncoding;
 fn OnUpdateReportMemleaks(
     mut entry: *mut zend_ini_entry,
@@ -4376,17 +4372,15 @@ pub fn php_html_puts(mut str: *const ::core::ffi::c_char, mut size: size_t) {
     zend_html_puts(str, size);
     }
 fn clear_last_error() {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_message.is_null()) {
-        zend_string_release((*core_globals.as_ptr()).last_error_message as *mut zend_string);
-        (*core_globals.as_ptr()).last_error_message = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_message.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_message as *mut zend_string);
+        php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_message = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).last_error_file.is_null()) {
-        zend_string_release((*core_globals.as_ptr()).last_error_file as *mut zend_string);
-        (*core_globals.as_ptr()).last_error_file = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_file.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_file as *mut zend_string);
+        php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_file = ::core::ptr::null_mut::<zend_string>();
     }
     }
-}
 fn php_error_cb(
     mut orig_type: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,

@@ -76,13 +76,11 @@ pub fn phpdbg_btree_init(
     mut tree: *mut phpdbg_btree,
     mut depth: zend_ulong,
 ) {
-    unsafe {
-    (*tree).depth = depth;
-    (*tree).branch = ::core::ptr::null_mut::<phpdbg_btree_branch>();
-    (*tree).persistent = false;
-    (*tree).count = 0 as zend_ulong;
+    php_zend_helpers::ptr_mut(tree).depth = depth;
+    php_zend_helpers::ptr_mut(tree).branch = ::core::ptr::null_mut::<phpdbg_btree_branch>();
+    php_zend_helpers::ptr_mut(tree).persistent = false;
+    php_zend_helpers::ptr_mut(tree).count = 0 as zend_ulong;
     }
-}
 pub fn phpdbg_btree_find(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,
@@ -221,18 +219,16 @@ pub extern "C" fn phpdbg_btree_find_between(
 pub extern "C" fn phpdbg_btree_next(
     mut pos: *mut phpdbg_btree_position,
 ) -> *mut phpdbg_btree_result {
-    unsafe {
     let mut result: *mut phpdbg_btree_result = phpdbg_btree_find_closest(
-        (*pos).tree,
-        (*pos).cur,
+        php_zend_helpers::ptr_mut(pos).tree,
+        php_zend_helpers::ptr_mut(pos).cur,
     );
-    if php_zend_type_core::ptr_is_absent(result.is_null()) || (*result).idx < (*pos).end {
+    if php_zend_type_core::ptr_is_absent(result.is_null()) || php_zend_helpers::ptr_mut(result).idx < php_zend_helpers::ptr_mut(pos).end {
         return ::core::ptr::null_mut::<phpdbg_btree_result>();
     }
-    (*pos).cur = (*result).idx.wrapping_sub(1 as zend_ulong);
+    php_zend_helpers::ptr_mut(pos).cur = php_zend_helpers::ptr_mut(result).idx.wrapping_sub(1 as zend_ulong);
     return result;
     }
-}
 pub fn phpdbg_btree_insert_or_update(
     mut tree: *mut phpdbg_btree,
     mut idx: zend_ulong,

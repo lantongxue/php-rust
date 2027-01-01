@@ -368,22 +368,20 @@ pub fn lxb_css_selectors_parse_complex_list(
 fn lxb_css_selectors_parse_prepare(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
-    unsafe {
-    if (*parser).stage as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(parser).stage as ::core::ffi::c_uint
         != LXB_CSS_PARSER_CLEAN as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (*parser).stage as ::core::ffi::c_uint
+        if php_zend_helpers::ptr_mut(parser).stage as ::core::ffi::c_uint
             == LXB_CSS_PARSER_RUN as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
         }
         lxb_css_parser_clean(parser);
     }
-    (*(*parser).tkz).with_comment = false_0 != 0;
-    (*parser).stage = LXB_CSS_PARSER_RUN;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).tkz).with_comment = false_0 != 0;
+    php_zend_helpers::ptr_mut(parser).stage = LXB_CSS_PARSER_RUN;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 fn lxb_css_selectors_parse_process(
     mut parser: *mut lxb_css_parser_t,
     mut components: *const lxb_css_syntax_cb_components_t,

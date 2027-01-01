@@ -928,23 +928,21 @@ fn mysqlnd_local_infile_end(mut ptr: *mut ::core::ffi::c_void) {
     }
 }
 pub fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {
-    unsafe {
-    (*conn).infile.local_infile_init = Some(
+    php_zend_helpers::ptr_mut(conn).infile.local_infile_init = Some(
         mysqlnd_local_infile_init
            ,
     );
-    (*conn).infile.local_infile_read = Some(
+    php_zend_helpers::ptr_mut(conn).infile.local_infile_read = Some(
         mysqlnd_local_infile_read
            ,
     );
-    (*conn).infile.local_infile_error = Some(
+    php_zend_helpers::ptr_mut(conn).infile.local_infile_error = Some(
         mysqlnd_local_infile_error
            ,
     );
-    (*conn).infile.local_infile_end =
+    php_zend_helpers::ptr_mut(conn).infile.local_infile_end =
         Some(mysqlnd_local_infile_end);
     }
-}
 static lost_conn: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"Lost connection to MySQL server during LOAD DATA of a local file\0" as *const u8
         as *const ::core::ffi::c_char);
 #[no_mangle]

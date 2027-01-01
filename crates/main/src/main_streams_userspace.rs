@@ -2184,8 +2184,7 @@ fn php_userstreamop_set_option(
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut us: *mut php_userstream_data_t = (*stream).abstract_0 as *mut php_userstream_data_t;
+    let mut us: *mut php_userstream_data_t = php_zend_helpers::ptr_mut(stream).abstract_0 as *mut php_userstream_data_t;
     match option {
         PHP_STREAM_OPTION_CHECK_LIVENESS => return user_stream_set_check_liveliness(us),
         PHP_STREAM_OPTION_LOCKING => return user_stream_set_locking(us, value),
@@ -2201,7 +2200,6 @@ fn php_userstreamop_set_option(
         _ => return PHP_STREAM_OPTION_RETURN_NOTIMPL,
     };
     }
-}
 fn user_wrapper_unlink(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,

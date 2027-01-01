@@ -921,13 +921,11 @@ fn php_mysqli_result_iterator_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
-    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;
     let mut __z: *mut zval = key;
-    (*__z).value.lval = (*iterator).row_num as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut(iterator).row_num as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
-}
 pub static php_mysqli_result_iterator_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {
         dtor: Some(

@@ -1222,14 +1222,12 @@ fn mysqlnd_mysqlnd_res_meta_field_seek_pub(
     meta: *mut MYSQLND_RES_METADATA,
     field_offset: MYSQLND_FIELD_OFFSET,
 ) -> MYSQLND_FIELD_OFFSET {
-    unsafe {
     let mut return_value: MYSQLND_FIELD_OFFSET = 0 as MYSQLND_FIELD_OFFSET;
     DBG_ENTER(b"mysqlnd_res_meta::field_seek\0" as *const u8 as *const ::core::ffi::c_char);
-    return_value = (*meta).current_field as MYSQLND_FIELD_OFFSET;
-    (*meta).current_field = field_offset as ::core::ffi::c_uint;
+    return_value = php_zend_helpers::ptr_mut(meta).current_field as MYSQLND_FIELD_OFFSET;
+    php_zend_helpers::ptr_mut(meta).current_field = field_offset as ::core::ffi::c_uint;
     return return_value;
     }
-}
 static mysqlnd_mysqlnd_res_meta_methods: php_zend_helpers::SyncCell<st_mysqlnd_res_meta_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_res_meta_methods {
         fetch_field: Some(

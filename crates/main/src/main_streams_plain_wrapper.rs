@@ -818,14 +818,13 @@ pub fn _php_stream_fopen_tmpfile(
     }
 }
 fn detect_is_seekable(mut self_0: *mut php_stdio_stream_data) {
-    unsafe {
-    if (*self_0).fd >= 0 as ::core::ffi::c_int
+    if php_zend_helpers::ptr_mut(self_0).fd >= 0 as ::core::ffi::c_int
         && do_fstat(self_0, 0 as ::core::ffi::c_int) == 0 as ::core::ffi::c_int
     {
-        if (*self_0).sb.st_mode & __S_IFMT as __mode_t == 0o20000 as __mode_t {
-            if gnu_dev_major((*self_0).sb.st_rdev) == 1 as ::core::ffi::c_uint {
-                let mut m: ::core::ffi::c_uint = gnu_dev_minor((*self_0).sb.st_rdev);
-                (*self_0).set_is_seekable(
+        if php_zend_helpers::ptr_mut(self_0).sb.st_mode & __S_IFMT as __mode_t == 0o20000 as __mode_t {
+            if gnu_dev_major(php_zend_helpers::ptr_mut(self_0).sb.st_rdev) == 1 as ::core::ffi::c_uint {
+                let mut m: ::core::ffi::c_uint = gnu_dev_minor(php_zend_helpers::ptr_mut(self_0).sb.st_rdev);
+                php_zend_helpers::ptr_mut(self_0).set_is_seekable(
                     (m == 1 as ::core::ffi::c_uint
                         || m == 2 as ::core::ffi::c_uint
                         || m == 3 as ::core::ffi::c_uint
@@ -835,22 +834,21 @@ fn detect_is_seekable(mut self_0: *mut php_stdio_stream_data) {
                         as ::core::ffi::c_uint as ::core::ffi::c_uint,
                 );
             } else {
-                (*self_0).set_is_seekable(false_0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
+                php_zend_helpers::ptr_mut(self_0).set_is_seekable(false_0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
             }
         } else {
-            (*self_0).set_is_seekable(
-                !((*self_0).sb.st_mode & __S_IFMT as __mode_t == 0o10000 as __mode_t)
+            php_zend_helpers::ptr_mut(self_0).set_is_seekable(
+                !(php_zend_helpers::ptr_mut(self_0).sb.st_mode & __S_IFMT as __mode_t == 0o10000 as __mode_t)
                     as ::core::ffi::c_int as ::core::ffi::c_uint
                     as ::core::ffi::c_uint,
             );
         }
-        (*self_0).set_is_pipe(
-            ((*self_0).sb.st_mode & __S_IFMT as __mode_t == 0o10000 as __mode_t)
+        php_zend_helpers::ptr_mut(self_0).set_is_pipe(
+            (php_zend_helpers::ptr_mut(self_0).sb.st_mode & __S_IFMT as __mode_t == 0o10000 as __mode_t)
                 as ::core::ffi::c_int as ::core::ffi::c_uint as ::core::ffi::c_uint,
         );
     }
     }
-}
 #[no_mangle]
 pub extern "C" fn _php_stream_fopen_from_fd(
     mut fd: ::core::ffi::c_int,

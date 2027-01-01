@@ -708,9 +708,8 @@ pub fn zm_startup_redis_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     redis_array_ce.set(register_class_RedisArray());
-    (*redis_array_ce.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut(redis_array_ce.get()).c2rust_unnamed_0.create_object = Some(
         create_redis_array_object
            ,
     );
@@ -718,7 +717,6 @@ pub fn zm_startup_redis_array(
     redis_array_init_object_handlers();
     return SUCCESS;
     }
-}
 pub fn redis_array_get(mut id: *mut zval) -> *mut RedisArray {
     unsafe {
     let mut obj: *mut redis_array_object = ::core::ptr::null_mut::<redis_array_object>();
@@ -5541,46 +5539,40 @@ pub fn zim_RedisArray_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     ra = redis_array_get_no_args(execute_data, return_value);
-    if php_zend_type_core::ptr_is_absent(ra.is_null()) || php_zend_type_core::ptr_is_absent((*ra).z_multi_exec.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    if php_zend_type_core::ptr_is_absent(ra.is_null()) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(ra).z_multi_exec.is_null()) {
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    ra_index_exec((*ra).z_multi_exec, return_value, 1 as ::core::ffi::c_int);
-    (*ra).z_multi_exec = ::core::ptr::null_mut::<zval>();
+    ra_index_exec(php_zend_helpers::ptr_mut(ra).z_multi_exec, return_value, 1 as ::core::ffi::c_int);
+    php_zend_helpers::ptr_mut(ra).z_multi_exec = ::core::ptr::null_mut::<zval>();
     }
-}
 pub fn zim_RedisArray_discard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     ra = redis_array_get_no_args(execute_data, return_value);
-    if php_zend_type_core::ptr_is_absent(ra.is_null()) || php_zend_type_core::ptr_is_absent((*ra).z_multi_exec.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    if php_zend_type_core::ptr_is_absent(ra.is_null()) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(ra).z_multi_exec.is_null()) {
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    ra_index_discard((*ra).z_multi_exec, return_value);
-    (*ra).z_multi_exec = ::core::ptr::null_mut::<zval>();
+    ra_index_discard(php_zend_helpers::ptr_mut(ra).z_multi_exec, return_value);
+    php_zend_helpers::ptr_mut(ra).z_multi_exec = ::core::ptr::null_mut::<zval>();
     }
-}
 pub fn zim_RedisArray_unwatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     ra = redis_array_get_no_args(execute_data, return_value);
-    if php_zend_type_core::ptr_is_absent(ra.is_null()) || php_zend_type_core::ptr_is_absent((*ra).z_multi_exec.is_null()) {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    if php_zend_type_core::ptr_is_absent(ra.is_null()) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(ra).z_multi_exec.is_null()) {
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    ra_index_unwatch((*ra).z_multi_exec, return_value);
+    ra_index_unwatch(php_zend_helpers::ptr_mut(ra).z_multi_exec, return_value);
     }
-}
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_parameter_attribute;

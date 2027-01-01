@@ -736,9 +736,8 @@ pub fn xdebug_compile_file(
     mut file_handle: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
-    unsafe {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
-    op_array = (*old_compile_file.as_ptr()).expect("non-null function pointer")(file_handle, type_0);
+    op_array = php_zend_helpers::ptr_mut(old_compile_file.as_ptr()).expect("non-null function pointer")(file_handle, type_0);
     if php_zend_type_core::ptr_is_absent(op_array.is_null()) {
         return ::core::ptr::null_mut::<zend_op_array>();
     }
@@ -746,23 +745,20 @@ pub fn xdebug_compile_file(
     xdebug_debugger_compile_file(op_array);
     return op_array;
     }
-}
 pub fn xdebug_func_dtor_by_ref(mut elem: *mut xdebug_func) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*elem).function.is_null()) {
-        zend_string_release((*elem).function as *mut zend_string);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(elem).function.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(elem).function as *mut zend_string);
     }
-    if php_zend_type_core::ptr_is_present((*elem).object_class.is_null()) {
-        zend_string_release((*elem).object_class as *mut zend_string);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(elem).object_class.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(elem).object_class as *mut zend_string);
     }
-    if php_zend_type_core::ptr_is_present((*elem).scope_class.is_null()) {
-        zend_string_release((*elem).scope_class as *mut zend_string);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(elem).scope_class.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(elem).scope_class as *mut zend_string);
     }
-    if php_zend_type_core::ptr_is_present((*elem).include_filename.is_null()) {
-        zend_string_release((*elem).include_filename as *mut zend_string);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(elem).include_filename.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(elem).include_filename as *mut zend_string);
     }
     }
-}
 
 fn function_stack_entry_dtor(mut elem: *mut ::core::ffi::c_void) {
     unsafe {
@@ -1875,17 +1871,15 @@ fn should_run_user_handler_wrapper(
     return !should_run_user_handler(execute_data);
     }
 pub fn xdebug_execute_ex(mut execute_data: *mut zend_execute_data) {
-    unsafe {
     let mut run_user_handler: bool = should_run_user_handler_wrapper(execute_data);
     if run_user_handler {
         xdebug_execute_user_code_begin(execute_data);
     }
-    (*xdebug_old_execute_ex.as_ptr()).expect("non-null function pointer")(execute_data);
+    php_zend_helpers::ptr_mut(xdebug_old_execute_ex.as_ptr()).expect("non-null function pointer")(execute_data);
     if run_user_handler {
-        xdebug_execute_user_code_end(execute_data, (*execute_data).return_value);
+        xdebug_execute_user_code_end(execute_data, php_zend_helpers::ptr_mut(execute_data).return_value);
     }
     }
-}
 fn check_soap_call(
     mut fse: *mut function_stack_entry,
     mut execute_data: *mut zend_execute_data,

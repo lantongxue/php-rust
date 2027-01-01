@@ -1596,19 +1596,17 @@ pub fn php_shutdown_config() {
     }
 }
 pub fn php_ini_register_extensions() {
-    unsafe {
     zend_llist_apply(
-        &raw mut (*extension_lists.as_ptr()).engine,
+        &raw mut php_zend_helpers::ptr_mut(extension_lists.as_ptr()).engine,
         Some(php_load_zend_extension_cb),
     );
     zend_llist_apply(
-        &raw mut (*extension_lists.as_ptr()).functions,
+        &raw mut php_zend_helpers::ptr_mut(extension_lists.as_ptr()).functions,
         Some(php_load_php_extension_cb),
     );
-    zend_llist_destroy(&raw mut (*extension_lists.as_ptr()).engine);
-    zend_llist_destroy(&raw mut (*extension_lists.as_ptr()).functions);
+    zend_llist_destroy(&raw mut php_zend_helpers::ptr_mut(extension_lists.as_ptr()).engine);
+    zend_llist_destroy(&raw mut php_zend_helpers::ptr_mut(extension_lists.as_ptr()).functions);
     }
-}
 pub fn php_parse_user_ini_file(
     mut dirname: *const ::core::ffi::c_char,
     mut ini_filename: *const ::core::ffi::c_char,

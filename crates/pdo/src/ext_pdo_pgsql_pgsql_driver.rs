@@ -2044,7 +2044,6 @@ fn pgsql_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     }
 }
 fn pgsql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
     let mut ret: bool = pdo_pgsql_transaction_cmd(
         b"COMMIT\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
@@ -2052,11 +2051,10 @@ fn pgsql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
     if ret {
         pdo_pgsql_close_lob_streams(dbh);
     } else {
-        (*dbh).set_in_txn(pgsql_handle_in_transaction(dbh) as bool);
+        php_zend_helpers::ptr_mut(dbh).set_in_txn(pgsql_handle_in_transaction(dbh) as bool);
     }
     return ret;
     }
-}
 fn pgsql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
     unsafe {
     let mut ret: ::core::ffi::c_int = pdo_pgsql_transaction_cmd(

@@ -2148,15 +2148,13 @@ fn mysqlnd_mysqlnd_vio_set_stream_pub(
     vio: *mut MYSQLND_VIO,
     mut net_stream: *mut php_stream,
 ) -> enum_func_status {
-    unsafe {
     DBG_ENTER(b"mysqlnd_vio::set_stream\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(vio.is_null()) {
-        (*(*vio).data).stream = net_stream;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(vio).data).stream = net_stream;
         return PASS;
     }
     return FAIL;
     }
-}
 fn mysqlnd_mysqlnd_vio_has_valid_stream_pub(vio: *const MYSQLND_VIO) -> bool {
     unsafe {
     DBG_ENTER(b"mysqlnd_vio::has_valid_stream\0" as *const u8 as *const ::core::ffi::c_char);
@@ -2258,7 +2256,6 @@ pub extern "C" fn mysqlnd_vio_init(
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> *mut MYSQLND_VIO {
-    unsafe {
     let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
@@ -2266,10 +2263,9 @@ pub extern "C" fn mysqlnd_vio_init(
     };
     let mut vio: *mut MYSQLND_VIO = ::core::ptr::null_mut::<MYSQLND_VIO>();
     DBG_ENTER(b"mysqlnd_vio_init\0" as *const u8 as *const ::core::ffi::c_char);
-    vio = (*factory).get_vio.expect("non-null function pointer")(persistent, stats, error_info);
+    vio = php_zend_helpers::ptr_mut(factory).get_vio.expect("non-null function pointer")(persistent, stats, error_info);
     return vio;
     }
-}
 pub fn mysqlnd_vio_free(
     vio: *mut MYSQLND_VIO,
     mut stats: *mut MYSQLND_STATS,

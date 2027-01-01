@@ -140,15 +140,13 @@ fn ir_sccp_add_input(
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
 ) {
-    unsafe {
     debug_assert!(!is_const_ref(ref_));
-    debug_assert!((*val_at(values, ref_)).op == IR_TOP);
-    if (*val_at(values, ref_)).op1 == 0 {
-        (*val_at(values, ref_)).op1 = 1;
+    debug_assert!(php_zend_helpers::ptr_mut(val_at(values, ref_)).op == IR_TOP);
+    if php_zend_helpers::ptr_mut(val_at(values, ref_)).op1 == 0 {
+        php_zend_helpers::ptr_mut(val_at(values, ref_)).op1 = 1;
         ir_bitqueue_add(worklist, ref_ as u32);
     }
     }
-}
 
 // ir_sccp_identity (ir_sccp.c:104-115); copy overlays op1.
 fn ir_sccp_identity(
@@ -156,20 +154,18 @@ fn ir_sccp_identity(
     values: *const ir_sccp_val,
     mut a: ir_ref,
 ) -> ir_ref {
-    unsafe {
-    if php_zend_type_core::value_is_positive(a) && (*val_at(values, a)).op == IR_COPY {
+    if php_zend_type_core::value_is_positive(a) && php_zend_helpers::ptr_mut(val_at(values, a)).op == IR_COPY {
         loop {
-            a = (*val_at(values, a)).op1;
+            a = php_zend_helpers::ptr_mut(val_at(values, a)).op1;
             debug_assert!(php_zend_type_core::value_is_positive(a));
-            if (*val_at(values, a)).op != IR_COPY {
+            if php_zend_helpers::ptr_mut(val_at(values, a)).op != IR_COPY {
                 break;
             }
         }
-        debug_assert!((*val_at(values, a)).op == IR_BOTTOM);
+        debug_assert!(php_zend_helpers::ptr_mut(val_at(values, a)).op == IR_BOTTOM);
     }
     a
     }
-}
 
 // ir_sccp_add_identity (ir_sccp.c:130-157);
 // next/prev overlay op2/op3.
@@ -323,20 +319,18 @@ fn ir_sccp_meet_copy(
     ref_: ir_ref,
     val: ir_ref,
 ) -> bool {
-    unsafe {
-    if (*val_at(values, ref_)).op == IR_COPY {
+    if php_zend_helpers::ptr_mut(val_at(values, ref_)).op == IR_COPY {
         if ir_sccp_identity(ctx, values, ref_) == ir_sccp_identity(ctx, values, val) {
             return false;
         }
         ir_sccp_split_partition(ctx, values, worklist, ref_);
         return true;
     } else {
-        debug_assert!((*val_at(values, ref_)).op != IR_BOTTOM);
+        debug_assert!(php_zend_helpers::ptr_mut(val_at(values, ref_)).op != IR_BOTTOM);
         ir_sccp_add_identity(ctx, values, val, ref_);
         return true;
     }
     }
-}
 
 // ir_sccp_fold (ir_sccp.c:291-336).
 fn ir_sccp_fold(

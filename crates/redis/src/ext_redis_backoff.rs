@@ -112,13 +112,11 @@ pub fn redis_initialize_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_interval: ::core::ffi::c_ulong,
 ) {
-    unsafe {
-    (*self_0).algorithm = 0 as ::core::ffi::c_uint;
-    (*self_0).base = retry_interval as zend_ulong;
-    (*self_0).cap = retry_interval as zend_ulong;
-    (*self_0).previous_backoff = 0 as zend_ulong;
+    php_zend_helpers::ptr_mut(self_0).algorithm = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(self_0).base = retry_interval as zend_ulong;
+    php_zend_helpers::ptr_mut(self_0).cap = retry_interval as zend_ulong;
+    php_zend_helpers::ptr_mut(self_0).previous_backoff = 0 as zend_ulong;
     }
-}
 pub fn redis_backoff_reset(mut self_0: *mut RedisBackoff) {
     php_zend_helpers::ptr_mut(self_0).previous_backoff = 0 as zend_ulong;
 }

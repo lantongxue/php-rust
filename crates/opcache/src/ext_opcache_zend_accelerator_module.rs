@@ -2870,41 +2870,35 @@ fn accel_file_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     if accel_file_in_cache(execute_data, return_value) != 0 {
-        (*return_value).u1.type_info = IS_TRUE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
-        (*orig_file_exists.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
+        php_zend_helpers::ptr_mut(orig_file_exists.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     };
     }
-}
 fn accel_is_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     if accel_file_in_cache(execute_data, return_value) != 0 {
-        (*return_value).u1.type_info = IS_TRUE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
-        (*orig_is_file.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
+        php_zend_helpers::ptr_mut(orig_is_file.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     };
     }
-}
 fn accel_is_readable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     if accel_file_in_cache(execute_data, return_value) != 0 {
-        (*return_value).u1.type_info = IS_TRUE as uint32_t;
+        php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
-        (*orig_is_readable.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
+        php_zend_helpers::ptr_mut(orig_is_readable.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     };
     }
-}
 fn zm_startup_zend_accelerator(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
