@@ -361,11 +361,13 @@ use php_zend_helpers::zend_string_release;
 
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-pub unsafe fn xdebug_superglobals_dump_dtor(
+pub fn xdebug_superglobals_dump_dtor(
     mut user: *mut ::core::ffi::c_void,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     free(ptr);
+    }
 }
 unsafe fn dump_hash_elem(
     mut z: *mut zval,
@@ -640,9 +642,10 @@ unsafe fn dump_hash(
         zend_string_release(s as *mut zend_string);
     }
 }
-pub unsafe fn xdebug_get_printable_superglobals(
+pub fn xdebug_get_printable_superglobals(
     mut html: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut str: xdebug_str = xdebug_str {
         l: 0 as size_t,
         a: 0 as size_t,
@@ -715,11 +718,13 @@ pub unsafe fn xdebug_get_printable_superglobals(
         &raw mut str,
     );
     return str.d;
+    }
 }
-pub unsafe fn xdebug_superglobals_dump_tok(
+pub fn xdebug_superglobals_dump_tok(
     mut l: *mut xdebug_llist,
     mut str: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut tok: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -748,6 +753,7 @@ pub unsafe fn xdebug_superglobals_dump_tok(
             strdup(tok) as *const ::core::ffi::c_void,
         );
         tok = strtok(::core::ptr::null_mut::<::core::ffi::c_char>(), sep);
+    }
     }
 }
 pub fn zif_xdebug_dump_superglobals(

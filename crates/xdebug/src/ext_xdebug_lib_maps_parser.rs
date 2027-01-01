@@ -1243,7 +1243,7 @@ unsafe fn copy_rule_reverse(
         _ => {}
     };
 }
-pub unsafe fn xdebug_path_maps_parse_file(
+pub fn xdebug_path_maps_parse_file(
     mut maps: *mut xdebug_path_maps,
     mut cwd: *const ::core::ffi::c_char,
     mut filename: *const ::core::ffi::c_char,
@@ -1251,6 +1251,7 @@ pub unsafe fn xdebug_path_maps_parse_file(
     mut error_line: *mut ::core::ffi::c_int,
     mut error_message: *mut *mut ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut state: path_maps_parser_state = path_maps_parser_state {
         error_code: 0,
         error_line: 0,
@@ -1316,6 +1317,7 @@ pub unsafe fn xdebug_path_maps_parse_file(
     *error_message = state_get_error_message(&raw mut state);
     path_maps_parser_state_dtor(&raw mut state);
     return false_0 != 0;
+    }
 }
 pub const PATH_MAPS_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PATH_MAPS_CANT_OPEN_FILE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

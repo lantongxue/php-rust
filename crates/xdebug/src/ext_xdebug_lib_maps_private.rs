@@ -121,13 +121,14 @@ unsafe fn find_local_line_number_from_ranges(
         local_line,
     );
 }
-pub unsafe fn remote_to_local(
+pub fn remote_to_local(
     mut maps: *mut xdebug_path_maps,
     mut remote_path: *const ::core::ffi::c_char,
     mut remote_line: size_t,
     mut local_path: *mut *mut xdebug_str,
     mut local_line: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut result: *mut xdebug_path_mapping = ::core::ptr::null_mut::<
         xdebug_path_mapping,
@@ -244,6 +245,7 @@ pub unsafe fn remote_to_local(
     *local_path = ::core::ptr::null_mut::<xdebug_str>();
     *local_line = -(1 as ::core::ffi::c_int) as size_t;
     return XDEBUG_PATH_MAP_FLAGS_SKIP;
+    }
 }
 unsafe fn do_remote_binary_search(
     mut line_ranges: *mut xdebug_vector,
@@ -307,13 +309,14 @@ unsafe fn find_remote_line_number_from_ranges(
         remote_line,
     );
 }
-pub unsafe fn local_to_remote(
+pub fn local_to_remote(
     mut maps: *mut xdebug_path_maps,
     mut local_path: *const ::core::ffi::c_char,
     mut local_line: size_t,
     mut remote_path: *mut *mut xdebug_str,
     mut remote_line: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut result: *mut xdebug_path_mapping = ::core::ptr::null_mut::<
         xdebug_path_mapping,
     >();
@@ -408,8 +411,10 @@ pub unsafe fn local_to_remote(
         _ => {}
     }
     return (*result).type_0;
+    }
 }
-pub unsafe fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
+pub fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
+    unsafe {
     let mut tmp: *mut xdebug_path_maps = calloc(
         1 as size_t,
         ::core::mem::size_of::<xdebug_path_maps>() as size_t,
@@ -429,11 +434,14 @@ pub unsafe fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
         ),
     );
     return tmp;
+    }
 }
-pub unsafe fn xdebug_path_maps_dtor(mut maps: *mut xdebug_path_maps) {
+pub fn xdebug_path_maps_dtor(mut maps: *mut xdebug_path_maps) {
+    unsafe {
     xdebug_hash_destroy((*maps).remote_to_local_map);
     xdebug_hash_destroy((*maps).local_to_remote_map);
     free(maps as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_path_map_range_set(
@@ -457,11 +465,13 @@ pub unsafe extern "C" fn xdebug_path_map_range_set(
     (*range).local_end = local_end;
 }
 
-pub unsafe fn xdebug_path_map_range_dtor(
+pub fn xdebug_path_map_range_dtor(
     mut range: *mut xdebug_path_map_range,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*range).local_path.is_null()) {
         xdebug_str_free((*range).local_path);
+    }
     }
 }
 #[no_mangle]
@@ -505,9 +515,10 @@ pub unsafe extern "C" fn xdebug_path_mapping_ctor(
     }
     return tmp;
 }
-pub unsafe fn xdebug_path_mapping_dtor(
+pub fn xdebug_path_mapping_dtor(
     mut mapping: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut tmp: *mut xdebug_path_mapping = mapping as *mut xdebug_path_mapping;
     (*tmp).ref_count -= 1;
     if (*tmp).ref_count > 0 as ::core::ffi::c_int {
@@ -524,6 +535,7 @@ pub unsafe fn xdebug_path_mapping_dtor(
         xdebug_str_free((*tmp).m.local_path);
     }
     free(tmp as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_path_mapping_copy(

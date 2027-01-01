@@ -11,28 +11,33 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 
 
-pub unsafe fn xdebug_llist_alloc(
+pub fn xdebug_llist_alloc(
     mut dtor: xdebug_llist_dtor,
 ) -> *mut xdebug_llist {
+    unsafe {
     let mut l: *mut xdebug_llist = ::core::ptr::null_mut::<xdebug_llist>();
     l = malloc(::core::mem::size_of::<xdebug_llist>() as size_t) as *mut xdebug_llist;
     xdebug_llist_init(l, dtor);
     return l;
+    }
 }
-pub unsafe fn xdebug_llist_init(
+pub fn xdebug_llist_init(
     mut l: *mut xdebug_llist,
     mut dtor: xdebug_llist_dtor,
 ) {
+    unsafe {
     (*l).size = 0 as size_t;
     (*l).dtor = dtor;
     (*l).head = ::core::ptr::null_mut::<xdebug_llist_element>();
     (*l).tail = ::core::ptr::null_mut::<xdebug_llist_element>();
+    }
 }
-pub unsafe fn xdebug_llist_insert_next(
+pub fn xdebug_llist_insert_next(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
     mut p: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ne: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
@@ -59,13 +64,15 @@ pub unsafe fn xdebug_llist_insert_next(
     }
     (*l).size = (*l).size.wrapping_add(1);
     return 1 as ::core::ffi::c_int;
+    }
 }
 
-pub unsafe fn xdebug_llist_remove(
+pub fn xdebug_llist_remove(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
     mut user: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(e.is_null()) || php_zend_type_core::value_is_zero((*l).size) {
         return 0 as ::core::ffi::c_int;
     }
@@ -90,25 +97,32 @@ pub unsafe fn xdebug_llist_remove(
     free(e as *mut ::core::ffi::c_void);
     (*l).size = (*l).size.wrapping_sub(1);
     return 0 as ::core::ffi::c_int;
+    }
 }
 
 
 
-pub unsafe fn xdebug_llist_count(mut l: *mut xdebug_llist) -> size_t {
+pub fn xdebug_llist_count(mut l: *mut xdebug_llist) -> size_t {
+    unsafe {
     return (*l).size;
+    }
 }
-pub unsafe fn xdebug_llist_empty(
+pub fn xdebug_llist_empty(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     while xdebug_llist_count(l) > 0 as size_t && php_zend_type_core::ptr_is_present((*l).tail.is_null()) {
         xdebug_llist_remove(l, (*l).tail, user);
     }
+    }
 }
-pub unsafe fn xdebug_llist_destroy(
+pub fn xdebug_llist_destroy(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     xdebug_llist_empty(l, user);
     free(l as *mut ::core::ffi::c_void);
+    }
 }

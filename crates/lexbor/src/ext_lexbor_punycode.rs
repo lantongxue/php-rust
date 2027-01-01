@@ -394,12 +394,13 @@ unsafe fn lxb_punycode_encode_body(
     return status;
 }
 
-pub unsafe fn lxb_punycode_encode_cp(
+pub fn lxb_punycode_encode_cp(
     mut cps: *const lxb_codepoint_t,
     mut length: size_t,
     mut cb: lxb_punycode_encode_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut buf: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut cp: lxb_codepoint_t = 0;
@@ -445,15 +446,17 @@ pub unsafe fn lxb_punycode_encode_cp(
         cb,
         ctx,
     );
+    }
 }
 
 
-pub unsafe fn lxb_punycode_decode_cp(
+pub fn lxb_punycode_decode_cp(
     mut data: *const lxb_codepoint_t,
     mut length: size_t,
     mut cb: lexbor_serialize_cb_cp_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut buf_len: size_t = 0;
     let mut digit: size_t = 0;
@@ -664,5 +667,6 @@ pub unsafe fn lxb_punycode_decode_cp(
         lexbor_free(buf as *mut ::core::ffi::c_void);
     }
     return status;
+    }
 }
 

@@ -22,14 +22,17 @@ pub unsafe extern "C" fn xdebug_set_create(
     (*tmp).setinfo = calloc(1 as size_t, size as size_t) as *mut ::core::ffi::c_uchar;
     return tmp;
 }
-pub unsafe fn xdebug_set_free(mut set: *mut xdebug_set) {
+pub fn xdebug_set_free(mut set: *mut xdebug_set) {
+    unsafe {
     free((*set).setinfo as *mut ::core::ffi::c_void);
     free(set as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_set_add(
+pub fn xdebug_set_add(
     mut set: *mut xdebug_set,
     mut position: ::core::ffi::c_uint,
 ) {
+    unsafe {
     let mut byte: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -41,11 +44,13 @@ pub unsafe fn xdebug_set_add(
     bit = position.wrapping_rem(8 as ::core::ffi::c_uint);
     *byte = (*byte as ::core::ffi::c_int | (1 as ::core::ffi::c_int) << bit)
         as ::core::ffi::c_uchar;
+    }
 }
-pub unsafe fn xdebug_set_remove(
+pub fn xdebug_set_remove(
     mut set: *mut xdebug_set,
     mut position: ::core::ffi::c_uint,
 ) {
+    unsafe {
     let mut byte: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -57,12 +62,14 @@ pub unsafe fn xdebug_set_remove(
     bit = position.wrapping_rem(8 as ::core::ffi::c_uint);
     *byte = (*byte as ::core::ffi::c_int & !((1 as ::core::ffi::c_int) << bit))
         as ::core::ffi::c_uchar;
+    }
 }
-pub unsafe fn xdebug_set_in_ex(
+pub fn xdebug_set_in_ex(
     mut set: *mut xdebug_set,
     mut position: ::core::ffi::c_uint,
     mut noisy: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut byte: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -73,5 +80,6 @@ pub unsafe fn xdebug_set_in_ex(
         as *mut ::core::ffi::c_uchar;
     bit = position.wrapping_rem(8 as ::core::ffi::c_uint);
     return *byte as ::core::ffi::c_int & (1 as ::core::ffi::c_int) << bit;
+    }
 }
 

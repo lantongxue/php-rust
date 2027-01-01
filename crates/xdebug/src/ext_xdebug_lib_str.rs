@@ -64,57 +64,68 @@ unsafe fn xdebug_str_internal_addl(
         free(str as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn xdebug_str_add(
+pub fn xdebug_str_add(
     mut xs: *mut xdebug_str,
     mut str: *const ::core::ffi::c_char,
     mut f: ::core::ffi::c_int,
 ) {
+    unsafe {
     xdebug_str_internal_addl(xs, str, strlen(str) as ::core::ffi::c_int, f);
+    }
 }
-pub unsafe fn xdebug_str_addl(
+pub fn xdebug_str_addl(
     mut xs: *mut xdebug_str,
     mut str: *const ::core::ffi::c_char,
     mut le: ::core::ffi::c_int,
     mut f: ::core::ffi::c_int,
 ) {
+    unsafe {
     xdebug_str_internal_addl(xs, str, le, f);
+    }
 }
-pub unsafe fn xdebug_str_add_str(
+pub fn xdebug_str_add_str(
     mut xs: *mut xdebug_str,
     mut str: *const xdebug_str,
 ) {
+    unsafe {
     xdebug_str_internal_addl(
         xs,
         (*str).d,
         (*str).l as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn xdebug_str_add_zstr(
+pub fn xdebug_str_add_zstr(
     mut xs: *mut xdebug_str,
     mut str: *const zend_string,
 ) {
+    unsafe {
     xdebug_str_internal_addl(
         xs,
         &raw const (*str).val as *const ::core::ffi::c_char,
         (*str).len as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn xdebug_str_addc(
+pub fn xdebug_str_addc(
     mut xs: *mut xdebug_str,
     mut letter: ::core::ffi::c_char,
 ) {
+    unsafe {
     realloc_if_needed(xs, 1 as ::core::ffi::c_int);
     *(*xs).d.offset((*xs).l as isize) = letter;
     *(*xs).d.offset((*xs).l.wrapping_add(1 as size_t) as isize) = '\0' as i32
         as ::core::ffi::c_char;
     (*xs).l = (*xs).l.wrapping_add(1 as size_t);
+    }
 }
-pub unsafe fn xdebug_str_add_uint64(
+pub fn xdebug_str_add_uint64(
     mut xs: *mut xdebug_str,
     mut num: uint64_t,
 ) {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 21] = [0; 21];
     let mut pos: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -146,12 +157,14 @@ pub unsafe fn xdebug_str_add_uint64(
             .offset_from(pos) as ::core::ffi::c_long as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn xdebug_str_add_va_fmt(
+pub fn xdebug_str_add_va_fmt(
     mut xs: *mut xdebug_str,
     mut fmt: *const ::core::ffi::c_char,
     mut argv: ::core::ffi::VaList,
 ) {
+    unsafe {
     let mut size: ::core::ffi::c_int = 0;
     let mut n: ::core::ffi::c_int = 0;
     let mut argv_size: crate::valist::VaListImpl;
@@ -192,6 +205,7 @@ pub unsafe fn xdebug_str_add_va_fmt(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_str_add_fmt(
@@ -219,10 +233,12 @@ pub unsafe extern "C" fn xdebug_sprintf(
     xdebug_str_add_va_fmt(&raw mut tmp_str, fmt, args_0.as_va_list());
     return tmp_str.d;
 }
-pub unsafe fn xdebug_str_chop(mut xs: *mut xdebug_str, mut c: size_t) {
+pub fn xdebug_str_chop(mut xs: *mut xdebug_str, mut c: size_t) {
+    unsafe {
     if !(c > (*xs).l) {
         (*xs).l = (*xs).l.wrapping_sub(c);
         *(*xs).d.offset((*xs).l as isize) = '\0' as i32 as ::core::ffi::c_char;
+    }
     }
 }
 #[no_mangle]
@@ -236,10 +252,11 @@ pub unsafe extern "C" fn xdebug_str_new() -> *mut xdebug_str {
     (*tmp).is_static = false_0 != 0;
     return tmp;
 }
-pub unsafe fn xdebug_str_create(
+pub fn xdebug_str_create(
     mut c: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut tmp: *mut xdebug_str = xdebug_str_new();
     (*tmp).a = len;
     (*tmp).l = (*tmp).a;
@@ -252,13 +269,17 @@ pub unsafe fn xdebug_str_create(
     );
     *(*tmp).d.offset((*tmp).l as isize) = '\0' as i32 as ::core::ffi::c_char;
     return tmp;
+    }
 }
-pub unsafe fn xdebug_str_create_from_char(
+pub fn xdebug_str_create_from_char(
     mut c: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_str {
+    unsafe {
     return xdebug_str_create(c, strlen(c));
+    }
 }
-pub unsafe fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xdebug_str {
+pub fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xdebug_str {
+    unsafe {
     let mut tmp: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     tmp = xdebug_str_new();
     (*tmp).a = (*orig).l;
@@ -272,17 +293,21 @@ pub unsafe fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xdebug_str {
     );
     *(*tmp).d.offset((*orig).l as isize) = '\0' as i32 as ::core::ffi::c_char;
     return tmp;
+    }
 }
-pub unsafe fn xdebug_str_copy(mut orig: *mut xdebug_str) -> *mut xdebug_str {
+pub fn xdebug_str_copy(mut orig: *mut xdebug_str) -> *mut xdebug_str {
+    unsafe {
     (*orig).rc = (*orig).rc.wrapping_add(1);
     return orig;
+    }
 }
 unsafe fn xdebug_str_free_storage(mut s: *mut xdebug_str) {
     if php_zend_type_core::ptr_is_present((*s).d.is_null()) {
         free((*s).d as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn xdebug_str_destroy(mut s: *mut xdebug_str) {
+pub fn xdebug_str_destroy(mut s: *mut xdebug_str) {
+    unsafe {
     '_c2rust_label: {
         if (*s).is_static {} else {
             __assert_fail(
@@ -296,6 +321,7 @@ pub unsafe fn xdebug_str_destroy(mut s: *mut xdebug_str) {
         }
     };
     xdebug_str_free_storage(s);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_str_free(mut s: *mut xdebug_str) {
@@ -318,10 +344,11 @@ pub unsafe extern "C" fn xdebug_str_free(mut s: *mut xdebug_str) {
     xdebug_str_free_storage(s);
     free(s as *mut ::core::ffi::c_void);
 }
-pub unsafe fn xdebug_str_is_equal(
+pub fn xdebug_str_is_equal(
     mut s1: *mut xdebug_str,
     mut s2: *mut xdebug_str,
 ) -> bool {
+    unsafe {
     if (*s1).l != (*s2).l {
         return false_0 != 0;
     }
@@ -334,6 +361,7 @@ pub unsafe fn xdebug_str_is_equal(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

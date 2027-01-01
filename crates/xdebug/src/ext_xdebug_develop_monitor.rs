@@ -377,21 +377,24 @@ unsafe fn xdebug_monitored_function_init(
     (*tmp).lineno = lineno;
     return tmp;
 }
-pub unsafe fn xdebug_monitored_function_dtor(
+pub fn xdebug_monitored_function_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut mfe: *mut xdebug_monitored_function_entry = elem
         as *mut xdebug_monitored_function_entry;
     free((*mfe).func_name as *mut ::core::ffi::c_void);
     zend_string_release((*mfe).filename as *mut zend_string);
     free(mfe as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_function_monitor_record(
+pub fn xdebug_function_monitor_record(
     mut func_name: *mut ::core::ffi::c_char,
     mut filename: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut record: *mut xdebug_monitored_function_entry = ::core::ptr::null_mut::<
         xdebug_monitored_function_entry,
     >();
@@ -401,6 +404,7 @@ pub unsafe fn xdebug_function_monitor_record(
         (*(*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found).tail,
         record as *const ::core::ffi::c_void,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_entry) {

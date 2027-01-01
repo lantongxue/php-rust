@@ -309,7 +309,8 @@ unsafe fn xdebug_get_nanotime_rel(
     }
     return 0 as uint64_t;
 }
-pub unsafe fn detect_linux_working_tsc_clock() -> bool {
+pub fn detect_linux_working_tsc_clock() -> bool {
+    unsafe {
     let mut current_clocksource: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut contents: [::core::ffi::c_char; 64] = [0; 64];
     current_clocksource = fopen(
@@ -340,8 +341,10 @@ pub unsafe fn detect_linux_working_tsc_clock() -> bool {
     }
     fclose(current_clocksource);
     return true_0 != 0;
+    }
 }
-pub unsafe fn xdebug_nanotime_init(mut base: *mut xdebug_base_globals_t) {
+pub fn xdebug_nanotime_init(mut base: *mut xdebug_base_globals_t) {
+    unsafe {
     let mut context: xdebug_nanotime_context = _xdebug_nanotime_context {
         start_abs: 0 as uint64_t,
         last_abs: 0,
@@ -357,8 +360,10 @@ pub unsafe fn xdebug_nanotime_init(mut base: *mut xdebug_base_globals_t) {
     context.last_rel = 0 as uint64_t;
     (*base).working_tsc_clock = detect_linux_working_tsc_clock() as ::core::ffi::c_uint;
     (*base).nanotime_context = context;
+    }
 }
-pub unsafe fn xdebug_get_nanotime() -> uint64_t {
+pub fn xdebug_get_nanotime() -> uint64_t {
+    unsafe {
     let mut nanotime: uint64_t = 0;
     let mut context: *mut xdebug_nanotime_context = ::core::ptr::null_mut::<
         xdebug_nanotime_context,
@@ -387,11 +392,13 @@ pub unsafe fn xdebug_get_nanotime() -> uint64_t {
     }
     (*context).last_abs = nanotime;
     return nanotime;
+    }
 }
-pub unsafe fn xdebug_nanotime_to_chars(
+pub fn xdebug_nanotime_to_chars(
     mut nanotime: uint64_t,
     mut precision: ::core::ffi::c_uchar,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut res: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -422,6 +429,7 @@ pub unsafe fn xdebug_nanotime_to_chars(
         }
     }
     return res;
+    }
 }
 pub const NANOS_IN_MICROSEC: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;

@@ -12,12 +12,13 @@ pub const LZF_MAX_REF: ::core::ffi::c_int = ((1 as ::core::ffi::c_int)
     << 8 as ::core::ffi::c_int) + ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int);
 pub const HSIZE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 16 as ::core::ffi::c_int;
-pub unsafe fn lzf_compress(
+pub fn lzf_compress(
     in_data: *const ::core::ffi::c_void,
     mut in_len: ::core::ffi::c_uint,
     mut out_data: *mut ::core::ffi::c_void,
     mut out_len: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut htab: LZF_STATE = [0; 65536];
     let mut ip: *const u8_0 = in_data as *const u8_0;
     let mut op: *mut u8_0 = out_data as *mut u8_0;
@@ -325,4 +326,5 @@ pub unsafe fn lzf_compress(
     op = op.offset(-((php_zend_type_core::value_is_zero(lit)) as ::core::ffi::c_int as isize));
     return op.offset_from(out_data as *mut u8_0) as ::core::ffi::c_long
         as ::core::ffi::c_uint;
+    }
 }

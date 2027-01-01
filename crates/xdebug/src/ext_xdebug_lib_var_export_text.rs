@@ -1263,12 +1263,13 @@ unsafe fn xdebug_var_export_text_ansi(
     }
     xdebug_str_addc(str, '\n' as i32 as ::core::ffi::c_char);
 }
-pub unsafe fn xdebug_get_zval_value_text_ansi(
+pub fn xdebug_get_zval_value_text_ansi(
     mut val: *mut zval,
     mut mode: ::core::ffi::c_int,
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut str: *mut xdebug_str = xdebug_str_new();
     let mut default_options: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent(options.is_null()) {
@@ -1325,6 +1326,7 @@ pub unsafe fn xdebug_get_zval_value_text_ansi(
         free(options as *mut ::core::ffi::c_void);
     }
     return str;
+    }
 }
 
 

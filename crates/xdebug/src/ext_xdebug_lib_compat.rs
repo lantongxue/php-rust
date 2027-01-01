@@ -709,11 +709,12 @@ unsafe fn xdebug_base64_decode_impl(
     }
     return false_0 != 0;
 }
-pub unsafe fn xdebug_base64_encode(
+pub fn xdebug_base64_encode(
     mut data: *mut ::core::ffi::c_uchar,
     mut data_len: size_t,
     mut new_len: *mut size_t,
 ) -> *mut ::core::ffi::c_uchar {
+    unsafe {
     let mut retval: *mut ::core::ffi::c_uchar = malloc(
         data_len
             .wrapping_add(2 as size_t)
@@ -732,12 +733,14 @@ pub unsafe fn xdebug_base64_encode(
     end = xdebug_base64_encode_impl(data, data_len, retval);
     *new_len = end.offset_from(retval) as ::core::ffi::c_long as size_t;
     return retval;
+    }
 }
-pub unsafe fn xdebug_base64_decode(
+pub fn xdebug_base64_decode(
     mut data: *mut ::core::ffi::c_uchar,
     mut data_len: size_t,
     mut new_len: *mut size_t,
 ) -> *mut ::core::ffi::c_uchar {
+    unsafe {
     let mut ok: bool = false;
     let mut retval: *mut ::core::ffi::c_uchar = malloc(
         data_len.wrapping_add(1 as size_t),
@@ -748,10 +751,12 @@ pub unsafe fn xdebug_base64_decode(
         return ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
     return retval;
+    }
 }
-pub unsafe fn xdebug_addslashes(
+pub fn xdebug_addslashes(
     mut str: *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut current_block: u64;
     let mut target: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -859,11 +864,14 @@ pub unsafe fn xdebug_addslashes(
             return new_str;
         }
     };
+    }
 }
-pub unsafe fn xdebug_get_pid() -> zend_ulong {
+pub fn xdebug_get_pid() -> zend_ulong {
+    unsafe {
     return getpid() as zend_ulong;
+    }
 }
-pub unsafe fn xdebug_setcookie(
+pub fn xdebug_setcookie(
     mut name: *const ::core::ffi::c_char,
     mut name_len: ::core::ffi::c_int,
     mut value: *mut ::core::ffi::c_char,
@@ -877,6 +885,7 @@ pub unsafe fn xdebug_setcookie(
     mut url_encode: ::core::ffi::c_int,
     mut httponly: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut name_s: *mut zend_string = if php_zend_type_core::ptr_is_present(name.is_null()) {
         zend_string_init(name, name_len as size_t, false)
             as *mut zend_string
@@ -932,16 +941,20 @@ pub unsafe fn xdebug_setcookie(
     if php_zend_type_core::ptr_is_present(domain.is_null()) {
         zend_string_release(domain_s as *mut zend_string);
     } else {};
+    }
 }
 
-pub unsafe fn xdebug_zend_hash_is_recursive(
+pub fn xdebug_zend_hash_is_recursive(
     mut ht: *mut HashTable,
 ) -> zend_bool {
+    unsafe {
     return php_zend_type_core::flags_any_set(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t);
+    }
 }
-pub unsafe fn xdebug_zend_hash_apply_protection_begin(
+pub fn xdebug_zend_hash_apply_protection_begin(
     mut ht: *mut zend_array,
 ) -> zend_bool {
+    unsafe {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t) {
         return false;
     }
@@ -949,10 +962,12 @@ pub unsafe fn xdebug_zend_hash_apply_protection_begin(
         (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_bits_set(1 << 5).bits();
     }
     return true;
+    }
 }
-pub unsafe fn xdebug_zend_hash_apply_protection_end(
+pub fn xdebug_zend_hash_apply_protection_end(
     mut ht: *mut zend_array,
 ) -> zend_bool {
+    unsafe {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t) {
         return false;
     }
@@ -960,6 +975,7 @@ pub unsafe fn xdebug_zend_hash_apply_protection_end(
         (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_bits_cleared(1 << 5).bits();
     }
     return true;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

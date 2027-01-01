@@ -21,10 +21,11 @@ pub type FILE = _IO_FILE;
 pub type pid_t = __pid_t;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
-pub unsafe fn xdebug_scan_mountinfo_for_private_tmp(
+pub fn xdebug_scan_mountinfo_for_private_tmp(
     mut buffer: *const ::core::ffi::c_char,
     mut private_tmp: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut retval: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut lines: *mut xdebug_arg = ::core::ptr::null_mut::<xdebug_arg>();
@@ -133,10 +134,12 @@ pub unsafe fn xdebug_scan_mountinfo_for_private_tmp(
     }
     xdebug_arg_dtor(lines);
     return retval;
+    }
 }
-pub unsafe fn xdebug_read_systemd_private_tmp_directory(
+pub fn xdebug_read_systemd_private_tmp_directory(
     mut private_tmp: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_pid: pid_t = 0;
     let mut mountinfo_fn: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -8365,6 +8368,7 @@ pub unsafe fn xdebug_read_systemd_private_tmp_directory(
     );
     fclose(mountinfo_fd);
     return retval;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

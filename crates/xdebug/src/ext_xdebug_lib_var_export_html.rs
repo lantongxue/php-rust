@@ -598,13 +598,14 @@ unsafe fn handle_closure(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe fn xdebug_var_export_html(
+pub fn xdebug_var_export_html(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,
     mut level: ::core::ffi::c_int,
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) {
+    unsafe {
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut tmp_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1074,13 +1075,15 @@ pub unsafe fn xdebug_var_export_html(
     if z_type != IS_ARRAY && z_type != IS_OBJECT {
         xdebug_str_addc(str, '\n' as i32 as ::core::ffi::c_char);
     }
+    }
 }
-pub unsafe fn xdebug_get_zval_value_html(
+pub fn xdebug_get_zval_value_html(
     mut name: *mut ::core::ffi::c_char,
     mut val: *mut zval,
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut str: *mut xdebug_str = xdebug_str_new();
     let mut default_options: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent(options.is_null()) {
@@ -1156,6 +1159,7 @@ pub unsafe fn xdebug_get_zval_value_html(
         free(options as *mut ::core::ffi::c_void);
     }
     return str;
+    }
 }
 
 

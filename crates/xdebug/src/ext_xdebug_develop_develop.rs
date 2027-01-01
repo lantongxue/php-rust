@@ -337,9 +337,10 @@ unsafe fn xdebug_develop_overloaded_functions_setup() {
            ,
     );
 }
-pub unsafe fn xdebug_init_develop_globals(
+pub fn xdebug_init_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
 ) {
+    unsafe {
     (*xg).do_monitor_functions = false;
     (*xg).in_at = false;
     xdebug_llist_init(
@@ -398,10 +399,12 @@ pub unsafe fn xdebug_init_develop_globals(
                ,
         ),
     );
+    }
 }
-pub unsafe fn xdebug_deinit_develop_globals(
+pub fn xdebug_deinit_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
 ) {
+    unsafe {
     xdebug_llist_empty(&raw mut (*xg).server, NULL_0);
     xdebug_llist_empty(&raw mut (*xg).get, NULL_0);
     xdebug_llist_empty(&raw mut (*xg).post, NULL_0);
@@ -410,11 +413,13 @@ pub unsafe fn xdebug_deinit_develop_globals(
     xdebug_llist_empty(&raw mut (*xg).env, NULL_0);
     xdebug_llist_empty(&raw mut (*xg).request, NULL_0);
     xdebug_llist_empty(&raw mut (*xg).session, NULL_0);
+    }
 }
-pub unsafe fn xdebug_develop_minit(
+pub fn xdebug_develop_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     xdebug_set_opcode_handler(
         ZEND_BEGIN_SILENCE,
         Some(
@@ -438,9 +443,11 @@ pub unsafe fn xdebug_develop_minit(
         module_number,
     );
     xdebug_develop_overloaded_functions_setup();
+    }
 }
 
-pub unsafe fn xdebug_develop_rinit() {
+pub fn xdebug_develop_rinit() {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     (*xdebug_globals.as_ptr()).globals.develop.collected_errors = xdebug_llist_alloc(
         Some(
@@ -474,8 +481,10 @@ pub unsafe fn xdebug_develop_rinit() {
             .type_info = IS_UNDEF as uint32_t;
         i += 1;
     }
+    }
 }
-pub unsafe fn xdebug_develop_rshutdown() {
+pub fn xdebug_develop_rshutdown() {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     (*xdebug_globals.as_ptr()).globals.develop.last_exception_trace.next_slot = 0
         as ::core::ffi::c_int;
@@ -499,8 +508,10 @@ pub unsafe fn xdebug_develop_rshutdown() {
         }
         i += 1;
     }
+    }
 }
-pub unsafe fn xdebug_develop_post_deactivate() {
+pub fn xdebug_develop_post_deactivate() {
+    unsafe {
     xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.develop.collected_errors, NULL_0);
     (*xdebug_globals.as_ptr()).globals.develop.collected_errors = ::core::ptr::null_mut::<
         xdebug_llist,
@@ -517,6 +528,7 @@ pub unsafe fn xdebug_develop_post_deactivate() {
         (*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
             xdebug_hash,
         >();
+    }
     }
 }
 unsafe fn xdebug_silence_handler(

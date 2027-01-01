@@ -295,35 +295,44 @@ pub const Z_FULL_FLUSH: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const XDEBUG_FILE_TYPE_NULL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_FILE_TYPE_NORMAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const XDEBUG_FILE_TYPE_GZ: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe fn xdebug_file_init(mut xf: *mut xdebug_file) {
+pub fn xdebug_file_init(mut xf: *mut xdebug_file) {
+    unsafe {
     (*xf).type_0 = XDEBUG_FILE_TYPE_NULL;
     (*xf).fp.normal = ::core::ptr::null_mut::<FILE>();
     (*xf).fp.gz = ::core::ptr::null_mut::<gzFile_s>();
     (*xf).name = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-pub unsafe fn xdebug_file_ctor() -> *mut xdebug_file {
+pub fn xdebug_file_ctor() -> *mut xdebug_file {
+    unsafe {
     let mut tmp: *mut xdebug_file = malloc(
         ::core::mem::size_of::<xdebug_file>() as size_t,
     ) as *mut xdebug_file;
     xdebug_file_init(tmp);
     return tmp;
+    }
 }
-pub unsafe fn xdebug_file_deinit(mut xf: *mut xdebug_file) {
+pub fn xdebug_file_deinit(mut xf: *mut xdebug_file) {
+    unsafe {
     (*xf).type_0 = XDEBUG_FILE_TYPE_NULL;
     (*xf).fp.normal = ::core::ptr::null_mut::<FILE>();
     (*xf).fp.gz = ::core::ptr::null_mut::<gzFile_s>();
     free((*xf).name as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_file_dtor(mut xf: *mut xdebug_file) {
+pub fn xdebug_file_dtor(mut xf: *mut xdebug_file) {
+    unsafe {
     xdebug_file_deinit(xf);
     free(xf as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_file_open(
+pub fn xdebug_file_open(
     mut file: *mut xdebug_file,
     mut filename: *const ::core::ffi::c_char,
     mut extension: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*xdebug_globals.as_ptr()).settings.library.use_compression {
         let mut tmp_file: *mut FILE = ::core::ptr::null_mut::<FILE>();
         let mut combined_extension: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -379,6 +388,7 @@ pub unsafe fn xdebug_file_open(
         return 0 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub unsafe extern "C" fn xdebug_file_printf(
     mut file: *mut xdebug_file,
@@ -422,9 +432,10 @@ pub unsafe extern "C" fn xdebug_file_printf(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn xdebug_file_flush(
+pub fn xdebug_file_flush(
     mut file: *mut xdebug_file,
 ) -> ::core::ffi::c_int {
+    unsafe {
     match (*file).type_0 {
         XDEBUG_FILE_TYPE_NORMAL => return fflush((*file).fp.normal),
         XDEBUG_FILE_TYPE_GZ => return gzflush((*file).fp.gz, Z_FULL_FLUSH),
@@ -440,10 +451,12 @@ pub unsafe fn xdebug_file_flush(
             return EOF;
         }
     };
+    }
 }
-pub unsafe fn xdebug_file_close(
+pub fn xdebug_file_close(
     mut file: *mut xdebug_file,
 ) -> ::core::ffi::c_int {
+    unsafe {
     match (*file).type_0 {
         XDEBUG_FILE_TYPE_NORMAL => return fclose((*file).fp.normal),
         XDEBUG_FILE_TYPE_GZ => {
@@ -464,13 +477,15 @@ pub unsafe fn xdebug_file_close(
             return EOF;
         }
     };
+    }
 }
-pub unsafe fn xdebug_file_write(
+pub fn xdebug_file_write(
     mut ptr: *const ::core::ffi::c_void,
     mut size: size_t,
     mut nmemb: size_t,
     mut file: *mut xdebug_file,
 ) -> size_t {
+    unsafe {
     match (*file).type_0 {
         XDEBUG_FILE_TYPE_NORMAL => {
             return fwrite(ptr, size, nmemb, (*file).fp.normal) as size_t;
@@ -495,6 +510,7 @@ pub unsafe fn xdebug_file_write(
             return EOF as size_t;
         }
     };
+    }
 }
 pub const XLOG_CRIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XLOG_WARN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

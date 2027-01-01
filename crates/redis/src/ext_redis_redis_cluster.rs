@@ -1729,7 +1729,7 @@ unsafe fn cluster_reset_multi(mut c: *mut redisCluster) {
     (*(*c).flags).watching = false;
     (*(*c).flags).mode = ATOMIC as ::core::ffi::c_short;
 }
-pub unsafe fn cluster_process_cmd(
+pub fn cluster_process_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -1737,6 +1737,7 @@ pub unsafe fn cluster_process_cmd(
     mut resp_cb: cluster_cb,
     mut readonly: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     (*c).readonly = (php_zend_type_core::value_is_nonzero(readonly) && php_zend_type_core::value_is_nonzero(cluster_is_atomic(c) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_short;
@@ -1808,8 +1809,9 @@ pub unsafe fn cluster_process_cmd(
     }
     resp_cb.expect("non-null function pointer")(execute_data, return_value, c, ctx);
     redis_cmd_ctx_free(ctx);
+    }
 }
-pub unsafe fn cluster_process_kw_cmd(
+pub fn cluster_process_kw_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -1819,6 +1821,7 @@ pub unsafe fn cluster_process_kw_cmd(
     mut resp_cb: cluster_cb,
     mut readonly: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     (*c).readonly = (php_zend_type_core::value_is_nonzero(readonly) && php_zend_type_core::value_is_nonzero(cluster_is_atomic(c) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_short;
@@ -1892,6 +1895,7 @@ pub unsafe fn cluster_process_kw_cmd(
     }
     resp_cb.expect("non-null function pointer")(execute_data, return_value, c, ctx);
     redis_cmd_ctx_free(ctx);
+    }
 }
 unsafe fn redis_cluster_init_object_handlers() {
     memcpy(
@@ -1905,10 +1909,11 @@ unsafe fn redis_cluster_init_object_handlers() {
     );
     (*RedisCluster_handlers.as_ptr()).clone_obj = None;
 }
-pub unsafe fn zm_startup_redis_cluster(
+pub fn zm_startup_redis_cluster(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     redis_cluster_ce.set(register_class_RedisCluster());
     (*redis_cluster_ce.get()).c2rust_unnamed_0.create_object = Some(
         create_cluster_context
@@ -1920,6 +1925,7 @@ pub unsafe fn zm_startup_redis_cluster(
     ));
     redis_cluster_init_object_handlers();
     return SUCCESS;
+    }
 }
 unsafe fn ht_free_seed(mut data: *mut zval) {
     let mut redis_sock: *mut RedisSock = (*data).value.ptr as *mut RedisSock;
@@ -1931,9 +1937,10 @@ unsafe fn ht_free_node(mut data: *mut zval) {
     let mut node: *mut redisClusterNode = (*data).value.ptr as *mut redisClusterNode;
     cluster_free_node(node);
 }
-pub unsafe fn create_cluster_context(
+pub fn create_cluster_context(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut cluster: *mut redisCluster = ::core::ptr::null_mut::<redisCluster>();
     cluster = _ecalloc(
         1 as size_t,
@@ -2101,13 +2108,16 @@ pub unsafe fn create_cluster_context(
     object_properties_init(&raw mut (*cluster).std, class_type);
     (*cluster).std.handlers = RedisCluster_handlers.as_ptr();
     return &raw mut (*cluster).std;
+    }
 }
-pub unsafe fn free_cluster_context(mut object: *mut zend_object) {
+pub fn free_cluster_context(mut object: *mut zend_object) {
+    unsafe {
     let mut cluster: *mut redisCluster = (object as *mut ::core::ffi::c_char)
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
     cluster_free_queue(cluster);
     cluster_free(cluster, 0 as ::core::ffi::c_int);
     zend_object_std_dtor(&raw mut (*cluster).std);
+    }
 }
 unsafe fn redis_cluster_init(
     mut c: *mut redisCluster,

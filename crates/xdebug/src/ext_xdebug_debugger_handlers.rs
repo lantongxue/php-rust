@@ -28,7 +28,8 @@ use php_zend_helpers::zend_string_release;
 
 pub const XDEBUG_BRK_UNRESOLVED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_HIT_DISABLED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe fn xdebug_brk_info_ctor() -> *mut xdebug_brk_info {
+pub fn xdebug_brk_info_ctor() -> *mut xdebug_brk_info {
+    unsafe {
     let mut tmp: *mut xdebug_brk_info = malloc(
         ::core::mem::size_of::<xdebug_brk_info>() as size_t,
     ) as *mut xdebug_brk_info;
@@ -49,8 +50,10 @@ pub unsafe fn xdebug_brk_info_ctor() -> *mut xdebug_brk_info {
     (*tmp).hit_value = 0 as ::core::ffi::c_int;
     (*tmp).hit_condition = XDEBUG_HIT_DISABLED;
     return tmp;
+    }
 }
-pub unsafe fn xdebug_brk_info_dtor(mut brk_info: *mut xdebug_brk_info) {
+pub fn xdebug_brk_info_dtor(mut brk_info: *mut xdebug_brk_info) {
+    unsafe {
     if !(*brk_info).classname.is_null() {
         free((*brk_info).classname as *mut ::core::ffi::c_void);
     }
@@ -67,21 +70,28 @@ pub unsafe fn xdebug_brk_info_dtor(mut brk_info: *mut xdebug_brk_info) {
         free((*brk_info).condition as *mut ::core::ffi::c_void);
     }
     free(brk_info as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_hash_brk_dtor(mut brk_info: *mut xdebug_brk_info) {
+pub fn xdebug_hash_brk_dtor(mut brk_info: *mut xdebug_brk_info) {
+    unsafe {
     xdebug_brk_info_dtor(brk_info);
+    }
 }
-pub unsafe fn xdebug_llist_brk_dtor(
+pub fn xdebug_llist_brk_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut brk_info: *mut xdebug_brk_info,
 ) {
+    unsafe {
     xdebug_brk_info_dtor(brk_info);
+    }
 }
-pub unsafe fn xdebug_hash_eval_info_dtor(mut ei: *mut xdebug_eval_info) {
+pub fn xdebug_hash_eval_info_dtor(mut ei: *mut xdebug_eval_info) {
+    unsafe {
     (*ei).refcount -= 1;
     if (*ei).refcount == 0 as ::core::ffi::c_int {
         zend_string_release((*ei).contents as *mut zend_string);
         free(ei as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

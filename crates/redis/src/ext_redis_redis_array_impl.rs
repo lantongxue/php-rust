@@ -551,7 +551,8 @@ unsafe fn ra_load_hosts(
     }
     return ra;
 }
-pub unsafe fn ra_init_function_table(mut ra: *mut RedisArray) {
+pub fn ra_init_function_table(mut ra: *mut RedisArray) {
+    unsafe {
     (*ra).pure_cmds = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
@@ -821,6 +822,7 @@ pub unsafe fn ra_init_function_table(mut ra: *mut RedisArray) {
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
+    }
 }
 unsafe fn ra_find_name(
     mut name: *const ::core::ffi::c_char,
@@ -2132,10 +2134,11 @@ pub unsafe extern "C" fn ra_find_node_by_name(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-pub unsafe fn ra_index_multi(
+pub fn ra_index_multi(
     mut z_redis: *mut zval,
     mut multi_value: ::core::ffi::c_long,
 ) {
+    unsafe {
     let mut z_fun_multi: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2173,6 +2176,7 @@ pub unsafe fn ra_index_multi(
     );
     zval_ptr_dtor_nogc(&raw mut z_fun_multi);
     zval_ptr_dtor_nogc(&raw mut z_ret);
+    }
 }
 unsafe fn ra_index_change_keys(
     mut cmd: *const ::core::ffi::c_char,
@@ -2242,14 +2246,17 @@ unsafe fn ra_index_change_keys(
     zval_ptr_dtor_nogc(&raw mut z_ret);
     _efree(z_args as *mut ::core::ffi::c_void);
 }
-pub unsafe fn ra_index_del(mut z_keys: *mut zval, mut z_redis: *mut zval) {
+pub fn ra_index_del(mut z_keys: *mut zval, mut z_redis: *mut zval) {
+    unsafe {
     ra_index_change_keys(
         b"SREM\0" as *const u8 as *const ::core::ffi::c_char,
         z_keys,
         z_redis,
     );
+    }
 }
-pub unsafe fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut zval) {
+pub fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut zval) {
+    unsafe {
     let mut z_keys: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2343,12 +2350,14 @@ pub unsafe fn ra_index_keys(mut z_pairs: *mut zval, mut z_redis: *mut zval) {
         z_redis,
     );
     zval_ptr_dtor_nogc(&raw mut z_keys);
+    }
 }
-pub unsafe fn ra_index_key(
+pub fn ra_index_key(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_redis: *mut zval,
 ) {
+    unsafe {
     let mut z_fun_sadd: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2409,12 +2418,14 @@ pub unsafe fn ra_index_key(
             as *mut zval,
     );
     zval_ptr_dtor_nogc(&raw mut z_ret);
+    }
 }
-pub unsafe fn ra_index_exec(
+pub fn ra_index_exec(
     mut z_redis: *mut zval,
     mut return_value: *mut zval,
     mut keep_all: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut z_fun_exec: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2533,11 +2544,13 @@ pub unsafe fn ra_index_exec(
         }
     }
     zval_ptr_dtor_nogc(&raw mut z_ret);
+    }
 }
-pub unsafe fn ra_index_discard(
+pub fn ra_index_discard(
     mut z_redis: *mut zval,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_fun_discard: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2566,11 +2579,13 @@ pub unsafe fn ra_index_discard(
     );
     zval_ptr_dtor_nogc(&raw mut z_fun_discard);
     zval_ptr_dtor_nogc(&raw mut z_ret);
+    }
 }
-pub unsafe fn ra_index_unwatch(
+pub fn ra_index_unwatch(
     mut z_redis: *mut zval,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_fun_unwatch: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2599,6 +2614,7 @@ pub unsafe fn ra_index_unwatch(
     );
     zval_ptr_dtor_nogc(&raw mut z_fun_unwatch);
     zval_ptr_dtor_nogc(&raw mut z_ret);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn ra_is_write_cmd(
@@ -3688,12 +3704,13 @@ unsafe fn ra_move_list(
         ttl,
     );
 }
-pub unsafe fn ra_move_key(
+pub fn ra_move_key(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_from: *mut zval,
     mut z_to: *mut zval,
 ) {
+    unsafe {
     let mut res: [::core::ffi::c_long; 2] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_long,
         0,
@@ -3735,6 +3752,7 @@ pub unsafe fn ra_move_key(
         ra_index_key(key, key_len, z_to);
     }
     ra_index_exec(z_to, ::core::ptr::null_mut::<zval>(), 0 as ::core::ffi::c_int);
+    }
 }
 unsafe fn zval_rehash_callback(
     mut z_cb: *mut zend_fcall_info,

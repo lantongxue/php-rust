@@ -388,7 +388,8 @@ unsafe fn xdebug_header_handler(
     }
     return SAPI_HEADER_ADD_0;
 }
-pub unsafe fn xdebug_lib_zend_startup_overload_sapi_headers() {
+pub fn xdebug_lib_zend_startup_overload_sapi_headers() {
+    unsafe {
     if xdebug_orig_header_handler.get().is_some() {
         return;
     }
@@ -398,10 +399,13 @@ pub unsafe fn xdebug_lib_zend_startup_overload_sapi_headers() {
            ,
     )
        ;
+    }
 }
-pub unsafe fn xdebug_lib_zend_shutdown_restore_sapi_headers() {
+pub fn xdebug_lib_zend_shutdown_restore_sapi_headers() {
+    unsafe {
     (*sapi_module.as_ptr()).header_handler = xdebug_orig_header_handler.get();
     xdebug_orig_header_handler.set(None);
+    }
 }
 pub fn zif_xdebug_get_headers(
     mut execute_data: *mut zend_execute_data,

@@ -313,10 +313,11 @@ pub unsafe extern "C" fn xdebug_is_stack_frame_filtered(
     return 0 as ::core::ffi::c_int;
 }
 
-pub unsafe fn xdebug_filter_register_constants(
+pub fn xdebug_filter_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     zend_register_long_constant(
         b"XDEBUG_FILTER_CODE_COVERAGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
@@ -381,6 +382,7 @@ pub unsafe fn xdebug_filter_register_constants(
         0 as ::core::ffi::c_int | (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
 unsafe fn xdebug_filter_match_path_include(
     mut fse: *mut function_stack_entry,

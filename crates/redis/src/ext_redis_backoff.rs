@@ -108,22 +108,28 @@ static redis_backoff_algorithms: php_zend_helpers::SyncStatic<[redis_backoff_alg
         ),
     ]
 });
-pub unsafe fn redis_initialize_backoff(
+pub fn redis_initialize_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_interval: ::core::ffi::c_ulong,
 ) {
+    unsafe {
     (*self_0).algorithm = 0 as ::core::ffi::c_uint;
     (*self_0).base = retry_interval as zend_ulong;
     (*self_0).cap = retry_interval as zend_ulong;
     (*self_0).previous_backoff = 0 as zend_ulong;
+    }
 }
-pub unsafe fn redis_backoff_reset(mut self_0: *mut RedisBackoff) {
+pub fn redis_backoff_reset(mut self_0: *mut RedisBackoff) {
+    unsafe {
     (*self_0).previous_backoff = 0 as zend_ulong;
+    }
 }
-pub unsafe fn redis_backoff_compute(
+pub fn redis_backoff_compute(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
+    unsafe {
     return redis_backoff_algorithms[(*self_0).algorithm as usize]
         .expect("non-null function pointer")(self_0, retry_index);
+    }
 }

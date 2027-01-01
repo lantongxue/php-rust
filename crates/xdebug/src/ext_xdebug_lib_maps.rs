@@ -533,9 +533,10 @@ unsafe fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
         ),
     );
 }
-pub unsafe fn xdebug_path_maps_scan(
+pub fn xdebug_path_maps_scan(
     mut script_source: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut parts: *mut xdebug_arg = ::core::ptr::null_mut::<xdebug_arg>();
     let mut slash: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -617,13 +618,15 @@ pub unsafe fn xdebug_path_maps_scan(
             .size,
     );
     dump_mapping_rules((*xdebug_globals.as_ptr()).globals.library.path_mapping_information);
+    }
 }
-pub unsafe fn xdebug_path_maps_local_to_remote(
+pub fn xdebug_path_maps_local_to_remote(
     mut local_path: *const ::core::ffi::c_char,
     mut local_line: size_t,
     mut remote_path: *mut *mut xdebug_str,
     mut remote_line: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return local_to_remote(
         (*xdebug_globals.as_ptr()).globals.library.path_mapping_information,
         local_path,
@@ -631,13 +634,15 @@ pub unsafe fn xdebug_path_maps_local_to_remote(
         remote_path,
         remote_line,
     );
+    }
 }
-pub unsafe fn xdebug_path_maps_remote_to_local(
+pub fn xdebug_path_maps_remote_to_local(
     mut remote_path: *const ::core::ffi::c_char,
     mut remote_line: size_t,
     mut local_path: *mut *mut xdebug_str,
     mut local_line: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return remote_to_local(
         (*xdebug_globals.as_ptr()).globals.library.path_mapping_information,
         remote_path,
@@ -645,6 +650,7 @@ pub unsafe fn xdebug_path_maps_remote_to_local(
         local_path,
         local_line,
     );
+    }
 }
 pub const PHP_GLOB_NOMATCH: ::core::ffi::c_int = -3;
 pub const XLOG_WARN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

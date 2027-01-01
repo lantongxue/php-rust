@@ -5033,12 +5033,13 @@ static lxb_tag_res_shs_data_default: php_zend_helpers::SyncStatic<[lexbor_shs_en
             next: 0 as size_t,
         },
     ]);
-pub unsafe fn lxb_tag_append(
+pub fn lxb_tag_append(
     mut hash: *mut lexbor_hash_t,
     mut tag_id: lxb_tag_id_t,
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_tag_data_t {
+    unsafe {
     let mut data: *mut lxb_tag_data_t = ::core::ptr::null_mut::<lxb_tag_data_t>();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = lexbor_shs_entry_get_static(
@@ -5060,6 +5061,7 @@ pub unsafe fn lxb_tag_append(
         (*data).tag_id = tag_id;
     }
     return data;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_tag_append_lower(
@@ -5085,9 +5087,10 @@ pub unsafe extern "C" fn lxb_tag_append_lower(
     (*data).tag_id = data as lxb_tag_id_t;
     return data;
 }
-pub unsafe fn lxb_tag_data_by_id(
+pub fn lxb_tag_data_by_id(
     mut tag_id: lxb_tag_id_t,
 ) -> *const lxb_tag_data_t {
+    unsafe {
     if tag_id >= LXB_TAG__LAST_ENTRY as ::core::ffi::c_int as lxb_tag_id_t {
         if tag_id == LXB_TAG__LAST_ENTRY as ::core::ffi::c_int as lxb_tag_id_t {
             return ::core::ptr::null::<lxb_tag_data_t>();
@@ -5096,12 +5099,14 @@ pub unsafe fn lxb_tag_data_by_id(
     }
     return (&raw const lxb_tag_res_data_default as *const lxb_tag_data_t)
         .wrapping_offset(tag_id as isize) as *const lxb_tag_data_t;
+    }
 }
-pub unsafe fn lxb_tag_data_by_name(
+pub fn lxb_tag_data_by_name(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,
     mut len: size_t,
 ) -> *const lxb_tag_data_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(len) {
         return ::core::ptr::null::<lxb_tag_data_t>();
@@ -5116,6 +5121,7 @@ pub unsafe fn lxb_tag_data_by_name(
     }
     return lexbor_hash_search(hash, *lexbor_hash_search_lower as *const _, name, len)
         as *const lxb_tag_data_t;
+    }
 }
 
 

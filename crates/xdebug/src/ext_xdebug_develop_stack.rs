@@ -730,12 +730,13 @@ unsafe fn select_formats(
         return text_formats.as_ptr() as *mut *const ::core::ffi::c_char
     };
 }
-pub unsafe fn xdebug_log_stack(
+pub fn xdebug_log_stack(
     mut error_type_str: *const ::core::ffi::c_char,
     mut buffer: *mut ::core::ffi::c_char,
     mut error_filename: *const ::core::ffi::c_char,
     error_lineno: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut tmp_log_message: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -880,12 +881,14 @@ pub unsafe fn xdebug_log_stack(
         i += 1;
         fse = fse.offset(1);
     }
+    }
 }
-pub unsafe fn xdebug_append_error_head(
+pub fn xdebug_append_error_head(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
     mut error_type_str: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut formats: *mut *const ::core::ffi::c_char = select_formats(html);
     if html != 0 {
         xdebug_str_add_fmt(
@@ -925,8 +928,9 @@ pub unsafe fn xdebug_append_error_head(
             );
         }
     };
+    }
 }
-pub unsafe fn xdebug_append_error_description(
+pub fn xdebug_append_error_description(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
     mut error_type_str: *const ::core::ffi::c_char,
@@ -934,6 +938,7 @@ pub unsafe fn xdebug_append_error_description(
     mut error_filename: *const ::core::ffi::c_char,
     error_lineno: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut formats: *mut *const ::core::ffi::c_char = select_formats(html);
     let mut escaped: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1031,6 +1036,7 @@ pub unsafe fn xdebug_append_error_description(
         );
     }
     _efree(escaped as *mut ::core::ffi::c_void);
+    }
 }
 unsafe fn xdebug_append_error_description_from_object(
     mut str: *mut xdebug_str,
@@ -1717,12 +1723,13 @@ unsafe fn xdebug_dump_used_var_with_contents(
     }
     zval_ptr_dtor_nogc(&raw mut zvar);
 }
-pub unsafe fn xdebug_append_printable_stack_from_zval(
+pub fn xdebug_append_printable_stack_from_zval(
     mut str: *mut xdebug_str,
     mut indent: bool,
     mut trace: *mut zval,
     mut html: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut formats: *mut *const ::core::ffi::c_char = select_formats(html);
     let mut frame: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut counter: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2043,6 +2050,7 @@ pub unsafe fn xdebug_append_printable_stack_from_zval(
         strlen(*formats.offset(14 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
+    }
 }
 unsafe fn xdebug_append_nested_section_header(
     mut str: *mut xdebug_str,
@@ -2072,10 +2080,11 @@ unsafe fn xdebug_append_nested_section_footer(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe fn xdebug_append_printable_stack(
+pub fn xdebug_append_printable_stack(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut printed_frames: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut formats: *mut *const ::core::ffi::c_char = select_formats(html);
     let mut i: ::core::ffi::c_int = 0;
@@ -2444,11 +2453,13 @@ pub unsafe fn xdebug_append_printable_stack(
             xdebug_hash_destroy(tmp_hash);
         }
     }
+    }
 }
-pub unsafe fn xdebug_append_error_footer(
+pub fn xdebug_append_error_footer(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut formats: *mut *const ::core::ffi::c_char = select_formats(html);
     xdebug_str_addl(
         str,
@@ -2456,8 +2467,9 @@ pub unsafe fn xdebug_append_error_footer(
         strlen(*formats.offset(7 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn xdebug_get_printable_stack(
+pub fn xdebug_get_printable_stack(
     mut html: ::core::ffi::c_int,
     mut error_type: ::core::ffi::c_int,
     mut buffer: *const ::core::ffi::c_char,
@@ -2465,6 +2477,7 @@ pub unsafe fn xdebug_get_printable_stack(
     error_lineno: ::core::ffi::c_int,
     mut include_decription: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut error_type_str: *mut ::core::ffi::c_char = xdebug_error_type(error_type);
     let mut error_type_str_simple: *mut ::core::ffi::c_char = xdebug_error_type_simple(
         error_type,
@@ -2518,6 +2531,7 @@ pub unsafe fn xdebug_get_printable_stack(
     free(error_type_str as *mut ::core::ffi::c_void);
     free(error_type_str_simple as *mut ::core::ffi::c_void);
     return str.d;
+    }
 }
 unsafe fn php_output_error(mut error: *const ::core::ffi::c_char) {
     if (*core_globals.as_ptr()).display_errors as ::core::ffi::c_int == PHP_DISPLAY_ERRORS_STDERR {
@@ -2527,9 +2541,10 @@ unsafe fn php_output_error(mut error: *const ::core::ffi::c_char) {
     }
     php_printf(b"%s\0" as *const u8 as *const ::core::ffi::c_char, error);
 }
-pub unsafe fn xdebug_strip_php_stack_trace(
+pub fn xdebug_strip_php_stack_trace(
     mut buffer: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut tmp_buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2558,6 +2573,7 @@ pub unsafe fn xdebug_strip_php_stack_trace(
     ) as *mut ::core::ffi::c_char;
     strncpy(tmp_buf, buffer, p.offset_from(buffer) as ::core::ffi::c_long as size_t);
     return tmp_buf;
+    }
 }
 unsafe fn xdebug_handle_stack_trace(
     mut type_0: ::core::ffi::c_int,
@@ -2663,12 +2679,13 @@ unsafe fn clear_last_error() {
         (*core_globals.as_ptr()).last_error_file = ::core::ptr::null_mut::<zend_string>();
     }
 }
-pub unsafe fn xdebug_develop_error_cb(
+pub fn xdebug_develop_error_cb(
     mut orig_type: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     error_lineno: ::core::ffi::c_uint,
     mut message: *mut zend_string,
 ) {
+    unsafe {
     let mut error_type_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2907,8 +2924,9 @@ pub unsafe fn xdebug_develop_error_cb(
         }
         _ => {}
     };
+    }
 }
-pub unsafe fn xdebug_develop_throw_exception_hook(
+pub fn xdebug_develop_throw_exception_hook(
     mut exception: *mut zend_object,
     mut file: *mut zval,
     mut line: *mut zval,
@@ -2916,6 +2934,7 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
     mut code_str: *mut ::core::ffi::c_char,
     mut message: *mut zval,
 ) {
+    unsafe {
     let mut exception_ce: *mut zend_class_entry = (*exception).ce
         as *mut zend_class_entry;
     let mut exception_trace: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3114,6 +3133,7 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
             );
             xdebug_str_destroy(&raw mut displ_tmp_str);
         }
+    }
     }
 }
 pub fn zif_xdebug_get_stack_depth(

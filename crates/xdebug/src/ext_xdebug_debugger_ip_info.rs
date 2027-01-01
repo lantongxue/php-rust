@@ -250,7 +250,8 @@ unsafe fn get_gateway_and_iface(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
+pub fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut addr: in_addr_t = 0 as in_addr_t;
     let mut iface: [::core::ffi::c_char; 16] = [0; 16];
     let mut addrbuf: [::core::ffi::c_char; 46] = [0; 46];
@@ -272,8 +273,10 @@ pub unsafe fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
         );
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-pub unsafe fn xdebug_get_private_nameserver() -> *mut ::core::ffi::c_char {
+pub fn xdebug_get_private_nameserver() -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut res: res_state = malloc(::core::mem::size_of::<__res_state>() as size_t)
         as res_state;
     let mut ns_addr: in_addr_t = 0 as in_addr_t;
@@ -307,6 +310,7 @@ pub unsafe fn xdebug_get_private_nameserver() -> *mut ::core::ffi::c_char {
     __res_nclose(res);
     free(res as *mut ::core::ffi::c_void);
     return nameserver;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

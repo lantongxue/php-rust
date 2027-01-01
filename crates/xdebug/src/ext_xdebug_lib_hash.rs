@@ -69,10 +69,11 @@ unsafe fn hash_element_dtor(
     free(e as *mut ::core::ffi::c_void);
     e = ::core::ptr::null_mut::<xdebug_hash_element>();
 }
-pub unsafe fn xdebug_hash_alloc(
+pub fn xdebug_hash_alloc(
     mut slots: ::core::ffi::c_int,
     mut dtor: xdebug_hash_dtor_t,
 ) -> *mut xdebug_hash {
+    unsafe {
     let mut h: *mut xdebug_hash = ::core::ptr::null_mut::<xdebug_hash>();
     let mut i: ::core::ffi::c_int = 0;
     h = malloc(::core::mem::size_of::<xdebug_hash>() as size_t) as *mut xdebug_hash;
@@ -101,16 +102,19 @@ pub unsafe fn xdebug_hash_alloc(
         i += 1;
     }
     return h;
+    }
 }
-pub unsafe fn xdebug_hash_alloc_with_sort(
+pub fn xdebug_hash_alloc_with_sort(
     mut slots: ::core::ffi::c_int,
     mut dtor: xdebug_hash_dtor_t,
     mut sorter: xdebug_hash_apply_sorter_t,
 ) -> *mut xdebug_hash {
+    unsafe {
     let mut h: *mut xdebug_hash = ::core::ptr::null_mut::<xdebug_hash>();
     h = xdebug_hash_alloc(slots, dtor);
     (*h).sorter = sorter;
     return h;
+    }
 }
 unsafe fn xdebug_hash_key_compare(
     mut key1: *mut xdebug_hash_key,
@@ -222,12 +226,13 @@ pub unsafe extern "C" fn xdebug_hash_add_or_update(
         return 0 as ::core::ffi::c_int
     };
 }
-pub unsafe fn xdebug_hash_extended_delete(
+pub fn xdebug_hash_extended_delete(
     mut h: *mut xdebug_hash,
     mut str_key: *const ::core::ffi::c_char,
     mut str_key_len: ::core::ffi::c_uint,
     mut num_key: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut l: *mut xdebug_llist = ::core::ptr::null_mut::<xdebug_llist>();
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
@@ -272,6 +277,7 @@ pub unsafe fn xdebug_hash_extended_delete(
         le = (*le).next as *mut xdebug_llist_element;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_hash_extended_find(
@@ -424,7 +430,8 @@ pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
         i += 1;
     }
 }
-pub unsafe fn xdebug_hash_destroy(mut h: *mut xdebug_hash) {
+pub fn xdebug_hash_destroy(mut h: *mut xdebug_hash) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*h).slots {
@@ -436,4 +443,5 @@ pub unsafe fn xdebug_hash_destroy(mut h: *mut xdebug_hash) {
     }
     free((*h).table as *mut ::core::ffi::c_void);
     free(h as *mut ::core::ffi::c_void);
+    }
 }

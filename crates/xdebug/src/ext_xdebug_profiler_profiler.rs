@@ -468,14 +468,17 @@ pub const XDEBUG_BUILT_IN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_MODE_PROFILING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
 pub const XDEBUG_FILE_TYPE_NULL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe fn xdebug_init_profiler_globals(
+pub fn xdebug_init_profiler_globals(
     mut xg: *mut xdebug_profiler_globals_t,
 ) {
+    unsafe {
     (*xg).active = false;
+    }
 }
 pub fn xdebug_profiler_minit() {}
 pub fn xdebug_profiler_mshutdown() {}
-pub unsafe fn xdebug_profiler_rinit() {
+pub fn xdebug_profiler_rinit() {
+    unsafe {
     xdebug_file_init(&raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file);
     (*xdebug_globals.as_ptr()).globals.profiler.profile_filename_refs = ::core::ptr::null_mut::<
         xdebug_hash,
@@ -488,6 +491,7 @@ pub unsafe fn xdebug_profiler_rinit() {
     (*xdebug_globals.as_ptr()).globals.profiler.profile_last_functionname_ref = 0
         as ::core::ffi::c_int;
     (*xdebug_globals.as_ptr()).globals.profiler.active = false;
+    }
 }
 unsafe fn deinit_if_active() {
     if !(*xdebug_globals.as_ptr()).globals.profiler.active {
@@ -495,24 +499,31 @@ unsafe fn deinit_if_active() {
     }
     xdebug_profiler_deinit();
 }
-pub unsafe fn xdebug_profiler_post_deactivate() {
+pub fn xdebug_profiler_post_deactivate() {
+    unsafe {
     deinit_if_active();
+    }
 }
-pub unsafe fn xdebug_profiler_pcntl_exec_handler() {
+pub fn xdebug_profiler_pcntl_exec_handler() {
+    unsafe {
     deinit_if_active();
+    }
 }
-pub unsafe fn xdebug_profiler_exit_function_handler() {
+pub fn xdebug_profiler_exit_function_handler() {
+    unsafe {
     let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
         (*xdebug_globals.as_ptr()).globals.base.stack,
         (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     deinit_if_active();
     xdebug_profiler_free_function_details(fse);
+    }
 }
 
-pub unsafe fn xdebug_profiler_init_if_requested(
+pub fn xdebug_profiler_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
@@ -528,6 +539,7 @@ pub unsafe fn xdebug_profiler_init_if_requested(
         xdebug_profiler_init(
             &raw mut (*(*op_array).filename).val as *mut ::core::ffi::c_char,
         );
+    }
     }
 }
 #[no_mangle]
@@ -612,9 +624,10 @@ unsafe fn profiler_write_header(
     );
     xdebug_file_flush(file);
 }
-pub unsafe fn xdebug_profiler_init(
+pub fn xdebug_profiler_init(
     mut script_name: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -707,8 +720,10 @@ pub unsafe fn xdebug_profiler_init(
     }
     free(filename as *mut ::core::ffi::c_void);
     free(fname as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_profiler_deinit() {
+pub fn xdebug_profiler_deinit() {
+    unsafe {
     let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
         (*xdebug_globals.as_ptr()).globals.base.stack,
         (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
@@ -743,6 +758,7 @@ pub unsafe fn xdebug_profiler_deinit() {
     (*xdebug_globals.as_ptr()).globals.profiler.profile_functionname_refs = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
+    }
 }
 #[inline]
 unsafe fn xdebug_profiler_function_push(mut fse: *mut function_stack_entry) {
@@ -830,10 +846,11 @@ unsafe fn add_functionname_ref(
         xdebug_str_add(buffer, name, 0 as ::core::ffi::c_int);
     };
 }
-pub unsafe fn xdebug_profiler_add_function_details_user(
+pub fn xdebug_profiler_add_function_details_user(
     mut fse: *mut function_stack_entry,
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     let mut tmp_fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -879,10 +896,12 @@ pub unsafe fn xdebug_profiler_add_function_details_user(
         false,
     ) as *mut zend_string;
     free(tmp_name as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_profiler_add_function_details_internal(
+pub fn xdebug_profiler_add_function_details_internal(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut tmp_fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -916,15 +935,18 @@ pub unsafe fn xdebug_profiler_add_function_details_internal(
         false,
     ) as *mut zend_string;
     free(tmp_name as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_profiler_function_begin(
+pub fn xdebug_profiler_function_begin(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     (*fse).profile.nanotime = 0 as uint64_t;
     (*fse).profile.nanotime_mark = xdebug_get_nanotime();
     (*fse).profile.memory = 0 as ::core::ffi::c_long;
     (*fse).profile.mem_mark = zend_memory_usage(false)
         as ::core::ffi::c_long;
+    }
 }
 pub const TMP_KEY_BUFFER_LEN: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 pub const TMP_KEY_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"php::\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -934,9 +956,10 @@ pub const TMP_KEY_PREFIX_LEN: usize = (::core::mem::size_of::<[::core::ffi::c_ch
 pub const TMP_KEY_MAX_LEN: usize = (TMP_KEY_BUFFER_LEN as usize)
     .wrapping_sub(TMP_KEY_PREFIX_LEN)
     .wrapping_sub(1 as usize);
-pub unsafe fn xdebug_profiler_function_end(
+pub fn xdebug_profiler_function_end(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
@@ -1212,10 +1235,12 @@ pub unsafe fn xdebug_profiler_function_end(
         &raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file,
     );
     xdebug_str_destroy(&raw mut file_buffer);
+    }
 }
-pub unsafe fn xdebug_profiler_free_function_details(
+pub fn xdebug_profiler_free_function_details(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     if !(*fse).profiler.function.is_null() {
         zend_string_release((*fse).profiler.function as *mut zend_string);
         (*fse).profiler.function = ::core::ptr::null_mut::<zend_string>();
@@ -1224,12 +1249,15 @@ pub unsafe fn xdebug_profiler_free_function_details(
         zend_string_release((*fse).profiler.filename as *mut zend_string);
         (*fse).profiler.filename = ::core::ptr::null_mut::<zend_string>();
     }
+    }
 }
-pub unsafe fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char {
+pub fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char {
+    unsafe {
     if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return (*xdebug_globals.as_ptr()).globals.profiler.profile_file.name;
+    }
 }
 pub fn zif_xdebug_get_profiler_filename(
     mut execute_data: *mut zend_execute_data,

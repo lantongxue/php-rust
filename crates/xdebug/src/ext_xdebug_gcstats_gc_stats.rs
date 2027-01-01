@@ -791,9 +791,10 @@ pub fn zif_xdebug_get_gc_total_collected_roots(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     }
 }
-pub unsafe fn xdebug_gcstats_init_if_requested(
+pub fn xdebug_gcstats_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -816,32 +817,43 @@ pub unsafe fn xdebug_gcstats_init_if_requested(
     {
         (*xdebug_globals.as_ptr()).globals.gc_stats.active = true;
     }
+    }
 }
-pub unsafe fn xdebug_init_gc_stats_globals(
+pub fn xdebug_init_gc_stats_globals(
     mut xg: *mut xdebug_gc_stats_globals_t,
 ) {
+    unsafe {
     (*xg).file = ::core::ptr::null_mut::<FILE>();
     (*xg).filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*xg).active = false;
+    }
 }
-pub unsafe fn xdebug_gcstats_minit() {
+pub fn xdebug_gcstats_minit() {
+    unsafe {
     xdebug_old_gc_collect_cycles.set(gc_collect_cycles.get());
     gc_collect_cycles.set(Some(
         xdebug_gc_collect_cycles,
     ));
+    }
 }
-pub unsafe fn xdebug_gcstats_mshutdown() {
+pub fn xdebug_gcstats_mshutdown() {
+    unsafe {
     gc_collect_cycles.set(xdebug_old_gc_collect_cycles.get());
+    }
 }
-pub unsafe fn xdebug_gcstats_rinit() {
+pub fn xdebug_gcstats_rinit() {
+    unsafe {
     xdebug_init_gc_stats_globals(&raw mut (*xdebug_globals.as_ptr()).globals.gc_stats);
+    }
 }
-pub unsafe fn xdebug_gcstats_rshutdown() {
+pub fn xdebug_gcstats_rshutdown() {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.gc_stats.active {
         xdebug_gc_stats_stop();
     }
     if !(*xdebug_globals.as_ptr()).globals.gc_stats.filename.is_null() {
         free((*xdebug_globals.as_ptr()).globals.gc_stats.filename as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub const NANOS_IN_MILLISEC: ::core::ffi::c_int = 1000000 as ::core::ffi::c_int;

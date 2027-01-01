@@ -18,9 +18,10 @@ pub const _ISupper: C2RustUnnamed = 256;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub unsafe fn xdebug_trim(
+pub fn xdebug_trim(
     mut str: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut trimmed: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -64,4 +65,5 @@ pub unsafe fn xdebug_trim(
     *trimmed.offset(end.offset_from(begin) as ::core::ffi::c_long as isize) = '\0' as i32
         as ::core::ffi::c_char;
     return trimmed;
+    }
 }

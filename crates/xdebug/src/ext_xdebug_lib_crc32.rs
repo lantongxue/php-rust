@@ -256,10 +256,11 @@ static xdebug_crc32tab: [::core::ffi::c_uint; 256] = [
     0x5a05df1b as ::core::ffi::c_int as ::core::ffi::c_uint,
     0x2d02ef8d as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-pub unsafe fn xdebug_crc32(
+pub fn xdebug_crc32(
     mut string: *const ::core::ffi::c_char,
     mut str_len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_long {
+    unsafe {
     let mut crc: ::core::ffi::c_uint = !(0 as ::core::ffi::c_int) as ::core::ffi::c_uint;
     let mut len: ::core::ffi::c_int = 0;
     len = 0 as ::core::ffi::c_int;
@@ -276,4 +277,5 @@ pub unsafe fn xdebug_crc32(
         string = string.offset(1);
     }
     return !crc as ::core::ffi::c_long;
+    }
 }

@@ -991,7 +991,8 @@ pub unsafe extern "C" fn xdebug_control_socket_dispatch() {
     }
     xdebug_control_socket_handle();
 }
-pub unsafe fn xdebug_control_socket_setup() {
+pub fn xdebug_control_socket_setup() {
+    unsafe {
     let mut servaddr: *mut sockaddr_un = ::core::ptr::null_mut::<sockaddr_un>();
     let mut addr_len: socklen_t = 0 as socklen_t;
     (*xdebug_globals.as_ptr()).globals.base.control_socket_fd = -(1 as ::core::ffi::c_int);
@@ -1104,8 +1105,10 @@ pub unsafe fn xdebug_control_socket_setup() {
         (*xdebug_globals.as_ptr()).globals.base.control_socket_path,
     );
     free(servaddr as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_control_socket_teardown() {
+pub fn xdebug_control_socket_teardown() {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.control_socket_path.is_null()) {
         close((*xdebug_globals.as_ptr()).globals.base.control_socket_fd);
         free(
@@ -1114,6 +1117,7 @@ pub unsafe fn xdebug_control_socket_teardown() {
         (*xdebug_globals.as_ptr()).globals.base.control_socket_path = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
+    }
     }
 }
 pub const XDEBUG_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

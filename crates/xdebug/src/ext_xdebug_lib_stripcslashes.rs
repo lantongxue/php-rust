@@ -13,10 +13,11 @@ pub const _ISdigit: C2RustUnnamed = 2048;
 pub const _ISalpha: C2RustUnnamed = 1024;
 pub const _ISlower: C2RustUnnamed = 512;
 pub const _ISupper: C2RustUnnamed = 256;
-pub unsafe fn xdebug_stripcslashes(
+pub fn xdebug_stripcslashes(
     mut str: *mut ::core::ffi::c_char,
     mut len: *mut ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut source: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -186,6 +187,7 @@ pub unsafe fn xdebug_stripcslashes(
         *target = '\0' as i32 as ::core::ffi::c_char;
     }
     *len = nlen;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

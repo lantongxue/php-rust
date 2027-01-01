@@ -345,10 +345,11 @@ use php_zend_helpers::tolower;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const NANOS_IN_MICROSEC: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
-pub unsafe fn xdebug_is_printable(
+pub fn xdebug_is_printable(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < len {
@@ -363,11 +364,13 @@ pub unsafe fn xdebug_is_printable(
         i = i.wrapping_add(1);
     }
     return true_0 != 0;
+    }
 }
-pub unsafe fn xdebug_strrstr(
+pub fn xdebug_strrstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut loc: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut found: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -383,6 +386,7 @@ pub unsafe fn xdebug_strrstr(
             + 1 as ::core::ffi::c_long) as size_t;
     }
     return loc;
+    }
 }
 unsafe fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
     let mut value: ::core::ffi::c_int = 0;
@@ -454,10 +458,11 @@ unsafe fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
         };
     return value;
 }
-pub unsafe fn xdebug_raw_url_decode(
+pub fn xdebug_raw_url_decode(
     mut str: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut dest: *mut ::core::ffi::c_char = str;
     let mut data: *mut ::core::ffi::c_char = str;
     loop {
@@ -494,6 +499,7 @@ pub unsafe fn xdebug_raw_url_decode(
     }
     *dest = '\0' as i32 as ::core::ffi::c_char;
     return dest.offset_from(str) as ::core::ffi::c_long as ::core::ffi::c_int;
+    }
 }
 static hexchars: [::core::ffi::c_uchar; 17] = unsafe {
     ::core::mem::transmute::<
@@ -501,12 +507,13 @@ static hexchars: [::core::ffi::c_uchar; 17] = unsafe {
         [::core::ffi::c_uchar; 17],
     >(*b"0123456789ABCDEF\0")
 };
-pub unsafe fn xdebug_raw_url_encode(
+pub fn xdebug_raw_url_encode(
     mut s: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
     mut new_length: *mut ::core::ffi::c_int,
     mut skip_slash: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut x: ::core::ffi::c_int = 0;
     let mut y: ::core::ffi::c_int = 0;
     let mut str: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
@@ -558,10 +565,12 @@ pub unsafe fn xdebug_raw_url_encode(
         *new_length = y;
     }
     return str as *mut ::core::ffi::c_char;
+    }
 }
-pub unsafe fn xdebug_path_from_url(
+pub fn xdebug_path_from_url(
     mut fileurl: *mut zend_string,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut dfp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -593,6 +602,7 @@ pub unsafe fn xdebug_path_from_url(
     }
     free(dfp as *mut ::core::ffi::c_void);
     return ret;
+    }
 }
 unsafe fn xdebug_path_to_url(
     mut fileurl: *const ::core::ffi::c_char,
@@ -692,18 +702,22 @@ unsafe fn xdebug_path_to_url(
     free(encoded_fileurl as *mut ::core::ffi::c_void);
     return tmp;
 }
-pub unsafe fn xdebug_zstr_path_to_url(
+pub fn xdebug_zstr_path_to_url(
     mut string: *mut zend_string,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return xdebug_path_to_url(
         &raw mut (*string).val as *mut ::core::ffi::c_char,
         (*string).len,
     );
+    }
 }
-pub unsafe fn xdebug_xdebug_str_path_to_url(
+pub fn xdebug_xdebug_str_path_to_url(
     mut string: *mut xdebug_str,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return xdebug_path_to_url((*string).d, (*string).l);
+    }
 }
 unsafe fn xdebug_open_file(
     mut fname: *mut ::core::ffi::c_char,
@@ -767,12 +781,13 @@ unsafe fn xdebug_open_file_with_random_ext(
     }
     return fh;
 }
-pub unsafe fn xdebug_fopen(
+pub fn xdebug_fopen(
     mut fname: *mut ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut extension: *const ::core::ffi::c_char,
     mut new_fname: *mut *mut ::core::ffi::c_char,
 ) -> *mut FILE {
+    unsafe {
     let mut current_block: u64;
     let mut r: ::core::ffi::c_int = 0;
     let mut fh: *mut FILE = ::core::ptr::null_mut::<FILE>();
@@ -898,12 +913,14 @@ pub unsafe fn xdebug_fopen(
     }
     free(tmp_fname as *mut ::core::ffi::c_void);
     return fh;
+    }
 }
-pub unsafe fn xdebug_format_output_filename(
+pub fn xdebug_format_output_filename(
     mut filename: *mut *mut ::core::ffi::c_char,
     mut format: *mut ::core::ffi::c_char,
     mut script_name: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fname: xdebug_str = xdebug_str {
         l: 0 as size_t,
         a: 0 as size_t,
@@ -1171,12 +1188,14 @@ pub unsafe fn xdebug_format_output_filename(
     }
     *filename = fname.d;
     return fname.l as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_format_file_link(
+pub fn xdebug_format_file_link(
     mut filename: *mut *mut ::core::ffi::c_char,
     mut error_filename: *const ::core::ffi::c_char,
     mut error_lineno: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fname: xdebug_str = xdebug_str {
         l: 0 as size_t,
         a: 0 as size_t,
@@ -1222,12 +1241,14 @@ pub unsafe fn xdebug_format_file_link(
     }
     *filename = fname.d;
     return fname.l as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_format_filename(
+pub fn xdebug_format_filename(
     mut formatted_name: *mut *mut ::core::ffi::c_char,
     mut default_fmt: *const ::core::ffi::c_char,
     mut filename: *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fname: xdebug_str = xdebug_str {
         l: 0 as size_t,
         a: 0 as size_t,
@@ -1327,6 +1348,7 @@ pub unsafe fn xdebug_format_filename(
     xdebug_arg_dtor(parts);
     *formatted_name = fname.d;
     return fname.l as ::core::ffi::c_int;
+    }
 }
 pub const EWOULDBLOCK: ::core::ffi::c_int = EAGAIN;
 pub const EAGAIN: ::core::ffi::c_int = 11 as ::core::ffi::c_int;

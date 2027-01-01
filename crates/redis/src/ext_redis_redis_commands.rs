@@ -8169,7 +8169,7 @@ pub unsafe extern "C" fn redis_key_str_arr_cmd(
         false,
     );
 }
-pub unsafe fn gen_vararg_cmd(
+pub fn gen_vararg_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
@@ -8177,6 +8177,7 @@ pub unsafe fn gen_vararg_cmd(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
+    unsafe {
     let mut argv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut argc: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -8242,6 +8243,7 @@ pub unsafe fn gen_vararg_cmd(
         i = i.wrapping_add(1);
     }
     return cmd;
+    }
 }
 unsafe fn redis_cmd_cat_mset_kvals(
     mut cmd: *mut RedisCmd,
@@ -11726,10 +11728,11 @@ pub unsafe extern "C" fn redis_increx_cmd(
     }
     return cmd;
 }
-pub unsafe fn redis_bless_op(
+pub fn redis_bless_op(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) -> *mut zend_string {
+    unsafe {
     let mut op: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -11800,13 +11803,15 @@ pub unsafe fn redis_bless_op(
         return ::core::ptr::null_mut::<zend_string>();
     }
     return op;
+    }
 }
-pub unsafe fn redis_bless_parse(
+pub fn redis_bless_parse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut cluster: zend_bool,
     mut args: *mut redisBlessArgs,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -12219,6 +12224,7 @@ pub unsafe fn redis_bless_parse(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 unsafe fn redis_bless_cmd_ex(
     mut execute_data: *mut zend_execute_data,
@@ -14081,10 +14087,11 @@ pub unsafe extern "C" fn redis_slowlog_cmd(
     }
     return cmd;
 }
-pub unsafe fn redis_get_restore_options(
+pub fn redis_get_restore_options(
     mut dst: *mut redisRestoreOptions,
     mut ht: *mut HashTable,
 ) {
+    unsafe {
     let mut key: *const zend_string = ::core::ptr::null::<zend_string>();
     let mut lval: zend_long = 0;
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -14234,6 +14241,7 @@ pub unsafe fn redis_get_restore_options(
             }
         }
         _count = _count.wrapping_sub(1);
+    }
     }
 }
 #[no_mangle]
@@ -20318,9 +20326,10 @@ pub unsafe extern "C" fn redis_geodist_cmd(
     }
     return cmd;
 }
-pub unsafe fn get_georadius_store_type(
+pub fn get_georadius_store_type(
     mut key: *const zend_string,
 ) -> geoStoreType {
+    unsafe {
     if (*key).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
             .wrapping_sub(1 as usize)
@@ -20347,6 +20356,7 @@ pub unsafe fn get_georadius_store_type(
         return STORE_DIST
     }
     return STORE_NONE;
+    }
 }
 unsafe fn validate_geosearch_shape_position(
     mut position: *const zval,
@@ -20757,10 +20767,11 @@ unsafe fn get_georadius_opts(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn append_georadius_opts(
+pub fn append_georadius_opts(
     mut cmd: *mut RedisCmd,
     mut opt: *const geoOptions,
 ) -> zend_bool {
+    unsafe {
     let mut res: zend_bool = true;
     if php_zend_type_core::value_is_nonzero((*opt).withcoord) {
         redis_cmd_cat_str(
@@ -20846,6 +20857,7 @@ pub unsafe fn append_georadius_opts(
         res = redis_cmd_cat_key_zstr(cmd, (*opt).key);
     }
     return res;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn redis_georadius_cmd(
@@ -22691,10 +22703,11 @@ pub unsafe extern "C" fn redis_hgetex_cmd(
     );
     return cmd;
 }
-pub unsafe fn get_hsetex_expiry_options(
+pub fn get_hsetex_expiry_options(
     mut dst: *mut redisHSetExOptions,
     mut src: *mut HashTable,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lval: zend_long = 0;
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -22845,6 +22858,7 @@ pub unsafe fn get_hsetex_expiry_options(
             }
         }
         _count = _count.wrapping_sub(1);
+    }
     }
 }
 #[no_mangle]
@@ -33118,12 +33132,13 @@ pub unsafe extern "C" fn redis_gcra_cmd(
     }
     return cmd;
 }
-pub unsafe fn redis_getoption_handler(
+pub fn redis_getoption_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
     mut c: *const redisCluster,
 ) {
+    unsafe {
     let mut option: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -33314,13 +33329,15 @@ pub unsafe fn redis_getoption_handler(
             return;
         }
     };
+    }
 }
-pub unsafe fn redis_setoption_handler(
+pub fn redis_setoption_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut c: *mut redisCluster,
 ) {
+    unsafe {
     let mut val_long: zend_long = 0;
     let mut option: zend_long = 0;
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -33622,12 +33639,14 @@ pub unsafe fn redis_setoption_handler(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn redis_prefix_handler(
+pub fn redis_prefix_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut prefixed: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -33709,12 +33728,14 @@ pub unsafe fn redis_prefix_handler(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn redis_serialize_handler(
+pub fn redis_serialize_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
 ) {
+    unsafe {
     let mut z_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut val: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -33797,13 +33818,15 @@ pub unsafe fn redis_serialize_handler(
     if php_zend_type_core::value_is_nonzero(val_free) {
         _efree(val as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn redis_unserialize_handler(
+pub fn redis_unserialize_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
     mut ex: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -33948,12 +33971,14 @@ pub unsafe fn redis_unserialize_handler(
             zval_ptr_dtor(__zv_0 as *mut zval);
         }
     };
+    }
 }
-pub unsafe fn redis_compress_handler(
+pub fn redis_compress_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
 ) {
+    unsafe {
     let mut zstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut len: size_t = 0;
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -34046,13 +34071,15 @@ pub unsafe fn redis_compress_handler(
     if php_zend_type_core::value_is_nonzero(cmp_free) {
         _efree(buf as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn redis_uncompress_handler(
+pub fn redis_uncompress_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
     mut ex: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut zstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut len: size_t = 0;
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -34166,12 +34193,14 @@ pub unsafe fn redis_uncompress_handler(
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     _efree(buf as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn redis_pack_handler(
+pub fn redis_pack_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
 ) {
+    unsafe {
     let mut len: size_t = 0;
     let mut val: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -34253,6 +34282,7 @@ pub unsafe fn redis_pack_handler(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     if php_zend_type_core::value_is_nonzero(valfree) {
         _efree(val as *mut ::core::ffi::c_void);
+    }
     }
 }
 unsafe fn redis_xxh3_digest(
@@ -34457,12 +34487,13 @@ unsafe fn redis_xxh3_digest(
     zend_string_release(algo as *mut zend_string);
     return hex;
 }
-pub unsafe fn redis_digest_handler(
+pub fn redis_digest_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
     mut exception_ce: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut digest: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -34542,12 +34573,14 @@ pub unsafe fn redis_digest_handler(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn redis_unpack_handler(
+pub fn redis_unpack_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *const RedisSock,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -34624,6 +34657,7 @@ pub unsafe fn redis_unpack_handler(
         (*str).len as ::core::ffi::c_int,
         return_value,
     );
+    }
 }
 pub const PHP_JSON_OBJECT_AS_ARRAY: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;

@@ -657,7 +657,8 @@ unsafe fn redis_array_free(mut ra: *mut RedisArray) {
     }
     _efree(ra as *mut ::core::ffi::c_void);
 }
-pub unsafe fn free_redis_array_object(mut object: *mut zend_object) {
+pub fn free_redis_array_object(mut object: *mut zend_object) {
+    unsafe {
     let mut obj: *mut redis_array_object = (object as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_array_object;
     if php_zend_type_core::ptr_is_present((*obj).ra.is_null()) {
@@ -667,6 +668,7 @@ pub unsafe fn free_redis_array_object(mut object: *mut zend_object) {
         redis_array_free((*obj).ra);
     }
     zend_object_std_dtor(&raw mut (*obj).std);
+    }
 }
 unsafe fn redis_array_init_object_handlers() {
     memcpy(
@@ -680,9 +682,10 @@ unsafe fn redis_array_init_object_handlers() {
     );
     (*redis_array_object_handlers.as_ptr()).clone_obj = None;
 }
-pub unsafe fn create_redis_array_object(
+pub fn create_redis_array_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut redis_array_object = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<redis_array_object>() as size_t)
@@ -693,11 +696,13 @@ pub unsafe fn create_redis_array_object(
     object_properties_init(&raw mut (*obj).std, ce);
     (*obj).std.handlers = redis_array_object_handlers.as_ptr();
     return &raw mut (*obj).std;
+    }
 }
-pub unsafe fn zm_startup_redis_array(
+pub fn zm_startup_redis_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     redis_array_ce.set(register_class_RedisArray());
     (*redis_array_ce.get()).c2rust_unnamed_0.create_object = Some(
         create_redis_array_object
@@ -706,8 +711,10 @@ pub unsafe fn zm_startup_redis_array(
     redis_class_deny_serialization(redis_array_ce.get());
     redis_array_init_object_handlers();
     return SUCCESS;
+    }
 }
-pub unsafe fn redis_array_get(mut id: *mut zval) -> *mut RedisArray {
+pub fn redis_array_get(mut id: *mut zval) -> *mut RedisArray {
+    unsafe {
     let mut obj: *mut redis_array_object = ::core::ptr::null_mut::<redis_array_object>();
     if zval_get_type(id) as ::core::ffi::c_int == IS_OBJECT {
         obj = (phpredis_zval_object(id) as *mut ::core::ffi::c_char)
@@ -715,6 +722,7 @@ pub unsafe fn redis_array_get(mut id: *mut zval) -> *mut RedisArray {
         return (*obj).ra;
     }
     return ::core::ptr::null_mut::<RedisArray>();
+    }
 }
 unsafe fn redis_array_get_no_args(
     mut execute_data: *mut zend_execute_data,

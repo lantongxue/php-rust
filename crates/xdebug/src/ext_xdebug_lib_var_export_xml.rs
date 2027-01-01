@@ -475,11 +475,12 @@ unsafe fn add_xml_attribute_or_element(
         );
     };
 }
-pub unsafe fn xdebug_var_xml_attach_uninitialized_var(
+pub fn xdebug_var_xml_attach_uninitialized_var(
     mut options: *mut xdebug_var_export_options,
     mut node: *mut xdebug_xml_node,
     mut name: *mut xdebug_str,
 ) {
+    unsafe {
     let mut contents: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
     let mut tmp_name: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     contents = xdebug_xml_node_init_ex(
@@ -517,6 +518,7 @@ pub unsafe fn xdebug_var_xml_attach_uninitialized_var(
         0 as ::core::ffi::c_int,
     );
     xdebug_xml_add_child(node, contents);
+    }
 }
 pub const XDEBUG_OBJECT_ITEM_TYPE_PROPERTY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_OBJECT_ITEM_TYPE_STATIC_PROPERTY: ::core::ffi::c_int = (1
@@ -1280,11 +1282,12 @@ unsafe fn xdebug_var_xml_attach_property_with_contents(
         );
     };
 }
-pub unsafe fn xdebug_var_xml_attach_static_vars(
+pub fn xdebug_var_xml_attach_static_vars(
     mut node: *mut xdebug_xml_node,
     mut options: *mut xdebug_var_export_options,
     mut ce: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut static_members: *mut HashTable = &raw mut (*ce).properties_info;
     let mut children: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut static_container: *mut xdebug_xml_node = ::core::ptr::null_mut::<
@@ -1425,14 +1428,16 @@ pub unsafe fn xdebug_var_xml_attach_static_vars(
         1 as ::core::ffi::c_int,
     );
     xdebug_xml_add_child(node, static_container);
+    }
 }
-pub unsafe fn xdebug_var_export_xml_node(
+pub fn xdebug_var_export_xml_node(
     mut struc: *mut *mut zval,
     mut name: *mut xdebug_str,
     mut node: *mut xdebug_xml_node,
     mut options: *mut xdebug_var_export_options,
     mut level: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut num: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1885,13 +1890,15 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
 xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"type\0" as *const u8 as *const ::core::ffi::c_char), b"null\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"null\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
         }
     }
+    }
 }
-pub unsafe fn xdebug_get_zval_value_xml_node_ex(
+pub fn xdebug_get_zval_value_xml_node_ex(
     mut name: *mut xdebug_str,
     mut val: *mut zval,
     mut var_type: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) -> *mut xdebug_xml_node {
+    unsafe {
     let mut node: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
     let mut short_name: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut full_name: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
@@ -1966,6 +1973,7 @@ pub unsafe fn xdebug_get_zval_value_xml_node_ex(
         xdebug_str_free(full_name);
     }
     return node;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

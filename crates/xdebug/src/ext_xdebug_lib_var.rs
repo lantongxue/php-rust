@@ -699,10 +699,11 @@ unsafe fn object_with_missing_closure_variables(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn xdebug_objdebug_pp(
+pub fn xdebug_objdebug_pp(
     mut zval_pp: *mut *mut zval,
     mut flags: ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut dzval: zval = **zval_pp;
     let mut tmp: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     if !(*xdebug_globals.as_ptr()).globals.base.in_debug_info
@@ -733,31 +734,40 @@ pub unsafe fn xdebug_objdebug_pp(
     } else {
         return zend_get_properties_for(&raw mut dzval, ZEND_PROP_PURPOSE_VAR_EXPORT)
     };
+    }
 }
-pub unsafe fn xdebug_error_type_simple(
+pub fn xdebug_error_type_simple(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return strdup(crate::xdebug_core::error_type_simple(type_0).as_ptr() as *const ::core::ffi::c_char);
+    }
 }
-pub unsafe fn xdebug_error_type(
+pub fn xdebug_error_type(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return strdup(crate::xdebug_core::error_type(type_0).as_ptr() as *const ::core::ffi::c_char);
+    }
 }
-pub unsafe fn xdebug_get_zval_with_opline(
+pub fn xdebug_get_zval_with_opline(
     mut zdata: *mut zend_execute_data,
     mut opline: *const zend_op,
     mut node_type: ::core::ffi::c_int,
     mut node: *const znode_op,
 ) -> *mut zval {
+    unsafe {
     return zend_get_zval_ptr(opline, node_type, node, zdata);
+    }
 }
-pub unsafe fn xdebug_get_zval(
+pub fn xdebug_get_zval(
     mut zdata: *mut zend_execute_data,
     mut node_type: ::core::ffi::c_int,
     mut node: *const znode_op,
 ) -> *mut zval {
+    unsafe {
     return xdebug_get_zval_with_opline(zdata, (*zdata).opline, node_type, node);
+    }
 }
 pub const XF_ST_ROOT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XF_ST_ARRAY_INDEX_NUM: ::core::ffi::c_int = 1;
@@ -848,10 +858,11 @@ unsafe fn prepare_search_key(
     *name_length = (*name_length).wrapping_add(extra_length as ::core::ffi::c_uint);
     return element;
 }
-pub unsafe fn replace_star_by_null(
+pub fn replace_star_by_null(
     mut name: *const ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut tmp: *mut ::core::ffi::c_char = strdup(name);
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
@@ -862,6 +873,7 @@ pub unsafe fn replace_star_by_null(
         i += 1;
     }
     return tmp;
+    }
 }
 #[inline]
 unsafe fn get_spl_storage(
@@ -1629,10 +1641,11 @@ unsafe fn is_objectish(mut value: *mut zval) -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn xdebug_get_php_symbol(
+pub fn xdebug_get_php_symbol(
     mut retval: *mut zval,
     mut name: *mut xdebug_str,
 ) {
+    unsafe {
     let mut found: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut state: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut ptr: *mut ::core::ffi::c_char = (*name).d;
@@ -2032,6 +2045,7 @@ pub unsafe fn xdebug_get_php_symbol(
     if php_zend_type_core::ptr_is_present(current_classname.is_null()) {
         _efree(current_classname as *mut ::core::ffi::c_void);
     }
+    }
 }
 unsafe fn xdebug_get_property_info_for_slot(
     mut obj: *mut zend_object,
@@ -2063,10 +2077,11 @@ unsafe fn xdebug_get_typed_property_info_for_slot(
     }
     return ::core::ptr::null_mut::<zend_property_info>();
 }
-pub unsafe fn xdebug_get_property_type(
+pub fn xdebug_get_property_type(
     mut object: *mut zval,
     mut val: *mut zval,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut type_str: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut info: *mut zend_property_info = ::core::ptr::null_mut::<
         zend_property_info,
@@ -2095,13 +2110,15 @@ pub unsafe fn xdebug_get_property_type(
         zend_string_release(type_info as *mut zend_string);
     }
     return type_str;
+    }
 }
-pub unsafe fn xdebug_get_property_info(
+pub fn xdebug_get_property_info(
     mut mangled_property: *mut ::core::ffi::c_char,
     mut mangled_len: ::core::ffi::c_int,
     mut modifier: *mut *const ::core::ffi::c_char,
     mut class_name: *mut *mut ::core::ffi::c_char,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut cls_name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -2143,9 +2160,11 @@ pub unsafe fn xdebug_get_property_info(
         *modifier = b"public\0" as *const u8 as *const ::core::ffi::c_char;
     }
     return property_name;
+    }
 }
 pub const XDEBUG_MAX_INT: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-pub unsafe fn xdebug_var_export_options_from_ini() -> *mut xdebug_var_export_options {
+pub fn xdebug_var_export_options_from_ini() -> *mut xdebug_var_export_options {
+    unsafe {
     let mut options: *mut xdebug_var_export_options = ::core::ptr::null_mut::<
         xdebug_var_export_options,
     >();
@@ -2188,14 +2207,16 @@ pub unsafe fn xdebug_var_export_options_from_ini() -> *mut xdebug_var_export_opt
     ) as *mut xdebug_var_runtime_page;
     (*options).no_decoration = 0 as ::core::ffi::c_int;
     return options;
+    }
 }
 
 
-pub unsafe fn xdebug_add_variable_attributes(
+pub fn xdebug_add_variable_attributes(
     mut str: *mut xdebug_str,
     mut struc: *mut zval,
     mut html: zend_bool,
 ) {
+    unsafe {
     if html {
         xdebug_str_addl(
             str,
@@ -2275,6 +2296,7 @@ pub unsafe fn xdebug_add_variable_attributes(
             0 as ::core::ffi::c_int,
         );
     };
+    }
 }
 static xml_encode_count: [::core::ffi::c_char; 256] = [
     4 as ::core::ffi::c_int as ::core::ffi::c_char,
@@ -2600,11 +2622,12 @@ static xml_encode_map: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char;
     b"&gt;\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ]);
-pub unsafe fn xdebug_xmlize(
+pub fn xdebug_xmlize(
     mut s_string: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut newlen: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut w_pos: ::core::ffi::c_int = 0;
     let mut encoded_string_length: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2781,6 +2804,7 @@ pub unsafe fn xdebug_xmlize(
     *new_string.offset(w_pos as isize) = '\0' as i32 as ::core::ffi::c_char;
     *newlen = encoded_string_length as size_t;
     return new_string;
+    }
 }
 unsafe fn xdebug_create_doc_link(
     mut f: xdebug_func,

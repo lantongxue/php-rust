@@ -743,7 +743,8 @@ unsafe fn redis_pool_add(
     (*pool).head = rpm;
     (*pool).totalWeight += weight;
 }
-pub unsafe fn redis_pool_free(mut pool: *mut redis_pool) {
+pub fn redis_pool_free(mut pool: *mut redis_pool) {
+    unsafe {
     let mut rpm: *mut redis_pool_member = ::core::ptr::null_mut::<redis_pool_member>();
     let mut next: *mut redis_pool_member = ::core::ptr::null_mut::<redis_pool_member>();
     if php_zend_type_core::ptr_is_absent(pool.is_null()) {
@@ -771,6 +772,7 @@ pub unsafe fn redis_pool_free(mut pool: *mut redis_pool) {
         zend_string_release((*pool).lock_status.lock_key as *mut zend_string);
     }
     _efree(pool as *mut ::core::ffi::c_void);
+    }
 }
 unsafe fn session_gc_maxlifetime() -> ::core::ffi::c_int {
     let mut value: zend_long = zend_ini_long(
@@ -942,10 +944,11 @@ unsafe fn weighted_seed(mut key: *mut zend_string) -> ::core::ffi::c_uint {
     );
     return u.pos;
 }
-pub unsafe fn redis_pool_get_sock(
+pub fn redis_pool_get_sock(
     mut pool: *mut redis_pool,
     mut key: *mut zend_string,
 ) -> *mut redis_pool_member {
+    unsafe {
     let mut rpm: *mut redis_pool_member = ::core::ptr::null_mut::<redis_pool_member>();
     let mut pos: ::core::ffi::c_uint = 0;
     let mut i: ::core::ffi::c_uint = 0;
@@ -969,6 +972,7 @@ pub unsafe fn redis_pool_get_sock(
         rpm = (*rpm).next as *mut redis_pool_member;
     }
     return ::core::ptr::null_mut::<redis_pool_member>();
+    }
 }
 unsafe fn set_session_lock_key(
     mut redis_sock: *mut RedisSock,
@@ -1517,11 +1521,12 @@ unsafe fn lock_release(
         );
     };
 }
-pub unsafe fn ps_open_redis(
+pub fn ps_open_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
     mut session_name: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut url: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut params: zval = _zval_struct {
@@ -1923,10 +1928,12 @@ pub unsafe fn ps_open_redis(
     redis_pool_free(pool);
     *mod_data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     return FAILURE;
+    }
 }
-pub unsafe fn ps_close_redis(
+pub fn ps_close_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     let mut pool: *mut redis_pool = *mod_data as *mut redis_pool;
     if php_zend_type_core::ptr_is_present(pool.is_null()) {
         if php_zend_type_core::value_is_nonzero((*pool).lock_status.is_locked as ::core::ffi::c_int)
@@ -1939,6 +1946,7 @@ pub unsafe fn ps_close_redis(
         *mod_data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     }
     return SUCCESS;
+    }
 }
 unsafe fn redis_session_key(
     mut redis_sock: *mut RedisSock,
@@ -1960,9 +1968,10 @@ unsafe fn redis_session_key(
         (*key).len,
     );
 }
-pub unsafe fn ps_create_sid_redis(
+pub fn ps_create_sid_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
+    unsafe {
     let mut retries: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
     let mut pool: *mut redis_pool = *mod_data as *mut redis_pool;
     if php_zend_type_core::ptr_is_absent(pool.is_null()) {
@@ -2013,11 +2022,13 @@ pub unsafe fn ps_create_sid_redis(
             as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
-pub unsafe fn ps_validate_sid_redis(
+pub fn ps_validate_sid_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut response_len: ::core::ffi::c_int = 0;
     let mut response: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -2079,13 +2090,15 @@ pub unsafe fn ps_validate_sid_redis(
         _efree(response as *mut ::core::ffi::c_void);
         return FAILURE;
     };
+    }
 }
-pub unsafe fn ps_update_timestamp_redis(
+pub fn ps_update_timestamp_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut rlen: ::core::ffi::c_int = 0;
     let mut res: ::core::ffi::c_int = 0;
@@ -2181,13 +2194,15 @@ pub unsafe fn ps_update_timestamp_redis(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
-pub unsafe fn ps_read_redis(
+pub fn ps_read_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut resp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2320,13 +2335,15 @@ pub unsafe fn ps_read_redis(
     }
     _efree(resp as *mut ::core::ffi::c_void);
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_write_redis(
+pub fn ps_write_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut response: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2417,11 +2434,13 @@ pub unsafe fn ps_write_redis(
         _efree(response as *mut ::core::ffi::c_void);
         return FAILURE;
     };
+    }
 }
-pub unsafe fn ps_delete_redis(
+pub fn ps_delete_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut rlen: ::core::ffi::c_int = 0;
     let mut res: ::core::ffi::c_int = 0;
@@ -2489,6 +2508,7 @@ pub unsafe fn ps_delete_redis(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 pub fn ps_gc_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
@@ -2515,11 +2535,12 @@ unsafe fn cluster_session_key(
     *slot = cluster_hash_key_zstr(key) as ::core::ffi::c_short;
     return key;
 }
-pub unsafe fn ps_open_rediscluster(
+pub fn ps_open_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
     mut session_name: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut c: *mut redisCluster = ::core::ptr::null_mut::<redisCluster>();
     let mut z_conf: zval = _zval_struct {
@@ -2780,10 +2801,12 @@ pub unsafe fn ps_open_rediscluster(
     zval_ptr_dtor_nogc(&raw mut z_conf);
     *mod_data = c as *mut ::core::ffi::c_void;
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_create_sid_rediscluster(
+pub fn ps_create_sid_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
+    unsafe {
     let mut c: *mut redisCluster = *mod_data as *mut redisCluster;
     let mut reply: *mut clusterReply = ::core::ptr::null_mut::<clusterReply>();
     let mut sid: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2885,11 +2908,13 @@ pub unsafe fn ps_create_sid_rediscluster(
         sid = ::core::ptr::null_mut::<zend_string>();
     }
     return sid;
+    }
 }
-pub unsafe fn ps_validate_sid_rediscluster(
+pub fn ps_validate_sid_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut redisCluster = *mod_data as *mut redisCluster;
     let mut reply: *mut clusterReply = ::core::ptr::null_mut::<clusterReply>();
     let mut res: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
@@ -2944,13 +2969,15 @@ pub unsafe fn ps_validate_sid_rediscluster(
         cluster_free_reply(reply, 1 as ::core::ffi::c_int);
     }
     return res as zend_result;
+    }
 }
-pub unsafe fn ps_update_timestamp_rediscluster(
+pub fn ps_update_timestamp_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut redisCluster = *mod_data as *mut redisCluster;
     let mut reply: *mut clusterReply = ::core::ptr::null_mut::<clusterReply>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -3005,13 +3032,15 @@ pub unsafe fn ps_update_timestamp_rediscluster(
         return ps_write_rediscluster(mod_data, key, val, maxlifetime);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_read_rediscluster(
+pub fn ps_read_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut redisCluster = *mod_data as *mut redisCluster;
     let mut reply: *mut clusterReply = ::core::ptr::null_mut::<clusterReply>();
     let mut compressed_buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3092,13 +3121,15 @@ pub unsafe fn ps_read_rediscluster(
     }
     cluster_free_reply(reply, 1 as ::core::ffi::c_int);
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_write_rediscluster(
+pub fn ps_write_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut redisCluster = *mod_data as *mut redisCluster;
     let mut reply: *mut clusterReply = ::core::ptr::null_mut::<clusterReply>();
     let mut sval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3146,11 +3177,13 @@ pub unsafe fn ps_write_rediscluster(
     }
     cluster_free_reply(reply, 1 as ::core::ffi::c_int);
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_delete_rediscluster(
+pub fn ps_delete_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut redisCluster = *mod_data as *mut redisCluster;
     let mut reply: *mut clusterReply = ::core::ptr::null_mut::<clusterReply>();
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -3180,16 +3213,19 @@ pub unsafe fn ps_delete_rediscluster(
     }
     cluster_free_reply(reply, 1 as ::core::ffi::c_int);
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_close_rediscluster(
+pub fn ps_close_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut redisCluster = *mod_data as *mut redisCluster;
     if php_zend_type_core::ptr_is_present(c.is_null()) {
         cluster_free(c, 1 as ::core::ffi::c_int);
         *mod_data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     }
     return SUCCESS;
+    }
 }
 pub fn ps_gc_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,

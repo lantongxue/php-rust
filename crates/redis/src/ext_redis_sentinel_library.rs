@@ -361,7 +361,8 @@ unsafe fn free_redis_sentinel_object(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*obj).std);
 }
-pub unsafe fn redis_sentinel_init_object_handlers() {
+pub fn redis_sentinel_init_object_handlers() {
+    unsafe {
     memcpy(
         redis_sentinel_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -372,10 +373,12 @@ pub unsafe fn redis_sentinel_init_object_handlers() {
     (*redis_sentinel_object_handlers.as_ptr()).free_obj = Some(
         free_redis_sentinel_object,
     );
+    }
 }
-pub unsafe fn create_sentinel_object(
+pub fn create_sentinel_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut redis_sentinel_object = _ecalloc(
         1 as size_t,
         (::core::mem::size_of::<redis_sentinel_object>() as size_t)
@@ -385,14 +388,16 @@ pub unsafe fn create_sentinel_object(
     object_properties_init(&raw mut (*obj).std, ce);
     (*obj).std.handlers = redis_sentinel_object_handlers.as_ptr();
     return &raw mut (*obj).std;
+    }
 }
-pub unsafe fn sentinel_mbulk_reply_zipped_assoc(
+pub fn sentinel_mbulk_reply_zipped_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
     mut z_tab: *mut zval,
     mut ctx: RedisCmdCtx,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut inbuf: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut i: ::core::ffi::c_int = 0;
     let mut nelem: ::core::ffi::c_int = 0;
@@ -488,6 +493,7 @@ pub unsafe fn sentinel_mbulk_reply_zipped_assoc(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

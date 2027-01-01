@@ -5,14 +5,17 @@ use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, realloc, strlen};
 pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
-pub unsafe fn xdebug_arg_ctor() -> *mut xdebug_arg {
+pub fn xdebug_arg_ctor() -> *mut xdebug_arg {
+    unsafe {
     let mut tmp: *mut xdebug_arg = malloc(::core::mem::size_of::<xdebug_arg>() as size_t)
         as *mut xdebug_arg;
     (*tmp).args = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     (*tmp).c = 0 as ::core::ffi::c_int;
     return tmp;
+    }
 }
-pub unsafe fn xdebug_arg_dtor(mut arg: *mut xdebug_arg) {
+pub fn xdebug_arg_dtor(mut arg: *mut xdebug_arg) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*arg).c {
@@ -23,13 +26,15 @@ pub unsafe fn xdebug_arg_dtor(mut arg: *mut xdebug_arg) {
         free((*arg).args as *mut ::core::ffi::c_void);
     }
     free(arg as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_join(
+pub fn xdebug_join(
     mut delim: *const ::core::ffi::c_char,
     mut args: *mut xdebug_arg,
     mut begin: ::core::ffi::c_int,
     mut end: ::core::ffi::c_int,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut ret: *mut xdebug_str = xdebug_str_new();
     if begin < 0 as ::core::ffi::c_int {
@@ -46,13 +51,15 @@ pub unsafe fn xdebug_join(
     }
     xdebug_str_add(ret, *(*args).args.offset(end as isize), 0 as ::core::ffi::c_int);
     return ret;
+    }
 }
-pub unsafe fn xdebug_explode(
+pub fn xdebug_explode(
     mut delim: *const ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
     mut args: *mut xdebug_arg,
     mut limit: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut p1: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut p2: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut endp: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -142,13 +149,15 @@ pub unsafe fn xdebug_explode(
                 as i32 as ::core::ffi::c_char;
         }
     };
+    }
 }
-pub unsafe fn xdebug_memnstr(
+pub fn xdebug_memnstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
     mut needle_len: ::core::ffi::c_int,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = haystack;
     let mut first: ::core::ffi::c_char = *needle;
     end = end.offset(-(needle_len as isize));
@@ -170,6 +179,7 @@ pub unsafe fn xdebug_memnstr(
         p = p.offset(1);
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

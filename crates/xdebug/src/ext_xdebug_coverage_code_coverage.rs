@@ -701,9 +701,10 @@ unsafe fn xdebug_coverage_line_dtor(mut data: *mut ::core::ffi::c_void) {
     let mut line: *mut xdebug_coverage_line = data as *mut xdebug_coverage_line;
     free(line as *mut ::core::ffi::c_void);
 }
-pub unsafe fn xdebug_coverage_file_ctor(
+pub fn xdebug_coverage_file_ctor(
     mut filename: *mut zend_string,
 ) -> *mut xdebug_coverage_file {
+    unsafe {
     let mut file: *mut xdebug_coverage_file = ::core::ptr::null_mut::<
         xdebug_coverage_file,
     >();
@@ -726,6 +727,7 @@ pub unsafe fn xdebug_coverage_file_ctor(
     );
     (*file).has_branch_info = 0 as ::core::ffi::c_int;
     return file;
+    }
 }
 unsafe fn xdebug_coverage_file_dtor(mut data: *mut ::core::ffi::c_void) {
     let mut file: *mut xdebug_coverage_file = data as *mut xdebug_coverage_file;
@@ -747,9 +749,10 @@ pub unsafe extern "C" fn xdebug_coverage_function_ctor(
     (*function).branch_info = ::core::ptr::null_mut::<xdebug_branch_info>();
     return function;
 }
-pub unsafe fn xdebug_coverage_function_dtor(
+pub fn xdebug_coverage_function_dtor(
     mut data: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut function: *mut xdebug_coverage_function = data
         as *mut xdebug_coverage_function;
     if !(*function).branch_info.is_null() {
@@ -757,6 +760,7 @@ pub unsafe fn xdebug_coverage_function_dtor(
     }
     free((*function).name as *mut ::core::ffi::c_void);
     free(function as *mut ::core::ffi::c_void);
+    }
 }
 unsafe fn xdebug_func_format(
     mut buffer: *mut ::core::ffi::c_char,
@@ -1619,10 +1623,11 @@ unsafe fn xdebug_prefill_code_coverage(mut op_array: *mut zend_op_array) {
     (*xdebug_globals.as_ptr()).globals.coverage.prefill_class_count = (*(*compiler_globals.as_ptr()).class_table)
         .nNumUsed as size_t;
 }
-pub unsafe fn xdebug_code_coverage_start_of_function(
+pub fn xdebug_code_coverage_start_of_function(
     mut op_array: *mut zend_op_array,
     mut function_name: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut path: *mut xdebug_path = xdebug_path_new(
         ::core::ptr::null_mut::<xdebug_path>(),
     );
@@ -1668,12 +1673,14 @@ pub unsafe fn xdebug_code_coverage_start_of_function(
         .last_branch_nr
         .offset((*(*xdebug_globals.as_ptr()).globals.base.stack).count as isize) = -(1
         as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn xdebug_code_coverage_end_of_function(
+pub fn xdebug_code_coverage_end_of_function(
     mut op_array: *mut zend_op_array,
     mut filename: *mut zend_string,
     mut function_name: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut str: xdebug_str = xdebug_str {
         l: 0 as size_t,
         a: 0 as size_t,
@@ -1699,6 +1706,7 @@ pub unsafe fn xdebug_code_coverage_end_of_function(
         free(str.d as *mut ::core::ffi::c_void);
     }
     xdebug_path_free(path);
+    }
 }
 pub fn zif_xdebug_start_code_coverage(
     mut execute_data: *mut zend_execute_data,
@@ -2297,11 +2305,12 @@ pub unsafe extern "C" fn xdebug_init_coverage_globals(
     (*xg).dead_code_last_start_id = 1 as ::core::ffi::c_long;
     (*xg).code_coverage_filter_offset = zend_xdebug_filter_offset.get() as ::core::ffi::c_long;
 }
-pub unsafe fn xdebug_coverage_count_line_if_active(
+pub fn xdebug_coverage_count_line_if_active(
     mut op_array: *mut zend_op_array,
     mut file: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int)
         && (*op_array)
             .reserved[(*xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset
@@ -2314,6 +2323,7 @@ pub unsafe fn xdebug_coverage_count_line_if_active(
             0 as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
+    }
     }
 }
 #[no_mangle]
@@ -2329,10 +2339,11 @@ pub unsafe extern "C" fn xdebug_coverage_count_line_if_branch_check_active(
         xdebug_coverage_count_line_if_active(op_array, file, lineno);
     }
 }
-pub unsafe fn xdebug_coverage_record_if_active(
+pub fn xdebug_coverage_record_if_active(
     mut execute_data: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     if (*op_array)
         .reserved[(*xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset as usize]
         .is_null()
@@ -2341,13 +2352,16 @@ pub unsafe fn xdebug_coverage_record_if_active(
     {
         xdebug_print_opcode_info(execute_data, (*execute_data).opline);
     }
+    }
 }
-pub unsafe fn xdebug_coverage_compile_file(mut op_array: *mut zend_op_array) {
+pub fn xdebug_coverage_compile_file(mut op_array: *mut zend_op_array) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int)
         && (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_unused as ::core::ffi::c_int
             != 0 && php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
     {
         xdebug_prefill_code_coverage(op_array);
+    }
     }
 }
 #[no_mangle]
@@ -2413,7 +2427,8 @@ pub unsafe extern "C" fn xdebug_coverage_execute_ex_end(
     free(tmp_function_name as *mut ::core::ffi::c_void);
     zend_string_release(tmp_filename as *mut zend_string);
 }
-pub unsafe fn xdebug_coverage_init_oparray(mut op_array: *mut zend_op_array) {
+pub fn xdebug_coverage_init_oparray(mut op_array: *mut zend_op_array) {
+    unsafe {
     let mut tmp_fse: function_stack_entry = _function_stack_entry {
         function: _xdebug_func {
             object_class: ::core::ptr::null_mut::<zend_string>(),
@@ -2483,6 +2498,7 @@ pub unsafe fn xdebug_coverage_init_oparray(mut op_array: *mut zend_op_array) {
     (*op_array)
         .reserved[(*xdebug_globals.as_ptr()).globals.coverage.code_coverage_filter_offset
         as usize] = tmp_fse.filtered_code_coverage as size_t as *mut ::core::ffi::c_void;
+    }
 }
 unsafe fn xdebug_switch_handler(
     mut execute_data: *mut zend_execute_data,
@@ -2586,10 +2602,11 @@ unsafe fn xdebug_fiber_switch_coverage_observer(
     (*xdebug_globals.as_ptr()).globals.coverage.paths_stack = current_path_info;
     zend_string_release(to_key as *mut zend_string);
 }
-pub unsafe fn xdebug_coverage_minit(
+pub fn xdebug_coverage_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     zend_xdebug_cc_run_offset.set(zend_get_resource_handle(XDEBUG_NAME.as_ptr()));
     zend_xdebug_filter_offset.set(zend_get_resource_handle(XDEBUG_NAME.as_ptr()));
@@ -3143,11 +3160,13 @@ pub unsafe fn xdebug_coverage_minit(
     zend_observer_fiber_switch_register(
         Some(unsafe { ::core::mem::transmute::<*const (), _>(xdebug_fiber_switch_coverage_observer as *const ()) }),
     );
+    }
 }
-pub unsafe fn xdebug_coverage_register_constants(
+pub fn xdebug_coverage_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     zend_register_long_constant(
         b"XDEBUG_CC_UNUSED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
@@ -3172,8 +3191,10 @@ pub unsafe fn xdebug_coverage_register_constants(
         0 as ::core::ffi::c_int | (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-pub unsafe fn xdebug_coverage_rinit() {
+pub fn xdebug_coverage_rinit() {
+    unsafe {
     xdebug_disable_opcache_optimizer();
     (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active = false;
     (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info = xdebug_hash_alloc(
@@ -3223,8 +3244,10 @@ pub unsafe fn xdebug_coverage_rinit() {
     (*xdebug_globals.as_ptr()).globals.coverage.branches.last_branch_nr = ::core::ptr::null_mut::<
         ::core::ffi::c_int,
     >();
+    }
 }
-pub unsafe fn xdebug_coverage_post_deactivate() {
+pub fn xdebug_coverage_post_deactivate() {
+    unsafe {
     (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active = false;
     xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info);
     (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info = ::core::ptr::null_mut::<
@@ -3263,6 +3286,7 @@ pub unsafe fn xdebug_coverage_post_deactivate() {
         (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename = ::core::ptr::null_mut::<
             zend_string,
         >();
+    }
     }
 }
 pub const XDEBUG_NAME: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"Xdebug\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

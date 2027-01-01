@@ -3,12 +3,13 @@ use php_zend_helpers::sys::{__errno_location};
 
 pub type size_t = usize;
 pub type u8_0 = ::core::ffi::c_uchar;
-pub unsafe fn lzf_decompress(
+pub fn lzf_decompress(
     in_data: *const ::core::ffi::c_void,
     mut in_len: ::core::ffi::c_uint,
     mut out_data: *mut ::core::ffi::c_void,
     mut out_len: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut ip: *const u8_0 = in_data as *const u8_0;
     let mut op: *mut u8_0 = out_data as *mut u8_0;
     let in_end: *const u8_0 = ip.offset(in_len as isize);
@@ -682,4 +683,5 @@ pub unsafe fn lzf_decompress(
     }
     return op.offset_from(out_data as *mut u8_0) as ::core::ffi::c_long
         as ::core::ffi::c_uint;
+    }
 }

@@ -429,13 +429,14 @@ unsafe fn xdebug_object_element_export(
     *fresh0 += 1;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn xdebug_var_export_line(
+pub fn xdebug_var_export_line(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,
     mut level: ::core::ffi::c_int,
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) {
+    unsafe {
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut num: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -891,12 +892,14 @@ pub unsafe fn xdebug_var_export_line(
             );
         }
     };
+    }
 }
-pub unsafe fn xdebug_get_zval_value_line(
+pub fn xdebug_get_zval_value_line(
     mut val: *mut zval,
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut str: *mut xdebug_str = xdebug_str_new();
     let mut default_options: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent(options.is_null()) {
@@ -915,6 +918,7 @@ pub unsafe fn xdebug_get_zval_value_line(
         free(options as *mut ::core::ffi::c_void);
     }
     return str;
+    }
 }
 
 
