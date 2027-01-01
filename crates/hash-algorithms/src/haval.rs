@@ -89,7 +89,7 @@ pub struct HavalContext {
     pub buffer: [u8; 128],
     pub passes: i8,
     pub output: i16,
-    pub transform: Option<unsafe extern "C" fn(*mut u32, *const u8)>,
+    pub transform: Option<extern "C" fn(*mut u32, *const u8)>,
 }
 
 impl HavalContext {

@@ -18607,7 +18607,7 @@ pub fn zend_jit_needs_arg_dtor(
 //     address only), zend_free_extra_named_params
 //     (zend_execute.h:449, address only),
 //     zend_execute_internal.get() (zend_execute.h:35,
-//     static mut Option<unsafe extern "C" fn
+//     static mut Option<extern "C" fn
 //     (*mut c_void, *mut zval)>, zend_interrupt_
 //     function shape; tested and address taken),
 //     zend_get_func_info (Optimizer/zend_func_

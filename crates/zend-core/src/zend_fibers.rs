@@ -749,7 +749,7 @@ pub fn zend_fiber_init_context(
         stack,
         (*(*context).stack).size,
         ::core::mem::transmute::<
-            Option<unsafe extern "C" fn(boost_context_data) -> !>,
+            Option<extern "C" fn(boost_context_data) -> !>,
             php_zend_layout::OptRustFn1<boost_context_data, ()>,
         >(Some(
             zend_fiber_trampoline,

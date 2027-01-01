@@ -3780,7 +3780,7 @@ fn main_0(
                 zend_signal(
                     SIGHUP,
                     ::core::mem::transmute::<
-                        Option<unsafe extern "C" fn(::core::ffi::c_int) -> !>,
+                        Option<extern "C" fn(::core::ffi::c_int) -> !>,
                         php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
                     >(
                         Some(

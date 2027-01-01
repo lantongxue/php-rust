@@ -205,8 +205,8 @@ impl<DocPtr, NodePtr, Str> Clone for PhpLibxmlDocumentHandlers<DocPtr, NodePtr, 
 /// php_libxml_private_data_header (ext/libxml/libxml.h).
 #[repr(C)]
 pub struct PhpLibxmlPrivateDataHeader<NodePtr> {
-    pub dtor: Option<unsafe extern "C" fn(*mut Self)>,
-    pub ns_hook: Option<unsafe extern "C" fn(*mut Self, NodePtr)>,
+    pub dtor: Option<extern "C" fn(*mut Self)>,
+    pub ns_hook: Option<extern "C" fn(*mut Self, NodePtr)>,
 }
 impl<NodePtr> Copy for PhpLibxmlPrivateDataHeader<NodePtr> {}
 impl<NodePtr> Clone for PhpLibxmlPrivateDataHeader<NodePtr> {

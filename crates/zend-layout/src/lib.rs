@@ -22249,7 +22249,7 @@ pub type ToZvalReadField<Zval, ResContext> = unsafe extern "C" fn(*const core::f
 pub type CalculateReqSpace<Zval, SerContext> = unsafe extern "C" fn(*const Zval, *mut SerContext,) -> usize;
 pub type ReadStreamT = OptRustFn2<*mut core::ffi::c_void, usize, *const u8>;
 pub type SkipStreamT = OptRustFn2<*mut core::ffi::c_void, usize, ()>;
-pub type ApplyFuncArgsT<Zval, ZendHashKey> = Option<unsafe extern "C" fn(*mut Zval, core::ffi::c_int, ::core::ffi::VaList, *mut ZendHashKey,) -> core::ffi::c_int>;
+pub type ApplyFuncArgsT<Zval, ZendHashKey> = Option<extern "C" fn(*mut Zval, core::ffi::c_int, ::core::ffi::VaList, *mut ZendHashKey,) -> core::ffi::c_int>;
 pub type XMLEndNamespaceDeclHandler<XMLChar> = OptRustFn2<*mut core::ffi::c_void, *const XMLChar, ()>;
 pub type XMLStartNamespaceDeclHandler<XMLChar> = OptRustFn3<*mut core::ffi::c_void, *const XMLChar, *const XMLChar, ()>;
 pub type XMLExternalEntityRefHandler<XMLParser, XMLChar> = OptRustFn5<XMLParser, *const XMLChar, *const XMLChar, *const XMLChar, *const XMLChar, core::ffi::c_int>;
@@ -22276,7 +22276,7 @@ pub type AllocFunc<Voidpf, UInt> = OptRustFn3<Voidpf, UInt, UInt, Voidpf>;
 pub type FreeFunc<Voidpf> = OptRustFn2<Voidpf, Voidpf, ()>;
 pub type ZendAstApplyFunc<ZendAst> = OptRustFn2<*mut *mut ZendAst, *mut core::ffi::c_void, ()>;
 pub type ZendOpArrayFuncT<ZendOpArray> = OptRustFn2<*mut ZendOpArray, *mut core::ffi::c_void, ()>;
-pub type LlistApplyWithArgsFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, core::ffi::c_int, ::core::ffi::VaList) -> ()>;
+pub type LlistApplyWithArgsFuncT = Option<extern "C" fn(*mut core::ffi::c_void, core::ffi::c_int, ::core::ffi::VaList) -> ()>;
 pub type ZendNeedsLiveRangeCb<ZendOpArray, ZendOp> = OptRustFn2<*mut ZendOpArray, *mut ZendOp, bool>;
 
 /// Nominal _mbfl_convert_filter (round 160): breaks the alias cycle
