@@ -1214,18 +1214,16 @@ fn zend_ast_create_cast(
     }
 #[inline(always)]
 fn zend_ast_list_rtrim(mut ast: *mut zend_ast) -> *mut zend_ast {
-    unsafe {
     let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
-    if crate::zend_type_core::value_is_nonzero((*list).children)
-        && (*(&raw mut (*list).child as *mut *mut zend_ast)
-            .offset((*list).children.wrapping_sub(1 as uint32_t) as isize))
+    if crate::zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(list).children)
+        && php_zend_helpers::ptr_mut((&raw mut php_zend_helpers::ptr_mut(list).child as *mut *mut zend_ast)
+            .wrapping_offset(php_zend_helpers::ptr_mut(list).children.wrapping_sub(1 as uint32_t) as isize))
         .is_null()
     {
-        (*list).children = (*list).children.wrapping_sub(1);
+        php_zend_helpers::ptr_mut(list).children = php_zend_helpers::ptr_mut(list).children.wrapping_sub(1);
     }
     return ast;
     }
-}
 pub const ZEND_ADD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_SUB: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_MUL: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

@@ -851,13 +851,11 @@ fn socket_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut socket_0: *mut php_socket = socket_from_obj(object);
-    *table = &raw mut (*socket_0).zstream;
-    *n = 1 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_write(table, &raw mut php_zend_helpers::ptr_mut(socket_0).zstream);
+    php_zend_helpers::ptr_write(n, 1 as ::core::ffi::c_int);
     return zend_std_get_properties(object);
     }
-}
 pub static address_info_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);

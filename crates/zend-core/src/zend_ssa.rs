@@ -6235,17 +6235,15 @@ fn zend_ssa_remove_use_of_phi_source(
     mut source: ::core::ffi::c_int,
     mut next_use_phi: *mut zend_ssa_phi,
 ) {
-    unsafe {
     let mut cur: *mut *mut zend_ssa_phi =
-        &raw mut (*(*ssa).vars.offset(source as isize)).phi_use_chain;
-    while crate::zend_type_core::ptr_is_present((*cur).is_null()) && *cur != phi {
-        cur = zend_ssa_next_use_phi_ptr(ssa, source, *cur);
+        &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(source as isize)).phi_use_chain;
+    while crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(cur).is_null()) && php_zend_helpers::ptr_read(cur) != phi {
+        cur = zend_ssa_next_use_phi_ptr(ssa, source, php_zend_helpers::ptr_read(cur));
     }
-    if crate::zend_type_core::ptr_is_present((*cur).is_null()) {
-        *cur = next_use_phi;
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(cur).is_null()) {
+        php_zend_helpers::ptr_write(cur, next_use_phi);
     }
     }
-}
 fn zend_ssa_remove_uses_of_phi_sources(
     mut ssa: *mut zend_ssa,
     mut phi: *mut zend_ssa_phi,
@@ -6352,14 +6350,12 @@ fn zend_ssa_remove_phi_source(
     }
 }
 pub fn zend_ssa_remove_phi(mut ssa: *mut zend_ssa, mut phi: *mut zend_ssa_phi) {
-    unsafe {
     zend_ssa_remove_uses_of_phi_sources(ssa, phi);
     zend_ssa_remove_phi_from_block(ssa, phi);
-    let ref mut fresh23 = (*(*ssa).vars.offset((*phi).ssa_var as isize)).definition_phi;
-    *fresh23 = ::core::ptr::null_mut::<zend_ssa_phi>();
-    (*phi).ssa_var = -(1 as ::core::ffi::c_int);
+    let ref mut fresh23 = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut(phi).ssa_var as isize)).definition_phi;
+    php_zend_helpers::ptr_write(fresh23, ::core::ptr::null_mut::<zend_ssa_phi>());
+    php_zend_helpers::ptr_mut(phi).ssa_var = -(1 as ::core::ffi::c_int);
     }
-}
 pub fn zend_ssa_remove_uses_of_var(
     mut ssa: *mut zend_ssa,
     mut var_num: ::core::ffi::c_int,

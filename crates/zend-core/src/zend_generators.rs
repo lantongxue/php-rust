@@ -2546,12 +2546,10 @@ fn zend_generator_iterator_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
-    *table = &raw mut (*iterator).data as *mut zval;
-    *n = 1 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_write(table, &raw mut php_zend_helpers::ptr_mut(iterator).data as *mut zval);
+    php_zend_helpers::ptr_write(n, 1 as ::core::ffi::c_int);
     return ::core::ptr::null_mut::<HashTable>();
     }
-}
 static zend_generator_iterator_functions: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(

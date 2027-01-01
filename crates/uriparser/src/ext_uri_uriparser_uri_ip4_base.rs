@@ -12,26 +12,24 @@ pub extern "C" fn uriStackToOctet(
     mut parser: *mut UriIp4Parser,
     mut octet: *mut ::core::ffi::c_uchar,
 ) {
-    unsafe {
-    match (*parser).stackCount as ::core::ffi::c_int {
+    match php_zend_helpers::ptr_mut(parser).stackCount as ::core::ffi::c_int {
         1 => {
-            *octet = (*parser).stackOne;
+            php_zend_helpers::ptr_write(octet, php_zend_helpers::ptr_mut(parser).stackOne);
         }
         2 => {
-            *octet = ((*parser).stackOne as ::core::ffi::c_int * 10 as ::core::ffi::c_int
-                + (*parser).stackTwo as ::core::ffi::c_int) as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_write(octet, (php_zend_helpers::ptr_mut(parser).stackOne as ::core::ffi::c_int * 10 as ::core::ffi::c_int
+                + php_zend_helpers::ptr_mut(parser).stackTwo as ::core::ffi::c_int) as ::core::ffi::c_uchar);
         }
         3 => {
-            *octet = ((*parser).stackOne as ::core::ffi::c_int
+            php_zend_helpers::ptr_write(octet, (php_zend_helpers::ptr_mut(parser).stackOne as ::core::ffi::c_int
                 * 100 as ::core::ffi::c_int
-                + (*parser).stackTwo as ::core::ffi::c_int * 10 as ::core::ffi::c_int
-                + (*parser).stackThree as ::core::ffi::c_int) as ::core::ffi::c_uchar;
+                + php_zend_helpers::ptr_mut(parser).stackTwo as ::core::ffi::c_int * 10 as ::core::ffi::c_int
+                + php_zend_helpers::ptr_mut(parser).stackThree as ::core::ffi::c_int) as ::core::ffi::c_uchar);
         }
         _ => {}
     }
-    (*parser).stackCount = 0 as ::core::ffi::c_uchar;
+    php_zend_helpers::ptr_mut(parser).stackCount = 0 as ::core::ffi::c_uchar;
     }
-}
 #[no_mangle]
 pub extern "C" fn uriPushToStack(
     mut parser: *mut UriIp4Parser,

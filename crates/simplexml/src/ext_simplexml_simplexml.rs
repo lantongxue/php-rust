@@ -2994,14 +2994,12 @@ fn sxe_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     sxe = php_sxe_fetch_object(object);
-    *table = &raw mut (*sxe).tmp;
-    *n = 1 as ::core::ffi::c_int;
-    return (*sxe).properties;
+    php_zend_helpers::ptr_write(table, &raw mut php_zend_helpers::ptr_mut(sxe).tmp);
+    php_zend_helpers::ptr_write(n, 1 as ::core::ffi::c_int);
+    return php_zend_helpers::ptr_mut(sxe).properties;
     }
-}
 fn sxe_get_properties(mut object: *mut zend_object) -> *mut HashTable {
     return sxe_get_prop_hash(object, 0 as ::core::ffi::c_int);
     }

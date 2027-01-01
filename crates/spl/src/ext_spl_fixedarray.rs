@@ -3526,11 +3526,9 @@ fn spl_fixedarray_it_get_current_key(
     php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
 fn spl_fixedarray_it_move_forward(mut iter: *mut zend_object_iterator) {
-    unsafe {
-    let ref mut fresh6 = (*(iter as *mut spl_fixedarray_it)).current;
-    *fresh6 += 1;
+    let ref mut fresh6 = php_zend_helpers::ptr_mut((iter as *mut spl_fixedarray_it)).current;
+    *php_zend_helpers::ptr_mut(fresh6) += 1;
     }
-}
 static spl_fixedarray_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(spl_fixedarray_it_dtor),

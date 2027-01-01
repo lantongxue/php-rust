@@ -1382,11 +1382,9 @@ fn xsl_object_set_data(
     mut obj: *mut ::core::ffi::c_void,
     mut wrapper: *mut zval,
 ) {
-    unsafe {
-    let ref mut fresh0 = (*(obj as xsltStylesheetPtr))._private;
-    *fresh0 = wrapper as *mut ::core::ffi::c_void;
+    let ref mut fresh0 = php_zend_helpers::ptr_mut((obj as xsltStylesheetPtr))._private;
+    php_zend_helpers::ptr_write(fresh0, wrapper as *mut ::core::ffi::c_void);
     }
-}
 #[no_mangle]
 pub extern "C" fn php_xsl_set_object(
     mut wrapper: *mut zval,

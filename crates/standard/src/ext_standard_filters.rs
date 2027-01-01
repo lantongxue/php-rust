@@ -2049,19 +2049,17 @@ fn php_conv_get_uint_prop_ex(
     mut field_name: *mut ::core::ffi::c_char,
     mut field_name_len: size_t,
 ) -> php_conv_err_t {
-    unsafe {
     let mut l: zend_ulong = 0;
     let mut err: php_conv_err_t = PHP_CONV_ERR_SUCCESS;
-    *pretval = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_write(pretval, 0 as ::core::ffi::c_uint);
     err = php_conv_get_ulong_prop_ex(ht, &raw mut l, field_name, field_name_len);
     if err as ::core::ffi::c_uint
         == PHP_CONV_ERR_SUCCESS as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        *pretval = l as ::core::ffi::c_uint;
+        php_zend_helpers::ptr_write(pretval, l as ::core::ffi::c_uint);
     }
     return err;
     }
-}
 fn php_conv_open(
     mut conv_mode: ::core::ffi::c_int,
     mut options: *const HashTable,

@@ -3740,12 +3740,10 @@ fn spl_array_it_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
-    *n = 1 as ::core::ffi::c_int;
-    *table = &raw mut (*iter).data as *mut zval;
+    php_zend_helpers::ptr_write(n, 1 as ::core::ffi::c_int);
+    php_zend_helpers::ptr_write(table, &raw mut php_zend_helpers::ptr_mut(iter).data as *mut zval);
     return ::core::ptr::null_mut::<HashTable>();
     }
-}
 static spl_array_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(spl_array_it_dtor),

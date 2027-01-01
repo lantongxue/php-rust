@@ -1433,11 +1433,9 @@ pub fn xdebug_lib_get_active_data() -> *mut zend_execute_data {
     return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_execute_data;
 }
 pub fn xdebug_lib_get_active_func_oparray() -> *mut zend_op_array {
-    unsafe {
-    return &raw mut (*(*(*xdebug_globals.as_ptr()).globals.library.active_execute_data).func)
+    return &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.active_execute_data).func)
         .op_array;
     }
-}
 pub fn xdebug_lib_get_active_stack_entry() -> *mut function_stack_entry {
     return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_stack_entry;
 }

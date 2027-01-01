@@ -1790,13 +1790,11 @@ fn zend_mm_free_large(
     mut page_num: ::core::ffi::c_int,
     mut pages_count: ::core::ffi::c_int,
 ) {
-    unsafe {
-    (*heap).size = (*heap)
+    php_zend_helpers::ptr_mut(heap).size = php_zend_helpers::ptr_mut(heap)
         .size
         .wrapping_sub((pages_count * ZEND_MM_PAGE_SIZE) as size_t);
     zend_mm_free_pages(heap, chunk, page_num, pages_count);
     }
-}
 #[inline(always)]
 fn zend_mm_small_size_to_bit(
     mut size: ::core::ffi::c_int,
@@ -2548,7 +2546,6 @@ fn zend_mm_free_huge(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut size: size_t = 0;
     if !(ptr as size_t
         & ((2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
@@ -2562,10 +2559,9 @@ fn zend_mm_free_huge(
     }
     size = zend_mm_del_huge_block(heap, ptr);
     zend_mm_chunk_free(heap, ptr, size);
-    (*heap).real_size = (*heap).real_size.wrapping_sub(size);
-    (*heap).size = (*heap).size.wrapping_sub(size);
+    php_zend_helpers::ptr_mut(heap).real_size = php_zend_helpers::ptr_mut(heap).real_size.wrapping_sub(size);
+    php_zend_helpers::ptr_mut(heap).size = php_zend_helpers::ptr_mut(heap).size.wrapping_sub(size);
     }
-}
 fn zend_mm_refresh_key(mut heap: *mut zend_mm_heap) {
     unsafe {
     zend_random_bytes_insecure

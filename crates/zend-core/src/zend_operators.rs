@@ -7104,20 +7104,18 @@ fn zend_print_i64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: int64_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     if crate::zend_type_core::value_is_negative(num) {
         let mut result: *mut ::core::ffi::c_char = zend_print_u64_to_buf(
             buf,
             (!(num as uint64_t)).wrapping_add(1 as uint64_t),
         );
-        result = result.offset(-1);
-        *result = '-' as i32 as ::core::ffi::c_char;
+        result = result.wrapping_offset(-1);
+        php_zend_helpers::ptr_write(result, '-' as i32 as ::core::ffi::c_char);
         return result;
     } else {
         return zend_print_u64_to_buf(buf, num as uint64_t)
     };
     }
-}
 pub fn zend_u64_to_str(mut num: uint64_t) -> *mut zend_string {
     unsafe {
     if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as u64) {

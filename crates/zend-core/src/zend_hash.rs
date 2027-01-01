@@ -10918,10 +10918,8 @@ pub extern "C" fn zend_hash_internal_pointer_reset_ex(
     mut ht: *const HashTable,
     mut pos: *mut HashPosition,
 ) {
-    unsafe {
-    *pos = _zend_hash_get_valid_pos(ht, 0 as HashPosition);
+    php_zend_helpers::ptr_write(pos, _zend_hash_get_valid_pos(ht, 0 as HashPosition));
     }
-}
 pub fn zend_hash_internal_pointer_end_ex(
     mut ht: *const HashTable,
     mut pos: *mut HashPosition,

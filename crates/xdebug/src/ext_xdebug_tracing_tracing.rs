@@ -586,20 +586,18 @@ fn xdebug_stop_trace() {
     }
 }
 pub fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
-    unsafe {
-    if !(!(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
-        && !(*xdebug_globals.as_ptr()).globals.tracing.trace_handler.is_null()
-        && (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).get_filename.is_some())
+    if !(!php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
+        && !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_handler.is_null()
+        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_handler).get_filename.is_some())
     {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    return (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_handler)
         .get_filename
         .expect(
             "non-null function pointer",
-        )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
+        )(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_context);
     }
-}
 pub fn zif_xdebug_start_trace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2157,11 +2155,9 @@ pub extern "C" fn xdebug_tracing_execute_internal_end(
 pub fn xdebug_tracing_save_trace_context(
     mut original_trace_context: *mut *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    *original_trace_context = (*xdebug_globals.as_ptr()).globals.tracing.trace_context;
-    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
+    php_zend_helpers::ptr_write(original_trace_context, php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_context);
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
     }
-}
 pub fn xdebug_tracing_restore_trace_context(
     mut original_trace_context: *mut ::core::ffi::c_void,
 ) {

@@ -794,16 +794,14 @@ pub fn ps_gc_files(
     mut maxlifetime: zend_long,
     mut nrdels: *mut zend_long,
 ) -> zend_long {
-    unsafe {
-    let mut data: *mut ps_files = *mod_data as *mut ps_files;
-    if php_zend_type_core::value_is_zero((*data).dirdepth) {
-        *nrdels = ps_files_cleanup_dir((*data).basedir, maxlifetime) as zend_long;
+    let mut data: *mut ps_files = php_zend_helpers::ptr_read(mod_data) as *mut ps_files;
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(data).dirdepth) {
+        php_zend_helpers::ptr_write(nrdels, ps_files_cleanup_dir(php_zend_helpers::ptr_mut(data).basedir, maxlifetime) as zend_long);
     } else {
-        *nrdels = -(1 as ::core::ffi::c_int) as zend_long;
+        php_zend_helpers::ptr_write(nrdels, -(1 as ::core::ffi::c_int) as zend_long);
     }
-    return *nrdels;
+    return php_zend_helpers::ptr_read(nrdels);
     }
-}
 pub fn ps_create_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {

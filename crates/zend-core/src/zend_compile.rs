@@ -22359,12 +22359,10 @@ fn zend_compile_const_expr_const(mut ast_ptr: *mut *mut zend_ast) {
     }
 }
 fn zend_compile_const_expr_magic_const(mut ast_ptr: *mut *mut zend_ast) {
-    unsafe {
-    let mut ast: *mut zend_ast = *ast_ptr;
+    let mut ast: *mut zend_ast = php_zend_helpers::ptr_read(ast_ptr);
     zend_ast_destroy(ast);
-    *ast_ptr = zend_ast_create_0(ZEND_AST_CONSTANT_CLASS as ::core::ffi::c_int as zend_ast_kind);
+    php_zend_helpers::ptr_write(ast_ptr, zend_ast_create_0(ZEND_AST_CONSTANT_CLASS as ::core::ffi::c_int as zend_ast_kind));
     }
-}
 fn zend_compile_const_expr_class_reference(mut class_ast: *mut zend_ast) {
     unsafe {
     if (*class_ast).kind as ::core::ffi::c_int == ZEND_AST_CLASS as ::core::ffi::c_int {

@@ -12655,7 +12655,6 @@ fn make_persistent_sdl_type_ref(
     mut ptr_map: *mut HashTable,
     mut bp_types: *mut HashTable,
 ) {
-    unsafe {
     let mut tmp: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
     tmp = zend_hash_str_find_ptr(
         ptr_map,
@@ -12663,12 +12662,11 @@ fn make_persistent_sdl_type_ref(
         ::core::mem::size_of::<sdlTypePtr>() as size_t,
     ) as sdlTypePtr;
     if php_zend_type_core::ptr_is_present(tmp.is_null()) {
-        *type_0 = tmp;
+        php_zend_helpers::ptr_write(type_0, tmp);
     } else {
-        zend_hash_next_index_insert_ptr(bp_types, *type_0 as *mut ::core::ffi::c_void);
+        zend_hash_next_index_insert_ptr(bp_types, php_zend_helpers::ptr_read(type_0) as *mut ::core::ffi::c_void);
     };
     }
-}
 fn make_persistent_sdl_encoder_ref(
     mut enc: *mut encodePtr,
     mut ptr_map: *mut HashTable,

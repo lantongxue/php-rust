@@ -942,22 +942,20 @@ fn zend_parse_arg_number_or_str(
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    unsafe {
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
         || zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int
         || zval_get_type(arg) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
     {
-        *dest = arg;
+        php_zend_helpers::ptr_write(dest, arg);
     } else if php_zend_type_core::value_is_nonzero(check_null as ::core::ffi::c_int)
         && (php_zend_type_core::value_is_one(zval_get_type(arg) as ::core::ffi::c_int))
     {
-        *dest = ::core::ptr::null_mut::<zval>();
+        php_zend_helpers::ptr_write(dest, ::core::ptr::null_mut::<zval>());
     } else {
         return zend_parse_arg_number_or_str_slow(arg, dest, arg_num)
     }
     return true_0 != 0;
     }
-}
 use php_zend_helpers::zend_parse_arg_str_ex;
 
 use php_zend_helpers::zend_parse_arg_str;

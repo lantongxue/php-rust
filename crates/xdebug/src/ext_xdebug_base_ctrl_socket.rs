@@ -987,16 +987,15 @@ fn is_control_socket_active() -> bool {
     }
 #[no_mangle]
 pub extern "C" fn xdebug_control_socket_dispatch() {
-    unsafe {
     if !is_control_socket_active() {
         return;
     }
-    match (*xdebug_globals.as_ptr()).settings.base.control_socket_granularity {
+    match php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).settings.base.control_socket_granularity {
         XDEBUG_CONTROL_SOCKET_OFF => return,
         XDEBUG_CONTROL_SOCKET_DEFAULT | XDEBUG_CONTROL_SOCKET_TIME => {
             if xdebug_get_nanotime()
-                < ((*xdebug_globals.as_ptr()).globals.base.control_socket_last_trigger
-                    + (*xdebug_globals.as_ptr()).settings.base.control_socket_threshold_ms
+                < (php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.control_socket_last_trigger
+                    + php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).settings.base.control_socket_threshold_ms
                         * 1000000 as zend_long) as uint64_t
             {
                 return;
@@ -1006,7 +1005,6 @@ pub extern "C" fn xdebug_control_socket_dispatch() {
     }
     xdebug_control_socket_handle();
     }
-}
 pub fn xdebug_control_socket_setup() {
     unsafe {
     let mut servaddr: *mut sockaddr_un = ::core::ptr::null_mut::<sockaddr_un>();

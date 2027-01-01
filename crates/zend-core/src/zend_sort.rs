@@ -15,10 +15,9 @@ pub fn zend_sort(
     cmp: compare_func_t,
     swp: swap_func_t,
 ) {
-    unsafe {
     let cmp_fn = cmp.expect("non-null function pointer");
     let swp_fn = swp.expect("non-null function pointer");
-    let at = |i: usize| (base as *mut ::core::ffi::c_char).offset((i * siz) as isize) as *mut ::core::ffi::c_void;
+    let at = |i: usize| (base as *mut ::core::ffi::c_char).wrapping_offset((i * siz) as isize) as *mut ::core::ffi::c_void;
     crate::zend_sort_core::sort(
         0,
         nmemb,
@@ -26,4 +25,3 @@ pub fn zend_sort(
         &mut |a, b| swp_fn(at(a), at(b)),
     );
     }
-}
