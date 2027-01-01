@@ -7675,3 +7675,41 @@ methods 等，锚点文件保留声明+no_mangle）。
 回调型 Rust 化、globals SyncCell 续；standard offset
 760 起。可并行分片：dl 登记表、handler 按扩展、
 globals 按名；应用验证推送单线。php-test 不刷新。
+
+## 第 202 轮（2027-01-01，globals SyncCell 续 + decl 改 use）
+b1 剩余 globals SyncCell 22 处/103 文件（closure/core/gc
+globals、hybrid halt/trampoline、zend_ce_*、zend_post_
+startup_cb/random_bytes/resolve_path/string_init_existing_
+interned 等，ALLOW_EXPORT 透明布局同符号；首验 harness
+限定路径赋值 z::zend_post_startup_cb 漏转手工修复留存）
+6a4ef4586+e409acdde offset800 双边同 40 过。
+b2 dom ns magic token 6 名声明改 use 定义（SyncStatic
+解引用）10 文件 21cba8a39 offset840 双边同 40 过；
+fpm_worker_all_pools 同法首验锚点型不符整批恢复留存，
+xsl 跨 crate 无依赖恢复留存。
+b3 mysqlnd object_factory_methods 声明改 use+SyncCell
+（ext_plugin/vio/result/ps 锚点恢复、def 保留 no_mangle
+供 ext_plugin 声明；allocator/plugin_xetters 声明改 use
+在 driver/result/ps 锚点型不符恢复，首验多行字段解引用
+误加/漏加手工修复留存）3c83916da offset880 双边同 40 过。
+b4 净 0 登记：clean unsafe 剥离 10 全为已登记恢复面
+（opcache eg 别名/hash+mbstring SIMD/zlib from_stream_mut
+逐波恢复）；IntlException_ce_ptr SyncCell 首验 intl
+ZendClassEntryV2 锚点型不符整批恢复；dead fixpoint 0。
+各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,165 持平（SyncCell/decl 改 use
+不消 unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
+static mut 505→455（-50）；extern "C" 2,961、no_mangle
+2,606、transmute 1,908、transmute_const 975、export_name
+83、*mut 241,538 持平；forbid 15+64、crate 98；VPS 剩
+10G/target 2.1G。尚未真正纯 Rust。
+登记：dl 217 不变（静态 199/不做 6/评估 12），get_module
+仅 dl_test/skeleton；handler OptRustFn 2,475/
+NominalZifHandler 525；extern static 声明余约 240 处，
+globals SyncCell 法可续（lexbor hash fn 指针/ffi_type/
+gdFont 等系统库声明为隔离面，锚点文件保留声明+no_mangle）。
+下一轮 dl 集成、handler 引用化、剩余 extern 值使用
+回调型 Rust 化、globals SyncCell 续；standard offset
+960 起。可并行分片：dl 登记表、handler 按扩展、
+globals 按名；应用验证推送单线。php-test 不刷新。
