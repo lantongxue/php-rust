@@ -7832,3 +7832,44 @@ NominalZifHandler 525；extern static 声明余约 180 处，
 回调型 Rust 化、globals decl use cast 桥续；standard
 offset 1680 起。可并行分片：dl 登记表、handler 按扩展、
 globals 按名；应用验证推送单线。php-test 不刷新。
+
+## 第 206 轮（2027-01-01，globals decl use cast 桥收尾 + 剥导出，4 批 + docs）
+b1 globals decl 改 use cast 桥 a3dbce508 offset1720
+双边同 26 过/14 跳（zend_compile_file/string、
+zend_execute_ex/internal、zend_autoload、
+zend_ce_arrayaccess、module_registry 6 文件；
+zend-core zend_execute/scanner 锚点变体整文件恢复、
+xdebug/spl/phar fn 型锚点 transmute_const cast 桥、
+首验 E0433 自 crate 路径与括号误改均留存修复；
+服务重启丢锁一次、树完好重获 HELD 只续 b1）。
+b2 basic_globals decl 改 use 9c63d2dcd offset1760
+双边同 21 过/1 失败/18 跳（standard var/unserializer
+2 文件、serialize 型 cast 桥；pcre 成环恢复、
+phpdbg_globals 锚点 17 错整文件恢复留存）。
+b3 mysqlnd methods/xdebug_handler decl 改 use
+ec0901421 offset1800 双边同 18 过/22 跳
+（object_factory 型 cast 桥）。
+b4 剥 static no_mangle 41 处 bf4249dfc offset1840
+双边同 0 过/3 失败/37 跳（redis fn 剥 36 值使用型
+不符整批恢复登记；dead 0、clean unsafe 10 已登记
+恢复面）。VPS 持锁 cargo clean：盘 9.6G→12G、
+target 2.4G 清除，轮末剩 12G/target 888M。
+各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,165 持平（decl use/剥导出
+不消 unsafe 定义，不冒充消除）；static mut 277→254；
+no_mangle 2,606→2,565；extern "C" 2,961、
+transmute 1,908→1,916、transmute_const 975→983
+（cast 桥隔离包装 +8）；export_name 83、*mut 241,533；
+forbid 15+64、crate 98。尚未真正纯 Rust。
+登记：dl 217 不变（静态 199/不做 6/评估 12），
+get_module 仅 dl_test/skeleton；handler OptRustFn
+2,450/NominalZifHandler 525、zif 2,179 + zim 2,849
+定义仍 unsafe fn 指针表型。
+**转段（主聊天合看纠偏，2027-01-01）**：static mut
+收益递减（205 轮 -25）、unsafe 本身连续多轮持平，
+handler 表与 dl 集成未动；第 207 轮起强制转段：
+handler 引用化与 dl 集成放第一批，static mut/
+globals 只作顺手项，不再整轮追尾巴。standard
+offset 1880 起。可并行分片：dl 登记表、handler
+按扩展；应用验证推送单线。php-test 不刷新。
