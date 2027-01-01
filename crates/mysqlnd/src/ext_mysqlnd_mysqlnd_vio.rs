@@ -2138,7 +2138,6 @@ unsafe fn mysqlnd_mysqlnd_vio_has_valid_stream_pub(vio: *const MYSQLND_VIO) -> b
         0 as ::core::ffi::c_int
     } != 0;
 }
-#[no_mangle]
 pub static mysqlnd_mysqlnd_vio_methods: php_zend_helpers::SyncCell<st_mysqlnd_vio_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_vio_methods {
         init: Some(

@@ -1194,7 +1194,6 @@ unsafe fn mysqlnd_mysqlnd_error_info_set_client_error_pub(
         (*(*info).m).reset.expect("non-null function pointer")(info);
     };
 }
-#[no_mangle]
 pub static mysqlnd_mysqlnd_error_info_methods: php_zend_helpers::SyncCell<st_mysqlnd_error_info_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_error_info_methods {
         reset: Some(
@@ -4083,7 +4082,6 @@ pub unsafe fn mysqlnd_mysqlnd_conn_data_stmt_init_pub(
         .expect("non-null function pointer")(conn);
     return ret;
 }
-#[no_mangle]
 pub static mysqlnd_mysqlnd_conn_data_methods: php_zend_helpers::SyncCell<st_mysqlnd_conn_data_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_conn_data_methods {
         connect: Some(
@@ -4411,7 +4409,6 @@ unsafe fn mysqlnd_mysqlnd_conn_close_pub(
     (*(*conn_handle).m).dtor.expect("non-null function pointer")(conn_handle);
     return ret;
 }
-#[no_mangle]
 pub static mysqlnd_mysqlnd_conn_methods: php_zend_helpers::SyncCell<st_mysqlnd_conn_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_conn_methods {
         connect: Some(

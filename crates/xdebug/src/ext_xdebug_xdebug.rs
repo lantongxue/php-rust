@@ -576,7 +576,6 @@ pub static xdebug_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = 
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-#[no_mangle]
 pub static xdebug_globals: php_zend_helpers::SyncCell<zend_xdebug_globals> = php_zend_helpers::SyncCell::new(_zend_xdebug_globals {
     globals: C2RustUnnamed_22 {
         base: _xdebug_base_globals_t {

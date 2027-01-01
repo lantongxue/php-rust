@@ -523,7 +523,6 @@ pub const PHP_OUTPUT_ACTIVE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_LOCKED: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_ACTIVATED: ::core::ffi::c_int = 0x100000 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_HANDLER_DEFAULT_SIZE: ::core::ffi::c_int = 0x4000 as ::core::ffi::c_int;
-#[no_mangle]
 pub static output_globals: php_zend_helpers::SyncCell<zend_output_globals> = php_zend_helpers::SyncCell::new(_zend_output_globals {
     handlers: _zend_stack {
         size: 0,

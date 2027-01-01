@@ -966,7 +966,6 @@ unsafe fn _zend_hash_append_ind(
 pub static zend_execute_ex: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static zend_execute_internal: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>> = php_zend_helpers::SyncCell::new(None);
-#[no_mangle]
 pub static zend_autoload: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
 unsafe fn zend_extension_activator(mut extension: *mut zend_extension) {
     if (*extension).activate.is_some() {

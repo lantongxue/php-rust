@@ -445,7 +445,6 @@ pub const PHP_GLOB_ERR: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const PHP_GLOB_MARK: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const PHP_GLOB_NOMATCH: ::core::ffi::c_int = -(3 as ::core::ffi::c_int);
 pub const ZEND_INI_SCANNER_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static fpm_global_config: php_zend_helpers::SyncCell<fpm_global_config_s> = php_zend_helpers::SyncCell::new(fpm_global_config_s {
     pid_file: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     error_log: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,

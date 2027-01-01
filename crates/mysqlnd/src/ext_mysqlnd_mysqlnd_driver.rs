@@ -1349,7 +1349,6 @@ unsafe fn mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder_factory_pu
     }
     return ret;
 }
-#[no_mangle]
 pub static mysqlnd_mysqlnd_object_factory_methods: php_zend_helpers::SyncCell<st_mysqlnd_object_factory_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_object_factory_methods {
         get_connection: Some(

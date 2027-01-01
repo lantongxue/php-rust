@@ -377,7 +377,6 @@ pub const GC_HAS_DESTRUCTORS: ::core::ffi::c_int =
 pub const Z_FROM_WEAKMAP_KEY: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const Z_FROM_WEAKMAP: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub static gc_collect_cycles: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<::core::ffi::c_int>> = php_zend_helpers::SyncCell::new(None);
 static gc_globals: php_zend_helpers::SyncCell<zend_gc_globals> = php_zend_helpers::SyncCell::new(_zend_gc_globals {
     buf: ::core::ptr::null::<gc_root_buffer>() as *mut gc_root_buffer,

@@ -973,7 +973,6 @@ pub static zend_version_info: php_zend_helpers::SyncCell<*mut ::core::ffi::c_cha
 pub static zend_version_info_length: php_zend_helpers::SyncCell<uint32_t> = php_zend_helpers::SyncCell::new(0);
 pub const ZEND_CORE_VERSION_INFO: [::core::ffi::c_char; 58] = { const __S: &[u8; 58] = b"Zend Engine v4.5.14-dev, Copyright (c) Zend Technologies\n\0"; let mut __a = [0 as ::core::ffi::c_char; 58]; let mut __i = 0usize; while __i < 58 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PRINT_ZVAL_INDENT: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-#[no_mangle]
 pub static zend_standard_class_def: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut zend_printf: Option<
@@ -983,13 +982,10 @@ pub static mut zend_printf: Option<
 pub static zend_write: php_zend_helpers::SyncCell<zend_write_func_t> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static zend_fopen: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_string, *mut *mut zend_string, *mut FILE>> = php_zend_helpers::SyncCell::new(None);
-#[no_mangle]
 pub static zend_stream_open_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>> = php_zend_helpers::SyncCell::new(None);
-#[no_mangle]
 pub static zend_ticks_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static zend_interrupt_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
-#[no_mangle]
 pub static zend_error_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(Some(zend_error_cb_default));
 #[no_mangle]
 pub static mut zend_printf_to_smart_string: Option<

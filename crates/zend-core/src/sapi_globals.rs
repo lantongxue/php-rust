@@ -28,7 +28,6 @@ pub type sapi_request_info = php_zend_layout::SapiRequestInfo<_php_stream, sapi_
 pub type sapi_request_parse_body_context = php_zend_layout::SapiRequestParseBodyContext<php_zend_layout::C2rustunnamed17V7>;
 pub type sapi_globals_struct = php_zend_layout::SapiGlobals<sapi_request_info, sapi_headers_struct, zend_stat_t, HashTable, zval, zend_fcall_info_cache, sapi_request_parse_body_context>;
 pub type sapi_module_struct = php_zend_layout::SapiModuleStruct<zval, HashTable, zend_stat_t, sapi_header_struct, sapi_header_op_enum, sapi_headers_struct, zend_result, uid_t, gid_t, zend_function_entry>;
-#[no_mangle]
 pub static sapi_globals: php_zend_helpers::SyncCell<sapi_globals_struct> = php_zend_helpers::SyncCell::new(unsafe { ::core::mem::zeroed() });
 #[no_mangle]
 pub static sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zend_helpers::SyncCell::new(unsafe { ::core::mem::zeroed() });

@@ -477,23 +477,16 @@ pub const ZEND_EXCEPTION_FILE_OFF: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const ZEND_EXCEPTION_LINE_OFF: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const ZEND_EXCEPTION_TRACE_OFF: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const ZEND_EXCEPTION_PREVIOUS_OFF: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-#[no_mangle]
 pub static zend_ce_throwable: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-#[no_mangle]
 pub static zend_ce_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_error_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-#[no_mangle]
 pub static zend_ce_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_compile_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_parse_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-#[no_mangle]
 pub static zend_ce_type_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_argument_count_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-#[no_mangle]
 pub static zend_ce_value_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-#[no_mangle]
 pub static zend_ce_arithmetic_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-#[no_mangle]
 pub static zend_ce_division_by_zero_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_unhandled_match_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_request_parse_body_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -775,7 +768,6 @@ static zend_ce_graceful_exit: php_zend_helpers::SyncCell<zend_class_entry> = php
         },
     },
 });
-#[no_mangle]
 pub static zend_throw_exception_hook: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_object, ()>> = php_zend_helpers::SyncCell::new(None);
 static default_exception_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,

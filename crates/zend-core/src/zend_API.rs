@@ -1013,7 +1013,6 @@ use php_zend_helpers::gc_check_possible_root;
 
 use php_zend_helpers::gc_check_possible_root_no_ref;
 
-#[no_mangle]
 pub static module_registry: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,

@@ -120,15 +120,12 @@ pub static lexbor_hash_insert_upper_var: lexbor_hash_insert_t = {
         ),
     }
 };
-#[no_mangle]
 pub static lexbor_hash_insert_raw: php_zend_helpers::SyncStatic<*const lexbor_hash_insert_t> = php_zend_helpers::SyncStatic({
     &raw const lexbor_hash_insert_var
 });
-#[no_mangle]
 pub static lexbor_hash_insert_lower: php_zend_helpers::SyncStatic<*const lexbor_hash_insert_t> = php_zend_helpers::SyncStatic({
     &raw const lexbor_hash_insert_lower_var
 });
-#[no_mangle]
 pub static lexbor_hash_insert_upper: php_zend_helpers::SyncStatic<*const lexbor_hash_insert_t> = php_zend_helpers::SyncStatic({
     &raw const lexbor_hash_insert_upper_var
 });
@@ -157,11 +154,9 @@ pub static lexbor_hash_search_lower_var: lexbor_hash_search_t = {
     }
 };
 
-#[no_mangle]
 pub static lexbor_hash_search_raw: php_zend_helpers::SyncStatic<*const lexbor_hash_search_t> = php_zend_helpers::SyncStatic({
     &raw const lexbor_hash_search_var
 });
-#[no_mangle]
 pub static lexbor_hash_search_lower: php_zend_helpers::SyncStatic<*const lexbor_hash_search_t> = php_zend_helpers::SyncStatic({
     &raw const lexbor_hash_search_lower_var
 });

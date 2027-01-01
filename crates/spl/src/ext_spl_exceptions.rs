@@ -2214,7 +2214,6 @@ pub static spl_ce_OutOfBoundsException: php_zend_helpers::SyncCell<*mut zend_cla
 pub static spl_ce_OverflowException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_RangeException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_UnderflowException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-#[no_mangle]
 pub static spl_ce_UnexpectedValueException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub unsafe fn zm_startup_spl_exceptions(
     mut type_0: ::core::ffi::c_int,

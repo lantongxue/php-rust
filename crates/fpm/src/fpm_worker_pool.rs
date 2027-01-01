@@ -61,7 +61,6 @@ pub const FPM_CLEANUP_PARENT: C2RustUnnamed_1 = 14;
 pub const FPM_CLEANUP_PARENT_EXEC: C2RustUnnamed_1 = 8;
 pub const FPM_CLEANUP_PARENT_EXIT_MAIN: C2RustUnnamed_1 = 4;
 pub const FPM_CLEANUP_PARENT_EXIT: C2RustUnnamed_1 = 2;
-#[no_mangle]
 pub static fpm_worker_all_pools: php_zend_helpers::SyncCell<*mut fpm_worker_pool_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     fpm_worker_pool_s,
 >() as *mut fpm_worker_pool_s);

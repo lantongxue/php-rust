@@ -680,7 +680,6 @@ pub const XDEBUG_URL: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"htt
 pub const DBGP_VERSION: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"1.0\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XDEBUG_DBGP_POST_MORTEM: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub static xdebug_handler_dbgp: php_zend_helpers::SyncCell<xdebug_remote_handler> = php_zend_helpers::SyncCell::new({
     _xdebug_remote_handler {
         remote_init: Some(

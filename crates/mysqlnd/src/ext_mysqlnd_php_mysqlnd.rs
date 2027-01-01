@@ -958,7 +958,6 @@ pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
     smart_str_free(&raw mut tmp_str);
     php_info_print_table_end();
 }
-#[no_mangle]
 pub static mysqlnd_globals: php_zend_helpers::SyncCell<zend_mysqlnd_globals> = php_zend_helpers::SyncCell::new(_zend_mysqlnd_globals {
     debug: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     trace_alloc_settings: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,

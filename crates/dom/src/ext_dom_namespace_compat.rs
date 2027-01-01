@@ -362,7 +362,6 @@ static decl_php_dom_ns_is_html_magic_token: php_zend_helpers::SyncStatic<C2RustU
         align: 0.0f64,
     }
 });
-#[no_mangle]
 pub static php_dom_ns_is_mathml_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_mathml_magic_token as *const php_dom_ns_magic_token
 });
@@ -372,7 +371,6 @@ static decl_php_dom_ns_is_mathml_magic_token: php_zend_helpers::SyncStatic<C2Rus
         align: 0.0f64,
     }
 });
-#[no_mangle]
 pub static php_dom_ns_is_svg_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_svg_magic_token as *const php_dom_ns_magic_token
 });
@@ -382,7 +380,6 @@ static decl_php_dom_ns_is_svg_magic_token: php_zend_helpers::SyncStatic<C2RustUn
         align: 0.0f64,
     }
 });
-#[no_mangle]
 pub static php_dom_ns_is_xlink_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_xlink_magic_token as *const php_dom_ns_magic_token
 });
@@ -392,7 +389,6 @@ static decl_php_dom_ns_is_xlink_magic_token: php_zend_helpers::SyncStatic<C2Rust
         align: 0.0f64,
     }
 });
-#[no_mangle]
 pub static php_dom_ns_is_xml_magic_token: php_zend_helpers::SyncStatic<*const php_dom_ns_magic_token> = php_zend_helpers::SyncStatic({
     &raw const decl_php_dom_ns_is_xml_magic_token as *const php_dom_ns_magic_token
 });
