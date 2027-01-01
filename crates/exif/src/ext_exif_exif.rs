@@ -4885,7 +4885,7 @@ static tag_table_VND_RICOH: php_zend_helpers::SyncStatic<[tag_info_type; 7]> = p
     },
 ]);
 
-static mut maker_note_array: [maker_note_type; 21] = {
+static maker_note_array: php_zend_helpers::SyncCell<[maker_note_type; 21]> = php_zend_helpers::SyncCell::new({
     [
         maker_note_type {
             tag_table: &raw const tag_table_VND_CANON as tag_table_type,
@@ -5119,7 +5119,7 @@ static mut maker_note_array: [maker_note_type; 21] = {
             offset_mode: MN_OFFSET_NORMAL,
         },
     ]
-};
+});
 unsafe fn exif_make_tag_ht(
     mut tag_table: *const tag_info_type,
 ) -> *mut HashTable {
@@ -7245,7 +7245,7 @@ unsafe fn exif_process_IFD_in_MAKERNOTE(
         {
             return true_0 != 0;
         }
-        maker_note = (&raw const maker_note_array as *const maker_note_type)
+        maker_note = (maker_note_array.as_ptr() as *const maker_note_type)
             .offset(i as isize);
         if !(php_zend_type_core::ptr_is_present((*maker_note).make.is_null())
             && (php_zend_type_core::ptr_is_absent((*ImageInfo).make.is_null())

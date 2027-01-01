@@ -646,7 +646,7 @@ static text_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 22]
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"\t\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-static mut ansi_formats: [*const ::core::ffi::c_char; 22] = [
+static ansi_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 22]> = php_zend_helpers::SyncCell::new([
     b"\n\0" as *const u8 as *const ::core::ffi::c_char,
     b"\x1B[1m\x1B[31m%s\x1B[0m: %s\x1B[22m in \x1B[31m%s\x1B[0m on line \x1B[32m%d\x1B[0m\x1B[22m\n\0"
         as *const u8 as *const ::core::ffi::c_char,
@@ -674,7 +674,7 @@ static mut ansi_formats: [*const ::core::ffi::c_char; 22] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"\t\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 static html_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 22]> = php_zend_helpers::SyncCell::new([
     b"<br />\n<font size='1'><table class='xdebug-error xe-%s%s' dir='ltr' border='1' cellspacing='0' cellpadding='1'>\n\0"
         as *const u8 as *const ::core::ffi::c_char,
@@ -725,7 +725,7 @@ unsafe fn select_formats(
         && xdebug_is_output_tty() != 0
         || xdebug_globals.settings.develop.cli_color == 2 as zend_long
     {
-        return &raw mut ansi_formats as *mut *const ::core::ffi::c_char
+        return ansi_formats.as_ptr() as *mut *const ::core::ffi::c_char
     } else {
         return text_formats.as_ptr() as *mut *const ::core::ffi::c_char
     };
