@@ -218,9 +218,10 @@ pub extern "C" fn phpdbg_btree_find_between(
     return pos;
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_btree_next(
+pub extern "C" fn phpdbg_btree_next(
     mut pos: *mut phpdbg_btree_position,
 ) -> *mut phpdbg_btree_result {
+    unsafe {
     let mut result: *mut phpdbg_btree_result = phpdbg_btree_find_closest(
         (*pos).tree,
         (*pos).cur,
@@ -230,6 +231,7 @@ pub unsafe extern "C" fn phpdbg_btree_next(
     }
     (*pos).cur = (*result).idx.wrapping_sub(1 as zend_ulong);
     return result;
+    }
 }
 pub fn phpdbg_btree_insert_or_update(
     mut tree: *mut phpdbg_btree,

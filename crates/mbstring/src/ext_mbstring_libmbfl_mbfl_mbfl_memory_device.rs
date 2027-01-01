@@ -253,10 +253,11 @@ pub fn mbfl_memory_device_clear(mut device: *mut mbfl_memory_device) {
 
 
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_memory_device_result(
+pub extern "C" fn mbfl_memory_device_result(
     mut device: *mut mbfl_memory_device,
     mut result: *mut mbfl_string,
 ) -> *mut mbfl_string {
+    unsafe {
     (*result).len = (*device).pos;
     mbfl_memory_device_output('\0' as i32, device as *mut ::core::ffi::c_void);
     (*result).val = (*device).buffer;
@@ -264,12 +265,14 @@ pub unsafe extern "C" fn mbfl_memory_device_result(
     (*device).pos = 0 as size_t;
     (*device).length = (*device).pos;
     return result;
+    }
 }
 #[no_mangle]
-pub unsafe fn mbfl_memory_device_output(
+pub fn mbfl_memory_device_output(
     mut c: ::core::ffi::c_int,
     mut data: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut device: *mut mbfl_memory_device = data as *mut mbfl_memory_device;
     if (*device).pos >= (*device).length {
         if (*device).length > (SIZE_MAX as size_t).wrapping_sub((*device).allocsz) {
@@ -301,6 +304,7 @@ pub unsafe fn mbfl_memory_device_output(
     (*device).pos = (*device).pos.wrapping_add(1);
     *(*device).buffer.offset(fresh0 as isize) = c as ::core::ffi::c_uchar;
     return 0 as ::core::ffi::c_int;
+    }
 }
 
 

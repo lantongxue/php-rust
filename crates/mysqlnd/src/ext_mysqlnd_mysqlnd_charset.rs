@@ -3503,9 +3503,10 @@ pub static mysqlnd_charsets: php_zend_helpers::SyncStatic<[MYSQLND_CHARSET; 247]
     },
 ]);
 #[no_mangle]
-pub unsafe fn mysqlnd_find_charset_nr(
+pub fn mysqlnd_find_charset_nr(
     charsetnr: ::core::ffi::c_uint,
 ) -> *const MYSQLND_CHARSET {
+    unsafe {
     let mut c: *const MYSQLND_CHARSET = &raw const mysqlnd_charsets as *const MYSQLND_CHARSET;
     loop {
         if (*c).nr == charsetnr {
@@ -3517,6 +3518,7 @@ pub unsafe fn mysqlnd_find_charset_nr(
         }
     }
     return ::core::ptr::null::<MYSQLND_CHARSET>();
+    }
 }
 pub fn mysqlnd_find_charset_name(
     name: *const ::core::ffi::c_char,

@@ -449,9 +449,10 @@ fn phpdbg_command_name(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_get_param_type(
+pub extern "C" fn phpdbg_get_param_type(
     mut param: *const phpdbg_param_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     match (*param).type_0 as ::core::ffi::c_uint {
         9 => return b"stack\0" as *const u8 as *const ::core::ffi::c_char,
         0 => return b"empty\0" as *const u8 as *const ::core::ffi::c_char,
@@ -464,9 +465,11 @@ pub unsafe extern "C" fn phpdbg_get_param_type(
         5 => return b"string\0" as *const u8 as *const ::core::ffi::c_char,
         _ => return b"unknown\0" as *const u8 as *const ::core::ffi::c_char,
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_clear_param(mut param: *mut phpdbg_param_t) {
+pub extern "C" fn phpdbg_clear_param(mut param: *mut phpdbg_param_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(param.is_null()) {
         match (*param).type_0 as ::core::ffi::c_uint {
             2 => {
@@ -482,12 +485,14 @@ pub unsafe extern "C" fn phpdbg_clear_param(mut param: *mut phpdbg_param_t) {
             _ => {}
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_param_tostring(
+pub extern "C" fn phpdbg_param_tostring(
     mut param: *const phpdbg_param_t,
     mut pointer: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     match (*param).type_0 as ::core::ffi::c_uint {
         5 => {
             ({
@@ -574,12 +579,14 @@ pub unsafe extern "C" fn phpdbg_param_tostring(
         }
     }
     return *pointer;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_copy_param(
+pub extern "C" fn phpdbg_copy_param(
     mut src: *const phpdbg_param_t,
     mut dest: *mut phpdbg_param_t,
 ) {
+    unsafe {
     (*dest).type_0 = (*src).type_0;
     match (*dest).type_0 as ::core::ffi::c_uint {
         5 => {
@@ -619,14 +626,16 @@ pub unsafe extern "C" fn phpdbg_copy_param(
         }
         9 | 0 | _ => {}
     };
+    }
 }
 
 
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_param_debug(
+pub extern "C" fn phpdbg_param_debug(
     mut param: *const phpdbg_param_t,
     mut msg: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(param.is_null()) && php_zend_type_core::value_is_nonzero((*param).type_0 as ::core::ffi::c_uint) {
         match (*param).type_0 as ::core::ffi::c_uint {
             5 => {
@@ -729,9 +738,11 @@ pub unsafe extern "C" fn phpdbg_param_debug(
             _ => {}
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_stack_free(mut stack: *mut phpdbg_param_t) {
+pub extern "C" fn phpdbg_stack_free(mut stack: *mut phpdbg_param_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*stack).next.is_null()) {
         let mut remove: *mut phpdbg_param_t = (*stack).next;
         while php_zend_type_core::ptr_is_present(remove.is_null()) {
@@ -771,12 +782,14 @@ pub unsafe extern "C" fn phpdbg_stack_free(mut stack: *mut phpdbg_param_t) {
         }
         (*stack).next = ::core::ptr::null_mut::<phpdbg_param_t>();
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_stack_push(
+pub extern "C" fn phpdbg_stack_push(
     mut stack: *mut phpdbg_param_t,
     mut param: *mut phpdbg_param_t,
 ) {
+    unsafe {
     let mut next: *mut phpdbg_param_t = calloc(
         1 as size_t,
         ::core::mem::size_of::<phpdbg_param_t>() as size_t,
@@ -796,9 +809,11 @@ pub unsafe extern "C" fn phpdbg_stack_push(
         (*stack).top = next;
     }
     (*stack).len = (*stack).len.wrapping_add(1);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_stack_separate(mut param: *mut phpdbg_param_t) {
+pub extern "C" fn phpdbg_stack_separate(mut param: *mut phpdbg_param_t) {
+    unsafe {
     let mut stack: *mut phpdbg_param_t = calloc(
         1 as size_t,
         ::core::mem::size_of::<phpdbg_param_t>() as size_t,
@@ -807,6 +822,7 @@ pub unsafe extern "C" fn phpdbg_stack_separate(mut param: *mut phpdbg_param_t) {
     (*stack).next = (*param).next;
     (*param).next = stack;
     (*stack).top = (*param).top;
+    }
 }
 pub fn phpdbg_stack_verify(
     mut command: *const phpdbg_command_t,
@@ -2091,10 +2107,11 @@ fn phpdbg_internal_stack_execute(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_stack_execute(
+pub extern "C" fn phpdbg_stack_execute(
     mut stack: *mut phpdbg_param_t,
     mut allow_async_unsafe: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut top: *mut phpdbg_param_t = stack;
     if (*stack).type_0 as ::core::ffi::c_uint
         != STACK_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -2131,6 +2148,7 @@ pub unsafe extern "C" fn phpdbg_stack_execute(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_read_input(
     mut buffered: *const ::core::ffi::c_char,
@@ -2191,12 +2209,15 @@ pub fn phpdbg_read_input(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_destroy_input(mut input: *mut *mut ::core::ffi::c_char) {
+pub extern "C" fn phpdbg_destroy_input(mut input: *mut *mut ::core::ffi::c_char) {
+    unsafe {
     _efree(*input as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn phpdbg_ask_user_permission(
+pub fn phpdbg_ask_user_permission(
     mut question: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 500] = [0; 500];
     phpdbg_out_internal(
         (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
@@ -2229,6 +2250,7 @@ pub unsafe fn phpdbg_ask_user_permission(
                 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 pub const PHPDBG_ASYNC_SAFE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHPDBG_IS_QUITTING: ::core::ffi::c_ulonglong = (1 as ::core::ffi::c_ulonglong)

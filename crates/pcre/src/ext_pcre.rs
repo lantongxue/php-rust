@@ -1728,10 +1728,11 @@ fn calculate_unit_length(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
+pub extern "C" fn pcre_get_compiled_regex_cache_ex(
     mut regex: *mut zend_string,
     mut locale_aware: bool,
 ) -> *mut pcre_cache_entry {
+    unsafe {
     let mut re: *mut pcre2_code_8 = ::core::ptr::null_mut::<pcre2_code_8>();
     let mut coptions: uint32_t = 0 as uint32_t;
     let mut eoptions: uint32_t = 0 as uint32_t;
@@ -2139,18 +2140,22 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
         zend_string_release_ex(key as *mut zend_string, false);
     }
     return ret;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pcre_get_compiled_regex_cache(
+pub extern "C" fn pcre_get_compiled_regex_cache(
     mut regex: *mut zend_string,
 ) -> *mut pcre_cache_entry {
+    unsafe {
     return pcre_get_compiled_regex_cache_ex(regex, true_0 != 0);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pcre_get_compiled_regex(
+pub extern "C" fn pcre_get_compiled_regex(
     mut regex: *mut zend_string,
     mut capture_count: *mut uint32_t,
 ) -> *mut pcre2_code_8 {
+    unsafe {
     let mut pce: *mut pcre_cache_entry = pcre_get_compiled_regex_cache(regex);
     if php_zend_type_core::ptr_is_present(capture_count.is_null()) {
         *capture_count = if php_zend_type_core::ptr_is_present(pce.is_null()) {
@@ -2164,12 +2169,14 @@ pub unsafe extern "C" fn pcre_get_compiled_regex(
     } else {
         ::core::ptr::null_mut::<pcre2_code_8>()
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_create_match_data(
+pub extern "C" fn php_pcre_create_match_data(
     mut capture_count: uint32_t,
     mut re: *mut pcre2_code_8,
 ) -> *mut pcre2_match_data_8 {
+    unsafe {
     if !mdata_used.get() {
         let mut rc: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         if php_zend_type_core::value_is_zero(capture_count) {
@@ -2187,16 +2194,20 @@ pub unsafe extern "C" fn php_pcre_create_match_data(
         }
     }
     return php_pcre2_match_data_create_from_pattern(re, gctx.get());
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_free_match_data(mut match_data: *mut pcre2_match_data_8) {
+pub extern "C" fn php_pcre_free_match_data(mut match_data: *mut pcre2_match_data_8) {
+    unsafe {
     if (match_data != mdata.get()) {
         php_pcre2_match_data_free(match_data);
     } else {
         mdata_used.set(false);
     };
+    }
 }
-unsafe fn init_unmatched_null_pair(mut pair: *mut zval) {
+fn init_unmatched_null_pair(mut pair: *mut zval) {
+    unsafe {
     let mut val1: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2215,6 +2226,7 @@ unsafe fn init_unmatched_null_pair(mut pair: *mut zval) {
     let mut __z_0: *mut zval = pair;
     (*__z_0).value.arr = __arr as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
 fn init_unmatched_empty_pair(mut pair: *mut zval) {
     unsafe {
@@ -2879,7 +2891,7 @@ fn is_known_valid_utf8(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_match_impl(
+pub extern "C" fn php_pcre_match_impl(
     mut pce: *mut pcre_cache_entry,
     mut subject_str: *mut zend_string,
     mut return_value: *mut zval,
@@ -2888,6 +2900,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
     mut flags: zend_long,
     mut start_offset: zend_off_t,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut result_set: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -3513,6 +3526,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
             return;
         }
     };
+    }
 }
 pub fn zif_preg_match(
     mut execute_data: *mut zend_execute_data,
@@ -3801,7 +3815,7 @@ pub fn php_pcre_replace(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_replace_impl(
+pub extern "C" fn php_pcre_replace_impl(
     mut pce: *mut pcre_cache_entry,
     mut subject_str: *mut zend_string,
     mut subject: *const ::core::ffi::c_char,
@@ -3810,6 +3824,7 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
     mut limit: size_t,
     mut replace_count: *mut size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut current_block: u64;
     let mut options: uint32_t = 0;
     let mut count: ::core::ffi::c_int = 0;
@@ -4190,6 +4205,7 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
     }
     mdata_used.set(old_mdata_used);
     return result;
+    }
 }
 fn php_pcre_replace_func_impl(
     mut pce: *mut pcre_cache_entry,
@@ -6449,13 +6465,14 @@ pub fn zif_preg_split(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_split_impl(
+pub extern "C" fn php_pcre_split_impl(
     mut pce: *mut pcre_cache_entry,
     mut subject_str: *mut zend_string,
     mut return_value: *mut zval,
     mut limit_val: zend_long,
     mut flags: zend_long,
 ) {
+    unsafe {
     let mut offsets: *mut size_t = ::core::ptr::null_mut::<size_t>();
     let mut current_block: u64;
     let mut options: uint32_t = 0;
@@ -6791,6 +6808,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
             }
             zend_hash_next_index_insert_new(return_value_ht, &raw mut tmp);
         }
+    }
     }
 }
 pub fn zif_preg_quote(
@@ -7356,28 +7374,40 @@ pub static pcre_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
     }
 });
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_mctx() -> *mut pcre2_match_context_8 {
+pub extern "C" fn php_pcre_mctx() -> *mut pcre2_match_context_8 {
+    unsafe {
     return mctx.get();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_gctx() -> *mut pcre2_general_context_8 {
+pub extern "C" fn php_pcre_gctx() -> *mut pcre2_general_context_8 {
+    unsafe {
     return gctx.get();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_cctx() -> *mut pcre2_compile_context_8 {
+pub extern "C" fn php_pcre_cctx() -> *mut pcre2_compile_context_8 {
+    unsafe {
     return cctx.get();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_pce_incref(mut pce: *mut pcre_cache_entry) {
+pub extern "C" fn php_pcre_pce_incref(mut pce: *mut pcre_cache_entry) {
+    unsafe {
     (*pce).refcount = (*pce).refcount.wrapping_add(1);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_pce_decref(mut pce: *mut pcre_cache_entry) {
+pub extern "C" fn php_pcre_pce_decref(mut pce: *mut pcre_cache_entry) {
+    unsafe {
     (*pce).refcount = (*pce).refcount.wrapping_sub(1);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pcre_pce_re(mut pce: *mut pcre_cache_entry) -> *mut pcre2_code_8 {
+pub extern "C" fn php_pcre_pce_re(mut pce: *mut pcre_cache_entry) -> *mut pcre2_code_8 {
+    unsafe {
     return (*pce).re;
+    }
 }
 pub const PHP_PCRE_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 static arginfo_preg_match: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 6]> = php_zend_helpers::SyncStatic([

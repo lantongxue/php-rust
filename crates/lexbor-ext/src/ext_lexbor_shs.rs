@@ -11,11 +11,12 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_shs_entry_get_static(
+pub extern "C" fn lexbor_shs_entry_get_static(
     mut root: *const lexbor_shs_entry_t,
     mut key: *const lxb_char_t,
     mut key_len: size_t,
 ) -> *const lexbor_shs_entry_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = root
         .offset(
@@ -41,13 +42,15 @@ pub unsafe extern "C" fn lexbor_shs_entry_get_static(
         }
     }
     return ::core::ptr::null::<lexbor_shs_entry_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_shs_entry_get_lower_static(
+pub extern "C" fn lexbor_shs_entry_get_lower_static(
     mut root: *const lexbor_shs_entry_t,
     mut key: *const lxb_char_t,
     mut key_len: size_t,
 ) -> *const lexbor_shs_entry_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = root
         .offset(
@@ -80,5 +83,6 @@ pub unsafe extern "C" fn lexbor_shs_entry_get_lower_static(
         }
     }
     return ::core::ptr::null::<lexbor_shs_entry_t>();
+    }
 }
 

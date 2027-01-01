@@ -693,9 +693,10 @@ pub fn phpdbg_do_print_exec(
     }
 }
 #[no_mangle]
-pub unsafe fn phpdbg_do_print_stack(
+pub fn phpdbg_do_print_stack(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*phpdbg_globals.as_ptr()).in_execution as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
     {
@@ -752,6 +753,7 @@ pub unsafe fn phpdbg_do_print_stack(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_do_print_class(
     mut param: *const phpdbg_param_t,
@@ -824,9 +826,10 @@ pub fn phpdbg_do_print_class(
     }
 }
 #[no_mangle]
-pub unsafe fn phpdbg_do_print_method(
+pub fn phpdbg_do_print_method(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if phpdbg_safe_class_lookup(
         (*param).method.class,
@@ -887,11 +890,13 @@ pub unsafe fn phpdbg_do_print_method(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe fn phpdbg_do_print_func(
+pub fn phpdbg_do_print_func(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut func_table: *mut HashTable = (*executor_globals.as_ptr()).function_table;
     let mut fbc: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut func_name: *const ::core::ffi::c_char = (*param).str_0;
@@ -988,6 +993,7 @@ pub unsafe fn phpdbg_do_print_func(
     (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
     _efree(lcname as *mut ::core::ffi::c_void);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_print_opcodes_main() {
     unsafe {

@@ -101,10 +101,11 @@ pub fn lexbor_plog_init(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_plog_destroy(
+pub extern "C" fn lexbor_plog_destroy(
     mut plog: *mut lexbor_plog_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_plog_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(plog.is_null()) {
         return ::core::ptr::null_mut::<lexbor_plog_t>();
     }
@@ -113,6 +114,7 @@ pub unsafe extern "C" fn lexbor_plog_destroy(
         return lexbor_free(plog as *mut ::core::ffi::c_void) as *mut lexbor_plog_t;
     }
     return plog;
+    }
 }
 
 

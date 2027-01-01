@@ -513,9 +513,10 @@ pub fn php_libxml_sniff_charset_from_string(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_libxml_sniff_charset_from_stream(
+pub extern "C" fn php_libxml_sniff_charset_from_stream(
     mut s: *const php_stream,
 ) -> *mut zend_string {
+    unsafe {
     if zval_get_type(&raw const (*s).wrapperdata) as ::core::ffi::c_int == IS_ARRAY {
         let mut header: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut __ht: *const HashTable = (*s).wrapperdata.value.arr;
@@ -599,6 +600,7 @@ pub unsafe extern "C" fn php_libxml_sniff_charset_from_stream(
         }
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
     * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;

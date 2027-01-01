@@ -958,13 +958,14 @@ fn php_json_encode_array(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_json_escape_string(
+pub extern "C" fn php_json_escape_string(
     mut buf: *mut smart_str,
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut options: ::core::ffi::c_int,
     mut encoder: *mut php_json_encoder,
 ) -> zend_result {
+    unsafe {
     let mut pos: size_t = 0;
     let mut checkpoint: size_t = 0;
     let mut dst: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1281,6 +1282,7 @@ pub unsafe extern "C" fn php_json_escape_string(
     }
     smart_str_appendc(buf, '"' as i32 as ::core::ffi::c_char);
     return SUCCESS;
+    }
 }
 fn php_json_encode_serializable_object(
     mut buf: *mut smart_str,
@@ -1364,12 +1366,13 @@ fn php_json_encode_serializable_enum(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_json_encode_zval(
+pub extern "C" fn php_json_encode_zval(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut options: ::core::ffi::c_int,
     mut encoder: *mut php_json_encoder,
 ) -> zend_result {
+    unsafe {
     if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
@@ -1488,6 +1491,7 @@ pub unsafe extern "C" fn php_json_encode_zval(
         }
     }
     return SUCCESS;
+    }
 }
 use php_zend_helpers::zend_enum_fetch_case_value;
 

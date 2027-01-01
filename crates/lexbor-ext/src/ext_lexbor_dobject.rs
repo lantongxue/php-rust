@@ -151,20 +151,23 @@ pub fn lexbor_dobject_alloc(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_dobject_calloc(
+pub extern "C" fn lexbor_dobject_calloc(
     mut dobject: *mut lexbor_dobject_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut data: *mut ::core::ffi::c_void = lexbor_dobject_alloc(dobject);
     if php_zend_type_core::ptr_is_present(data.is_null()) {
         memset(data, 0 as ::core::ffi::c_int, (*dobject).struct_size);
     }
     return data;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_dobject_free(
+pub extern "C" fn lexbor_dobject_free(
     mut dobject: *mut lexbor_dobject_t,
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return NULL;
     }
@@ -175,6 +178,7 @@ pub unsafe extern "C" fn lexbor_dobject_free(
         return NULL;
     }
     return data;
+    }
 }
 
 

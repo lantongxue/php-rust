@@ -2252,12 +2252,13 @@ pub static mysqlnd_mysqlnd_vio_methods: php_zend_helpers::SyncCell<st_mysqlnd_vi
     }
 });
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_vio_init(
+pub extern "C" fn mysqlnd_vio_init(
     mut persistent: bool,
     mut object_factory: *mut st_mysqlnd_object_factory_methods,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> *mut MYSQLND_VIO {
+    unsafe {
     let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
@@ -2267,6 +2268,7 @@ pub unsafe extern "C" fn mysqlnd_vio_init(
     DBG_ENTER(b"mysqlnd_vio_init\0" as *const u8 as *const ::core::ffi::c_char);
     vio = (*factory).get_vio.expect("non-null function pointer")(persistent, stats, error_info);
     return vio;
+    }
 }
 pub fn mysqlnd_vio_free(
     vio: *mut MYSQLND_VIO,

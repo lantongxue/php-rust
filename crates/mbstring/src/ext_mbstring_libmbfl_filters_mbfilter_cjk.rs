@@ -5888,13 +5888,14 @@ static zenkana2hankana_table: [[::core::ffi::c_uchar; 2]; 84] = [
     ],
 ];
 #[no_mangle]
-pub unsafe extern "C" fn mb_convert_kana_codepoint(
+pub extern "C" fn mb_convert_kana_codepoint(
     mut c: uint32_t,
     mut next: uint32_t,
     mut consumed: *mut bool,
     mut second: *mut uint32_t,
     mut mode: ::core::ffi::c_uint,
 ) -> uint32_t {
+    unsafe {
     if php_zend_type_core::flags_any_set(mode, MBFL_HAN2ZEN_ALL as ::core::ffi::c_uint)
         && c >= 0x21 as uint32_t
         && c <= 0x7d as uint32_t
@@ -6136,6 +6137,7 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
         }
     }
     return c;
+    }
 }
 fn mbfl_filt_conv_wchar_cp50220(
     mut c: ::core::ffi::c_int,
@@ -14207,9 +14209,10 @@ fn mbfl_filt_conv_wchar_sjis_mobile(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_filt_conv_sjis_mobile_flush(
+pub extern "C" fn mbfl_filt_conv_sjis_mobile_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = (*filter).cache;
     if (*filter).status == 1 as ::core::ffi::c_int
         && (c1 == '#' as i32 || c1 >= '0' as i32 && c1 <= '9' as i32)
@@ -14236,6 +14239,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_sjis_mobile_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 static sjis_mobile_decode_tbl1: [::core::ffi::c_ushort; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,

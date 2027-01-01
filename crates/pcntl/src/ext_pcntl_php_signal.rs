@@ -31,12 +31,13 @@ pub const SA_ONSTACK: ::core::ffi::c_int = 0x8000000 as ::core::ffi::c_int;
 pub const SA_RESTART: ::core::ffi::c_int = 0x10000000 as ::core::ffi::c_int;
 pub const SA_INTERRUPT: ::core::ffi::c_int = 0x20000000 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn php_signal4(
+pub extern "C" fn php_signal4(
     mut signo: ::core::ffi::c_int,
     mut func: Option<Sigfunc>,
     mut restart: ::core::ffi::c_int,
     mut mask_all: ::core::ffi::c_int,
 ) -> Option<Sigfunc> {
+    unsafe {
     let mut act: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 {
             sa_handler: None,
@@ -68,12 +69,15 @@ pub unsafe extern "C" fn php_signal4(
     }
     zend_sigaction(signo, &raw mut act, &raw mut oact);
     return php_zend_helpers::transmute_const(oact.__sigaction_handler.sa_sigaction);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_signal(
+pub extern "C" fn php_signal(
     mut signo: ::core::ffi::c_int,
     mut func: Option<Sigfunc>,
     mut restart: ::core::ffi::c_int,
 ) -> Option<Sigfunc> {
+    unsafe {
     return php_signal4(signo, func, restart, 0 as ::core::ffi::c_int);
+    }
 }

@@ -10141,7 +10141,8 @@ pub fn encode_finish() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn get_conversion(mut encode: ::core::ffi::c_int) -> encodePtr {
+pub extern "C" fn get_conversion(mut encode: ::core::ffi::c_int) -> encodePtr {
+    unsafe {
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     enc = zend_hash_index_find_ptr(php_soap_defEncIndex.as_ptr(), encode as zend_ulong)
         as encodePtr;
@@ -10155,6 +10156,7 @@ pub unsafe extern "C" fn get_conversion(mut encode: ::core::ffi::c_int) -> encod
     } else {
         return enc
     };
+    }
 }
 fn get_array_type(
     mut node: xmlNodePtr,

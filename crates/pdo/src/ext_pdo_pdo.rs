@@ -524,12 +524,16 @@ pub fn php_pdo_list_entry() -> ::core::ffi::c_int {
     return le_ppdo.get();
     }
 #[no_mangle]
-pub unsafe extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
+pub extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
+    unsafe {
     return pdo_dbh_ce.get();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pdo_get_exception() -> *mut zend_class_entry {
+pub extern "C" fn php_pdo_get_exception() -> *mut zend_class_entry {
+    unsafe {
     return pdo_exception_ce.get();
+    }
 }
 pub fn zif_pdo_drivers(
     mut execute_data: *mut zend_execute_data,
@@ -632,7 +636,8 @@ pub static pdo_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php
     }
 });
 #[no_mangle]
-pub unsafe fn php_pdo_register_driver(mut driver: *const pdo_driver_t) -> zend_result {
+pub fn php_pdo_register_driver(mut driver: *const pdo_driver_t) -> zend_result {
+    unsafe {
     if (*driver).api_version != PDO_DRIVER_API as zend_ulong {
         zend_error_noreturn(
             E_ERROR,
@@ -666,9 +671,11 @@ pub unsafe fn php_pdo_register_driver(mut driver: *const pdo_driver_t) -> zend_r
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pdo_unregister_driver(mut driver: *const pdo_driver_t) {
+pub extern "C" fn php_pdo_unregister_driver(mut driver: *const pdo_driver_t) {
+    unsafe {
     if !zend_hash_str_exists(
         module_registry.as_ptr(),
         b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -686,12 +693,14 @@ pub unsafe extern "C" fn php_pdo_unregister_driver(mut driver: *const pdo_driver
         (*driver).driver_name,
         (*driver).driver_name_len,
     );
+    }
 }
 #[no_mangle]
-pub unsafe fn php_pdo_register_driver_specific_ce(
+pub fn php_pdo_register_driver_specific_ce(
     mut driver: *const pdo_driver_t,
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
+    unsafe {
     if !zend_hash_str_exists(
         module_registry.as_ptr(),
         b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -715,21 +724,25 @@ pub unsafe fn php_pdo_register_driver_specific_ce(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_find_driver(
+pub extern "C" fn pdo_find_driver(
     mut name: *const ::core::ffi::c_char,
     mut namelen: ::core::ffi::c_int,
 ) -> *mut pdo_driver_t {
+    unsafe {
     return zend_hash_str_find_ptr(pdo_driver_hash.as_ptr(), name, namelen as size_t)
         as *mut pdo_driver_t;
+    }
 }
-pub unsafe fn php_pdo_parse_data_source(
+pub fn php_pdo_parse_data_source(
     mut data_source: *const ::core::ffi::c_char,
     mut data_source_len: zend_ulong,
     mut parsed: *mut pdo_data_src_parser,
     mut nparams: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: zend_ulong = 0;
     let mut j: ::core::ffi::c_int = 0;
     let mut valstart: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
@@ -974,6 +987,7 @@ pub unsafe fn php_pdo_parse_data_source(
         }
     }
     return n_matches;
+    }
 }
 pub fn zm_startup_pdo(
     mut type_0: ::core::ffi::c_int,

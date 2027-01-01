@@ -62,18 +62,21 @@ fn lexbor_array_obj_last(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t {
+pub extern "C" fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t {
+    unsafe {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lexbor_array_obj_t>() as size_t,
     ) as *mut lexbor_array_obj_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_init(
+pub extern "C" fn lexbor_array_obj_init(
     mut array: *mut lexbor_array_obj_t,
     mut size: size_t,
     mut struct_size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
@@ -91,6 +94,7 @@ pub unsafe extern "C" fn lexbor_array_obj_init(
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lexbor_array_obj_clean(mut array: *mut lexbor_array_obj_t) {
     unsafe {
@@ -100,10 +104,11 @@ pub fn lexbor_array_obj_clean(mut array: *mut lexbor_array_obj_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_destroy(
+pub extern "C" fn lexbor_array_obj_destroy(
     mut array: *mut lexbor_array_obj_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_array_obj_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return ::core::ptr::null_mut::<lexbor_array_obj_t>();
     }
@@ -117,6 +122,7 @@ pub unsafe extern "C" fn lexbor_array_obj_destroy(
         return lexbor_free(array as *mut ::core::ffi::c_void) as *mut lexbor_array_obj_t;
     }
     return array;
+    }
 }
 pub fn lexbor_array_obj_expand(
     mut array: *mut lexbor_array_obj_t,
@@ -143,9 +149,10 @@ pub fn lexbor_array_obj_expand(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_push(
+pub extern "C" fn lexbor_array_obj_push(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut entry: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -161,6 +168,7 @@ pub unsafe extern "C" fn lexbor_array_obj_push(
     (*array).length = (*array).length.wrapping_add(1);
     memset(entry, 0 as ::core::ffi::c_int, (*array).struct_size);
     return entry;
+    }
 }
 pub fn lexbor_array_obj_push_wo_cls(
     mut array: *mut lexbor_array_obj_t,
@@ -184,9 +192,10 @@ pub fn lexbor_array_obj_push_wo_cls(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_pop(
+pub extern "C" fn lexbor_array_obj_pop(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::value_is_zero((*array).length) {
         return NULL;
     }
@@ -195,6 +204,7 @@ pub unsafe extern "C" fn lexbor_array_obj_pop(
         .list
         .offset((*array).length.wrapping_mul((*array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
+    }
 }
 
 

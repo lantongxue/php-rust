@@ -769,9 +769,10 @@ pub fn php_openssl_backend_shutdown() {}
 pub const PHP_OPENSSL_DEFAULT_CONF_MFLAGS: ::core::ffi::c_int = CONF_MFLAGS_DEFAULT_SECTION
     | CONF_MFLAGS_IGNORE_MISSING_FILE | CONF_MFLAGS_IGNORE_RETURN_CODES;
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_backend_init_libctx(
+pub extern "C" fn php_openssl_backend_init_libctx(
     mut ctx: *mut php_openssl_libctx,
 ) {
+    unsafe {
     (*ctx).default_libctx = OSSL_LIB_CTX_get0_global_default();
     (*ctx).custom_libctx = OSSL_LIB_CTX_new();
     if php_zend_type_core::ptr_is_present((*ctx).custom_libctx.is_null()) {
@@ -786,16 +787,19 @@ pub unsafe extern "C" fn php_openssl_backend_init_libctx(
         (*ctx).libctx = (*ctx).default_libctx;
     }
     (*ctx).propq = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_backend_destroy_libctx(
+pub extern "C" fn php_openssl_backend_destroy_libctx(
     mut ctx: *mut php_openssl_libctx,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ctx).custom_libctx.is_null()) {
         OSSL_LIB_CTX_free((*ctx).custom_libctx);
     }
     if php_zend_type_core::ptr_is_present((*ctx).propq.is_null()) {
         free((*ctx).propq as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn php_openssl_pkey_new_from_name(
@@ -2737,15 +2741,18 @@ pub fn php_openssl_get_cipher_methods(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_nconf_new() -> *mut CONF {
+pub extern "C" fn php_openssl_nconf_new() -> *mut CONF {
+    unsafe {
     return NCONF_new_ex(
         (*openssl_globals.as_ptr()).ctx.libctx,
         ::core::ptr::null_mut::<CONF_METHOD>(),
     );
+    }
 }
-pub unsafe fn php_openssl_pem_read_asn1_bio_x509(
+pub fn php_openssl_pem_read_asn1_bio_x509(
     mut in_0: *mut BIO,
 ) -> *mut X509 {
+    unsafe {
     let mut x: *mut X509 = X509_new_ex(
         (*openssl_globals.as_ptr()).ctx.libctx,
         (*openssl_globals.as_ptr()).ctx.propq,
@@ -2775,6 +2782,7 @@ pub unsafe fn php_openssl_pem_read_asn1_bio_x509(
         return ::core::ptr::null_mut::<X509>();
     }
     return x;
+    }
 }
 pub fn php_openssl_pem_read_bio_x509(mut in_0: *mut BIO) -> *mut X509 {
     unsafe {
@@ -2811,9 +2819,10 @@ pub fn php_openssl_pem_read_bio_x509_req(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_pem_read_bio_x509_info(
+pub extern "C" fn php_openssl_pem_read_bio_x509_info(
     mut in_0: *mut BIO,
 ) -> *mut stack_st_X509_INFO {
+    unsafe {
     return PEM_X509_INFO_read_bio_ex(
         in_0,
         ::core::ptr::null_mut::<stack_st_X509_INFO>(),
@@ -2822,6 +2831,7 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_x509_info(
         (*openssl_globals.as_ptr()).ctx.libctx,
         (*openssl_globals.as_ptr()).ctx.propq,
     );
+    }
 }
 pub fn php_openssl_pem_read_bio_public_key(
     mut in_0: *mut BIO,
@@ -2854,9 +2864,10 @@ pub fn php_openssl_pem_read_bio_private_key(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_pem_read_bio_pkcs7(
+pub extern "C" fn php_openssl_pem_read_bio_pkcs7(
     mut in_0: *mut BIO,
 ) -> *mut PKCS7 {
+    unsafe {
     let mut p: *mut PKCS7 = PKCS7_new_ex(
         (*openssl_globals.as_ptr()).ctx.libctx,
         (*openssl_globals.as_ptr()).ctx.propq,
@@ -2869,11 +2880,13 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_pkcs7(
         return ::core::ptr::null_mut::<PKCS7>();
     }
     return p;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_pem_read_bio_cms(
+pub extern "C" fn php_openssl_pem_read_bio_cms(
     mut in_0: *mut BIO,
 ) -> *mut CMS_ContentInfo {
+    unsafe {
     let mut ci: *mut CMS_ContentInfo = CMS_ContentInfo_new_ex(
         (*openssl_globals.as_ptr()).ctx.libctx,
         (*openssl_globals.as_ptr()).ctx.propq,
@@ -2886,11 +2899,13 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_cms(
         return ::core::ptr::null_mut::<CMS_ContentInfo>();
     }
     return ci;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_d2i_bio_cms(
+pub extern "C" fn php_openssl_d2i_bio_cms(
     mut in_0: *mut BIO,
 ) -> *mut CMS_ContentInfo {
+    unsafe {
     let mut ci: *mut CMS_ContentInfo = CMS_ContentInfo_new_ex(
         (*openssl_globals.as_ptr()).ctx.libctx,
         (*openssl_globals.as_ptr()).ctx.propq,
@@ -2903,12 +2918,14 @@ pub unsafe extern "C" fn php_openssl_d2i_bio_cms(
         return ::core::ptr::null_mut::<CMS_ContentInfo>();
     }
     return ci;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_openssl_smime_read_cms(
+pub extern "C" fn php_openssl_smime_read_cms(
     mut bio: *mut BIO,
     mut bcont: *mut *mut BIO,
 ) -> *mut CMS_ContentInfo {
+    unsafe {
     let mut ci: *mut CMS_ContentInfo = CMS_ContentInfo_new_ex(
         (*openssl_globals.as_ptr()).ctx.libctx,
         (*openssl_globals.as_ptr()).ctx.propq,
@@ -2921,6 +2938,7 @@ pub unsafe extern "C" fn php_openssl_smime_read_cms(
         return ::core::ptr::null_mut::<CMS_ContentInfo>();
     }
     return ci;
+    }
 }
 pub const EVP_PKEY_RSA: ::core::ffi::c_int = NID_rsaEncryption;
 pub const EVP_PKEY_DSA: ::core::ffi::c_int = NID_dsa;

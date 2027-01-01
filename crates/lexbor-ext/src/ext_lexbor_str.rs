@@ -2553,11 +2553,12 @@ pub static lexbor_str_res_char_to_two_hex_value_lowercase: php_zend_helpers::Syn
 ]);
 
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_init(
+pub extern "C" fn lexbor_str_init(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
     mut size: size_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
@@ -2568,6 +2569,7 @@ pub unsafe extern "C" fn lexbor_str_init(
         *(*str).data = '\0' as i32 as lxb_char_t;
     }
     return (*str).data;
+    }
 }
 pub fn lexbor_str_init_append(
     mut str: *mut lexbor_str_t,
@@ -2606,11 +2608,12 @@ pub fn lexbor_str_clean_all(mut str: *mut lexbor_str_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_destroy(
+pub extern "C" fn lexbor_str_destroy(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
     mut destroy_obj: bool,
 ) -> *mut lexbor_str_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return ::core::ptr::null_mut::<lexbor_str_t>();
     }
@@ -2623,13 +2626,15 @@ pub unsafe extern "C" fn lexbor_str_destroy(
         return lexbor_free(str as *mut ::core::ffi::c_void) as *mut lexbor_str_t;
     }
     return str;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_realloc(
+pub extern "C" fn lexbor_str_realloc(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
     mut new_size: size_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     let mut tmp: *mut lxb_char_t = lexbor_mraw_realloc(
         mraw,
         (*str).data as *mut ::core::ffi::c_void,
@@ -2640,6 +2645,7 @@ pub unsafe extern "C" fn lexbor_str_realloc(
     }
     (*str).data = tmp;
     return tmp;
+    }
 }
 pub fn lexbor_str_check_size(
     mut str: *mut lexbor_str_t,
@@ -2667,12 +2673,13 @@ pub fn lexbor_str_check_size(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_append(
+pub extern "C" fn lexbor_str_append(
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
     mut buff: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     let mut data_begin: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     if php_zend_type_core::value_is_zero(length) {
         return (*str).data;
@@ -2707,6 +2714,7 @@ pub unsafe extern "C" fn lexbor_str_append(
     (*str).length = (*str).length.wrapping_add(length);
     *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
     return data_begin;
+    }
 }
 
 pub fn lexbor_str_append_one(
@@ -2822,9 +2830,10 @@ pub fn lexbor_str_stay_only_whitespace(mut target: *mut lexbor_str_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_strip_collapse_whitespace(
+pub extern "C" fn lexbor_str_strip_collapse_whitespace(
     mut target: *mut lexbor_str_t,
 ) {
+    unsafe {
     let mut i: size_t = 0;
     let mut offset: size_t = 0;
     let mut ws_i: size_t = 0;
@@ -2879,6 +2888,7 @@ pub unsafe extern "C" fn lexbor_str_strip_collapse_whitespace(
         *data.offset(offset as isize) = 0 as lxb_char_t;
         (*target).length = offset;
     }
+    }
 }
 
 pub fn lexbor_str_whitespace_from_begin(
@@ -2906,11 +2916,12 @@ pub fn lexbor_str_whitespace_from_begin(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_ncasecmp_first(
+pub extern "C" fn lexbor_str_data_ncasecmp_first(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,
     mut sec_size: size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < sec_size {
@@ -2927,6 +2938,7 @@ pub unsafe extern "C" fn lexbor_str_data_ncasecmp_first(
         i = i.wrapping_add(1);
     }
     return first.offset(i as isize) as *const lxb_char_t;
+    }
 }
 pub fn lexbor_str_data_ncasecmp_end(
     mut first: *const lxb_char_t,
@@ -2969,11 +2981,12 @@ pub fn lexbor_str_data_ncasecmp_contain(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_ncasecmp(
+pub extern "C" fn lexbor_str_data_ncasecmp(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,
     mut size: size_t,
 ) -> bool {
+    unsafe {
     let mut i: size_t = 0 as size_t;
     while i < size {
         if lexbor_str_res_map_lowercase[*first.offset(i as isize) as usize]
@@ -2986,6 +2999,7 @@ pub unsafe extern "C" fn lexbor_str_data_ncasecmp(
         i = i.wrapping_add(1);
     }
     return true_0 != 0;
+    }
 }
 pub fn lexbor_str_data_nlocmp_right(
     mut first: *const lxb_char_t,
@@ -3026,10 +3040,11 @@ pub fn lexbor_str_data_nupcmp_right(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_casecmp(
+pub extern "C" fn lexbor_str_data_casecmp(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,
 ) -> bool {
+    unsafe {
     loop {
         if lexbor_str_res_map_lowercase[*first as usize] as ::core::ffi::c_int
             != lexbor_str_res_map_lowercase[*sec as usize] as ::core::ffi::c_int
@@ -3042,6 +3057,7 @@ pub unsafe extern "C" fn lexbor_str_data_casecmp(
         first = first.offset(1);
         sec = sec.offset(1);
     };
+    }
 }
 pub fn lexbor_str_data_ncmp_end(
     mut first: *const lxb_char_t,
@@ -3084,22 +3100,25 @@ pub fn lexbor_str_data_ncmp_contain(
     }
 }
 #[no_mangle]
-pub unsafe fn lexbor_str_data_ncmp(
+pub fn lexbor_str_data_ncmp(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,
     mut size: size_t,
 ) -> bool {
+    unsafe {
     return memcmp(
         first as *const ::core::ffi::c_void,
         sec as *const ::core::ffi::c_void,
         (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(size),
     ) == 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_cmp(
+pub extern "C" fn lexbor_str_data_cmp(
     mut first: *const lxb_char_t,
     mut sec: *const lxb_char_t,
 ) -> bool {
+    unsafe {
     loop {
         if *first as ::core::ffi::c_int != *sec as ::core::ffi::c_int {
             return false_0 != 0;
@@ -3110,6 +3129,7 @@ pub unsafe extern "C" fn lexbor_str_data_cmp(
         first = first.offset(1);
         sec = sec.offset(1);
     };
+    }
 }
 
 

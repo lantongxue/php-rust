@@ -498,13 +498,14 @@ fn mbfl_convert_filter_init(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_convert_filter_new(
+pub extern "C" fn mbfl_convert_filter_new(
     mut from: *const mbfl_encoding,
     mut to: *const mbfl_encoding,
     mut output_function: output_function_t,
     mut flush_function: flush_function_t,
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut mbfl_convert_filter {
+    unsafe {
     let mut vtbl: *const mbfl_convert_vtbl = mbfl_convert_filter_get_vtbl(from, to);
     if php_zend_type_core::ptr_is_absent(vtbl.is_null()) {
         return ::core::ptr::null_mut::<mbfl_convert_filter>();
@@ -588,6 +589,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_new(
         data,
     );
     return filter;
+    }
 }
 
 pub fn mbfl_convert_filter_delete(mut filter: *mut mbfl_convert_filter) {
@@ -604,15 +606,17 @@ pub fn mbfl_convert_filter_delete(mut filter: *mut mbfl_convert_filter) {
 
 
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_convert_filter_copy(
+pub extern "C" fn mbfl_convert_filter_copy(
     mut src: *mut mbfl_convert_filter,
     mut dest: *mut mbfl_convert_filter,
 ) {
+    unsafe {
     if (*src).filter_copy.is_some() {
         (*src).filter_copy.expect("non-null function pointer")(src, dest);
         return;
     }
     *dest = *src;
+    }
 }
 
 pub fn mbfl_convert_filter_strcat(
@@ -682,10 +686,11 @@ fn mbfl_filt_conv_output_hex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_filt_conv_illegal_output(
+pub extern "C" fn mbfl_filt_conv_illegal_output(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut w: ::core::ffi::c_uint = c as ::core::ffi::c_uint;
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut mode_backup: ::core::ffi::c_int = (*filter).illegal_mode;
@@ -765,6 +770,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_illegal_output(
     (*filter).illegal_substchar = substchar_backup;
     (*filter).num_illegalchar = (*filter).num_illegalchar.wrapping_add(1);
     return ret;
+    }
 }
 pub fn mbfl_convert_filter_get_vtbl(
     mut from: *const mbfl_encoding,
@@ -820,17 +826,19 @@ pub fn mbfl_filt_conv_common_ctor(mut filter: *mut mbfl_convert_filter) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_filt_conv_common_flush(
+pub extern "C" fn mbfl_filt_conv_common_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).flush_function.is_some() {
         Some((*filter).flush_function.expect("non-null function pointer"))
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mb_fast_convert(
+pub extern "C" fn mb_fast_convert(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut in_len: size_t,
     mut from: *const mbfl_encoding,
@@ -839,6 +847,7 @@ pub unsafe extern "C" fn mb_fast_convert(
     mut error_mode: ::core::ffi::c_uint,
     mut num_errors: *mut ::core::ffi::c_uint,
 ) -> *mut zend_string {
+    unsafe {
     let mut wchar_buf: [uint32_t; 128] = [0; 128];
     let mut state: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     if to == &raw const mbfl_encoding_base64 || to == &raw const mbfl_encoding_qprint {
@@ -876,6 +885,7 @@ pub unsafe extern "C" fn mb_fast_convert(
     }
     *num_errors = buf.errors as ::core::ffi::c_uint;
     return mb_convert_buf_result(&raw mut buf, to);
+    }
 }
 fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut uint32_t {
     unsafe {

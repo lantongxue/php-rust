@@ -1049,7 +1049,8 @@ pub extern "C" fn php_random_default_algo() -> *const php_random_algo {
     return &raw const php_random_algo_mt19937;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_random_default_status() -> *mut ::core::ffi::c_void {
+pub extern "C" fn php_random_default_status() -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut state: *mut php_random_status_state_mt19937 = &raw mut (*random_globals.as_ptr()).mt19937;
     if !(*random_globals.as_ptr()).mt19937_seeded {
         (*state).mode = MT_RAND_MT19937;
@@ -1057,6 +1058,7 @@ pub unsafe extern "C" fn php_random_default_status() -> *mut ::core::ffi::c_void
         (*random_globals.as_ptr()).mt19937_seeded = true_0 != 0;
     }
     return state as *mut ::core::ffi::c_void;
+    }
 }
 static hexconvtab: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub fn php_random_bin2hex_le(
@@ -1895,9 +1897,10 @@ fn fallback_seed_add(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_random_generate_fallback_seed_ex(
+pub extern "C" fn php_random_generate_fallback_seed_ex(
     mut state: *mut php_random_fallback_seed_state,
 ) -> uint64_t {
+    unsafe {
     let mut c: PHP_SHA1_CTX = PHP_SHA1_CTX {
         state: [0; 5],
         count: [0; 2],
@@ -2008,13 +2011,18 @@ pub unsafe extern "C" fn php_random_generate_fallback_seed_ex(
         i = i.wrapping_add(1);
     }
     return result;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_random_generate_fallback_seed() -> uint64_t {
+pub extern "C" fn php_random_generate_fallback_seed() -> uint64_t {
+    unsafe {
     return php_random_generate_fallback_seed_ex(&raw mut (*random_globals.as_ptr()).fallback_seed_state);
+    }
 }
-unsafe fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals) {
+fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals) {
+    unsafe {
     (*random_globals_0).fallback_seed_state.initialized = false_0 != 0;
+    }
 }
 /// Per-request Random class registration (round 14):
 /// extracted from zm_startup_random — the harness rebuilds

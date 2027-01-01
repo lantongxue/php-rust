@@ -246,10 +246,11 @@ pub const PHP_JSON_INVALID_UTF8_SUBSTITUTE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int;
 pub const PHP_JSON_INT_MAX_LENGTH: ::core::ffi::c_int =
     MAX_LENGTH_OF_LONG - 1 as ::core::ffi::c_int;
-unsafe fn php_json_scanner_copy_string(
+fn php_json_scanner_copy_string(
     mut s: *mut php_json_scanner,
     mut esc_size: size_t,
 ) {
+    unsafe {
     let mut len: size_t = ((*s).cursor.offset_from((*s).str_start) as ::core::ffi::c_long
         as size_t)
         .wrapping_sub(esc_size)
@@ -262,39 +263,47 @@ unsafe fn php_json_scanner_copy_string(
         );
         (*s).pstr = (*s).pstr.offset(len as isize);
     }
+    }
 }
 fn php_json_hex_to_int(mut code: ::core::ffi::c_uchar) -> ::core::ffi::c_int {
     return crate::json_core::hex_to_int(code);
 }
-unsafe fn php_json_ucs2_to_int_ex(
+fn php_json_ucs2_to_int_ex(
     mut s: *mut php_json_scanner,
     mut size: ::core::ffi::c_int,
     mut start: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let bytes = ::core::slice::from_raw_parts(
         (*s).cursor.offset(-(start as isize)).offset(-((size - 1) as isize)),
         size as usize,
     );
     return crate::json_core::ucs2_to_int(bytes);
+    }
 }
-unsafe fn php_json_ucs2_to_int(
+fn php_json_ucs2_to_int(
     mut s: *mut php_json_scanner,
     mut size: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return php_json_ucs2_to_int_ex(s, size, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn php_json_scanner_init(
+pub fn php_json_scanner_init(
     mut s: *mut php_json_scanner,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut options: ::core::ffi::c_int,
 ) {
+    unsafe {
     (*s).cursor = str as *mut php_json_ctype;
     (*s).limit = (str as *mut php_json_ctype).offset(str_len as isize);
     (*s).options = options;
     (*s).state = yycJS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int {
+pub fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int {
+    unsafe {
     let mut yych: php_json_ctype = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
     static yybm_JS: [::core::ffi::c_uchar; 256] = [
@@ -3690,6 +3699,7 @@ pub unsafe fn php_json_scan(mut s: *mut php_json_scanner) -> ::core::ffi::c_int 
                 }
             }
         }
+    }
     }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

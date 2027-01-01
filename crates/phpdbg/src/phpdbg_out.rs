@@ -542,16 +542,20 @@ pub fn phpdbg_vprint(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_free_err_buf() {
+pub extern "C" fn phpdbg_free_err_buf() {
+    unsafe {
     if (*phpdbg_globals.as_ptr()).err_buf.type_0 == 0 as ::core::ffi::c_int {
         return;
     }
     free((*phpdbg_globals.as_ptr()).err_buf.msg as *mut ::core::ffi::c_void);
     (*phpdbg_globals.as_ptr()).err_buf.type_0 = 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_activate_err_buf(mut active: bool) {
+pub extern "C" fn phpdbg_activate_err_buf(mut active: bool) {
+    unsafe {
     (*phpdbg_globals.as_ptr()).err_buf.active = active;
+    }
 }
 pub unsafe extern "C" fn phpdbg_output_err_buf(
     mut strfmt: *const ::core::ffi::c_char,

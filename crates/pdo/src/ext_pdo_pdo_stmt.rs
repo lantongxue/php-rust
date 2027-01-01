@@ -1019,7 +1019,8 @@ fn dispatch_param_event(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_stmt_describe_columns(mut stmt: *mut pdo_stmt_t) -> bool {
+pub extern "C" fn pdo_stmt_describe_columns(mut stmt: *mut pdo_stmt_t) -> bool {
+    unsafe {
     let mut col: ::core::ffi::c_int = 0;
     (*stmt).columns = _ecalloc(
         (*stmt).column_count as size_t,
@@ -1070,6 +1071,7 @@ pub unsafe extern "C" fn pdo_stmt_describe_columns(mut stmt: *mut pdo_stmt_t) ->
         col += 1;
     }
     return true_0 != 0;
+    }
 }
 fn pdo_stmt_reset_columns(mut stmt: *mut pdo_stmt_t) {
     unsafe {
@@ -4699,13 +4701,14 @@ pub fn pdo_stmt_free_default_fetch_mode(mut stmt: *mut pdo_stmt_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
+pub extern "C" fn pdo_stmt_setup_fetch_mode(
     mut stmt: *mut pdo_stmt_t,
     mut mode: zend_long,
     mut mode_arg_num: uint32_t,
     mut args: *mut zval,
     mut variadic_num_args: uint32_t,
 ) -> bool {
+    unsafe {
     let mut flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut arg1_arg_num: uint32_t = mode_arg_num.wrapping_add(1 as uint32_t);
     let mut constructor_arg_num: uint32_t = mode_arg_num.wrapping_add(2 as uint32_t);
@@ -4959,6 +4962,7 @@ pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
         zend_array_release(old_ctor_args as *mut zend_array);
     }
     return true_0 != 0;
+    }
 }
 pub fn zim_PDOStatement_setFetchMode(
     mut execute_data: *mut zend_execute_data,

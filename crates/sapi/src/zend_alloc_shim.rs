@@ -67,13 +67,15 @@ extern "C" {
 // becomes really defined).
 // ---------------------------------------------------------------------------
 #[no_mangle]
-pub unsafe extern "C" fn sapi_flush() -> ::core::ffi::c_int {
+pub extern "C" fn sapi_flush() -> ::core::ffi::c_int {
+    unsafe {
     // SUCCESS = 0, FAILURE = -1 (Zend/zend_types.h ZEND_RESULT_CODE).
     if let Some(flush) = (*crate::zend_alloc_shim_generated::sapi_module.as_ptr()).flush {
         flush((*crate::zend_alloc_shim_generated::sapi_globals.as_ptr()).server_context);
         0
     } else {
         -1
+    }
     }
 }
 
@@ -366,12 +368,13 @@ fn sapi_header_add_op(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_add_header_ex(
+pub extern "C" fn sapi_add_header_ex(
     header_line: *const ::core::ffi::c_char,
     header_line_len: usize,
     duplicate: bool,
     replace: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     // Faithful port of main/SAPI.c sapi_add_header_ex (SAPI.c:644-659),
     // landed in round 488 for ext/zlib's ob_gzhandler (it sends the
     // Content-Encoding header through here; the generated abort-stub
@@ -392,13 +395,15 @@ pub unsafe extern "C" fn sapi_add_header_ex(
         crate::zend_alloc::_efree(header_line as *mut ::core::ffi::c_void);
     }
     r
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_header_op(
+pub extern "C" fn sapi_header_op(
     op: crate::ext_standard_head::sapi_header_op_enum,
     arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     // SUCCESS = 0, FAILURE = -1 (Zend/zend_types.h ZEND_RESULT_CODE).
     // Faithful port of main/SAPI.c sapi_header_op (SAPI.c:682-863).
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
@@ -688,6 +693,7 @@ pub unsafe extern "C" fn sapi_header_op(
     }
     sapi_header_add_op(op, &raw mut sapi_header);
     0
+    }
 }
 
 
@@ -758,7 +764,8 @@ fn sapi_run_header_callback(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
+pub extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
+    unsafe {
     // SUCCESS = 0, FAILURE = -1.
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
@@ -869,6 +876,7 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
         (*sg).sapi_headers.http_status_line = ::core::ptr::null_mut();
     }
     ret
+    }
 }
 
 
@@ -885,7 +893,8 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
 mod request_clock;
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
+pub extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).global_request_time != 0.0 {
         return (*sg).global_request_time;
@@ -901,6 +910,7 @@ pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
             request_clock::unix_seconds_at_micros(std::time::SystemTime::now());
     }
     (*sg).global_request_time
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -917,7 +927,8 @@ pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
 // the harness never sets it.
 // ---------------------------------------------------------------------------
 #[no_mangle]
-pub unsafe fn sapi_activate() {
+pub fn sapi_activate() {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     crate::zend_llist::zend_llist_init(
         sg_headers_llist(),
@@ -1007,6 +1018,7 @@ pub unsafe fn sapi_activate() {
         } else {
             (*sg).request_info.content_type_dup = ::core::ptr::null_mut();
         }
+    }
     }
 }
 
@@ -1274,9 +1286,10 @@ pub fn sapi_cli_register_variables(
 // the guard never fires here.
 // ---------------------------------------------------------------------------
 #[no_mangle]
-pub unsafe fn sapi_register_default_post_reader(
+pub fn sapi_register_default_post_reader(
     default_post_reader: php_zend_layout::OptRustFn0<()>,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_started
         && !crate::zend_execute_API::executor_globals.get()
@@ -1288,12 +1301,14 @@ pub unsafe fn sapi_register_default_post_reader(
     let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     (*module).default_post_reader = default_post_reader;
     0
+    }
 }
 
 #[no_mangle]
-pub unsafe fn sapi_register_treat_data(
+pub fn sapi_register_treat_data(
     treat_data: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut crate::ext_opcache_zend_accelerator::zval, ()>,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_started
         && !crate::zend_execute_API::executor_globals.get()
@@ -1305,13 +1320,15 @@ pub unsafe fn sapi_register_treat_data(
     let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     (*module).treat_data = treat_data;
     0
+    }
 }
 
 #[no_mangle]
-pub unsafe fn sapi_register_input_filter(
+pub fn sapi_register_input_filter(
     input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
     input_filter_init: php_zend_layout::OptRustFn0<::core::ffi::c_uint>,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_started
         && !crate::zend_execute_API::executor_globals.get()
@@ -1324,6 +1341,7 @@ pub unsafe fn sapi_register_input_filter(
     (*module).input_filter = input_filter;
     (*module).input_filter_init = input_filter_init;
     0
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -1345,7 +1363,8 @@ pub unsafe fn sapi_register_input_filter(
 /// content type. Called by php_default_treat_data(PARSE_POST) when
 /// $_POST is first built.
 #[no_mangle]
-pub unsafe extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
+pub extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if crate::zend_type_core::ptr_is_present((*sg).request_info.post_entry.is_null())
         && crate::zend_type_core::ptr_is_present((*sg).request_info.content_type_dup.is_null())
@@ -1364,6 +1383,7 @@ pub unsafe extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
             crate::zend_alloc::zend_handle_delayed_oom();
         }
     }
+    }
 }
 
 /// `sapi_read_post_block` (main/SAPI.c:236): read the next chunk of
@@ -1371,10 +1391,11 @@ pub unsafe extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
 /// SERVER_BODY reader; NULL for the plain CLI), tracking
 /// SG(read_post_bytes) and SG(post_read).
 #[no_mangle]
-pub unsafe extern "C" fn sapi_read_post_block(
+pub extern "C" fn sapi_read_post_block(
     buffer: *mut ::core::ffi::c_char,
     buflen: usize,
 ) -> usize {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let Some(read_post) = (*module).read_post else {
@@ -1388,6 +1409,7 @@ pub unsafe extern "C" fn sapi_read_post_block(
         (*sg).post_read = 1;
     }
     read_bytes
+    }
 }
 
 /// `sapi_register_post_entry` (main/SAPI.c:970): add one entry to
@@ -1428,9 +1450,10 @@ pub fn sapi_register_post_entry(
 /// `sapi_register_post_entries` (main/SAPI.c:956): register a
 /// NULL-terminated array of post entries.
 #[no_mangle]
-pub unsafe extern "C" fn sapi_register_post_entries(
+pub extern "C" fn sapi_register_post_entries(
     post_entries: *const crate::main_content_types::sapi_post_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p = post_entries;
     while crate::zend_type_core::ptr_is_present((*p).content_type.is_null()) {
         if sapi_register_post_entry(p) == -1 {
@@ -1439,6 +1462,7 @@ pub unsafe extern "C" fn sapi_register_post_entries(
         p = p.add(1);
     }
     0
+    }
 }
 
 /// `sapi_unregister_post_entry` (main/SAPI.c:985): remove one entry
@@ -1452,9 +1476,10 @@ pub unsafe extern "C" fn sapi_register_post_entries(
 /// (exit 134 before any script output). The SAPI-started guard
 /// mirrors C and the sibling register fns above.
 #[no_mangle]
-pub unsafe extern "C" fn sapi_unregister_post_entry(
+pub extern "C" fn sapi_unregister_post_entry(
     post_entry: *const crate::main_content_types::sapi_post_entry,
 ) {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_started
         && !crate::zend_execute_API::executor_globals.get()
@@ -1468,6 +1493,7 @@ pub unsafe extern "C" fn sapi_unregister_post_entry(
         (*post_entry).content_type,
         (*post_entry).content_type_len as usize,
     );
+    }
 }
 
 /// `sapi_read_post_data` (main/SAPI.c:174): pick the post entry for
@@ -1476,7 +1502,8 @@ pub unsafe extern "C" fn sapi_unregister_post_entry(
 /// the SAPI default post reader. Unknown types fall back to the
 /// default reader alone (or warn when there is none).
 #[no_mangle]
-pub unsafe extern "C" fn sapi_read_post_data() {
+pub extern "C" fn sapi_read_post_data() {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let content_type = (*sg).request_info.content_type;
@@ -1530,6 +1557,7 @@ pub unsafe extern "C" fn sapi_read_post_data() {
     if let Some(default) = (*module).default_post_reader {
         default();
     }
+    }
 }
 
 /// `sapi_read_standard_form_data` (main/SAPI.c:258): the
@@ -1539,7 +1567,8 @@ pub unsafe extern "C" fn sapi_read_post_data() {
 /// Enforces post_max_size (SG(post_max_size), from the post_max_size
 /// ini) with the C warnings.
 #[no_mangle]
-pub unsafe fn sapi_read_standard_form_data() {
+pub fn sapi_read_standard_form_data() {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     // REQUEST_PARSE_BODY_OPTION_GET(post_max_size, SG(post_max_size)):
@@ -1613,6 +1642,7 @@ pub unsafe fn sapi_read_standard_form_data() {
         }
         crate::main_streams::_php_stream_seek(std::mem::transmute(body), 0, 0);
     }
+    }
 }
 
 
@@ -1627,10 +1657,11 @@ pub unsafe fn sapi_read_standard_form_data() {
 // runs it when headers are sent (at request end, from the tail).
 // ---------------------------------------------------------------------------
 #[no_mangle]
-pub unsafe extern "C" fn zif_header_register_callback(
+pub extern "C" fn zif_header_register_callback(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
+    unsafe {
     let mut fci: crate::zend_API::zend_fcall_info =
         { ::core::mem::zeroed() };
     let mut fcc: crate::zend_API::zend_fcall_info_cache =
@@ -1674,6 +1705,7 @@ pub unsafe extern "C" fn zif_header_register_callback(
     }
     (*return_value).u1.type_info = crate::zend_constants::IS_TRUE as u32;
     (*return_value).value.lval = 1;
+    }
 }
 
 
@@ -1878,7 +1910,8 @@ pub fn zif_apache_response_headers(
 // automatically.
 // ---------------------------------------------------------------------------
 #[no_mangle]
-pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_functions::stat {
+pub extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_functions::stat {
+    unsafe {
     // NOTE: the return type is the `stat` of the shim's own
     // `sapi_globals.get()` (ext_standard_basic_functions flavour);
     // main_main.rs declares its own layout-identical `stat` for
@@ -1916,6 +1949,7 @@ pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_funct
         ::core::ptr::null_mut()
     } else {
         &raw mut (*sg).global_stat as *mut crate::ext_standard_basic_functions::stat
+    }
     }
 }
 
@@ -2007,10 +2041,11 @@ fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi::c_int
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_config(
+pub extern "C" fn zend_jit_config(
     mut jit: *mut crate::zend::zend_string,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let jg = crate::zend_alloc_shim_generated::jit_globals.as_ptr();
     if stage != crate::zend_ini::ZEND_INI_STAGE_STARTUP && !(*jg).enabled {
         if stage == crate::zend_ini::ZEND_INI_STAGE_RUNTIME {
@@ -2081,14 +2116,16 @@ pub unsafe extern "C" fn zend_jit_config(
         (*jg).enabled = true;
         return 0;
     }
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_debug_config(
+pub extern "C" fn zend_jit_debug_config(
     mut old_val: ::core::ffi::c_long,
     mut new_val: ::core::ffi::c_long,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if stage != crate::zend_ini::ZEND_INI_STAGE_STARTUP {
         if ((old_val ^ new_val) & 0x1f0) != 0 {
             // ZEND_JIT_DEBUG_PERSISTENT
@@ -2102,6 +2139,7 @@ pub unsafe extern "C" fn zend_jit_debug_config(
         }
     }
     0 // SUCCESS
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -2140,8 +2178,10 @@ pub unsafe extern "C" fn zend_jit_debug_config(
 // ext_opcache_jit_zend_jit_ir.rs (zend_jit.c /
 // zend_jit_trace.c); the degrade gate is removed.
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
+pub extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_check_support()
+    }
 }
 
 // Round 581: the round-580 loud abort stub for
@@ -2151,10 +2191,12 @@ pub unsafe extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
 // behind zend_jit_check_support FAILURE above.
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
+pub extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_status(
         ret as *mut crate::ext_opcache_jit_zend_jit_ir::zval,
     )
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -2239,32 +2281,38 @@ pub fn zend_jit_save_restart_point() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_startup(
+pub extern "C" fn zend_jit_startup(
     jit_buffer: *mut ::core::ffi::c_void,
     size: usize,
     reattached: bool,
 ) {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_startup(jit_buffer, size, reattached)
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_op_array(
+pub extern "C" fn zend_jit_op_array(
     op_array: *mut crate::ext_opcache_zend_persist::zend_op_array,
     script: *mut crate::ext_opcache_zend_persist::zend_script,
 ) -> ::core::ffi::c_int {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_op_array(
         op_array as *mut crate::ext_opcache_jit_zend_jit_ir::zend_op_array,
         script as *mut crate::ext_opcache_jit_zend_jit_ir::zend_script,
     )
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_script(
+pub extern "C" fn zend_jit_script(
     script: *mut crate::ext_opcache_zend_persist::zend_script,
 ) -> ::core::ffi::c_int {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_script(
         script as *mut crate::ext_opcache_jit_zend_jit_ir::zend_script,
     )
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -2295,10 +2343,11 @@ pub unsafe extern "C" fn zend_jit_script(
 // symbol becomes really defined).
 // ---------------------------------------------------------------------------
 #[no_mangle]
-pub unsafe fn sapi_getenv(
+pub fn sapi_getenv(
     name: *const ::core::ffi::c_char,
     name_len: usize,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let sm = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let Some(getenv_fn) = (*sm).getenv else {
         return ::core::ptr::null_mut();
@@ -2328,6 +2377,7 @@ pub unsafe fn sapi_getenv(
         );
     }
     value
+    }
 }
 
 // Round 551: weak alias so the php-fpm bin's strong

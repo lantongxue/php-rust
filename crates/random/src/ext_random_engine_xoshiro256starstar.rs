@@ -278,21 +278,25 @@ use php_zend_helpers::php_random_engine_from_obj;
 use php_random_algorithms::xoshiro256starstar;
 #[inline]
 #[no_mangle]
-pub unsafe extern "C" fn php_random_xoshiro256starstar_seed256(
+pub extern "C" fn php_random_xoshiro256starstar_seed256(
     mut state: *mut php_random_status_state_xoshiro256starstar,
     mut s0: uint64_t,
     mut s1: uint64_t,
     mut s2: uint64_t,
     mut s3: uint64_t,
 ) {
+    unsafe {
     (*state).state = [s0, s1, s2, s3];
+    }
 }
 #[inline]
-unsafe fn php_random_xoshiro256starstar_seed64(
+fn php_random_xoshiro256starstar_seed64(
     mut state: *mut php_random_status_state_xoshiro256starstar,
     mut seed: uint64_t,
 ) {
+    unsafe {
     (*state).state = xoshiro256starstar::seed64(seed);
+    }
 }
 fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     unsafe {

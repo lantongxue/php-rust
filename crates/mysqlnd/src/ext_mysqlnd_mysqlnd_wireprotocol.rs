@@ -7151,10 +7151,11 @@ pub static mut mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods:
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_protocol_payload_decoder_factory_init(
+pub extern "C" fn mysqlnd_protocol_payload_decoder_factory_init(
     mut conn: *mut MYSQLND_CONN_DATA,
     persistent: bool,
 ) -> *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY {
+    unsafe {
     let mut ret: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY =
         ::core::ptr::null_mut::<MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY>();
     DBG_ENTER(
@@ -7165,6 +7166,7 @@ pub unsafe extern "C" fn mysqlnd_protocol_payload_decoder_factory_init(
         .get_protocol_payload_decoder_factory
         .expect("non-null function pointer")(conn, persistent);
     return ret;
+    }
 }
 pub fn mysqlnd_protocol_payload_decoder_factory_free(
     factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,

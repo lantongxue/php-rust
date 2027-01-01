@@ -283,12 +283,13 @@ pub fn lexbor_hash_destroy(
     }
 }
 #[no_mangle]
-pub unsafe fn lexbor_hash_insert(
+pub fn lexbor_hash_insert(
     mut hash: *mut lexbor_hash_t,
     mut insert: *const lexbor_hash_insert_t,
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut str: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut hash_id: uint32_t = 0;
     let mut table_idx: uint32_t = 0;
@@ -319,16 +320,18 @@ pub unsafe fn lexbor_hash_insert(
     }
     (*entry).next = _lexbor_hash_entry_create(hash, (*insert).copy, key, length);
     return (*entry).next as *mut ::core::ffi::c_void;
+    }
 }
 
 
 #[no_mangle]
-pub unsafe fn lexbor_hash_search(
+pub fn lexbor_hash_search(
     mut hash: *mut lexbor_hash_t,
     mut search: *const lexbor_hash_search_t,
     mut key: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lexbor_hash_search_by_hash_id(
         hash,
         (*search).hash.expect("non-null function pointer")(key, length),
@@ -336,6 +339,7 @@ pub unsafe fn lexbor_hash_search(
         length,
         (*search).cmp,
     );
+    }
 }
 
 pub fn lexbor_hash_search_by_hash_id(

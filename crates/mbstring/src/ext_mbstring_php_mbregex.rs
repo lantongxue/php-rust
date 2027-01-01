@@ -831,7 +831,8 @@ pub fn php_mb_regex_globals_alloc() -> *mut zend_mb_regex_globals {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_mb_regex_globals_free(mut pglobals: *mut zend_mb_regex_globals) {
+pub extern "C" fn php_mb_regex_globals_free(mut pglobals: *mut zend_mb_regex_globals) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(pglobals.is_null()) {
         return;
     }
@@ -840,6 +841,7 @@ pub unsafe extern "C" fn php_mb_regex_globals_free(mut pglobals: *mut zend_mb_re
     } else {
         _efree(pglobals as *mut ::core::ffi::c_void);
     };
+    }
 }
 pub fn zm_startup_mb_regex(
     mut type_0: ::core::ffi::c_int,
@@ -868,10 +870,11 @@ pub fn zm_shutdown_mb_regex(
     }
 }
 #[no_mangle]
-pub unsafe fn zm_activate_mb_regex(
+pub fn zm_activate_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(mbstring_globals.mb_regex_globals.is_null()) {
         return FAILURE;
     }
@@ -882,12 +885,14 @@ pub unsafe fn zm_activate_mb_regex(
         false,
     );
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe fn zm_deactivate_mb_regex(
+pub fn zm_deactivate_mb_regex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*mbstring_globals.mb_regex_globals).current_mbctype =
         (*mbstring_globals.mb_regex_globals).default_mbctype;
     (*mbstring_globals.mb_regex_globals).current_mbctype_mbfl_encoding =
@@ -910,9 +915,11 @@ pub unsafe fn zm_deactivate_mb_regex(
     }
     zend_hash_destroy(&raw mut (*mbstring_globals.mb_regex_globals).ht_rc);
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe fn zm_info_mb_regex(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_mb_regex(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
     php_info_print_table_row(
@@ -934,6 +941,7 @@ pub unsafe fn zm_info_mb_regex(mut zend_module: *mut zend_module_entry) {
         &raw mut buf as *mut ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 static enc_name_map: php_zend_helpers::SyncStatic<[php_mb_regex_enc_name_map_t; 29]> = php_zend_helpers::SyncStatic({
     [
@@ -1101,9 +1109,10 @@ fn _php_mb_regex_mbctype2name(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_mb_regex_set_mbctype(
+pub extern "C" fn php_mb_regex_set_mbctype(
     mut encname: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut mbctype: OnigEncoding = _php_mb_regex_name2mbctype(encname);
     if php_zend_type_core::ptr_is_absent(mbctype.is_null()) {
         return FAILURE as ::core::ffi::c_int;
@@ -1115,17 +1124,20 @@ pub unsafe extern "C" fn php_mb_regex_set_mbctype(
     (*mbstring_globals.mb_regex_globals).current_mbctype = mbctype;
     (*mbstring_globals.mb_regex_globals).current_mbctype_mbfl_encoding = mbfl_enc;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_mb_regex_set_default_mbctype(
+pub extern "C" fn php_mb_regex_set_default_mbctype(
     mut encname: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut mbctype: OnigEncoding = _php_mb_regex_name2mbctype(encname);
     if php_zend_type_core::ptr_is_absent(mbctype.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     (*mbstring_globals.mb_regex_globals).default_mbctype = mbctype;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn php_mb_regex_get_mbctype() -> *const ::core::ffi::c_char {
     unsafe {

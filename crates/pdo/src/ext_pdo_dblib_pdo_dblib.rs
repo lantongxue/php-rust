@@ -571,7 +571,7 @@ pub fn pdo_dblib_error_handler(
     }
 }
 #[no_mangle]
-pub unsafe fn pdo_dblib_msg_handler(
+pub fn pdo_dblib_msg_handler(
     mut dbproc: *mut DBPROCESS,
     mut msgno: DBINT,
     mut msgstate: ::core::ffi::c_int,
@@ -581,6 +581,7 @@ pub unsafe fn pdo_dblib_msg_handler(
     mut procname: *mut ::core::ffi::c_char,
     mut line: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut einfo: *mut pdo_dblib_err = ::core::ptr::null_mut::<pdo_dblib_err>();
     if php_zend_type_core::value_is_nonzero(severity) {
         einfo = dbgetuserdata(dbproc) as *mut pdo_dblib_err;
@@ -593,6 +594,7 @@ pub unsafe fn pdo_dblib_msg_handler(
         (*einfo).lastmsg = _estrdup(msgtext);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn pdo_dblib_err_dtor(mut err: *mut pdo_dblib_err) {
     unsafe {

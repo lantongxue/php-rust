@@ -1049,7 +1049,7 @@ fn _pdo_pgsql_escape_credentials(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _pdo_pgsql_error(
+pub extern "C" fn _pdo_pgsql_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut errcode: ::core::ffi::c_int,
@@ -1058,6 +1058,7 @@ pub unsafe extern "C" fn _pdo_pgsql_error(
     mut file: *const ::core::ffi::c_char,
     mut line: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut pdo_err: *mut pdo_error_type = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         &raw mut (*stmt).error_code
@@ -1103,6 +1104,7 @@ pub unsafe extern "C" fn _pdo_pgsql_error(
         pdo_throw_exception((*einfo).errcode, (*einfo).errmsg, pdo_err);
     }
     return errcode;
+    }
 }
 fn pdo_pgsql_gc_active() -> bool {
     unsafe {
@@ -1180,13 +1182,15 @@ fn pdo_pgsql_fetch_error_func(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_pgsql_cleanup_notice_callback(
+pub extern "C" fn pdo_pgsql_cleanup_notice_callback(
     mut H: *mut pdo_pgsql_db_handle,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*H).notice_callback.is_null()) {
         zend_fcc_dtor((*H).notice_callback);
         _efree((*H).notice_callback as *mut ::core::ffi::c_void);
         (*H).notice_callback = ::core::ptr::null_mut::<zend_fcall_info_cache>();
+    }
     }
 }
 fn pgsql_lob_write(

@@ -1319,10 +1319,11 @@ fn phpdbg_deactivate_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
     phpdbg_change_watchpoint_access(watch, PROT_READ | PROT_WRITE);
     }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_watchpoint_segfault_handler(
+pub extern "C" fn phpdbg_watchpoint_segfault_handler(
     mut info: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     let mut page: *mut ::core::ffi::c_void = phpdbg_get_page_boundary(
         (*info)._sifields._sigfault.si_addr,
     );
@@ -1334,6 +1335,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_segfault_handler(
     mprotect(page, phpdbg_pagesize.get() as size_t, PROT_READ | PROT_WRITE);
     zend_hash_index_add_empty_element(phpdbg_globals.watchlist_mem, page as zend_ulong);
     return SUCCESS;
+    }
 }
 pub fn phpdbg_watchpoint_userfaultfd_thread(
     mut phpdbg_globals_ptr: *mut ::core::ffi::c_void,
@@ -4233,7 +4235,8 @@ pub fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_list_watchpoints() {
+pub extern "C" fn phpdbg_list_watchpoints() {
+    unsafe {
     let mut element: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
     >();
@@ -4275,6 +4278,7 @@ pub unsafe extern "C" fn phpdbg_list_watchpoints() {
         }
         _z = (_z as *mut ::core::ffi::c_char).wrapping_offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
+    }
     }
 }
 fn phpdbg_create_simple_watchpoint(
@@ -4673,10 +4677,11 @@ pub fn phpdbg_do_watch_delete(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_create_var_watchpoint(
+pub extern "C" fn phpdbg_create_var_watchpoint(
     mut input: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if phpdbg_rebuild_symtable() == FAILURE as ::core::ffi::c_int {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -4688,6 +4693,7 @@ pub unsafe extern "C" fn phpdbg_create_var_watchpoint(
                ,
         ),
     );
+    }
 }
 pub fn phpdbg_do_watch_recursive(
     mut param: *const phpdbg_param_t,

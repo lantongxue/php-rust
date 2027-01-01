@@ -125,12 +125,13 @@ pub type mbfl_memory_device = _mbfl_memory_device;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V14<mbfl_convert_filter>;
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_strcut(
+pub extern "C" fn mbfl_strcut(
     mut string: *mut mbfl_string,
     mut result: *mut mbfl_string,
     mut from: size_t,
     mut length: size_t,
 ) -> *mut mbfl_string {
+    unsafe {
     let mut current_block: u64;
     let mut encoding: *const mbfl_encoding = (*string).encoding;
     let mut device: mbfl_memory_device = _mbfl_memory_device {
@@ -653,6 +654,7 @@ pub unsafe extern "C" fn mbfl_strcut(
         mbfl_memory_device_clear(&raw mut device);
         return ::core::ptr::null_mut::<mbfl_string>();
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const MBFL_ENCTYPE_SBCS: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

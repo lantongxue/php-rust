@@ -120,10 +120,11 @@ pub fn lexbor_array_expand(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_array_push(
+pub extern "C" fn lexbor_array_push(
     mut array: *mut lexbor_array_t,
     mut value: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     if (*array).length >= (*array).size {
         if lexbor_array_expand(array, 128 as size_t).is_null() {
             return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
@@ -134,16 +135,19 @@ pub unsafe extern "C" fn lexbor_array_push(
     *fresh0 = value;
     (*array).length = (*array).length.wrapping_add(1);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_array_pop(
+pub extern "C" fn lexbor_array_pop(
     mut array: *mut lexbor_array_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::value_is_zero((*array).length) {
         return NULL;
     }
     (*array).length = (*array).length.wrapping_sub(1);
     return *(*array).list.offset((*array).length as isize);
+    }
 }
 pub fn lexbor_array_insert(
     mut array: *mut lexbor_array_t,
@@ -195,11 +199,12 @@ pub fn lexbor_array_insert(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_array_delete(
+pub extern "C" fn lexbor_array_delete(
     mut array: *mut lexbor_array_t,
     mut begin: size_t,
     mut length: size_t,
 ) {
+    unsafe {
     if begin >= (*array).length || php_zend_type_core::value_is_zero(length) {
         return;
     }
@@ -217,6 +222,7 @@ pub unsafe extern "C" fn lexbor_array_delete(
             .wrapping_mul((*array).length.wrapping_sub(end_len)),
     );
     (*array).length = (*array).length.wrapping_sub(length);
+    }
 }
 
 

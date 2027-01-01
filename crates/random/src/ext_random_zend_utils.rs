@@ -215,11 +215,12 @@ pub type php_random_bytes_insecure_state_for_zend = _php_random_bytes_insecure_s
 use php_zend_helpers::zend_mempcpy;
 
 #[no_mangle]
-pub unsafe fn php_random_bytes_insecure_for_zend(
+pub fn php_random_bytes_insecure_for_zend(
     mut opaque_state: *mut zend_random_bytes_insecure_state,
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
+    unsafe {
     let mut state: *mut php_random_bytes_insecure_state_for_zend =
         opaque_state as *mut php_random_bytes_insecure_state_for_zend;
     if !(*state).initialized {
@@ -295,6 +296,7 @@ pub unsafe fn php_random_bytes_insecure_for_zend(
             chunk_size,
         );
         size = size.wrapping_sub(chunk_size);
+    }
     }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

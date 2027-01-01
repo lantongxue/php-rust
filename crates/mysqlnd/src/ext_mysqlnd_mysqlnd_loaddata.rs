@@ -948,11 +948,12 @@ pub fn mysqlnd_local_infile_default(mut conn: *mut MYSQLND_CONN_DATA) {
 static lost_conn: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"Lost connection to MySQL server during LOAD DATA of a local file\0" as *const u8
         as *const ::core::ffi::c_char);
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_handle_local_infile(
+pub extern "C" fn mysqlnd_handle_local_infile(
     mut conn: *mut MYSQLND_CONN_DATA,
     filename: *const ::core::ffi::c_char,
     mut is_warning: *mut bool,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut buf: *mut zend_uchar = ::core::ptr::null_mut::<zend_uchar>();
     let mut empty_packet: [zend_uchar; 4] = [0; 4];
@@ -1256,6 +1257,7 @@ pub unsafe extern "C" fn mysqlnd_handle_local_infile(
         },
     );
     return result;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 

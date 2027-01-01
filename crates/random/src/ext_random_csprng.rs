@@ -259,12 +259,13 @@ static random_fd: php_zend_helpers::SyncCell<zend_atomic_int> = php_zend_helpers
     value: -(1 as ::core::ffi::c_int),
 });
 #[no_mangle]
-pub unsafe fn php_random_bytes_ex(
+pub fn php_random_bytes_ex(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut errstr: *mut ::core::ffi::c_char,
     mut errstr_size: size_t,
 ) -> zend_result {
+    unsafe {
     let mut read_bytes: size_t = 0 as size_t;
     let mut current_block_4: u64;
     while read_bytes < size {
@@ -485,13 +486,15 @@ pub unsafe fn php_random_bytes_ex(
         _ => {}
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_random_bytes(
+pub extern "C" fn php_random_bytes(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut should_throw: bool,
 ) -> zend_result {
+    unsafe {
     let mut errstr: [::core::ffi::c_char; 128] = [0; 128];
     let mut result: zend_result = php_random_bytes_ex(
         bytes,
@@ -518,6 +521,7 @@ pub unsafe extern "C" fn php_random_bytes(
         _ => {}
     }
     return result;
+    }
 }
 pub fn php_random_int(
     mut min: zend_long,

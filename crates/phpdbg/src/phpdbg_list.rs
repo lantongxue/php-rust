@@ -572,9 +572,10 @@ pub static phpdbg_list_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t;
         },
     ]);
 #[no_mangle]
-pub unsafe fn phpdbg_do_list_lines(
+pub fn phpdbg_do_list_lines(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*phpdbg_globals.as_ptr()).exec.is_null()) && !zend_is_executing() {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
@@ -644,6 +645,7 @@ pub unsafe fn phpdbg_do_list_lines(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_do_list_func(
     mut param: *const phpdbg_param_t,
@@ -654,9 +656,10 @@ pub fn phpdbg_do_list_func(
     }
 }
 #[no_mangle]
-pub unsafe fn phpdbg_do_list_method(
+pub fn phpdbg_do_list_method(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if phpdbg_safe_class_lookup(
         (*param).method.class,
@@ -695,6 +698,7 @@ pub unsafe fn phpdbg_do_list_method(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_do_list_class(
     mut param: *const phpdbg_param_t,
@@ -857,10 +861,11 @@ pub fn phpdbg_list_function(mut fbc: *const zend_function) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_list_function_byname(
+pub extern "C" fn phpdbg_list_function_byname(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) {
+    unsafe {
     let mut func_table: *mut HashTable = (*executor_globals.as_ptr()).function_table;
     let mut fbc: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut func_name: *mut ::core::ffi::c_char = str as *mut ::core::ffi::c_char;
@@ -926,6 +931,7 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
     }
     (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
     _efree(func_name as *mut ::core::ffi::c_void);
+    }
 }
 pub fn phpdbg_compile_file(
     mut file: *mut zend_file_handle,

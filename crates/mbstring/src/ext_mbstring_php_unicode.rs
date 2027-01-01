@@ -714,7 +714,7 @@ fn scan_back_for_cased_letter(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_unicode_convert_case(
+pub extern "C" fn php_unicode_convert_case(
     mut case_mode: php_case_mode,
     mut srcstr: *const ::core::ffi::c_char,
     mut in_len: size_t,
@@ -723,6 +723,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
     mut illegal_mode: ::core::ffi::c_int,
     mut illegal_substchar: uint32_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut wchar_buf: [uint32_t; 64] = [0; 64];
     let mut converted_buf: [uint32_t; 192] = [0; 192];
     let mut state: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
@@ -1097,6 +1098,7 @@ pub unsafe extern "C" fn php_unicode_convert_case(
         );
     }
     return mb_convert_buf_result(&raw mut buf, dst_encoding);
+    }
 }
 pub const UC_CASED: ::core::ffi::c_int = 35 as ::core::ffi::c_int;
 pub const UC_CASE_IGNORABLE: ::core::ffi::c_int = 36 as ::core::ffi::c_int;

@@ -393,9 +393,10 @@ fn unescape_string(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_lex(
+pub extern "C" fn phpdbg_lex(
     mut yylval: *mut phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
     static yybm_NORMAL: [::core::ffi::c_uchar; 512] = [
@@ -4820,6 +4821,7 @@ pub unsafe extern "C" fn phpdbg_lex(
     (*yylval).str_0 = _estrdup(phpdbg_globals.lexer.text as *mut ::core::ffi::c_char);
     (*yylval).len = phpdbg_globals.lexer.len as size_t;
     return T_INPUT as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

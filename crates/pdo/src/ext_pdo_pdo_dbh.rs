@@ -926,12 +926,13 @@ pub fn php_pdo_stmt_valid_db_obj_handle(mut stmt: *const pdo_stmt_t) -> bool {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_raise_impl_error(
+pub extern "C" fn pdo_raise_impl_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut sqlstate: *mut ::core::ffi::c_char,
     mut supp: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut pdo_err: *mut pdo_error_type = &raw mut (*dbh).error_code;
     let mut msg: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     (*dbh).error_mode as ::core::ffi::c_int == PDO_ERRMODE_SILENT as ::core::ffi::c_int;
@@ -1026,9 +1027,11 @@ pub unsafe extern "C" fn pdo_raise_impl_error(
         zend_throw_exception_object(&raw mut ex);
     }
     zend_string_release_ex(message as *mut zend_string, false_0 != 0);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_handle_error(mut dbh: *mut pdo_dbh_t, mut stmt: *mut pdo_stmt_t) {
+pub extern "C" fn pdo_handle_error(mut dbh: *mut pdo_dbh_t, mut stmt: *mut pdo_stmt_t) {
+    unsafe {
     let mut pdo_err: *mut pdo_error_type = &raw mut (*dbh).error_code;
     let mut msg: *const ::core::ffi::c_char =
         b"<<Unknown>>\0" as *const u8 as *const ::core::ffi::c_char;
@@ -1155,6 +1158,7 @@ pub unsafe extern "C" fn pdo_handle_error(mut dbh: *mut pdo_dbh_t, mut stmt: *mu
     zend_string_release_ex(message as *mut zend_string, false_0 != 0);
     if php_zend_type_core::ptr_is_present(supp.is_null()) {
         _efree(supp as *mut ::core::ffi::c_void);
+    }
     }
 }
 fn dsn_from_uri(
@@ -2516,10 +2520,11 @@ pub fn zim_PDO_inTransaction(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_get_long_param(
+pub extern "C" fn pdo_get_long_param(
     mut lval: *mut zend_long,
     mut value: *const zval,
 ) -> bool {
+    unsafe {
     match zval_get_type(value) as ::core::ffi::c_int {
         IS_LONG | IS_TRUE | IS_FALSE => {
             *lval = zval_get_long(value as *const zval);
@@ -2544,9 +2549,11 @@ pub unsafe extern "C" fn pdo_get_long_param(
         zend_zval_value_name(value),
     );
     return false_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_get_bool_param(mut bval: *mut bool, mut value: *const zval) -> bool {
+pub extern "C" fn pdo_get_bool_param(mut bval: *mut bool, mut value: *const zval) -> bool {
+    unsafe {
     match zval_get_type(value) as ::core::ffi::c_int {
         IS_TRUE => {
             *bval = true_0 != 0;
@@ -2569,6 +2576,7 @@ pub unsafe extern "C" fn pdo_get_bool_param(mut bval: *mut bool, mut value: *con
             return false_0 != 0;
         }
     };
+    }
 }
 fn pdo_dbh_attribute_set(
     mut dbh: *mut pdo_dbh_t,
@@ -3973,10 +3981,11 @@ static driver_specific_method_deprecations: php_zend_helpers::SyncStatic<[driver
     },
 ]);
 #[no_mangle]
-pub unsafe extern "C" fn pdo_hash_methods(
+pub extern "C" fn pdo_hash_methods(
     mut dbh_obj: *mut pdo_dbh_object_t,
     mut kind: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let mut funcs: *const zend_function_entry = ::core::ptr::null::<zend_function_entry>();
     let mut func: zend_internal_function = _zend_internal_function {
         type_0: 0,
@@ -4311,6 +4320,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
         funcs = funcs.offset(1);
     }
     return true_0 != 0;
+    }
 }
 fn dbh_method_get(
     mut object: *mut *mut zend_object,
@@ -4543,7 +4553,8 @@ fn pdo_dbh_free_storage(mut std: *mut zend_object) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_dbh_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+pub extern "C" fn pdo_dbh_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+    unsafe {
     let mut dbh: *mut pdo_dbh_object_t = ::core::ptr::null_mut::<pdo_dbh_object_t>();
     dbh = zend_object_alloc(::core::mem::size_of::<pdo_dbh_object_t>() as size_t, ce)
         as *mut pdo_dbh_object_t;
@@ -4554,6 +4565,7 @@ pub unsafe extern "C" fn pdo_dbh_new(mut ce: *mut zend_class_entry) -> *mut zend
         _ecalloc(1 as size_t, ::core::mem::size_of::<pdo_dbh_t>() as size_t) as *mut pdo_dbh_t;
     (*(*dbh).inner).def_stmt_ce = pdo_dbstmt_ce.get();
     return &raw mut (*dbh).std;
+    }
 }
 pub fn php_pdo_pdbh_dtor(mut res: *mut zend_resource) {
     unsafe {

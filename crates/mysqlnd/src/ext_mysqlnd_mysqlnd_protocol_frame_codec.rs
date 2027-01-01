@@ -1852,12 +1852,13 @@ pub static mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods:
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_pfc_init(
+pub extern "C" fn mysqlnd_pfc_init(
     persistent: bool,
     mut object_factory: *mut st_mysqlnd_object_factory_methods,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) -> *mut MYSQLND_PFC {
+    unsafe {
     let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
@@ -1869,6 +1870,7 @@ pub unsafe extern "C" fn mysqlnd_pfc_init(
         .get_protocol_frame_codec
         .expect("non-null function pointer")(persistent, stats, error_info);
     return pfc;
+    }
 }
 pub fn mysqlnd_pfc_free(
     pfc: *mut MYSQLND_PFC,

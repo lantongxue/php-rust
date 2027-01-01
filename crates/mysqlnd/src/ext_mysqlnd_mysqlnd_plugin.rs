@@ -248,9 +248,10 @@ pub fn mysqlnd_plugin_subsystem_end() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_plugin_register_ex(
+pub extern "C" fn mysqlnd_plugin_register_ex(
     mut plugin: *mut st_mysqlnd_plugin_header,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if php_zend_type_core::ptr_is_present(plugin.is_null()) {
         if (*plugin).plugin_api_version == MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint {
             zend_hash_str_update_ptr(
@@ -275,6 +276,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_register_ex(
     let fresh0 = mysqlnd_plugins_counter.get();
     mysqlnd_plugins_counter.set((*mysqlnd_plugins_counter.as_ptr()).wrapping_add(1));
     return fresh0;
+    }
 }
 pub fn mysqlnd_plugin_find(
     name: *const ::core::ffi::c_char,
@@ -330,8 +332,10 @@ pub fn mysqlnd_plugin_apply_with_argument(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_plugin_count() -> ::core::ffi::c_uint {
+pub extern "C" fn mysqlnd_plugin_count() -> ::core::ffi::c_uint {
+    unsafe {
     return mysqlnd_plugins_counter.get();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -2103,9 +2103,10 @@ pub fn phpdbg_do_exec(
     }
 }
 #[no_mangle]
-pub unsafe fn phpdbg_do_stdin(
+pub fn phpdbg_do_stdin(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut code: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -2242,6 +2243,7 @@ pub unsafe fn phpdbg_do_stdin(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_compile_stdin(
     mut code: *mut zend_string,
@@ -2670,9 +2672,10 @@ fn phpdbg_handle_exception() {
     }
 }
 #[no_mangle]
-pub unsafe fn phpdbg_do_run(
+pub fn phpdbg_do_run(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     if php_zend_type_core::ptr_is_present((*phpdbg_globals.as_ptr()).ops.is_null()) || php_zend_type_core::ptr_is_present((*phpdbg_globals.as_ptr()).exec.is_null()) {
         let mut ex: *mut zend_execute_data = (*executor_globals.as_ptr()).current_execute_data
@@ -3378,6 +3381,7 @@ pub unsafe fn phpdbg_do_run(
     }
     (*phpdbg_globals.as_ptr()).frame.num = 0 as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_output_ev_variable(
     mut name: *mut ::core::ffi::c_char,
@@ -3406,9 +3410,10 @@ pub fn phpdbg_output_ev_variable(
     }
 }
 #[no_mangle]
-pub unsafe fn phpdbg_do_ev(
+pub fn phpdbg_do_ev(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut stepping: bool = (*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         & PHPDBG_IS_STEPPING == PHPDBG_IS_STEPPING;
     let mut retval: zval = _zval_struct {
@@ -3543,6 +3548,7 @@ pub unsafe fn phpdbg_do_ev(
     php_output_deactivate();
     *output_globals_ptr = original_output_globals;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_do_back(
     mut param: *const phpdbg_param_t,
@@ -3918,9 +3924,10 @@ pub fn phpdbg_do_break(
     }
 }
 #[no_mangle]
-pub unsafe fn phpdbg_do_sh(
+pub fn phpdbg_do_sh(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fd: *mut FILE = ::core::ptr::null_mut::<FILE>();
     fd = popen((*param).str_0, b"w\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(fd.is_null()) {
@@ -3934,6 +3941,7 @@ pub unsafe fn phpdbg_do_sh(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 
 fn add_zendext_info(mut ext: *mut zend_extension) {
@@ -4238,10 +4246,11 @@ pub fn phpdbg_do_watch(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_interactive(
+pub extern "C" fn phpdbg_interactive(
     mut allow_async_unsafe: bool,
     mut input: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
     let mut stack: phpdbg_param_t = _phpdbg_param {
         type_0: EMPTY_PARAM,
@@ -4367,6 +4376,7 @@ pub unsafe extern "C" fn phpdbg_interactive(
         & !PHPDBG_IS_INTERACTIVE) as uint64_t;
     phpdbg_print_changed_zvals();
     return ret;
+    }
 }
 #[inline]
 fn list_code() {

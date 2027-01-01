@@ -718,16 +718,19 @@ fn mbfl_name2encoding_perfect_hash(
 pub const NAME_HASH_MIN_NAME_LENGTH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const NAME_HASH_MAX_NAME_LENGTH: ::core::ffi::c_int = 23 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_name2encoding(
+pub extern "C" fn mbfl_name2encoding(
     mut name: *const ::core::ffi::c_char,
 ) -> *const mbfl_encoding {
+    unsafe {
     return mbfl_name2encoding_ex(name, strlen(name));
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_name2encoding_ex(
+pub extern "C" fn mbfl_name2encoding_ex(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *const mbfl_encoding {
+    unsafe {
     let mut encoding: *const *const mbfl_encoding = ::core::ptr::null::<*const mbfl_encoding>();
     if name_len <= NAME_HASH_MAX_NAME_LENGTH as size_t
         && name_len >= NAME_HASH_MIN_NAME_LENGTH as size_t
@@ -778,11 +781,13 @@ pub unsafe extern "C" fn mbfl_name2encoding_ex(
         encoding = encoding.offset(1);
     }
     return ::core::ptr::null::<mbfl_encoding>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_no2encoding(
+pub extern "C" fn mbfl_no2encoding(
     mut no_encoding: mbfl_no_encoding,
 ) -> *const mbfl_encoding {
+    unsafe {
     let mut encoding: *mut *const mbfl_encoding = ::core::ptr::null_mut::<*const mbfl_encoding>();
     encoding = mbfl_encoding_ptr_list.as_ptr() as *mut *const mbfl_encoding;
     while php_zend_type_core::ptr_is_present((*encoding).is_null()) {
@@ -792,6 +797,7 @@ pub unsafe extern "C" fn mbfl_no2encoding(
         encoding = encoding.offset(1);
     }
     return ::core::ptr::null::<mbfl_encoding>();
+    }
 }
 pub fn mbfl_no_encoding2name(
     mut no_encoding: mbfl_no_encoding,
@@ -810,9 +816,10 @@ pub extern "C" fn mbfl_get_supported_encodings() -> *mut *const mbfl_encoding {
     return mbfl_encoding_ptr_list.as_ptr() as *mut *const mbfl_encoding;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_encoding_preferred_mime_name(
+pub extern "C" fn mbfl_encoding_preferred_mime_name(
     mut encoding: *const mbfl_encoding,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*encoding).mime_name.is_null())
         && *(*encoding)
             .mime_name
@@ -822,5 +829,6 @@ pub unsafe extern "C" fn mbfl_encoding_preferred_mime_name(
         return (*encoding).mime_name;
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

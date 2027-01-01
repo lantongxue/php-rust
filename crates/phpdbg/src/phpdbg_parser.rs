@@ -431,10 +431,11 @@ fn yyerror(mut msg: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_do_parse(
+pub extern "C" fn phpdbg_do_parse(
     mut stack: *mut phpdbg_param_t,
     mut input: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if *input == 0 {
         return 0 as ::core::ffi::c_int;
     }
@@ -444,6 +445,7 @@ pub unsafe extern "C" fn phpdbg_do_parse(
     phpdbg_globals.cur_command = strdup(input);
     phpdbg_init_lexer(stack, input);
     return phpdbg_parse();
+    }
 }
 pub const YYSTACK_GAP_MAXIMUM: ::core::ffi::c_long = ::core::mem::size_of::<yyalloc>()
     as ::core::ffi::c_long - 1 as ::core::ffi::c_long;

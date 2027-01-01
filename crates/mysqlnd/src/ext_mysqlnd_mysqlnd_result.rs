@@ -2965,11 +2965,12 @@ pub fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -> *mut MYSQLND_RES
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_result_unbuffered_init(
+pub extern "C" fn mysqlnd_result_unbuffered_init(
     mut result: *mut MYSQLND_RES,
     field_count: ::core::ffi::c_uint,
     mut stmt: *mut MYSQLND_STMT_DATA,
 ) -> *mut MYSQLND_RES_UNBUFFERED {
+    unsafe {
     let alloc_size: size_t = (::core::mem::size_of::<MYSQLND_RES_UNBUFFERED>() as size_t)
         .wrapping_add(
             (mysqlnd_plugin_count() as size_t)
@@ -3015,13 +3016,15 @@ pub unsafe extern "C" fn mysqlnd_result_unbuffered_init(
         );
     }
     return ret;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_result_buffered_init(
+pub extern "C" fn mysqlnd_result_buffered_init(
     mut result: *mut MYSQLND_RES,
     field_count: ::core::ffi::c_uint,
     mut stmt: *mut MYSQLND_STMT_DATA,
 ) -> *mut MYSQLND_RES_BUFFERED {
+    unsafe {
     let alloc_size: size_t = (::core::mem::size_of::<MYSQLND_RES_BUFFERED>() as size_t)
         .wrapping_add(
             (mysqlnd_plugin_count() as size_t)
@@ -3068,6 +3071,7 @@ pub unsafe extern "C" fn mysqlnd_result_buffered_init(
         );
     }
     return ret;
+    }
 }
 use php_zend_helpers::mysqlnd_set_string;
 

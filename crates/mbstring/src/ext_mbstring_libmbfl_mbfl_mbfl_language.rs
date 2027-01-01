@@ -202,9 +202,10 @@ pub fn mbfl_name2language(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_no2language(
+pub extern "C" fn mbfl_no2language(
     mut no_language: mbfl_no_language,
 ) -> *const mbfl_language {
+    unsafe {
     let mut language: *const mbfl_language = ::core::ptr::null::<mbfl_language>();
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
@@ -220,6 +221,7 @@ pub unsafe extern "C" fn mbfl_no2language(
         }
     }
     return ::core::ptr::null::<mbfl_language>();
+    }
 }
 pub fn mbfl_name2no_language(
     mut name: *const ::core::ffi::c_char,

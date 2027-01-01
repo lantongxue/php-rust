@@ -849,9 +849,10 @@ fn php_new_warning(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_get_warnings(
+pub extern "C" fn php_get_warnings(
     mut mysql: *mut MYSQLND_CONN_DATA,
 ) -> *mut MYSQLI_WARNING {
+    unsafe {
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     let mut first: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     let mut prev: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
@@ -905,6 +906,7 @@ pub unsafe extern "C" fn php_get_warnings(
         false,
     );
     return first;
+    }
 }
 pub fn zim_mysqli_warning_next(
     mut execute_data: *mut zend_execute_data,

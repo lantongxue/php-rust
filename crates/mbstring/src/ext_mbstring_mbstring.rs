@@ -10016,7 +10016,7 @@ fn count_demerits(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mb_guess_encoding_for_strings(
+pub extern "C" fn mb_guess_encoding_for_strings(
     mut strings: *mut *const ::core::ffi::c_uchar,
     mut str_lengths: *mut size_t,
     mut n: size_t,
@@ -10025,6 +10025,7 @@ pub unsafe extern "C" fn mb_guess_encoding_for_strings(
     mut strict: bool,
     mut order_significant: bool,
 ) -> *const mbfl_encoding {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     if elist_size == 0 as ::core::ffi::c_uint {
         return ::core::ptr::null::<mbfl_encoding>();
@@ -10275,6 +10276,7 @@ pub unsafe extern "C" fn mb_guess_encoding_for_strings(
         _efree(array as *mut ::core::ffi::c_void);
     }
     return result;
+    }
 }
 fn mb_guess_encoding(
     mut in_0: *mut ::core::ffi::c_uchar,

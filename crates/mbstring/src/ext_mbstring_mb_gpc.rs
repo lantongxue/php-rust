@@ -646,11 +646,12 @@ pub fn mbstr_treat_data(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
+pub extern "C" fn _php_mb_encoding_handler_ex(
     mut info: *const php_mb_encoding_handler_info_t,
     mut array_ptr: *mut zval,
     mut res: *mut ::core::ffi::c_char,
 ) -> *const mbfl_encoding {
+    unsafe {
     let mut max_input_vars: zend_long = 0;
     let mut var: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut val: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -876,6 +877,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
         _efree(len_list as *mut ::core::ffi::c_void);
     }
     return from_encoding;
+    }
 }
 pub fn php_mb_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,

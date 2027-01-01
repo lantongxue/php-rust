@@ -1035,7 +1035,8 @@ fn yydestruct(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> ::core::ffi::c_int {
+pub extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
     static yyval_default: php_zend_helpers::SyncStatic<PHP_JSON_YYSTYPE> = php_zend_helpers::SyncStatic(PHP_JSON_YYSTYPE {
@@ -1641,6 +1642,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
         free(yyss as *mut ::core::ffi::c_void);
     }
     return yyresult;
+    }
 }
 fn php_json_parser_array_create(
     mut parser: *mut php_json_parser,
@@ -1807,10 +1809,12 @@ fn php_json_yyerror(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_json_parser_error_code(
+pub extern "C" fn php_json_parser_error_code(
     mut parser: *const php_json_parser,
 ) -> php_json_error_code {
+    unsafe {
     return (*parser).scanner.errcode;
+    }
 }
 static default_parser_methods: php_zend_helpers::SyncStatic<php_json_parser_methods> = php_zend_helpers::SyncStatic({
     _php_json_parser_methods {
@@ -1857,7 +1861,7 @@ static validate_parser_methods: php_zend_helpers::SyncStatic<php_json_parser_met
     }
 });
 #[no_mangle]
-pub unsafe extern "C" fn php_json_parser_init_ex(
+pub extern "C" fn php_json_parser_init_ex(
     mut parser: *mut php_json_parser,
     mut return_value: *mut zval,
     mut str: *const ::core::ffi::c_char,
@@ -1866,6 +1870,7 @@ pub unsafe extern "C" fn php_json_parser_init_ex(
     mut max_depth: ::core::ffi::c_int,
     mut parser_methods: *const php_json_parser_methods,
 ) {
+    unsafe {
     memset(
         parser as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1880,9 +1885,10 @@ pub unsafe extern "C" fn php_json_parser_init_ex(
         parser_methods as *const ::core::ffi::c_void,
         ::core::mem::size_of::<php_json_parser_methods>() as size_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_json_parser_init(
+pub extern "C" fn php_json_parser_init(
     mut parser: *mut php_json_parser,
     mut return_value: *mut zval,
     mut str: *const ::core::ffi::c_char,
@@ -1890,6 +1896,7 @@ pub unsafe extern "C" fn php_json_parser_init(
     mut options: ::core::ffi::c_int,
     mut max_depth: ::core::ffi::c_int,
 ) {
+    unsafe {
     php_json_parser_init_ex(
         parser,
         return_value,
@@ -1899,6 +1906,7 @@ pub unsafe extern "C" fn php_json_parser_init(
         max_depth,
         &raw const default_parser_methods as *const _,
     );
+    }
 }
 
 #[no_mangle]

@@ -4747,7 +4747,7 @@ fn mysqlnd_stream_array_from_fd_set(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_poll(
+pub extern "C" fn mysqlnd_poll(
     mut r_array: *mut *mut MYSQLND,
     mut e_array: *mut *mut MYSQLND,
     mut dont_poll: *mut *mut *mut MYSQLND,
@@ -4755,6 +4755,7 @@ pub unsafe extern "C" fn mysqlnd_poll(
     mut usec: ::core::ffi::c_long,
     mut desc_num: *mut ::core::ffi::c_int,
 ) -> enum_func_status {
+    unsafe {
     let mut tv: timeval = timeval {
         tv_sec: 0,
         tv_usec: 0,
@@ -4879,9 +4880,10 @@ pub unsafe extern "C" fn mysqlnd_poll(
     }
     *desc_num = retval;
     return PASS;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_connection_connect(
+pub extern "C" fn mysqlnd_connection_connect(
     mut conn_handle: *mut MYSQLND,
     host: *const ::core::ffi::c_char,
     user: *const ::core::ffi::c_char,
@@ -4894,6 +4896,7 @@ pub unsafe extern "C" fn mysqlnd_connection_connect(
     mut mysql_flags: ::core::ffi::c_uint,
     mut client_api_flags: ::core::ffi::c_uint,
 ) -> *mut MYSQLND {
+    unsafe {
     let mut ret: enum_func_status = FAIL;
     let mut self_alloced: bool = php_zend_type_core::value_is_nonzero(FALSE);
     let mut hostname: MYSQLND_CSTRING = st_mysqlnd_const_string {
@@ -4979,13 +4982,15 @@ pub unsafe extern "C" fn mysqlnd_connection_connect(
         return ::core::ptr::null_mut::<MYSQLND>();
     }
     return conn_handle;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn mysqlnd_connection_init(
+pub extern "C" fn mysqlnd_connection_init(
     client_flags: size_t,
     persistent: bool,
     mut object_factory: *mut st_mysqlnd_object_factory_methods,
 ) -> *mut MYSQLND {
+    unsafe {
     let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
@@ -5002,6 +5007,7 @@ pub unsafe extern "C" fn mysqlnd_connection_init(
             .expect("non-null function pointer")((*ret).data, client_flags);
     }
     return ret;
+    }
 }
 use php_zend_helpers::mysqlnd_set_string;
 

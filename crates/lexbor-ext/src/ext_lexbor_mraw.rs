@@ -103,10 +103,11 @@ pub fn lexbor_mraw_create() -> *mut lexbor_mraw_t {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_mraw_init(
+pub extern "C" fn lexbor_mraw_init(
     mut mraw: *mut lexbor_mraw_t,
     mut chunk_size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     if php_zend_type_core::ptr_is_absent(mraw.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
@@ -145,6 +146,7 @@ pub unsafe extern "C" fn lexbor_mraw_init(
     }
     (*mraw).ref_count = 0 as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lexbor_mraw_clean(mut mraw: *mut lexbor_mraw_t) {
     unsafe {
@@ -273,10 +275,11 @@ fn lexbor_mraw_mem_alloc(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_mraw_alloc(
+pub extern "C" fn lexbor_mraw_alloc(
     mut mraw: *mut lexbor_mraw_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut data: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -339,17 +342,20 @@ pub unsafe extern "C" fn lexbor_mraw_alloc(
                 ::core::mem::size_of::<size_t>() as usize
             }) as isize,
         ) as *mut uint8_t as *mut ::core::ffi::c_void;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_mraw_calloc(
+pub extern "C" fn lexbor_mraw_calloc(
     mut mraw: *mut lexbor_mraw_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut data: *mut ::core::ffi::c_void = lexbor_mraw_alloc(mraw, size);
     if php_zend_type_core::ptr_is_present(data.is_null()) {
         memset(data, 0 as ::core::ffi::c_int, lexbor_mraw_data_size(data));
     }
     return data;
+    }
 }
 #[inline]
 fn lexbor_mraw_realloc_tail(
@@ -640,14 +646,16 @@ pub fn lexbor_mraw_realloc(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_mraw_free(
+pub extern "C" fn lexbor_mraw_free(
     mut mraw: *mut lexbor_mraw_t,
     mut data: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut size: size_t = lexbor_mraw_data_size(data);
     lexbor_bst_insert((*mraw).cache, &raw mut (*(*mraw).cache).root, size, data);
     (*mraw).ref_count = (*mraw).ref_count.wrapping_sub(1);
     return NULL;
+    }
 }
 
 

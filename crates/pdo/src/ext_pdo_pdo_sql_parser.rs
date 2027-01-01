@@ -970,11 +970,12 @@ fn free_param_name(mut el: *mut zval) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn pdo_parse_params(
+pub extern "C" fn pdo_parse_params(
     mut stmt: *mut pdo_stmt_t,
     mut inquery: *mut zend_string,
     mut outquery: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut s: pdo_scanner_t = _pdo_scanner_t {
         ptr: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1958,6 +1959,7 @@ pub unsafe extern "C" fn pdo_parse_params(
         _efree(plc as *mut ::core::ffi::c_void);
     }
     return ret;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
