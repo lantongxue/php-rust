@@ -3029,7 +3029,7 @@ pub fn zend_verify_scalar_type_hint(
     mut strict: bool,
     mut is_internal_arg: bool,
 ) -> bool {
-    unsafe {
+    {
     if strict {
         if crate::zend_type_core::strict_hint_reject(
             type_mask,
@@ -3479,7 +3479,7 @@ fn i_zend_verify_property_type(
     mut property: *mut zval,
     mut strict: bool,
 ) -> bool {
-    unsafe {
+    {
     if i_zend_check_property_type(info, property, strict) {
         return crate::zend_type_core::c_bool_is_true(1);
     }
@@ -4021,7 +4021,7 @@ pub fn zend_verify_class_constant_type(
     mut name: *const zend_string,
     mut constant: *mut zval,
 ) -> bool {
-    unsafe {
+    {
     if !zend_check_class_constant_type(c, constant) {
         zend_verify_class_constant_type_error(c, name, constant);
         return crate::zend_type_core::c_bool_is_true(0);
@@ -10826,7 +10826,7 @@ pub extern "C" fn zend_cleanup_unfinished_execution(
     mut op_num: uint32_t,
     mut catch_op_num: uint32_t,
 ) {
-    unsafe {
+    {
     cleanup_unfinished_calls(execute_data, op_num);
     cleanup_live_vars(execute_data, op_num, catch_op_num);
     }
@@ -179832,7 +179832,7 @@ fn zend_observer_fcall_begin_specialized(
     mut execute_data: *mut zend_execute_data,
     mut allow_generator: bool,
 ) {
-    unsafe {
+    {
     let mut handler: *mut zend_observer_fcall_begin_handler =
         ::core::ptr::null_mut::<zend_observer_fcall_begin_handler>();
     if !zend_observer_fcall_has_no_observers(execute_data, allow_generator, &raw mut handler) {

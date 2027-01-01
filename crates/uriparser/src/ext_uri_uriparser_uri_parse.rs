@@ -1644,7 +1644,7 @@ fn uriParseSegmentNzA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
+    {
     let afterPchar: *const ::core::ffi::c_char = uriParsePcharA(
         state,
         first,
@@ -3748,7 +3748,7 @@ fn uriParseSegmentNzW(
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
-    unsafe {
+    {
     let afterPchar: *const wchar_t = uriParsePcharW(state, first, afterLast, memory)
         as *const wchar_t;
     if php_zend_type_core::ptr_is_absent(afterPchar.is_null()) {

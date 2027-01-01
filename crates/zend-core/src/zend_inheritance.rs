@@ -1812,7 +1812,7 @@ fn get_class_from_type(
     mut scope: *const zend_class_entry,
     single_type: zend_type,
 ) -> *mut zend_string {
-    unsafe {
+    {
     if single_type.type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
         return resolve_class_name(scope, single_type.ptr as *mut zend_string);
     }

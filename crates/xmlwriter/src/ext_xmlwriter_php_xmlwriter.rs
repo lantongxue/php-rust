@@ -666,7 +666,7 @@ fn xmlwriter_destroy_libxml_objects(
     }
 }
 fn xmlwriter_object_dtor(mut object: *mut zend_object) {
-    unsafe {
+    {
     let mut intern: *mut ze_xmlwriter_object = php_xmlwriter_fetch_object(object);
     xmlwriter_destroy_libxml_objects(intern);
     zend_objects_destroy_object(object);

@@ -1017,7 +1017,7 @@ fn serialize_to_smart_str_callback(
     mut length: size_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
+    {
     let mut uri_str: *mut smart_str = ctx as *mut smart_str;
     if php_zend_type_core::ptr_is_present(data.is_null()) && php_zend_type_core::value_is_positive(length) {
         smart_str_appendl(uri_str, data as *const ::core::ffi::c_char, length);

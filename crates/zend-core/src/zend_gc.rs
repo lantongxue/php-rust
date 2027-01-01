@@ -1032,7 +1032,7 @@ fn gc_extra_root(mut ref_0: *mut zend_refcounted) {
 }
 #[inline(never)]
 fn gc_remove_compressed(mut ref_0: *mut zend_refcounted, mut idx: uint32_t) {
-    unsafe {
+    {
     let mut root: *mut gc_root_buffer = gc_decompress(ref_0, idx);
     gc_remove_from_roots(root);
     }

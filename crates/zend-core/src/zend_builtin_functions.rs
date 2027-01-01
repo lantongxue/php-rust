@@ -858,7 +858,7 @@ pub fn zm_startup_core(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     zend_register_default_classes();
     zend_standard_class_def.set(register_class_stdClass() as *mut zend_class_entry);
     return SUCCESS;

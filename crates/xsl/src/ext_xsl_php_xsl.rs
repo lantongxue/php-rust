@@ -1190,7 +1190,7 @@ fn xsl_objects_get_property_ptr_ptr(
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
-    unsafe {
+    {
     if xsl_is_validated_property(member) {
         return ::core::ptr::null_mut::<zval>();
     }

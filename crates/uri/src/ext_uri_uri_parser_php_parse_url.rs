@@ -440,7 +440,7 @@ fn uri_parser_php_parse_url_parse(
     }
 }
 fn uri_parser_php_parse_url_destroy(mut uri: *mut ::core::ffi::c_void) {
-    unsafe {
+    {
     let mut parse_url_uri: *mut php_url = uri as *mut php_url;
     if php_zend_type_core::ptr_is_absent(parse_url_uri.is_null()) {
         return;

@@ -597,10 +597,10 @@ fn run_once(
     mut behavior: u8,
     ini: &[(String, String)],
 ) -> Result<i32, i32> {
-    unsafe {
+    {
         php_c2rust::cgi::init_request_info(std::ptr::null_mut());
         // SG(server_context) = (void*)1 for plain CGI.
-        (*sapi_globals.as_ptr()).server_context = 1 as *mut std::ffi::c_void;
+        php_zend_helpers::ptr_mut(sapi_globals.as_ptr()).server_context = 1 as *mut std::ffi::c_void;
     }
     let mut no_headers = false;
     let mut no_chdir = false;
@@ -1038,7 +1038,7 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
             );
         }
     } else {
-        unsafe {
+        {
             fcgi::fcgi_set_mgmt_var(
                 b"FCGI_MAX_CONNS\0".as_ptr() as *const c_char,
                 14,
@@ -1055,7 +1055,7 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
     }
 
     if children == 0 {
-        unsafe {
+        {
             FCGI_PARENT_FLAG.set(false);
             php_c2rust::cgi::set_fcgi_parent(false);
             php_c2rust::zend_signal::zend_signal_init();
@@ -1185,8 +1185,8 @@ fn fcgi_accept_loop(
     let mut requests: c_int = 0;
     let mut exit_status: i32 = 0;
     while unsafe { fcgi::fcgi_accept_request(request) } >= 0 {
-        unsafe {
-            (*sapi_globals.as_ptr()).server_context =
+        {
+            php_zend_helpers::ptr_mut(sapi_globals.as_ptr()).server_context =
                 request as *mut std::ffi::c_void;
             php_c2rust::cgi::set_fcgi_request(request);
             php_c2rust::cgi::init_request_info(request);
@@ -1198,7 +1198,7 @@ fn fcgi_accept_loop(
         // consume unread POST, destroy headers, and the
         // deactivate callback finishes the FastCGI request
         // (END_REQUEST, close unless keep-alive).
-        unsafe {
+        {
             php_c2rust::main_sapi::sapi_deactivate();
             php_c2rust::cgi::set_fcgi_request(std::ptr::null_mut());
         }

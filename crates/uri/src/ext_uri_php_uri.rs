@@ -868,7 +868,7 @@ fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut HashTable {
 pub extern "C" fn php_uri_get_parser(
     mut uri_parser_name: *mut zend_string,
 ) -> *const php_uri_parser {
-    unsafe {
+    {
     if php_zend_type_core::ptr_is_absent(uri_parser_name.is_null()) {
         return zend_hash_str_find_ptr(
             uri_parsers.as_ptr(),

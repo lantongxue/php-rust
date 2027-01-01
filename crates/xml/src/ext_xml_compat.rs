@@ -1360,7 +1360,7 @@ static error_mapping: php_zend_helpers::SyncStatic<[*const XML_Char; 102]> = php
 pub fn php_XML_ErrorString(
     mut code: ::core::ffi::c_int,
 ) -> *const XML_Char {
-    unsafe {
+    {
     if code < 0 as ::core::ffi::c_int
         || code
             >= (::core::mem::size_of::<[*const XML_Char; 102]>() as usize)

@@ -4613,7 +4613,7 @@ pub fn add_property_null_ex(
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
 ) {
-    unsafe {
+    {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9570,7 +9570,7 @@ pub fn zend_try_assign_typed_ref(
 pub fn zend_try_assign_typed_ref_null(
     mut ref_0: *mut zend_reference,
 ) -> zend_result {
-    unsafe {
+    {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9585,7 +9585,7 @@ pub extern "C" fn zend_try_assign_typed_ref_bool(
     mut ref_0: *mut zend_reference,
     mut val: bool,
 ) -> zend_result {
-    unsafe {
+    {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

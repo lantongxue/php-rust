@@ -4570,7 +4570,7 @@ fn array_is_const_ex(
     }
 }
 fn array_is_const(mut array: *mut zend_array) -> bool {
-    unsafe {
+    {
     let mut max_checks: uint32_t = 50 as uint32_t;
     return array_is_const_ex(array, &raw mut max_checks);
     }
@@ -9527,7 +9527,7 @@ fn zend_compile_frameless_icall(
     mut fbc: *mut zend_function,
     mut type_0: uint32_t,
 ) -> uint32_t {
-    unsafe {
+    {
     let mut frameless_function_info: *const zend_frameless_function_info =
         find_frameless_function_info(args, fbc, type_0);
     if crate::zend_type_core::ptr_is_absent(frameless_function_info.is_null()) {
@@ -14576,7 +14576,7 @@ fn zend_compile_typename_ex(
     }
 }
 fn zend_compile_typename(mut ast: *mut zend_ast) -> zend_type {
-    unsafe {
+    {
     let mut forced_allow_null: bool = false;
     return zend_compile_typename_ex(ast, false_0 != 0, &raw mut forced_allow_null);
     }

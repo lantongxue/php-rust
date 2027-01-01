@@ -3051,7 +3051,7 @@ pub fn zend_enum_get_case(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) -> *mut zend_object {
-    unsafe {
+    {
     let mut c: *mut zend_class_constant =
         zend_hash_find_ptr(zend_class_constants_table(ce), name as *mut zend_string)
             as *mut zend_class_constant;

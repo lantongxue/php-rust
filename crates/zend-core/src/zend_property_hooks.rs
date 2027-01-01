@@ -764,7 +764,7 @@ fn zho_build_properties_ex(
 pub fn zend_hooked_object_build_properties(
     mut zobj: *mut zend_object,
 ) -> *mut zend_array {
-    unsafe {
+    {
     if zend_lazy_object_must_init(zobj) {
         zobj = zend_lazy_object_init(zobj);
         if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {

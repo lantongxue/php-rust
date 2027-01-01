@@ -1407,7 +1407,7 @@ fn zend_wrong_offset(
     mut ce: *mut zend_class_entry,
     mut member: *mut zend_string,
 ) {
-    unsafe {
+    {
     let mut dummy: *const zend_property_info = ::core::ptr::null::<zend_property_info>();
     zend_get_property_offset(
         ce,
@@ -5313,7 +5313,7 @@ pub fn zend_std_get_static_property(
     mut property_name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zval {
-    unsafe {
+    {
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     return zend_std_get_static_property_with_info(ce, property_name, type_0, &raw mut prop_info);
     }

@@ -990,7 +990,7 @@ pub fn zend_observer_fcall_end_all() {
 pub fn zend_observer_function_declared_register(
     mut cb: zend_observer_function_declared_cb,
 ) {
-    unsafe {
+    {
     zend_observer_function_declared_observed.set(true_0 != 0);
     zend_llist_add_element(
         zend_observer_function_declared_callbacks.as_ptr(),
@@ -1019,7 +1019,7 @@ pub fn _zend_observer_function_declared_notify(
 pub fn zend_observer_class_linked_register(
     mut cb: zend_observer_class_linked_cb,
 ) {
-    unsafe {
+    {
     zend_observer_class_linked_observed.set(true_0 != 0);
     zend_llist_add_element(
         zend_observer_class_linked_callbacks.as_ptr(),
@@ -1205,7 +1205,7 @@ fn zend_observer_fcall_begin_specialized(
     mut execute_data: *mut zend_execute_data,
     mut allow_generator: bool,
 ) {
-    unsafe {
+    {
     let mut handler: *mut zend_observer_fcall_begin_handler =
         ::core::ptr::null_mut::<zend_observer_fcall_begin_handler>();
     if !zend_observer_fcall_has_no_observers(execute_data, allow_generator, &raw mut handler) {
