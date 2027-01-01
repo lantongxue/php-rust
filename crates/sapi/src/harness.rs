@@ -3352,13 +3352,13 @@ pub unsafe fn request_startup() {
     static URL_HOSTS_INIT: Once = Once::new();
     URL_HOSTS_INIT.call_once(|| {
         _zend_hash_init(
-            &raw mut bf::basic_globals.url_adapt_session_hosts_ht,
+            &raw mut (*bf::basic_globals.as_ptr()).url_adapt_session_hosts_ht,
             0,
             None,
             true,
         );
         _zend_hash_init(
-            &raw mut bf::basic_globals.url_adapt_output_hosts_ht,
+            &raw mut (*bf::basic_globals.as_ptr()).url_adapt_output_hosts_ht,
             0,
             None,
             true,
@@ -3383,7 +3383,7 @@ pub unsafe fn request_startup() {
     // var's previous value (so a test's putenv('TZ=...') does not
     // leak into the next test in the same process).
     _zend_hash_init(
-        &raw mut bf::basic_globals.putenv_ht,
+        &raw mut (*bf::basic_globals.as_ptr()).putenv_ht,
         1,
         Some(bf::php_putenv_destructor),
         false,
@@ -4327,10 +4327,10 @@ pub unsafe fn request_startup() {
     // statpage fills only uid/gid from getuid()/getgid(), and
     // inode/mtime stay -1, so both functions return false —
     // the same as the C oracle run with `-r`.
-    bf::basic_globals.page_uid = -1;
-    bf::basic_globals.page_gid = -1;
-    bf::basic_globals.page_inode = -1;
-    bf::basic_globals.page_mtime = -1;
+    (*bf::basic_globals.as_ptr()).page_uid = -1;
+    (*bf::basic_globals.as_ptr()).page_gid = -1;
+    (*bf::basic_globals.as_ptr()).page_inode = -1;
+    (*bf::basic_globals.as_ptr()).page_mtime = -1;
     // Round 14: the real `zend_register_default_classes`
     // (Zend/zend_default_classes.c) — in C order: interfaces,
     // exception, iterator wrapper, closure, generator, weakref,
@@ -8952,7 +8952,7 @@ unsafe fn cli_error_cb(
     // flushed.
     if !(fatal
         && msg.starts_with("Uncaught ")
-        && crate::zend_type_core::ptr_is_present(mo::output_globals.running.is_null()))
+        && crate::zend_type_core::ptr_is_present((*mo::output_globals.as_ptr()).running.is_null()))
     {
         // Round 70: PG(error_prepend_string/error_append_string)
         // are read once here for both display formats — the HTML
@@ -12257,7 +12257,7 @@ unsafe fn request_tail() {
     // init in request_startup. The destructors restore each var's
     // previous value, so a test's putenv() does not leak into the
     // next test in the same process.
-    zend_hash_destroy(&raw mut bf::basic_globals.putenv_ht);
+    zend_hash_destroy(&raw mut (*bf::basic_globals.as_ptr()).putenv_ht);
     // Round 18: php_request_shutdown steps 1-2 (main/main.c:2006,
     // 2014) — call user shutdown functions, then __destruct().
     // The harness never ran either: register_shutdown_function
@@ -12524,9 +12524,9 @@ unsafe fn request_tail() {
     // basic RSHUTDOWN (putenv_ht above) but never this line, and
     // the headers also leaked into the next request.
     crate::zend_variables::zval_ptr_dtor(
-        &raw mut bf::basic_globals.last_http_headers as *mut _,
+        &raw mut (*bf::basic_globals.as_ptr()).last_http_headers as *mut _,
     );
-    bf::basic_globals.last_http_headers.u1.type_info = z::IS_UNDEF as u32;
+    (*bf::basic_globals.as_ptr()).last_http_headers.u1.type_info = z::IS_UNDEF as u32;
     // Round 18: close the regular resource list, then destroy it
     // (zend_deactivate: shutdown_executor's zend_close_rsrc_list,
     // then zend_destroy_rsrc_list). The close MUST come first: it

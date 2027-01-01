@@ -187,7 +187,7 @@ pub unsafe extern "C" fn fpm_run(
 ) -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get();
     loop {
         if php_zend_type_core::ptr_is_absent(wp.is_null()) {
             current_block = 14523784380283086299;

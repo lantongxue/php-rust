@@ -1421,21 +1421,21 @@ pub unsafe fn zif_chdir(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_present(basic_globals.CurrentStatFile.is_null())
-        && !(*(&raw mut (*basic_globals.CurrentStatFile).val as *mut ::core::ffi::c_char)
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentStatFile.is_null())
+        && !(*(&raw mut (*(*basic_globals.as_ptr()).CurrentStatFile).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32)
     {
-        zend_string_release(basic_globals.CurrentStatFile as *mut zend_string);
-        basic_globals.CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
+        zend_string_release((*basic_globals.as_ptr()).CurrentStatFile as *mut zend_string);
+        (*basic_globals.as_ptr()).CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present(basic_globals.CurrentLStatFile.is_null())
-        && !(*(&raw mut (*basic_globals.CurrentLStatFile).val as *mut ::core::ffi::c_char)
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentLStatFile.is_null())
+        && !(*(&raw mut (*(*basic_globals.as_ptr()).CurrentLStatFile).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32)
     {
-        zend_string_release(basic_globals.CurrentLStatFile as *mut zend_string);
-        basic_globals.CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
+        zend_string_release((*basic_globals.as_ptr()).CurrentLStatFile as *mut zend_string);
+        (*basic_globals.as_ptr()).CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }

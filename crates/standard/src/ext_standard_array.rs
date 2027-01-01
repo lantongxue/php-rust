@@ -3467,12 +3467,12 @@ unsafe fn php_array_user_compare_unstable(
     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
     (*_z1_0).value.counted = _gc_0;
     (*_z1_0).u1.type_info = _t_0;
-    basic_globals.user_compare_fci.param_count = 2 as uint32_t;
-    basic_globals.user_compare_fci.params = &raw mut args as *mut zval;
-    basic_globals.user_compare_fci.retval = &raw mut retval;
+    (*basic_globals.as_ptr()).user_compare_fci.param_count = 2 as uint32_t;
+    (*basic_globals.as_ptr()).user_compare_fci.params = &raw mut args as *mut zval;
+    (*basic_globals.as_ptr()).user_compare_fci.retval = &raw mut retval;
     zend_call_function(
-        &raw mut basic_globals.user_compare_fci,
-        &raw mut basic_globals.user_compare_fci_cache,
+        &raw mut (*basic_globals.as_ptr()).user_compare_fci,
+        &raw mut (*basic_globals.as_ptr()).user_compare_fci_cache,
     );
     if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 2 as ::core::ffi::c_int
         || zval_get_type(&raw mut retval) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
@@ -3502,8 +3502,8 @@ unsafe fn php_array_user_compare_unstable(
             (*_z1_2).value.counted = _gc_2;
             (*_z1_2).u1.type_info = _t_2;
             zend_call_function(
-                &raw mut basic_globals.user_compare_fci,
-                &raw mut basic_globals.user_compare_fci_cache,
+                &raw mut (*basic_globals.as_ptr()).user_compare_fci,
+                &raw mut (*basic_globals.as_ptr()).user_compare_fci_cache,
             );
             let mut ret: zend_long = php_get_long(&raw mut retval);
             return -if php_zend_type_core::value_is_nonzero(ret) {
@@ -3566,10 +3566,10 @@ unsafe fn php_usort(
         object: ::core::ptr::null::<zend_object>() as *mut zend_object,
         closure: ::core::ptr::null::<zend_object>() as *mut zend_object,
     };
-    old_user_compare_fci = basic_globals.user_compare_fci;
-    old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
+    old_user_compare_fci = (*basic_globals.as_ptr()).user_compare_fci;
+    old_user_compare_fci_cache = (*basic_globals.as_ptr()).user_compare_fci_cache;
     (*array_globals.as_ptr()).compare_deprecation_thrown = false;
-    basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = empty_fcall_info_cache;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
     let mut _max_num_args: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -3644,8 +3644,8 @@ unsafe fn php_usort(
                             _arg = _real_arg;
                             if !zend_parse_arg_func(
                                 _arg,
-                                &raw mut basic_globals.user_compare_fci,
-                                &raw mut basic_globals.user_compare_fci_cache,
+                                &raw mut (*basic_globals.as_ptr()).user_compare_fci,
+                                &raw mut (*basic_globals.as_ptr()).user_compare_fci_cache,
                                 false,
                                 &raw mut _error,
                                 true,
@@ -3679,14 +3679,14 @@ unsafe fn php_usort(
         if php_zend_type_core::flags_are_clear(_flags, ZEND_PARSE_PARAMS_QUIET) {
             zend_wrong_parameter_error(_error_code, _i, _error, _expected_type, _arg);
         }
-        basic_globals.user_compare_fci = old_user_compare_fci;
-        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
         return;
     }
     arr = (*array).value.arr as *mut zend_array;
     if zend_hash_num_elements(&*(arr)) == 0 as uint32_t {
-        basic_globals.user_compare_fci = old_user_compare_fci;
-        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
@@ -3708,8 +3708,8 @@ unsafe fn php_usort(
     (*__z_1).value.arr = __arr_1 as *mut zend_array;
     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
     zval_ptr_dtor(&raw mut garbage);
-    basic_globals.user_compare_fci = old_user_compare_fci;
-    basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+    (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 pub unsafe fn zif_usort(
@@ -3789,12 +3789,12 @@ unsafe fn php_array_user_key_compare_unstable(
                 IS_STRING_EX
             }) as uint32_t;
     }
-    basic_globals.user_compare_fci.param_count = 2 as uint32_t;
-    basic_globals.user_compare_fci.params = &raw mut args as *mut zval;
-    basic_globals.user_compare_fci.retval = &raw mut retval;
+    (*basic_globals.as_ptr()).user_compare_fci.param_count = 2 as uint32_t;
+    (*basic_globals.as_ptr()).user_compare_fci.params = &raw mut args as *mut zval;
+    (*basic_globals.as_ptr()).user_compare_fci.retval = &raw mut retval;
     zend_call_function(
-        &raw mut basic_globals.user_compare_fci,
-        &raw mut basic_globals.user_compare_fci_cache,
+        &raw mut (*basic_globals.as_ptr()).user_compare_fci,
+        &raw mut (*basic_globals.as_ptr()).user_compare_fci_cache,
     );
     if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 2 as ::core::ffi::c_int
         || zval_get_type(&raw mut retval) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
@@ -3848,8 +3848,8 @@ unsafe fn php_array_user_key_compare_unstable(
                     }) as uint32_t;
             }
             zend_call_function(
-                &raw mut basic_globals.user_compare_fci,
-                &raw mut basic_globals.user_compare_fci_cache,
+                &raw mut (*basic_globals.as_ptr()).user_compare_fci,
+                &raw mut (*basic_globals.as_ptr()).user_compare_fci_cache,
             );
             let mut ret: zend_long = php_get_long(&raw mut retval);
             return -if php_zend_type_core::value_is_nonzero(ret) {
@@ -18782,12 +18782,12 @@ unsafe fn zval_user_compare(mut a: *mut zval, mut b: *mut zval) -> ::core::ffi::
     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
     (*_z1_0).value.counted = _gc_0;
     (*_z1_0).u1.type_info = _t_0;
-    basic_globals.user_compare_fci.param_count = 2 as uint32_t;
-    basic_globals.user_compare_fci.params = &raw mut args as *mut zval;
-    basic_globals.user_compare_fci.retval = &raw mut retval;
+    (*basic_globals.as_ptr()).user_compare_fci.param_count = 2 as uint32_t;
+    (*basic_globals.as_ptr()).user_compare_fci.params = &raw mut args as *mut zval;
+    (*basic_globals.as_ptr()).user_compare_fci.retval = &raw mut retval;
     zend_call_function(
-        &raw mut basic_globals.user_compare_fci,
-        &raw mut basic_globals.user_compare_fci_cache,
+        &raw mut (*basic_globals.as_ptr()).user_compare_fci,
+        &raw mut (*basic_globals.as_ptr()).user_compare_fci_cache,
     );
     let mut ret: zend_long = php_get_long(&raw mut retval);
     return if php_zend_type_core::value_is_nonzero(ret) {
@@ -18841,10 +18841,10 @@ unsafe fn php_array_intersect_key(
      * so a nested user callback does not leak its fci into the caller.
      * Without this, array_udiff_assoc/array_uintersect_assoc leave the
      * inner callback installed (array_user_assoc_nested_compare). */
-    old_user_compare_fci = basic_globals.user_compare_fci;
-    old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
+    old_user_compare_fci = (*basic_globals.as_ptr()).user_compare_fci;
+    old_user_compare_fci_cache = (*basic_globals.as_ptr()).user_compare_fci_cache;
     (*array_globals.as_ptr()).compare_deprecation_thrown = false;
-    basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = empty_fcall_info_cache;
     if data_compare_type == INTERSECT_COMP_DATA_USER {
         param_spec = b"+f\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         intersect_data_compare_func = Some(
@@ -18865,13 +18865,13 @@ unsafe fn php_array_intersect_key(
         param_spec,
         &raw mut args,
         &raw mut argc,
-        &raw mut basic_globals.user_compare_fci,
-        &raw mut basic_globals.user_compare_fci_cache,
+        &raw mut (*basic_globals.as_ptr()).user_compare_fci,
+        &raw mut (*basic_globals.as_ptr()).user_compare_fci_cache,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
-        basic_globals.user_compare_fci = old_user_compare_fci;
-        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
         return;
     }
     i = 0 as uint32_t;
@@ -18882,8 +18882,8 @@ unsafe fn php_array_intersect_key(
                 b"must be of type array, %s given\0" as *const u8 as *const ::core::ffi::c_char,
                 zend_zval_value_name(args.offset(i as isize) as *mut zval),
             );
-        basic_globals.user_compare_fci = old_user_compare_fci;
-        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
             return;
         }
         i = i.wrapping_add(1);
@@ -19004,8 +19004,8 @@ unsafe fn php_array_intersect_key(
         }
         _count = _count.wrapping_sub(1);
     }
-    basic_globals.user_compare_fci = old_user_compare_fci;
-    basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+    (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
 }
 unsafe fn php_array_intersect(
     mut execute_data: *mut zend_execute_data,
@@ -19200,10 +19200,10 @@ unsafe fn php_array_intersect(
     } else {
         return;
     }
-    old_user_compare_fci = basic_globals.user_compare_fci;
-    old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
+    old_user_compare_fci = (*basic_globals.as_ptr()).user_compare_fci;
+    old_user_compare_fci_cache = (*basic_globals.as_ptr()).user_compare_fci_cache;
     (*array_globals.as_ptr()).compare_deprecation_thrown = false;
-    basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = empty_fcall_info_cache;
     lists = _safe_emalloc(
         arr_argc as size_t,
         ::core::mem::size_of::<*mut Bucket>() as size_t,
@@ -19215,11 +19215,11 @@ unsafe fn php_array_intersect(
         0 as size_t,
     ) as *mut *mut Bucket;
     if behavior == INTERSECT_NORMAL && data_compare_type == INTERSECT_COMP_DATA_USER {
-        basic_globals.user_compare_fci = *fci_data;
-        basic_globals.user_compare_fci_cache = *fci_data_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = *fci_data;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_data_cache;
     } else if php_zend_type_core::flags_any_set(behavior, INTERSECT_ASSOC) && key_compare_type == INTERSECT_COMP_KEY_USER {
-        basic_globals.user_compare_fci = *fci_key;
-        basic_globals.user_compare_fci_cache = *fci_key_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = *fci_key;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_key_cache;
     }
     i = 0 as uint32_t;
     loop {
@@ -19514,8 +19514,8 @@ unsafe fn php_array_intersect(
                 != IS_UNDEF
             {
                 if php_zend_type_core::flags_any_set(behavior, INTERSECT_ASSOC) && key_compare_type == INTERSECT_COMP_KEY_USER {
-                    basic_globals.user_compare_fci = *fci_key;
-                    basic_globals.user_compare_fci_cache = *fci_key_cache;
+                    (*basic_globals.as_ptr()).user_compare_fci = *fci_key;
+                    (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_key_cache;
                 }
                 i = 1 as uint32_t;
                 while i < arr_argc {
@@ -19556,8 +19556,8 @@ unsafe fn php_array_intersect(
                             && behavior == INTERSECT_ASSOC
                         {
                             if data_compare_type == INTERSECT_COMP_DATA_USER {
-                                basic_globals.user_compare_fci = *fci_data;
-                                basic_globals.user_compare_fci_cache = *fci_data_cache;
+                                (*basic_globals.as_ptr()).user_compare_fci = *fci_data;
+                                (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_data_cache;
                             }
                             if intersect_data_compare_func.expect("non-null function pointer")(
                                 *ptrs.offset(0 as ::core::ffi::c_int as isize),
@@ -19566,8 +19566,8 @@ unsafe fn php_array_intersect(
                             {
                                 c = 1 as ::core::ffi::c_int;
                                 if key_compare_type == INTERSECT_COMP_KEY_USER {
-                                    basic_globals.user_compare_fci = *fci_key;
-                                    basic_globals.user_compare_fci_cache = *fci_key_cache;
+                                    (*basic_globals.as_ptr()).user_compare_fci = *fci_key;
+                                    (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_key_cache;
                                 }
                             }
                         }
@@ -19676,8 +19676,8 @@ unsafe fn php_array_intersect(
         };
         i = i.wrapping_add(1);
     }
-    basic_globals.user_compare_fci = old_user_compare_fci;
-    basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+    (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
     _efree(ptrs as *mut ::core::ffi::c_void);
     _efree(lists as *mut ::core::ffi::c_void);
     if in_place {
@@ -19802,23 +19802,23 @@ unsafe fn php_array_diff_key(
      * so a nested user callback does not leak its fci into the caller.
      * Without this, array_udiff_assoc/array_uintersect_assoc leave the
      * inner callback installed (array_user_assoc_nested_compare). */
-    old_user_compare_fci = basic_globals.user_compare_fci;
-    old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
+    old_user_compare_fci = (*basic_globals.as_ptr()).user_compare_fci;
+    old_user_compare_fci_cache = (*basic_globals.as_ptr()).user_compare_fci_cache;
     (*array_globals.as_ptr()).compare_deprecation_thrown = false;
-    basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = empty_fcall_info_cache;
     if data_compare_type == DIFF_COMP_DATA_USER {
         if zend_parse_parameters(
             (*execute_data).This.u2.num_args,
             b"+f\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut args,
             &raw mut argc,
-            &raw mut basic_globals.user_compare_fci,
-            &raw mut basic_globals.user_compare_fci_cache,
+            &raw mut (*basic_globals.as_ptr()).user_compare_fci,
+            &raw mut (*basic_globals.as_ptr()).user_compare_fci_cache,
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
-        basic_globals.user_compare_fci = old_user_compare_fci;
-        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
             return;
         }
         diff_data_compare_func = Some(
@@ -19834,8 +19834,8 @@ unsafe fn php_array_diff_key(
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
-        basic_globals.user_compare_fci = old_user_compare_fci;
-        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
             return;
         }
         if data_compare_type == DIFF_COMP_DATA_INTERNAL {
@@ -19853,8 +19853,8 @@ unsafe fn php_array_diff_key(
                 b"must be of type array, %s given\0" as *const u8 as *const ::core::ffi::c_char,
                 zend_zval_value_name(args.offset(i as isize) as *mut zval),
             );
-        basic_globals.user_compare_fci = old_user_compare_fci;
-        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
             return;
         }
         i = i.wrapping_add(1);
@@ -19975,8 +19975,8 @@ unsafe fn php_array_diff_key(
         }
         _count = _count.wrapping_sub(1);
     }
-    basic_globals.user_compare_fci = old_user_compare_fci;
-    basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+    (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
 }
 unsafe fn php_array_diff(
     mut execute_data: *mut zend_execute_data,
@@ -20169,10 +20169,10 @@ unsafe fn php_array_diff(
     } else {
         return;
     }
-    old_user_compare_fci = basic_globals.user_compare_fci;
-    old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
+    old_user_compare_fci = (*basic_globals.as_ptr()).user_compare_fci;
+    old_user_compare_fci_cache = (*basic_globals.as_ptr()).user_compare_fci_cache;
     (*array_globals.as_ptr()).compare_deprecation_thrown = false;
-    basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = empty_fcall_info_cache;
     lists = _safe_emalloc(
         arr_argc as size_t,
         ::core::mem::size_of::<*mut Bucket>() as size_t,
@@ -20184,11 +20184,11 @@ unsafe fn php_array_diff(
         0 as size_t,
     ) as *mut *mut Bucket;
     if behavior == DIFF_NORMAL && data_compare_type == DIFF_COMP_DATA_USER {
-        basic_globals.user_compare_fci = *fci_data;
-        basic_globals.user_compare_fci_cache = *fci_data_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = *fci_data;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_data_cache;
     } else if php_zend_type_core::flags_any_set(behavior, DIFF_ASSOC) && key_compare_type == DIFF_COMP_KEY_USER {
-        basic_globals.user_compare_fci = *fci_key;
-        basic_globals.user_compare_fci_cache = *fci_key_cache;
+        (*basic_globals.as_ptr()).user_compare_fci = *fci_key;
+        (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_key_cache;
     }
     i = 0 as uint32_t;
     loop {
@@ -20472,8 +20472,8 @@ unsafe fn php_array_diff(
                 != IS_UNDEF
             {
                 if php_zend_type_core::flags_any_set(behavior, DIFF_ASSOC) && key_compare_type == DIFF_COMP_KEY_USER {
-                    basic_globals.user_compare_fci = *fci_key;
-                    basic_globals.user_compare_fci_cache = *fci_key_cache;
+                    (*basic_globals.as_ptr()).user_compare_fci = *fci_key;
+                    (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_key_cache;
                 }
                 c = 1 as ::core::ffi::c_int;
                 i = 1 as uint32_t;
@@ -20521,8 +20521,8 @@ unsafe fn php_array_diff(
                             if zval_get_type(&raw mut (*ptr).val) as ::core::ffi::c_int != IS_UNDEF
                             {
                                 if data_compare_type == DIFF_COMP_DATA_USER {
-                                    basic_globals.user_compare_fci = *fci_data;
-                                    basic_globals.user_compare_fci_cache = *fci_data_cache;
+                                    (*basic_globals.as_ptr()).user_compare_fci = *fci_data;
+                                    (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_data_cache;
                                 }
                                 if !(diff_data_compare_func.expect("non-null function pointer")(
                                     *ptrs.offset(0 as ::core::ffi::c_int as isize),
@@ -20533,8 +20533,8 @@ unsafe fn php_array_diff(
                                 }
                                 c = -(1 as ::core::ffi::c_int);
                                 if key_compare_type == DIFF_COMP_KEY_USER {
-                                    basic_globals.user_compare_fci = *fci_key;
-                                    basic_globals.user_compare_fci_cache = *fci_key_cache;
+                                    (*basic_globals.as_ptr()).user_compare_fci = *fci_key;
+                                    (*basic_globals.as_ptr()).user_compare_fci_cache = *fci_key_cache;
                                 }
                             }
                         } else if behavior == DIFF_KEY {
@@ -20615,8 +20615,8 @@ unsafe fn php_array_diff(
         };
         i = i.wrapping_add(1);
     }
-    basic_globals.user_compare_fci = old_user_compare_fci;
-    basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
+    (*basic_globals.as_ptr()).user_compare_fci = old_user_compare_fci;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = old_user_compare_fci_cache;
     _efree(ptrs as *mut ::core::ffi::c_void);
     _efree(lists as *mut ::core::ffi::c_void);
 }

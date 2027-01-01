@@ -523,9 +523,9 @@ unsafe fn php_ini_on_update_tags(
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut lasts: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if is_session {
-        ctx = &raw mut basic_globals.url_adapt_session_ex;
+        ctx = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
     } else {
-        ctx = &raw mut basic_globals.url_adapt_output_ex;
+        ctx = &raw mut (*basic_globals.as_ptr()).url_adapt_output_ex;
     }
     tmp = _estrndup(
         &raw mut (*new_value).val as *mut ::core::ffi::c_char,
@@ -669,9 +669,9 @@ unsafe fn php_ini_on_update_hosts(
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut lasts: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if is_session {
-        hosts = &raw mut basic_globals.url_adapt_session_hosts_ht;
+        hosts = &raw mut (*basic_globals.as_ptr()).url_adapt_session_hosts_ht;
     } else {
-        hosts = &raw mut basic_globals.url_adapt_output_hosts_ht;
+        hosts = &raw mut (*basic_globals.as_ptr()).url_adapt_output_hosts_ht;
     }
     zend_hash_clean(hosts);
     tmp = _estrndup(
@@ -781,7 +781,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = php_
                    ,
             ),
             mh_arg1: 888 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut basic_globals as *mut ::core::ffi::c_void,
+            mh_arg2: basic_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"a=href,area=href,frame=src,form=\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -801,7 +801,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = php_
                    ,
             ),
             mh_arg1: 1056 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut basic_globals as *mut ::core::ffi::c_void,
+            mh_arg2: basic_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -821,7 +821,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = php_
                    ,
             ),
             mh_arg1: 888 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut basic_globals as *mut ::core::ffi::c_void,
+            mh_arg2: basic_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"form=\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -841,7 +841,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = php_
                    ,
             ),
             mh_arg1: 1056 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut basic_globals as *mut ::core::ffi::c_void,
+            mh_arg2: basic_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -923,9 +923,9 @@ unsafe fn append_modified_url(
     if php_zend_type_core::ptr_is_present((*url_parts).host.is_null()) {
         let mut tmp: *mut zend_string = zend_string_tolower((*url_parts).host);
         let mut allowed_hosts: *mut HashTable = if php_zend_type_core::value_is_nonzero(type_0) {
-            &raw mut basic_globals.url_adapt_session_hosts_ht
+            &raw mut (*basic_globals.as_ptr()).url_adapt_session_hosts_ht
         } else {
-            &raw mut basic_globals.url_adapt_output_hosts_ht
+            &raw mut (*basic_globals.as_ptr()).url_adapt_output_hosts_ht
         };
         if !zend_hash_exists(allowed_hosts, tmp as *mut zend_string) {
             zend_string_release_ex(tmp as *mut zend_string, false);
@@ -1105,9 +1105,9 @@ unsafe fn check_http_host(mut target: *mut ::core::ffi::c_char) -> zend_result {
 unsafe fn check_host_whitelist(mut ctx: *mut url_adapt_state_ex_t) -> zend_result {
     let mut url_parts: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut allowed_hosts: *mut HashTable = if php_zend_type_core::value_is_nonzero((*ctx).type_0) {
-        &raw mut basic_globals.url_adapt_session_hosts_ht
+        &raw mut (*basic_globals.as_ptr()).url_adapt_session_hosts_ht
     } else {
-        &raw mut basic_globals.url_adapt_output_hosts_ht
+        &raw mut (*basic_globals.as_ptr()).url_adapt_output_hosts_ht
     };
     if php_zend_type_core::ptr_is_present((*ctx).attr_val.s.is_null()) && (*(*ctx).attr_val.s).len != 0 {
         url_parts = php_url_parse_ex(
@@ -3393,9 +3393,9 @@ unsafe fn url_adapt_ext(
 unsafe fn php_url_scanner_ex_activate(mut is_session: bool) {
     let mut ctx: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
-        ctx = &raw mut basic_globals.url_adapt_session_ex;
+        ctx = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
     } else {
-        ctx = &raw mut basic_globals.url_adapt_output_ex;
+        ctx = &raw mut (*basic_globals.as_ptr()).url_adapt_output_ex;
     }
     memset(
         ctx as *mut ::core::ffi::c_void,
@@ -3406,9 +3406,9 @@ unsafe fn php_url_scanner_ex_activate(mut is_session: bool) {
 unsafe fn php_url_scanner_ex_deactivate(mut is_session: bool) {
     let mut ctx: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
-        ctx = &raw mut basic_globals.url_adapt_session_ex;
+        ctx = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
     } else {
-        ctx = &raw mut basic_globals.url_adapt_output_ex;
+        ctx = &raw mut (*basic_globals.as_ptr()).url_adapt_output_ex;
     }
     smart_str_free(&raw mut (*ctx).result);
     smart_str_free(&raw mut (*ctx).buf);
@@ -3432,9 +3432,9 @@ unsafe fn php_url_scanner_session_handler_impl(
     let mut len: size_t = 0;
     let mut url_state: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
-        url_state = &raw mut basic_globals.url_adapt_session_ex;
+        url_state = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
     } else {
-        url_state = &raw mut basic_globals.url_adapt_output_ex;
+        url_state = &raw mut (*basic_globals.as_ptr()).url_adapt_output_ex;
     }
     if (*(*url_state).url_app.s).len != 0 as size_t {
         *handled_output = url_adapt_ext(
@@ -3542,13 +3542,13 @@ unsafe fn php_url_scanner_add_var_impl(
     let mut handler: php_output_handler_func_t = None;
     let mut should_start: bool = php_zend_type_core::value_is_nonzero(false_0);
     if is_session {
-        url_state = &raw mut basic_globals.url_adapt_session_ex;
+        url_state = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
         handler = Some(
             php_url_scanner_session_handler
                ,
         );
     } else {
-        url_state = &raw mut basic_globals.url_adapt_output_ex;
+        url_state = &raw mut (*basic_globals.as_ptr()).url_adapt_output_ex;
         handler = Some(
             php_url_scanner_output_handler
                ,
@@ -3677,9 +3677,9 @@ pub unsafe extern "C" fn php_url_scanner_add_var(
 unsafe fn php_url_scanner_reset_vars_impl(mut is_session: bool) {
     let mut url_state: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
-        url_state = &raw mut basic_globals.url_adapt_session_ex;
+        url_state = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
     } else {
-        url_state = &raw mut basic_globals.url_adapt_output_ex;
+        url_state = &raw mut (*basic_globals.as_ptr()).url_adapt_output_ex;
     }
     if php_zend_type_core::ptr_is_present((*url_state).form_app.s.is_null()) {
         (*(*url_state).form_app.s).len = 0 as size_t;
@@ -3725,9 +3725,9 @@ unsafe fn php_url_scanner_reset_var_impl(
     let mut sep_removed: bool = false;
     let mut url_state: *mut url_adapt_state_ex_t = ::core::ptr::null_mut::<url_adapt_state_ex_t>();
     if is_session {
-        url_state = &raw mut basic_globals.url_adapt_session_ex;
+        url_state = &raw mut (*basic_globals.as_ptr()).url_adapt_session_ex;
     } else {
-        url_state = &raw mut basic_globals.url_adapt_output_ex;
+        url_state = &raw mut (*basic_globals.as_ptr()).url_adapt_output_ex;
     }
     if php_zend_type_core::ptr_is_absent((*url_state).url_app.s.is_null()) || (*(*url_state).url_app.s).len == 0 {
         return SUCCESS;
@@ -3922,34 +3922,34 @@ pub unsafe fn zm_activate_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    basic_globals.url_adapt_session_ex.active = 0 as ::core::ffi::c_int;
-    basic_globals.url_adapt_session_ex.tag_type = 0 as ::core::ffi::c_int;
-    basic_globals.url_adapt_session_ex.attr_type = 0 as ::core::ffi::c_int;
-    basic_globals.url_adapt_output_ex.active = 0 as ::core::ffi::c_int;
-    basic_globals.url_adapt_output_ex.tag_type = 0 as ::core::ffi::c_int;
-    basic_globals.url_adapt_output_ex.attr_type = 0 as ::core::ffi::c_int;
+    (*basic_globals.as_ptr()).url_adapt_session_ex.active = 0 as ::core::ffi::c_int;
+    (*basic_globals.as_ptr()).url_adapt_session_ex.tag_type = 0 as ::core::ffi::c_int;
+    (*basic_globals.as_ptr()).url_adapt_session_ex.attr_type = 0 as ::core::ffi::c_int;
+    (*basic_globals.as_ptr()).url_adapt_output_ex.active = 0 as ::core::ffi::c_int;
+    (*basic_globals.as_ptr()).url_adapt_output_ex.tag_type = 0 as ::core::ffi::c_int;
+    (*basic_globals.as_ptr()).url_adapt_output_ex.attr_type = 0 as ::core::ffi::c_int;
     return SUCCESS;
 }
 pub unsafe fn zm_deactivate_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_zend_type_core::value_is_nonzero(basic_globals.url_adapt_session_ex.active) {
+    if php_zend_type_core::value_is_nonzero((*basic_globals.as_ptr()).url_adapt_session_ex.active) {
         php_url_scanner_ex_deactivate(php_zend_type_core::value_is_nonzero(true_0));
-        basic_globals.url_adapt_session_ex.active = 0 as ::core::ffi::c_int;
-        basic_globals.url_adapt_session_ex.tag_type = 0 as ::core::ffi::c_int;
-        basic_globals.url_adapt_session_ex.attr_type = 0 as ::core::ffi::c_int;
+        (*basic_globals.as_ptr()).url_adapt_session_ex.active = 0 as ::core::ffi::c_int;
+        (*basic_globals.as_ptr()).url_adapt_session_ex.tag_type = 0 as ::core::ffi::c_int;
+        (*basic_globals.as_ptr()).url_adapt_session_ex.attr_type = 0 as ::core::ffi::c_int;
     }
-    smart_str_free(&raw mut basic_globals.url_adapt_session_ex.form_app);
-    smart_str_free(&raw mut basic_globals.url_adapt_session_ex.url_app);
-    if php_zend_type_core::value_is_nonzero(basic_globals.url_adapt_output_ex.active) {
+    smart_str_free(&raw mut (*basic_globals.as_ptr()).url_adapt_session_ex.form_app);
+    smart_str_free(&raw mut (*basic_globals.as_ptr()).url_adapt_session_ex.url_app);
+    if php_zend_type_core::value_is_nonzero((*basic_globals.as_ptr()).url_adapt_output_ex.active) {
         php_url_scanner_ex_deactivate(php_zend_type_core::value_is_nonzero(false_0));
-        basic_globals.url_adapt_output_ex.active = 0 as ::core::ffi::c_int;
-        basic_globals.url_adapt_output_ex.tag_type = 0 as ::core::ffi::c_int;
-        basic_globals.url_adapt_output_ex.attr_type = 0 as ::core::ffi::c_int;
+        (*basic_globals.as_ptr()).url_adapt_output_ex.active = 0 as ::core::ffi::c_int;
+        (*basic_globals.as_ptr()).url_adapt_output_ex.tag_type = 0 as ::core::ffi::c_int;
+        (*basic_globals.as_ptr()).url_adapt_output_ex.attr_type = 0 as ::core::ffi::c_int;
     }
-    smart_str_free(&raw mut basic_globals.url_adapt_output_ex.form_app);
-    smart_str_free(&raw mut basic_globals.url_adapt_output_ex.url_app);
+    smart_str_free(&raw mut (*basic_globals.as_ptr()).url_adapt_output_ex.form_app);
+    smart_str_free(&raw mut (*basic_globals.as_ptr()).url_adapt_output_ex.url_app);
     return SUCCESS;
 }
 pub const ENT_HTML_QUOTE_SINGLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

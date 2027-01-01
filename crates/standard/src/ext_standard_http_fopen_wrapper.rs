@@ -2935,8 +2935,8 @@ pub unsafe fn php_stream_url_wrap_http(
         HTTP_WRAPPER_HEADER_INIT,
         &raw mut headers,
     );
-    zval_ptr_dtor(&raw mut basic_globals.last_http_headers);
-    let mut _z1: *mut zval = &raw mut basic_globals.last_http_headers;
+    zval_ptr_dtor(&raw mut (*basic_globals.as_ptr()).last_http_headers);
+    let mut _z1: *mut zval = &raw mut (*basic_globals.as_ptr()).last_http_headers;
     let mut _z2: *const zval = &raw mut headers;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
     let mut _t: uint32_t = (*_z2).u1.type_info;

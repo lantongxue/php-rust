@@ -1556,7 +1556,7 @@ unsafe fn igbinary_finish_deferred_calls(
                 .unserialize;
             let obj: *mut zend_object = (*unserialize_call).object;
             if !delayed_call_failed {
-                basic_globals.serialize_lock = basic_globals
+                (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                     .serialize_lock
                     .wrapping_add(1);
                 zend_call_known_instance_method_with_1_params(
@@ -1571,7 +1571,7 @@ unsafe fn igbinary_finish_deferred_calls(
                         |= (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
                             << GC_FLAGS_SHIFT) as uint32_t;
                 }
-                basic_globals.serialize_lock = basic_globals
+                (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                     .serialize_lock
                     .wrapping_sub(1);
             } else {
@@ -1598,7 +1598,7 @@ unsafe fn igbinary_finish_deferred_calls(
                 let mut __z_0: *mut zval = &raw mut rval;
                 (*__z_0).value.obj = obj_0 as *mut zend_object;
                 (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
-                basic_globals.serialize_lock = basic_globals
+                (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                     .serialize_lock
                     .wrapping_add(1);
                 call_result = _call_user_function_impl(
@@ -1609,7 +1609,7 @@ unsafe fn igbinary_finish_deferred_calls(
                     ::core::ptr::null_mut::<zval>(),
                     ::core::ptr::null_mut::<HashTable>(),
                 ) as ::core::ffi::c_int;
-                basic_globals.serialize_lock = basic_globals
+                (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                     .serialize_lock
                     .wrapping_sub(1);
                 if (call_result == FAILURE as ::core::ffi::c_int
@@ -3977,13 +3977,13 @@ unsafe fn igbinary_var_serialize_call_magic_serialize(
     mut retval: *mut zval,
     mut obj: *mut zval,
 ) -> ::core::ffi::c_int {
-    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_add(1);
+    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_add(1);
     zend_call_known_instance_method_with_0_params(
         (*(*(*obj).value.obj).ce).__serialize as *mut zend_function,
         (*obj).value.obj as *mut zend_object,
         retval,
     );
-    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
+    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_sub(1);
     if !(*executor_globals.as_ptr()).exception.is_null() {
         zval_ptr_dtor(retval as *mut zval);
         return 1 as ::core::ffi::c_int;
@@ -4161,7 +4161,7 @@ unsafe fn igbinary_serialize_object_sleep(
     };
     let mut sleep_retval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut r: ::core::ffi::c_int = 0;
-    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_add(1);
+    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_add(1);
     zend_call_known_instance_method(
         sleep_fn,
         (*z).value.obj as *mut zend_object,
@@ -4169,7 +4169,7 @@ unsafe fn igbinary_serialize_object_sleep(
         0 as uint32_t,
         ::core::ptr::null_mut::<zval>(),
     );
-    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
+    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_sub(1);
     if !(*executor_globals.as_ptr()).exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -7108,9 +7108,9 @@ unsafe fn igbinary_unserialize_object(
         incomplete_class = 1 as ::core::ffi::c_int != 0;
         ce = php_ce_incomplete_class.get();
     } else {
-        basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_add(1);
+        (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_add(1);
         ce = zend_lookup_class(class_name);
-        basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
+        (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_sub(1);
         if !(!ce.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0) {
             if !(*executor_globals.as_ptr()).exception.is_null() as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
@@ -7151,7 +7151,7 @@ unsafe fn igbinary_unserialize_object(
                 } else {
                     IS_STRING_EX
                 }) as uint32_t;
-                basic_globals.serialize_lock = basic_globals
+                (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                     .serialize_lock
                     .wrapping_add(1);
                 r = _call_user_function_impl(
@@ -7162,7 +7162,7 @@ unsafe fn igbinary_unserialize_object(
                     &raw mut args as *mut zval,
                     ::core::ptr::null_mut::<HashTable>(),
                 ) as ::core::ffi::c_int;
-                basic_globals.serialize_lock = basic_globals
+                (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                     .serialize_lock
                     .wrapping_sub(1);
                 if r != SUCCESS as ::core::ffi::c_int {
@@ -7186,11 +7186,11 @@ unsafe fn igbinary_unserialize_object(
                         zval_ptr_dtor_str(&raw mut user_func);
                         return 1 as ::core::ffi::c_int;
                     }
-                    basic_globals.serialize_lock = basic_globals
+                    (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                         .serialize_lock
                         .wrapping_add(1);
                     ce = zend_lookup_class(class_name);
-                    basic_globals.serialize_lock = basic_globals
+                    (*basic_globals.as_ptr()).serialize_lock = basic_globals.get()
                         .serialize_lock
                         .wrapping_sub(1);
                     if ce.is_null() {

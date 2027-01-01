@@ -1673,10 +1673,10 @@ pub unsafe fn zif_http_get_last_response_headers(
     {
         return;
     }
-    if !(zval_get_type(&raw mut basic_globals.last_http_headers) as ::core::ffi::c_int == IS_UNDEF)
+    if !(zval_get_type(&raw mut (*basic_globals.as_ptr()).last_http_headers) as ::core::ffi::c_int == IS_UNDEF)
     {
         let mut _z1: *mut zval = return_value;
-        let mut _z2: *const zval = &raw mut basic_globals.last_http_headers;
+        let mut _z2: *const zval = &raw mut (*basic_globals.as_ptr()).last_http_headers;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
@@ -1706,8 +1706,8 @@ pub unsafe fn zif_http_clear_last_response_headers(
     {
         return;
     }
-    zval_ptr_dtor(&raw mut basic_globals.last_http_headers);
-    basic_globals.last_http_headers.u1.type_info = IS_UNDEF as uint32_t;
+    zval_ptr_dtor(&raw mut (*basic_globals.as_ptr()).last_http_headers);
+    (*basic_globals.as_ptr()).last_http_headers.u1.type_info = IS_UNDEF as uint32_t;
 }
 pub const PHP_QUERY_RFC1738: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_QUERY_RFC3986: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

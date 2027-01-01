@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_basic_functions::basic_globals;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
@@ -177,7 +178,6 @@ extern "C" {
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    static mut basic_globals: php_basic_globals;
     static std_object_handlers: zend_object_handlers;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
@@ -10594,14 +10594,14 @@ pub unsafe fn zim_PharFileInfo_chmod(
     (*(*entry_obj).entry).old_flags = (*(*entry_obj).entry).flags;
     (*(*(*entry_obj).entry).phar).set_is_modified(1 as uint32_t as uint32_t);
     (*(*entry_obj).entry).set_is_modified(1 as uint32_t as uint32_t);
-    if php_zend_type_core::ptr_is_present(basic_globals.CurrentLStatFile.is_null()) {
-        zend_string_release(basic_globals.CurrentLStatFile as *mut zend_string);
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentLStatFile.is_null()) {
+        zend_string_release((*basic_globals.as_ptr()).CurrentLStatFile as *mut zend_string);
     }
-    if php_zend_type_core::ptr_is_present(basic_globals.CurrentStatFile.is_null()) {
-        zend_string_release(basic_globals.CurrentStatFile as *mut zend_string);
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentStatFile.is_null()) {
+        zend_string_release((*basic_globals.as_ptr()).CurrentStatFile as *mut zend_string);
     }
-    basic_globals.CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
-    basic_globals.CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
+    (*basic_globals.as_ptr()).CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
+    (*basic_globals.as_ptr()).CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
     phar_flush((*(*entry_obj).entry).phar, &raw mut error);
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         zend_throw_exception_ex(

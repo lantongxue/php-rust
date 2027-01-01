@@ -693,10 +693,10 @@ pub unsafe fn zm_deactivate_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(basic_globals.user_filter_map.is_null()) {
-        zend_hash_destroy(basic_globals.user_filter_map);
-        _efree(basic_globals.user_filter_map as *mut ::core::ffi::c_void);
-        basic_globals.user_filter_map = ::core::ptr::null_mut::<HashTable>();
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).user_filter_map.is_null()) {
+        zend_hash_destroy((*basic_globals.as_ptr()).user_filter_map);
+        _efree((*basic_globals.as_ptr()).user_filter_map as *mut ::core::ffi::c_void);
+        (*basic_globals.as_ptr()).user_filter_map = ::core::ptr::null_mut::<HashTable>();
     }
     return SUCCESS;
 }
@@ -1060,7 +1060,7 @@ unsafe fn user_filter_factory_create(
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
     len = strlen(filtername);
-    fdat = zend_hash_str_find_ptr(basic_globals.user_filter_map, filtername, len)
+    fdat = zend_hash_str_find_ptr((*basic_globals.as_ptr()).user_filter_map, filtername, len)
         as *mut php_user_filter_data;
     if php_zend_type_core::ptr_is_absent(fdat.is_null()) {
         let mut period: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -1081,7 +1081,7 @@ unsafe fn user_filter_factory_create(
                 *new_period.offset(2 as ::core::ffi::c_int as isize) =
                     '\0' as i32 as ::core::ffi::c_char;
                 fdat = zend_hash_str_find_ptr(
-                    basic_globals.user_filter_map,
+                    (*basic_globals.as_ptr()).user_filter_map,
                     wildcard,
                     strlen(wildcard),
                 ) as *mut php_user_filter_data;
@@ -1938,8 +1938,8 @@ pub unsafe fn zif_stream_filter_register(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(basic_globals.user_filter_map.is_null()) {
-        basic_globals.user_filter_map = (if false {
+    if php_zend_type_core::ptr_is_absent((*basic_globals.as_ptr()).user_filter_map.is_null()) {
+        (*basic_globals.as_ptr()).user_filter_map = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -2009,7 +2009,7 @@ pub unsafe fn zif_stream_filter_register(
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
         _zend_hash_init(
-            basic_globals.user_filter_map,
+            (*basic_globals.as_ptr()).user_filter_map,
             8 as uint32_t,
             ::core::mem::transmute::<php_zend_layout::OptRustFn1<*mut zval, ()>, dtor_func_t>(
                 Some(filter_item_dtor),
@@ -2023,7 +2023,7 @@ pub unsafe fn zif_stream_filter_register(
     ) as *mut php_user_filter_data;
     (*fdat).classname = zend_string_copy(classname as *mut zend_string) as *mut zend_string;
     if !zend_hash_add_ptr(
-        basic_globals.user_filter_map,
+        (*basic_globals.as_ptr()).user_filter_map,
         filtername as *mut zend_string,
         fdat as *mut ::core::ffi::c_void,
     )
@@ -2037,7 +2037,7 @@ pub unsafe fn zif_stream_filter_register(
             return;
         }
         zend_hash_del(
-            basic_globals.user_filter_map,
+            (*basic_globals.as_ptr()).user_filter_map,
             filtername as *mut zend_string,
         );
     } else {

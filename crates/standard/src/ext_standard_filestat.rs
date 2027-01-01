@@ -598,21 +598,21 @@ pub unsafe fn zm_activate_filestat(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    basic_globals.CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
-    basic_globals.CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
+    (*basic_globals.as_ptr()).CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
+    (*basic_globals.as_ptr()).CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
     return SUCCESS;
 }
 pub unsafe fn zm_deactivate_filestat(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(basic_globals.CurrentStatFile.is_null()) {
-        zend_string_release(basic_globals.CurrentStatFile as *mut zend_string);
-        basic_globals.CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentStatFile.is_null()) {
+        zend_string_release((*basic_globals.as_ptr()).CurrentStatFile as *mut zend_string);
+        (*basic_globals.as_ptr()).CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present(basic_globals.CurrentLStatFile.is_null()) {
-        zend_string_release(basic_globals.CurrentLStatFile as *mut zend_string);
-        basic_globals.CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentLStatFile.is_null()) {
+        zend_string_release((*basic_globals.as_ptr()).CurrentLStatFile as *mut zend_string);
+        (*basic_globals.as_ptr()).CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
     }
     return SUCCESS;
 }
@@ -1804,13 +1804,13 @@ pub unsafe extern "C" fn php_clear_stat_cache(
     mut filename: *const ::core::ffi::c_char,
     mut filename_len: size_t,
 ) {
-    if php_zend_type_core::ptr_is_present(basic_globals.CurrentStatFile.is_null()) {
-        zend_string_release(basic_globals.CurrentStatFile as *mut zend_string);
-        basic_globals.CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentStatFile.is_null()) {
+        zend_string_release((*basic_globals.as_ptr()).CurrentStatFile as *mut zend_string);
+        (*basic_globals.as_ptr()).CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
     }
-    if php_zend_type_core::ptr_is_present(basic_globals.CurrentLStatFile.is_null()) {
-        zend_string_release(basic_globals.CurrentLStatFile as *mut zend_string);
-        basic_globals.CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentLStatFile.is_null()) {
+        zend_string_release((*basic_globals.as_ptr()).CurrentLStatFile as *mut zend_string);
+        (*basic_globals.as_ptr()).CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
     }
     if clear_realpath_cache {
         if php_zend_type_core::ptr_is_present(filename.is_null()) {
@@ -2075,24 +2075,24 @@ pub unsafe fn php_stat(
     }
     let mut current_block_106: u64;
     if php_zend_type_core::flags_any_set(flags, PHP_STREAM_URL_STAT_LINK) {
-        if filename == basic_globals.CurrentLStatFile
-            || php_zend_type_core::ptr_is_present(basic_globals.CurrentLStatFile.is_null())
-                && zend_string_equal_content(filename, basic_globals.CurrentLStatFile)
+        if filename == (*basic_globals.as_ptr()).CurrentLStatFile
+            || php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentLStatFile.is_null())
+                && zend_string_equal_content(filename, (*basic_globals.as_ptr()).CurrentLStatFile)
                     as ::core::ffi::c_int
                     != 0
         {
-            stat_sb = &raw mut basic_globals.lssb.sb;
+            stat_sb = &raw mut (*basic_globals.as_ptr()).lssb.sb;
             current_block_106 = 7416055328783156979;
         } else {
             current_block_106 = 4741994311446740739;
         }
-    } else if filename == basic_globals.CurrentStatFile
-        || php_zend_type_core::ptr_is_present(basic_globals.CurrentStatFile.is_null())
-            && zend_string_equal_content(filename, basic_globals.CurrentStatFile)
+    } else if filename == (*basic_globals.as_ptr()).CurrentStatFile
+        || php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentStatFile.is_null())
+            && zend_string_equal_content(filename, (*basic_globals.as_ptr()).CurrentStatFile)
                 as ::core::ffi::c_int
                 != 0
     {
-        stat_sb = &raw mut basic_globals.ssb.sb;
+        stat_sb = &raw mut (*basic_globals.as_ptr()).ssb.sb;
         current_block_106 = 7416055328783156979;
     } else {
         current_block_106 = 4741994311446740739;
@@ -2175,13 +2175,13 @@ pub unsafe fn php_stat(
                 return;
             }
             if php_zend_type_core::flags_any_set(flags, PHP_STREAM_URL_STAT_LINK) {
-                if php_zend_type_core::ptr_is_present(basic_globals.CurrentLStatFile.is_null()) {
-                    zend_string_release(basic_globals.CurrentLStatFile as *mut zend_string);
+                if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentLStatFile.is_null()) {
+                    zend_string_release((*basic_globals.as_ptr()).CurrentLStatFile as *mut zend_string);
                 }
-                basic_globals.CurrentLStatFile =
+                (*basic_globals.as_ptr()).CurrentLStatFile =
                     zend_string_copy(filename as *mut zend_string) as *mut zend_string;
                 memcpy(
-                    &raw mut basic_globals.lssb as *mut ::core::ffi::c_void,
+                    &raw mut (*basic_globals.as_ptr()).lssb as *mut ::core::ffi::c_void,
                     &raw mut ssb as *const ::core::ffi::c_void,
                     ::core::mem::size_of::<php_stream_statbuf>() as size_t,
                 );
@@ -2189,13 +2189,13 @@ pub unsafe fn php_stat(
             if php_zend_type_core::flags_are_clear(flags, PHP_STREAM_URL_STAT_LINK)
                 || !(ssb.sb.st_mode & __S_IFMT as __mode_t == 0o120000 as __mode_t)
             {
-                if php_zend_type_core::ptr_is_present(basic_globals.CurrentStatFile.is_null()) {
-                    zend_string_release(basic_globals.CurrentStatFile as *mut zend_string);
+                if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentStatFile.is_null()) {
+                    zend_string_release((*basic_globals.as_ptr()).CurrentStatFile as *mut zend_string);
                 }
-                basic_globals.CurrentStatFile =
+                (*basic_globals.as_ptr()).CurrentStatFile =
                     zend_string_copy(filename as *mut zend_string) as *mut zend_string;
                 memcpy(
-                    &raw mut basic_globals.ssb as *mut ::core::ffi::c_void,
+                    &raw mut (*basic_globals.as_ptr()).ssb as *mut ::core::ffi::c_void,
                     &raw mut ssb as *const ::core::ffi::c_void,
                     ::core::mem::size_of::<php_stream_statbuf>() as size_t,
                 );

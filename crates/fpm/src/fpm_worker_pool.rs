@@ -62,9 +62,9 @@ pub const FPM_CLEANUP_PARENT_EXEC: C2RustUnnamed_1 = 8;
 pub const FPM_CLEANUP_PARENT_EXIT_MAIN: C2RustUnnamed_1 = 4;
 pub const FPM_CLEANUP_PARENT_EXIT: C2RustUnnamed_1 = 2;
 #[no_mangle]
-pub static mut fpm_worker_all_pools: *mut fpm_worker_pool_s = ::core::ptr::null::<
+pub static fpm_worker_all_pools: php_zend_helpers::SyncCell<*mut fpm_worker_pool_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     fpm_worker_pool_s,
->() as *mut fpm_worker_pool_s;
+>() as *mut fpm_worker_pool_s);
 pub unsafe fn fpm_worker_pool_free_limit_extensions(
     mut limit_extensions: *mut *mut ::core::ffi::c_char,
 ) {
@@ -103,7 +103,7 @@ unsafe fn fpm_worker_pool_cleanup(
     let mut wp_next: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<
         fpm_worker_pool_s,
     >();
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get();
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         wp_next = (*wp).next;
         fpm_worker_pool_config_free((*wp).config);
@@ -116,7 +116,7 @@ unsafe fn fpm_worker_pool_cleanup(
         fpm_worker_pool_free(wp);
         wp = wp_next;
     }
-    fpm_worker_all_pools = ::core::ptr::null_mut::<fpm_worker_pool_s>();
+    fpm_worker_all_pools.set(::core::ptr::null_mut::<fpm_worker_pool_s>());
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s {

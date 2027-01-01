@@ -3560,14 +3560,14 @@ pub unsafe fn zif_strtok(
     if php_zend_type_core::ptr_is_absent(tok.is_null()) {
         tok = str;
     } else {
-        if php_zend_type_core::ptr_is_present(basic_globals.strtok_string.is_null()) {
-            zend_string_release(basic_globals.strtok_string as *mut zend_string);
+        if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).strtok_string.is_null()) {
+            zend_string_release((*basic_globals.as_ptr()).strtok_string as *mut zend_string);
         }
-        basic_globals.strtok_string = zend_string_copy(str as *mut zend_string) as *mut zend_string;
-        basic_globals.strtok_last = &raw mut (*str).val as *mut ::core::ffi::c_char;
-        basic_globals.strtok_len = (*str).len;
+        (*basic_globals.as_ptr()).strtok_string = zend_string_copy(str as *mut zend_string) as *mut zend_string;
+        (*basic_globals.as_ptr()).strtok_last = &raw mut (*str).val as *mut ::core::ffi::c_char;
+        (*basic_globals.as_ptr()).strtok_len = (*str).len;
     }
-    if php_zend_type_core::ptr_is_absent(basic_globals.strtok_string.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*basic_globals.as_ptr()).strtok_string.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -3577,9 +3577,9 @@ pub unsafe fn zif_strtok(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    p = basic_globals.strtok_last;
-    pe = (&raw mut (*basic_globals.strtok_string).val as *mut ::core::ffi::c_char)
-        .offset(basic_globals.strtok_len as isize);
+    p = (*basic_globals.as_ptr()).strtok_last;
+    pe = (&raw mut (*(*basic_globals.as_ptr()).strtok_string).val as *mut ::core::ffi::c_char)
+        .offset((*basic_globals.as_ptr()).strtok_len as isize);
     if p >= pe {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -3594,18 +3594,18 @@ pub unsafe fn zif_strtok(
     match crate::string_codec_core::strtok_next(remaining, tok_bytes) {
         Some((start, end, next)) => {
             let mut __s: *mut zend_string = zend_string_init(
-                basic_globals.strtok_last.offset(start as isize),
+                (*basic_globals.as_ptr()).strtok_last.offset(start as isize),
                 (end - start) as size_t,
                 false,
             ) as *mut zend_string;
             (*return_value).value.str_0 = __s as *mut zend_string;
             (*return_value).u1.type_info = IS_STRING_EX as uint32_t;
-            basic_globals.strtok_last = p.offset(next as isize);
+            (*basic_globals.as_ptr()).strtok_last = p.offset(next as isize);
         }
         None => {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
-            zend_string_release(basic_globals.strtok_string as *mut zend_string);
-            basic_globals.strtok_string = ::core::ptr::null_mut::<zend_string>();
+            zend_string_release((*basic_globals.as_ptr()).strtok_string as *mut zend_string);
+            (*basic_globals.as_ptr()).strtok_string = ::core::ptr::null_mut::<zend_string>();
         }
     }
 }
@@ -12210,27 +12210,27 @@ unsafe fn try_setlocale_str(
     }
     if php_zend_type_core::ptr_is_present(loc.is_null()) {
         let mut len: size_t = strlen(retval);
-        basic_globals.locale_changed = true;
+        (*basic_globals.as_ptr()).locale_changed = true;
         if cat == LC_CTYPE as zend_long || cat == LC_ALL as zend_long {
             zend_update_current_locale();
-            if php_zend_type_core::ptr_is_present(basic_globals.ctype_string.is_null()) {
+            if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).ctype_string.is_null()) {
                 zend_string_release_ex(
-                    basic_globals.ctype_string as *mut zend_string,
+                    (*basic_globals.as_ptr()).ctype_string as *mut zend_string,
                     false,
                 );
             }
             if php_zend_type_core::value_is_one(len) && *retval as ::core::ffi::c_int == 'C' as i32 {
-                basic_globals.ctype_string = ::core::ptr::null_mut::<zend_string>();
+                (*basic_globals.as_ptr()).ctype_string = ::core::ptr::null_mut::<zend_string>();
                 return (*zend_one_char_string.as_ptr())['C' as i32 as usize];
             } else if zend_string_equals_cstr(loc, retval, len) {
-                basic_globals.ctype_string =
+                (*basic_globals.as_ptr()).ctype_string =
                     zend_string_copy(loc as *mut zend_string) as *mut zend_string;
-                return zend_string_copy(basic_globals.ctype_string as *mut zend_string)
+                return zend_string_copy((*basic_globals.as_ptr()).ctype_string as *mut zend_string)
                     as *mut zend_string;
             } else {
-                basic_globals.ctype_string =
+                (*basic_globals.as_ptr()).ctype_string =
                     zend_string_init(retval, len, false) as *mut zend_string;
-                return zend_string_copy(basic_globals.ctype_string as *mut zend_string)
+                return zend_string_copy((*basic_globals.as_ptr()).ctype_string as *mut zend_string)
                     as *mut zend_string;
             }
         } else if zend_string_equals_cstr(loc, retval, len) {

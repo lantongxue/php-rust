@@ -312,9 +312,9 @@ pub unsafe fn zm_deactivate_syslog(
     if core_globals.have_called_openlog {
         php_closelog();
     }
-    if php_zend_type_core::ptr_is_present(basic_globals.syslog_device.is_null()) {
-        free(basic_globals.syslog_device as *mut ::core::ffi::c_void);
-        basic_globals.syslog_device = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).syslog_device.is_null()) {
+        free((*basic_globals.as_ptr()).syslog_device as *mut ::core::ffi::c_void);
+        (*basic_globals.as_ptr()).syslog_device = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return SUCCESS;
 }
@@ -463,12 +463,12 @@ pub unsafe fn zif_openlog(
         }
         return;
     }
-    if php_zend_type_core::ptr_is_present(basic_globals.syslog_device.is_null()) {
-        free(basic_globals.syslog_device as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).syslog_device.is_null()) {
+        free((*basic_globals.as_ptr()).syslog_device as *mut ::core::ffi::c_void);
     }
-    basic_globals.syslog_device = zend_strndup(ident, ident_len);
+    (*basic_globals.as_ptr()).syslog_device = zend_strndup(ident, ident_len);
     php_openlog(
-        basic_globals.syslog_device,
+        (*basic_globals.as_ptr()).syslog_device,
         option as ::core::ffi::c_int,
         facility as ::core::ffi::c_int,
     );
@@ -486,9 +486,9 @@ pub unsafe fn zif_closelog(
         return;
     }
     php_closelog();
-    if php_zend_type_core::ptr_is_present(basic_globals.syslog_device.is_null()) {
-        free(basic_globals.syslog_device as *mut ::core::ffi::c_void);
-        basic_globals.syslog_device = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).syslog_device.is_null()) {
+        free((*basic_globals.as_ptr()).syslog_device as *mut ::core::ffi::c_void);
+        (*basic_globals.as_ptr()).syslog_device = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }

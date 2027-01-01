@@ -5065,8 +5065,8 @@ pub unsafe fn zif_umask(
         return;
     }
     oldumask = umask(0o77 as __mode_t) as ::core::ffi::c_int;
-    if basic_globals.umask == -(1 as ::core::ffi::c_int) {
-        basic_globals.umask = oldumask;
+    if (*basic_globals.as_ptr()).umask == -(1 as ::core::ffi::c_int) {
+        (*basic_globals.as_ptr()).umask = oldumask;
     }
     if mask_is_null {
         umask(oldumask as __mode_t);

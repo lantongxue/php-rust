@@ -678,11 +678,11 @@ pub unsafe fn php_apc_serializer(
     let mut var_hash: php_serialize_data_t = ::core::ptr::null_mut::<
         php_serialize_data,
     >();
-    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_add(1);
+    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_add(1);
     var_hash = php_var_serialize_init();
     php_var_serialize(&raw mut strbuf, value as *mut zval, &raw mut var_hash);
     php_var_serialize_destroy(var_hash);
-    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
+    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_sub(1);
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         smart_str_free(&raw mut strbuf);
         strbuf.s = ::core::ptr::null_mut::<zend_string>();
@@ -712,7 +712,7 @@ pub unsafe fn php_apc_unserializer(
         php_unserialize_data,
     >();
     let mut result: ::core::ffi::c_int = 0;
-    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_add(1);
+    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_add(1);
     var_hash = php_var_unserialize_init();
     result = php_var_unserialize(
         value,
@@ -721,7 +721,7 @@ pub unsafe fn php_apc_unserializer(
         &raw mut var_hash,
     );
     php_var_unserialize_destroy(var_hash);
-    basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
+    (*basic_globals.as_ptr()).serialize_lock = (*basic_globals.as_ptr()).serialize_lock.wrapping_sub(1);
     if php_zend_type_core::value_is_zero(result) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),

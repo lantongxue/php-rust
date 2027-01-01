@@ -220,27 +220,27 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub unsafe fn php_statpage() {
     let mut pstat: *mut zend_stat_t = ::core::ptr::null_mut::<zend_stat_t>();
     pstat = sapi_get_stat();
-    if basic_globals.page_uid == -(1 as ::core::ffi::c_int) as zend_long
-        || basic_globals.page_gid == -(1 as ::core::ffi::c_int) as zend_long
+    if (*basic_globals.as_ptr()).page_uid == -(1 as ::core::ffi::c_int) as zend_long
+        || (*basic_globals.as_ptr()).page_gid == -(1 as ::core::ffi::c_int) as zend_long
     {
         if php_zend_type_core::ptr_is_present(pstat.is_null()) {
-            basic_globals.page_uid = (*pstat).st_uid as zend_long;
-            basic_globals.page_gid = (*pstat).st_gid as zend_long;
-            basic_globals.page_inode = (*pstat).st_ino as zend_long;
-            basic_globals.page_mtime = (*pstat).st_mtim.tv_sec as time_t;
+            (*basic_globals.as_ptr()).page_uid = (*pstat).st_uid as zend_long;
+            (*basic_globals.as_ptr()).page_gid = (*pstat).st_gid as zend_long;
+            (*basic_globals.as_ptr()).page_inode = (*pstat).st_ino as zend_long;
+            (*basic_globals.as_ptr()).page_mtime = (*pstat).st_mtim.tv_sec as time_t;
         } else {
-            basic_globals.page_uid = getuid() as zend_long;
-            basic_globals.page_gid = getgid() as zend_long;
+            (*basic_globals.as_ptr()).page_uid = getuid() as zend_long;
+            (*basic_globals.as_ptr()).page_gid = getgid() as zend_long;
         }
     }
 }
 pub unsafe fn php_getuid() -> zend_long {
     php_statpage();
-    return basic_globals.page_uid;
+    return (*basic_globals.as_ptr()).page_uid;
 }
 pub unsafe fn php_getgid() -> zend_long {
     php_statpage();
-    return basic_globals.page_gid;
+    return (*basic_globals.as_ptr()).page_gid;
 }
 pub unsafe fn zif_getmyuid(
     mut execute_data: *mut zend_execute_data,
@@ -323,19 +323,19 @@ pub unsafe fn zif_getmyinode(
         return;
     }
     php_statpage();
-    if php_zend_type_core::value_is_negative(basic_globals.page_inode) {
+    if php_zend_type_core::value_is_negative((*basic_globals.as_ptr()).page_inode) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
         let mut __z: *mut zval = return_value;
-        (*__z).value.lval = basic_globals.page_inode;
+        (*__z).value.lval = (*basic_globals.as_ptr()).page_inode;
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
 }
 pub unsafe fn php_getlastmod() -> time_t {
     php_statpage();
-    return basic_globals.page_mtime;
+    return (*basic_globals.as_ptr()).page_mtime;
 }
 pub unsafe fn zif_getlastmod(
     mut execute_data: *mut zend_execute_data,

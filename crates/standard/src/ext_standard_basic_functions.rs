@@ -2127,7 +2127,7 @@ use php_zend_helpers::zend_hrtime;
 pub const PHP_INI_USER: ::core::ffi::c_int = ZEND_INI_USER;
 pub const PHP_INI_STAGE_RUNTIME: ::core::ffi::c_int = ZEND_INI_STAGE_RUNTIME;
 #[no_mangle]
-pub static mut basic_globals: php_basic_globals = _php_basic_globals {
+pub static basic_globals: php_zend_helpers::SyncCell<php_basic_globals> = php_zend_helpers::SyncCell::new(_php_basic_globals {
     user_shutdown_function_names: ::core::ptr::null::<HashTable>() as *mut HashTable,
     putenv_ht: _zend_array {
         gc: _zend_refcounted_h {
@@ -2395,7 +2395,7 @@ pub static mut basic_globals: php_basic_globals = _php_basic_globals {
     user_filter_map: ::core::ptr::null::<HashTable>() as *mut HashTable,
     umask: 0,
     unserialize_max_depth: 0,
-};
+});
 static standard_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"uri\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2458,7 +2458,7 @@ pub static basic_functions_module: php_zend_helpers::SyncCell<zend_module_entry>
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-// Round 18: made pub — the harness inits basic_globals.putenv_ht
+// Round 18: made pub — the harness inits (*basic_globals.as_ptr()).putenv_ht
 // per request (the RINIT equivalent, PHP_RINIT_FUNCTION(basic))
 // and passes this destructor to _zend_hash_init.
 pub unsafe fn php_putenv_destructor(mut zv: *mut zval) {
@@ -2529,7 +2529,7 @@ pub unsafe fn zm_startup_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    basic_globals_ctor(&raw mut basic_globals);
+    basic_globals_ctor(basic_globals.as_ptr());
     register_basic_functions_symbols(module_number);
     php_ce_incomplete_class.set(register_class___PHP_Incomplete_Class());
     php_register_incomplete_class_handlers();
@@ -2656,7 +2656,7 @@ pub unsafe fn zm_shutdown_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    basic_globals_dtor(&raw mut basic_globals);
+    basic_globals_dtor(basic_globals.as_ptr());
     php_unregister_url_stream_wrapper(b"php\0" as *const u8 as *const ::core::ffi::c_char);
     php_unregister_url_stream_wrapper(b"http\0" as *const u8 as *const ::core::ffi::c_char);
     php_unregister_url_stream_wrapper(b"ftp\0" as *const u8 as *const ::core::ffi::c_char);
@@ -2676,42 +2676,42 @@ pub unsafe fn zm_activate_basic(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     memset(
-        &raw mut basic_globals.strtok_table as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+        &raw mut (*basic_globals.as_ptr()).strtok_table as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         256 as size_t,
     );
-    basic_globals.serialize_lock = 0 as ::core::ffi::c_uint;
+    (*basic_globals.as_ptr()).serialize_lock = 0 as ::core::ffi::c_uint;
     memset(
-        &raw mut basic_globals.serialize as *mut ::core::ffi::c_void,
+        &raw mut (*basic_globals.as_ptr()).serialize as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<C2RustUnnamed_20>() as size_t,
     );
     memset(
-        &raw mut basic_globals.unserialize as *mut ::core::ffi::c_void,
+        &raw mut (*basic_globals.as_ptr()).unserialize as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<C2RustUnnamed_19>() as size_t,
     );
-    basic_globals.strtok_string = ::core::ptr::null_mut::<zend_string>();
-    basic_globals.strtok_last = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    basic_globals.ctype_string = ::core::ptr::null_mut::<zend_string>();
-    basic_globals.locale_changed = false;
-    basic_globals.user_compare_fci = empty_fcall_info;
-    basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
-    basic_globals.page_uid = -(1 as ::core::ffi::c_int) as zend_long;
-    basic_globals.page_gid = -(1 as ::core::ffi::c_int) as zend_long;
-    basic_globals.page_inode = -(1 as ::core::ffi::c_int) as zend_long;
-    basic_globals.page_mtime = -(1 as ::core::ffi::c_int) as time_t;
+    (*basic_globals.as_ptr()).strtok_string = ::core::ptr::null_mut::<zend_string>();
+    (*basic_globals.as_ptr()).strtok_last = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*basic_globals.as_ptr()).ctype_string = ::core::ptr::null_mut::<zend_string>();
+    (*basic_globals.as_ptr()).locale_changed = false;
+    (*basic_globals.as_ptr()).user_compare_fci = empty_fcall_info;
+    (*basic_globals.as_ptr()).user_compare_fci_cache = empty_fcall_info_cache;
+    (*basic_globals.as_ptr()).page_uid = -(1 as ::core::ffi::c_int) as zend_long;
+    (*basic_globals.as_ptr()).page_gid = -(1 as ::core::ffi::c_int) as zend_long;
+    (*basic_globals.as_ptr()).page_inode = -(1 as ::core::ffi::c_int) as zend_long;
+    (*basic_globals.as_ptr()).page_mtime = -(1 as ::core::ffi::c_int) as time_t;
     _zend_hash_init(
-        &raw mut basic_globals.putenv_ht,
+        &raw mut (*basic_globals.as_ptr()).putenv_ht,
         1 as uint32_t,
         Some(php_putenv_destructor),
         false,
     );
-    basic_globals.user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
+    (*basic_globals.as_ptr()).user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
     zm_activate_filestat(type_0, module_number);
     zm_activate_dir(type_0, module_number);
     zm_activate_url_scanner_ex(type_0, module_number);
-    basic_globals.last_http_headers.u1.type_info = IS_UNDEF as uint32_t;
+    (*basic_globals.as_ptr()).last_http_headers.u1.type_info = IS_UNDEF as uint32_t;
     (*file_globals.as_ptr()).default_context = ::core::ptr::null_mut::<php_stream_context>();
     (*file_globals.as_ptr()).stream_wrappers = ::core::ptr::null_mut::<HashTable>();
     (*file_globals.as_ptr()).stream_filters = ::core::ptr::null_mut::<HashTable>();
@@ -2721,52 +2721,52 @@ pub unsafe fn zm_deactivate_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(basic_globals.strtok_string.is_null()) {
-        zend_string_release(basic_globals.strtok_string as *mut zend_string);
-        basic_globals.strtok_string = ::core::ptr::null_mut::<zend_string>();
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).strtok_string.is_null()) {
+        zend_string_release((*basic_globals.as_ptr()).strtok_string as *mut zend_string);
+        (*basic_globals.as_ptr()).strtok_string = ::core::ptr::null_mut::<zend_string>();
     }
-    zend_hash_destroy(&raw mut basic_globals.putenv_ht);
-    if basic_globals.umask != -(1 as ::core::ffi::c_int) {
-        umask(basic_globals.umask as __mode_t);
+    zend_hash_destroy(&raw mut (*basic_globals.as_ptr()).putenv_ht);
+    if (*basic_globals.as_ptr()).umask != -(1 as ::core::ffi::c_int) {
+        umask((*basic_globals.as_ptr()).umask as __mode_t);
     }
-    if basic_globals.locale_changed {
+    if (*basic_globals.as_ptr()).locale_changed {
         setlocale(LC_ALL, b"C\0" as *const u8 as *const ::core::ffi::c_char);
         zend_reset_lc_ctype_locale();
         zend_update_current_locale();
-        if php_zend_type_core::ptr_is_present(basic_globals.ctype_string.is_null()) {
+        if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).ctype_string.is_null()) {
             zend_string_release_ex(
-                basic_globals.ctype_string as *mut zend_string,
+                (*basic_globals.as_ptr()).ctype_string as *mut zend_string,
                 false,
             );
-            basic_globals.ctype_string = ::core::ptr::null_mut::<zend_string>();
+            (*basic_globals.as_ptr()).ctype_string = ::core::ptr::null_mut::<zend_string>();
         }
     }
     zm_deactivate_filestat(type_0, module_number);
     zm_deactivate_syslog(type_0, module_number);
     zm_deactivate_assert(type_0, module_number);
     zm_deactivate_url_scanner_ex(type_0, module_number);
-    if php_zend_type_core::ptr_is_present(basic_globals.user_tick_functions.is_null()) {
-        zend_llist_destroy(basic_globals.user_tick_functions);
-        _efree(basic_globals.user_tick_functions as *mut ::core::ffi::c_void);
-        basic_globals.user_tick_functions = ::core::ptr::null_mut::<zend_llist>();
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).user_tick_functions.is_null()) {
+        zend_llist_destroy((*basic_globals.as_ptr()).user_tick_functions);
+        _efree((*basic_globals.as_ptr()).user_tick_functions as *mut ::core::ffi::c_void);
+        (*basic_globals.as_ptr()).user_tick_functions = ::core::ptr::null_mut::<zend_llist>();
     }
     zm_deactivate_user_filters(type_0, module_number);
     zm_deactivate_browscap(type_0, module_number);
-    zval_ptr_dtor(&raw mut basic_globals.last_http_headers);
-    basic_globals.page_uid = -(1 as ::core::ffi::c_int) as zend_long;
-    basic_globals.page_gid = -(1 as ::core::ffi::c_int) as zend_long;
+    zval_ptr_dtor(&raw mut (*basic_globals.as_ptr()).last_http_headers);
+    (*basic_globals.as_ptr()).page_uid = -(1 as ::core::ffi::c_int) as zend_long;
+    (*basic_globals.as_ptr()).page_gid = -(1 as ::core::ffi::c_int) as zend_long;
     return SUCCESS;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_basic_early_rinit() {
-    basic_globals.serialize_lock = 0 as ::core::ffi::c_uint;
+    (*basic_globals.as_ptr()).serialize_lock = 0 as ::core::ffi::c_uint;
     memset(
-        &raw mut basic_globals.serialize as *mut ::core::ffi::c_void,
+        &raw mut (*basic_globals.as_ptr()).serialize as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<C2RustUnnamed_20>() as size_t,
     );
     memset(
-        &raw mut basic_globals.unserialize as *mut ::core::ffi::c_void,
+        &raw mut (*basic_globals.as_ptr()).unserialize as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<C2RustUnnamed_19>() as size_t,
     );
@@ -3499,7 +3499,7 @@ pub unsafe fn zif_putenv(
         pe.key = zend_string_init(setting, setting_len, false)
             as *mut zend_string;
     }
-    zend_hash_del(&raw mut basic_globals.putenv_ht, pe.key as *mut zend_string);
+    zend_hash_del(&raw mut (*basic_globals.as_ptr()).putenv_ht, pe.key as *mut zend_string);
     pe.previous_value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     env = environ;
     while php_zend_type_core::ptr_is_present(env.is_null()) && php_zend_type_core::ptr_is_present((*env).is_null()) {
@@ -3521,7 +3521,7 @@ pub unsafe fn zif_putenv(
     }
     if php_zend_type_core::ptr_is_absent(p.is_null()) || putenv(pe.putenv_string) == 0 as ::core::ffi::c_int {
         zend_hash_add_mem(
-            &raw mut basic_globals.putenv_ht,
+            &raw mut (*basic_globals.as_ptr()).putenv_ht,
             pe.key as *mut zend_string,
             &raw mut pe as *mut ::core::ffi::c_void,
             ::core::mem::size_of::<putenv_entry>() as size_t,
@@ -5869,7 +5869,7 @@ unsafe fn run_user_tick_functions(
     mut arg: *mut ::core::ffi::c_void,
 ) {
     zend_llist_apply(
-        basic_globals.user_tick_functions,
+        (*basic_globals.as_ptr()).user_tick_functions,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut user_tick_function_entry, ()>,
             llist_apply_func_t,
@@ -5929,7 +5929,7 @@ pub unsafe extern "C" fn php_call_shutdown_functions() {
         (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
         zend_object_release(ex);
     }
-    if php_zend_type_core::ptr_is_present(basic_globals.user_shutdown_function_names.is_null()) {
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).user_shutdown_function_names.is_null()) {
         let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
@@ -5943,7 +5943,7 @@ pub unsafe extern "C" fn php_call_shutdown_functions() {
         ) == 0 as ::core::ffi::c_int
         {
             zend_hash_apply(
-                basic_globals.user_shutdown_function_names,
+                (*basic_globals.as_ptr()).user_shutdown_function_names,
                 Some(
                     user_shutdown_function_call
                        ,
@@ -5955,7 +5955,7 @@ pub unsafe extern "C" fn php_call_shutdown_functions() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_free_shutdown_functions() {
-    if php_zend_type_core::ptr_is_present(basic_globals.user_shutdown_function_names.is_null()) {
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).user_shutdown_function_names.is_null()) {
         let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
@@ -5968,281 +5968,281 @@ pub unsafe extern "C" fn php_free_shutdown_functions() {
             0 as ::core::ffi::c_int,
         ) == 0 as ::core::ffi::c_int
         {
-            zend_hash_destroy(basic_globals.user_shutdown_function_names);
+            zend_hash_destroy((*basic_globals.as_ptr()).user_shutdown_function_names);
             if false {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _efree_8(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
                     _efree_16(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 24 as usize {
                     _efree_24(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 32 as usize {
                     _efree_32(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 40 as usize {
                     _efree_40(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 48 as usize {
                     _efree_48(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 56 as usize {
                     _efree_56(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 64 as usize {
                     _efree_64(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 80 as usize {
                     _efree_80(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 96 as usize {
                     _efree_96(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 112 as usize {
                     _efree_112(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 128 as usize {
                     _efree_128(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 160 as usize {
                     _efree_160(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 192 as usize {
                     _efree_192(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 224 as usize {
                     _efree_224(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 256 as usize {
                     _efree_256(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 320 as usize {
                     _efree_320(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 384 as usize {
                     _efree_384(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 448 as usize {
                     _efree_448(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 512 as usize {
                     _efree_512(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 640 as usize {
                     _efree_640(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 768 as usize {
                     _efree_768(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 896 as usize {
                     _efree_896(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 1024 as usize {
                     _efree_1024(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 1280 as usize {
                     _efree_1280(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 1536 as usize {
                     _efree_1536(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 1792 as usize {
                     _efree_1792(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 2048 as usize {
                     _efree_2048(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 2560 as usize {
                     _efree_2560(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 3072 as usize {
                     _efree_3072(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= ZEND_MM_MAX_LARGE_SIZE {
                     _efree_large(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                         ::core::mem::size_of::<HashTable>() as size_t,
                     );
                 } else {
                     _efree_huge(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                         ::core::mem::size_of::<HashTable>() as size_t,
                     );
                 }
             } else {
-                _efree(basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void);
+                _efree((*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void);
             }
-            basic_globals.user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
+            (*basic_globals.as_ptr()).user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
         } else {
             (*executor_globals.as_ptr()).bailout = __orig_bailout;
             if false {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _efree_8(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
                     _efree_16(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 24 as usize {
                     _efree_24(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 32 as usize {
                     _efree_32(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 40 as usize {
                     _efree_40(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 48 as usize {
                     _efree_48(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 56 as usize {
                     _efree_56(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 64 as usize {
                     _efree_64(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 80 as usize {
                     _efree_80(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 96 as usize {
                     _efree_96(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 112 as usize {
                     _efree_112(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 128 as usize {
                     _efree_128(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 160 as usize {
                     _efree_160(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 192 as usize {
                     _efree_192(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 224 as usize {
                     _efree_224(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 256 as usize {
                     _efree_256(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 320 as usize {
                     _efree_320(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 384 as usize {
                     _efree_384(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 448 as usize {
                     _efree_448(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 512 as usize {
                     _efree_512(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 640 as usize {
                     _efree_640(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 768 as usize {
                     _efree_768(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 896 as usize {
                     _efree_896(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 1024 as usize {
                     _efree_1024(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 1280 as usize {
                     _efree_1280(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 1536 as usize {
                     _efree_1536(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 1792 as usize {
                     _efree_1792(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 2048 as usize {
                     _efree_2048(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 2560 as usize {
                     _efree_2560(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= 3072 as usize {
                     _efree_3072(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                     );
                 } else if ::core::mem::size_of::<HashTable>() as usize <= ZEND_MM_MAX_LARGE_SIZE {
                     _efree_large(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                         ::core::mem::size_of::<HashTable>() as size_t,
                     );
                 } else {
                     _efree_huge(
-                        basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void,
+                        (*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void,
                         ::core::mem::size_of::<HashTable>() as size_t,
                     );
                 }
             } else {
-                _efree(basic_globals.user_shutdown_function_names as *mut ::core::ffi::c_void);
+                _efree((*basic_globals.as_ptr()).user_shutdown_function_names as *mut ::core::ffi::c_void);
             }
-            basic_globals.user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
+            (*basic_globals.as_ptr()).user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
         }
         (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
@@ -6312,8 +6312,8 @@ pub unsafe extern "C" fn register_user_shutdown_function(
     mut function_len: size_t,
     mut shutdown_function_entry: *mut php_shutdown_function_entry,
 ) -> bool {
-    if php_zend_type_core::ptr_is_absent(basic_globals.user_shutdown_function_names.is_null()) {
-        basic_globals.user_shutdown_function_names = (if false {
+    if php_zend_type_core::ptr_is_absent((*basic_globals.as_ptr()).user_shutdown_function_names.is_null()) {
+        (*basic_globals.as_ptr()).user_shutdown_function_names = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -6383,14 +6383,14 @@ pub unsafe extern "C" fn register_user_shutdown_function(
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
         _zend_hash_init(
-            basic_globals.user_shutdown_function_names,
+            (*basic_globals.as_ptr()).user_shutdown_function_names,
             0 as uint32_t,
             Some(user_shutdown_function_dtor),
             false,
         );
     }
     zend_hash_str_update_mem(
-        basic_globals.user_shutdown_function_names,
+        (*basic_globals.as_ptr()).user_shutdown_function_names,
         function_name,
         function_len,
         shutdown_function_entry as *mut ::core::ffi::c_void,
@@ -6402,9 +6402,9 @@ pub unsafe fn remove_user_shutdown_function(
     mut function_name: *const ::core::ffi::c_char,
     mut function_len: size_t,
 ) -> bool {
-    if php_zend_type_core::ptr_is_present(basic_globals.user_shutdown_function_names.is_null()) {
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).user_shutdown_function_names.is_null()) {
         return zend_hash_str_del(
-            basic_globals.user_shutdown_function_names,
+            (*basic_globals.as_ptr()).user_shutdown_function_names,
             function_name,
             function_len,
         ) as ::core::ffi::c_int
@@ -6416,8 +6416,8 @@ pub unsafe fn remove_user_shutdown_function(
 pub unsafe extern "C" fn append_user_shutdown_function(
     mut shutdown_function_entry: *mut php_shutdown_function_entry,
 ) -> bool {
-    if php_zend_type_core::ptr_is_absent(basic_globals.user_shutdown_function_names.is_null()) {
-        basic_globals.user_shutdown_function_names = (if false {
+    if php_zend_type_core::ptr_is_absent((*basic_globals.as_ptr()).user_shutdown_function_names.is_null()) {
+        (*basic_globals.as_ptr()).user_shutdown_function_names = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -6487,14 +6487,14 @@ pub unsafe extern "C" fn append_user_shutdown_function(
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
         _zend_hash_init(
-            basic_globals.user_shutdown_function_names,
+            (*basic_globals.as_ptr()).user_shutdown_function_names,
             0 as uint32_t,
             Some(user_shutdown_function_dtor),
             false,
         );
     }
     return !zend_hash_next_index_insert_mem(
-        basic_globals.user_shutdown_function_names,
+        (*basic_globals.as_ptr()).user_shutdown_function_names,
         shutdown_function_entry as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<php_shutdown_function_entry>() as size_t,
     )
@@ -8467,8 +8467,8 @@ pub unsafe fn zif_register_tick_function(
             i = i.wrapping_add(1);
         }
     }
-    if php_zend_type_core::ptr_is_absent(basic_globals.user_tick_functions.is_null()) {
-        basic_globals.user_tick_functions = (if false {
+    if php_zend_type_core::ptr_is_absent((*basic_globals.as_ptr()).user_tick_functions.is_null()) {
+        (*basic_globals.as_ptr()).user_tick_functions = (if false {
             if ::core::mem::size_of::<zend_llist>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<zend_llist>() as usize <= 16 as usize {
@@ -8538,7 +8538,7 @@ pub unsafe fn zif_register_tick_function(
             _emalloc(::core::mem::size_of::<zend_llist>() as size_t)
         }) as *mut zend_llist;
         zend_llist_init(
-            basic_globals.user_tick_functions,
+            (*basic_globals.as_ptr()).user_tick_functions,
             ::core::mem::size_of::<user_tick_function_entry>() as size_t,
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn1<*mut user_tick_function_entry, ()>,
@@ -8558,7 +8558,7 @@ pub unsafe fn zif_register_tick_function(
         );
     }
     zend_llist_add_element(
-        basic_globals.user_tick_functions,
+        (*basic_globals.as_ptr()).user_tick_functions,
         &raw mut tick_fe as *const ::core::ffi::c_void,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -8658,9 +8658,9 @@ pub unsafe fn zif_unregister_tick_function(
         }
         return;
     }
-    if php_zend_type_core::ptr_is_present(basic_globals.user_tick_functions.is_null()) {
+    if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).user_tick_functions.is_null()) {
         zend_llist_del_element(
-            basic_globals.user_tick_functions,
+            (*basic_globals.as_ptr()).user_tick_functions,
             &raw mut tick_fe as *mut ::core::ffi::c_void,
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn2<*mut user_tick_function_entry, *mut user_tick_function_entry, ::core::ffi::c_int>,
@@ -9057,20 +9057,20 @@ unsafe fn php_ini_parser_cb_with_sections(
         } else {
             _zend_new_array(0 as uint32_t) as *mut zend_array
         };
-        let mut __z: *mut zval = &raw mut basic_globals.active_ini_file_section;
+        let mut __z: *mut zval = &raw mut (*basic_globals.as_ptr()).active_ini_file_section;
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
         zend_symtable_update(
             (*arr).value.arr as *mut HashTable,
             (*arg1).value.str_0 as *mut zend_string,
-            &raw mut basic_globals.active_ini_file_section,
+            &raw mut (*basic_globals.as_ptr()).active_ini_file_section,
         );
     } else if php_zend_type_core::ptr_is_present(arg2.is_null()) {
         let mut active_arr: *mut zval = ::core::ptr::null_mut::<zval>();
-        if zval_get_type(&raw mut basic_globals.active_ini_file_section) as ::core::ffi::c_int
+        if zval_get_type(&raw mut (*basic_globals.as_ptr()).active_ini_file_section) as ::core::ffi::c_int
             != IS_UNDEF
         {
-            active_arr = &raw mut basic_globals.active_ini_file_section;
+            active_arr = &raw mut (*basic_globals.as_ptr()).active_ini_file_section;
         } else {
             active_arr = arr;
         }
@@ -9239,7 +9239,7 @@ pub unsafe fn zif_parse_ini_file(
         return;
     }
     if process_sections {
-        basic_globals.active_ini_file_section.u1.type_info = IS_UNDEF as uint32_t;
+        (*basic_globals.as_ptr()).active_ini_file_section.u1.type_info = IS_UNDEF as uint32_t;
         ini_parser_cb = ::core::mem::transmute::<
             php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut zval, ()>,
             zend_ini_parser_cb_t,
@@ -9435,7 +9435,7 @@ pub unsafe fn zif_parse_ini_string(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     if process_sections {
-        basic_globals.active_ini_file_section.u1.type_info = IS_UNDEF as uint32_t;
+        (*basic_globals.as_ptr()).active_ini_file_section.u1.type_info = IS_UNDEF as uint32_t;
         ini_parser_cb = ::core::mem::transmute::<
             php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut zval, ()>,
             zend_ini_parser_cb_t,
