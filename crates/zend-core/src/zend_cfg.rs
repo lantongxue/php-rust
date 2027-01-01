@@ -1012,10 +1012,11 @@ unsafe fn zend_mark_reachable_blocks(
         }
     }
 }
-pub unsafe fn zend_cfg_remark_reachable_blocks(
+pub fn zend_cfg_remark_reachable_blocks(
     mut op_array: *const zend_op_array,
     mut cfg: *mut zend_cfg,
 ) {
+    unsafe {
     let mut blocks: *mut zend_basic_block = (*cfg).blocks;
     let mut i: ::core::ffi::c_int = 0;
     let mut start: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1035,6 +1036,7 @@ pub unsafe fn zend_cfg_remark_reachable_blocks(
         i += 1;
     }
     zend_mark_reachable_blocks(op_array, cfg, start);
+    }
 }
 fn initialize_block(block: &mut zend_basic_block) {
     (*block).flags = 0 as uint32_t;

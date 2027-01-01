@@ -884,11 +884,12 @@ unsafe fn is_escape_use(
     }
     return false;
 }
-pub unsafe fn zend_ssa_escape_analysis(
+pub fn zend_ssa_escape_analysis(
     mut script: *const zend_script,
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
 ) -> zend_result {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut ssa_vars: *mut zend_ssa_var = (*ssa).vars;
     let mut ssa_vars_count: ::core::ffi::c_int = (*ssa).vars_count;
@@ -1348,6 +1349,7 @@ pub unsafe fn zend_ssa_escape_analysis(
         _efree(ees as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
+    }
 }
 use php_zend_helpers::_const_op_type;
 

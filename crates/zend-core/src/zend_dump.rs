@@ -392,7 +392,8 @@ pub const ZEND_FUNC_HAS_EXTENDED_FCALL: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 10 as ::core::ffi::c_int;
 pub const ZEND_FUNC_HAS_EXTENDED_STMT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int;
-pub unsafe fn zend_dump_ht(mut ht: *mut HashTable) {
+pub fn zend_dump_ht(mut ht: *mut HashTable) {
+    unsafe {
     let mut index: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -457,8 +458,10 @@ pub unsafe fn zend_dump_ht(mut ht: *mut HashTable) {
         }
         _count = _count.wrapping_sub(1);
     }
+    }
 }
-pub unsafe fn zend_dump_const(mut zv: *const zval) {
+pub fn zend_dump_const(mut zv: *const zval) {
+    unsafe {
     match zval_get_type(zv) as ::core::ffi::c_int {
         IS_NULL => {
             fprintf(
@@ -540,6 +543,7 @@ pub unsafe fn zend_dump_const(mut zv: *const zval) {
             );
         }
     };
+    }
 }
 unsafe fn zend_dump_class_fetch_type(mut fetch_type: uint32_t) {
     match fetch_type & ZEND_FETCH_CLASS_MASK as uint32_t {
@@ -2008,13 +2012,14 @@ pub unsafe extern "C" fn zend_dump_op(
         }
     }
 }
-pub unsafe fn zend_dump_op_line(
+pub fn zend_dump_op_line(
     mut op_array: *const zend_op_array,
     mut b: *const zend_basic_block,
     mut opline: *const zend_op,
     mut dump_flags: uint32_t,
     mut data: *const ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut ssa: *const zend_ssa = ::core::ptr::null::<zend_ssa>();
     let mut ssa_op: *mut zend_ssa_op = ::core::ptr::null_mut::<zend_ssa_op>();
@@ -2047,6 +2052,7 @@ pub unsafe fn zend_dump_op_line(
     }
     zend_dump_op(op_array, b, opline, dump_flags, ssa, ssa_op);
     fprintf(stderr, b"\n\0" as *const u8 as *const ::core::ffi::c_char);
+    }
 }
 unsafe fn zend_dump_block_info(
     mut cfg: *const zend_cfg,
@@ -2326,7 +2332,8 @@ unsafe fn zend_dump_block_header(
         }
     }
 }
-pub unsafe fn zend_dump_op_array_name(mut op_array: *const zend_op_array) {
+pub fn zend_dump_op_array_name(mut op_array: *const zend_op_array) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
         if crate::zend_type_core::ptr_is_present((*op_array).scope.is_null()) && !(*(*op_array).scope).name.is_null() {
             fprintf(
@@ -2349,6 +2356,7 @@ pub unsafe fn zend_dump_op_array_name(mut op_array: *const zend_op_array) {
             b"$_main\0" as *const u8 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_dump_op_array(
@@ -2737,10 +2745,11 @@ pub unsafe extern "C" fn zend_dump_op_array(
         }
     };
 }
-pub unsafe fn zend_dump_dominators(
+pub fn zend_dump_dominators(
     mut op_array: *const zend_op_array,
     mut cfg: *const zend_cfg,
 ) {
+    unsafe {
     let mut j: ::core::ffi::c_int = 0;
     fprintf(
         stderr,
@@ -2756,12 +2765,14 @@ pub unsafe fn zend_dump_dominators(
         }
         j += 1;
     }
+    }
 }
-pub unsafe fn zend_dump_ssa_variables(
+pub fn zend_dump_ssa_variables(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut dump_flags: uint32_t,
 ) {
+    unsafe {
     let mut j: ::core::ffi::c_int = 0;
     if crate::zend_type_core::ptr_is_present((*ssa).vars.is_null()) {
         fprintf(
@@ -2797,6 +2808,7 @@ pub unsafe fn zend_dump_ssa_variables(
             j += 1;
         }
     }
+    }
 }
 unsafe fn zend_dump_var_set(
     mut op_array: *const zend_op_array,
@@ -2824,11 +2836,12 @@ unsafe fn zend_dump_var_set(
     }
     fprintf(stderr, b"}\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-pub unsafe fn zend_dump_dfg(
+pub fn zend_dump_dfg(
     mut op_array: *const zend_op_array,
     mut cfg: *const zend_cfg,
     mut dfg: *const zend_dfg,
 ) {
+    unsafe {
     let mut j: ::core::ffi::c_int = 0;
     fprintf(
         stderr,
@@ -2872,6 +2885,7 @@ pub unsafe fn zend_dump_dfg(
                 .offset((j as uint32_t).wrapping_mul((*dfg).size) as isize),
         );
         j += 1;
+    }
     }
 }
 pub unsafe fn zend_dump_phi_placement(

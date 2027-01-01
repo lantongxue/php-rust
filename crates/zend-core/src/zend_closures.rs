@@ -1671,15 +1671,19 @@ unsafe fn zend_closure_compare(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn zend_get_closure_method_def(
+pub fn zend_get_closure_method_def(
     mut obj: *mut zend_object,
 ) -> *const zend_function {
+    unsafe {
     let mut closure: *mut zend_closure = obj as *mut zend_closure;
     return &raw mut (*closure).func;
+    }
 }
-pub unsafe fn zend_get_closure_this_ptr(mut obj: *mut zval) -> *mut zval {
+pub fn zend_get_closure_this_ptr(mut obj: *mut zval) -> *mut zval {
+    unsafe {
     let mut closure: *mut zend_closure = (*obj).value.obj as *mut zend_closure;
     return &raw mut (*closure).this_ptr;
+    }
 }
 unsafe fn zend_closure_get_method(
     mut object: *mut *mut zend_object,
@@ -2165,13 +2169,14 @@ fn zend_closure_internal_handler(
     (*execute_data).This.value.obj = &raw mut (*closure).std as *mut zend_object;
     }
 }
-pub unsafe fn zend_create_closure(
+pub fn zend_create_closure(
     mut res: *mut zval,
     mut func: *mut zend_function,
     mut scope: *mut zend_class_entry,
     mut called_scope: *mut zend_class_entry,
     mut this_ptr: *mut zval,
 ) {
+    unsafe {
     zend_create_closure_ex(
         res,
         func,
@@ -2180,20 +2185,23 @@ pub unsafe fn zend_create_closure(
         this_ptr,
         crate::zend_type_core::flags_any_set((*func).common.fn_flags, ZEND_ACC_FAKE_CLOSURE as uint32_t),
     );
+    }
 }
-pub unsafe fn zend_create_fake_closure(
+pub fn zend_create_fake_closure(
     mut res: *mut zval,
     mut func: *mut zend_function,
     mut scope: *mut zend_class_entry,
     mut called_scope: *mut zend_class_entry,
     mut this_ptr: *mut zval,
 ) {
+    unsafe {
     let mut closure: *mut zend_closure = ::core::ptr::null_mut::<zend_closure>();
     zend_create_closure_ex(res, func, scope, called_scope, this_ptr, true_0 != 0);
     closure = (*res).value.obj as *mut zend_closure;
     (*closure).func.common.fn_flags |= ZEND_ACC_FAKE_CLOSURE as uint32_t;
     if zval_get_type(&raw const (*closure).this_ptr) as ::core::ffi::c_int != IS_OBJECT {
         (*closure).std.gc.u.type_info = crate::zend_type_core::TypeInfo::new((*closure).std.gc.u.type_info).with_gc_flags_set(1 << 4).bits();
+    }
     }
 }
 static trampoline_arg_info: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
@@ -2241,11 +2249,12 @@ static trampoline_arg_info: php_zend_helpers::SyncStatic<[zend_internal_arg_info
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }]);
 
-pub unsafe fn zend_closure_bind_var_ex(
+pub fn zend_closure_bind_var_ex(
     mut closure_zv: *mut zval,
     mut offset: uint32_t,
     mut val: *mut zval,
 ) {
+    unsafe {
     let mut closure: *mut zend_closure = (*closure_zv).value.obj as *mut zend_closure;
     let mut static_variables: *mut HashTable =
         (if (*closure).func.op_array.static_variables_ptr__ptr as uintptr_t
@@ -2267,6 +2276,7 @@ pub unsafe fn zend_closure_bind_var_ex(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
 static arginfo_class_Closure___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3033,7 +3043,8 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // Faithful manual translations of Zend/zend_closures.c, following
 // this TU's own translated idioms.
 
-pub unsafe fn zend_register_closure_ce() {
+pub fn zend_register_closure_ce() {
+    unsafe {
     zend_ce_closure.set(register_class_Closure());
     (*zend_ce_closure.get()).c2rust_unnamed_0.create_object = Some(zend_closure_new);
     (*zend_ce_closure.get()).default_object_handlers = (closure_handlers.as_ptr() as *const _);
@@ -3051,6 +3062,7 @@ pub unsafe fn zend_register_closure_ce() {
     (*closure_handlers.as_ptr()).get_debug_info = Some(zend_closure_get_debug_info);
     (*closure_handlers.as_ptr()).get_closure = Some(zend_closure_get_closure);
     (*closure_handlers.as_ptr()).get_gc = Some(zend_closure_get_gc);
+    }
 }
 
 unsafe fn zend_create_closure_ex(
@@ -3237,9 +3249,10 @@ unsafe fn zend_create_closure_ex(
     }
 }
 
-pub unsafe fn zend_get_closure_invoke_method(
+pub fn zend_get_closure_invoke_method(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     let mut closure: *mut zend_closure = object as *mut zend_closure;
     let mut invoke: *mut zend_function =
         _emalloc(::core::mem::size_of::<zend_function>() as size_t) as *mut zend_function;
@@ -3270,6 +3283,7 @@ pub unsafe fn zend_get_closure_invoke_method(
     (*invoke).internal_function.function_name =
         *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize);
     return invoke;
+    }
 }
 
 unsafe fn zend_create_closure_from_callable(
@@ -3582,10 +3596,11 @@ pub fn zim_Closure_bind(
 }
 #[no_mangle]
 
-pub unsafe fn zend_closure_from_frame(
+pub fn zend_closure_from_frame(
     mut return_value: *mut zval,
     mut call: *mut zend_execute_data,
 ) {
+    unsafe {
     let mut instance: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3690,5 +3705,6 @@ pub unsafe fn zend_closure_from_frame(
 
     if mptr as *mut ::core::ffi::c_void == &raw mut trampoline as *mut ::core::ffi::c_void {
         zend_string_release((*mptr).common.function_name);
+    }
     }
 }

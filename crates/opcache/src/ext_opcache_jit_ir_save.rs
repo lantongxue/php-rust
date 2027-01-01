@@ -15,11 +15,12 @@ extern "C" {
     fn fprintf(stream: *mut libc::FILE, format: *const c_char, ...) -> c_int;
 }
 
-pub unsafe fn ir_print_proto(
+pub fn ir_print_proto(
     ctx: *const ir_ctx,
     func_proto: ir_ref,
     f: *mut libc::FILE,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(func_proto) {
         let proto = ir_get_str(ctx, func_proto) as *const ir_proto_t;
         ir_print_proto_ex(
@@ -31,6 +32,7 @@ pub unsafe fn ir_print_proto(
         );
     } else {
         fprintf(f, c"(): int32_t".as_ptr());
+    }
     }
 }
 
@@ -57,13 +59,14 @@ unsafe fn ir_print_call_conv(flags: u32, f: *mut libc::FILE) {
     }
 }
 
-pub unsafe fn ir_print_proto_ex(
+pub fn ir_print_proto_ex(
     flags: u8,
     ret_type: ir_type,
     params_count: u32,
     param_types: *const u8,
     f: *mut libc::FILE,
 ) {
+    unsafe {
     fprintf(f, c"(".as_ptr());
     if php_zend_type_core::value_is_positive(params_count) {
         fprintf(
@@ -93,14 +96,16 @@ pub unsafe fn ir_print_proto_ex(
     } else if php_zend_type_core::flags_any_set(flags as u32, IR_PURE_FUNC) {
         fprintf(f, c" __pure".as_ptr());
     }
+    }
 }
 
-pub unsafe fn ir_print_func_proto(
+pub fn ir_print_func_proto(
     ctx: *const ir_ctx,
     name: *const c_char,
     prefix: bool,
     f: *mut libc::FILE,
 ) {
+    unsafe {
     if php_zend_type_core::flags_any_set((*ctx).flags, IR_STATIC) {
         fprintf(f, c"static ".as_ptr());
     }
@@ -142,6 +147,7 @@ pub unsafe fn ir_print_func_proto(
         fprintf(f, c" __const".as_ptr());
     } else if php_zend_type_core::flags_any_set((*ctx).flags, IR_PURE_FUNC) {
         fprintf(f, c" __pure".as_ptr());
+    }
     }
 }
 
@@ -231,11 +237,12 @@ unsafe fn ir_save_dessa_moves(
     }
 }
 
-pub unsafe fn ir_save(
+pub fn ir_save(
     ctx: *const ir_ctx,
     save_flags: u32,
     f: *mut libc::FILE,
 ) {
+    unsafe {
     let mut i: ir_ref;
     let mut insn: *mut ir_insn;
 
@@ -775,4 +782,5 @@ pub unsafe fn ir_save(
         insn = insn.add(n as usize);
     }
     fprintf(f, c"}\n".as_ptr());
+    }
 }

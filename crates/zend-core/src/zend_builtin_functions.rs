@@ -844,13 +844,15 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_class_attribute;
 
-pub unsafe fn zm_startup_core(
+pub fn zm_startup_core(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_register_default_classes();
     zend_standard_class_def.set(register_class_stdClass() as *mut zend_class_entry);
     return SUCCESS;
+    }
 }
 static zend_builtin_module: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
@@ -883,7 +885,8 @@ static zend_builtin_module: php_zend_helpers::SyncCell<zend_module_entry> = php_
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zend_startup_builtin_functions() -> zend_result {
+pub fn zend_startup_builtin_functions() -> zend_result {
+    unsafe {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     module = zend_register_module_ex(zend_builtin_module.as_ptr(), MODULE_PERSISTENT);
     (*executor_globals.as_ptr()).current_module = module as *mut _zend_module_entry;
@@ -891,6 +894,7 @@ pub unsafe fn zend_startup_builtin_functions() -> zend_result {
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 pub fn zif_clone(
     mut execute_data: *mut zend_execute_data,
@@ -4064,11 +4068,12 @@ pub fn zif_property_exists(
     _property_exists(return_value, object, property);
     }
 }
-pub unsafe fn zflf_property_exists_2(
+pub fn zflf_property_exists_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut property_tmp: zval = _zval_struct {
@@ -4113,6 +4118,7 @@ pub unsafe fn zflf_property_exists_2(
     }
     if (arg2 == &raw mut property_tmp) {
         zval_ptr_dtor(arg2 as *mut zval);
+    }
     }
 }
 #[inline]
@@ -4316,7 +4322,8 @@ pub fn zif_class_exists(
     );
     }
 }
-pub unsafe fn zflf_class_exists_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+pub fn zflf_class_exists_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+    unsafe {
     let mut current_block: u64;
     let mut name_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -4366,12 +4373,14 @@ pub unsafe fn zflf_class_exists_1(mut return_value: *mut zval, mut arg1: *mut zv
     if (arg1 == &raw mut name_tmp) {
         zval_ptr_dtor(arg1 as *mut zval);
     }
+    }
 }
-pub unsafe fn zflf_class_exists_2(
+pub fn zflf_class_exists_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut name_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -4432,6 +4441,7 @@ pub unsafe fn zflf_class_exists_2(
     }
     if (arg1 == &raw mut name_tmp) {
         zval_ptr_dtor(arg1 as *mut zval);
+    }
     }
 }
 pub fn zif_interface_exists(
@@ -6913,12 +6923,13 @@ pub fn zif_debug_print_backtrace(
     zval_ptr_dtor(&raw mut backtrace);
     }
 }
-pub unsafe fn zend_fetch_debug_backtrace(
+pub fn zend_fetch_debug_backtrace(
     mut return_value: *mut zval,
     mut skip_last: ::core::ffi::c_int,
     mut options: ::core::ffi::c_int,
     mut limit: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut last_call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
@@ -7752,6 +7763,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
             last_call = call;
             call = prev;
         }
+    }
     }
 }
 pub fn zif_debug_backtrace(
@@ -13341,7 +13353,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 63]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub unsafe fn register_class_stdClass() -> *mut zend_class_entry {
+pub fn register_class_stdClass() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -13507,6 +13520,7 @@ pub unsafe fn register_class_stdClass() -> *mut zend_class_entry {
     );
     zend_string_release(attribute_name_AllowDynamicProperties_class_stdClass_0 as *mut zend_string);
     return class_entry;
+    }
 }
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

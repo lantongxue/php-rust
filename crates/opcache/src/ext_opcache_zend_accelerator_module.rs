@@ -2874,7 +2874,8 @@ unsafe fn zm_startup_zend_accelerator(
     start_accel_extension();
     return SUCCESS;
 }
-pub unsafe fn zend_accel_register_ini_entries() {
+pub fn zend_accel_register_ini_entries() {
+    unsafe {
     let mut module: *mut zend_module_entry = zend_hash_str_find_ptr_lc(
         module_registry.as_ptr(),
         ACCELERATOR_PRODUCT_NAME.as_ptr(),
@@ -2885,8 +2886,10 @@ pub unsafe fn zend_accel_register_ini_entries() {
         (*module).module_number,
         (*module).type_0 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zend_accel_override_file_functions() {
+pub fn zend_accel_override_file_functions() {
+    unsafe {
     let mut old_function: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).enabled as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int)
@@ -2961,6 +2964,7 @@ pub unsafe fn zend_accel_override_file_functions() {
             }
         }
     }
+    }
 }
 unsafe fn zm_shutdown_zend_accelerator(
     mut type_0: ::core::ffi::c_int,
@@ -2970,7 +2974,8 @@ unsafe fn zm_shutdown_zend_accelerator(
     accel_shutdown();
     return SUCCESS;
 }
-pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
+pub fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accelerator_enabled as ::core::ffi::c_int)
         || php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
@@ -3310,6 +3315,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
     }
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub static opcache_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {

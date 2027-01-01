@@ -88,7 +88,8 @@ unsafe fn ir_perf_timestamp() -> u64 {
     (ts.tv_sec as u64 * 1000000000) + ts.tv_nsec as u64
 }
 
-pub unsafe fn ir_perf_jitdump_open() -> c_int {
+pub fn ir_perf_jitdump_open() -> c_int {
+    unsafe {
     let mut filename = [0 as c_char; 64];
     let mut elf_hdr: ir_elf_header = ::core::mem::zeroed();
     let mut jit_hdr: ir_perf_jitdump_header = ::core::mem::zeroed();
@@ -170,9 +171,11 @@ pub unsafe fn ir_perf_jitdump_open() -> c_int {
         return 0;
     }
     1
+    }
 }
 
-pub unsafe fn ir_perf_jitdump_close() -> c_int {
+pub fn ir_perf_jitdump_close() -> c_int {
+    unsafe {
     let mut ret: c_int = 1;
 
     if php_zend_type_core::value_is_nonnegative(jitdump_fd.get()) {
@@ -198,13 +201,15 @@ pub unsafe fn ir_perf_jitdump_close() -> c_int {
         }
     }
     ret
+    }
 }
 
-pub unsafe fn ir_perf_jitdump_register(
+pub fn ir_perf_jitdump_register(
     name: *const c_char,
     start: *const c_void,
     size: usize,
 ) -> c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonnegative(jitdump_fd.get()) {
         static mut id: u64 = 1;
         let mut rec: ir_perf_jitdump_load_record = ::core::mem::zeroed();
@@ -241,13 +246,15 @@ pub unsafe fn ir_perf_jitdump_register(
         }
     }
     1
+    }
 }
 
-pub unsafe fn ir_perf_map_register(
+pub fn ir_perf_map_register(
     name: *const c_char,
     start: *const c_void,
     size: usize,
 ) {
+    unsafe {
     static mut fp: *mut libc::FILE = ::core::ptr::null_mut();
 
     if php_zend_type_core::ptr_is_absent(fp.is_null()) {
@@ -265,4 +272,5 @@ pub unsafe fn ir_perf_map_register(
         setlinebuf(fp);
     }
     fprintf(fp, c"%zx %zx %s\n".as_ptr(), start as usize, size, name);
+    }
 }

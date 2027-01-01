@@ -264,7 +264,8 @@ unsafe fn ir_cfg_remove_dead_inputs(
     count
 }
 
-pub unsafe fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let mut worklist: ir_worklist = ::core::mem::zeroed();
     let mut bb_count: u32 = 0;
     let mut edges_count: u32 = 0;
@@ -539,6 +540,7 @@ pub unsafe fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
     ir_worklist_free(&mut worklist);
 
     1
+    }
 }
 
 unsafe fn ir_remove_predecessor(mut ctx: *mut ir_ctx, mut bb: *mut ir_block, from: u32) {
@@ -880,7 +882,8 @@ unsafe fn ir_build_dominators_tree_slow(ctx: *mut ir_ctx) -> c_int {
 /* A single pass modification of "A Simple, Fast Dominance Algorithm" by
  * Cooper, Harvey and Kennedy, that relays on IR block ordering.
  * It may fallback to the general slow fixed-point algorithm.  */
-pub unsafe fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let mut worklist: ir_list = ::core::mem::zeroed();
     ir_list_init(&mut worklist, (*ctx).cfg_blocks_count / 2);
 
@@ -1013,6 +1016,7 @@ pub unsafe fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
     ir_list_free(&mut worklist);
 
     1
+    }
 }
 
 unsafe fn ir_build_dominators_tree_iterative(mut ctx: *mut ir_ctx) -> c_int {
@@ -1284,7 +1288,8 @@ unsafe fn ir_check_loop_entry_in_preds(ctx: *mut ir_ctx, hdr: u32, work: *mut ir
     }
 }
 
-pub unsafe fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let blocks = (*ctx).cfg_blocks;
     let edges = (*ctx).cfg_edges;
     let mut work: ir_worklist = ::core::mem::zeroed();
@@ -1520,6 +1525,7 @@ pub unsafe fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
     ir_worklist_free(&mut work);
 
     1
+    }
 }
 
 unsafe fn _ir_skip_empty_blocks(mut ctx: *const ir_ctx, mut b: u32) -> u32 {
@@ -2248,7 +2254,8 @@ unsafe fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
     1
 }
 
-pub unsafe fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     if (*ctx).cfg_blocks_count <= 2 {
         return 1;
     }
@@ -2312,21 +2319,25 @@ pub unsafe fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {
     } else {
         ir_schedule_blocks_bottom_up(ctx)
     }
+    }
 }
 
 /* JMP target optimisation */
-pub unsafe fn ir_skip_empty_target_blocks(ctx: *const ir_ctx, b: u32) -> u32 {
+pub fn ir_skip_empty_target_blocks(ctx: *const ir_ctx, b: u32) -> u32 {
+    unsafe {
     _ir_skip_empty_blocks(ctx, b)
+    }
 }
 
 
 
-pub unsafe fn ir_get_true_false_blocks(
+pub fn ir_get_true_false_blocks(
     ctx: *const ir_ctx,
     b: u32,
     true_block: *mut u32,
     false_block: *mut u32,
 ) {
+    unsafe {
     *true_block = 0;
     *false_block = 0;
     let bb = (*ctx).cfg_blocks.add(b as usize);
@@ -2370,4 +2381,5 @@ pub unsafe fn ir_get_true_false_blocks(
         *true_block = ir_skip_empty_target_blocks(ctx, use_block);
     }
     debug_assert!(*true_block != 0 && *false_block != 0);
+    }
 }

@@ -212,10 +212,11 @@ unsafe fn in_hitlist(
     }
     return false;
 }
-pub unsafe fn zend_optimizer_pass3(
+pub fn zend_optimizer_pass3(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
@@ -741,6 +742,7 @@ pub unsafe fn zend_optimizer_pass3(
     }
     if use_heap {
         _efree(jmp_hitlist as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub const ZEND_MM_CHUNK_SIZE: size_t =

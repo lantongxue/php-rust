@@ -4566,12 +4566,13 @@ unsafe fn sccp_context_free(mut sccp: *mut sccp_ctx) {
         i += 1;
     }
 }
-pub unsafe fn sccp_optimize_op_array(
+pub fn sccp_optimize_op_array(
     mut ctx: *mut zend_optimizer_ctx,
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut call_map: *mut *mut zend_call_info,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sccp: sccp_ctx = _sccp_ctx {
         scdf: _scdf_ctx {
             op_array: ::core::ptr::null_mut::<zend_op_array>(),
@@ -4669,6 +4670,7 @@ pub unsafe fn sccp_optimize_op_array(
     sccp_context_free(&raw mut sccp);
     zend_arena_release(&raw mut (*ctx).arena, checkpoint);
     return removed_ops;
+    }
 }
 #[inline]
 unsafe fn scdf_add_to_worklist(

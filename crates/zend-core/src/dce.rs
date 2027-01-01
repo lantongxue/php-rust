@@ -1122,12 +1122,13 @@ fn may_throw_dce_exception(opline: &zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_ADD_ARRAY_ELEMENT
         && (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED;
 }
-pub unsafe fn dce_optimize_op_array(
+pub fn dce_optimize_op_array(
     mut op_array: *mut zend_op_array,
     mut optimizer_ctx: *mut zend_optimizer_ctx,
     mut ssa: *mut zend_ssa,
     mut reorder_dtor_effects: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut phi: *mut zend_ssa_phi = ::core::ptr::null_mut::<zend_ssa_phi>();
     let mut removed_ops: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1420,6 +1421,7 @@ pub unsafe fn dce_optimize_op_array(
     }
     zend_arena_release(&raw mut (*optimizer_ctx).arena, checkpoint);
     return removed_ops;
+    }
 }
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 pub const ZEND_MM_CHUNK_SIZE: size_t =

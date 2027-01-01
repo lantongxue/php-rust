@@ -3212,10 +3212,11 @@ unsafe fn zend_file_cache_script_write(
     };
     return false_0 != 0;
 }
-pub unsafe fn zend_file_cache_script_store(
+pub fn zend_file_cache_script_store(
     mut script: *mut zend_persistent_script,
     mut in_shm: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fd: ::core::ffi::c_int = 0;
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut info: zend_file_cache_metainfo = _zend_file_cache_metainfo {
@@ -3399,6 +3400,7 @@ pub unsafe fn zend_file_cache_script_store(
     close(fd);
     _efree(filename as *mut ::core::ffi::c_void);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 unsafe fn zend_file_cache_unserialize_hash(
     mut ht: *mut HashTable,
@@ -6186,7 +6188,8 @@ pub unsafe fn zend_file_cache_script_load_ex(
         }
     }
 }
-pub unsafe fn zend_file_cache_invalidate(mut full_path: *mut zend_string) {
+pub fn zend_file_cache_invalidate(mut full_path: *mut zend_string) {
+    unsafe {
     if (*accel_globals.as_ptr()).accel_directives.file_cache_read_only {
         return;
     }
@@ -6194,6 +6197,7 @@ pub unsafe fn zend_file_cache_invalidate(mut full_path: *mut zend_string) {
     filename = zend_file_cache_get_bin_file_path(full_path);
     unlink(filename);
     _efree(filename as *mut ::core::ffi::c_void);
+    }
 }
 use crate::ext_opcache_zend_accelerator::zend_shared_alloc_aligned as zend_shared_alloc_aligned;
 pub const ADLER32_INIT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

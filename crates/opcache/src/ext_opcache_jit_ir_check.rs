@@ -189,7 +189,8 @@ unsafe fn ir_check_domination(mut ctx: *const ir_ctx, def: ir_ref, use_: ir_ref)
     b1 == b2
 }
 
-pub unsafe fn ir_check(ctx: *const ir_ctx) -> bool {
+pub fn ir_check(ctx: *const ir_ctx) -> bool {
+    unsafe {
     let mut i: ir_ref;
     let mut insn: *mut ir_insn;
     let mut ok = true;
@@ -780,4 +781,5 @@ pub unsafe fn ir_check(ctx: *const ir_ctx) -> bool {
     debug_assert!(ok); // IR_ASSERT(ok), unless IR_CHECK_NO_ABORT
 
     ok
+    }
 }

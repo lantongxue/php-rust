@@ -488,10 +488,11 @@ unsafe fn has_known_send_mode(
         || arg_num <= (*(*info).func).common.num_args
         || crate::zend_type_core::flags_any_set((*(*info).func).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t);
 }
-pub unsafe fn zend_optimize_func_calls(
+pub fn zend_optimize_func_calls(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
+    unsafe {
     let mut opline: *mut zend_op = (*op_array).opcodes as *mut zend_op;
     let mut end: *mut zend_op = opline.offset((*op_array).last as isize);
     let mut call: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -832,6 +833,7 @@ pub unsafe fn zend_optimize_func_calls(
         opline = opline.offset(1);
     }
     zend_arena_release(&raw mut (*ctx).arena, checkpoint);
+    }
 }
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 pub const ZEND_MM_CHUNK_SIZE: size_t =

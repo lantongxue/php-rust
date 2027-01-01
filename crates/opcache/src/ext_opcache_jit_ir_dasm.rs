@@ -115,7 +115,8 @@ pub fn dasm_pos2sec(pos: c_int) -> c_int {
 /// DASM_POS2PTR(D, pos):
 /// (D->sections[DASM_POS2SEC(pos)].rbuf + (pos))
 #[inline]
-pub unsafe fn dasm_pos2ptr(d: *mut dasm_State, pos: c_int) -> *mut c_int {
+pub fn dasm_pos2ptr(d: *mut dasm_State, pos: c_int) -> *mut c_int {
+    unsafe {
     (*d).sections
         .as_mut_ptr()
         .add(dasm_pos2sec(pos) as usize)
@@ -123,6 +124,7 @@ pub unsafe fn dasm_pos2ptr(d: *mut dasm_State, pos: c_int) -> *mut c_int {
         .unwrap()
         .rbuf
         .offset(pos as isize)
+    }
 }
 
 /// Action list type.
@@ -212,7 +214,8 @@ unsafe fn dasm_m_free(p: *mut c_void) {
 }
 
 /// Initialize DynASM state.
-pub unsafe fn dasm_init(Dst: *mut *mut dasm_State, maxsection: c_int) {
+pub fn dasm_init(Dst: *mut *mut dasm_State, maxsection: c_int) {
+    unsafe {
     let mut psz: usize = 0;
     *Dst = ::core::ptr::null_mut();
     dasm_m_grow!(Dst, dasm_State, *Dst, psz, dasm_psz(maxsection));
@@ -229,10 +232,12 @@ pub unsafe fn dasm_init(Dst: *mut *mut dasm_State, maxsection: c_int) {
         0,
         maxsection as usize,
     );
+    }
 }
 
 /// Free DynASM state.
-pub unsafe fn dasm_free(Dst: *mut *mut dasm_State) {
+pub fn dasm_free(Dst: *mut *mut dasm_State) {
+    unsafe {
     let d: *mut dasm_State = *Dst;
     let mut i: c_int = 0;
     while i < (*d).maxsection {
@@ -249,15 +254,17 @@ pub unsafe fn dasm_free(Dst: *mut *mut dasm_State) {
         dasm_m_free((*d).lglabels as *mut c_void);
     }
     dasm_m_free(d as *mut c_void);
+    }
 }
 
 /// Setup global label array. Must be called before
 /// dasm_setup().
-pub unsafe fn dasm_setupglobal(
+pub fn dasm_setupglobal(
     Dst: *mut *mut dasm_State,
     gl: *mut *mut c_void,
     maxgl: c_uint,
 ) {
+    unsafe {
     let d: *mut dasm_State = *Dst;
     (*d).globals = gl;
     dasm_m_grow!(
@@ -267,11 +274,13 @@ pub unsafe fn dasm_setupglobal(
         (*d).lgsize,
         (10 + maxgl as usize) * ::core::mem::size_of::<c_int>()
     );
+    }
 }
 
 /// Grow PC label array. Can be called after
 /// dasm_setup(), too.
-pub unsafe fn dasm_growpc(Dst: *mut *mut dasm_State, maxpc: c_uint) {
+pub fn dasm_growpc(Dst: *mut *mut dasm_State, maxpc: c_uint) {
+    unsafe {
     let d: *mut dasm_State = *Dst;
     let osz: usize = (*d).pcsize;
     dasm_m_grow!(
@@ -286,13 +295,15 @@ pub unsafe fn dasm_growpc(Dst: *mut *mut dasm_State, maxpc: c_uint) {
         0,
         (*d).pcsize - osz,
     );
+    }
 }
 
 /// Setup encoder.
-pub unsafe fn dasm_setup(
+pub fn dasm_setup(
     Dst: *mut *mut dasm_State,
     actionlist: *const c_void,
 ) {
+    unsafe {
     let d: *mut dasm_State = *Dst;
     (*d).actionlist = actionlist as dasm_ActList;
     (*d).status = DASM_S_OK;
@@ -312,6 +323,7 @@ pub unsafe fn dasm_setup(
             as *mut c_int;
         (*sec).ofs = 0;
         i += 1;
+    }
     }
 }
 
@@ -578,10 +590,11 @@ pub unsafe extern "C" fn dasm_put(
 /// Pass 2: Link sections, shrink branches/aligns,
 /// fix label offsets. (The DASM_CHECKS block maps
 /// to nothing.)
-pub unsafe fn dasm_link(
+pub fn dasm_link(
     Dst: *mut *mut dasm_State,
     szp: *mut usize,
 ) -> c_int {
+    unsafe {
     let d: *mut dasm_State = *Dst;
     let mut ofs: c_int = 0;
 
@@ -755,6 +768,7 @@ pub unsafe fn dasm_link(
     (*d).codesize = ofs as usize; // Total size of all code sections
     *szp = ofs as usize;
     DASM_S_OK
+    }
 }
 
 // dasmb/dasmw/dasmd/dasmq: unaligned writes
@@ -787,10 +801,11 @@ unsafe fn dasma_(mut cp: *mut u8, x: isize) -> *mut u8 {
 }
 
 /// Pass 3: Encode sections.
-pub unsafe fn dasm_encode(
+pub fn dasm_encode(
     Dst: *mut *mut dasm_State,
     buffer: *mut c_void,
 ) -> c_int {
+    unsafe {
     let d: *mut dasm_State = *Dst;
     let base: *mut u8 = buffer as *mut u8;
     let mut cp: *mut u8 = base;
@@ -1136,13 +1151,15 @@ pub unsafe fn dasm_encode(
         return DASM_S_PHASE;
     }
     DASM_S_OK
+    }
 }
 
 /// Get PC label offset.
-pub unsafe fn dasm_getpclabel(
+pub fn dasm_getpclabel(
     Dst: *mut *mut dasm_State,
     pc: c_uint,
 ) -> c_int {
+    unsafe {
     let d: *mut dasm_State = *Dst;
     if (pc as usize) * ::core::mem::size_of::<c_int>() < (*d).pcsize {
         let pos: c_int = *(*d).pclabels.offset(pc as isize);
@@ -1154,6 +1171,7 @@ pub unsafe fn dasm_getpclabel(
         }
     }
     -2 // Unused or out of range.
+    }
 }
 
 // ---- dasm_actions (ir_emit_x86.h:27-1453) ----

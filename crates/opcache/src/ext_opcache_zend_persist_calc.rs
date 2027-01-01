@@ -1917,7 +1917,8 @@ unsafe fn zend_persist_class_constant_calc(mut zv: *mut zval) {
         zend_persist_type_calc(&raw mut (*c).type_0);
     }
 }
-pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
+pub fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
+    unsafe {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         if !zend_shared_alloc_get_xlat_entry(ce as *const ::core::ffi::c_void).is_null() {
@@ -3124,6 +3125,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
             }
         }
     }
+    }
 }
 unsafe fn zend_accel_persist_class_table_calc(mut class_table: *mut HashTable) {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
@@ -3181,10 +3183,11 @@ unsafe fn zend_accel_persist_class_table_calc(mut class_table: *mut HashTable) {
         _p = _p.offset(1);
     }
 }
-pub unsafe fn zend_persist_warnings_calc(
+pub fn zend_persist_warnings_calc(
     mut num_warnings: uint32_t,
     mut warnings: *mut *mut zend_error_info,
 ) {
+    unsafe {
     (*(*accel_globals.as_ptr()).current_persistent_script).size =
         ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
             ((num_warnings as usize)
@@ -3241,6 +3244,7 @@ pub unsafe fn zend_persist_warnings_calc(
                     .wrapping_add(1 as size_t),
             ) as size_t);
         i = i.wrapping_add(1);
+    }
     }
 }
 unsafe fn zend_persist_early_bindings_calc(
@@ -3364,10 +3368,11 @@ unsafe fn zend_persist_early_bindings_calc(
         i = i.wrapping_add(1);
     }
 }
-pub unsafe fn zend_accel_script_persist_calc(
+pub fn zend_accel_script_persist_calc(
     mut new_persistent_script: *mut zend_persistent_script,
     mut for_shm: ::core::ffi::c_int,
 ) -> uint32_t {
+    unsafe {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     (*new_persistent_script).mem = NULL;
     (*new_persistent_script).size = 0 as size_t;
@@ -3504,6 +3509,7 @@ pub unsafe fn zend_accel_script_persist_calc(
     (*new_persistent_script).corrupted = false_0 != 0;
     (*accel_globals.as_ptr()).current_persistent_script = ::core::ptr::null_mut::<zend_persistent_script>();
     return (*new_persistent_script).size as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

@@ -298,20 +298,25 @@ pub struct ir_dessa_copy {
 }
 
 /// ir_rule (ir_emit.c:86-90).
-pub unsafe fn ir_rule(ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
+pub fn ir_rule(ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
+    unsafe {
     debug_assert!(!ir_is_const_ref(ref_));
     *(*ctx).rules.offset(ref_ as isize)
+    }
 }
 
 /// ir_in_same_block (ir_emit.c:92-95). ctx->bb_start
 /// is the data/control/bb_start/vars union slot
 /// (ir.h:688), read through ctx_control.
-pub unsafe fn ir_in_same_block(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
+pub fn ir_in_same_block(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
+    unsafe {
     ref_ > ctx_control(ctx)
+    }
 }
 
 /// ir_is_same_mem_var (ir_emit.c:190-205).
-pub unsafe fn ir_is_same_mem_var(ctx: *const ir_ctx, r1: ir_ref, offset: i32) -> bool {
+pub fn ir_is_same_mem_var(ctx: *const ir_ctx, r1: ir_ref, offset: i32) -> bool {
+    unsafe {
     if ir_is_const_ref(r1) {
         return false;
     }
@@ -323,6 +328,7 @@ pub unsafe fn ir_is_same_mem_var(ctx: *const ir_ctx, r1: ir_ref, offset: i32) ->
     let o1 = (*ival1).stack_spill_pos;
     debug_assert!(o1 != -1);
     o1 == offset
+    }
 }
 
 /// struct _ir_loader layout (ir.h:919-938) for the
@@ -339,7 +345,8 @@ struct ir_loader_layout {
 pub const IR_RESOLVE_SYM_ADD_THUNK: u32 = 1 << 0; // ir.h:916
 
 /// ir_sym_val (ir_emit.c:253-262).
-pub unsafe fn ir_sym_val(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> *mut c_void {
+pub fn ir_sym_val(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> *mut c_void {
+    unsafe {
     let name = ir_get_str(ctx, (*addr_insn).val().name);
     let addr = if php_zend_type_core::ptr_is_present((*ctx).loader.is_null())
         && (*( (*ctx).loader as *mut ir_loader_layout)).resolve_sym_name.is_some()
@@ -360,14 +367,16 @@ pub unsafe fn ir_sym_val(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> *mut c_
     };
     debug_assert!(php_zend_type_core::ptr_is_present(addr.is_null()));
     addr
+    }
 }
 
 /// ir_call_addr (ir_emit.c:264-276).
-pub unsafe fn ir_call_addr(
+pub fn ir_call_addr(
     ctx: *mut ir_ctx,
     _insn: *mut ir_insn,
     addr_insn: *mut ir_insn,
 ) -> *mut c_void {
+    unsafe {
     debug_assert!((*addr_insn).type_ == IR_ADDR);
     if (*addr_insn).op == IR_FUNC {
         ir_sym_val(ctx, addr_insn)
@@ -375,15 +384,17 @@ pub unsafe fn ir_call_addr(
         debug_assert!((*addr_insn).op == IR_ADDR || (*addr_insn).op == IR_FUNC_ADDR);
         (*addr_insn).val().addr as *mut c_void
     }
+    }
 }
 
 /// ir_jmp_addr (ir_emit.c:278-288), with
 /// IR_SNAPSHOT_HANDLER defined (ir_php.h).
-pub unsafe fn ir_jmp_addr(
+pub fn ir_jmp_addr(
     ctx: *mut ir_ctx,
     insn: *mut ir_insn,
     addr_insn: *mut ir_insn,
 ) -> *mut c_void {
+    unsafe {
     let mut addr = ir_call_addr(ctx, insn, addr_insn);
     if (*(*ctx).ir_base.offset((*insn).op1 as isize)).op == IR_SNAPSHOT {
         addr = zend_jit_snapshot_handler(
@@ -394,10 +405,12 @@ pub unsafe fn ir_jmp_addr(
         );
     }
     addr
+    }
 }
 
 /// ir_get_fused_reg (ir_emit.c:290-305).
-pub unsafe fn ir_get_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref) -> i8 {
+pub fn ir_get_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref) -> i8 {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ctx).fused_regs.is_null()) {
         let mut key = [0u8; 10];
         core::ptr::copy_nonoverlapping(
@@ -420,6 +433,7 @@ pub unsafe fn ir_get_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_re
         }
     }
     *((*ctx).regs as *const i8).offset(ref_and_op as isize)
+    }
 }
 
 /// `typedef struct _ir_common_backend_data`
@@ -455,16 +469,19 @@ pub struct ir_backend_data {
 }
 
 /// ir_get_const_label (ir_emit.c:340-348).
-pub unsafe fn ir_get_const_label(ctx: *mut ir_ctx, ref_: ir_ref) -> c_int {
+pub fn ir_get_const_label(ctx: *mut ir_ctx, ref_: ir_ref) -> c_int {
+    unsafe {
     let data = (*ctx).data as *mut ir_common_backend_data;
     let label = (*ctx).cfg_blocks_count as i32 - ref_;
     debug_assert!(ir_is_const_ref(ref_));
     ir_bitset_incl((*data).emit_constants, (-ref_) as u32);
     label
+    }
 }
 
 /// ir_emit_osr_entry_loads (ir_emit.c:358-395).
-pub unsafe fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_block) {
+pub fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_block) {
+    unsafe {
     let list = (*ctx).osr_entry_loads as *mut ir_list;
     let mut pos: u32 = 0;
     debug_assert!(php_zend_type_core::ptr_is_present((*ctx).binding.is_null()));
@@ -517,6 +534,7 @@ pub unsafe fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_b
         i += 1;
         pos += 1;
     }
+    }
 }
 
 /// ir_parallel_copy (ir_emit.c:406-553). Parallel copy
@@ -524,13 +542,14 @@ pub unsafe fn ir_emit_osr_entry_loads(ctx: *mut ir_ctx, b: c_int, _bb: *mut ir_b
 /// "Revisiting Out-of-SSA Translation..." (CGO 2009),
 /// as cited in the C source. IR_HAVE_SWAP_INT is
 /// defined; IR_HAVE_SWAP_FP is not.
-pub unsafe fn ir_parallel_copy(
+pub fn ir_parallel_copy(
     ctx: *mut ir_ctx,
     copies: *mut ir_copy,
     count: c_int,
     tmp_reg: ir_reg,
     tmp_fp_reg: ir_reg,
 ) -> c_int {
+    unsafe {
     if php_zend_type_core::value_is_one(count) {
         let to = (*copies).to;
         let from = (*copies).from;
@@ -663,10 +682,11 @@ pub unsafe fn ir_parallel_copy(
         }
     }
     1
+    }
 }
 
 /// ir_emit_dessa_move (ir_emit.c:555-614).
-pub unsafe fn ir_emit_dessa_move(
+pub fn ir_emit_dessa_move(
     ctx: *mut ir_ctx,
     type_: ir_type,
     to: ir_ref,
@@ -674,6 +694,7 @@ pub unsafe fn ir_emit_dessa_move(
     tmp_reg: ir_reg,
     tmp_fp_reg: ir_reg,
 ) {
+    unsafe {
     debug_assert!(from != to);
     if to < IR_REG_NUM as ir_ref {
         if ir_is_const_ref(from) {
@@ -745,6 +766,7 @@ pub unsafe fn ir_emit_dessa_move(
             ir_emit_store_mem(ctx, type_, mem_to, tmp);
         }
     }
+    }
 }
 
 // Bitset helpers from ir_private.h not yet translated
@@ -753,32 +775,39 @@ pub unsafe fn ir_emit_dessa_move(
 // ext_opcache_jit_ir_ra as a private helper, so the
 // dessa code below uses this local copy of the same
 // always-inline definition.
-pub unsafe fn ir_bitset_copy(set1: ir_bitset, set2: *const ir_bitset_base_t, len: u32) {
+pub fn ir_bitset_copy(set1: ir_bitset, set2: *const ir_bitset_base_t, len: u32) {
+    unsafe {
     core::ptr::copy_nonoverlapping(set2, set1, len as usize);
+    }
 }
-pub unsafe fn ir_bitset_intersection(
+pub fn ir_bitset_intersection(
     set1: ir_bitset,
     mut set2: *const ir_bitset_base_t,
     len: u32,
 ) {
+    unsafe {
     let mut i = 0;
     while i < len {
         *set1.wrapping_add(i as usize) &= *set2.wrapping_add(i as usize);
         i += 1;
     }
+    }
 }
-pub unsafe fn ir_bitset_difference(
+pub fn ir_bitset_difference(
     set1: ir_bitset,
     mut set2: *const ir_bitset_base_t,
     len: u32,
 ) {
+    unsafe {
     let mut i = 0;
     while i < len {
         *set1.wrapping_add(i as usize) &= !*set2.wrapping_add(i as usize);
         i += 1;
     }
+    }
 }
-pub unsafe fn ir_bitset_empty(mut set: *const ir_bitset_base_t, len: u32) -> bool {
+pub fn ir_bitset_empty(mut set: *const ir_bitset_base_t, len: u32) -> bool {
+    unsafe {
     let mut i = 0;
     while i < len {
         if *set.wrapping_add(i as usize) != 0 {
@@ -787,8 +816,10 @@ pub unsafe fn ir_bitset_empty(mut set: *const ir_bitset_base_t, len: u32) -> boo
         i += 1;
     }
     true
+    }
 }
-pub unsafe fn ir_bitset_first(mut set: *const ir_bitset_base_t, len: u32) -> c_int {
+pub fn ir_bitset_first(mut set: *const ir_bitset_base_t, len: u32) -> c_int {
+    unsafe {
     let mut i = 0;
     while i < len {
         let x = *set.wrapping_add(i as usize);
@@ -798,8 +829,10 @@ pub unsafe fn ir_bitset_first(mut set: *const ir_bitset_base_t, len: u32) -> c_i
         i += 1;
     }
     -1 // empty set
+    }
 }
-pub unsafe fn ir_bitset_pop_first_emit(set: ir_bitset, len: u32) -> c_int {
+pub fn ir_bitset_pop_first_emit(set: ir_bitset, len: u32) -> c_int {
+    unsafe {
     let mut i = 0;
     while i < len {
         let x = *set.add(i as usize);
@@ -811,11 +844,12 @@ pub unsafe fn ir_bitset_pop_first_emit(set: ir_bitset, len: u32) -> c_int {
         i += 1;
     }
     -1 // empty set
+    }
 }
 
 /// ir_dessa_resolve_cycle (ir_emit.c:616-711).
 /// IR_HAVE_SWAP_INT defined; IR_HAVE_SWAP_FP not.
-pub unsafe fn ir_dessa_resolve_cycle(
+pub fn ir_dessa_resolve_cycle(
     ctx: *mut ir_ctx,
     pred: *mut i32,
     loc: *mut i32,
@@ -825,6 +859,7 @@ pub unsafe fn ir_dessa_resolve_cycle(
     tmp_reg: ir_reg,
     tmp_fp_reg: ir_reg,
 ) {
+    unsafe {
     let mut tmp_spill_slot: ir_mem = 0;
     debug_assert!(!ir_is_const_ref(to));
     let mut from = *pred.offset(to as isize);
@@ -934,16 +969,18 @@ pub unsafe fn ir_dessa_resolve_cycle(
     );
     ir_bitset_excl(todo, to as u32);
     *loc.offset(from as isize) = to;
+    }
 }
 
 /// ir_dessa_parallel_copy (ir_emit.c:713-832).
-pub unsafe fn ir_dessa_parallel_copy(
+pub fn ir_dessa_parallel_copy(
     ctx: *mut ir_ctx,
     copies: *mut ir_dessa_copy,
     count: c_int,
     tmp_reg: ir_reg,
     tmp_fp_reg: ir_reg,
 ) -> c_int {
+    unsafe {
     if php_zend_type_core::value_is_one(count) {
         let to = (*copies).to;
         let from = (*copies).from;
@@ -1074,12 +1111,14 @@ pub unsafe fn ir_dessa_parallel_copy(
     ir_mem_free(srcs as *mut c_void);
     ir_mem_free(todo as *mut c_void);
     1
+    }
 }
 
 /// ir_get_alocated_reg (ir_private.h:1426-1434;
 /// spelling as in C). Local copy of the always-inline
 /// helper, as in ext_opcache_jit_ir_ra.
-pub unsafe fn ir_get_alocated_reg(ctx: *const ir_ctx, ref_: ir_ref, op_num: i32) -> i8 {
+pub fn ir_get_alocated_reg(ctx: *const ir_ctx, ref_: ir_ref, op_num: i32) -> i8 {
+    unsafe {
     debug_assert!(
         op_num
             <= core::cmp::max(
@@ -1088,6 +1127,7 @@ pub unsafe fn ir_get_alocated_reg(ctx: *const ir_ctx, ref_: ir_ref, op_num: i32)
             )
     );
     *((*ctx).regs.offset(ref_ as isize) as *const i8).offset(op_num as isize)
+    }
 }
 
 /// IR_REG_SPILLED (ir.h:861-862).
@@ -1096,7 +1136,8 @@ pub fn ir_reg_spilled(r: i8) -> bool {
 }
 
 /// ir_emit_dessa_moves (ir_emit.c:834-895).
-pub unsafe fn ir_emit_dessa_moves(ctx: *mut ir_ctx, b: c_int, bb: *mut ir_block) {
+pub fn ir_emit_dessa_moves(ctx: *mut ir_ctx, b: c_int, bb: *mut ir_block) {
+    unsafe {
     let mut n: u32 = 0;
     let tmp_reg: ir_reg = (*(*ctx).regs.offset((*bb).end as isize))[0];
     let tmp_fp_reg: ir_reg = (*(*ctx).regs.offset((*bb).end as isize))[1];
@@ -1162,6 +1203,7 @@ pub unsafe fn ir_emit_dessa_moves(ctx: *mut ir_ctx, b: c_int, bb: *mut ir_block)
         ir_dessa_parallel_copy(ctx, copies, n as c_int, tmp_reg, tmp_fp_reg);
     }
     ir_mem_free(copies as *mut c_void);
+    }
 }
 
 pub const IR_HAS_BLOCK_ADDR: u32 = 1 << 12; // ir_private.h:1021
@@ -1169,7 +1211,8 @@ pub const IR_HAS_BLOCK_ADDR: u32 = 1 << 12; // ir_private.h:1021
 /// ir_match (ir_emit.c:897-976). The per-insn matcher
 /// itself (ir_match_insn/ir_match_insn2) is at the end
 /// of this file (stage 8b chunk 2, round 568).
-pub unsafe fn ir_match(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_match(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let mut entries_count: u32 = 0;
     (*ctx).rules = ir_mem_calloc(
         (*ctx).insns_count as usize,
@@ -1253,13 +1296,15 @@ pub unsafe fn ir_match(ctx: *mut ir_ctx) -> c_int {
         }
     }
     1
+    }
 }
 
 /// ir_get_spill_slot_offset (ir_emit.c:978-986).
-pub unsafe fn ir_get_spill_slot_offset(
+pub fn ir_get_spill_slot_offset(
     ctx: *const ir_ctx,
     ref_: ir_ref,
 ) -> i32 {
+    unsafe {
     debug_assert!(
         php_zend_type_core::value_is_nonnegative(ref_)
             && *(*ctx).vregs.offset(ref_ as isize) != 0
@@ -1274,6 +1319,7 @@ pub unsafe fn ir_get_spill_slot_offset(
         .stack_spill_pos;
     debug_assert!(offset != -1);
     ir_spill_pos_to_offset(&*(ctx), offset)
+    }
 }
 
 // ---- Matcher (stage 8b chunk 2, round 568) ----
@@ -1985,7 +2031,8 @@ unsafe fn match_store_int(
 }
 
 /// ir_match_insn (ir_emit_x86.h:3638-4754).
-pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
+pub fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
+    unsafe {
     let insn = base_m(ctx, ref_);
     match (*insn).op {
         IR_EQ | IR_NE | IR_LT | IR_GE | IR_LE | IR_GT | IR_ULT | IR_UGE
@@ -3294,12 +3341,15 @@ pub unsafe fn ir_match_insn(ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
         }
         _ => (*insn).op as u32,
     }
+    }
 }
 
 /// ir_match_insn2 (ir_emit_x86.h:4756-4761).
-pub unsafe fn ir_match_insn2(ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
+pub fn ir_match_insn2(ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
+    unsafe {
     if rule == IR_LEA_IB {
         ir_match_try_revert_lea_to_add(ctx, ref_);
+    }
     }
 }
 
@@ -3324,7 +3374,8 @@ pub unsafe fn ir_match_insn2(ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
 // the JIT degraded-disabled, no fake enable.
 
 /// ir_ref_spill_slot_offset (ir_emit_x86.h:4764-4778).
-pub unsafe fn ir_ref_spill_slot_offset(ctx: *mut ir_ctx, ref_: ir_ref, reg: *mut ir_reg) -> i32 {
+pub fn ir_ref_spill_slot_offset(ctx: *mut ir_ctx, ref_: ir_ref, reg: *mut ir_reg) -> i32 {
+    unsafe {
     let offset: i32;
 
     debug_assert!(php_zend_type_core::value_is_nonnegative(ref_) && *(*ctx).vregs.offset(ref_ as isize) != 0 && !(*(*ctx).live_intervals.add(*(*ctx).vregs.offset(ref_ as isize) as usize)).is_null());
@@ -3337,10 +3388,12 @@ pub unsafe fn ir_ref_spill_slot_offset(ctx: *mut ir_ctx, ref_: ir_ref, reg: *mut
     }
     *reg = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
     return ir_spill_pos_to_offset(&*(ctx), offset);
+    }
 }
 
 /// ir_vreg_spill_slot (ir_emit_x86.h:4780-4795).
-pub unsafe fn ir_vreg_spill_slot(ctx: *mut ir_ctx, v: ir_ref) -> ir_mem {
+pub fn ir_vreg_spill_slot(ctx: *mut ir_ctx, v: ir_ref) -> ir_mem {
+    unsafe {
     let mut offset: i32;
     let base: ir_reg;
 
@@ -3354,32 +3407,40 @@ pub unsafe fn ir_vreg_spill_slot(ctx: *mut ir_ctx, v: ir_ref) -> ir_mem {
     base = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
     offset = ir_spill_pos_to_offset(&*(ctx), offset);
     return ir_mem_bo(base, offset);
+    }
 }
 
 /// ir_ref_spill_slot (ir_emit_x86.h:4797-4801).
-pub unsafe fn ir_ref_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
+pub fn ir_ref_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
+    unsafe {
     debug_assert!(!ir_is_const_ref(ref_));
     return ir_vreg_spill_slot(ctx, *(*ctx).vregs.offset(ref_ as isize) as ir_ref);
+    }
 }
 
 /// ir_is_same_spill_slot (ir_emit_x86.h:4803-4807).
-pub unsafe fn ir_is_same_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref, mem: ir_mem) -> bool {
+pub fn ir_is_same_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref, mem: ir_mem) -> bool {
+    unsafe {
     let m: ir_mem = ir_ref_spill_slot(ctx, ref_);
     return ir_mem_val(m) == ir_mem_val(mem);
+    }
 }
 
 /// ir_var_spill_slot (ir_emit_x86.h:4809-4817).
-pub unsafe fn ir_var_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
+pub fn ir_var_spill_slot(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
+    unsafe {
     let var_insn: *mut ir_insn = (*ctx).ir_base.offset((ref_) as isize);
     let reg: ir_reg;
 
     debug_assert!((*var_insn).op == IR_VAR);
     reg = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
     return ir_mem_bo(reg, ir_spill_pos_to_offset(&*(ctx), (*var_insn).op3));
+    }
 }
 
 /// ir_may_avoid_spill_load (ir_emit_x86.h:4819-4836).
-pub unsafe fn ir_may_avoid_spill_load(ctx: *mut ir_ctx, ref_: ir_ref, use_: ir_ref) -> bool {
+pub fn ir_may_avoid_spill_load(ctx: *mut ir_ctx, ref_: ir_ref, use_: ir_ref) -> bool {
+    unsafe {
     let mut ival: *mut ir_live_interval;
 
     debug_assert!(*(*ctx).vregs.offset(ref_ as isize) != 0 && !(*(*ctx).live_intervals.add(*(*ctx).vregs.offset(ref_ as isize) as usize)).is_null());
@@ -3395,10 +3456,12 @@ pub unsafe fn ir_may_avoid_spill_load(ctx: *mut ir_ctx, ref_: ir_ref, use_: ir_r
         ival = (*ival).next;
     }
     return false;
+    }
 }
 
 /// ir_emit_mov_imm_int (ir_emit_x86.h:4838-4884).
-pub unsafe fn ir_emit_mov_imm_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, val: i64) {
+pub fn ir_emit_mov_imm_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, val: i64) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -3427,10 +3490,12 @@ pub unsafe fn ir_emit_mov_imm_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg,
                 _ => { debug_assert!(false); dasm_put(Dst, 27, reg as c_int, val as i32 & 0xff); }
             }
     }
+    }
 }
 
 /// ir_emit_load_imm_int (ir_emit_x86.h:4886-4914).
-pub unsafe fn ir_emit_load_imm_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, val: i64) {
+pub fn ir_emit_load_imm_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, val: i64) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -3447,10 +3512,12 @@ pub unsafe fn ir_emit_load_imm_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg
     } else {
         ir_emit_mov_imm_int(ctx, type_, reg, val);
     }
+    }
 }
 
 /// ir_emit_load_mem_int (ir_emit_x86.h:4916-5111).
-pub unsafe fn ir_emit_load_mem_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, mem: ir_mem) {
+pub fn ir_emit_load_mem_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, mem: ir_mem) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -3553,10 +3620,12 @@ pub unsafe fn ir_emit_load_mem_int(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg
                 }
             }
         }
+    }
 }
 
 /// ir_emit_load_imm_fp (ir_emit_x86.h:5113-5160).
-pub unsafe fn ir_emit_load_imm_fp(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, src: ir_ref) {
+pub fn ir_emit_load_imm_fp(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, src: ir_ref) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let insn: *mut ir_insn = (*ctx).ir_base.offset((src) as isize);
@@ -3597,10 +3666,12 @@ pub unsafe fn ir_emit_load_imm_fp(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg,
             }
             }
     }
+    }
 }
 
 /// ir_emit_load_mem_fp (ir_emit_x86.h:5162-5348).
-pub unsafe fn ir_emit_load_mem_fp(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, mem: ir_mem) {
+pub fn ir_emit_load_mem_fp(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, mem: ir_mem) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -3784,19 +3855,23 @@ pub unsafe fn ir_emit_load_mem_fp(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg,
             }
         }
         }
+    }
 }
 
 /// ir_emit_load_mem (ir_emit_x86.h:5350-5357).
-pub unsafe fn ir_emit_load_mem(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, mem: ir_mem) {
+pub fn ir_emit_load_mem(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, mem: ir_mem) {
+    unsafe {
     if ir_is_type_int(type_ as u8) {
         ir_emit_load_mem_int(ctx, type_, reg, mem);
     } else {
         ir_emit_load_mem_fp(ctx, type_, reg, mem);
     }
+    }
 }
 
 /// ir_local_offset (ir_emit_x86.h:5359-5368).
-pub unsafe fn ir_local_offset(ctx: *mut ir_ctx, insn: *mut ir_insn) -> i32 {
+pub fn ir_local_offset(ctx: *mut ir_ctx, insn: *mut ir_insn) -> i32 {
+    unsafe {
     if (*insn).op != IR_PARAM {
         debug_assert!((*insn).op == IR_VAR || (*insn).op == IR_ALLOCA || (*insn).op == IR_VADDR);
         return ir_spill_pos_to_offset(&*(ctx), (*insn).op3);
@@ -3804,10 +3879,12 @@ pub unsafe fn ir_local_offset(ctx: *mut ir_ctx, insn: *mut ir_insn) -> i32 {
         debug_assert!(php_zend_type_core::ptr_is_present((*ctx).value_params.is_null()) && (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).align != 0);
         return ir_spill_pos_to_offset(&*(ctx), (*(*ctx).value_params.offset(((*insn).op3 - 1) as isize)).offset);
     }
+    }
 }
 
 /// ir_load_local_addr (ir_emit_x86.h:5370-5393).
-pub unsafe fn ir_load_local_addr(ctx: *mut ir_ctx, reg: ir_reg, src: ir_ref) {
+pub fn ir_load_local_addr(ctx: *mut ir_ctx, reg: ir_reg, src: ir_ref) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let base: ir_reg = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
@@ -3827,10 +3904,12 @@ pub unsafe fn ir_load_local_addr(ctx: *mut ir_ctx, reg: ir_reg, src: ir_ref) {
         // lea Ra(reg), [Ra(base)+offset]
         dasm_put(Dst, 953, reg as c_int, base as c_int, offset);
     }
+    }
 }
 
 /// ir_resolve_label_syms (ir_emit_x86.h:5395-5408).
-pub unsafe fn ir_resolve_label_syms(ctx: *mut ir_ctx) {
+pub fn ir_resolve_label_syms(ctx: *mut ir_ctx) {
+    unsafe {
     let mut b: u32 = 1;
 
     while b <= (*ctx).cfg_blocks_count {
@@ -3843,10 +3922,12 @@ pub unsafe fn ir_resolve_label_syms(ctx: *mut ir_ctx) {
         }
         b += 1;
     }
+    }
 }
 
 /// ir_emit_load_label_addr (ir_emit_x86.h:5410-5427).
-pub unsafe fn ir_emit_load_label_addr(ctx: *mut ir_ctx, reg: ir_reg, label: *mut ir_insn) {
+pub fn ir_emit_load_label_addr(ctx: *mut ir_ctx, reg: ir_reg, label: *mut ir_insn) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -3861,10 +3942,12 @@ pub unsafe fn ir_emit_load_label_addr(ctx: *mut ir_ctx, reg: ir_reg, label: *mut
     b = ir_skip_empty_target_blocks(ctx, b as u32) as i32;
     // lea Ra(reg), aword [=>b]
     dasm_put(Dst, 963, reg as c_int, b);
+    }
 }
 
 /// ir_emit_load (ir_emit_x86.h:5429-5459).
-pub unsafe fn ir_emit_load(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, src: ir_ref) {
+pub fn ir_emit_load(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, src: ir_ref) {
+    unsafe {
     if ir_is_const_ref(src) {
         if ir_is_type_int(type_ as u8) {
             let insn: *mut ir_insn = (*ctx).ir_base.offset((src) as isize);
@@ -3892,10 +3975,12 @@ pub unsafe fn ir_emit_load(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, src: i
     } else {
         ir_load_local_addr(ctx, reg, src);
     }
+    }
 }
 
 /// ir_emit_store_mem_int (ir_emit_x86.h:5461-5656).
-pub unsafe fn ir_emit_store_mem_int(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, reg: ir_reg) {
+pub fn ir_emit_store_mem_int(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, reg: ir_reg) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -3998,10 +4083,12 @@ pub unsafe fn ir_emit_store_mem_int(ctx: *mut ir_ctx, type_: ir_type, mem: ir_me
                 }
             }
         }
+    }
 }
 
 /// ir_emit_store_mem_fp (ir_emit_x86.h:5658-5833).
-pub unsafe fn ir_emit_store_mem_fp(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, reg: ir_reg) {
+pub fn ir_emit_store_mem_fp(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, reg: ir_reg) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -4174,10 +4261,12 @@ pub unsafe fn ir_emit_store_mem_fp(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem
                 }
             }
         }
+    }
 }
 
 /// ir_emit_store_mem_imm (ir_emit_x86.h:5835-6030).
-pub unsafe fn ir_emit_store_mem_imm(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, imm: i32) {
+pub fn ir_emit_store_mem_imm(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, imm: i32) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -4280,10 +4369,12 @@ pub unsafe fn ir_emit_store_mem_imm(ctx: *mut ir_ctx, type_: ir_type, mem: ir_me
                 }
             }
         }
+    }
 }
 
 /// ir_emit_store_mem_int_const (ir_emit_x86.h:6032-6075).
-pub unsafe fn ir_emit_store_mem_int_const(ctx: *mut ir_ctx, mut type_: ir_type, mem: ir_mem, src: ir_ref, mut tmp_reg: ir_reg, is_arg: bool) {
+pub fn ir_emit_store_mem_int_const(ctx: *mut ir_ctx, mut type_: ir_type, mem: ir_mem, src: ir_ref, mut tmp_reg: ir_reg, is_arg: bool) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let val_insn: *mut ir_insn = (*ctx).ir_base.offset((src) as isize);
@@ -4321,10 +4412,12 @@ dasm_put(Dst, 963, tmp_reg as c_int, label);
             ir_emit_store_mem_int(ctx, type_, mem, tmp_reg);
         }
     }
+    }
 }
 
 /// ir_emit_store_mem_fp_const (ir_emit_x86.h:6077-6093).
-pub unsafe fn ir_emit_store_mem_fp_const(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, src: ir_ref, tmp_reg: ir_reg, mut tmp_fp_reg: ir_reg) {
+pub fn ir_emit_store_mem_fp_const(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, src: ir_ref, tmp_reg: ir_reg, mut tmp_fp_reg: ir_reg) {
+    unsafe {
     let val = (*(*ctx).ir_base.offset(src as isize)).val();
 
     if type_ == IR_FLOAT as ir_type {
@@ -4339,25 +4432,31 @@ pub unsafe fn ir_emit_store_mem_fp_const(ctx: *mut ir_ctx, type_: ir_type, mem: 
         ir_emit_load(ctx, type_, tmp_fp_reg, src);
         ir_emit_store_mem_fp(ctx, IR_DOUBLE as ir_type, mem, tmp_fp_reg);
     }
+    }
 }
 
 /// ir_emit_store_mem (ir_emit_x86.h:6095-6102).
-pub unsafe fn ir_emit_store_mem(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, reg: ir_reg) {
+pub fn ir_emit_store_mem(ctx: *mut ir_ctx, type_: ir_type, mem: ir_mem, reg: ir_reg) {
+    unsafe {
     if ir_is_type_int(type_ as u8) {
         ir_emit_store_mem_int(ctx, type_, mem, reg);
     } else {
         ir_emit_store_mem_fp(ctx, type_, mem, reg);
     }
+    }
 }
 
 /// ir_emit_store (ir_emit_x86.h:6104-6108).
-pub unsafe fn ir_emit_store(ctx: *mut ir_ctx, type_: ir_type, dst: ir_ref, reg: ir_reg) {
+pub fn ir_emit_store(ctx: *mut ir_ctx, type_: ir_type, dst: ir_ref, reg: ir_reg) {
+    unsafe {
     debug_assert!(php_zend_type_core::value_is_nonnegative(dst));
     ir_emit_store_mem(ctx, type_, ir_ref_spill_slot(ctx, dst), reg);
+    }
 }
 
 /// ir_emit_mov (ir_emit_x86.h:6110-6135).
-pub unsafe fn ir_emit_mov(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir_reg) {
+pub fn ir_emit_mov(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir_reg) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -4369,11 +4468,13 @@ pub unsafe fn ir_emit_mov(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir
             8 => { dasm_put(Dst, 945, src as c_int, dst as c_int); }
             _ => { debug_assert!(false); dasm_put(Dst, 2148, src as c_int, dst as c_int); }
         }
+    }
 }
 
 
 /// ir_emit_swap (ir_emit_x86.h:6137-6160).
-pub unsafe fn ir_emit_swap(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir_reg) {
+pub fn ir_emit_swap(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir_reg) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -4385,10 +4486,12 @@ pub unsafe fn ir_emit_swap(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: i
             8 => { dasm_put(Dst, 2182, dst as c_int, src as c_int); }
             _ => { debug_assert!(false); dasm_put(Dst, 2165, dst as c_int, src as c_int); }
         }
+    }
 }
 
 /// ir_emit_mov_ext (ir_emit_x86.h:6162-6213).
-pub unsafe fn ir_emit_mov_ext(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir_reg) {
+pub fn ir_emit_mov_ext(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir_reg) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -4423,10 +4526,12 @@ pub unsafe fn ir_emit_mov_ext(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src
             dasm_put(Dst, 2219, dst as c_int, src as c_int);
         }
     }
+    }
 }
 
 /// ir_emit_fp_mov (ir_emit_x86.h:6215-6237).
-pub unsafe fn ir_emit_fp_mov(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir_reg) {
+pub fn ir_emit_fp_mov(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src: ir_reg) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -4446,10 +4551,12 @@ pub unsafe fn ir_emit_fp_mov(ctx: *mut ir_ctx, type_: ir_type, dst: ir_reg, src:
     dasm_put(Dst, 2249, (dst - IR_REG_FP_FIRST) as c_int, (src - IR_REG_FP_FIRST) as c_int);
         }
         }
+    }
 }
 
 /// ir_fuse_addr_const (ir_emit_x86.h:6239-6254).
-pub unsafe fn ir_fuse_addr_const(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
+pub fn ir_fuse_addr_const(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
+    unsafe {
     let mem: ir_mem;
     let addr_insn: *mut ir_insn = (*ctx).ir_base.offset((ref_) as isize);
 
@@ -4463,10 +4570,12 @@ pub unsafe fn ir_fuse_addr_const(ctx: *mut ir_ctx, ref_: ir_ref) -> ir_mem {
         mem = ir_mem_o((*addr_insn).val().i32_);
     }
     return mem;
+    }
 }
 
 /// ir_fuse_addr (ir_emit_x86.h:6256-6539).
-pub unsafe fn ir_fuse_addr(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_mem {
+pub fn ir_fuse_addr(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_mem {
+    unsafe {
     let rule: u32 = *(*ctx).rules.offset(ref_ as isize);
     let insn: *mut ir_insn = (*ctx).ir_base.offset((ref_) as isize);
     let mut op1_insn: *mut ir_insn = core::ptr::null_mut();
@@ -4767,10 +4876,12 @@ pub unsafe fn ir_fuse_addr(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_m
     }
 
     return ir_mem_new(base_reg, offset, index_reg, scale);
+    }
 }
 
 /// ir_fuse_mem (ir_emit_x86.h:6541-6554).
-pub unsafe fn ir_fuse_mem(ctx: *mut ir_ctx, root: ir_ref, _ref: ir_ref, mem_insn: *mut ir_insn, mut reg: ir_reg) -> ir_mem {
+pub fn ir_fuse_mem(ctx: *mut ir_ctx, root: ir_ref, _ref: ir_ref, mem_insn: *mut ir_insn, mut reg: ir_reg) -> ir_mem {
+    unsafe {
     if reg != IR_REG_NONE {
         if ir_reg_spilled(reg) {
             reg = ir_reg_num(reg);
@@ -4782,10 +4893,12 @@ pub unsafe fn ir_fuse_mem(ctx: *mut ir_ctx, root: ir_ref, _ref: ir_ref, mem_insn
     } else {
         return ir_fuse_addr(ctx, root, (*mem_insn).op2);
     }
+    }
 }
 
 /// ir_fuse_load (ir_emit_x86.h:6556-6569).
-pub unsafe fn ir_fuse_load(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_mem {
+pub fn ir_fuse_load(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_mem {
+    unsafe {
     let load_insn: *mut ir_insn = (*ctx).ir_base.offset((ref_) as isize);
     let reg: ir_reg;
 
@@ -4796,10 +4909,12 @@ pub unsafe fn ir_fuse_load(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref) -> ir_m
         reg = (*(*ctx).regs.offset(ref_ as isize))[2];
     }
     return ir_fuse_mem(ctx, root, ref_, load_insn, reg);
+    }
 }
 
 /// ir_fuse_imm (ir_emit_x86.h:6571-6584).
-pub unsafe fn ir_fuse_imm(ctx: *mut ir_ctx, ref_: ir_ref) -> i32 {
+pub fn ir_fuse_imm(ctx: *mut ir_ctx, ref_: ir_ref) -> i32 {
+    unsafe {
     let val_insn: *mut ir_insn = (*ctx).ir_base.offset((ref_) as isize);
 
     debug_assert!(ir_is_const_ref(ref_));
@@ -4811,10 +4926,12 @@ pub unsafe fn ir_fuse_imm(ctx: *mut ir_ctx, ref_: ir_ref) -> i32 {
         debug_assert!(ir_type_size[((*val_insn).type_) as usize] == 4 || ir_is_signed_32bit_m((*val_insn).val().i64_));
         return (*val_insn).val().i32_;
     }
+    }
 }
 
 /// ir_emit_load_ex (ir_emit_x86.h:6586-6623).
-pub unsafe fn ir_emit_load_ex(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, src: ir_ref, root: ir_ref) {
+pub fn ir_emit_load_ex(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, src: ir_ref, root: ir_ref) {
+    unsafe {
     if ir_is_const_ref(src) {
         if ir_is_type_int(type_ as u8) {
             let insn: *mut ir_insn = (*ctx).ir_base.offset((src) as isize);
@@ -4849,10 +4966,12 @@ pub unsafe fn ir_emit_load_ex(ctx: *mut ir_ctx, type_: ir_type, reg: ir_reg, src
         }
         ir_emit_load_mem(ctx, type_, reg, mem);
     }
+    }
 }
 
 /// ir_emit_prologue (ir_emit_x86.h:6625-6759).
-pub unsafe fn ir_emit_prologue(ctx: *mut ir_ctx) {
+pub fn ir_emit_prologue(ctx: *mut ir_ctx) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut offset: i32 = (*ctx).stack_frame_size + (*ctx).call_stack_size;
@@ -4971,10 +5090,12 @@ pub unsafe fn ir_emit_prologue(ctx: *mut ir_ctx) {
             }
         }
     }
+    }
 }
 
 /// ir_emit_epilogue (ir_emit_x86.h:6761-6855).
-pub unsafe fn ir_emit_epilogue(ctx: *mut ir_ctx) {
+pub fn ir_emit_epilogue(ctx: *mut ir_ctx) {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -5058,6 +5179,7 @@ pub unsafe fn ir_emit_epilogue(ctx: *mut ir_ctx) {
             dasm_put(Dst, 2303, IR_REG_RSP as c_int, (*ctx).stack_frame_size + (*ctx).call_stack_size);
         }
     }
+    }
 }
 
 // ---- Stage 8b per-op emit, chunk 1 (round 570):
@@ -5068,8 +5190,9 @@ pub unsafe fn ir_emit_epilogue(ctx: *mut ir_ctx) {
 // into the first case maps to a `_` arm with
 // debug_assert!(false) plus that first case body.
 /// ir_emit_binop_int (ir_emit_x86.h:6856-8283).
-pub unsafe fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -6862,11 +6985,13 @@ pub unsafe fn ir_emit_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_imul3 (ir_emit_x86.h:8285-8497).
-pub unsafe fn ir_emit_imul3(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_imul3(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -7094,11 +7219,13 @@ dasm_put(Dst, 2509, def_reg as c_int, op1_reg as c_int, val);
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_min_max_int (ir_emit_x86.h:8499-8631).
-pub unsafe fn ir_emit_min_max_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_min_max_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -7230,11 +7357,13 @@ pub unsafe fn ir_emit_min_max_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_overflow (ir_emit_x86.h:8633-8654).
-pub unsafe fn ir_emit_overflow(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_overflow(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -7252,11 +7381,13 @@ pub unsafe fn ir_emit_overflow(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_overflow_and_branch (ir_emit_x86.h:8656-8701).
-pub unsafe fn ir_emit_overflow_and_branch(ctx: *mut ir_ctx, b: u32, _def: ir_ref, insn: *mut ir_insn, next_block: u32)
+pub fn ir_emit_overflow_and_branch(ctx: *mut ir_ctx, b: u32, _def: ir_ref, insn: *mut ir_insn, next_block: u32)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let overflow_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op2 as isize);
@@ -7295,11 +7426,13 @@ pub unsafe fn ir_emit_overflow_and_branch(ctx: *mut ir_ctx, b: u32, _def: ir_ref
         // jmp =>false_block
         dasm_put(Dst, 4860, false_block as c_int);
     }
+    }
 }
 
 /// ir_emit_mem_binop_int (ir_emit_x86.h:8702-10660).
-pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let op_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op3 as isize);
@@ -9862,11 +9995,13 @@ pub unsafe fn ir_emit_mem_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
             }
         }
     }
+    }
 }
 
 /// ir_emit_reg_binop_int (ir_emit_x86.h:10662-10892).
-pub unsafe fn ir_emit_reg_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_reg_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let op_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op2 as isize);
@@ -10145,11 +10280,13 @@ pub unsafe fn ir_emit_reg_binop_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
             }
         }
     }
+    }
 }
 
 /// ir_emit_mul_div_mod_pwr2 (ir_emit_x86.h:10894-11036).
-pub unsafe fn ir_emit_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -10291,11 +10428,13 @@ pub unsafe fn ir_emit_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_bit_op (ir_emit_x86.h:11038-11105).
-pub unsafe fn ir_emit_bit_op(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_bit_op(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -10361,11 +10500,13 @@ pub unsafe fn ir_emit_bit_op(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_sdiv_pwr2 (ir_emit_x86.h:11107-11263).
-pub unsafe fn ir_emit_sdiv_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_sdiv_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -10511,11 +10652,13 @@ dasm_put(Dst, 8426, def_reg as c_int, op1_reg as c_int, offset as i32);
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_smod_pwr2 (ir_emit_x86.h:11265-11445).
-pub unsafe fn ir_emit_smod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_smod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -10696,11 +10839,13 @@ pub unsafe fn ir_emit_smod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_mem_mul_div_mod_pwr2 (ir_emit_x86.h:11446-12043).
-pub unsafe fn ir_emit_mem_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_mem_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let op_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op3 as isize);
@@ -11353,11 +11498,13 @@ pub unsafe fn ir_emit_mem_mul_div_mod_pwr2(ctx: *mut ir_ctx, def: ir_ref, insn: 
                 }
             }
     }
+    }
 }
 
 /// ir_emit_shift (ir_emit_x86.h:12045-12188).
-pub unsafe fn ir_emit_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -11524,11 +11671,13 @@ pub unsafe fn ir_emit_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_mem_shift (ir_emit_x86.h:12190-13182).
-pub unsafe fn ir_emit_mem_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_mem_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let op_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op3 as isize);
@@ -12824,11 +12973,13 @@ pub unsafe fn ir_emit_mem_shift(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
                 }
         }
     }
+    }
 }
 
 /// ir_emit_shift_const (ir_emit_x86.h:13184-13317).
-pub unsafe fn ir_emit_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let shift: i32;
@@ -12985,11 +13136,13 @@ pub unsafe fn ir_emit_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_mem_shift_const (ir_emit_x86.h:13319-14304).
-pub unsafe fn ir_emit_mem_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_mem_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let op_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op3 as isize);
@@ -14277,11 +14430,13 @@ pub unsafe fn ir_emit_mem_shift_const(ctx: *mut ir_ctx, def: ir_ref, insn: *mut 
                 }
         }
     }
+    }
 }
 
 /// ir_emit_op_int (ir_emit_x86.h:14305-14426).
-pub unsafe fn ir_emit_op_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, rule: u32)
+pub fn ir_emit_op_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, rule: u32)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -14404,11 +14559,13 @@ dasm_put(Dst, 11406, def_reg as c_int);
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_bit_count (ir_emit_x86.h:14428-15220).
-pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -15415,11 +15572,13 @@ pub unsafe fn ir_emit_bit_count(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_ctpop (ir_emit_x86.h:15222-15376).
-pub unsafe fn ir_emit_ctpop(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_ctpop(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -15571,11 +15730,13 @@ dasm_put(Dst, 12989, def_reg as c_int, tmp_reg as c_int, tmp_reg as c_int, def_r
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_mem_op_int (ir_emit_x86.h:15378-16159).
-pub unsafe fn ir_emit_mem_op_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, rule: u32)
+pub fn ir_emit_mem_op_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, rule: u32)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let op_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op3 as isize);
@@ -16431,11 +16592,13 @@ pub unsafe fn ir_emit_mem_op_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
                 }
             }
     }
+    }
 }
 
 /// ir_emit_abs_int (ir_emit_x86.h:16161-16217).
-pub unsafe fn ir_emit_abs_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_abs_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -16491,11 +16654,13 @@ pub unsafe fn ir_emit_abs_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_bool_not (ir_emit_x86.h:16219-16248).
-pub unsafe fn ir_emit_bool_not(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_bool_not(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
@@ -16521,11 +16686,13 @@ pub unsafe fn ir_emit_bool_not(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_bool_not_int (ir_emit_x86.h:16250-16486).
-pub unsafe fn ir_emit_bool_not_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_bool_not_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
@@ -16779,11 +16946,13 @@ pub unsafe fn ir_emit_bool_not_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_mul_div_mod (ir_emit_x86.h:16488-17487).
-pub unsafe fn ir_emit_mul_div_mod(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_mul_div_mod(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -17853,11 +18022,13 @@ pub unsafe fn ir_emit_mul_div_mod(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
             }
         }
     }
+    }
 }
 
 /// ir_rodata (ir_emit_x86.h:17488-17502).
-pub unsafe fn ir_rodata(ctx: *mut ir_ctx)
+pub fn ir_rodata(ctx: *mut ir_ctx)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -17867,11 +18038,13 @@ pub unsafe fn ir_rodata(ctx: *mut ir_ctx)
         //=>label:
         dasm_put(Dst, 15825, label);
     }
+    }
 }
 
 /// ir_emit_op_fp (ir_emit_x86.h:17504-17617).
-pub unsafe fn ir_emit_op_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_op_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -17959,11 +18132,13 @@ pub unsafe fn ir_emit_op_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_binop_sse2 (ir_emit_x86.h:17619-18352).
-pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -18783,11 +18958,13 @@ pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_binop_avx (ir_emit_x86.h:18354-19077).
-pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -19597,11 +19774,13 @@ pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_cmp_int_common (ir_emit_x86.h:19079-19738).
-pub unsafe fn ir_emit_cmp_int_common(ctx: *mut ir_ctx, type_: ir_type, root: ir_ref, insn: *mut ir_insn, mut op1_reg: ir_reg, op1: ir_ref, mut op2_reg: ir_reg, op2: ir_ref)
+pub fn ir_emit_cmp_int_common(ctx: *mut ir_ctx, type_: ir_type, root: ir_ref, insn: *mut ir_insn, mut op1_reg: ir_reg, op1: ir_ref, mut op2_reg: ir_reg, op2: ir_ref)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -20318,11 +20497,13 @@ pub unsafe fn ir_emit_cmp_int_common(ctx: *mut ir_ctx, type_: ir_type, root: ir_
                 }
         }
     }
+    }
 }
 
 /// ir_emit_cmp_int_common2 (ir_emit_x86.h:19739-19766).
-pub unsafe fn ir_emit_cmp_int_common2(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref, cmp_insn: *mut ir_insn)
+pub fn ir_emit_cmp_int_common2(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref, cmp_insn: *mut ir_insn)
 {
+    unsafe {
     let type_: ir_type = (*(*ctx).ir_base.offset((*cmp_insn).op1 as isize)).type_ as ir_type;
     let mut op1: ir_ref = (*cmp_insn).op1;
     let mut op2: ir_ref = (*cmp_insn).op2;
@@ -20349,11 +20530,13 @@ pub unsafe fn ir_emit_cmp_int_common2(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_r
     }
 
     ir_emit_cmp_int_common(ctx, type_, root, cmp_insn, op1_reg, op1, op2_reg, op2);
+    }
 }
 
 /// _ir_emit_setcc_int (ir_emit_x86.h:19768-19839).
-pub unsafe fn _ir_emit_setcc_int(ctx: *mut ir_ctx, op: u8, def_reg: ir_reg, after_op: bool)
+pub fn _ir_emit_setcc_int(ctx: *mut ir_ctx, op: u8, def_reg: ir_reg, after_op: bool)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -20414,11 +20597,13 @@ pub unsafe fn _ir_emit_setcc_int(ctx: *mut ir_ctx, op: u8, def_reg: ir_reg, afte
             dasm_put(Dst, 14571, def_reg as c_int);
         }
     }
+    }
 }
 
 /// _ir_emit_setcc_int_mem (ir_emit_x86.h:19841-20271).
-pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
+pub fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -20877,11 +21062,13 @@ pub unsafe fn _ir_emit_setcc_int_mem(ctx: *mut ir_ctx, op: u8, mem: ir_mem)
                 }
         }
     }
+    }
 }
 
 /// ir_emit_cmp_int (ir_emit_x86.h:20273-20341).
-pub unsafe fn ir_emit_cmp_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_cmp_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
@@ -20948,11 +21135,13 @@ pub unsafe fn ir_emit_cmp_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_test_int_common (ir_emit_x86.h:20343-21048).
-pub unsafe fn ir_emit_test_int_common(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref, op: ir_op)
+pub fn ir_emit_test_int_common(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_ref, op: ir_op)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let binop_insn: *mut ir_insn = (*ctx).ir_base.offset(ref_ as isize);
@@ -21709,11 +21898,13 @@ pub unsafe fn ir_emit_test_int_common(ctx: *mut ir_ctx, root: ir_ref, ref_: ir_r
                 }
         }
     }
+    }
 }
 
 /// ir_emit_testcc_int (ir_emit_x86.h:21050-21060).
-pub unsafe fn ir_emit_testcc_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_testcc_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
 
     debug_assert!(def_reg != IR_REG_NONE);
@@ -21722,11 +21913,13 @@ pub unsafe fn ir_emit_testcc_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_in
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_setcc_int (ir_emit_x86.h:21062-21071).
-pub unsafe fn ir_emit_setcc_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_setcc_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
 
     debug_assert!(def_reg != IR_REG_NONE);
@@ -21734,11 +21927,13 @@ pub unsafe fn ir_emit_setcc_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_cmp_fp_common (ir_emit_x86.h:21073-21342).
-pub unsafe fn ir_emit_cmp_fp_common(ctx: *mut ir_ctx, root: ir_ref, cmp_ref: ir_ref, cmp_insn: *mut ir_insn) -> ir_op
+pub fn ir_emit_cmp_fp_common(ctx: *mut ir_ctx, root: ir_ref, cmp_ref: ir_ref, cmp_insn: *mut ir_insn) -> ir_op
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*(*ctx).ir_base.offset((*cmp_insn).op1 as isize)).type_ as ir_type;
@@ -22005,11 +22200,13 @@ pub unsafe fn ir_emit_cmp_fp_common(ctx: *mut ir_ctx, root: ir_ref, cmp_ref: ir_
             }
     }
     return op;
+    }
 }
 
 /// ir_emit_cmp_fp (ir_emit_x86.h:21344-21432).
-pub unsafe fn ir_emit_cmp_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_cmp_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let op: ir_op = ir_emit_cmp_fp_common(ctx, def, def, insn);
@@ -22089,11 +22286,13 @@ pub unsafe fn ir_emit_cmp_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_jmp_true (ir_emit_x86.h:21434-21446).
-pub unsafe fn ir_emit_jmp_true(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_block: u32)
+pub fn ir_emit_jmp_true(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_block: u32)
 {
+    unsafe {
     let mut true_block: u32 = 0;
     let mut false_block: u32 = 0;
     let data = (*ctx).data as *mut ir_backend_data;
@@ -22104,11 +22303,13 @@ pub unsafe fn ir_emit_jmp_true(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_block
         // jmp =>true_block
         dasm_put(Dst, 4860, true_block as c_int);
     }
+    }
 }
 
 /// ir_emit_jmp_false (ir_emit_x86.h:21448-21460).
-pub unsafe fn ir_emit_jmp_false(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_block: u32)
+pub fn ir_emit_jmp_false(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_block: u32)
 {
+    unsafe {
     let mut true_block: u32 = 0;
     let mut false_block: u32 = 0;
     let data = (*ctx).data as *mut ir_backend_data;
@@ -22119,11 +22320,13 @@ pub unsafe fn ir_emit_jmp_false(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_bloc
         // jmp =>false_block
         dasm_put(Dst, 4860, false_block as c_int);
     }
+    }
 }
 
 /// ir_emit_jcc (ir_emit_x86.h:21462-21650).
-pub unsafe fn ir_emit_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32, mut op: u8, int_cmp: bool, after_op: bool)
+pub fn ir_emit_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32, mut op: u8, int_cmp: bool, after_op: bool)
 {
+    unsafe {
     let mut true_block: u32 = 0;
     let mut false_block: u32 = 0;
     let data = (*ctx).data as *mut ir_backend_data;
@@ -22297,11 +22500,13 @@ pub unsafe fn ir_emit_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_i
         // jmp =>false_block
         dasm_put(Dst, 4860, false_block as c_int);
     }
+    }
 }
 
 /// ir_emit_cmp_and_branch_int (ir_emit_x86.h:21652-21710).
-pub unsafe fn ir_emit_cmp_and_branch_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
+pub fn ir_emit_cmp_and_branch_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
 {
+    unsafe {
     let cmp_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op2 as isize);
     let mut op: ir_op = (*cmp_insn).op as ir_op;
     let type_: ir_type = (*(*ctx).ir_base.offset((*cmp_insn).op1 as isize)).type_ as ir_type;
@@ -22359,11 +22564,13 @@ pub unsafe fn ir_emit_cmp_and_branch_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, 
         ir_emit_cmp_int_common(ctx, type_, def, cmp_insn, op1_reg, op1, op2_reg, op2);
     }
     ir_emit_jcc(ctx, b, def, insn, next_block, op as u8, true, false);
+    }
 }
 
 /// ir_emit_test_and_branch_int (ir_emit_x86.h:21712-21726).
-pub unsafe fn ir_emit_test_and_branch_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
+pub fn ir_emit_test_and_branch_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
 {
+    unsafe {
     let mut op2: ir_ref = (*insn).op2;
     let mut op: ir_op = (*(*ctx).ir_base.offset(op2 as isize)).op as ir_op;
 
@@ -22376,18 +22583,22 @@ pub unsafe fn ir_emit_test_and_branch_int(ctx: *mut ir_ctx, b: u32, def: ir_ref,
 
     ir_emit_test_int_common(ctx, def, op2, op);
     ir_emit_jcc(ctx, b, def, insn, next_block, op as u8, true, false);
+    }
 }
 
 /// ir_emit_cmp_and_branch_fp (ir_emit_x86.h:21728-21732).
-pub unsafe fn ir_emit_cmp_and_branch_fp(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
+pub fn ir_emit_cmp_and_branch_fp(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
 {
+    unsafe {
     let op: ir_op = ir_emit_cmp_fp_common(ctx, def, (*insn).op2, (*ctx).ir_base.offset((*insn).op2 as isize));
     ir_emit_jcc(ctx, b, def, insn, next_block, op as u8, false, false);
+    }
 }
 
 /// ir_emit_if_int (ir_emit_x86.h:21734-21993).
-pub unsafe fn ir_emit_if_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
+pub fn ir_emit_if_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32)
 {
+    unsafe {
     let type_: ir_type = (*(*ctx).ir_base.offset((*insn).op2 as isize)).type_ as ir_type;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[2];
     let data = (*ctx).data as *mut ir_backend_data;
@@ -22663,14 +22874,16 @@ pub unsafe fn ir_emit_if_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut i
             }
     }
     ir_emit_jcc(ctx, b, def, insn, next_block, IR_NE, true, false);
+    }
 }
 
 
 // ---- Per-op emit chunk 7 (round 576):
 // ir_emit_x86.h:21994-24360 ----
 /// ir_emit_cond (ir_emit_x86.h:21994-22407).
-pub unsafe fn ir_emit_cond(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_cond(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -23093,11 +23306,13 @@ pub unsafe fn ir_emit_cond(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_cond_test_int (ir_emit_x86.h:22409-22552).
-pub unsafe fn ir_emit_cond_test_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_cond_test_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -23236,11 +23451,13 @@ pub unsafe fn ir_emit_cond_test_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_cond_cmp_int (ir_emit_x86.h:22554-22899).
-pub unsafe fn ir_emit_cond_cmp_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_cond_cmp_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -23591,11 +23808,13 @@ pub unsafe fn ir_emit_cond_cmp_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_cond_cmp_fp (ir_emit_x86.h:22901-23041).
-pub unsafe fn ir_emit_cond_cmp_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_cond_cmp_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -23723,11 +23942,13 @@ pub unsafe fn ir_emit_cond_cmp_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_return_void (ir_emit_x86.h:23043-23059).
-pub unsafe fn ir_emit_return_void(ctx: *mut ir_ctx)
+pub fn ir_emit_return_void(ctx: *mut ir_ctx)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -23740,11 +23961,13 @@ pub unsafe fn ir_emit_return_void(ctx: *mut ir_ctx)
         // ret
         dasm_put(Dst, 23264);
     }
+    }
 }
 
 /// ir_emit_return_int (ir_emit_x86.h:23061-23077).
-pub unsafe fn ir_emit_return_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_return_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let ret_reg: ir_reg = (*(*data).ra_data.cc).int_ret_reg;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(ref_ as isize))[2];
@@ -23759,11 +23982,13 @@ pub unsafe fn ir_emit_return_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_i
         }
     }
     ir_emit_return_void(ctx);
+    }
 }
 
 /// ir_emit_return_fp (ir_emit_x86.h:23079-23160).
-pub unsafe fn ir_emit_return_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_return_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(ref_ as isize))[2];
     let type_: ir_type = (*(*ctx).ir_base.offset((*insn).op2 as isize)).type_ as ir_type;
@@ -23833,11 +24058,13 @@ pub unsafe fn ir_emit_return_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_in
     }
 
     ir_emit_return_void(ctx);
+    }
 }
 
 /// ir_emit_sext (ir_emit_x86.h:23162-23532).
-pub unsafe fn ir_emit_sext(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_sext(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let dst_type: ir_type = (*insn).type_ as ir_type;
     let src_type: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
     let data = (*ctx).data as *mut ir_backend_data;
@@ -24179,11 +24406,13 @@ dasm_put(Dst, 23316, def_reg as c_int, op1_reg as c_int);
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, dst_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_zext (ir_emit_x86.h:23534-23888).
-pub unsafe fn ir_emit_zext(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_zext(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let dst_type: ir_type = (*insn).type_ as ir_type;
     let src_type: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
     let data = (*ctx).data as *mut ir_backend_data;
@@ -24512,11 +24741,13 @@ dasm_put(Dst, 23900, def_reg as c_int, op1_reg as c_int);
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, dst_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_trunc (ir_emit_x86.h:23890-23930).
-pub unsafe fn ir_emit_trunc(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_trunc(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let dst_type: ir_type = (*insn).type_ as ir_type;
     let src_type: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -24550,11 +24781,13 @@ pub unsafe fn ir_emit_trunc(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, dst_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_bitcast (ir_emit_x86.h:23932-24360).
-pub unsafe fn ir_emit_bitcast(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_bitcast(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let dst_type: ir_type = (*insn).type_ as ir_type;
     let src_type: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
     let data = (*ctx).data as *mut ir_backend_data;
@@ -24958,6 +25191,7 @@ dasm_put(Dst, 20, def_reg as c_int, ((*_insn).val().i64_ as u32) as c_int, (((*_
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, dst_type, def, def_reg);
     }
+    }
 }
 
 
@@ -24973,8 +25207,9 @@ pub struct ir_x86_64_sysv_va_list {
 }
 
 /// ir_emit_int2fp (ir_emit_x86.h:24361-25002).
-pub unsafe fn ir_emit_int2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_int2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let dst_type: ir_type = (*insn).type_ as ir_type;
     let src_type: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
     let data = (*ctx).data as *mut ir_backend_data;
@@ -25549,11 +25784,13 @@ dasm_put(Dst, 23900, op1_reg as c_int, op1_reg as c_int);
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, dst_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_fp2int (ir_emit_x86.h:25004-25488).
-pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let dst_type: ir_type = (*insn).type_ as ir_type;
     let src_type: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
     let data = (*ctx).data as *mut ir_backend_data;
@@ -26006,11 +26243,13 @@ pub unsafe fn ir_emit_fp2int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, dst_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_fp2fp (ir_emit_x86.h:25490-25741).
-pub unsafe fn ir_emit_fp2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_fp2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let dst_type: ir_type = (*insn).type_ as ir_type;
     let src_type: ir_type = (*(*ctx).ir_base.offset((*insn).op1 as isize)).type_ as ir_type;
     let data = (*ctx).data as *mut ir_backend_data;
@@ -26248,11 +26487,13 @@ pub unsafe fn ir_emit_fp2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, dst_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_copy_int (ir_emit_x86.h:25743-25768).
-pub unsafe fn ir_emit_copy_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_copy_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let type_: ir_type = (*insn).type_ as ir_type;
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
     let mut op1_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[1];
@@ -26276,11 +26517,13 @@ pub unsafe fn ir_emit_copy_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
     if def_reg != IR_REG_NONE && ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_copy_fp (ir_emit_x86.h:25770-25795).
-pub unsafe fn ir_emit_copy_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_copy_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let type_: ir_type = (*insn).type_ as ir_type;
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
     let mut op1_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[1];
@@ -26304,11 +26547,13 @@ pub unsafe fn ir_emit_copy_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if def_reg != IR_REG_NONE && ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_vaddr (ir_emit_x86.h:25797-25823).
-pub unsafe fn ir_emit_vaddr(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_vaddr(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let type_: ir_type = (*insn).type_ as ir_type;
@@ -26331,11 +26576,13 @@ pub unsafe fn ir_emit_vaddr(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_vload (ir_emit_x86.h:25825-25849).
-pub unsafe fn ir_emit_vload(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_vload(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let var_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op2 as isize);
     let type_: ir_type = (*insn).type_ as ir_type;
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -26358,11 +26605,13 @@ pub unsafe fn ir_emit_vload(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_vstore_int (ir_emit_x86.h:25851-25879).
-pub unsafe fn ir_emit_vstore_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_vstore_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let var_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op2 as isize);
     let val_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op3 as isize);
     let type_: ir_type = (*val_insn).type_ as ir_type;
@@ -26389,11 +26638,13 @@ pub unsafe fn ir_emit_vstore_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_i
         }
         ir_emit_store_mem_int(ctx, type_, mem, op3_reg);
     }
+    }
 }
 
 /// ir_emit_vstore_fp (ir_emit_x86.h:25881-25908).
-pub unsafe fn ir_emit_vstore_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_vstore_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let var_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op2 as isize);
     let type_: ir_type = (*(*ctx).ir_base.offset((*insn).op3 as isize)).type_ as ir_type;
     let mut op3_reg: ir_reg = (*(*ctx).regs.offset(ref_ as isize))[3];
@@ -26419,11 +26670,13 @@ pub unsafe fn ir_emit_vstore_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_in
         }
         ir_emit_store_mem_fp(ctx, type_, mem, op3_reg);
     }
+    }
 }
 
 /// ir_emit_load_int (ir_emit_x86.h:25910-25947).
-pub unsafe fn ir_emit_load_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_load_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let type_: ir_type = (*insn).type_ as ir_type;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[2];
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -26459,11 +26712,13 @@ pub unsafe fn ir_emit_load_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_load_fp (ir_emit_x86.h:25949-25986).
-pub unsafe fn ir_emit_load_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_load_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let type_: ir_type = (*insn).type_ as ir_type;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[2];
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -26499,11 +26754,13 @@ pub unsafe fn ir_emit_load_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_store_int (ir_emit_x86.h:25988-26031).
-pub unsafe fn ir_emit_store_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_store_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let val_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op3 as isize);
     let type_: ir_type = (*val_insn).type_ as ir_type;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(ref_ as isize))[2];
@@ -26545,11 +26802,13 @@ pub unsafe fn ir_emit_store_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_in
         }
         ir_emit_store_mem_int(ctx, type_, mem, op3_reg);
     }
+    }
 }
 
 /// ir_emit_cmp_and_store_int (ir_emit_x86.h:26033-26072).
-pub unsafe fn ir_emit_cmp_and_store_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_cmp_and_store_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let mut addr_reg: ir_reg = (*(*ctx).regs.offset(ref_ as isize))[2];
     let mem: ir_mem;
     let cmp_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op3 as isize);
@@ -26587,11 +26846,13 @@ pub unsafe fn ir_emit_cmp_and_store_int(ctx: *mut ir_ctx, ref_: ir_ref, insn: *m
 
     ir_emit_cmp_int_common(ctx, type_, ref_, cmp_insn, op1_reg, op1, op2_reg, op2);
     _ir_emit_setcc_int_mem(ctx, op as u8, mem);
+    }
 }
 
 /// ir_emit_store_fp (ir_emit_x86.h:26074-26117).
-pub unsafe fn ir_emit_store_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_store_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let type_: ir_type = (*(*ctx).ir_base.offset((*insn).op3 as isize)).type_ as ir_type;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(ref_ as isize))[2];
     let mut op3_reg: ir_reg = (*(*ctx).regs.offset(ref_ as isize))[3];
@@ -26633,11 +26894,13 @@ pub unsafe fn ir_emit_store_fp(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_ins
         }
         ir_emit_store_mem_fp(ctx, type_, mem, op3_reg);
     }
+    }
 }
 
 /// ir_emit_rload (ir_emit_x86.h:26119-26155).
-pub unsafe fn ir_emit_rload(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_rload(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let src_reg: ir_reg = (*insn).op2 as ir_reg;
     let type_: ir_type = (*insn).type_ as ir_type;
 
@@ -26672,11 +26935,13 @@ pub unsafe fn ir_emit_rload(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
             }
         }
     }
+    }
 }
 
 /// ir_emit_rstore (ir_emit_x86.h:26157-26179).
-pub unsafe fn ir_emit_rstore(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_rstore(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let type_: ir_type = (*(*ctx).ir_base.offset((*insn).op2 as isize)).type_ as ir_type;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(ref_ as isize))[2];
     let dst_reg: ir_reg = (*insn).op3 as ir_reg;
@@ -26697,11 +26962,13 @@ pub unsafe fn ir_emit_rstore(ctx: *mut ir_ctx, ref_: ir_ref, insn: *mut ir_insn)
     } else {
         ir_emit_load_ex(ctx, type_, dst_reg, (*insn).op2, ref_);
     }
+    }
 }
 
 /// ir_emit_alloca (ir_emit_x86.h:26181-26308).
-pub unsafe fn ir_emit_alloca(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_alloca(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -26830,11 +27097,13 @@ pub unsafe fn ir_emit_alloca(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
     } else {
         ir_emit_store(ctx, IR_ADDR as ir_type, def, IR_REG_STACK_POINTER);
     }
+    }
 }
 
 /// ir_emit_afree (ir_emit_x86.h:26310-26379).
-pub unsafe fn ir_emit_afree(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_afree(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
 
@@ -26904,11 +27173,13 @@ pub unsafe fn ir_emit_afree(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
                 }
             }
     }
+    }
 }
 
 /// ir_emit_block_begin (ir_emit_x86.h:26381-26398).
-pub unsafe fn ir_emit_block_begin(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_block_begin(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -26923,11 +27194,13 @@ pub unsafe fn ir_emit_block_begin(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, IR_ADDR as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_block_end (ir_emit_x86.h:26400-26415).
-pub unsafe fn ir_emit_block_end(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_block_end(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[2];
@@ -26940,11 +27213,13 @@ pub unsafe fn ir_emit_block_end(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
 
     // mov Ra(IR_REG_RSP), Ra(op2_reg)
     dasm_put(Dst, 945, op2_reg as c_int, IR_REG_RSP as c_int);
+    }
 }
 
 /// ir_emit_frame_addr (ir_emit_x86.h:26417-26435).
-pub unsafe fn ir_emit_frame_addr(ctx: *mut ir_ctx, def: ir_ref)
+pub fn ir_emit_frame_addr(ctx: *mut ir_ctx, def: ir_ref)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -26959,11 +27234,13 @@ pub unsafe fn ir_emit_frame_addr(ctx: *mut ir_ctx, def: ir_ref)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, IR_ADDR as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_va_start (ir_emit_x86.h:26437-26558).
-pub unsafe fn ir_emit_va_start(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_va_start(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let cc = (*data).ra_data.cc;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
@@ -27069,11 +27346,13 @@ pub unsafe fn ir_emit_va_start(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
         // mov qword [Ra(op2_reg)+(offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, overflow_arg_area) as i32)], Ra(tmp_reg)
 dasm_put(Dst, 1016, tmp_reg as c_int, op2_reg as c_int, (offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, overflow_arg_area) as i32));
     }
+    }
 }
 
 /// ir_emit_va_copy (ir_emit_x86.h:26560-26646).
-pub unsafe fn ir_emit_va_copy(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_va_copy(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let cc = (*data).ra_data.cc;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
@@ -27153,11 +27432,13 @@ pub unsafe fn ir_emit_va_copy(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
         dasm_put(Dst, 27766, tmp_reg as c_int, op3_reg as c_int, (op3_offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, gp_offset) as i32), tmp_reg as c_int, op2_reg as c_int, (op2_offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, gp_offset) as i32), tmp_reg as c_int, op3_reg as c_int, (op3_offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, fp_offset) as i32), tmp_reg as c_int, op2_reg as c_int, (op2_offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, fp_offset) as i32), tmp_reg as c_int, op3_reg as c_int, (op3_offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, overflow_arg_area) as i32), tmp_reg as c_int, op2_reg as c_int, (op2_offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, overflow_arg_area) as i32), tmp_reg as c_int, op3_reg as c_int, (op3_offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, reg_save_area) as i32));
 dasm_put(Dst, 1016, tmp_reg as c_int, op2_reg as c_int, (op2_offset+core::mem::offset_of!(ir_x86_64_sysv_va_list, reg_save_area) as i32));
     }
+    }
 }
 
 /// ir_emit_va_arg (ir_emit_x86.h:26648-26817).
-pub unsafe fn ir_emit_va_arg(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_va_arg(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let cc = (*data).ra_data.cc;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
@@ -27303,24 +27584,28 @@ pub unsafe fn ir_emit_va_arg(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
             ir_emit_store(ctx, type_, def, def_reg);
         }
     }
+    }
 }
 
 
 // ---- Per-op emit chunk 9 (round 578):
 // ir_emit_x86.h:26818-29327 ----
 /// `IR_MAY_USE_32BIT_ADDR` (ir_emit_x86.h:1520-1523).
-pub unsafe fn ir_may_use_32bit_addr(
+pub fn ir_may_use_32bit_addr(
     code_buffer: *mut ir_code_buffer,
     addr: *mut c_void,
 ) -> bool {
+    unsafe {
     php_zend_type_core::ptr_is_present(code_buffer.is_null())
         && ir_is_signed_32bit_m(addr as i64 - (*code_buffer).start as i64)
         && ir_is_signed_32bit_m(addr as i64 - (*code_buffer).end as i64)
+    }
 }
 
 /// ir_emit_switch (ir_emit_x86.h:26818-27279).
-pub unsafe fn ir_emit_switch(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_switch(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut type_: ir_type;
@@ -27755,11 +28040,13 @@ dasm_put(Dst, 28000, tmp_reg as c_int, (offset as u32) as c_int, (((offset >> 32
             dasm_put(Dst, 4860, default_label as c_int);
         }
     }
+    }
 }
 
 /// ir_call_used_stack (ir_emit_x86.h:27281-27339).
-pub unsafe fn ir_call_used_stack(ctx: *mut ir_ctx, insn: *mut ir_insn, cc: *const ir_call_conv_dsc, copy_stack_ptr: *mut c_int) -> i32
+pub fn ir_call_used_stack(ctx: *mut ir_ctx, insn: *mut ir_insn, cc: *const ir_call_conv_dsc, copy_stack_ptr: *mut c_int) -> i32
 {
+    unsafe {
     let mut j: i32;
     let mut n: i32;
     let mut type_: ir_type;
@@ -27817,11 +28104,13 @@ pub unsafe fn ir_call_used_stack(ctx: *mut ir_ctx, insn: *mut ir_insn, cc: *cons
     *copy_stack_ptr = copy_stack;
 
     return used_stack;
+    }
 }
 
 /// ir_emit_arguments (ir_emit_x86.h:27341-27908).
-pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, proto: *const ir_proto_t, cc: *const ir_call_conv_dsc, tmp_reg: ir_reg) -> i32
+pub fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, proto: *const ir_proto_t, cc: *const ir_call_conv_dsc, tmp_reg: ir_reg) -> i32
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut j: i32;
@@ -28358,11 +28647,13 @@ pub unsafe fn ir_emit_arguments(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     }
 
     return used_stack;
+    }
 }
 
 /// ir_emit_call_ex (ir_emit_x86.h:27910-28098).
-pub unsafe fn ir_emit_call_ex(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, proto: *const ir_proto_t, cc: *const ir_call_conv_dsc, used_stack: i32)
+pub fn ir_emit_call_ex(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, proto: *const ir_proto_t, cc: *const ir_call_conv_dsc, used_stack: i32)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut def_reg: ir_reg;
@@ -28533,20 +28824,24 @@ dasm_put(Dst, 28121, tmp_reg as c_int);
             }
         }
     }
+    }
 }
 
 /// ir_emit_call (ir_emit_x86.h:28100-28106).
-pub unsafe fn ir_emit_call(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_call(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let proto: *const ir_proto_t = ir_call_proto(ctx, insn);
     let cc: *const ir_call_conv_dsc = ir_get_call_conv_dsc(if php_zend_type_core::ptr_is_absent(proto.is_null()) { IR_CC_DEFAULT } else { (*proto).flags as u32 });
     let used_stack: i32 = ir_emit_arguments(ctx, def, insn, proto, cc, (*(*ctx).regs.offset(def as isize))[1]);
     ir_emit_call_ex(ctx, def, insn, proto, cc, used_stack);
+    }
 }
 
 /// ir_emit_tailcall (ir_emit_x86.h:28108-28274).
-pub unsafe fn ir_emit_tailcall(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_tailcall(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let proto: *const ir_proto_t = ir_call_proto(ctx, insn);
@@ -28704,11 +28999,13 @@ dasm_put(Dst, 28238, tmp_reg as c_int);
                 }
         }
     }
+    }
 }
 
 /// ir_emit_ijmp (ir_emit_x86.h:28276-28414).
-pub unsafe fn ir_emit_ijmp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_ijmp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[2];
@@ -28835,11 +29132,13 @@ dasm_put(Dst, 28333);
                 }
             }
     }
+    }
 }
 
 /// ir_emit_guard_jcc (ir_emit_x86.h:28416-28877).
-pub unsafe fn ir_emit_guard_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_block: u32, op: u8, addr: *mut c_void, int_cmp: bool, after_op: bool) -> bool
+pub fn ir_emit_guard_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_block: u32, op: u8, addr: *mut c_void, int_cmp: bool, after_op: bool) -> bool
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let next_insn: *mut ir_insn = (*ctx).ir_base.offset((def + 1) as isize);
@@ -29247,11 +29546,13 @@ pub unsafe fn ir_emit_guard_jcc(ctx: *mut ir_ctx, b: u32, def: ir_ref, next_bloc
         }
     }
     return false;
+    }
 }
 
 /// ir_emit_guard (ir_emit_x86.h:28879-29183).
-pub unsafe fn ir_emit_guard(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
+pub fn ir_emit_guard(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut op2_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[2];
@@ -29557,11 +29858,13 @@ dasm_put(Dst, 28482);
         dasm_put(Dst, 28491);
     return false;
     }
+    }
 }
 
 /// ir_emit_guard_cmp_int (ir_emit_x86.h:29185-29257).
-pub unsafe fn ir_emit_guard_cmp_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
+pub fn ir_emit_guard_cmp_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let cmp_insn: *mut ir_insn = (*ctx).ir_base.offset((*insn).op2 as isize);
@@ -29627,11 +29930,13 @@ dasm_put(Dst, 28482);
     }
 
     return ir_emit_guard_jcc(ctx, b, def, next_block, op as u8, addr, true, false);
+    }
 }
 
 /// ir_emit_guard_cmp_fp (ir_emit_x86.h:29259-29272).
-pub unsafe fn ir_emit_guard_cmp_fp(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
+pub fn ir_emit_guard_cmp_fp(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
 {
+    unsafe {
     let mut op: ir_op = ir_emit_cmp_fp_common(ctx, def, (*insn).op2, (*ctx).ir_base.offset((*insn).op2 as isize));
     let addr: *mut c_void = ir_jmp_addr(ctx, insn, (*ctx).ir_base.offset((*insn).op3 as isize));
 
@@ -29643,21 +29948,25 @@ pub unsafe fn ir_emit_guard_cmp_fp(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: 
         }
     }
     return ir_emit_guard_jcc(ctx, b, def, next_block, op as u8, addr, false, false);
+    }
 }
 
 /// ir_emit_guard_test_int (ir_emit_x86.h:29274-29281).
-pub unsafe fn ir_emit_guard_test_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
+pub fn ir_emit_guard_test_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
 {
+    unsafe {
     let addr: *mut c_void = ir_jmp_addr(ctx, insn, (*ctx).ir_base.offset((*insn).op3 as isize));
     let op: ir_op = if (*insn).op == IR_GUARD { IR_EQ as ir_op } else { IR_NE as ir_op };
 
     ir_emit_test_int_common(ctx, def, (*insn).op2, op);
     return ir_emit_guard_jcc(ctx, b, def, next_block, op as u8, addr, true, false);
+    }
 }
 
 /// ir_emit_guard_jcc_int (ir_emit_x86.h:29283-29292).
-pub unsafe fn ir_emit_guard_jcc_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
+pub fn ir_emit_guard_jcc_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn, next_block: u32) -> bool
 {
+    unsafe {
     let addr: *mut c_void = ir_jmp_addr(ctx, insn, (*ctx).ir_base.offset((*insn).op3 as isize));
     let mut op: ir_op = (*(*ctx).ir_base.offset((*insn).op2 as isize)).op as ir_op;
 
@@ -29665,11 +29974,13 @@ pub unsafe fn ir_emit_guard_jcc_int(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn:
         op ^= 1; // reverse
     }
     return ir_emit_guard_jcc(ctx, b, def, next_block, op as u8, addr, true, true);
+    }
 }
 
 /// ir_emit_guard_overflow (ir_emit_x86.h:29294-29327).
-pub unsafe fn ir_emit_guard_overflow(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn) -> bool
+pub fn ir_emit_guard_overflow(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn: *mut ir_insn) -> bool
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut type_: ir_type;
@@ -29696,6 +30007,7 @@ pub unsafe fn ir_emit_guard_overflow(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn
         }
     }
     return false;
+    }
 }
 
 
@@ -29705,8 +30017,9 @@ pub unsafe fn ir_emit_guard_overflow(ctx: *mut ir_ctx, b: u32, def: ir_ref, insn
 pub const IR_HAS_FP_RET_SLOT: u32 = 1 << 10;
 
 /// ir_emit_lea (ir_emit_x86.h:29328-29478).
-pub unsafe fn ir_emit_lea(ctx: *mut ir_ctx, def: ir_ref, type_: ir_type)
+pub fn ir_emit_lea(ctx: *mut ir_ctx, def: ir_ref, type_: ir_type)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -29847,11 +30160,13 @@ pub unsafe fn ir_emit_lea(ctx: *mut ir_ctx, def: ir_ref, type_: ir_type)
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_tls (ir_emit_x86.h:29480-29537).
-pub unsafe fn ir_emit_tls(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_tls(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
@@ -29893,11 +30208,13 @@ dasm_put(Dst, 28673, reg as c_int, reg as c_int, reg as c_int, (*insn).op2, reg 
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, IR_ADDR as ir_type, def, reg);
     }
+    }
 }
 
 /// ir_emit_sse_sqrt (ir_emit_x86.h:29539-29575).
-pub unsafe fn ir_emit_sse_sqrt(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_sse_sqrt(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut op3_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[3];
@@ -29931,11 +30248,13 @@ pub unsafe fn ir_emit_sse_sqrt(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_sse_round (ir_emit_x86.h:29577-29615).
-pub unsafe fn ir_emit_sse_round(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, round_op: c_int)
+pub fn ir_emit_sse_round(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn, round_op: c_int)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
     let mut op3_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[3];
@@ -29970,11 +30289,13 @@ pub unsafe fn ir_emit_sse_round(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_ins
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_exitcall (ir_emit_x86.h:29617-29743).
-pub unsafe fn ir_emit_exitcall(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+pub fn ir_emit_exitcall(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
+    unsafe {
     let data = (*ctx).data as *mut ir_backend_data;
     let cc: *const ir_call_conv_dsc = &ir_call_conv_x86_64_sysv;
     let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
@@ -30079,11 +30400,13 @@ dasm_put(Dst, 29062);
     if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
         ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
     }
+    }
 }
 
 /// ir_emit_param_move (ir_emit_x86.h:29745-29773).
-pub unsafe fn ir_emit_param_move(ctx: *mut ir_ctx, type_: u8, from_reg: ir_reg, to_reg: ir_reg, to: ir_ref, mut offset: i32)
+pub fn ir_emit_param_move(ctx: *mut ir_ctx, type_: u8, from_reg: ir_reg, to_reg: ir_reg, to: ir_ref, mut offset: i32)
 {
+    unsafe {
     let fp: ir_reg = if php_zend_type_core::flags_any_set((*ctx).flags, IR_USE_FRAME_POINTER) { IR_REG_FRAME_POINTER } else { IR_REG_STACK_POINTER };
 
     offset = ir_spill_pos_to_offset(&*(ctx), offset);
@@ -30110,11 +30433,13 @@ pub unsafe fn ir_emit_param_move(ctx: *mut ir_ctx, type_: u8, from_reg: ir_reg, 
             ir_emit_load_mem_fp(ctx, type_ as ir_type, to_reg, ir_mem_bo(fp, offset));
         }
     }
+    }
 }
 
 /// ir_emit_load_params (ir_emit_x86.h:29775-29851).
-pub unsafe fn ir_emit_load_params(ctx: *mut ir_ctx)
+pub fn ir_emit_load_params(ctx: *mut ir_ctx)
 {
+    unsafe {
     let use_list: *mut ir_use_list = (*ctx).use_lists.add(1);
     let mut insn: *mut ir_insn;
     let mut i: ir_ref;
@@ -30193,6 +30518,7 @@ pub unsafe fn ir_emit_load_params(ctx: *mut ir_ctx)
         }
         i += 1; p = p.add(1);
     } }
+    }
 }
 
 /// ir_get_free_reg (ir_emit_x86.h:29853-29863).
@@ -30209,8 +30535,9 @@ pub fn ir_get_free_reg(type_: ir_type, mut available: ir_regset) -> ir_reg
 }
 
 /// ir_fix_dessa_tmps (ir_emit_x86.h:29865-29893).
-pub unsafe fn ir_fix_dessa_tmps(ctx: *mut ir_ctx, type_: u8, from: ir_ref, to: ir_ref, dessa_from_block: *mut c_void) -> c_int
+pub fn ir_fix_dessa_tmps(ctx: *mut ir_ctx, type_: u8, from: ir_ref, to: ir_ref, dessa_from_block: *mut c_void) -> c_int
 {
+    unsafe {
     let ref_: ir_ref = (*(*ctx).cfg_blocks.offset(dessa_from_block as isize)).end;
 
     if php_zend_type_core::value_is_zero(to) {
@@ -30237,11 +30564,13 @@ pub unsafe fn ir_fix_dessa_tmps(ctx: *mut ir_ctx, type_: u8, from: ir_ref, to: i
         }
     }
     return 1;
+    }
 }
 
 /// ir_allocate_unique_spill_slots (ir_emit_x86.h:29980-30201).
-pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
+pub fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
 {
+    unsafe {
     let mut b: u32;
     let mut bb: *mut ir_block;
     let mut insn: *mut ir_insn;
@@ -30573,6 +30902,7 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
     (*ctx).used_preserved_regs = (*ctx).fixed_save_regset;
     (*ctx).flags |= IR_NO_STACK_COMBINE;
     ir_fix_stack_frame(ctx);
+    }
 }
 
 
@@ -30624,7 +30954,8 @@ struct ir_loader_add_label_layout {
 }
 
 /// _ir_next_block (ir_emit_x86.h:30292-30301).
-pub unsafe fn _ir_next_block(ctx: *mut ir_ctx, mut _b: u32) -> u32 {
+pub fn _ir_next_block(ctx: *mut ir_ctx, mut _b: u32) -> u32 {
+    unsafe {
     _b += 1;
     let mut b = *(*ctx).cfg_schedule.add(_b as usize);
     /* Check for empty ENTRY block */
@@ -30637,13 +30968,15 @@ pub unsafe fn _ir_next_block(ctx: *mut ir_ctx, mut _b: u32) -> u32 {
         b = *(*ctx).cfg_schedule.add(_b as usize);
     }
     b
+    }
 }
 
 /// ir_emit_code (ir_emit_x86.h:30303-31064).
-pub unsafe fn ir_emit_code(
+pub fn ir_emit_code(
     ctx: *mut ir_ctx,
     size_ptr: *mut usize,
 ) -> *mut c_void {
+    unsafe {
     let mut _b: u32;
     let mut b: u32;
     let mut n: u32;
@@ -31541,16 +31874,18 @@ pub unsafe fn ir_emit_code(
 
     (*ctx).data = core::ptr::null_mut();
     entry
+    }
 }
 
 /// ir_emit_exitgroup (ir_emit_x86.h:31066-31128).
-pub unsafe fn ir_emit_exitgroup(
+pub fn ir_emit_exitgroup(
     first_exit_point: u32,
     exit_points_per_group: u32,
     exit_addr: *const c_void,
     code_buffer: *mut ir_code_buffer,
     size_ptr: *mut usize,
 ) -> *const c_void {
+    unsafe {
     let mut entry: *mut c_void;
     let mut size: usize = 0;
     let mut i: u32;
@@ -31629,23 +31964,27 @@ pub unsafe fn ir_emit_exitgroup(
 
     *size_ptr = size;
     entry as *const c_void
+    }
 }
 
 /// ir_needs_thunk (ir_emit_x86.h:31130-31133).
-pub unsafe fn ir_needs_thunk(
+pub fn ir_needs_thunk(
     code_buffer: *const ir_code_buffer,
     addr: *mut c_void,
 ) -> bool {
+    unsafe {
     core::mem::size_of::<*mut c_void>() == 8
         && !ir_may_use_32bit_addr(code_buffer as *mut ir_code_buffer, addr)
+    }
 }
 
 /// ir_emit_thunk (ir_emit_x86.h:31135-31187).
-pub unsafe fn ir_emit_thunk(
+pub fn ir_emit_thunk(
     code_buffer: *mut ir_code_buffer,
     addr: *mut c_void,
     size_ptr: *mut usize,
 ) -> *mut c_void {
+    unsafe {
     let entry: *mut c_void;
     let mut size: usize = 0;
     let mut dasm_state: *mut dasm_State = core::ptr::null_mut();
@@ -31700,10 +32039,12 @@ pub unsafe fn ir_emit_thunk(
     ir_mem_flush(entry, size);
 
     entry
+    }
 }
 
 /// ir_fix_thunk (ir_emit_x86.h:31189-31209).
-pub unsafe fn ir_fix_thunk(thunk_entry: *mut c_void, addr: *mut c_void) {
+pub fn ir_fix_thunk(thunk_entry: *mut c_void, addr: *mut c_void) {
+    unsafe {
     let code = thunk_entry as *mut u8;
 
     if core::mem::size_of::<*mut c_void>() == 8
@@ -31722,5 +32063,6 @@ pub unsafe fn ir_fix_thunk(thunk_entry: *mut c_void, addr: *mut c_void) {
             addr_ptr,
             (addr as *mut u8).offset_from(code.add(5)) as i32,
         );
+    }
     }
 }

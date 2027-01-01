@@ -187,11 +187,12 @@ unsafe fn ir_strtab_grow_buf(strtab: *mut ir_strtab, len: u32) {
     }
 }
 
-pub unsafe fn ir_strtab_init(
+pub fn ir_strtab_init(
     strtab: *mut ir_strtab,
     size: u32,
     buf_size: u32,
 ) {
+    unsafe {
     debug_assert!(php_zend_type_core::value_is_positive(size)); // IR_ASSERT(php_zend_type_core::value_is_positive(size))
     let hash_size = ir_strtab_hash_size(size);
     let data = ir_mem_malloc(
@@ -218,13 +219,15 @@ pub unsafe fn ir_strtab_init(
         (*strtab).buf_size = 0;
         (*strtab).buf_top = 0;
     }
+    }
 }
 
-pub unsafe fn ir_strtab_find(
+pub fn ir_strtab_find(
     strtab: *const ir_strtab,
     str_: *const c_char,
     len: u32,
 ) -> ir_ref {
+    unsafe {
     let h = ir_str_hash(str_, len as usize);
     let data = (*strtab).data as *const c_char;
     let mut pos = *slot(&mut *(data as *mut c_char), h, (*strtab).mask);
@@ -242,14 +245,16 @@ pub unsafe fn ir_strtab_find(
         pos = (*p).next;
     }
     0
+    }
 }
 
-pub unsafe fn ir_strtab_lookup(
+pub fn ir_strtab_lookup(
     strtab: *mut ir_strtab,
     mut str_: *const c_char,
     len: u32,
     val: ir_ref,
 ) -> ir_ref {
+    unsafe {
     let mut h = ir_str_hash(str_, len as usize);
     let mut data = (*strtab).data as *mut c_char;
     let mut pos = *slot(&mut *(data), h, (*strtab).mask);
@@ -301,30 +306,36 @@ pub unsafe fn ir_strtab_lookup(
     *slot(&mut *(data), h, 0) = pos;
     (*p).val = val;
     val
+    }
 }
 
 
 
-pub unsafe fn ir_strtab_str(
+pub fn ir_strtab_str(
     strtab: *const ir_strtab,
     idx: ir_ref,
 ) -> *const c_char {
+    unsafe {
     debug_assert!(php_zend_type_core::value_is_nonnegative(idx) && (idx as u32) < (*strtab).count);
     (*((*strtab).data as *const ir_strtab_bucket).add(idx as usize)).str_
+    }
 }
 
-pub unsafe fn ir_strtab_strl(
+pub fn ir_strtab_strl(
     strtab: *const ir_strtab,
     idx: ir_ref,
     len: *mut usize,
 ) -> *const c_char {
+    unsafe {
     let b = ((*strtab).data as *const ir_strtab_bucket).add(idx as usize);
     debug_assert!(php_zend_type_core::value_is_nonnegative(idx) && (idx as u32) < (*strtab).count);
     *len = (*b).len as usize;
     (*b).str_
+    }
 }
 
-pub unsafe fn ir_strtab_free(strtab: *mut ir_strtab) {
+pub fn ir_strtab_free(strtab: *mut ir_strtab) {
+    unsafe {
     let hash_size = (-((*strtab).mask as i32)) as u32;
     let data = ((*strtab).data as *mut c_char)
         .sub(hash_size as usize * ::core::mem::size_of::<u32>());
@@ -333,6 +344,7 @@ pub unsafe fn ir_strtab_free(strtab: *mut ir_strtab) {
     if php_zend_type_core::ptr_is_present((*strtab).buf.is_null()) {
         ir_mem_free((*strtab).buf as *mut c_void);
         (*strtab).buf = ::core::ptr::null_mut();
+    }
     }
 }
 

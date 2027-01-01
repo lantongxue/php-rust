@@ -179,10 +179,11 @@ pub type _zend_optimizer_ctx = php_zend_layout::ZendOptimizerCtx<HashTable, zend
 pub type zend_optimizer_ctx = _zend_optimizer_ctx;
 pub const ZEND_NOP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_JMP: ::core::ffi::c_int = 42 as ::core::ffi::c_int;
-pub unsafe fn zend_optimizer_nop_removal(
+pub fn zend_optimizer_nop_removal(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
@@ -452,6 +453,7 @@ pub unsafe fn zend_optimizer_nop_removal(
     }
     if use_heap {
         _efree(shiftlist as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub const ZEND_MM_CHUNK_SIZE: size_t =

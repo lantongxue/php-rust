@@ -448,7 +448,8 @@ unsafe fn _zend_hash_append_ptr_ex(
 use php_zend_helpers::_zend_hash_append_ptr;
 
 pub const ADLER32_INIT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe fn create_persistent_script() -> *mut zend_persistent_script {
+pub fn create_persistent_script() -> *mut zend_persistent_script {
+    unsafe {
     let mut persistent_script: *mut zend_persistent_script = (if false {
         if ::core::mem::size_of::<zend_persistent_script>() as usize <= 8 as usize {
             _emalloc_8()
@@ -538,11 +539,13 @@ pub unsafe fn create_persistent_script() -> *mut zend_persistent_script {
         false,
     );
     return persistent_script;
+    }
 }
-pub unsafe fn free_persistent_script(
+pub fn free_persistent_script(
     mut persistent_script: *mut zend_persistent_script,
     mut destroy_elements: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(destroy_elements) {
         (*persistent_script).script.function_table.nNumUsed = 0 as uint32_t;
         (*persistent_script).script.class_table.nNumUsed = 0 as uint32_t;
@@ -559,12 +562,14 @@ pub unsafe fn free_persistent_script(
     }
     zend_accel_free_delayed_early_binding_list(persistent_script);
     _efree(persistent_script as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zend_accel_move_user_functions(
+pub fn zend_accel_move_user_functions(
     mut src: *mut HashTable,
     mut count: uint32_t,
     mut script: *mut zend_script,
 ) {
+    unsafe {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut end: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut dst: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -604,12 +609,14 @@ pub unsafe fn zend_accel_move_user_functions(
         p = p.offset(1);
     }
     (*src).pDestructor = orig_dtor;
+    }
 }
-pub unsafe fn zend_accel_move_user_classes(
+pub fn zend_accel_move_user_classes(
     mut src: *mut HashTable,
     mut count: uint32_t,
     mut script: *mut zend_script,
 ) {
+    unsafe {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut end: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut dst: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -651,6 +658,7 @@ pub unsafe fn zend_accel_move_user_classes(
         p = p.offset(1);
     }
     (*src).pDestructor = orig_dtor;
+    }
 }
 #[inline(always)]
 unsafe fn _zend_accel_function_hash_copy(
@@ -842,9 +850,10 @@ unsafe fn zend_accel_class_hash_copy_notify(
 ) {
     _zend_accel_class_hash_copy(target, source, true);
 }
-pub unsafe fn zend_accel_build_delayed_early_binding_list(
+pub fn zend_accel_build_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
+    unsafe {
     let mut op_array: *mut zend_op_array = &raw mut (*persistent_script).script.main_op_array;
     if php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_EARLY_BINDING as uint32_t) {
         return;
@@ -1055,10 +1064,12 @@ pub unsafe fn zend_accel_build_delayed_early_binding_list(
         }
         opline_0 = opline_0.offset(1);
     }
+    }
 }
-pub unsafe fn zend_accel_finalize_delayed_early_binding_list(
+pub fn zend_accel_finalize_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*persistent_script).num_early_bindings) {
         return;
     }
@@ -1090,10 +1101,12 @@ pub unsafe fn zend_accel_finalize_delayed_early_binding_list(
         }
         opline = opline.offset(1);
     }
+    }
 }
-pub unsafe fn zend_accel_free_delayed_early_binding_list(
+pub fn zend_accel_free_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*persistent_script).num_early_bindings) {
         let mut i: uint32_t = 0 as uint32_t;
         while i < (*persistent_script).num_early_bindings {
@@ -1107,6 +1120,7 @@ pub unsafe fn zend_accel_free_delayed_early_binding_list(
         _efree((*persistent_script).early_bindings as *mut ::core::ffi::c_void);
         (*persistent_script).early_bindings = ::core::ptr::null_mut::<zend_early_binding>();
         (*persistent_script).num_early_bindings = 0 as uint32_t;
+    }
     }
 }
 unsafe fn zend_accel_do_delayed_early_binding(
@@ -1269,10 +1283,11 @@ unsafe fn zend_accel_do_delayed_early_binding(
     (*compiler_globals.as_ptr()).compiled_filename = orig_compiled_filename;
     (*compiler_globals.as_ptr()).in_compilation = orig_in_compilation;
 }
-pub unsafe fn zend_accel_load_script(
+pub fn zend_accel_load_script(
     mut persistent_script: *mut zend_persistent_script,
     mut from_shared_memory: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
+    unsafe {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     op_array = (if false {
         if ::core::mem::size_of::<zend_op_array>() as usize <= 8 as usize {
@@ -1408,14 +1423,16 @@ pub unsafe fn zend_accel_load_script(
         free_persistent_script(persistent_script, 0 as ::core::ffi::c_int);
     }
     return op_array;
+    }
 }
 pub const ADLER32_BASE: ::core::ffi::c_int = 65521 as ::core::ffi::c_int;
 pub const ADLER32_NMAX: ::core::ffi::c_int = 5552 as ::core::ffi::c_int;
-pub unsafe fn zend_adler32(
+pub fn zend_adler32(
     mut checksum: ::core::ffi::c_uint,
     mut buf: *mut ::core::ffi::c_uchar,
     mut len: uint32_t,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut s1: ::core::ffi::c_uint = checksum & 0xffff as ::core::ffi::c_uint;
     let mut s2: ::core::ffi::c_uint =
         checksum >> 16 as ::core::ffi::c_int & 0xffff as ::core::ffi::c_uint;
@@ -1450,6 +1467,7 @@ pub unsafe fn zend_adler32(
         s2 = s2.wrapping_rem(ADLER32_BASE as ::core::ffi::c_uint);
     }
     return s2 << 16 as ::core::ffi::c_int | s1;
+    }
 }
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

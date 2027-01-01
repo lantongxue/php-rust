@@ -925,16 +925,18 @@ unsafe fn zend_bitset_equal(
     ) == 0 as ::core::ffi::c_int;
 }
 #[inline]
-pub unsafe fn zend_bitset_copy(
+pub fn zend_bitset_copy(
     mut set1: zend_bitset,
     mut set2: zend_bitset,
     mut len: uint32_t,
 ) {
+    unsafe {
     memcpy(
         set1 as *mut ::core::ffi::c_void,
         set2 as *const ::core::ffi::c_void,
         (len as size_t).wrapping_mul(ZEND_BITSET_ELM_SIZE as size_t),
     );
+    }
 }
 use php_zend_helpers::zend_bitset_union;
 

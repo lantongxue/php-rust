@@ -518,10 +518,11 @@ unsafe fn replace_by_const_or_qm_assign(
         zend_optimizer_update_op1_const(op_array, opline as *mut zend_op, result);
     };
 }
-pub unsafe fn zend_optimizer_pass1(
+pub fn zend_optimizer_pass1(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
+    unsafe {
     let mut opline: *mut zend_op = (*op_array).opcodes as *mut zend_op;
     let mut end: *mut zend_op = opline.offset((*op_array).last as isize);
     let mut collect_constants: bool =
@@ -1256,5 +1257,6 @@ pub unsafe fn zend_optimizer_pass1(
             _ => {}
         }
         opline = opline.offset(1);
+    }
     }
 }

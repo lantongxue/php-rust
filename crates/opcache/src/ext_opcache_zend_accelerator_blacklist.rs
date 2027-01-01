@@ -261,7 +261,8 @@ pub static accel_blacklist: php_zend_helpers::SyncCell<zend_blacklist> = php_zen
     pos: 0,
     regexp_list: ::core::ptr::null::<zend_regexp_list>() as *mut zend_regexp_list,
 });
-pub unsafe fn zend_accel_blacklist_init(mut blacklist: *mut zend_blacklist) {
+pub fn zend_accel_blacklist_init(mut blacklist: *mut zend_blacklist) {
+    unsafe {
     (*blacklist).pos = 0 as ::core::ffi::c_int;
     (*blacklist).size = ZEND_BLACKLIST_BLOCK_SIZE;
     if php_zend_type_core::ptr_is_present((*blacklist).entries.is_null()) {
@@ -278,6 +279,7 @@ pub unsafe fn zend_accel_blacklist_init(mut blacklist: *mut zend_blacklist) {
         );
     }
     (*blacklist).regexp_list = ::core::ptr::null_mut::<zend_regexp_list>();
+    }
 }
 unsafe fn blacklist_report_regexp_error(
     mut pcre_error: *const ::core::ffi::c_char,
@@ -457,7 +459,8 @@ unsafe fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend_blacklist)
         }
     }
 }
-pub unsafe fn zend_accel_blacklist_shutdown(mut blacklist: *mut zend_blacklist) {
+pub fn zend_accel_blacklist_shutdown(mut blacklist: *mut zend_blacklist) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*blacklist).entries.is_null()) {
         return;
     }
@@ -478,6 +481,7 @@ pub unsafe fn zend_accel_blacklist_shutdown(mut blacklist: *mut zend_blacklist) 
             it = (*it).next;
             free(temp as *mut ::core::ffi::c_void);
         }
+    }
     }
 }
 #[inline]
@@ -591,10 +595,11 @@ unsafe fn zend_accel_blacklist_loadone(
         free(blacklist_path as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn zend_accel_blacklist_load(
+pub fn zend_accel_blacklist_load(
     mut blacklist: *mut zend_blacklist,
     mut filename: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut globbuf: php_glob_t = php_glob_t {
         gl_pathc: 0,
         gl_matchc: 0,
@@ -632,12 +637,14 @@ pub unsafe fn zend_accel_blacklist_load(
         php_globfree(&raw mut globbuf);
     }
     zend_accel_blacklist_update_regexp(blacklist);
+    }
 }
-pub unsafe fn zend_accel_blacklist_is_blacklisted(
+pub fn zend_accel_blacklist_is_blacklisted(
     mut blacklist: *mut zend_blacklist,
     mut verify_path: *mut ::core::ffi::c_char,
     mut verify_path_len: size_t,
 ) -> bool {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut regexp_list_it: *mut zend_regexp_list = (*blacklist).regexp_list;
     let mut mctx: *mut pcre2_match_context_8 = php_pcre_mctx();
@@ -669,12 +676,14 @@ pub unsafe fn zend_accel_blacklist_is_blacklisted(
         }
     }
     return php_zend_type_core::value_is_nonzero(ret);
+    }
 }
-pub unsafe fn zend_accel_blacklist_apply(
+pub fn zend_accel_blacklist_apply(
     mut blacklist: *mut zend_blacklist,
     mut func: blacklist_apply_func_arg_t,
     mut argument: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*blacklist).pos {
@@ -683,6 +692,7 @@ pub unsafe fn zend_accel_blacklist_apply(
             argument as *mut zval,
         );
         i += 1;
+    }
     }
 }
 pub const PCRE2_NO_AUTO_CAPTURE: ::core::ffi::c_uint = 0x2000 as ::core::ffi::c_uint;

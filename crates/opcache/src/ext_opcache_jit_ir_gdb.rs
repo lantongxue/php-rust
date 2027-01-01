@@ -656,7 +656,8 @@ unsafe fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
     true
 }
 
-pub unsafe fn ir_gdb_unregister_all() {
+pub fn ir_gdb_unregister_all() {
+    unsafe {
     __jit_debug_descriptor.action_flag = IR_GDBJIT_UNREGISTER;
     loop {
         let entry = __jit_debug_descriptor.first_entry;
@@ -673,17 +674,19 @@ pub unsafe fn ir_gdb_unregister_all() {
 
         free(entry as *mut c_void);
     }
+    }
 }
 
 
 
-pub unsafe fn ir_gdb_register(
+pub fn ir_gdb_register(
     name: *const c_char,
     start: *const c_void,
     size: usize,
     sp_offset: u32,
     sp_adjustment: u32,
 ) -> c_int {
+    unsafe {
     let mut ctx: ir_gdbjit_ctx = ::core::mem::zeroed();
 
     ctx.mcaddr = start as usize;
@@ -698,6 +701,7 @@ pub unsafe fn ir_gdb_register(
         &raw const ctx.obj as *const c_void,
         ctx.objsize,
     ) as c_int
+    }
 }
 
 

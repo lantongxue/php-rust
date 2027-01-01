@@ -25,7 +25,8 @@ extern "C" {
     static mut stderr: *mut libc::FILE;
 }
 
-pub unsafe fn ir_dump(ctx: *const ir_ctx, f: *mut libc::FILE) {
+pub fn ir_dump(ctx: *const ir_ctx, f: *mut libc::FILE) {
+    unsafe {
     let mut i: ir_ref;
     let mut insn: *mut ir_insn;
 
@@ -90,6 +91,7 @@ pub unsafe fn ir_dump(ctx: *const ir_ctx, f: *mut libc::FILE) {
         fprintf(f, c"\n".as_ptr());
         i += 1;
         insn = insn.add(1);
+    }
     }
 }
 
@@ -290,7 +292,8 @@ unsafe fn ir_dump_cfg_block(ctx: *mut ir_ctx, f: *mut libc::FILE, b: u32, bb: *m
 
 
 
-pub unsafe fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::FILE) {
+pub fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::FILE) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*ctx).live_intervals.is_null()) {
         return;
     }
@@ -493,9 +496,11 @@ pub unsafe fn ir_dump_live_ranges(ctx: *const ir_ctx, f: *mut libc::FILE) {
         i += 1;
     }
     fprintf(f, c"}\n".as_ptr());
+    }
 }
 
-pub unsafe fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE) {
+pub fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE) {
+    unsafe {
     fprintf(f, c"{\n".as_ptr());
     let mut i: ir_ref = IR_UNUSED + 1;
     let mut insn = (*ctx).ir_base.offset(-(i as isize));
@@ -937,4 +942,5 @@ pub unsafe fn ir_dump_codegen(ctx: *const ir_ctx, f: *mut libc::FILE) {
         _b += 1;
     }
     fprintf(f, c"}\n".as_ptr());
+    }
 }

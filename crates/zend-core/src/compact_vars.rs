@@ -190,7 +190,8 @@ pub const IS_CV: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::
 pub const ZEND_ROPE_INIT: ::core::ffi::c_int = 54 as ::core::ffi::c_int;
 use php_zend_helpers::zend_string_release_ex;
 
-pub unsafe fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_array) {
+pub fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_array) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut i: ::core::ffi::c_int = 0;
     let mut use_heap1: bool = false;
@@ -745,6 +746,7 @@ pub unsafe fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_array) {
     );
     if use_heap2 {
         _efree(vars_map as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;

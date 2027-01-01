@@ -434,10 +434,12 @@ use php_zend_helpers::zend_call_known_instance_method;
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
 #[inline(always)]
-pub unsafe fn zend_get_object_type_uc(
+pub fn zend_get_object_type_uc(
     mut ce: *const zend_class_entry,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     return zend_get_object_type_case(ce, true_0 != 0);
+    }
 }
 use php_zend_helpers::zend_string_falloc;
 
@@ -843,15 +845,18 @@ unsafe fn i_get_exception_base(mut object: *const zend_object) -> *mut zend_clas
         zend_ce_error.get()
     };
 }
-pub unsafe fn zend_get_exception_base(
+pub fn zend_get_exception_base(
     mut object: *const zend_object,
 ) -> *mut zend_class_entry {
+    unsafe {
     return i_get_exception_base(object);
+    }
 }
-pub unsafe fn zend_exception_set_previous(
+pub fn zend_exception_set_previous(
     mut exception: *mut zend_object,
     mut add_previous: *mut zend_object,
 ) {
+    unsafe {
     let mut previous: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ancestor: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ex: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -956,8 +961,10 @@ pub unsafe fn zend_exception_set_previous(
         }
     }
     zend_object_release(add_previous);
+    }
 }
-pub unsafe fn zend_exception_save() {
+pub fn zend_exception_save() {
+    unsafe {
     if crate::zend_type_core::exception_save_link(crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).prev_exception.is_null())) {
         zend_exception_set_previous((*executor_globals.as_ptr()).exception, (*executor_globals.as_ptr()).prev_exception);
     }
@@ -965,8 +972,10 @@ pub unsafe fn zend_exception_save() {
         (*executor_globals.as_ptr()).prev_exception = (*executor_globals.as_ptr()).exception;
     }
     (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
+    }
 }
-pub unsafe fn zend_exception_restore() {
+pub fn zend_exception_restore() {
+    unsafe {
     if crate::zend_type_core::exception_restore_decision(
         crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).prev_exception.is_null()),
         crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()),
@@ -985,6 +994,7 @@ pub unsafe fn zend_exception_restore() {
             (*executor_globals.as_ptr()).exception = (*executor_globals.as_ptr()).prev_exception;
         }
         (*executor_globals.as_ptr()).prev_exception = ::core::ptr::null_mut::<zend_object>();
+    }
     }
 }
 #[inline(always)]
@@ -1007,7 +1017,8 @@ unsafe fn is_handle_exception_set() -> bool {
         (*(*execute_data).opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION,
     );
 }
-pub unsafe fn zend_throw_exception_internal(mut exception: *mut zend_object) {
+pub fn zend_throw_exception_internal(mut exception: *mut zend_object) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present(exception.is_null()) {
         let mut previous: *const zend_object = (*executor_globals.as_ptr()).exception;
         if crate::zend_type_core::throw_internal_discard(
@@ -1066,8 +1077,10 @@ pub unsafe fn zend_throw_exception_internal(mut exception: *mut zend_object) {
     (*executor_globals.as_ptr()).opline_before_exception = (*(*executor_globals.as_ptr()).current_execute_data).opline;
     (*(*executor_globals.as_ptr()).current_execute_data).opline =
         &raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op;
+    }
 }
-pub unsafe fn zend_clear_exception() {
+pub fn zend_clear_exception() {
+    unsafe {
     let mut exception: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     if crate::zend_type_core::exception_clear_release_prev(crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).prev_exception.is_null())) {
         zend_object_release((*executor_globals.as_ptr()).prev_exception);
@@ -1081,6 +1094,7 @@ pub unsafe fn zend_clear_exception() {
     zend_object_release(exception);
     if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
         (*(*executor_globals.as_ptr()).current_execute_data).opline = (*executor_globals.as_ptr()).opline_before_exception;
+    }
     }
 }
 unsafe fn zend_update_property_num_checked(
@@ -1231,13 +1245,14 @@ pub fn zim_Exception___clone(
     );
     }
 }
-pub unsafe fn zend_update_exception_properties(
+pub fn zend_update_exception_properties(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut message: *mut zend_string,
     mut code: zend_long,
     mut previous: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1297,6 +1312,7 @@ pub unsafe fn zend_update_exception_properties(
         }
     }
     return SUCCESS;
+    }
 }
 pub fn zim_Exception___construct(
     mut execute_data: *mut zend_execute_data,
@@ -1956,10 +1972,11 @@ unsafe fn _build_trace_string(
     }
     smart_str_appends(str, b")\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-pub unsafe fn zend_trace_to_string(
+pub fn zend_trace_to_string(
     mut trace: *const HashTable,
     mut include_main: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut index: zend_ulong = 0;
     let mut frame: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut num: uint32_t = 0 as uint32_t;
@@ -2033,6 +2050,7 @@ pub unsafe fn zend_trace_to_string(
     } else {
         zend_empty_string.get() as *mut zend_string
     };
+    }
 }
 pub fn zim_Exception_getTraceAsString(
     mut execute_data: *mut zend_execute_data,
@@ -2393,7 +2411,8 @@ unsafe fn zend_init_exception_class_entry(mut ce: *mut zend_class_entry) {
        ;
     (*ce).default_object_handlers = default_exception_handlers.as_ptr();
 }
-pub unsafe fn zend_register_default_exception() {
+pub fn zend_register_default_exception() {
+    unsafe {
     zend_ce_throwable.set(register_class_Throwable(zend_ce_stringable.get()));
     (*zend_ce_throwable.get())
         .c2rust_unnamed_0
@@ -2458,6 +2477,7 @@ pub unsafe fn zend_register_default_exception() {
     (*zend_ce_graceful_exit.as_ptr()).default_object_handlers = &raw const std_object_handlers as *const _;
     (*zend_ce_graceful_exit.as_ptr()).info.internal.builtin_functions =
         ::core::ptr::null::<_zend_function_entry>();
+    }
 }
 unsafe fn zend_throw_exception_zstr(
     mut exception_ce: *mut zend_class_entry,
@@ -2599,10 +2619,11 @@ unsafe extern "C" fn zend_error_va(
     (*zend_error_cb.as_ptr()).expect("non-null function pointer")(type_0, file, lineno, message);
     zend_string_release(message as *mut zend_string);
 }
-pub unsafe fn zend_exception_error(
+pub fn zend_exception_error(
     mut ex: *mut zend_object,
     mut severity: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut exception: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2816,6 +2837,7 @@ pub unsafe fn zend_exception_error(
     }
     zend_object_release(ex);
     return result;
+    }
 }
 pub unsafe extern "C" fn zend_exception_uncaught_error(
     mut format: *const ::core::ffi::c_char,
@@ -2851,7 +2873,8 @@ pub unsafe extern "C" fn zend_exception_uncaught_error(
         &raw mut (*exception_str).val as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe fn zend_throw_exception_object(mut exception: *mut zval) {
+pub fn zend_throw_exception_object(mut exception: *mut zval) {
+    unsafe {
     if crate::zend_type_core::throw_object_missing(
         crate::zend_type_core::ptr_is_absent(exception.is_null()),
         if crate::zend_type_core::ptr_is_absent(exception.is_null()) {
@@ -2881,30 +2904,43 @@ pub unsafe fn zend_throw_exception_object(mut exception: *mut zval) {
         return;
     }
     zend_throw_exception_internal((*exception).value.obj as *mut zend_object);
+    }
 }
-pub unsafe fn zend_create_unwind_exit() -> *mut zend_object {
+pub fn zend_create_unwind_exit() -> *mut zend_object {
+    unsafe {
     return zend_objects_new(zend_ce_unwind_exit.as_ptr());
+    }
 }
-pub unsafe fn zend_create_graceful_exit() -> *mut zend_object {
+pub fn zend_create_graceful_exit() -> *mut zend_object {
+    unsafe {
     return zend_objects_new(zend_ce_graceful_exit.as_ptr());
+    }
 }
-pub unsafe fn zend_throw_unwind_exit() {
+pub fn zend_throw_unwind_exit() {
+    unsafe {
     (*executor_globals.as_ptr()).exception = zend_create_unwind_exit();
     (*executor_globals.as_ptr()).opline_before_exception = (*(*executor_globals.as_ptr()).current_execute_data).opline;
     (*(*executor_globals.as_ptr()).current_execute_data).opline =
         &raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op;
+    }
 }
-pub unsafe fn zend_throw_graceful_exit() {
+pub fn zend_throw_graceful_exit() {
+    unsafe {
     (*executor_globals.as_ptr()).exception = zend_create_graceful_exit();
     (*executor_globals.as_ptr()).opline_before_exception = (*(*executor_globals.as_ptr()).current_execute_data).opline;
     (*(*executor_globals.as_ptr()).current_execute_data).opline =
         &raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op;
+    }
 }
-pub unsafe fn zend_is_unwind_exit(mut ex: *const zend_object) -> bool {
+pub fn zend_is_unwind_exit(mut ex: *const zend_object) -> bool {
+    unsafe {
     return crate::zend_type_core::is_unwind_exit_ce((*ex).ce == zend_ce_unwind_exit.as_ptr());
+    }
 }
-pub unsafe fn zend_is_graceful_exit(mut ex: *const zend_object) -> bool {
+pub fn zend_is_graceful_exit(mut ex: *const zend_object) -> bool {
+    unsafe {
     return crate::zend_type_core::is_graceful_exit_ce((*ex).ce == zend_ce_graceful_exit.as_ptr());
+    }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6547,14 +6583,16 @@ use php_zend_helpers::smart_str_appendc;
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 #[inline]
-pub unsafe fn zend_observer_error_notify(
+pub fn zend_observer_error_notify(
     mut type_0: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     mut error_lineno: uint32_t,
     mut message: *mut zend_string,
 ) {
+    unsafe {
     if *zend_observer_errors_observed {
         _zend_observer_error_notify(type_0, error_filename, error_lineno, message);
+    }
     }
 }
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;

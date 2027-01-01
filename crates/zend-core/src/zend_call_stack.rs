@@ -333,7 +333,8 @@ use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{fclose, fgets, fopen, getpid};
 
 
-pub unsafe fn zend_call_stack_init() {
+pub fn zend_call_stack_init() {
+    unsafe {
     if !zend_call_stack_get(&raw mut (*executor_globals.as_ptr()).call_stack) {
         (*executor_globals.as_ptr()).call_stack = _zend_call_stack {
             base: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -372,6 +373,7 @@ pub unsafe fn zend_call_stack_init() {
             );
         }
     };
+    }
 }
 unsafe fn zend_call_stack_is_main_thread() -> bool {
     return getpid() == gettid();
@@ -479,7 +481,8 @@ fn zend_call_stack_get_netbsd(mut stack: *mut zend_call_stack) -> bool {
 fn zend_call_stack_get_solaris(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
-pub unsafe fn zend_call_stack_get(mut stack: *mut zend_call_stack) -> bool {
+pub fn zend_call_stack_get(mut stack: *mut zend_call_stack) -> bool {
+    unsafe {
     if zend_call_stack_get_linux(stack) {
         return true_0 != 0;
     }
@@ -505,6 +508,7 @@ pub unsafe fn zend_call_stack_get(mut stack: *mut zend_call_stack) -> bool {
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 pub const RLIM_INFINITY: __rlim_t = -(1 as ::core::ffi::c_int) as __rlim_t;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

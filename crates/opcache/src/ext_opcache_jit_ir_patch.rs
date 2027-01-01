@@ -179,13 +179,14 @@ unsafe fn ir_patch_code(
     ret
 }
 
-pub unsafe fn ir_patch(
+pub fn ir_patch(
     code: *const c_void,
     size: usize,
     mut jmp_table_size: u32,
     from_addr: *const c_void,
     to_addr: *const c_void,
 ) -> c_int {
+    unsafe {
     let mut ret: c_int = 0;
 
     if php_zend_type_core::value_is_nonzero(jmp_table_size) {
@@ -207,4 +208,5 @@ pub unsafe fn ir_patch(
 
     ret += ir_patch_code(code, size, from_addr, to_addr);
     ret
+    }
 }

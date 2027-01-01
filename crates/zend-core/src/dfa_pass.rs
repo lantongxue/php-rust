@@ -455,11 +455,12 @@ pub(crate) unsafe fn zend_ssa_next_use(
 }
 pub const ZEND_FUNC_INDIRECT_VAR_ACCESS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-pub unsafe fn zend_dfa_analyze_op_array(
+pub fn zend_dfa_analyze_op_array(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
     mut ssa: *mut zend_ssa,
 ) -> zend_result {
+    unsafe {
     let mut build_flags: uint32_t = 0;
     if crate::zend_type_core::value_is_nonzero((*op_array).last_try_catch) {
         return FAILURE;
@@ -541,6 +542,7 @@ pub unsafe fn zend_dfa_analyze_op_array(
         zend_dump_ssa_variables(op_array, ssa, 0 as uint32_t);
     }
     return SUCCESS;
+    }
 }
 unsafe fn zend_ssa_remove_nops(
     mut op_array: *mut zend_op_array,
@@ -1151,10 +1153,11 @@ unsafe fn variable_defined_or_used_in_range(
     }
     return false;
 }
-pub unsafe fn zend_dfa_optimize_calls(
+pub fn zend_dfa_optimize_calls(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut func_info: *mut zend_func_info =
         (*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
     let mut removed_ops: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1343,6 +1346,7 @@ pub unsafe fn zend_dfa_optimize_calls(
         }
     }
     return removed_ops;
+    }
 }
 #[inline(always)]
 unsafe fn take_successor_0(
@@ -6565,12 +6569,13 @@ unsafe fn zend_dfa_try_to_replace_result(
     }
     return false;
 }
-pub unsafe fn zend_dfa_optimize_op_array(
+pub fn zend_dfa_optimize_op_array(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
     mut ssa: *mut zend_ssa,
     mut call_map: *mut *mut zend_call_info,
 ) {
+    unsafe {
     if crate::zend_type_core::flags_any_set((*ctx).debug_level, ZEND_DUMP_BEFORE_DFA_PASS as zend_long) {
         zend_dump_op_array(
             op_array,
@@ -7586,11 +7591,13 @@ pub unsafe fn zend_dfa_optimize_op_array(
             ssa as *const ::core::ffi::c_void,
         );
     }
+    }
 }
-pub unsafe fn zend_optimize_dfa(
+pub fn zend_optimize_dfa(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
+    unsafe {
     let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint(&mut *((*ctx).arena));
     let mut ssa: zend_ssa = _zend_ssa {
         cfg: _zend_cfg {
@@ -7621,6 +7628,7 @@ pub unsafe fn zend_optimize_dfa(
         ::core::ptr::null_mut::<*mut zend_call_info>(),
     );
     zend_arena_release(&raw mut (*ctx).arena, checkpoint);
+    }
 }
 pub const ZEND_DUMP_CFG: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const ZEND_DUMP_SSA: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;

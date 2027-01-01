@@ -1573,7 +1573,8 @@ unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTa
         (GC_ARRAY | (IS_ARRAY_IMMUTABLE | GC_NOT_COLLECTABLE) << GC_FLAGS_SHIFT) as uint32_t;
     return ptr;
 }
-pub unsafe fn zend_accel_pending_ce_cache_begin() {
+pub fn zend_accel_pending_ce_cache_begin() {
+    unsafe {
     zend_accel_pending_ce_cache_discard();
     (*accel_globals.as_ptr()).pending_ce_cache = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -1650,15 +1651,19 @@ pub unsafe fn zend_accel_pending_ce_cache_begin() {
         None,
         false,
     );
+    }
 }
-pub unsafe fn zend_accel_pending_ce_cache_discard() {
+pub fn zend_accel_pending_ce_cache_discard() {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).pending_ce_cache.is_null()) {
         zend_hash_destroy((*accel_globals.as_ptr()).pending_ce_cache);
         _efree((*accel_globals.as_ptr()).pending_ce_cache as *mut ::core::ffi::c_void);
         (*accel_globals.as_ptr()).pending_ce_cache = ::core::ptr::null_mut::<HashTable>();
     }
+    }
 }
-pub unsafe fn zend_accel_get_class_name_map_ptr(mut type_name: *mut zend_string) {
+pub fn zend_accel_get_class_name_map_ptr(mut type_name: *mut zend_string) {
+    unsafe {
     let mut ret: uint32_t = 0;
     let mut slot: *mut zval = ::core::ptr::null_mut::<zval>();
     if (*type_name).len
@@ -1705,6 +1710,7 @@ pub unsafe fn zend_accel_get_class_name_map_ptr(mut type_name: *mut zend_string)
         let mut __z: *mut zval = slot;
         (*__z).value.lval = ret as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
     }
 }
 unsafe fn zend_persist_type(mut type_0: *mut zend_type) {
@@ -2937,9 +2943,10 @@ unsafe fn zend_persist_class_constant(mut zv: *mut zval) {
     }
     zend_persist_type(&raw mut (*c).type_0);
 }
-pub unsafe fn zend_persist_class_entry(
+pub fn zend_persist_class_entry(
     mut orig_ce: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut ce: *mut zend_class_entry = orig_ce;
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
@@ -4584,8 +4591,10 @@ pub unsafe fn zend_persist_class_entry(
         }
     }
     return ce;
+    }
 }
-pub unsafe fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
+pub fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
+    unsafe {
     if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
         if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
             let mut i: ::core::ffi::c_int = 0;
@@ -4824,6 +4833,7 @@ pub unsafe fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
         if php_zend_type_core::ptr_is_present(tmp_12.is_null()) {
             (*ce).__debugInfo = tmp_12 as *mut zend_function;
         }
+    }
     }
 }
 unsafe fn zend_accel_persist_jit_op_array(
@@ -5188,10 +5198,11 @@ unsafe fn zend_accel_persist_class_table(mut class_table: *mut HashTable) {
         }
     }
 }
-pub unsafe fn zend_persist_warnings(
+pub fn zend_persist_warnings(
     mut num_warnings: uint32_t,
     mut warnings: *mut *mut zend_error_info,
 ) -> *mut *mut zend_error_info {
+    unsafe {
     if php_zend_type_core::ptr_is_present(warnings.is_null()) {
         warnings = zend_shared_memdup(
             warnings as *mut ::core::ffi::c_void,
@@ -5301,6 +5312,7 @@ pub unsafe fn zend_persist_warnings(
         }
     }
     return warnings;
+    }
 }
 unsafe fn zend_persist_early_bindings(
     mut num_early_bindings: uint32_t,
@@ -5522,10 +5534,11 @@ unsafe fn zend_persist_early_bindings(
     }
     return early_bindings;
 }
-pub unsafe fn zend_accel_script_persist(
+pub fn zend_accel_script_persist(
     mut script: *mut zend_persistent_script,
     mut for_shm: ::core::ffi::c_int,
 ) -> *mut zend_persistent_script {
+    unsafe {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     (*script).mem = (*accel_globals.as_ptr()).mem;
     script = zend_shared_memdup_free(
@@ -5704,6 +5717,7 @@ pub unsafe fn zend_accel_script_persist(
     (*script).corrupted = false_0 != 0;
     (*accel_globals.as_ptr()).current_persistent_script = ::core::ptr::null_mut::<zend_persistent_script>();
     return script;
+    }
 }
 pub const ZEND_JIT_LEVEL_OPT_FUNCS: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const ZEND_JIT_LEVEL_OPT_SCRIPT: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
@@ -5797,7 +5811,8 @@ pub struct _zend_func_info {
 // (same precedent as zend_alloc_ce_cache in zend.rs, round 9).
 // ZEND_ASSERTs are no-ops in this build and are omitted.
 // ---------------------------------------------------------------------------
-pub unsafe fn zend_accel_pending_ce_cache_commit() {
+pub fn zend_accel_pending_ce_cache_commit() {
+    unsafe {
     // ZEND_HASH_FOREACH_NUM_KEY_VAL(ZCG(pending_ce_cache), h, zv):
     // the numeric key is the type_name pointer, the value's lval is
     // the map_ptr slot to publish.
@@ -5827,4 +5842,5 @@ pub unsafe fn zend_accel_pending_ce_cache_commit() {
         _p = _p.offset(1);
     }
     zend_accel_pending_ce_cache_discard();
+    }
 }

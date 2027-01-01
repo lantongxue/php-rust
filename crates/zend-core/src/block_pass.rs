@@ -548,14 +548,16 @@ pub const CONST_NO_FILE_CACHE: ::core::ffi::c_int =
 pub const CONST_DEPRECATED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe fn zend_get_special_const(
+pub fn zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {
+    unsafe {
     if name_len == 4 as size_t || name_len == 5 as size_t {
         return _zend_get_special_const(name, name_len);
     }
     return ::core::ptr::null_mut::<zend_constant>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_DUMP_HIDE_UNREACHABLE: ::core::ffi::c_int =
@@ -586,11 +588,12 @@ use crate::zend_dfg::zend_bitset_copy as zend_bitset_copy;
 use php_zend_helpers::zend_bitset_union;
 
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
-pub unsafe fn zend_optimizer_get_persistent_constant(
+pub fn zend_optimizer_get_persistent_constant(
     mut name: *mut zend_string,
     mut result: *mut zval,
     mut copy: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let mut c: *mut zend_constant =
         zend_hash_find_ptr((*executor_globals.as_ptr()).zend_constants, name as *mut zend_string)
             as *mut zend_constant;
@@ -631,6 +634,7 @@ pub unsafe fn zend_optimizer_get_persistent_constant(
         return true;
     }
     return false;
+    }
 }
 unsafe fn strip_leading_nops(
     mut op_array: *mut zend_op_array,
@@ -4084,10 +4088,11 @@ unsafe fn zend_merge_blocks(
     }
 }
 pub const PASSES: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-pub unsafe fn zend_optimize_cfg(
+pub fn zend_optimize_cfg(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
+    unsafe {
     let mut cfg: zend_cfg = _zend_cfg {
         blocks_count: 0,
         edges_count: 0,
@@ -4221,6 +4226,7 @@ pub unsafe fn zend_optimize_cfg(
         );
     }
     zend_arena_release(&raw mut (*ctx).arena, checkpoint);
+    }
 }
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;

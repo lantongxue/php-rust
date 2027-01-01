@@ -110,11 +110,13 @@ pub fn ir_regset_in(regset: ir_regset, reg: i32) -> bool {
 pub fn ir_regset_first(set: ir_regset) -> ir_reg {
     set.trailing_zeros() as ir_reg
 }
-pub unsafe fn ir_regset_pop_first(set: *mut ir_regset) -> ir_reg {
+pub fn ir_regset_pop_first(set: *mut ir_regset) -> ir_reg {
+    unsafe {
     debug_assert!(*set != IR_REGSET_EMPTY);
     let reg = ir_regset_first(*set);
     *set = *set & (*set - 1);
     reg
+    }
 }
 pub const IR_REGSET_FIXED: ir_regset = 1 << IR_REG_RSP;
 pub fn ir_regset_gp() -> ir_regset {
@@ -554,10 +556,11 @@ pub fn ir_get_call_conv_dsc(flags: u32) -> *const ir_call_conv_dsc {
 }
 
 /// ir_call_proto (ir_emit.c:66-84).
-pub unsafe fn ir_call_proto(
+pub fn ir_call_proto(
     ctx: *const ir_ctx,
     insn: *const ir_insn,
 ) -> *const ir_proto_t {
+    unsafe {
     if ir_is_const_ref((*insn).op2) {
         let func = base(&*(ctx), (*insn).op2);
         if (*func).op == IR_FUNC || (*func).op == IR_FUNC_ADDR {
@@ -569,6 +572,7 @@ pub unsafe fn ir_call_proto(
         return ir_get_str(ctx, (*base(&*(ctx), (*insn).op2)).op2) as *const ir_proto_t;
     }
     core::ptr::null()
+    }
 }
 
 /// ir_rule (ir_emit.c:86-90).
@@ -578,7 +582,8 @@ unsafe fn ir_rule(ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
 }
 
 /// ir_get_param_reg (ir_emit.c:98-147).
-pub unsafe fn ir_get_param_reg(ctx: *const ir_ctx, ref_: ir_ref) -> ir_reg {
+pub fn ir_get_param_reg(ctx: *const ir_ctx, ref_: ir_ref) -> ir_reg {
+    unsafe {
     let use_list = (*ctx).use_lists.add(1);
     let mut int_param: i32 = 0;
     let mut fp_param: i32 = 0;
@@ -632,6 +637,7 @@ pub unsafe fn ir_get_param_reg(ctx: *const ir_ctx, ref_: ir_ref) -> ir_reg {
         i -= 1;
     }
     IR_REG_NONE
+    }
 }
 
 /// ir_get_args_regs (ir_emit.c:149-187).
@@ -680,8 +686,10 @@ unsafe fn ir_get_args_regs(
 }
 
 /// ir_resolve_sym_name (ir_emit.c:204-216, non-WIN32).
-pub unsafe fn ir_resolve_sym_name(name: *const c_char) -> *mut c_void {
+pub fn ir_resolve_sym_name(name: *const c_char) -> *mut c_void {
+    unsafe {
     dlsym(core::ptr::null_mut(), name)
+    }
 }
 
 /// struct _ir_loader layout (ir.h:919-938) for the
@@ -713,7 +721,8 @@ fn ir_is_signed_32bit(val: i64) -> bool {
 }
 
 /// ir_may_fuse_addr (ir_emit_x86.h:2688-2701).
-pub unsafe fn ir_may_fuse_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> bool {
+pub fn ir_may_fuse_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> bool {
+    unsafe {
     if (*addr_insn).op == IR_LABEL {
         false
     } else if ir_is_sym_const((*addr_insn).op) {
@@ -725,15 +734,18 @@ pub unsafe fn ir_may_fuse_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> b
     } else {
         ir_is_signed_32bit((*addr_insn).val().i64_)
     }
+    }
 }
 
 /// ir_may_fuse_imm (ir_emit_x86.h:2704-2712).
-pub unsafe fn ir_may_fuse_imm(ctx: *mut ir_ctx, val_insn: *const ir_insn) -> bool {
+pub fn ir_may_fuse_imm(ctx: *mut ir_ctx, val_insn: *const ir_insn) -> bool {
+    unsafe {
     if (*val_insn).type_ == IR_ADDR {
         ir_may_fuse_addr(ctx, val_insn)
     } else {
         ir_type_size[(*val_insn).type_ as usize] <= 4
             || ir_is_signed_32bit((*val_insn).val().i64_)
+    }
     }
 }
 
@@ -788,11 +800,12 @@ unsafe fn target_constraints_op2_const(
 /// The switch is on rule & IR_RULE_MASK, mixing rule
 /// values (>= IR_LAST_OP) with op values for simple insns
 /// whose rule is the op itself.
-pub unsafe fn ir_get_target_constraints(
+pub fn ir_get_target_constraints(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     constraints: *mut ir_target_constraints,
 ) -> c_int {
+    unsafe {
     let rule = ir_rule(ctx, ref_);
     let mut n: c_int = 0;
     let mut flags: u32 =
@@ -1441,6 +1454,7 @@ pub unsafe fn ir_get_target_constraints(
     }
     (*constraints).tmps_count = n as u8;
     flags as c_int
+    }
 }
 
 /// ir_call_used_stack (ir_emit_x86.h:27281-27340).
@@ -1635,7 +1649,8 @@ unsafe fn ir_fix_param_spills(ctx: *mut ir_ctx) {
 }
 
 /// ir_fix_stack_frame (ir_emit_x86.h:30229-30288).
-pub unsafe fn ir_fix_stack_frame(ctx: *mut ir_ctx) {
+pub fn ir_fix_stack_frame(ctx: *mut ir_ctx) {
+    unsafe {
     let mut additional_size: u32 = 0;
     (*ctx).locals_area_size = (*ctx).stack_frame_size as u32;
     if php_zend_type_core::flags_any_set((*ctx).flags, IR_VARARG_FUNC) && php_zend_type_core::flags_any_set((*ctx).flags2, IR_HAS_VA_START) {
@@ -1710,6 +1725,7 @@ pub unsafe fn ir_fix_stack_frame(ctx: *mut ir_ctx) {
         }
     }
     ir_fix_param_spills(ctx);
+    }
 }
 
 // ---- ir_ra.c ----
@@ -1764,7 +1780,8 @@ unsafe fn ir_assign_virtual_registers_slow(ctx: *mut ir_ctx) -> c_int {
 }
 
 /// ir_assign_virtual_registers (ir_ra.c:82-116).
-pub unsafe fn ir_assign_virtual_registers(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_assign_virtual_registers(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*ctx).rules.is_null()) {
         return ir_assign_virtual_registers_slow(ctx);
     }
@@ -1793,6 +1810,7 @@ pub unsafe fn ir_assign_virtual_registers(ctx: *mut ir_ctx) -> c_int {
     (*ctx).vregs_count = vregs_count as ir_ref;
     (*ctx).vregs = vregs;
     1
+    }
 }
 
 /// ir_new_live_range (ir_ra.c:118-135). Note: current_range
@@ -2453,7 +2471,8 @@ unsafe fn ir_add_fusion_ranges(
 
 /// ir_compute_live_ranges (ir_ra.c:1270-1562, #else
 /// variant).
-pub unsafe fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     if (*ctx).flags2 & IR_LINEAR == 0 || php_zend_type_core::ptr_is_absent((*ctx).vregs.is_null()) {
         return 0;
     }
@@ -2790,6 +2809,7 @@ pub unsafe fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
     ir_mem_free(live_outs as *mut c_void);
     ir_mem_free(live_in_block as *mut c_void);
     1
+    }
 }
 
 /// ir_ivals_overlap (ir_ra.c:1568-1587).
@@ -3128,7 +3148,8 @@ unsafe fn ir_try_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) 
 }
 
 /// ir_coalesce (ir_ra.c:1913-2116).
-pub unsafe fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let mut count: u32 = 0;
     let mut compact = false;
     let list = ir_mem_malloc(
@@ -3360,17 +3381,19 @@ pub unsafe fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
         ir_mem_free(xlat as *mut c_void);
     }
     1
+    }
 }
 
 
 
 /// ir_gen_dessa_moves (ir_ra.c:2164-2337).
-pub unsafe fn ir_gen_dessa_moves(
+pub fn ir_gen_dessa_moves(
     ctx: *mut ir_ctx,
     b: u32,
     emit_copy: emit_copy_t,
     data: *mut c_void,
 ) -> c_int {
+    unsafe {
     let mut n: u32 = 0;
     let mut have_constants_or_addresses = false;
     let bb = bb_at(&*(ctx), b);
@@ -3507,6 +3530,7 @@ pub unsafe fn ir_gen_dessa_moves(
         }
     }
     1
+    }
 }
 
 /// ir_ival_covers (ir_ra.c:2339-2351).
@@ -3847,8 +3871,10 @@ unsafe fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
 }
 
 /// ir_allocate_spill_slot (ir_ra.c:2661-2664).
-pub unsafe fn ir_allocate_spill_slot(ctx: *mut ir_ctx, type_: ir_type) -> i32 {
+pub fn ir_allocate_spill_slot(ctx: *mut ir_ctx, type_: ir_type) -> i32 {
+    unsafe {
     ir_allocate_small_spill_slot(ctx, ir_type_size[type_ as usize] as usize)
+    }
 }
 
 /// ir_allocate_big_spill_slot (ir_ra.c:2666-2686).
@@ -5353,7 +5379,8 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
 }
 
 /// ir_reg_alloc (ir_ra.c:4089-4111).
-pub unsafe fn ir_reg_alloc(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_reg_alloc(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let mut data = ir_reg_alloc_data {
         cc: ir_get_call_conv_dsc((*ctx).flags),
         unused_slot_4: 0,
@@ -5371,4 +5398,5 @@ pub unsafe fn ir_reg_alloc(ctx: *mut ir_ctx) -> c_int {
     }
     (*ctx).data = core::ptr::null_mut();
     0
+    }
 }

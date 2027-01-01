@@ -366,11 +366,12 @@ fn closure_object(func: *mut c_void) -> *mut c_void {
 // zend_jit_leave_nested_func_helper (103-144)
 // ============================================================
 
-pub unsafe fn zend_jit_leave_nested_func_helper_impl(
+pub fn zend_jit_leave_nested_func_helper_impl(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
     call_info: u32,
 ) -> VmRegs {
+    unsafe {
     if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_HAS_SYMBOL_TABLE) {
         zend_clean_and_cache_symbol_table(
             ex_read_ptr(execute_data, EX_SYMBOL_TABLE_OFFSET) as *mut HashTable,
@@ -416,6 +417,7 @@ pub unsafe fn zend_jit_leave_nested_func_helper_impl(
         execute_data,
         opline,
     }
+    }
 }
 
 /// Upstream ABI: void (uint32_t call_info), with
@@ -441,11 +443,12 @@ pub extern "C" fn zend_jit_leave_nested_func_helper(_call_info: u32) {
 // zend_jit_leave_top_func_helper (146-166)
 // ============================================================
 
-pub unsafe fn zend_jit_leave_top_func_helper_impl(
+pub fn zend_jit_leave_top_func_helper_impl(
     execute_data: *mut zend_execute_data,
     _opline: *const zend_op,
     call_info: u32,
 ) -> VmRegs {
+    unsafe {
     if call_info & (ZEND_CALL_HAS_SYMBOL_TABLE | ZEND_CALL_FREE_EXTRA_ARGS) != 0 {
         if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_HAS_SYMBOL_TABLE) {
             zend_clean_and_cache_symbol_table(
@@ -471,6 +474,7 @@ pub unsafe fn zend_jit_leave_top_func_helper_impl(
         execute_data: eg_read_ptr(EG_CURRENT_EXECUTE_DATA_OFFSET) as *mut zend_execute_data,
         opline: zend_jit_halt_op.get(),
     }
+    }
 }
 
 #[no_mangle]
@@ -494,16 +498,18 @@ pub extern "C" fn zend_jit_leave_top_func_helper(_call_info: u32) {
 // zend_jit_leave_func_helper (168-177)
 // ============================================================
 
-pub unsafe fn zend_jit_leave_func_helper_impl(
+pub fn zend_jit_leave_func_helper_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> VmRegs {
+    unsafe {
     // EX_CALL_INFO(): This.u1.type_info.
     let call_info: u32 = ex_read_u32(execute_data, EX_THIS_TYPE_INFO_OFFSET);
     if php_zend_type_core::flags_any_set(call_info, ZEND_CALL_TOP) {
         zend_jit_leave_top_func_helper_impl(execute_data, opline, call_info)
     } else {
         zend_jit_leave_nested_func_helper_impl(execute_data, opline, call_info)
+    }
     }
 }
 
@@ -529,11 +535,12 @@ pub extern "C" fn zend_jit_leave_func_helper() {
 // zend_jit_copy_extra_args_helper_no_skip_recv (230-233)
 // ============================================================
 
-pub unsafe fn zend_jit_copy_extra_args_helper_ex_impl(
+pub fn zend_jit_copy_extra_args_helper_ex_impl(
     execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
     skip_recv: bool,
 ) -> VmRegs {
+    unsafe {
     // zend_op_array *op_array = &EX(func)->op_array
     // (op_array is at offset 0 of zend_function).
     let op_array = ex_read_ptr(execute_data, EX_FUNC_OFFSET) as *const zend_op_array;
@@ -608,20 +615,25 @@ pub unsafe fn zend_jit_copy_extra_args_helper_ex_impl(
         execute_data,
         opline,
     }
+    }
 }
 
-pub unsafe fn zend_jit_copy_extra_args_helper_impl(
+pub fn zend_jit_copy_extra_args_helper_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> VmRegs {
+    unsafe {
     zend_jit_copy_extra_args_helper_ex_impl(execute_data, opline, true)
+    }
 }
 
-pub unsafe fn zend_jit_copy_extra_args_helper_no_skip_recv_impl(
+pub fn zend_jit_copy_extra_args_helper_no_skip_recv_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> VmRegs {
+    unsafe {
     zend_jit_copy_extra_args_helper_ex_impl(execute_data, opline, false)
+    }
 }
 
 #[no_mangle]
@@ -700,24 +712,29 @@ unsafe fn deprecated_nodiscard_common(
     true
 }
 
-pub unsafe fn zend_jit_deprecated_helper_impl(
+pub fn zend_jit_deprecated_helper_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> bool {
+    unsafe {
     deprecated_nodiscard_common(execute_data, opline, zend_deprecated_function)
+    }
 }
 
-pub unsafe fn zend_jit_nodiscard_helper_impl(
+pub fn zend_jit_nodiscard_helper_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> bool {
+    unsafe {
     deprecated_nodiscard_common(execute_data, opline, zend_nodiscard_function)
+    }
 }
 
-pub unsafe fn zend_jit_deprecated_nodiscard_helper_impl(
+pub fn zend_jit_deprecated_nodiscard_helper_impl(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
 ) -> bool {
+    unsafe {
     let call = opline as *mut zend_execute_data;
     let fbc = ex_read_ptr(call, EX_FUNC_OFFSET) as *const zend_function;
 
@@ -740,6 +757,7 @@ pub unsafe fn zend_jit_deprecated_nodiscard_helper_impl(
     }
 
     true
+    }
 }
 
 #[no_mangle]
@@ -793,7 +811,8 @@ pub extern "C" fn zend_jit_deprecated_nodiscard_helper() -> bool {
 // ZEND_LONG_FMT is "%ld" (zend_long.h:58, PRId64).
 // ============================================================
 
-pub unsafe fn zend_jit_undefined_long_key_impl(execute_data: *mut zend_execute_data) {
+pub fn zend_jit_undefined_long_key_impl(execute_data: *mut zend_execute_data) {
+    unsafe {
     let opline = ex_opline(execute_data);
     let result = ex_var(&mut *(execute_data), (*opline).result.var);
     let dim: *mut zval = if (*opline).op2_type == IS_CONST {
@@ -808,6 +827,7 @@ pub unsafe fn zend_jit_undefined_long_key_impl(execute_data: *mut zend_execute_d
         (*dim).value.lval,
     );
     zval_set_type_info(&mut *(result), IS_NULL as u32);
+    }
 }
 
 #[no_mangle]
@@ -823,15 +843,17 @@ pub extern "C" fn zend_jit_undefined_long_key() {
     );
 }
 
-pub unsafe fn zend_jit_undefined_long_key_ex_impl(
+pub fn zend_jit_undefined_long_key_ex_impl(
     key: zend_long,
     execute_data: *mut zend_execute_data,
 ) {
+    unsafe {
     let opline = ex_opline(execute_data);
     let result = ex_var(&mut *(execute_data), (*opline).result.var);
 
     zend_error(E_WARNING, c"Undefined array key %ld".as_ptr(), key);
     zval_set_type_info(&mut *(result), IS_NULL as u32);
+    }
 }
 
 /// Upstream ABI: void (zend_long key); execute_data in
@@ -871,7 +893,8 @@ unsafe fn zend_handle_numeric_str(
     _zend_handle_numeric_str_ex(key, length, idx)
 }
 
-pub unsafe fn zend_jit_undefined_string_key_impl(execute_data: *mut zend_execute_data) {
+pub fn zend_jit_undefined_string_key_impl(execute_data: *mut zend_execute_data) {
+    unsafe {
     let opline = ex_opline(execute_data);
     let result = ex_var(&mut *(execute_data), (*opline).result.var);
     let dim: *mut zval = if (*opline).op2_type == IS_CONST {
@@ -903,6 +926,7 @@ pub unsafe fn zend_jit_undefined_string_key_impl(execute_data: *mut zend_execute
         );
     }
     zval_set_type_info(&mut *(result), IS_NULL as u32);
+    }
 }
 
 #[no_mangle]
@@ -927,12 +951,13 @@ pub extern "C" fn zend_jit_undefined_string_key() {
 // non-global-regs arm); the trampolines pass r14 in.
 // ============================================================
 
-pub unsafe fn zend_quick_get_constant_impl(
+pub fn zend_quick_get_constant_impl(
     execute_data: *mut zend_execute_data,
     mut key: *const zval,
     flags: u32,
     check_defined_only: c_int,
 ) -> *mut zend_constant {
+    unsafe {
     let opline = ex_opline(execute_data);
     let mut c: *mut zend_constant = ::core::ptr::null_mut();
 
@@ -1023,21 +1048,26 @@ pub unsafe fn zend_quick_get_constant_impl(
 
     cache_ptr(execute_data, opline, c as *mut c_void);
     c
+    }
 }
 
-pub unsafe fn zend_jit_get_constant_impl(
+pub fn zend_jit_get_constant_impl(
     execute_data: *mut zend_execute_data,
     key: *const zval,
     flags: u32,
 ) -> *mut zend_constant {
+    unsafe {
     zend_quick_get_constant_impl(execute_data, key, flags, 0)
+    }
 }
 
-pub unsafe fn zend_jit_check_constant_impl(
+pub fn zend_jit_check_constant_impl(
     execute_data: *mut zend_execute_data,
     key: *const zval,
 ) -> *mut zend_constant {
+    unsafe {
     zend_quick_get_constant_impl(execute_data, key, 0, 1)
+    }
 }
 
 /// Upstream ABI: zend_constant* (const zval *key,
@@ -1852,7 +1882,7 @@ macro_rules! vmh_fetch_obj_val_info {
 // execute_data/opline; the locals below
 // shadow them exactly as the C #else branch
 // declares its own execute_data/opline).
-pub unsafe fn zend_jit_trace_execute(
+pub fn zend_jit_trace_execute(
     execute_data: *mut zend_execute_data,
     opline: *const zend_op,
     trace_buffer: *mut zend_jit_trace_rec,
@@ -1860,6 +1890,7 @@ pub unsafe fn zend_jit_trace_execute(
     is_megamorphic: u32,
     ret_depth: c_int,
 ) -> zend_jit_trace_stop {
+    unsafe {
     // No save_execute_data/save_opline: there
     // are no global registers to save (header).
     let orig_opline: *const zend_op;
@@ -3056,4 +3087,5 @@ pub unsafe fn zend_jit_trace_execute(
     ::core::mem::transmute::<u32, zend_jit_trace_stop>(
         stop as u32 | halt as u32,
     )
+    }
 }

@@ -560,12 +560,14 @@ use crate::ext_opcache_jit_zend_jit_vm_helpers::vmh_ht_is_packed as helpa_ht_is_
 // undef_result_after_exception (23-30, static)
 // ============================================================
 
-pub unsafe fn undef_result_after_exception() {
+pub fn undef_result_after_exception() {
+    unsafe {
     let opline = helpa_eg_read_ptr(EG_OPLINE_BEFORE_EXCEPTION_OFFSET) as *const zend_op;
     debug_assert!(helpa_eg_exception());
     if php_zend_type_core::ptr_is_present(opline.is_null()) && (*opline).result_type & (IS_VAR | IS_TMP_VAR) != 0 {
         let execute_data = helpa_eg_current_execute_data();
         helpa_zval_undef(helpa_ex_var(&mut *(execute_data), (*opline).result.var));
+    }
     }
 }
 
@@ -573,24 +575,27 @@ pub unsafe fn undef_result_after_exception() {
 // _zend_jit_init_func_run_time_cache (32-40, static)
 // ============================================================
 
-pub unsafe fn _zend_jit_init_func_run_time_cache(
+pub fn _zend_jit_init_func_run_time_cache(
     op_array: *mut zend_op_array,
 ) -> *mut zend_function {
+    unsafe {
     let cache_size = *((op_array as *const u8).add(OP_ARRAY_CACHE_SIZE_OFFSET) as *const i32);
     let run_time_cache = helpa_zend_arena_alloc(helpa_cg_arena_ptr(), cache_size as usize)
         as *mut *mut c_void;
     ::core::ptr::write_bytes(run_time_cache as *mut u8, 0, cache_size as usize);
     helpa_map_ptr_set_run_time_cache(op_array, run_time_cache);
     op_array as *mut zend_function
+    }
 }
 
 // ============================================================
 // zend_jit_init_func_run_time_cache_helper (43-53)
 // ============================================================
 
-pub unsafe fn zend_jit_init_func_run_time_cache_helper(
+pub fn zend_jit_init_func_run_time_cache_helper(
     op_array: *mut zend_op_array,
 ) -> *mut zend_op_array {
+    unsafe {
     if helpa_run_time_cache(op_array).is_null() {
         let cache_size =
             *((op_array as *const u8).add(OP_ARRAY_CACHE_SIZE_OFFSET) as *const i32);
@@ -600,16 +605,18 @@ pub unsafe fn zend_jit_init_func_run_time_cache_helper(
         helpa_map_ptr_set_run_time_cache(op_array, run_time_cache);
     }
     op_array
+    }
 }
 
 // ============================================================
 // zend_jit_find_func_helper (56-70)
 // ============================================================
 
-pub unsafe fn zend_jit_find_func_helper(
+pub fn zend_jit_find_func_helper(
     name: *mut zend_string,
     cache_slot: *mut *mut c_void,
 ) -> *mut zend_function {
+    unsafe {
     let func = zend_hash_find_known_hash(
         helpa_eg_read_ptr(EG_FUNCTION_TABLE_OFFSET) as *const HashTable,
         name,
@@ -625,16 +632,18 @@ pub unsafe fn zend_jit_find_func_helper(
     }
     *cache_slot = fbc as *mut c_void;
     fbc
+    }
 }
 
 // ============================================================
 // zend_jit_jmp_frameless_helper (72-78)
 // ============================================================
 
-pub unsafe fn zend_jit_jmp_frameless_helper(
+pub fn zend_jit_jmp_frameless_helper(
     func_name: *mut zval,
     cache_slot: *mut *mut c_void,
 ) -> u32 {
+    unsafe {
     let func = zend_hash_find_known_hash(
         helpa_eg_read_ptr(EG_FUNCTION_TABLE_OFFSET) as *const HashTable,
         helpa_z_ptr_p(func_name) as *const zend_string,
@@ -644,16 +653,18 @@ pub unsafe fn zend_jit_jmp_frameless_helper(
     let result: u32 = (php_zend_type_core::ptr_is_absent(func.is_null()) as u32) + 1;
     *cache_slot = result as usize as *mut c_void;
     result
+    }
 }
 
 // ============================================================
 // zend_jit_find_ns_func_helper (80-97)
 // ============================================================
 
-pub unsafe fn zend_jit_find_ns_func_helper(
+pub fn zend_jit_find_ns_func_helper(
     func_name: *mut zval,
     cache_slot: *mut *mut c_void,
 ) -> *mut zend_function {
+    unsafe {
     let mut func = zend_hash_find_known_hash(
         helpa_eg_read_ptr(EG_FUNCTION_TABLE_OFFSET) as *const HashTable,
         helpa_z_ptr_p(func_name.add(1)) as *const zend_string,
@@ -675,13 +686,15 @@ pub unsafe fn zend_jit_find_ns_func_helper(
     }
     *cache_slot = fbc as *mut c_void;
     fbc
+    }
 }
 
 // ============================================================
 // zend_jit_invalid_method_call (99-116)
 // ============================================================
 
-pub unsafe fn zend_jit_invalid_method_call(mut object: *mut zval) {
+pub fn zend_jit_invalid_method_call(mut object: *mut zval) {
+    unsafe {
     let execute_data = helpa_eg_current_execute_data();
     let opline = helpa_ex_opline(execute_data);
     let function_name = helpa_rt_constant(&*(opline), (*opline).op2);
@@ -710,25 +723,29 @@ pub unsafe fn zend_jit_invalid_method_call(mut object: *mut zval) {
         helpa_z_strval_p(function_name),
         zend_zval_value_name(object),
     );
+    }
 }
 
 // ============================================================
 // zend_jit_invalid_method_call_tmp (118-125)
 // ============================================================
 
-pub unsafe fn zend_jit_invalid_method_call_tmp(object: *mut zval) {
+pub fn zend_jit_invalid_method_call_tmp(object: *mut zval) {
+    unsafe {
     let execute_data = helpa_eg_current_execute_data();
     let opline = helpa_ex_opline(execute_data);
 
     zend_jit_invalid_method_call(object);
     helpa_zval_ptr_dtor_nogc(helpa_ex_var(&mut *(execute_data), (*opline).op1.var));
+    }
 }
 
 // ============================================================
 // zend_jit_unref_helper (127-139)
 // ============================================================
 
-pub unsafe fn zend_jit_unref_helper(zv: *mut zval) {
+pub fn zend_jit_unref_helper(zv: *mut zval) {
+    unsafe {
     debug_assert!(helpa_z_type_p(zv) == IS_REFERENCE);
     let ref_ = helpa_z_ptr_p(zv) as *mut zend_reference;
     helpa_zval_copy_value(
@@ -741,17 +758,19 @@ pub unsafe fn zend_jit_unref_helper(zv: *mut zval) {
     } else {
         helpa_z_try_addref_p(zv);
     }
+    }
 }
 
 // ============================================================
 // zend_jit_find_method_helper (141-169)
 // ============================================================
 
-pub unsafe fn zend_jit_find_method_helper(
+pub fn zend_jit_find_method_helper(
     obj: *mut zend_object,
     function_name: *mut zval,
     obj_ptr: *mut *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     let execute_data = helpa_eg_current_execute_data();
     let opline = helpa_ex_opline(execute_data);
     let called_scope =
@@ -804,17 +823,19 @@ pub unsafe fn zend_jit_find_method_helper(
     }
 
     fbc
+    }
 }
 
 // ============================================================
 // zend_jit_find_method_tmp_helper (171-187)
 // ============================================================
 
-pub unsafe fn zend_jit_find_method_tmp_helper(
+pub fn zend_jit_find_method_tmp_helper(
     obj: *mut zend_object,
     function_name: *mut zval,
     obj_ptr: *mut *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     let fbc = zend_jit_find_method_helper(obj, function_name, obj_ptr);
     if php_zend_type_core::ptr_is_absent(fbc.is_null()) {
         if helpa_gc_delref(obj as *mut c_void) == 0 {
@@ -827,15 +848,17 @@ pub unsafe fn zend_jit_find_method_tmp_helper(
         }
     }
     fbc
+    }
 }
 
 // ============================================================
 // zend_jit_find_class_helper (190-207)
 // ============================================================
 
-pub unsafe fn zend_jit_find_class_helper(
+pub fn zend_jit_find_class_helper(
     execute_data: *mut zend_execute_data,
 ) -> *mut zend_class_entry {
+    unsafe {
     let opline = helpa_ex_opline(execute_data);
     let ce: *mut zend_class_entry;
 
@@ -860,16 +883,18 @@ pub unsafe fn zend_jit_find_class_helper(
             as *mut zend_class_entry;
     }
     ce
+    }
 }
 
 // ============================================================
 // zend_jit_find_static_method_helper (207-260)
 // ============================================================
 
-pub unsafe fn zend_jit_find_static_method_helper(
+pub fn zend_jit_find_static_method_helper(
     execute_data: *mut zend_execute_data,
     ce: *mut zend_class_entry,
 ) -> *mut zend_function {
+    unsafe {
     let opline = helpa_ex_opline(execute_data);
     let mut fbc: *mut zend_function;
 
@@ -982,17 +1007,19 @@ pub unsafe fn zend_jit_find_static_method_helper(
     }
 
     fbc
+    }
 }
 
 // ============================================================
 // zend_jit_push_this_method_call_frame (262-273)
 // ============================================================
 
-pub unsafe fn zend_jit_push_this_method_call_frame(
+pub fn zend_jit_push_this_method_call_frame(
     scope: *mut zend_class_entry,
     fbc: *mut zend_function,
     num_args: u32,
 ) -> *mut zend_execute_data {
+    unsafe {
     let execute_data = helpa_eg_current_execute_data();
 
     // Z_TYPE(EX(This)) != IS_OBJECT ||
@@ -1018,17 +1045,19 @@ pub unsafe fn zend_jit_push_this_method_call_frame(
         num_args,
         scope as *mut c_void,
     )
+    }
 }
 
 // ============================================================
 // zend_jit_push_static_method_call_frame (275-280)
 // ============================================================
 
-pub unsafe fn zend_jit_push_static_method_call_frame(
+pub fn zend_jit_push_static_method_call_frame(
     obj: *mut zend_object,
     fbc: *mut zend_function,
     num_args: u32,
 ) -> *mut zend_execute_data {
+    unsafe {
     let scope = *((obj as *const u8).add(OBJECT_CE_OFFSET) as *const *mut zend_class_entry);
 
     helpa_zend_vm_stack_push_call_frame(
@@ -1037,17 +1066,19 @@ pub unsafe fn zend_jit_push_static_method_call_frame(
         num_args,
         scope as *mut c_void,
     )
+    }
 }
 
 // ============================================================
 // zend_jit_push_static_method_call_frame_tmp (282-294)
 // ============================================================
 
-pub unsafe fn zend_jit_push_static_method_call_frame_tmp(
+pub fn zend_jit_push_static_method_call_frame_tmp(
     obj: *mut zend_object,
     fbc: *mut zend_function,
     num_args: u32,
 ) -> *mut zend_execute_data {
+    unsafe {
     let scope = *((obj as *const u8).add(OBJECT_CE_OFFSET) as *const *mut zend_class_entry);
 
     if helpa_gc_delref(obj as *mut c_void) == 0 {
@@ -1063,35 +1094,40 @@ pub unsafe fn zend_jit_push_static_method_call_frame_tmp(
         num_args,
         scope as *mut c_void,
     )
+    }
 }
 
 // ============================================================
 // zend_jit_extend_stack_helper (296-302)
 // ============================================================
 
-pub unsafe fn zend_jit_extend_stack_helper(
+pub fn zend_jit_extend_stack_helper(
     used_stack: u32,
     fbc: *mut zend_function,
 ) -> *mut zend_execute_data {
+    unsafe {
     let call = zend_vm_stack_extend(used_stack as usize) as *mut zend_execute_data;
     *((call as *mut u8).add(EX_FUNC_OFFSET) as *mut *mut zend_function) = fbc;
     // ZEND_CALL_INFO(call) = This.u1.type_info
     *((call as *mut u8).add(EX_THIS_TYPE_INFO_OFFSET) as *mut u32) =
         ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_ALLOCATED;
     call
+    }
 }
 
 // ============================================================
 // zend_jit_int_extend_stack_helper (304-309)
 // ============================================================
 
-pub unsafe fn zend_jit_int_extend_stack_helper(
+pub fn zend_jit_int_extend_stack_helper(
     used_stack: u32,
 ) -> *mut zend_execute_data {
+    unsafe {
     let call = zend_vm_stack_extend(used_stack as usize) as *mut zend_execute_data;
     *((call as *mut u8).add(EX_THIS_TYPE_INFO_OFFSET) as *mut u32) =
         ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_ALLOCATED;
     call
+    }
 }
 
 // ---- the numeric-string pre-check shared by
@@ -1139,24 +1175,27 @@ unsafe fn helpa_symtable_numeric_idx(str_: *mut zend_string) -> Option<zend_ulon
 // zend_jit_symtable_find (311-334)
 // ============================================================
 
-pub unsafe fn zend_jit_symtable_find(
+pub fn zend_jit_symtable_find(
     ht: *mut HashTable,
     str_: *mut zend_string,
 ) -> *mut zval {
+    unsafe {
     if let Some(idx) = helpa_symtable_numeric_idx(str_) {
         return zend_hash_index_find(ht, idx);
     }
     zend_hash_find(ht, str_)
+    }
 }
 
 // ============================================================
 // zend_jit_hash_index_lookup_rw_no_packed (336-347)
 // ============================================================
 
-pub unsafe fn zend_jit_hash_index_lookup_rw_no_packed(
+pub fn zend_jit_hash_index_lookup_rw_no_packed(
     ht: *mut HashTable,
     idx: zend_long,
 ) -> *mut zval {
+    unsafe {
     let mut retval: *mut zval = ::core::ptr::null_mut();
 
     if !helpa_ht_is_packed(ht) {
@@ -1166,32 +1205,36 @@ pub unsafe fn zend_jit_hash_index_lookup_rw_no_packed(
         retval = zend_undefined_offset_write(ht, idx);
     }
     retval
+    }
 }
 
 // ============================================================
 // zend_jit_hash_index_lookup_rw (349-357)
 // ============================================================
 
-pub unsafe fn zend_jit_hash_index_lookup_rw(
+pub fn zend_jit_hash_index_lookup_rw(
     ht: *mut HashTable,
     idx: zend_long,
 ) -> *mut zval {
+    unsafe {
     let mut retval = zend_hash_index_find(ht, idx as zend_ulong);
 
     if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         retval = zend_undefined_offset_write(ht, idx);
     }
     retval
+    }
 }
 
 // ============================================================
 // zend_jit_hash_lookup_rw (359-367)
 // ============================================================
 
-pub unsafe fn zend_jit_hash_lookup_rw(
+pub fn zend_jit_hash_lookup_rw(
     ht: *mut HashTable,
     str_: *mut zend_string,
 ) -> *mut zval {
+    unsafe {
     let mut retval = zend_hash_find_known_hash(ht, str_);
     if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         // Key may be released while throwing the
@@ -1199,16 +1242,18 @@ pub unsafe fn zend_jit_hash_lookup_rw(
         retval = zend_undefined_index_write(ht, str_);
     }
     retval
+    }
 }
 
 // ============================================================
 // zend_jit_symtable_lookup_rw (369-402)
 // ============================================================
 
-pub unsafe fn zend_jit_symtable_lookup_rw(
+pub fn zend_jit_symtable_lookup_rw(
     ht: *mut HashTable,
     str_: *mut zend_string,
 ) -> *mut zval {
+    unsafe {
     if let Some(idx) = helpa_symtable_numeric_idx(str_) {
         let mut retval = zend_hash_index_find(ht, idx);
         if php_zend_type_core::ptr_is_absent(retval.is_null()) {
@@ -1224,27 +1269,31 @@ pub unsafe fn zend_jit_symtable_lookup_rw(
         retval = zend_undefined_index_write(ht, str_);
     }
     retval
+    }
 }
 
 // ============================================================
 // zend_jit_symtable_lookup_w (404-427)
 // ============================================================
 
-pub unsafe fn zend_jit_symtable_lookup_w(
+pub fn zend_jit_symtable_lookup_w(
     ht: *mut HashTable,
     str_: *mut zend_string,
 ) -> *mut zval {
+    unsafe {
     if let Some(idx) = helpa_symtable_numeric_idx(str_) {
         return zend_hash_index_lookup(ht, idx);
     }
     zend_hash_lookup(ht, str_)
+    }
 }
 
 // ============================================================
 // zend_jit_undefined_op_helper (429-436)
 // ============================================================
 
-pub unsafe fn zend_jit_undefined_op_helper(var: u32) -> c_int {
+pub fn zend_jit_undefined_op_helper(var: u32) -> c_int {
+    unsafe {
     let execute_data = helpa_eg_current_execute_data();
     // EX(func)->op_array.vars[EX_VAR_TO_NUM(var)]
     let func = helpa_ex_read_ptr(execute_data, EX_FUNC_OFFSET) as *const u8;
@@ -1257,16 +1306,18 @@ pub unsafe fn zend_jit_undefined_op_helper(var: u32) -> c_int {
         cv,
     );
     (helpa_eg_read_ptr(EG_EXCEPTION_OFFSET).is_null()) as c_int
+    }
 }
 
 // ============================================================
 // zend_jit_undefined_op_helper_write (438-456)
 // ============================================================
 
-pub unsafe fn zend_jit_undefined_op_helper_write(
+pub fn zend_jit_undefined_op_helper_write(
     ht: *mut HashTable,
     var: u32,
 ) -> c_int {
+    unsafe {
     let execute_data = helpa_eg_current_execute_data();
     let func = helpa_ex_read_ptr(execute_data, EX_FUNC_OFFSET) as *const u8;
     let vars = *(func.add(OP_ARRAY_VARS_OFFSET) as *const *const *mut zend_string);
@@ -1292,6 +1343,7 @@ pub unsafe fn zend_jit_undefined_op_helper_write(
         return 0;
     }
     (helpa_eg_read_ptr(EG_EXCEPTION_OFFSET).is_null()) as c_int
+    }
 }
 
 // ===== part B: zend_jit_helpers.c:458-1165 =====
@@ -1621,11 +1673,12 @@ unsafe fn helpb_undef_result_if_exception(
     }
 }
 
-pub unsafe fn zend_jit_fetch_dim_r_helper(
+pub fn zend_jit_fetch_dim_r_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     let mut hval: zend_ulong = 0;
     let mut offset_key: *mut zend_string = core::ptr::null_mut();
     let retval: *mut zval;
@@ -1796,13 +1849,15 @@ pub unsafe fn zend_jit_fetch_dim_r_helper(
             helpb_zval_set_type_info(&mut *(result), IS_NULL as u32);
         }
     }
+    }
 }
 
-pub unsafe fn zend_jit_fetch_dim_is_helper(
+pub fn zend_jit_fetch_dim_is_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     let mut hval: zend_ulong = 0;
     let mut offset_key: *mut zend_string = core::ptr::null_mut();
     let retval: *mut zval;
@@ -1955,12 +2010,14 @@ pub unsafe fn zend_jit_fetch_dim_is_helper(
             helpb_zval_set_type_info(&mut *(result), IS_NULL as u32);
         }
     }
+    }
 }
 
-pub unsafe fn zend_jit_fetch_dim_isset_helper(
+pub fn zend_jit_fetch_dim_isset_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
 ) -> c_int {
+    unsafe {
     let mut hval: zend_ulong = 0;
     let mut offset_key: *mut zend_string = core::ptr::null_mut();
     let mut retval: *mut zval;
@@ -2097,12 +2154,14 @@ pub unsafe fn zend_jit_fetch_dim_isset_helper(
         }
         None => 0,
     }
+    }
 }
 
-pub unsafe fn zend_jit_fetch_dim_rw_helper(
+pub fn zend_jit_fetch_dim_rw_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut hval: zend_ulong = 0;
     let mut offset_key: *mut zend_string = core::ptr::null_mut();
     let mut retval: *mut zval;
@@ -2259,12 +2318,14 @@ pub unsafe fn zend_jit_fetch_dim_rw_helper(
         Some(retval) => retval,
         None => zend_undefined_offset_write(ht, hval as zend_long),
     }
+    }
 }
 
-pub unsafe fn zend_jit_fetch_dim_w_helper(
+pub fn zend_jit_fetch_dim_w_helper(
     ht: *mut HashTable,
     mut dim: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut hval: zend_ulong = 0;
     let mut offset_key: *mut zend_string = core::ptr::null_mut();
     let mut execute_data: *mut zend_execute_data;
@@ -2407,6 +2468,7 @@ pub unsafe fn zend_jit_fetch_dim_w_helper(
 
     // num_index: ZEND_HASH_INDEX_LOOKUP
     helpb_zend_hash_index_lookup(ht, hval)
+    }
 }
 
 // ===== part C: zend_jit_helpers.c:1166-1644 =====
@@ -2832,7 +2894,8 @@ unsafe fn helpc_read_dimension(
 /// static zend_never_inline zend_long
 /// zend_check_string_offset(zval *dim, int type)
 #[inline(never)]
-pub unsafe fn zend_check_string_offset(mut dim: *mut zval, type_: c_int) -> zend_long {
+pub fn zend_check_string_offset(mut dim: *mut zval, type_: c_int) -> zend_long {
+    unsafe {
     let mut offset: zend_long = 0;
     // try_again:
     loop {
@@ -2914,6 +2977,7 @@ pub unsafe fn zend_check_string_offset(mut dim: *mut zval, type_: c_int) -> zend
         }
     }
     zval_get_long_func(dim, /* is_strict */ false)
+    }
 }
 
 // ---- zend_jit_helpers.c:1212-1232 ----
@@ -2922,10 +2986,11 @@ pub unsafe fn zend_check_string_offset(mut dim: *mut zval, type_: c_int) -> zend
 /// zend_jit_fetch_dim_str_offset(zend_string *str,
 /// zend_long offset)
 #[inline(always)]
-pub unsafe fn zend_jit_fetch_dim_str_offset(
+pub fn zend_jit_fetch_dim_str_offset(
     str_: *mut zend_string,
     offset: zend_long,
 ) -> *mut zend_string {
+    unsafe {
     if (offset as zend_ulong) >= (helpc_zstr_len(str_) as zend_ulong) {
         if php_zend_type_core::value_is_negative(offset) {
             /* Handle negative offset */
@@ -2946,16 +3011,19 @@ pub unsafe fn zend_jit_fetch_dim_str_offset(
     } else {
         zend_one_char_string[*helpc_zstr_val(&*(str_)).add(offset as usize) as u8 as usize]
     }
+    }
 }
 
 /// static zend_string* ZEND_FASTCALL
 /// zend_jit_fetch_dim_str_offset_r_helper(
 /// zend_string *str, zend_long offset)
-pub unsafe fn zend_jit_fetch_dim_str_offset_r_helper(
+pub fn zend_jit_fetch_dim_str_offset_r_helper(
     str_: *mut zend_string,
     offset: zend_long,
 ) -> *mut zend_string {
+    unsafe {
     zend_jit_fetch_dim_str_offset(str_, offset)
+    }
 }
 
 // ---- zend_jit_helpers.c:1234-1257 ----
@@ -2963,10 +3031,11 @@ pub unsafe fn zend_jit_fetch_dim_str_offset_r_helper(
 /// static zend_string* ZEND_FASTCALL
 /// zend_jit_fetch_dim_str_r_helper(zend_string *str,
 /// zval *dim)
-pub unsafe fn zend_jit_fetch_dim_str_r_helper(
+pub fn zend_jit_fetch_dim_str_r_helper(
     str_: *mut zend_string,
     dim: *mut zval,
 ) -> *mut zend_string {
+    unsafe {
     let offset: zend_long;
     if z_type_p(dim) != IS_LONG {
         if php_zend_type_core::flags_are_clear(helpc_gc_flags(str_ as *const c_void), IS_STR_INTERNED) {
@@ -2987,6 +3056,7 @@ pub unsafe fn zend_jit_fetch_dim_str_r_helper(
         return zend_empty_string;
     }
     zend_jit_fetch_dim_str_offset(str_, offset)
+    }
 }
 
 // ---- zend_jit_helpers.c:1259-1338 ----
@@ -2994,11 +3064,12 @@ pub unsafe fn zend_jit_fetch_dim_str_r_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_str_is_helper(zend_string *str,
 /// zval *dim, zval *result)
-pub unsafe fn zend_jit_fetch_dim_str_is_helper(
+pub fn zend_jit_fetch_dim_str_is_helper(
     str_: *mut zend_string,
     mut dim: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     let mut offset: zend_long = 0;
     // try_string_offset:
     'try_string_offset: loop {
@@ -3113,6 +3184,7 @@ pub unsafe fn zend_jit_fetch_dim_str_is_helper(
     } else {
         helpc_zval_char(result, *helpc_zstr_val(&*(str_)).add(offset as usize) as u8);
     }
+    }
 }
 
 // ---- zend_jit_helpers.c:1340-1392 ----
@@ -3120,11 +3192,12 @@ pub unsafe fn zend_jit_fetch_dim_str_is_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_obj_r_helper(zval *container,
 /// zval *dim, zval *result)
-pub unsafe fn zend_jit_fetch_dim_obj_r_helper(
+pub fn zend_jit_fetch_dim_obj_r_helper(
     container: *mut zval,
     mut dim: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     let obj = (*container).value.ptr;
     helpc_gc_addref(obj);
     if z_type_p(dim) == IS_UNDEF {
@@ -3144,16 +3217,18 @@ pub unsafe fn zend_jit_fetch_dim_obj_r_helper(
     if helpc_gc_delref(obj) == 0 {
         zend_objects_store_del(obj);
     }
+    }
 }
 
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_obj_is_helper(zval *container,
 /// zval *dim, zval *result)
-pub unsafe fn zend_jit_fetch_dim_obj_is_helper(
+pub fn zend_jit_fetch_dim_obj_is_helper(
     container: *mut zval,
     mut dim: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     let obj = (*container).value.ptr;
     helpc_gc_addref(obj);
     if z_type_p(dim) == IS_UNDEF {
@@ -3176,6 +3251,7 @@ pub unsafe fn zend_jit_fetch_dim_obj_is_helper(
     if helpc_gc_delref(obj) == 0 {
         zend_objects_store_del(obj);
     }
+    }
 }
 
 // ---- zend_jit_helpers.c:1394-1532 ----
@@ -3184,12 +3260,13 @@ pub unsafe fn zend_jit_fetch_dim_obj_is_helper(
 /// zend_assign_to_string_offset(zval *str, zval *dim,
 /// zval *value, zval *result)
 #[inline(never)]
-pub unsafe fn zend_assign_to_string_offset(
+pub fn zend_assign_to_string_offset(
     str_: *mut zval,
     dim: *mut zval,
     mut value: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     let c: u8;
     let string_len: usize;
     let mut offset: zend_long;
@@ -3358,6 +3435,7 @@ pub unsafe fn zend_assign_to_string_offset(
         /* Return the new character */
         helpc_zval_char(result, c);
     }
+    }
 }
 
 // ---- zend_jit_helpers.c:1534-1638 ----
@@ -3366,12 +3444,13 @@ pub unsafe fn zend_assign_to_string_offset(
 /// zend_jit_fetch_dim_obj_helper(zval *object_ptr,
 /// zval *dim, zval *result, int type)
 #[inline(always)]
-pub unsafe fn zend_jit_fetch_dim_obj_helper(
+pub fn zend_jit_fetch_dim_obj_helper(
     object_ptr: *mut zval,
     mut dim: *mut zval,
     result: *mut zval,
     type_: c_int,
 ) {
+    unsafe {
     if z_type_p(object_ptr) == IS_OBJECT {
         let obj = (*object_ptr).value.ptr;
         helpc_gc_addref(obj);
@@ -3488,28 +3567,33 @@ pub unsafe fn zend_jit_fetch_dim_obj_helper(
             helpc_zval_set_type_info(&mut *(result), IS_UNDEF as u32);
         }
     }
+    }
 }
 
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_obj_w_helper(zval *object_ptr,
 /// zval *dim, zval *result)
-pub unsafe fn zend_jit_fetch_dim_obj_w_helper(
+pub fn zend_jit_fetch_dim_obj_w_helper(
     object_ptr: *mut zval,
     dim: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     zend_jit_fetch_dim_obj_helper(object_ptr, dim, result, BP_VAR_W as c_int)
+    }
 }
 
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_dim_obj_rw_helper(zval *object_ptr,
 /// zval *dim, zval *result)
-pub unsafe fn zend_jit_fetch_dim_obj_rw_helper(
+pub fn zend_jit_fetch_dim_obj_rw_helper(
     object_ptr: *mut zval,
     dim: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     zend_jit_fetch_dim_obj_helper(object_ptr, dim, result, BP_VAR_RW as c_int)
+    }
 }
 
 // ===== part A (R603): zend_jit_helpers.c:1645-2256 =====
@@ -4123,10 +4207,11 @@ unsafe fn help603a_obj_properties(mut zobj: *const zend_object) -> *mut HashTabl
 /// static zval* ZEND_FASTCALL
 /// zend_jit_assign_dim_fetch_w_helper(zend_array *ht,
 /// zval *dim)
-pub unsafe fn zend_jit_assign_dim_fetch_w_helper(
+pub fn zend_jit_assign_dim_fetch_w_helper(
     ht: *mut HashTable,
     dim: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let retval = zend_jit_fetch_dim_w_helper(ht, dim);
 
     if php_zend_type_core::ptr_is_absent(retval.is_null()) {
@@ -4147,6 +4232,7 @@ pub unsafe fn zend_jit_assign_dim_fetch_w_helper(
         ));
     }
     retval
+    }
 }
 
 // ============================================================
@@ -4156,12 +4242,13 @@ pub unsafe fn zend_jit_assign_dim_fetch_w_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_assign_dim_helper(zval *object_ptr,
 /// zval *dim, zval *value, zval *result)
-pub unsafe fn zend_jit_assign_dim_helper(
+pub fn zend_jit_assign_dim_helper(
     object_ptr: *mut zval,
     mut dim: *mut zval,
     mut value: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     if help603a_z_type_p(object_ptr) == IS_OBJECT {
         let obj = help603a_z_ptr_p(object_ptr) as *mut zend_object;
 
@@ -4276,6 +4363,7 @@ pub unsafe fn zend_jit_assign_dim_helper(
             help603a_zval_set_type_info(&mut *(result), IS_UNDEF as u32);
         }
     }
+    }
 }
 
 // ============================================================
@@ -4289,12 +4377,13 @@ pub unsafe fn zend_jit_assign_dim_helper(
 /// that reach it; a NULL binary_op is a null call
 /// upstream (UB), here it panics on unwrap instead of
 /// segfaulting -- callers always pass a real operator.
-pub unsafe fn zend_jit_assign_dim_op_helper(
+pub fn zend_jit_assign_dim_op_helper(
     container: *mut zval,
     mut dim: *mut zval,
     value: *mut zval,
     binary_op: binary_op_type,
 ) {
+    unsafe {
     if help603a_z_type_p(container) == IS_OBJECT {
         let obj = help603a_z_ptr_p(container) as *mut zend_object;
         // zval rv, res; -- uninitialized stack slots
@@ -4384,6 +4473,7 @@ pub unsafe fn zend_jit_assign_dim_op_helper(
             b"Cannot use a scalar value as an array\0".as_ptr() as *const c_char,
         );
     }
+    }
 }
 
 // ============================================================
@@ -4397,10 +4487,11 @@ pub unsafe fn zend_jit_assign_dim_op_helper(
 /// and result_len wraps as C size_t does; the check
 /// itself is op1_len > ZSTR_MAX_LEN - op2_len with
 /// wrapping subtraction, exactly as written upstream.
-pub unsafe fn zend_jit_fast_assign_concat_helper(
+pub fn zend_jit_fast_assign_concat_helper(
     op1: *mut zval,
     op2: *mut zval,
 ) {
+    unsafe {
     let op1_len = help603a_z_strlen_p(op1);
     let op2_len = help603a_z_strlen_p(op2);
     let result_len = op1_len.wrapping_add(op2_len);
@@ -4468,6 +4559,7 @@ pub unsafe fn zend_jit_fast_assign_concat_helper(
         op2_len,
     );
     *help603a_zstr_val_mut(result_str).add(result_len) = 0;
+    }
 }
 
 // ============================================================
@@ -4479,11 +4571,12 @@ pub unsafe fn zend_jit_fast_assign_concat_helper(
 /// zval *op2)
 /// On overflow upstream returns without touching
 /// result; kept.
-pub unsafe fn zend_jit_fast_concat_helper(
+pub fn zend_jit_fast_concat_helper(
     result: *mut zval,
     op1: *mut zval,
     op2: *mut zval,
 ) {
+    unsafe {
     let op1_len = help603a_z_strlen_p(op1);
     let op2_len = help603a_z_strlen_p(op2);
     let result_len = op1_len.wrapping_add(op2_len);
@@ -4515,6 +4608,7 @@ pub unsafe fn zend_jit_fast_concat_helper(
         op2_len,
     );
     *help603a_zstr_val_mut(result_str).add(result_len) = 0;
+    }
 }
 
 // ============================================================
@@ -4524,11 +4618,12 @@ pub unsafe fn zend_jit_fast_concat_helper(
 /// static void ZEND_FASTCALL
 /// zend_jit_fast_concat_tmp_helper(zval *result,
 /// zval *op1, zval *op2)
-pub unsafe fn zend_jit_fast_concat_tmp_helper(
+pub fn zend_jit_fast_concat_tmp_helper(
     result: *mut zval,
     op1: *mut zval,
     op2: *mut zval,
 ) {
+    unsafe {
     let op1_str = help603a_z_ptr_p(op1) as *mut zend_string;
     let op1_len = help603a_zstr_len(op1_str);
     let op2_len = help603a_z_strlen_p(op2);
@@ -4586,6 +4681,7 @@ pub unsafe fn zend_jit_fast_concat_tmp_helper(
         op2_len,
     );
     *help603a_zstr_val_mut(result_str).add(result_len) = 0;
+    }
 }
 
 // ============================================================
@@ -4595,10 +4691,11 @@ pub unsafe fn zend_jit_fast_concat_tmp_helper(
 /// static int ZEND_FASTCALL
 /// zend_jit_isset_dim_helper(zval *container,
 /// zval *offset)
-pub unsafe fn zend_jit_isset_dim_helper(
+pub fn zend_jit_isset_dim_helper(
     container: *mut zval,
     mut offset: *mut zval,
 ) -> c_int {
+    unsafe {
     if help603a_z_type_p(offset) == IS_UNDEF {
         zend_jit_undefined_op_helper(
             (*help603a_ex_opline(help603a_eg_current_execute_data()))
@@ -4647,6 +4744,7 @@ pub unsafe fn zend_jit_isset_dim_helper(
         }
     }
     0
+    }
 }
 
 // ============================================================
@@ -4664,7 +4762,8 @@ pub unsafe fn zend_jit_isset_dim_helper(
 /// (ZEND_DEBUG=0, zend_execute.h:316-323) and is not
 /// reproduced; the call == ZEND_VM_STACK_ELEMENTS
 /// assert becomes debug_assert!.
-pub unsafe fn zend_jit_free_call_frame(call: *mut zend_execute_data) {
+pub fn zend_jit_free_call_frame(call: *mut zend_execute_data) {
+    unsafe {
     let call_info =
         *((call as *const u8).add(EX_THIS_TYPE_INFO_OFFSET) as *const u32);
 
@@ -4693,6 +4792,7 @@ pub unsafe fn zend_jit_free_call_frame(call: *mut zend_execute_data) {
         *((executor_globals.as_ptr() as *mut u8).add(EG_VM_STACK_TOP_OFFSET)
             as *mut *mut c_void) = call as *mut c_void;
     }
+    }
 }
 
 // ============================================================
@@ -4702,10 +4802,11 @@ pub unsafe fn zend_jit_free_call_frame(call: *mut zend_execute_data) {
 /// static zend_reference* ZEND_FASTCALL
 /// zend_jit_fetch_global_helper(zend_string *varname,
 /// void **cache_slot)
-pub unsafe fn zend_jit_fetch_global_helper(
+pub fn zend_jit_fetch_global_helper(
     varname: *mut zend_string,
     cache_slot: *mut *mut c_void,
 ) -> *mut zend_reference {
+    unsafe {
     let mut value: *mut zval;
     // We store "hash slot index" + 1 (NULL is a mark of
     // uninitialized cache slot). CACHED_PTR_EX(cache_slot)
@@ -4792,6 +4893,7 @@ pub unsafe fn zend_jit_fetch_global_helper(
     }
 
     ref_
+    }
 }
 
 // ============================================================
@@ -4804,10 +4906,11 @@ pub unsafe fn zend_jit_fetch_global_helper(
 /// execute_data/opline are read from memory before the
 /// check; EX(func) is re-read after it, exactly as
 /// upstream (the check may run user code).
-pub unsafe fn zend_jit_verify_arg_slow(
+pub fn zend_jit_verify_arg_slow(
     arg: *mut zval,
     arg_info: *mut zend_arg_info,
 ) -> bool {
+    unsafe {
     let execute_data = help603a_eg_current_execute_data();
     let opline = help603a_ex_opline(execute_data);
     let ret = zend_check_user_type_slow(
@@ -4826,6 +4929,7 @@ pub unsafe fn zend_jit_verify_arg_slow(
         return false;
     }
     ret
+    }
 }
 
 // ============================================================
@@ -4836,11 +4940,12 @@ pub unsafe fn zend_jit_verify_arg_slow(
 /// zend_jit_verify_return_slow(zval *arg,
 /// const zend_op_array *op_array,
 /// zend_arg_info *arg_info)
-pub unsafe fn zend_jit_verify_return_slow(
+pub fn zend_jit_verify_return_slow(
     arg: *mut zval,
     op_array: *const zend_op_array,
     arg_info: *mut zend_arg_info,
 ) {
+    unsafe {
     if help603a_z_type_p(arg) == IS_NULL {
         // ZEND_ASSERT(ZEND_TYPE_IS_SET(arg_info->type))
         // (zend_types.h:166-167): type_mask & _ZEND_TYPE_
@@ -4868,6 +4973,7 @@ pub unsafe fn zend_jit_verify_return_slow(
     ) {
         zend_verify_return_error(op_array as *const zend_function, arg);
     }
+    }
 }
 
 // ============================================================
@@ -4880,7 +4986,8 @@ pub unsafe fn zend_jit_verify_return_slow(
 /// memory: name is Z_STR_P(RT_CONSTANT(opline, op2)),
 /// result is EX_VAR(result.var), cache_slot is
 /// CACHE_ADDR(extended_value & ~ZEND_FETCH_OBJ_FLAGS).
-pub unsafe fn zend_jit_fetch_obj_r_slow(zobj: *mut zend_object) {
+pub fn zend_jit_fetch_obj_r_slow(zobj: *mut zend_object) {
+    unsafe {
     let execute_data = help603a_eg_current_execute_data();
     let opline = help603a_ex_opline(execute_data);
     let name = help603a_z_ptr_p(help603a_rt_constant(&*(opline), (*opline).op2))
@@ -4894,6 +5001,7 @@ pub unsafe fn zend_jit_fetch_obj_r_slow(zobj: *mut zend_object) {
         help603a_zval_copy_deref(result, retval);
     } else if help603a_z_isref_p(retval) {
         help603a_zend_unwrap_reference(retval);
+    }
     }
 }
 
@@ -4910,10 +5018,11 @@ pub unsafe fn zend_jit_fetch_obj_r_slow(zobj: *mut zend_object) {
 /// encode a Bucket byte offset as -(offset + 2).
 /// zobj->properties is re-read at each dereference,
 /// exactly where upstream writes it.
-pub unsafe fn zend_jit_fetch_obj_r_dynamic(
+pub fn zend_jit_fetch_obj_r_dynamic(
     zobj: *mut zend_object,
     prop_offset: isize,
 ) {
+    unsafe {
     // zobj->properties && !IS_HOOKED_PROPERTY_OFFSET
     if !help603a_obj_properties(zobj).is_null()
         && !(php_zend_type_core::value_is_positive(prop_offset) && prop_offset < 16)
@@ -4970,6 +5079,7 @@ pub unsafe fn zend_jit_fetch_obj_r_dynamic(
         }
     }
     zend_jit_fetch_obj_r_slow(zobj);
+    }
 }
 
 // ============================================================
@@ -4978,7 +5088,8 @@ pub unsafe fn zend_jit_fetch_obj_r_dynamic(
 
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_obj_is_slow(zend_object *zobj)
-pub unsafe fn zend_jit_fetch_obj_is_slow(zobj: *mut zend_object) {
+pub fn zend_jit_fetch_obj_is_slow(zobj: *mut zend_object) {
+    unsafe {
     let execute_data = help603a_eg_current_execute_data();
     let opline = help603a_ex_opline(execute_data);
     let name = help603a_z_ptr_p(help603a_rt_constant(&*(opline), (*opline).op2))
@@ -4993,6 +5104,7 @@ pub unsafe fn zend_jit_fetch_obj_is_slow(zobj: *mut zend_object) {
     } else if help603a_z_isref_p(retval) {
         help603a_zend_unwrap_reference(retval);
     }
+    }
 }
 
 // ============================================================
@@ -5002,10 +5114,11 @@ pub unsafe fn zend_jit_fetch_obj_is_slow(zobj: *mut zend_object) {
 /// static void ZEND_FASTCALL
 /// zend_jit_fetch_obj_is_dynamic(zend_object *zobj,
 /// intptr_t prop_offset)
-pub unsafe fn zend_jit_fetch_obj_is_dynamic(
+pub fn zend_jit_fetch_obj_is_dynamic(
     zobj: *mut zend_object,
     prop_offset: isize,
 ) {
+    unsafe {
     if !help603a_obj_properties(zobj).is_null()
         && !(php_zend_type_core::value_is_positive(prop_offset) && prop_offset < 16)
     {
@@ -5051,6 +5164,7 @@ pub unsafe fn zend_jit_fetch_obj_is_dynamic(
         }
     }
     zend_jit_fetch_obj_is_slow(zobj);
+    }
 }
 
 // ============================================================
@@ -5066,9 +5180,10 @@ pub unsafe fn zend_jit_fetch_obj_is_dynamic(
 /// for the caller's known-property shapes -- with the
 /// assert off a refcounted inner value is returned
 /// as-is, exactly as upstream.
-pub unsafe fn zend_jit_fetch_obj_r_slow_ex(
+pub fn zend_jit_fetch_obj_r_slow_ex(
     zobj: *mut zend_object,
 ) -> *mut zval {
+    unsafe {
     let execute_data = help603a_eg_current_execute_data();
     let opline = help603a_ex_opline(execute_data);
     let name = help603a_z_ptr_p(help603a_rt_constant(&*(opline), (*opline).op2))
@@ -5087,6 +5202,7 @@ pub unsafe fn zend_jit_fetch_obj_r_slow_ex(
         debug_assert!(!help603a_z_refcounted_p(retval));
     }
     retval
+    }
 }
 
 // ============================================================
@@ -5099,10 +5215,11 @@ pub unsafe fn zend_jit_fetch_obj_r_slow_ex(
 /// Bucket/hash hits return the stored zval pointer
 /// directly (no copy, no deref, no addref), unlike
 /// the non-_ex form.
-pub unsafe fn zend_jit_fetch_obj_r_dynamic_ex(
+pub fn zend_jit_fetch_obj_r_dynamic_ex(
     zobj: *mut zend_object,
     prop_offset: isize,
 ) -> *mut zval {
+    unsafe {
     if !help603a_obj_properties(zobj).is_null()
         && !(php_zend_type_core::value_is_positive(prop_offset) && prop_offset < 16)
     {
@@ -5145,6 +5262,7 @@ pub unsafe fn zend_jit_fetch_obj_r_dynamic_ex(
         }
     }
     zend_jit_fetch_obj_r_slow_ex(zobj)
+    }
 }
 
 // ============================================================
@@ -5156,9 +5274,10 @@ pub unsafe fn zend_jit_fetch_obj_r_dynamic_ex(
 /// A reference retval that is not result is returned
 /// untouched (still a reference), unlike
 /// zend_jit_fetch_obj_r_slow_ex.
-pub unsafe fn zend_jit_fetch_obj_is_slow_ex(
+pub fn zend_jit_fetch_obj_is_slow_ex(
     zobj: *mut zend_object,
 ) -> *mut zval {
+    unsafe {
     let execute_data = help603a_eg_current_execute_data();
     let opline = help603a_ex_opline(execute_data);
     let name = help603a_z_ptr_p(help603a_rt_constant(&*(opline), (*opline).op2))
@@ -5172,6 +5291,7 @@ pub unsafe fn zend_jit_fetch_obj_is_slow_ex(
         help603a_zend_unwrap_reference(retval);
     }
     retval
+    }
 }
 
 // ============================================================
@@ -5181,10 +5301,11 @@ pub unsafe fn zend_jit_fetch_obj_is_slow_ex(
 /// static zval* ZEND_FASTCALL
 /// zend_jit_fetch_obj_is_dynamic_ex(zend_object *zobj,
 /// intptr_t prop_offset)
-pub unsafe fn zend_jit_fetch_obj_is_dynamic_ex(
+pub fn zend_jit_fetch_obj_is_dynamic_ex(
     zobj: *mut zend_object,
     prop_offset: isize,
 ) -> *mut zval {
+    unsafe {
     if !help603a_obj_properties(zobj).is_null()
         && !(php_zend_type_core::value_is_positive(prop_offset) && prop_offset < 16)
     {
@@ -5227,6 +5348,7 @@ pub unsafe fn zend_jit_fetch_obj_is_dynamic_ex(
         }
     }
     zend_jit_fetch_obj_is_slow_ex(zobj)
+    }
 }
 
 // ===== part B (r603): zend_jit_helpers.c:2257-2898 =====
@@ -5904,9 +6026,11 @@ unsafe fn help603b_handlers(mut zobj: *mut zend_object) -> *const u8 {
 // ---- zend_jit_helpers.c:2257-2426 ----
 
 /// promotes_to_array (2257-2261), always_inline.
-pub unsafe fn promotes_to_array(val: *mut zval) -> bool {
+pub fn promotes_to_array(val: *mut zval) -> bool {
+    unsafe {
     z_type_p(val) <= IS_FALSE
         || (z_type_p(val) == IS_REFERENCE && z_type_p(help603b_z_refval_p(val)) <= IS_FALSE)
+    }
 }
 
 /// check_type_array_assignable (2262-2267),
@@ -5926,10 +6050,11 @@ pub fn check_type_array_assignable(type_: zend_type) -> bool {
 /// never_inline cold static. zend_string_release is
 /// the IR module's expansion of the always_inline
 /// at zend_string.h:415-422.
-pub unsafe fn zend_throw_auto_init_in_prop_error(
+pub fn zend_throw_auto_init_in_prop_error(
     prop: *mut zend_property_info,
     type_: *const c_char,
 ) {
+    unsafe {
     let type_str = zend_type_to_string((*prop).type_);
     zend_type_error(
         c"Cannot auto-initialize an %s inside property %s::$%s of type %s".as_ptr(),
@@ -5939,17 +6064,20 @@ pub unsafe fn zend_throw_auto_init_in_prop_error(
         help603b_zstr_val(type_str),
     );
     zend_string_release(type_str);
+    }
 }
 
 /// zend_throw_access_uninit_prop_by_ref_error
 /// (2280-2286), never_inline cold static.
-pub unsafe fn zend_throw_access_uninit_prop_by_ref_error(prop: *mut zend_property_info) {
+pub fn zend_throw_access_uninit_prop_by_ref_error(prop: *mut zend_property_info) {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut(),
         c"Cannot access uninitialized non-nullable property %s::$%s by reference".as_ptr(),
         help603b_prop_ce_name_val(prop),
         help603b_get_unmangled_property_name(help603b_prop_name(prop)),
     );
+    }
 }
 
 /// zend_handle_fetch_obj_flags (2288-2326),
@@ -5964,13 +6092,14 @@ pub unsafe fn zend_throw_access_uninit_prop_by_ref_error(prop: *mut zend_propert
 /// this ZEND_DEBUG=0 build; the Rust arm keeps the
 /// behaviour defined (debug_assert + return true)
 /// instead of invoking UB -- see partB-notes.txt.
-pub unsafe fn zend_handle_fetch_obj_flags(
+pub fn zend_handle_fetch_obj_flags(
     result: *mut zval,
     ptr: *mut zval,
     _obj: *mut zend_object,
     prop_info: *mut zend_property_info,
     flags: u32,
 ) -> bool {
+    unsafe {
     match flags {
         ZEND_FETCH_DIM_WRITE => {
             if promotes_to_array(ptr) {
@@ -6019,6 +6148,7 @@ pub unsafe fn zend_handle_fetch_obj_flags(
         }
     }
     true
+    }
 }
 
 /// zend_jit_fetch_obj_w_slow (2328-2377).
@@ -6028,7 +6158,8 @@ pub unsafe fn zend_handle_fetch_obj_flags(
 /// CACHED_PTR_EX(slot) is slot[0] (545-546), here
 /// cache_slot[2]. The ZEND_ASSERT(cache_slot) is an
 /// assume in this build, kept as debug_assert!.
-pub unsafe fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
+pub fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
+    unsafe {
     let execute_data = help603b_eg_current_execute_data();
     let opline = help603b_ex_opline(execute_data);
     let name = help603b_z_str_p(help603b_rt_constant(opline));
@@ -6093,6 +6224,7 @@ pub unsafe fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
     if z_type_p(retval) == IS_UNDEF {
         help603b_zval_set_type_info(&mut *(retval), IS_NULL as u32);
     }
+    }
 }
 
 /// zend_jit_check_array_promotion (2379-2400). The
@@ -6101,10 +6233,11 @@ pub unsafe fn zend_jit_fetch_obj_w_slow(zobj: *mut zend_object) {
 /// out. Note this one does not go through
 /// zend_throw_auto_init_in_prop_error either: the
 /// message is inlined with "array" baked in.
-pub unsafe fn zend_jit_check_array_promotion(
+pub fn zend_jit_check_array_promotion(
     val: *mut zval,
     prop: *mut zend_property_info,
 ) {
+    unsafe {
     let execute_data = help603b_eg_current_execute_data();
     let opline = help603b_ex_opline(execute_data);
     let result = help603b_ex_var(&mut *(execute_data), (*opline).result.var);
@@ -6126,14 +6259,16 @@ pub unsafe fn zend_jit_check_array_promotion(
     } else {
         help603b_zval_set_ptr_type(result, val as *mut c_void, IS_INDIRECT as u32);
     }
+    }
 }
 
 /// zend_jit_create_typed_ref (2402-2409).
-pub unsafe fn zend_jit_create_typed_ref(
+pub fn zend_jit_create_typed_ref(
     val: *mut zval,
     prop: *mut zend_property_info,
     result: *mut zval,
 ) {
+    unsafe {
     if z_type_p(val) != IS_REFERENCE {
         help603b_zval_new_ref(val, val);
         zend_ref_add_type_source(
@@ -6142,6 +6277,7 @@ pub unsafe fn zend_jit_create_typed_ref(
         );
     }
     help603b_zval_set_ptr_type(result, val as *mut c_void, IS_INDIRECT as u32);
+    }
 }
 
 /// zend_jit_extract_helper (2411-2421). garbage is
@@ -6149,7 +6285,8 @@ pub unsafe fn zend_jit_create_typed_ref(
 /// (no such view in the IR module); rc_dtor_func
 /// takes it unconditionally, even when the result
 /// was not IS_INDIRECT.
-pub unsafe fn zend_jit_extract_helper(garbage: *mut c_void) {
+pub fn zend_jit_extract_helper(garbage: *mut c_void) {
+    unsafe {
     let execute_data = help603b_eg_current_execute_data();
     let opline = help603b_ex_opline(execute_data);
     let zv = help603b_ex_var(&mut *(execute_data), (*opline).result.var);
@@ -6158,14 +6295,17 @@ pub unsafe fn zend_jit_extract_helper(garbage: *mut c_void) {
         help603b_zval_copy(zv, (*zv).value.ptr as *mut zval);
     }
     rc_dtor_func(garbage);
+    }
 }
 
 /// zend_jit_vm_stack_free_args_helper (2423-2426):
 /// zend_vm_stack_free_args(call), expanded above.
-pub unsafe fn zend_jit_vm_stack_free_args_helper(
+pub fn zend_jit_vm_stack_free_args_helper(
     call: *mut zend_execute_data,
 ) {
+    unsafe {
     help603b_zend_vm_stack_free_args(call);
+    }
 }
 
 // ---- zend_jit_helpers.c:2428-2512: typed-ref
@@ -6180,11 +6320,12 @@ pub unsafe fn zend_jit_vm_stack_free_args_helper(
 
 /// zend_jit_assign_to_typed_ref_helper (2428-2434),
 /// always_inline.
-pub unsafe fn zend_jit_assign_to_typed_ref_helper(
+pub fn zend_jit_assign_to_typed_ref_helper(
     ref_: *mut zend_reference,
     value: *mut zval,
     value_type: u8,
 ) -> *mut zval {
+    unsafe {
     let mut variable: zval = ::core::mem::zeroed();
     help603b_zval_set_ptr_type(
         &raw mut variable,
@@ -6197,30 +6338,37 @@ pub unsafe fn zend_jit_assign_to_typed_ref_helper(
         value_type,
         help603b_call_uses_strict_types(help603b_eg_current_execute_data()),
     )
+    }
 }
 
 /// zend_jit_assign_const_to_typed_ref (2436-2439).
-pub unsafe fn zend_jit_assign_const_to_typed_ref(
+pub fn zend_jit_assign_const_to_typed_ref(
     ref_: *mut zend_reference,
     value: *mut zval,
 ) -> *mut zval {
+    unsafe {
     zend_jit_assign_to_typed_ref_helper(ref_, value, IS_CONST)
+    }
 }
 
 /// zend_jit_assign_tmp_to_typed_ref (2441-2444).
-pub unsafe fn zend_jit_assign_tmp_to_typed_ref(
+pub fn zend_jit_assign_tmp_to_typed_ref(
     ref_: *mut zend_reference,
     value: *mut zval,
 ) -> *mut zval {
+    unsafe {
     zend_jit_assign_to_typed_ref_helper(ref_, value, IS_TMP_VAR)
+    }
 }
 
 /// zend_jit_assign_var_to_typed_ref (2446-2449).
-pub unsafe fn zend_jit_assign_var_to_typed_ref(
+pub fn zend_jit_assign_var_to_typed_ref(
     ref_: *mut zend_reference,
     value: *mut zval,
 ) -> *mut zval {
+    unsafe {
     zend_jit_assign_to_typed_ref_helper(ref_, value, IS_VAR)
+    }
 }
 
 /// The IS_UNDEF arm shared by the two assign_cv
@@ -6240,10 +6388,11 @@ unsafe fn help603b_assign_cv_undef_var(mut opline: *const zend_op) -> u32 {
 }
 
 /// zend_jit_assign_cv_to_typed_ref (2451-2466).
-pub unsafe fn zend_jit_assign_cv_to_typed_ref(
+pub fn zend_jit_assign_cv_to_typed_ref(
     ref_: *mut zend_reference,
     mut value: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if z_type_p(value) == IS_UNDEF {
         let opline = help603b_ex_opline(help603b_eg_current_execute_data());
         let var = help603b_assign_cv_undef_var(opline);
@@ -6251,18 +6400,20 @@ pub unsafe fn zend_jit_assign_cv_to_typed_ref(
         value = help603b_eg_uninitialized_zval();
     }
     zend_jit_assign_to_typed_ref_helper(ref_, value, IS_CV)
+    }
 }
 
 /// zend_jit_assign_to_typed_ref2_helper
 /// (2468-2480), always_inline. ZVAL_COPY(result,
 /// ret) runs before the garbage GC_DTOR, as
 /// upstream.
-pub unsafe fn zend_jit_assign_to_typed_ref2_helper(
+pub fn zend_jit_assign_to_typed_ref2_helper(
     ref_: *mut zend_reference,
     value: *mut zval,
     result: *mut zval,
     value_type: u8,
 ) -> *mut zval {
+    unsafe {
     let mut variable: zval = ::core::mem::zeroed();
     let mut garbage: *mut c_void = ::core::ptr::null_mut();
     help603b_zval_set_ptr_type(
@@ -6282,41 +6433,49 @@ pub unsafe fn zend_jit_assign_to_typed_ref2_helper(
         help603b_gc_dtor(garbage);
     }
     ret
+    }
 }
 
 /// zend_jit_assign_const_to_typed_ref2 (2482-2485).
-pub unsafe fn zend_jit_assign_const_to_typed_ref2(
+pub fn zend_jit_assign_const_to_typed_ref2(
     ref_: *mut zend_reference,
     value: *mut zval,
     result: *mut zval,
 ) -> *mut zval {
+    unsafe {
     zend_jit_assign_to_typed_ref2_helper(ref_, value, result, IS_CONST)
+    }
 }
 
 /// zend_jit_assign_tmp_to_typed_ref2 (2487-2490).
-pub unsafe fn zend_jit_assign_tmp_to_typed_ref2(
+pub fn zend_jit_assign_tmp_to_typed_ref2(
     ref_: *mut zend_reference,
     value: *mut zval,
     result: *mut zval,
 ) -> *mut zval {
+    unsafe {
     zend_jit_assign_to_typed_ref2_helper(ref_, value, result, IS_TMP_VAR)
+    }
 }
 
 /// zend_jit_assign_var_to_typed_ref2 (2492-2495).
-pub unsafe fn zend_jit_assign_var_to_typed_ref2(
+pub fn zend_jit_assign_var_to_typed_ref2(
     ref_: *mut zend_reference,
     value: *mut zval,
     result: *mut zval,
 ) -> *mut zval {
+    unsafe {
     zend_jit_assign_to_typed_ref2_helper(ref_, value, result, IS_VAR)
+    }
 }
 
 /// zend_jit_assign_cv_to_typed_ref2 (2497-2512).
-pub unsafe fn zend_jit_assign_cv_to_typed_ref2(
+pub fn zend_jit_assign_cv_to_typed_ref2(
     ref_: *mut zend_reference,
     mut value: *mut zval,
     result: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if z_type_p(value) == IS_UNDEF {
         let opline = help603b_ex_opline(help603b_eg_current_execute_data());
         let var = help603b_assign_cv_undef_var(opline);
@@ -6324,6 +6483,7 @@ pub unsafe fn zend_jit_assign_cv_to_typed_ref2(
         value = help603b_eg_uninitialized_zval();
     }
     zend_jit_assign_to_typed_ref2_helper(ref_, value, result, IS_CV)
+    }
 }
 
 // ---- zend_jit_helpers.c:2514-2671: typed-ref
@@ -6338,9 +6498,10 @@ pub unsafe fn zend_jit_assign_cv_to_typed_ref2(
 /// masked off, otherwise the word is the single
 /// zend_property_info*. The early return inside
 /// the loop is upstream's.
-pub unsafe fn zend_jit_get_prop_not_accepting_double(
+pub fn zend_jit_get_prop_not_accepting_double(
     ref_: *mut zend_reference,
 ) -> *mut zend_property_info {
+    unsafe {
     let sources = *help603b_ref_sources(ref_);
     if php_zend_type_core::value_is_nonzero(sources) {
         if sources & 0x1 != 0 {
@@ -6363,15 +6524,17 @@ pub unsafe fn zend_jit_get_prop_not_accepting_double(
         }
     }
     ::core::ptr::null_mut()
+    }
 }
 
 /// zend_jit_throw_inc_ref_error (2525-2535), cold
 /// static. The ref argument is unused upstream;
 /// kept for the exact signature.
-pub unsafe fn zend_jit_throw_inc_ref_error(
+pub fn zend_jit_throw_inc_ref_error(
     _ref: *mut zend_reference,
     error_prop: *mut zend_property_info,
 ) {
+    unsafe {
     let type_str = zend_type_to_string((*error_prop).type_);
     zend_type_error(
         c"Cannot increment a reference held by property %s::$%s of type %s past its maximal value"
@@ -6381,14 +6544,16 @@ pub unsafe fn zend_jit_throw_inc_ref_error(
         help603b_zstr_val(type_str),
     );
     zend_string_release(type_str);
+    }
 }
 
 /// zend_jit_throw_dec_ref_error (2537-2547), cold
 /// static. The ref argument is unused upstream.
-pub unsafe fn zend_jit_throw_dec_ref_error(
+pub fn zend_jit_throw_dec_ref_error(
     _ref: *mut zend_reference,
     error_prop: *mut zend_property_info,
 ) {
+    unsafe {
     let type_str = zend_type_to_string((*error_prop).type_);
     zend_type_error(
         c"Cannot decrement a reference held by property %s::$%s of type %s past its minimal value"
@@ -6398,6 +6563,7 @@ pub unsafe fn zend_jit_throw_dec_ref_error(
         help603b_zstr_val(type_str),
     );
     zend_string_release(type_str);
+    }
 }
 
 /// zend_jit_pre_inc_typed_ref (2549-2573). ret may
@@ -6406,10 +6572,11 @@ pub unsafe fn zend_jit_throw_dec_ref_error(
 /// pre-increment long copy); kept. The
 /// increment_function zend_result is discarded, as
 /// upstream.
-pub unsafe fn zend_jit_pre_inc_typed_ref(
+pub fn zend_jit_pre_inc_typed_ref(
     ref_: *mut zend_reference,
     ret: *mut zval,
 ) {
+    unsafe {
     let var_ptr = help603b_ref_val(ref_);
     let mut tmp: zval = ::core::mem::zeroed();
     help603b_zval_copy(&raw mut tmp, var_ptr);
@@ -6433,14 +6600,16 @@ pub unsafe fn zend_jit_pre_inc_typed_ref(
     if php_zend_type_core::ptr_is_present(ret.is_null()) {
         help603b_zval_copy(ret, var_ptr);
     }
+    }
 }
 
 /// zend_jit_pre_dec_typed_ref (2575-2599). Same
 /// shape as pre_inc with decrement / ZEND_LONG_MIN.
-pub unsafe fn zend_jit_pre_dec_typed_ref(
+pub fn zend_jit_pre_dec_typed_ref(
     ref_: *mut zend_reference,
     ret: *mut zval,
 ) {
+    unsafe {
     let var_ptr = help603b_ref_val(ref_);
     let mut tmp: zval = ::core::mem::zeroed();
     help603b_zval_copy(&raw mut tmp, var_ptr);
@@ -6463,6 +6632,7 @@ pub unsafe fn zend_jit_pre_dec_typed_ref(
     }
     if php_zend_type_core::ptr_is_present(ret.is_null()) {
         help603b_zval_copy(ret, var_ptr);
+    }
     }
 }
 
@@ -6470,10 +6640,11 @@ pub unsafe fn zend_jit_pre_dec_typed_ref(
 /// dereferenced unconditionally (unlike the pre
 /// forms); a NULL ret is upstream UB, kept. There
 /// is no tmp dtor arm: ret holds the old value.
-pub unsafe fn zend_jit_post_inc_typed_ref(
+pub fn zend_jit_post_inc_typed_ref(
     ref_: *mut zend_reference,
     ret: *mut zval,
 ) {
+    unsafe {
     let var_ptr = help603b_ref_val(ref_);
     help603b_zval_copy(ret, var_ptr);
     increment_function(var_ptr);
@@ -6491,13 +6662,15 @@ pub unsafe fn zend_jit_post_inc_typed_ref(
         zval_ptr_dtor(var_ptr);
         help603b_zval_copy_value(var_ptr, ret);
     }
+    }
 }
 
 /// zend_jit_post_dec_typed_ref (2620-2637).
-pub unsafe fn zend_jit_post_dec_typed_ref(
+pub fn zend_jit_post_dec_typed_ref(
     ref_: *mut zend_reference,
     ret: *mut zval,
 ) {
+    unsafe {
     let var_ptr = help603b_ref_val(ref_);
     help603b_zval_copy(ret, var_ptr);
     decrement_function(var_ptr);
@@ -6514,6 +6687,7 @@ pub unsafe fn zend_jit_post_dec_typed_ref(
     ) {
         zval_ptr_dtor(var_ptr);
         help603b_zval_copy_value(var_ptr, ret);
+    }
     }
 }
 
@@ -6525,11 +6699,12 @@ pub unsafe fn zend_jit_post_dec_typed_ref(
 /// binary_op is upstream UB; unwrap_unchecked
 /// keeps that shape (caller invariant). The
 /// zend_result of the op is discarded, as upstream.
-pub unsafe fn zend_jit_assign_op_to_typed_ref(
+pub fn zend_jit_assign_op_to_typed_ref(
     ref_: *mut zend_reference,
     val: *mut zval,
     binary_op: binary_op_type,
 ) {
+    unsafe {
     let mut z_copy: zval = ::core::mem::zeroed();
     // Make sure that in-place concatenation is used
     // if the LHS is a string.
@@ -6554,16 +6729,18 @@ pub unsafe fn zend_jit_assign_op_to_typed_ref(
     } else {
         zval_ptr_dtor(&raw mut z_copy);
     }
+    }
 }
 
 /// zend_jit_assign_op_to_typed_ref_tmp (2659-2671).
 /// No concat fast path here; val is dtored (nogc)
 /// on every path, as upstream.
-pub unsafe fn zend_jit_assign_op_to_typed_ref_tmp(
+pub fn zend_jit_assign_op_to_typed_ref_tmp(
     ref_: *mut zend_reference,
     val: *mut zval,
     binary_op: binary_op_type,
 ) {
+    unsafe {
     let mut z_copy: zval = ::core::mem::zeroed();
     binary_op.unwrap_unchecked()(&raw mut z_copy, help603b_ref_val(ref_), val);
     if zend_verify_ref_assignable_zval(
@@ -6577,6 +6754,7 @@ pub unsafe fn zend_jit_assign_op_to_typed_ref_tmp(
         zval_ptr_dtor(&raw mut z_copy);
     }
     help603b_zval_ptr_dtor_nogc(val);
+    }
 }
 
 // ---- zend_jit_helpers.c:2673-2765: invalid-use
@@ -6585,17 +6763,20 @@ pub unsafe fn zend_jit_assign_op_to_typed_ref_tmp(
 /// zend_jit_only_vars_by_reference (2673-2677).
 /// The new reference is created before the notice,
 /// as upstream.
-pub unsafe fn zend_jit_only_vars_by_reference(arg: *mut zval) {
+pub fn zend_jit_only_vars_by_reference(arg: *mut zval) {
+    unsafe {
     help603b_zval_new_ref(arg, arg);
     zend_error(
         HELP603B_E_NOTICE,
         c"Only variables should be passed by reference".as_ptr(),
     );
+    }
 }
 
 /// zend_jit_invalid_array_use (2679-2685).
 /// Warning should not occur on null.
-pub unsafe fn zend_jit_invalid_array_use(container: *const zval) {
+pub fn zend_jit_invalid_array_use(container: *const zval) {
+    unsafe {
     if z_type_p(container) != IS_NULL {
         zend_error(
             E_WARNING,
@@ -6603,48 +6784,57 @@ pub unsafe fn zend_jit_invalid_array_use(container: *const zval) {
             zend_zval_type_name(container),
         );
     }
+    }
 }
 
 /// zend_jit_invalid_array_access (2687-2690).
-pub unsafe fn zend_jit_invalid_array_access(container: *mut zval) {
+pub fn zend_jit_invalid_array_access(container: *mut zval) {
+    unsafe {
     zend_error(
         E_WARNING,
         c"Trying to access array offset on %s".as_ptr(),
         zend_zval_value_name(container),
     );
+    }
 }
 
 /// zend_jit_nan_coerced_to_type_warning
 /// (2692-2695): zend_nan_coerced_to_type_warning(
 /// _IS_BOOL).
-pub unsafe fn zend_jit_nan_coerced_to_type_warning() {
+pub fn zend_jit_nan_coerced_to_type_warning() {
+    unsafe {
     zend_nan_coerced_to_type_warning(HELP603B_IS_BOOL);
+    }
 }
 
 /// zend_jit_invalid_property_read (2697-2700).
-pub unsafe fn zend_jit_invalid_property_read(
+pub fn zend_jit_invalid_property_read(
     container: *mut zval,
     property_name: *const c_char,
 ) {
+    unsafe {
     zend_error(
         E_WARNING,
         c"Attempt to read property \"%s\" on %s".as_ptr(),
         property_name,
         zend_zval_value_name(container),
     );
+    }
 }
 
 /// zend_jit_invalid_property_write (2702-2707).
-pub unsafe fn zend_jit_invalid_property_write(
+pub fn zend_jit_invalid_property_write(
     container: *mut zval,
     property_name: *const c_char,
 ) {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut(),
         c"Attempt to modify property \"%s\" on %s".as_ptr(),
         property_name,
         zend_zval_value_name(container),
     );
+    }
 }
 
 /// zend_jit_invalid_property_incdec (2709-2728).
@@ -6654,10 +6844,11 @@ pub unsafe fn zend_jit_invalid_property_write(
 /// The throw happens before the op1 dtor, and the
 /// result UNDEF write before the throw, as
 /// upstream.
-pub unsafe fn zend_jit_invalid_property_incdec(
+pub fn zend_jit_invalid_property_incdec(
     container: *mut zval,
     property_name: *const c_char,
 ) {
+    unsafe {
     let execute_data = help603b_eg_current_execute_data();
     let opline = help603b_ex_opline(execute_data);
     if z_type_p(container) == IS_UNDEF && (*opline).op1_type == IS_CV {
@@ -6678,33 +6869,38 @@ pub unsafe fn zend_jit_invalid_property_incdec(
     if (*opline).op1_type == IS_VAR {
         help603b_zval_ptr_dtor_nogc(help603b_ex_var(&mut *(execute_data), (*opline).op1.var));
     }
+    }
 }
 
 /// zend_jit_invalid_property_assign (2730-2735).
-pub unsafe fn zend_jit_invalid_property_assign(
+pub fn zend_jit_invalid_property_assign(
     container: *mut zval,
     property_name: *const c_char,
 ) {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut(),
         c"Attempt to assign property \"%s\" on %s".as_ptr(),
         property_name,
         zend_zval_value_name(container),
     );
+    }
 }
 
 /// zend_jit_invalid_property_assign_op (2737-2745).
 /// EG(current_execute_data) is re-read for the
 /// undefined-op var, as upstream.
-pub unsafe fn zend_jit_invalid_property_assign_op(
+pub fn zend_jit_invalid_property_assign_op(
     container: *mut zval,
     property_name: *const c_char,
 ) {
+    unsafe {
     if z_type_p(container) == IS_UNDEF {
         let execute_data = help603b_eg_current_execute_data();
         zend_jit_undefined_op_helper((*help603b_ex_opline(execute_data)).op1.var);
     }
     zend_jit_invalid_property_assign(container, property_name);
+    }
 }
 
 /// zend_jit_prepare_assign_dim_ref (2747-2765).
@@ -6717,7 +6913,8 @@ pub unsafe fn zend_jit_invalid_property_assign_op(
 /// in place, as upstream. ref is a zval* (not a
 /// zend_reference*) upstream; Z_REF_P(ref) is its
 /// value word.
-pub unsafe fn zend_jit_prepare_assign_dim_ref(ref_: *mut zval) -> *mut zval {
+pub fn zend_jit_prepare_assign_dim_ref(ref_: *mut zval) -> *mut zval {
+    unsafe {
     let val = help603b_z_refval_p(ref_);
     if z_type_p(val) <= IS_FALSE {
         if *help603b_ref_sources(help603b_z_ref_p(ref_)) != 0
@@ -6744,6 +6941,7 @@ pub unsafe fn zend_jit_prepare_assign_dim_ref(ref_: *mut zval) -> *mut zval {
         }
     }
     val
+    }
 }
 
 // ---- zend_jit_helpers.c:2767-2898: pre_inc/dec,
@@ -6752,15 +6950,19 @@ pub unsafe fn zend_jit_prepare_assign_dim_ref(ref_: *mut zval) -> *mut zval {
 /// zend_jit_pre_inc (2767-2771). ret is
 /// dereferenced unconditionally; the
 /// increment_function zend_result is discarded.
-pub unsafe fn zend_jit_pre_inc(var_ptr: *mut zval, ret: *mut zval) {
+pub fn zend_jit_pre_inc(var_ptr: *mut zval, ret: *mut zval) {
+    unsafe {
     increment_function(var_ptr);
     help603b_zval_copy(ret, var_ptr);
+    }
 }
 
 /// zend_jit_pre_dec (2773-2777).
-pub unsafe fn zend_jit_pre_dec(var_ptr: *mut zval, ret: *mut zval) {
+pub fn zend_jit_pre_dec(var_ptr: *mut zval, ret: *mut zval) {
+    unsafe {
     decrement_function(var_ptr);
     help603b_zval_copy(ret, var_ptr);
+    }
 }
 
 // HT_POISONED_PTR (2779): ((HashTable*)(intptr_t)-1).
@@ -6770,7 +6972,8 @@ pub unsafe fn zend_jit_pre_dec(var_ptr: *mut zval, ret: *mut zval) {
 /// EG(ht_iterators) + EG(ht_iterators_used)
 /// (used, not count), and matching slots are
 /// poisoned in place, as upstream.
-pub unsafe fn _zend_hash_iterators_remove(ht: *mut HashTable) {
+pub fn _zend_hash_iterators_remove(ht: *mut HashTable) {
+    unsafe {
     let mut iter = help603b_eg_ptr(HELP603B_EG_HT_ITERATORS_OFFSET)
         as *mut help603b_hash_table_iterator;
     let used = *(((executor_globals.as_ptr() as *const _) as *const u8)
@@ -6781,6 +6984,7 @@ pub unsafe fn _zend_hash_iterators_remove(ht: *mut HashTable) {
             (*iter).ht = -1isize as *mut HashTable;
         }
         iter = iter.add(1);
+    }
     }
 }
 
@@ -6795,7 +6999,8 @@ pub unsafe fn _zend_hash_iterators_remove(ht: *mut HashTable) {
 /// (zend_types.h:578-580,489-490). FREE_HASHTABLE
 /// is efree_size(ht, sizeof(HashTable))
 /// (zend_alloc.h:284-285), _efree here.
-pub unsafe fn zend_jit_array_free(ht: *mut HashTable) {
+pub fn zend_jit_array_free(ht: *mut HashTable) {
+    unsafe {
     if php_zend_type_core::flags_any_set(help603b_gc_type_info(ht as *const c_void), HELP603B_GC_INFO_MASK) {
         gc_remove_from_buffer(ht as *mut c_void);
     }
@@ -6812,19 +7017,22 @@ pub unsafe fn zend_jit_array_free(ht: *mut HashTable) {
         _efree(ar_data.sub(hash_size) as *mut c_void);
     }
     _efree(ht as *mut c_void);
+    }
 }
 
 /// zend_jit_zval_array_dup (2806-2815).
 /// Z_TRY_DELREF_P(arr) (zend_types.h:1336-1342):
 /// GC_DELREF of the counted pointer iff refcounted
 /// (no dtor at zero -- the dup replaces it).
-pub unsafe fn zend_jit_zval_array_dup(arr: *mut zval) -> *mut HashTable {
+pub fn zend_jit_zval_array_dup(arr: *mut zval) -> *mut HashTable {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*arr).u1.v.type_flags) {
         help603b_gc_delref((*arr).value.ptr);
     }
     let ht = zend_array_dup((*arr).value.ptr as *const HashTable);
     help603b_zval_set_ptr_type(arr, ht as *mut c_void, IS_ARRAY_EX);
     ht
+    }
 }
 
 /// zend_jit_add_arrays_helper (2817-2823).
@@ -6832,13 +7040,15 @@ pub unsafe fn zend_jit_zval_array_dup(arr: *mut zval) -> *mut HashTable {
 /// (zend_types.h:408); zend_hash_merge's overwrite
 /// argument is the int literal 0 upstream, false
 /// here.
-pub unsafe fn zend_jit_add_arrays_helper(
+pub fn zend_jit_add_arrays_helper(
     op1: *mut HashTable,
     op2: *mut HashTable,
 ) -> *mut HashTable {
+    unsafe {
     let res = zend_array_dup(op1);
     zend_hash_merge(res, op2, Some(php_zend_helpers::transmute_const(zval_add_ref as *const ())), false);
     res
+    }
 }
 
 /// zend_jit_assign_obj_helper (2825-2839). The
@@ -6847,13 +7057,14 @@ pub unsafe fn zend_jit_add_arrays_helper(
 /// this build, kept as debug_assert!. ZVAL_DEREF
 /// (zend_types.h:1518-1523) reassigns the local
 /// value pointer to the reference's val.
-pub unsafe fn zend_jit_assign_obj_helper(
+pub fn zend_jit_assign_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
     mut value: *mut zval,
     cache_slot: *mut *mut c_void,
     result: *mut zval,
 ) {
+    unsafe {
     if z_type_p(value) == IS_UNDEF {
         let op_data = help603b_ex_opline(help603b_eg_current_execute_data()).add(1);
         debug_assert!((*op_data).opcode == ZEND_OP_DATA && (*op_data).op1_type == IS_CV);
@@ -6876,16 +7087,18 @@ pub unsafe fn zend_jit_assign_obj_helper(
     if php_zend_type_core::ptr_is_present(result.is_null()) && php_zend_type_core::ptr_is_present(value.is_null()) {
         help603b_zval_copy_deref(result, value);
     }
+    }
 }
 
 /// verify_readonly_and_avis (2841-2855),
 /// always_inline. Z_PROP_FLAG_P(property_val) is
 /// property_val->u2 (zend_types.h:1624).
-pub unsafe fn verify_readonly_and_avis(
+pub fn verify_readonly_and_avis(
     property_val: *mut zval,
     info: *mut zend_property_info,
     indirect: bool,
 ) -> bool {
+    unsafe {
     if (*info).flags & (ZEND_ACC_READONLY | ZEND_ACC_PPP_SET_MASK) != 0 {
         if php_zend_type_core::flags_any_set((*info).flags, ZEND_ACC_READONLY)
             && php_zend_type_core::flags_are_clear((*property_val).u2, HELP603B_IS_PROP_REINITABLE)
@@ -6906,6 +7119,7 @@ pub unsafe fn verify_readonly_and_avis(
         }
     }
     true
+    }
 }
 
 /// zend_jit_assign_to_typed_prop (2857-2898).
@@ -6917,12 +7131,13 @@ pub unsafe fn verify_readonly_and_avis(
 /// is cleared only after the type check passes,
 /// and ZVAL_COPY_DEREF(result, value) runs before
 /// the garbage GC_DTOR, as upstream.
-pub unsafe fn zend_jit_assign_to_typed_prop(
+pub fn zend_jit_assign_to_typed_prop(
     property_val: *mut zval,
     info: *mut zend_property_info,
     mut value: *mut zval,
     result: *mut zval,
 ) {
+    unsafe {
     let execute_data = help603b_eg_current_execute_data();
     let mut garbage: *mut c_void = ::core::ptr::null_mut();
     let mut tmp: zval = ::core::mem::zeroed();
@@ -6972,6 +7187,7 @@ pub unsafe fn zend_jit_assign_to_typed_prop(
     }
     if php_zend_type_core::ptr_is_present(garbage.is_null()) {
         help603b_gc_dtor(garbage);
+    }
     }
 }
 
@@ -7392,13 +7608,14 @@ unsafe fn help603c_prop_name(mut prop: *const zend_property_info) -> *const zend
 /// //??? RETURN_VALUE_USED blocks are comments
 /// upstream and stay untranslated: res is never
 /// copied to a result slot.
-pub unsafe fn _zend_jit_assign_op_overloaded_property(
+pub fn _zend_jit_assign_op_overloaded_property(
     object: *mut zend_object,
     name: *mut zend_string,
     cache_slot: *mut *mut c_void,
     value: *mut zval,
     binary_op: binary_op_type,
 ) {
+    unsafe {
     let mut rv: zval = ::core::mem::zeroed();
     // Upstream res is uninitialized until binary_op
     // writes it; on binary_op FAILURE the
@@ -7429,16 +7646,18 @@ pub unsafe fn _zend_jit_assign_op_overloaded_property(
     }
     zval_ptr_dtor(&mut res);
     help603c_obj_release(object);
+    }
 }
 
 /// zend_jit_assign_op_to_typed_prop
 /// (zend_jit_helpers.c:2926-2951).
-pub unsafe fn zend_jit_assign_op_to_typed_prop(
+pub fn zend_jit_assign_op_to_typed_prop(
     zptr: *mut zval,
     prop_info: *mut zend_property_info,
     value: *mut zval,
     binary_op: binary_op_type,
 ) {
+    unsafe {
     let execute_data = help603c_eg_current_execute_data();
     let mut z_copy: zval = ::core::mem::zeroed();
 
@@ -7474,6 +7693,7 @@ pub unsafe fn zend_jit_assign_op_to_typed_prop(
     } else {
         zval_ptr_dtor(&mut z_copy);
     }
+    }
 }
 
 /// zend_jit_assign_obj_op_helper
@@ -7482,13 +7702,14 @@ pub unsafe fn zend_jit_assign_op_to_typed_prop(
 /// are comments upstream: prop_info always comes
 /// from CACHED_PTR_EX(cache_slot + 2) and no result
 /// slot is written.
-pub unsafe fn zend_jit_assign_obj_op_helper(
+pub fn zend_jit_assign_obj_op_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
     value: *mut zval,
     cache_slot: *mut *mut c_void,
     binary_op: binary_op_type,
 ) {
+    unsafe {
     let mut zptr = help603c_get_property_ptr_ptr(
         zobj,
         name,
@@ -7528,6 +7749,7 @@ pub unsafe fn zend_jit_assign_obj_op_helper(
             zobj, name, cache_slot, value, binary_op,
         );
     }
+    }
 }
 
 // ---- 2999-3166: typed-property inc/dec ----
@@ -7535,9 +7757,10 @@ pub unsafe fn zend_jit_assign_obj_op_helper(
 /// _zend_jit_throw_inc_prop_error
 /// (zend_jit_helpers.c:2999-3008), cold static
 /// upstream; pub plain fn here.
-pub unsafe fn _zend_jit_throw_inc_prop_error(
+pub fn _zend_jit_throw_inc_prop_error(
     prop: *mut zend_property_info,
 ) -> zend_long {
+    unsafe {
     let type_str = zend_type_to_string((*prop).type_);
     zend_type_error(
         b"Cannot increment property %s::$%s of type %s past its maximal value\0"
@@ -7548,14 +7771,16 @@ pub unsafe fn _zend_jit_throw_inc_prop_error(
     );
     zend_string_release(type_str);
     ZEND_LONG_MAX
+    }
 }
 
 /// _zend_jit_throw_dec_prop_error
 /// (zend_jit_helpers.c:3010-3019), cold static
 /// upstream; pub plain fn here.
-pub unsafe fn _zend_jit_throw_dec_prop_error(
+pub fn _zend_jit_throw_dec_prop_error(
     prop: *mut zend_property_info,
 ) -> zend_long {
+    unsafe {
     let type_str = zend_type_to_string((*prop).type_);
     zend_type_error(
         b"Cannot decrement property %s::$%s of type %s past its minimal value\0"
@@ -7566,6 +7791,7 @@ pub unsafe fn _zend_jit_throw_dec_prop_error(
     );
     zend_string_release(type_str);
     ZEND_LONG_MIN
+    }
 }
 
 /// zend_jit_inc_typed_prop
@@ -7573,10 +7799,11 @@ pub unsafe fn _zend_jit_throw_dec_prop_error(
 /// upstream order: verify_readonly_and_avis runs
 /// on the undereferenced var_ptr, before
 /// execute_data is read and before ZVAL_DEREF.
-pub unsafe fn zend_jit_inc_typed_prop(
+pub fn zend_jit_inc_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
 ) {
+    unsafe {
     debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
 
     if !verify_readonly_and_avis(var_ptr, prop_info, true) {
@@ -7609,14 +7836,16 @@ pub unsafe fn zend_jit_inc_typed_prop(
         help603c_clear_prop_reinitable(&mut *(var_ptr));
         zval_ptr_dtor(&mut tmp);
     }
+    }
 }
 
 /// zend_jit_dec_typed_prop
 /// (zend_jit_helpers.c:3053-3083).
-pub unsafe fn zend_jit_dec_typed_prop(
+pub fn zend_jit_dec_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
 ) {
+    unsafe {
     debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
 
     if !verify_readonly_and_avis(var_ptr, prop_info, true) {
@@ -7648,43 +7877,49 @@ pub unsafe fn zend_jit_dec_typed_prop(
     } else {
         help603c_clear_prop_reinitable(&mut *(var_ptr));
         zval_ptr_dtor(&mut tmp);
+    }
     }
 }
 
 /// zend_jit_pre_inc_typed_prop
 /// (zend_jit_helpers.c:3085-3090). result is
 /// dereferenced unconditionally upstream.
-pub unsafe fn zend_jit_pre_inc_typed_prop(
+pub fn zend_jit_pre_inc_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
     result: *mut zval,
 ) {
+    unsafe {
     let var_ptr = help603c_zval_deref(var_ptr);
     zend_jit_inc_typed_prop(var_ptr, prop_info);
     helpc_zval_copy(result, var_ptr);
+    }
 }
 
 /// zend_jit_pre_dec_typed_prop
 /// (zend_jit_helpers.c:3092-3097).
-pub unsafe fn zend_jit_pre_dec_typed_prop(
+pub fn zend_jit_pre_dec_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
     result: *mut zval,
 ) {
+    unsafe {
     let var_ptr = help603c_zval_deref(var_ptr);
     zend_jit_dec_typed_prop(var_ptr, prop_info);
     helpc_zval_copy(result, var_ptr);
+    }
 }
 
 /// zend_jit_post_inc_typed_prop
 /// (zend_jit_helpers.c:3099-3131). result is
 /// NULL-checked only in the verify-failure arm;
 /// the ZVAL_COPY below is unconditional upstream.
-pub unsafe fn zend_jit_post_inc_typed_prop(
+pub fn zend_jit_post_inc_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
     result: *mut zval,
 ) {
+    unsafe {
     debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
 
     if !verify_readonly_and_avis(var_ptr, prop_info, true) {
@@ -7719,15 +7954,17 @@ pub unsafe fn zend_jit_post_inc_typed_prop(
     } else {
         help603c_clear_prop_reinitable(&mut *(var_ptr));
     }
+    }
 }
 
 /// zend_jit_post_dec_typed_prop
 /// (zend_jit_helpers.c:3133-3165).
-pub unsafe fn zend_jit_post_dec_typed_prop(
+pub fn zend_jit_post_dec_typed_prop(
     var_ptr: *mut zval,
     prop_info: *mut zend_property_info,
     result: *mut zval,
 ) {
+    unsafe {
     debug_assert!(z_type_p(var_ptr) != IS_UNDEF);
 
     if !verify_readonly_and_avis(var_ptr, prop_info, true) {
@@ -7761,6 +7998,7 @@ pub unsafe fn zend_jit_post_dec_typed_prop(
         help603c_zval_undef(result);
     } else {
         help603c_clear_prop_reinitable(&mut *(var_ptr));
+    }
     }
 }
 
@@ -7774,12 +8012,13 @@ pub unsafe fn zend_jit_post_dec_typed_prop(
 /// copies *prop (the dereferenced pointer, when a
 /// reference was unwrapped) into result even after
 /// the typed-ref break.
-pub unsafe fn zend_jit_pre_inc_obj_helper(
+pub fn zend_jit_pre_inc_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
     cache_slot: *mut *mut c_void,
     result: *mut zval,
 ) {
+    unsafe {
     let mut prop = help603c_get_property_ptr_ptr(
         zobj,
         name,
@@ -7861,16 +8100,18 @@ pub unsafe fn zend_jit_pre_inc_obj_helper(
             zval_ptr_dtor(z);
         }
     }
+    }
 }
 
 /// zend_jit_pre_dec_obj_helper
 /// (zend_jit_helpers.c:3240-3311).
-pub unsafe fn zend_jit_pre_dec_obj_helper(
+pub fn zend_jit_pre_dec_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
     cache_slot: *mut *mut c_void,
     result: *mut zval,
 ) {
+    unsafe {
     let mut prop = help603c_get_property_ptr_ptr(
         zobj,
         name,
@@ -7951,6 +8192,7 @@ pub unsafe fn zend_jit_pre_dec_obj_helper(
             zval_ptr_dtor(z);
         }
     }
+    }
 }
 
 /// zend_jit_post_inc_obj_helper
@@ -7958,12 +8200,13 @@ pub unsafe fn zend_jit_pre_dec_obj_helper(
 /// dereferenced unconditionally upstream (unlike
 /// the pre_ helpers); the typed-ref arm returns
 /// early, skipping nothing else.
-pub unsafe fn zend_jit_post_inc_obj_helper(
+pub fn zend_jit_post_inc_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
     cache_slot: *mut *mut c_void,
     result: *mut zval,
 ) {
+    unsafe {
     let mut prop = help603c_get_property_ptr_ptr(
         zobj,
         name,
@@ -8035,16 +8278,18 @@ pub unsafe fn zend_jit_post_inc_obj_helper(
             zval_ptr_dtor(z);
         }
     }
+    }
 }
 
 /// zend_jit_post_dec_obj_helper
 /// (zend_jit_helpers.c:3377-3439).
-pub unsafe fn zend_jit_post_dec_obj_helper(
+pub fn zend_jit_post_dec_obj_helper(
     zobj: *mut zend_object,
     name: *mut zend_string,
     cache_slot: *mut *mut c_void,
     result: *mut zval,
 ) {
+    unsafe {
     let mut prop = help603c_get_property_ptr_ptr(
         zobj,
         name,
@@ -8116,6 +8361,7 @@ pub unsafe fn zend_jit_post_dec_obj_helper(
             zval_ptr_dtor(z);
         }
     }
+    }
 }
 
 // ---- 3441-3498: file tail ----
@@ -8128,7 +8374,8 @@ pub unsafe fn zend_jit_post_dec_obj_helper(
 /// CACHED_PTR(cache_slot + sizeof(void *) * 2) is
 /// ((void **)((char *)EX(run_time_cache) +
 /// cache_slot + 16))[0] (zend_execute.h:527-528).
-pub unsafe fn zend_jit_uninit_static_prop() {
+pub fn zend_jit_uninit_static_prop() {
+    unsafe {
     let execute_data = help603c_eg_current_execute_data();
     let opline = *((execute_data as *const u8).add(EX_OPLINE_OFFSET)
         as *const *const zend_op);
@@ -8147,6 +8394,7 @@ pub unsafe fn zend_jit_uninit_static_prop() {
         help603c_prop_ce_name_val(property_info),
         help603c_get_unmangled_property_name(help603c_prop_name(property_info)),
     );
+    }
 }
 
 /// zend_jit_free_trampoline_helper
@@ -8156,9 +8404,10 @@ pub unsafe fn zend_jit_uninit_static_prop() {
 /// func == &EG(trampoline) clears
 /// common.attributes (@48) and common.function_name
 /// (@8) in place, otherwise efree(func).
-pub unsafe fn zend_jit_free_trampoline_helper(
+pub fn zend_jit_free_trampoline_helper(
     func: *mut zend_function,
 ) {
+    unsafe {
     debug_assert!(
         php_zend_type_core::flags_any_set(func_fn_flags(func), ZEND_ACC_CALL_VIA_TRAMPOLINE)
     );
@@ -8175,6 +8424,7 @@ pub unsafe fn zend_jit_free_trampoline_helper(
     } else {
         _efree(func as *mut c_void);
     }
+    }
 }
 
 /// zend_jit_exception_in_interrupt_handler_helper
@@ -8184,7 +8434,8 @@ pub unsafe fn zend_jit_free_trampoline_helper(
 /// throw_op->result.var, a byte offset.
 /// EG(current_execute_data) is re-read at the
 /// store, as upstream.
-pub unsafe fn zend_jit_exception_in_interrupt_handler_helper() {
+pub fn zend_jit_exception_in_interrupt_handler_helper() {
+    unsafe {
     if help603c_eg_exception() {
         // We have to UNDEF result, because
         // ZEND_HANDLE_EXCEPTION is going to free it
@@ -8204,6 +8455,7 @@ pub unsafe fn zend_jit_exception_in_interrupt_handler_helper() {
             help603c_zval_undef(var);
         }
     }
+    }
 }
 
 /// zend_jit_rope_end (zend_jit_helpers.c:
@@ -8216,10 +8468,11 @@ pub unsafe fn zend_jit_exception_in_interrupt_handler_helper() {
 /// (zend_types.h:804-806, shift 0);
 /// zend_mempcpy (zend_operators.h:305-312) is
 /// memcpy + advance.
-pub unsafe fn zend_jit_rope_end(
+pub fn zend_jit_rope_end(
     rope: *mut *mut zend_string,
     count: u32,
 ) -> *mut zend_string {
+    unsafe {
     let mut len: usize = 0;
 
     // ZSTR_COPYABLE_CONCAT_PROPERTIES ==
@@ -8253,4 +8506,5 @@ pub unsafe fn zend_jit_rope_end(
     }
     *target = 0;
     ret
+    }
 }

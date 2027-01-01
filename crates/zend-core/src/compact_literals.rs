@@ -430,10 +430,11 @@ unsafe fn create_str_cache_key(
     );
     return key;
 }
-pub unsafe fn zend_optimizer_compact_literals(
+pub fn zend_optimizer_compact_literals(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
+    unsafe {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut i: ::core::ffi::c_int = 0;
@@ -1399,6 +1400,7 @@ pub unsafe fn zend_optimizer_compact_literals(
             }
             opline = opline.offset(1);
         }
+    }
     }
 }
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;

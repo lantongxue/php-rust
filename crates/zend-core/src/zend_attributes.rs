@@ -631,10 +631,11 @@ static internal_attributes: php_zend_helpers::SyncCell<HashTable> = php_zend_hel
     nNextFreeElement: 0,
     pDestructor: None,
 });
-pub unsafe fn zend_attribute_attribute_get_flags(
+pub fn zend_attribute_attribute_get_flags(
     mut attr: *mut zend_attribute,
     mut scope: *mut zend_class_entry,
 ) -> uint32_t {
+    unsafe {
     if crate::zend_type_core::value_is_positive((*attr).argc) {
         let mut flags: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -669,6 +670,7 @@ pub unsafe fn zend_attribute_attribute_get_flags(
         return flags_l;
     }
     return crate::zend_type_core::attribute_flags_default();
+    }
 }
 unsafe fn validate_allow_dynamic_properties(
     mut attr: *mut zend_attribute,
@@ -859,10 +861,11 @@ pub fn zim_SensitiveParameter___construct(
     }
     }
 }
-pub unsafe fn zend_sensitive_parameter_value_init(
+pub fn zend_sensitive_parameter_value_init(
     mut obj: *mut zend_object,
     mut value: *mut zval,
 ) {
+    unsafe {
     zend_update_property_ex(
         zend_ce_sensitive_parameter_value.get(),
         obj,
@@ -870,6 +873,7 @@ pub unsafe fn zend_sensitive_parameter_value_init(
             as *mut zend_string,
         value,
     );
+    }
 }
 pub fn zim_SensitiveParameterValue___construct(
     mut execute_data: *mut zend_execute_data,
@@ -1331,28 +1335,33 @@ unsafe fn get_attribute_str(
     return ::core::ptr::null_mut::<zend_attribute>();
 }
 
-pub unsafe fn zend_get_attribute_str(
+pub fn zend_get_attribute_str(
     mut attributes: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_attribute {
+    unsafe {
     return get_attribute_str(attributes, str, len, 0 as uint32_t);
+    }
 }
 
-pub unsafe fn zend_get_parameter_attribute_str(
+pub fn zend_get_parameter_attribute_str(
     mut attributes: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut offset: uint32_t,
 ) -> *mut zend_attribute {
+    unsafe {
     return get_attribute_str(attributes, str, len, offset.wrapping_add(1 as uint32_t));
+    }
 }
-pub unsafe fn zend_get_attribute_value(
+pub fn zend_get_attribute_value(
     mut ret: *mut zval,
     mut attr: *mut zend_attribute,
     mut i: uint32_t,
     mut scope: *mut zend_class_entry,
 ) -> zend_result {
+    unsafe {
     if !crate::zend_type_core::attribute_value_in_range(i, (*attr).argc) {
         return FAILURE;
     }
@@ -1391,14 +1400,16 @@ pub unsafe fn zend_get_attribute_value(
         }
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zend_get_attribute_object(
+pub fn zend_get_attribute_object(
     mut obj: *mut zval,
     mut attribute_ce: *mut zend_class_entry,
     mut attribute_data: *mut zend_attribute,
     mut scope: *mut zend_class_entry,
     mut filename: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     if crate::zend_type_core::ptr_is_present(filename.is_null()) {
@@ -1708,8 +1719,10 @@ pub unsafe fn zend_get_attribute_object(
         zend_vm_stack_free_call_frame(call);
     }
     return result;
+    }
 }
-pub unsafe fn zend_get_attribute_target_names(mut flags: uint32_t) -> *mut zend_string {
+pub fn zend_get_attribute_target_names(mut flags: uint32_t) -> *mut zend_string {
+    unsafe {
     let mut str: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -1734,11 +1747,13 @@ pub unsafe fn zend_get_attribute_target_names(mut flags: uint32_t) -> *mut zend_
         i = i.wrapping_add(1);
     }
     return smart_str_extract(&raw mut str);
+    }
 }
-pub unsafe fn zend_is_attribute_repeated(
+pub fn zend_is_attribute_repeated(
     mut attributes: *mut HashTable,
     mut attr: *mut zend_attribute,
 ) -> bool {
+    unsafe {
     let mut other: *mut zend_attribute = ::core::ptr::null_mut::<zend_attribute>();
     let mut __ht: *const HashTable = attributes;
     let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -1767,6 +1782,7 @@ pub unsafe fn zend_is_attribute_repeated(
         _idx = _idx.wrapping_add(1);
     }
     return false;
+    }
 }
 unsafe fn attr_free(mut v: *mut zval) {
     let mut attr: *mut zend_attribute = (*v).value.ptr as *mut zend_attribute;
@@ -2211,9 +2227,10 @@ unsafe fn free_internal_attribute(mut v: *mut zval) {
         _efree((*v).value.ptr);
     };
 }
-pub unsafe fn zend_mark_internal_attribute(
+pub fn zend_mark_internal_attribute(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_internal_attribute {
+    unsafe {
     let mut internal_attr: *mut zend_internal_attribute =
         ::core::ptr::null_mut::<zend_internal_attribute>();
     let mut attr: *mut zend_attribute = ::core::ptr::null_mut::<zend_attribute>();
@@ -2396,15 +2413,19 @@ pub unsafe fn zend_mark_internal_attribute(
         crate::zend_type_core::internal_attribute_not_marked_format().as_ptr()
             as *const ::core::ffi::c_char,
     );
+    }
 }
 
-pub unsafe fn zend_internal_attribute_get(
+pub fn zend_internal_attribute_get(
     mut lcname: *mut zend_string,
 ) -> *mut zend_internal_attribute {
+    unsafe {
     return zend_hash_find_ptr(internal_attributes.as_ptr(), lcname as *mut zend_string)
         as *mut zend_internal_attribute;
+    }
 }
-pub unsafe fn zend_register_attribute_ce() {
+pub fn zend_register_attribute_ce() {
+    unsafe {
     let mut attr: *mut zend_internal_attribute = ::core::ptr::null_mut::<zend_internal_attribute>();
     _zend_hash_init(
         internal_attributes.as_ptr(),
@@ -2460,9 +2481,12 @@ pub unsafe fn zend_register_attribute_ce() {
        ;
     zend_ce_delayed_target_validation.set(register_class_DelayedTargetValidation());
     attr = zend_mark_internal_attribute(zend_ce_delayed_target_validation.get());
+    }
 }
-pub unsafe fn zend_attributes_shutdown() {
+pub fn zend_attributes_shutdown() {
+    unsafe {
     zend_hash_destroy(internal_attributes.as_ptr());
+    }
 }
 pub const ZEND_ATTRIBUTE_TARGET_CLASS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

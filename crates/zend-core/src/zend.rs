@@ -1801,10 +1801,11 @@ unsafe fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashTable) {
     }
 }
 
-pub unsafe fn zend_print_zval(
+pub fn zend_print_zval(
     mut expr: *mut zval,
     mut indent: ::core::ffi::c_int,
 ) -> size_t {
+    unsafe {
     let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut str: *mut zend_string = zval_get_tmp_string(expr as *mut zval, &raw mut tmp_str);
     let mut len: size_t = (*str).len;
@@ -1816,11 +1817,13 @@ pub unsafe fn zend_print_zval(
     }
     zend_tmp_string_release(tmp_str);
     return len;
+    }
 }
-pub unsafe fn zend_print_flat_zval_r_to_buf(
+pub fn zend_print_flat_zval_r_to_buf(
     mut buf: *mut smart_str,
     mut expr: *mut zval,
 ) {
+    unsafe {
     match crate::zend_print_core::print_flat_kind(zval_get_type(expr) as i32) {
         crate::zend_print_core::PrintFlatKind::Array => {
             smart_str_appends(
@@ -1892,8 +1895,10 @@ pub unsafe fn zend_print_flat_zval_r_to_buf(
             zend_string_release_ex(str as *mut zend_string, false);
         }
     };
+    }
 }
-pub unsafe fn zend_print_flat_zval_r(mut expr: *mut zval) {
+pub fn zend_print_flat_zval_r(mut expr: *mut zval) {
+    unsafe {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -1905,6 +1910,7 @@ pub unsafe fn zend_print_flat_zval_r(mut expr: *mut zval) {
         (*buf.s).len,
     );
     smart_str_free(&raw mut buf);
+    }
 }
 unsafe fn zend_print_zval_r_to_buf(
     mut buf: *mut smart_str,
@@ -2040,10 +2046,11 @@ unsafe fn zend_print_zval_r_to_buf(
         }
     };
 }
-pub unsafe fn zend_print_zval_r_to_str(
+pub fn zend_print_zval_r_to_str(
     mut expr: *mut zval,
     mut indent: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -2051,14 +2058,17 @@ pub unsafe fn zend_print_zval_r_to_str(
     zend_print_zval_r_to_buf(&raw mut buf, expr, indent);
     smart_str_0(&raw mut buf);
     return buf.s;
+    }
 }
-pub unsafe fn zend_print_zval_r(mut expr: *mut zval, mut indent: ::core::ffi::c_int) {
+pub fn zend_print_zval_r(mut expr: *mut zval, mut indent: ::core::ffi::c_int) {
+    unsafe {
     let mut str: *mut zend_string = zend_print_zval_r_to_str(expr, indent);
     (*zend_write.as_ptr()).expect("non-null function pointer")(
         &raw mut (*str).val as *mut ::core::ffi::c_char,
         (*str).len,
     );
     zend_string_release_ex(str as *mut zend_string, false);
+    }
 }
 unsafe fn zend_fopen_wrapper(
     mut filename: *mut zend_string,
@@ -2079,7 +2089,8 @@ unsafe fn zend_set_default_compile_time_values() {
     (*compiler_globals.as_ptr()).compiler_options = compiler_options_default as uint32_t;
     (*compiler_globals.as_ptr()).rtd_key_counter = 0 as uint32_t;
 }
-pub unsafe fn zend_init_exception_op() {
+pub fn zend_init_exception_op() {
+    unsafe {
     memset(
         &raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2100,8 +2111,10 @@ pub unsafe fn zend_init_exception_op() {
         (&raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op)
             .offset(2 as ::core::ffi::c_int as isize),
     );
+    }
 }
-pub unsafe fn zend_init_call_trampoline_op() {
+pub fn zend_init_call_trampoline_op() {
+    unsafe {
     memset(
         &raw mut (*executor_globals.as_ptr()).call_trampoline_op as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2109,6 +2122,7 @@ pub unsafe fn zend_init_call_trampoline_op() {
     );
     (*executor_globals.as_ptr()).call_trampoline_op.opcode = ZEND_CALL_TRAMPOLINE as uint8_t;
     zend_vm_set_opcode_handler(&raw mut (*executor_globals.as_ptr()).call_trampoline_op);
+    }
 }
 unsafe fn auto_global_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
@@ -2265,12 +2279,14 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_ini_startup();
     zend_optimizer_startup();
 }
-pub unsafe fn zend_register_standard_ini_entries() {
+pub fn zend_register_standard_ini_entries() {
+    unsafe {
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
         0 as ::core::ffi::c_int,
         MODULE_PERSISTENT,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_post_startup() -> zend_result {
@@ -2298,9 +2314,11 @@ pub unsafe extern "C" fn zend_post_startup() -> zend_result {
 // and global_map_ptr_last.get(), the fixed map_ptr high-water mark
 // zend_deactivate's zend_map_ptr_reset restores. The harness
 // calls this once, when its first module-startup region ends.
-pub unsafe fn php_harness_post_startup_map_ptr(base: size_t) {
+pub fn php_harness_post_startup_map_ptr(base: size_t) {
+    unsafe {
     startup_done.set(true);
     global_map_ptr_last.set(base);
+    }
 }
 // Round 557 (harness): zend_post_startup sets startup_done=true
 // BEFORE dispatching the post-startup cb (Zend/zend.c), i.e.
@@ -2315,10 +2333,13 @@ pub unsafe fn php_harness_post_startup_map_ptr(base: size_t) {
 // S::$x read the class entry pointer as the statics table
 // (measured segfault). Set it before the cb, like C; the
 // boundary call above still records the final base.
-pub unsafe fn php_harness_set_startup_done() {
+pub fn php_harness_set_startup_done() {
+    unsafe {
     startup_done.set(true);
+    }
 }
-pub unsafe fn zend_shutdown() {
+pub fn zend_shutdown() {
+    unsafe {
     zend_vm_dtor();
     zend_destroy_rsrc_list(&raw mut (*executor_globals.as_ptr()).persistent_list);
     zend_destroy_modules();
@@ -2375,11 +2396,15 @@ pub unsafe fn zend_shutdown() {
     zend_unload_modules();
     zend_optimizer_shutdown();
     startup_done.set(false_0 != 0);
+    }
 }
-pub unsafe fn zend_set_utility_values(mut utility_values: *mut zend_utility_values) {
+pub fn zend_set_utility_values(mut utility_values: *mut zend_utility_values) {
+    unsafe {
     zend_uv.set(*utility_values);
+    }
 }
-pub unsafe fn zenderror(mut error: *const ::core::ffi::c_char) {
+pub fn zenderror(mut error: *const ::core::ffi::c_char) {
+    unsafe {
     (*compiler_globals.as_ptr()).parse_error = 0 as uint8_t;
     if !crate::zend_type_core::zenderror_throws(
         crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()),
@@ -2387,6 +2412,7 @@ pub unsafe fn zenderror(mut error: *const ::core::ffi::c_char) {
         return;
     }
     zend_throw_exception(zend_ce_parse_error.get(), error, 0 as zend_long);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn _zend_bailout(
@@ -2452,10 +2478,13 @@ pub unsafe extern "C" fn zend_append_version_info(mut extension: *const zend_ext
     zend_version_info_length.set((*zend_version_info_length.as_ptr()).wrapping_add(new_info_length));
     free(new_info as *mut ::core::ffi::c_void);
 }
-pub unsafe fn get_zend_version() -> *const ::core::ffi::c_char {
+pub fn get_zend_version() -> *const ::core::ffi::c_char {
+    unsafe {
     return zend_version_info.get();
+    }
 }
-pub unsafe fn zend_activate() {
+pub fn zend_activate() {
+    unsafe {
     gc_reset();
     init_compiler();
     init_executor();
@@ -2474,8 +2503,10 @@ pub unsafe fn zend_activate() {
     }
     zend_reset_internal_run_time_cache();
     zend_observer_activate();
+    }
 }
-pub unsafe fn zend_call_destructors() {
+pub fn zend_call_destructors() {
+    unsafe {
     let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
@@ -2491,8 +2522,10 @@ pub unsafe fn zend_call_destructors() {
         shutdown_destructors();
     }
     (*executor_globals.as_ptr()).bailout = __orig_bailout;
+    }
 }
-pub unsafe fn zend_deactivate() {
+pub fn zend_deactivate() {
+    unsafe {
     (*executor_globals.as_ptr()).current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
     let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -2545,6 +2578,7 @@ pub unsafe fn zend_deactivate() {
         zend_map_ptr_reset();
     }
     zend_mm_oom_info_dtor(&raw mut (*executor_globals.as_ptr()).delayed_oom);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_message_dispatcher(
@@ -3142,10 +3176,12 @@ pub unsafe extern "C" fn zend_error_zstr(
     get_filename_lineno(type_0, &raw mut filename, &raw mut lineno);
     zend_error_zstr_at(type_0, filename, lineno, message);
 }
-pub unsafe fn zend_begin_record_errors() {
+pub fn zend_begin_record_errors() {
+    unsafe {
     (*executor_globals.as_ptr()).record_errors = true_0 != 0;
     (*executor_globals.as_ptr()).num_errors = 0 as uint32_t;
     (*executor_globals.as_ptr()).errors = ::core::ptr::null_mut::<*mut zend_error_info>();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_emit_recorded_errors_ex(
@@ -3164,11 +3200,14 @@ pub unsafe extern "C" fn zend_emit_recorded_errors_ex(
         i = i.wrapping_add(1);
     }
 }
-pub unsafe fn zend_emit_recorded_errors() {
+pub fn zend_emit_recorded_errors() {
+    unsafe {
     (*executor_globals.as_ptr()).record_errors = false_0 != 0;
     zend_emit_recorded_errors_ex((*executor_globals.as_ptr()).num_errors, (*executor_globals.as_ptr()).errors);
+    }
 }
-pub unsafe fn zend_free_recorded_errors() {
+pub fn zend_free_recorded_errors() {
+    unsafe {
     if crate::zend_type_core::value_is_zero((*executor_globals.as_ptr()).num_errors) {
         return;
     }
@@ -3183,6 +3222,7 @@ pub unsafe fn zend_free_recorded_errors() {
     _efree((*executor_globals.as_ptr()).errors as *mut ::core::ffi::c_void);
     (*executor_globals.as_ptr()).errors = ::core::ptr::null_mut::<*mut zend_error_info>();
     (*executor_globals.as_ptr()).num_errors = 0 as uint32_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_throw_error(
@@ -3329,7 +3369,8 @@ pub unsafe extern "C" fn zend_output_debug_string(
     mut args: ...
 ) {
 }
-pub unsafe fn zend_user_exception_handler() {
+pub fn zend_user_exception_handler() {
+    unsafe {
     let mut orig_user_exception_handler: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3405,6 +3446,7 @@ pub unsafe fn zend_user_exception_handler() {
             (*_z1_0).u1.type_info = _t_0;
             zend_stack_del_top(&raw mut (*executor_globals.as_ptr()).user_exception_handlers);
         }
+    }
     }
 }
 #[no_mangle]
@@ -3577,13 +3619,17 @@ pub unsafe extern "C" fn zend_make_compiled_string_description(
     );
     return compiled_string_description;
 }
-pub unsafe fn free_estring(mut str_p: *mut *mut ::core::ffi::c_char) {
+pub fn free_estring(mut str_p: *mut *mut ::core::ffi::c_char) {
+    unsafe {
     _efree(*str_p as *mut ::core::ffi::c_void);
+    }
 }
 pub static zend_map_ptr_static_size: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 pub static zend_map_ptr_static_last: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
-pub unsafe fn zend_map_ptr_reset() {
+pub fn zend_map_ptr_reset() {
+    unsafe {
     (*compiler_globals.as_ptr()).map_ptr_last = global_map_ptr_last.get();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_map_ptr_new() -> *mut ::core::ffi::c_void {
@@ -3879,7 +3925,8 @@ pub unsafe extern "C" fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void {
         .offset_from((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as *mut ::core::ffi::c_void;
 }
-pub unsafe fn zend_map_ptr_extend(mut last: size_t) {
+pub fn zend_map_ptr_extend(mut last: size_t) {
+    unsafe {
     if last > (*compiler_globals.as_ptr()).map_ptr_last {
         let mut ptr: *mut *mut ::core::ffi::c_void =
             ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
@@ -3920,6 +3967,7 @@ pub unsafe fn zend_map_ptr_extend(mut last: size_t) {
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
         );
         (*compiler_globals.as_ptr()).map_ptr_last = last;
+    }
     }
 }
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
@@ -4116,7 +4164,8 @@ unsafe fn zend_string_equals_ci(
 // std::sync::atomic::fence(Release) for ZEND_ATOMIC_FENCE_RELEASE().
 // ZEND_MAP_PTR_NEW_OFFSET() is (uint32_t)(uintptr_t)zend_map_ptr_new()
 // (Zend/zend_map_ptr.h).
-pub unsafe fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
+pub fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
+    unsafe {
     if zstr_has_ce_cache(type_name as *const zend_string)
         || zval_gc_flags((*type_name).gc.u.type_info) & (IS_STR_INTERNED as u32) == 0
     {
@@ -4147,6 +4196,7 @@ pub unsafe fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
     zend_gc_set_refcount(&mut (*type_name).gc, ret);
     ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
     (*type_name).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*type_name).gc.u.type_info).with_bits_set((IS_STR_CLASS_NAME_MAP_PTR << GC_FLAGS_SHIFT) as u32).bits();
+    }
 }
 
 // The C engine sets zend_random_bytes_insecure.get() during zend_startup from

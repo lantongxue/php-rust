@@ -1297,11 +1297,12 @@ unsafe fn ir_sccp_transform(
 }
 
 // ir_iter_add_uses (ir_sccp.c:1189-1198).
-pub unsafe fn ir_iter_add_uses(
+pub fn ir_iter_add_uses(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     let use_list = (*ctx).use_lists.offset(ref_ as isize);
     let mut n = (*use_list).count;
     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
@@ -1309,6 +1310,7 @@ pub unsafe fn ir_iter_add_uses(
         ir_bitqueue_add(worklist, *p as u32);
         p = p.add(1);
         n -= 1;
+    }
     }
 }
 
@@ -1361,12 +1363,13 @@ unsafe fn ir_iter_remove_insn(
 }
 
 // ir_iter_replace (ir_sccp.c:1253-1295).
-pub unsafe fn ir_iter_replace(
+pub fn ir_iter_replace(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     new_ref: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     debug_assert!(ref_ != new_ref);
 
     let mut use_list = (*ctx).use_lists.offset(ref_ as isize);
@@ -1404,6 +1407,7 @@ pub unsafe fn ir_iter_replace(
             p = p.add(1);
         }
     }
+    }
 }
 
 // ir_iter_replace_insn (ir_sccp.c:1297-1323).
@@ -1439,13 +1443,14 @@ unsafe fn ir_iter_replace_insn(
 }
 
 // ir_iter_update_op (ir_sccp.c:1325-1342).
-pub unsafe fn ir_iter_update_op(
+pub fn ir_iter_update_op(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     idx: u32,
     new_val: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     let old_val = ir_insn_op(insn, idx as ir_ref);
 
@@ -1459,6 +1464,7 @@ pub unsafe fn ir_iter_update_op(
         if ir_is_dead(ctx, old_val) {
             ir_bitqueue_add(worklist, old_val as u32);
         }
+    }
     }
 }
 
@@ -3992,7 +3998,8 @@ unsafe fn ir_iter_optimize_guard(
 }
 
 // ir_iter_opt (ir_sccp.c:3701-3876).
-pub unsafe fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueue) {
+pub fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueue) {
+    unsafe {
     loop {
         let i = ir_bitqueue_pop(worklist);
         if php_zend_type_core::value_is_negative(i) {
@@ -4187,10 +4194,12 @@ pub unsafe fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueue) {
             ir_iter_optimize_guard(ctx, i, insn, worklist);
         }
     }
+    }
 }
 
 // ir_iter_cleanup (ir_sccp.c:3878-3917).
-pub unsafe fn ir_iter_cleanup(ctx: *mut ir_ctx) {
+pub fn ir_iter_cleanup(ctx: *mut ir_ctx) {
+    unsafe {
     let mut iter_worklist = ir_bitqueue {
         len: 0,
         pos: 0,
@@ -4235,10 +4244,12 @@ pub unsafe fn ir_iter_cleanup(ctx: *mut ir_ctx) {
 
     ir_bitqueue_free(&mut iter_worklist);
     ir_bitqueue_free(&mut cfg_worklist);
+    }
 }
 
 // ir_sccp (ir_sccp.c:3919-3943).
-pub unsafe fn ir_sccp(ctx: *mut ir_ctx) -> c_int {
+pub fn ir_sccp(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let mut sccp_worklist = ir_bitqueue {
         len: 0,
         pos: 0,
@@ -4272,4 +4283,5 @@ pub unsafe fn ir_sccp(ctx: *mut ir_ctx) -> c_int {
     ir_bitqueue_free(&mut iter_worklist);
 
     1
+    }
 }

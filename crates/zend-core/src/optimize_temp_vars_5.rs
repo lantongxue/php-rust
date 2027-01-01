@@ -203,10 +203,11 @@ use php_zend_helpers::zend_arena_checkpoint;
 use php_zend_helpers::zend_arena_release;
 
 pub const INVALID_VAR: uint32_t = -(1 as ::core::ffi::c_int) as uint32_t;
-pub unsafe fn zend_optimize_temporary_variables(
+pub fn zend_optimize_temporary_variables(
     mut op_array: *mut zend_op_array,
     mut ctx: *mut zend_optimizer_ctx,
 ) {
+    unsafe {
     let mut T: uint32_t = (*op_array).T;
     let mut offset: ::core::ffi::c_int = (*op_array).last_var;
     let mut bitset_len: uint32_t = 0;
@@ -420,6 +421,7 @@ pub unsafe fn zend_optimize_temporary_variables(
         + 1 as ::core::ffi::c_int
         + (zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int))
             as ::core::ffi::c_int) as uint32_t;
+    }
 }
 pub const ZEND_MM_CHUNK_SIZE: size_t =
     (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
@@ -441,11 +443,13 @@ unsafe fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
         as zend_ulong;
 }
 #[inline]
-pub unsafe fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
+pub fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
+    unsafe {
     let ref mut fresh1 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
     *fresh1 = (*fresh1 as ::core::ffi::c_ulong
         & !((1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong)))
         as zend_ulong;
+    }
 }
 use php_zend_helpers::zend_bitset_clear;
 

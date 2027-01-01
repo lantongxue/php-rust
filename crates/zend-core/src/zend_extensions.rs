@@ -304,9 +304,10 @@ static last_resource_number: php_zend_helpers::SyncCell<::core::ffi::c_int> = ph
 // Pure-Rust dl integration (new definition: no external C extensions):
 // resolve zend_extension= names against statically registered Zend
 // extensions before dlopen; returns the registered name when loaded.
-pub unsafe fn zend_static_extension_name(
+pub fn zend_static_extension_name(
     path: *const ::core::ffi::c_char,
 ) -> Option<::std::ffi::CString> {
+    unsafe {
     let raw = ::std::ffi::CStr::from_ptr(path).to_bytes();
     let base = match raw.iter().rposition(|b| *b == b'/') {
         Some(i) => &raw[i + 1..],
@@ -340,8 +341,10 @@ pub unsafe fn zend_static_extension_name(
         }
     }
     None
+    }
 }
-pub unsafe fn zend_load_extension(mut path: *const ::core::ffi::c_char) -> zend_result {
+pub fn zend_load_extension(mut path: *const ::core::ffi::c_char) -> zend_result {
+    unsafe {
     if let Some(cname) = zend_static_extension_name(path) {
         fprintf(
             stderr,
@@ -363,11 +366,13 @@ pub unsafe fn zend_load_extension(mut path: *const ::core::ffi::c_char) -> zend_
         return FAILURE;
     }
     return zend_load_extension_handle(handle, path);
+    }
 }
-pub unsafe fn zend_load_extension_handle(
+pub fn zend_load_extension_handle(
     mut handle: *mut ::core::ffi::c_void,
     mut path: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut new_extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
     let mut extension_version_info: *const zend_extension_version_info = dlsym(
         handle,
@@ -466,11 +471,13 @@ pub unsafe fn zend_load_extension_handle(
     }
     zend_register_extension(new_extension, handle);
     return SUCCESS;
+    }
 }
-pub unsafe fn zend_register_extension(
+pub fn zend_register_extension(
     mut new_extension: *mut zend_extension,
     mut handle: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut extension: zend_extension = _zend_extension {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         version: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -524,6 +531,7 @@ pub unsafe fn zend_register_extension(
     if extension.op_array_persist.is_some() {
         zend_extension_flags.set(zend_extension_flags.get() | (ZEND_EXTENSIONS_HAVE_OP_ARRAY_PERSIST as uint32_t));
     }
+    }
 }
 unsafe fn zend_extension_shutdown(mut extension: *mut zend_extension) {
     if (*extension).shutdown.is_some() {
@@ -543,7 +551,8 @@ unsafe fn zend_extension_startup(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn zend_startup_extensions_mechanism() {
+pub fn zend_startup_extensions_mechanism() {
+    unsafe {
     zend_llist_init(
         zend_extensions.as_ptr(),
         ::core::mem::size_of::<zend_extension>() as size_t,
@@ -558,8 +567,10 @@ pub unsafe fn zend_startup_extensions_mechanism() {
     zend_op_array_extension_handles.set(0 as ::core::ffi::c_int);
     zend_internal_function_extension_handles.set(0 as ::core::ffi::c_int);
     last_resource_number.set(0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zend_startup_extensions() {
+pub fn zend_startup_extensions() {
+    unsafe {
     zend_llist_apply_with_del(
         zend_extensions.as_ptr(),
         ::core::mem::transmute::<
@@ -570,8 +581,10 @@ pub unsafe fn zend_startup_extensions() {
                ,
         )),
     );
+    }
 }
-pub unsafe fn zend_shutdown_extensions() {
+pub fn zend_shutdown_extensions() {
+    unsafe {
     zend_llist_apply(
         zend_extensions.as_ptr(),
         ::core::mem::transmute::<
@@ -582,13 +595,16 @@ pub unsafe fn zend_shutdown_extensions() {
         )),
     );
     zend_llist_destroy(zend_extensions.as_ptr());
+    }
 }
-pub unsafe fn zend_extension_dtor(mut extension: *mut zend_extension) {
+pub fn zend_extension_dtor(mut extension: *mut zend_extension) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*extension).handle.is_null())
         && getenv(b"ZEND_DONT_UNLOAD_MODULES\0" as *const u8 as *const ::core::ffi::c_char)
             .is_null()
     {
         dlclose((*extension).handle);
+    }
     }
 }
 unsafe extern "C" fn zend_extension_message_dispatcher(
@@ -608,10 +624,11 @@ unsafe extern "C" fn zend_extension_message_dispatcher(
         .message_handler
         .expect("non-null function pointer")(message, arg);
 }
-pub unsafe fn zend_extension_dispatch_message(
+pub fn zend_extension_dispatch_message(
     mut message: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     zend_llist_apply_with_arguments(
         zend_extensions.as_ptr(),
         ::core::mem::transmute::<
@@ -631,10 +648,12 @@ pub unsafe fn zend_extension_dispatch_message(
         message,
         arg,
     );
+    }
 }
-pub unsafe fn zend_get_resource_handle(
+pub fn zend_get_resource_handle(
     mut module_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if last_resource_number.get() < ZEND_MAX_RESERVED_RESOURCES {
         zend_add_system_entropy(
             module_name,
@@ -648,10 +667,12 @@ pub unsafe fn zend_get_resource_handle(
     } else {
         return -(1 as ::core::ffi::c_int);
     };
+    }
 }
-pub unsafe fn zend_get_op_array_extension_handle(
+pub fn zend_get_op_array_extension_handle(
     mut module_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let fresh1 = zend_op_array_extension_handles.get();
     zend_op_array_extension_handles.set(zend_op_array_extension_handles.get() + 1);
     let mut handle: ::core::ffi::c_int = fresh1;
@@ -662,11 +683,13 @@ pub unsafe fn zend_get_op_array_extension_handle(
         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
     );
     return handle;
+    }
 }
-pub unsafe fn zend_get_op_array_extension_handles(
+pub fn zend_get_op_array_extension_handles(
     mut module_name: *const ::core::ffi::c_char,
     mut handles: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut handle: ::core::ffi::c_int = zend_op_array_extension_handles.get();
     zend_op_array_extension_handles.set(zend_op_array_extension_handles.get() + (handles));
     zend_add_system_entropy(
@@ -676,10 +699,12 @@ pub unsafe fn zend_get_op_array_extension_handles(
         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
     );
     return handle;
+    }
 }
-pub unsafe fn zend_get_internal_function_extension_handle(
+pub fn zend_get_internal_function_extension_handle(
     mut module_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let fresh2 = zend_internal_function_extension_handles.get();
     zend_internal_function_extension_handles.set(zend_internal_function_extension_handles.get() + 1);
     let mut handle: ::core::ffi::c_int = fresh2;
@@ -690,11 +715,13 @@ pub unsafe fn zend_get_internal_function_extension_handle(
         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
     );
     return handle;
+    }
 }
-pub unsafe fn zend_get_internal_function_extension_handles(
+pub fn zend_get_internal_function_extension_handles(
     mut module_name: *const ::core::ffi::c_char,
     mut handles: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut handle: ::core::ffi::c_int = zend_internal_function_extension_handles.get();
     zend_internal_function_extension_handles.set(zend_internal_function_extension_handles.get() + (handles));
     zend_add_system_entropy(
@@ -704,12 +731,16 @@ pub unsafe fn zend_get_internal_function_extension_handles(
         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
     );
     return handle;
+    }
 }
-pub unsafe fn zend_internal_run_time_cache_reserved_size() -> size_t {
+pub fn zend_internal_run_time_cache_reserved_size() -> size_t {
+    unsafe {
     return (zend_internal_function_extension_handles.get() as size_t)
         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t);
+    }
 }
-pub unsafe fn zend_init_internal_run_time_cache() {
+pub fn zend_init_internal_run_time_cache() {
+    unsafe {
     let mut rt_size: size_t = zend_internal_run_time_cache_reserved_size();
     if crate::zend_type_core::value_is_nonzero(rt_size) {
         let mut functions: size_t =
@@ -938,8 +969,10 @@ pub unsafe fn zend_init_internal_run_time_cache() {
             _p_1 = _p_1.offset(1);
         }
     }
+    }
 }
-pub unsafe fn zend_reset_internal_run_time_cache() {
+pub fn zend_reset_internal_run_time_cache() {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).internal_run_time_cache.is_null()) {
         memset(
             (*compiler_globals.as_ptr()).internal_run_time_cache,
@@ -947,10 +980,12 @@ pub unsafe fn zend_reset_internal_run_time_cache() {
             (*compiler_globals.as_ptr()).internal_run_time_cache_size as size_t,
         );
     }
+    }
 }
-pub unsafe fn zend_get_extension(
+pub fn zend_get_extension(
     mut extension_name: *const ::core::ffi::c_char,
 ) -> *mut zend_extension {
+    unsafe {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     element = (*zend_extensions.as_ptr()).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
@@ -962,6 +997,7 @@ pub unsafe fn zend_get_extension(
         element = (*element).next as *mut zend_llist_element;
     }
     return ::core::ptr::null_mut::<zend_extension>();
+    }
 }
 unsafe fn zend_extension_op_array_persist_calc_handler(
     mut extension: *mut zend_extension,
@@ -993,9 +1029,10 @@ unsafe fn zend_extension_op_array_persist_handler(
         }
     }
 }
-pub unsafe fn zend_extensions_op_array_persist_calc(
+pub fn zend_extensions_op_array_persist_calc(
     mut op_array: *mut zend_op_array,
 ) -> size_t {
+    unsafe {
     if crate::zend_type_core::flags_any_set(zend_extension_flags.get(), ZEND_EXTENSIONS_HAVE_OP_ARRAY_PERSIST_CALC as uint32_t) {
         let mut data: zend_extension_persist_data = _zend_extension_persist_data {
             op_array: ::core::ptr::null_mut::<zend_op_array>(),
@@ -1019,11 +1056,13 @@ pub unsafe fn zend_extensions_op_array_persist_calc(
         return data.size;
     }
     return 0 as size_t;
+    }
 }
-pub unsafe fn zend_extensions_op_array_persist(
+pub fn zend_extensions_op_array_persist(
     mut op_array: *mut zend_op_array,
     mut mem: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     if crate::zend_type_core::flags_any_set(zend_extension_flags.get(), ZEND_EXTENSIONS_HAVE_OP_ARRAY_PERSIST as uint32_t) {
         let mut data: zend_extension_persist_data = _zend_extension_persist_data {
             op_array: ::core::ptr::null_mut::<zend_op_array>(),
@@ -1047,6 +1086,7 @@ pub unsafe fn zend_extensions_op_array_persist(
         return data.size;
     }
     return 0 as size_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::c_int;
