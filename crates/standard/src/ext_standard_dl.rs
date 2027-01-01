@@ -442,6 +442,49 @@ pub unsafe extern "C" fn php_load_shlib(
     }
     return handle;
 }
+
+// Pure-Rust dl integration (new definition: no external C extensions):
+// resolve dl()/extension= names against the static module registry
+// before falling back to dlopen. Returns the registered module name
+// when the requested library is already statically loaded.
+pub unsafe fn php_static_module_name(
+    filename: *const ::core::ffi::c_char,
+) -> Option<::std::ffi::CString> {
+    let raw = ::std::ffi::CStr::from_ptr(filename).to_bytes();
+    let base = match raw.iter().rposition(|b| *b == b'/') {
+        Some(i) => &raw[i + 1..],
+        None => raw,
+    };
+    let mut name: &[u8] = base;
+    for suffix in [&b".so"[..], &b".dll"[..]] {
+        if name.ends_with(suffix) {
+            name = &name[..name.len() - suffix.len()];
+        }
+    }
+    if name.starts_with(b"php_") {
+        name = &name[4..];
+    }
+    let candidates: &[&[u8]] = if name == b"opcache" {
+        &[b"Zend OPcache", name]
+    } else {
+        &[name]
+    };
+    for cand in candidates {
+        if cand.is_empty() {
+            continue;
+        }
+        if let Ok(cname) = ::std::ffi::CString::new(*cand) {
+            if zend_hash_str_exists(
+                module_registry.as_ptr(),
+                cname.as_ptr(),
+                cand.len(),
+            ) {
+                return Some(cname);
+            }
+        }
+    }
+    None
+}
 #[no_mangle]
 pub unsafe extern "C" fn php_load_extension(
     mut filename: *const ::core::ffi::c_char,
@@ -510,6 +553,15 @@ pub unsafe extern "C" fn php_load_extension(
             );
         }
     } else {
+        return FAILURE as ::core::ffi::c_int;
+    }
+    if let Some(static_name) = php_static_module_name(filename) {
+        zend_error(
+            E_CORE_WARNING,
+            b"Module \"%s\" is already loaded\0" as *const u8 as *const ::core::ffi::c_char,
+            static_name.as_ptr(),
+        );
+        _efree(libpath as *mut ::core::ffi::c_void);
         return FAILURE as ::core::ffi::c_int;
     }
     handle = php_load_shlib(libpath, &raw mut err1);
