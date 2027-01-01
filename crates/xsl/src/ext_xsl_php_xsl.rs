@@ -853,7 +853,7 @@ use php_zend_helpers::zend_object_alloc;
 pub static xsl_xsltprocessor_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut xsl_object_handlers: zend_object_handlers = _zend_object_handlers {
+static xsl_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -880,7 +880,7 @@ static mut xsl_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static xsl_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"libxml\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1287,32 +1287,32 @@ pub unsafe fn zm_startup_xsl(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     memcpy(
-        &raw mut xsl_object_handlers as *mut ::core::ffi::c_void,
+        xsl_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    xsl_object_handlers.offset = 80 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    xsl_object_handlers.clone_obj = None;
-    xsl_object_handlers.free_obj = Some(
+    (*xsl_object_handlers.as_ptr()).offset = 80 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*xsl_object_handlers.as_ptr()).clone_obj = None;
+    (*xsl_object_handlers.as_ptr()).free_obj = Some(
         xsl_objects_free_storage,
     );
-    xsl_object_handlers.get_gc = Some(
+    (*xsl_object_handlers.as_ptr()).get_gc = Some(
         xsl_objects_get_gc
            ,
     );
-    xsl_object_handlers.write_property = Some(
+    (*xsl_object_handlers.as_ptr()).write_property = Some(
         xsl_objects_write_property
            ,
     );
-    xsl_object_handlers.get_property_ptr_ptr = Some(
+    (*xsl_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         xsl_objects_get_property_ptr_ptr
            ,
     );
-    xsl_object_handlers.read_property = Some(
+    (*xsl_object_handlers.as_ptr()).read_property = Some(
         xsl_objects_read_property
            ,
     );
-    xsl_object_handlers.unset_property = Some(
+    (*xsl_object_handlers.as_ptr()).unset_property = Some(
         xsl_objects_unset_property
            ,
     );
@@ -1321,7 +1321,7 @@ pub unsafe fn zm_startup_xsl(
         xsl_objects_new
            ,
     );
-    (*xsl_xsltprocessor_class_entry.get()).default_object_handlers = &raw mut xsl_object_handlers;
+    (*xsl_xsltprocessor_class_entry.get()).default_object_handlers = xsl_object_handlers.as_ptr();
     // Round 532: process-global libxslt registrations, Once
     // (see fixup note); class + constants register per request.
     static XSL_LIBXSLT_REGISTER_DONE: ::core::sync::atomic::AtomicBool =

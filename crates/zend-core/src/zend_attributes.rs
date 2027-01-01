@@ -579,8 +579,7 @@ pub static zend_ce_override: php_zend_helpers::SyncCell<*mut zend_class_entry> =
 pub static zend_ce_deprecated: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_nodiscard: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_delayed_target_validation: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut attributes_object_handlers_sensitive_parameter_value: zend_object_handlers =
-    _zend_object_handlers {
+static attributes_object_handlers_sensitive_parameter_value: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
         offset: 0,
         free_obj: None,
         dtor_obj: None,
@@ -607,7 +606,7 @@ static mut attributes_object_handlers_sensitive_parameter_value: zend_object_han
         do_operation: None,
         compare: None,
         get_properties_for: None,
-    };
+    });
 static mut internal_attributes: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -2412,17 +2411,17 @@ pub unsafe fn zend_register_attribute_ce() {
     zend_ce_sensitive_parameter.set(register_class_SensitiveParameter());
     zend_mark_internal_attribute(zend_ce_sensitive_parameter.get());
     memcpy(
-        &raw mut attributes_object_handlers_sensitive_parameter_value as *mut ::core::ffi::c_void,
+        attributes_object_handlers_sensitive_parameter_value.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    attributes_object_handlers_sensitive_parameter_value.get_properties_for = Some(
+    (*attributes_object_handlers_sensitive_parameter_value.as_ptr()).get_properties_for = Some(
         attributes_sensitive_parameter_value_get_properties_for
            ,
     );
     zend_ce_sensitive_parameter_value.set(register_class_SensitiveParameterValue());
     (*zend_ce_sensitive_parameter_value.get()).default_object_handlers =
-        &raw mut attributes_object_handlers_sensitive_parameter_value;
+        attributes_object_handlers_sensitive_parameter_value.as_ptr();
     zend_ce_override.set(register_class_Override());
     zend_mark_internal_attribute(zend_ce_override.get());
     zend_ce_deprecated.set(register_class_Deprecated());

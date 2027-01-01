@@ -483,7 +483,7 @@ unsafe fn zend_fiber_restore_vm_state(mut state: *mut zend_fiber_vm_state) {
 pub static mut zend_ce_fiber: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static zend_ce_fiber_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut zend_fiber_handlers: zend_object_handlers = _zend_object_handlers {
+static zend_fiber_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -510,7 +510,7 @@ static mut zend_fiber_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static mut zend_fiber_function: zend_function = _zend_function {
     type_0: ZEND_INTERNAL_FUNCTION as uint8_t,
 };
@@ -1938,17 +1938,17 @@ pub unsafe fn zend_register_fiber_ce() {
         zend_fiber_object_create,
     )
        ;
-    (*zend_ce_fiber).default_object_handlers = &raw mut zend_fiber_handlers;
-    zend_fiber_handlers = std_object_handlers;
-    zend_fiber_handlers.dtor_obj =
+    (*zend_ce_fiber).default_object_handlers = zend_fiber_handlers.as_ptr();
+    zend_fiber_handlers.set(std_object_handlers);
+    (*zend_fiber_handlers.as_ptr()).dtor_obj =
         Some(zend_fiber_object_destroy);
-    zend_fiber_handlers.free_obj =
+    (*zend_fiber_handlers.as_ptr()).free_obj =
         Some(zend_fiber_object_free);
-    zend_fiber_handlers.get_gc = Some(
+    (*zend_fiber_handlers.as_ptr()).get_gc = Some(
         zend_fiber_object_gc
            ,
     );
-    zend_fiber_handlers.clone_obj = None;
+    (*zend_fiber_handlers.as_ptr()).clone_obj = None;
     zend_ce_fiber_error.set(register_class_FiberError(zend_ce_error));
     (*zend_ce_fiber_error.get()).c2rust_unnamed_0.create_object =
         (*zend_ce_error).c2rust_unnamed_0.create_object;

@@ -625,7 +625,7 @@ use php_zend_helpers::zend_object_alloc;
 static xmlwriter_class_entry_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut xmlwriter_object_handlers: zend_object_handlers = _zend_object_handlers {
+static xmlwriter_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -652,7 +652,7 @@ static mut xmlwriter_object_handlers: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline(always)]
 unsafe fn xmlwriter_destroy_libxml_objects(
     mut intern: *mut ze_xmlwriter_object,
@@ -3119,21 +3119,21 @@ pub unsafe fn zm_startup_xmlwriter(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     memcpy(
-        &raw mut xmlwriter_object_handlers as *mut ::core::ffi::c_void,
+        xmlwriter_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    xmlwriter_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    xmlwriter_object_handlers.dtor_obj = Some(
+    (*xmlwriter_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*xmlwriter_object_handlers.as_ptr()).dtor_obj = Some(
         xmlwriter_object_dtor,
     );
-    xmlwriter_object_handlers.clone_obj = None;
+    (*xmlwriter_object_handlers.as_ptr()).clone_obj = None;
     xmlwriter_class_entry_ce.set(register_class_XMLWriter());
     (*xmlwriter_class_entry_ce.get()).c2rust_unnamed_0.create_object = Some(
         xmlwriter_object_new
            ,
     );
-    (*xmlwriter_class_entry_ce.get()).default_object_handlers = &raw mut xmlwriter_object_handlers;
+    (*xmlwriter_class_entry_ce.get()).default_object_handlers = xmlwriter_object_handlers.as_ptr();
     return SUCCESS;
 }
 pub unsafe fn zm_info_xmlwriter(mut zend_module: *mut zend_module_entry) {

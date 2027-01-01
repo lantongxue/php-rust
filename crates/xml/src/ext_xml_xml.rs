@@ -957,7 +957,7 @@ pub static mut xml_globals: zend_xml_globals = _zend_xml_globals {
 pub const XML_MAXLEVEL: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
 static xml_parser_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
-static mut xml_parser_object_handlers: zend_object_handlers = _zend_object_handlers {
+static xml_parser_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -984,7 +984,7 @@ static mut xml_parser_object_handlers: zend_object_handlers = _zend_object_handl
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static xml_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"libxml\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1179,27 +1179,27 @@ pub unsafe fn zm_startup_xml(
         xml_parser_create_object
            ,
     );
-    (*xml_parser_ce.get()).default_object_handlers = &raw mut xml_parser_object_handlers;
+    (*xml_parser_ce.get()).default_object_handlers = xml_parser_object_handlers.as_ptr();
     memcpy(
-        &raw mut xml_parser_object_handlers as *mut ::core::ffi::c_void,
+        xml_parser_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    xml_parser_object_handlers.offset = 520 as ::core::ffi::c_ulong
+    (*xml_parser_object_handlers.as_ptr()).offset = 520 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    xml_parser_object_handlers.free_obj = Some(
+    (*xml_parser_object_handlers.as_ptr()).free_obj = Some(
         xml_parser_free_obj,
     );
-    xml_parser_object_handlers.get_gc = Some(
+    (*xml_parser_object_handlers.as_ptr()).get_gc = Some(
         xml_parser_get_gc
            ,
     );
-    xml_parser_object_handlers.get_constructor = Some(
+    (*xml_parser_object_handlers.as_ptr()).get_constructor = Some(
         xml_parser_get_constructor
            ,
     );
-    xml_parser_object_handlers.clone_obj = None;
-    xml_parser_object_handlers.compare = Some(
+    (*xml_parser_object_handlers.as_ptr()).clone_obj = None;
+    (*xml_parser_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

@@ -574,7 +574,7 @@ pub const ZEND_WEAKREF_TAG_HT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_WEAKREF_TAG_BARE_HT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub static zend_ce_weakref: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static zend_ce_weakmap: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut zend_weakref_handlers: zend_object_handlers = _zend_object_handlers {
+static zend_weakref_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -601,8 +601,8 @@ static mut zend_weakref_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut zend_weakmap_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static zend_weakmap_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -629,7 +629,7 @@ static mut zend_weakmap_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 unsafe fn zend_weakref_unref_single(
     mut ptr: *mut ::core::ffi::c_void,
@@ -2363,20 +2363,20 @@ pub unsafe fn zend_register_weakref_ce() {
     (*zend_ce_weakref.get()).c2rust_unnamed_0.create_object =
         Some(zend_weakref_new)
            ;
-    (*zend_ce_weakref.get()).default_object_handlers = &raw mut zend_weakref_handlers;
+    (*zend_ce_weakref.get()).default_object_handlers = zend_weakref_handlers.as_ptr();
     memcpy(
-        &raw mut zend_weakref_handlers as *mut ::core::ffi::c_void,
+        zend_weakref_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_weakref_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    zend_weakref_handlers.free_obj =
+    (*zend_weakref_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*zend_weakref_handlers.as_ptr()).free_obj =
         Some(zend_weakref_free);
-    zend_weakref_handlers.get_debug_info = Some(
+    (*zend_weakref_handlers.as_ptr()).get_debug_info = Some(
         zend_weakref_get_debug_info
            ,
     );
-    zend_weakref_handlers.clone_obj = None;
+    (*zend_weakref_handlers.as_ptr()).clone_obj = None;
     zend_ce_weakmap.set(register_class_WeakMap(zend_ce_arrayaccess, zend_ce_countable, zend_ce_aggregate));
     (*zend_ce_weakmap.get()).c2rust_unnamed_0.create_object = Some(
         zend_weakmap_create_object
@@ -2388,43 +2388,43 @@ pub unsafe fn zend_register_weakref_ce() {
            ,
     )
        ;
-    (*zend_ce_weakmap.get()).default_object_handlers = &raw mut zend_weakmap_handlers;
+    (*zend_ce_weakmap.get()).default_object_handlers = zend_weakmap_handlers.as_ptr();
     memcpy(
-        &raw mut zend_weakmap_handlers as *mut ::core::ffi::c_void,
+        zend_weakmap_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_weakmap_handlers.offset = 56 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    zend_weakmap_handlers.free_obj =
+    (*zend_weakmap_handlers.as_ptr()).offset = 56 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*zend_weakmap_handlers.as_ptr()).free_obj =
         Some(zend_weakmap_free_obj);
-    zend_weakmap_handlers.read_dimension = Some(
+    (*zend_weakmap_handlers.as_ptr()).read_dimension = Some(
         zend_weakmap_read_dimension
            ,
     );
-    zend_weakmap_handlers.write_dimension = Some(
+    (*zend_weakmap_handlers.as_ptr()).write_dimension = Some(
         zend_weakmap_write_dimension
            ,
     );
-    zend_weakmap_handlers.has_dimension = Some(
+    (*zend_weakmap_handlers.as_ptr()).has_dimension = Some(
         zend_weakmap_has_dimension
            ,
     );
-    zend_weakmap_handlers.unset_dimension = Some(
+    (*zend_weakmap_handlers.as_ptr()).unset_dimension = Some(
         zend_weakmap_unset_dimension,
     );
-    zend_weakmap_handlers.count_elements = Some(
+    (*zend_weakmap_handlers.as_ptr()).count_elements = Some(
         zend_weakmap_count_elements
            ,
     );
-    zend_weakmap_handlers.get_properties_for = Some(
+    (*zend_weakmap_handlers.as_ptr()).get_properties_for = Some(
         zend_weakmap_get_properties_for
            ,
     );
-    zend_weakmap_handlers.get_gc = Some(
+    (*zend_weakmap_handlers.as_ptr()).get_gc = Some(
         zend_weakmap_get_gc
            ,
     );
-    zend_weakmap_handlers.clone_obj =
+    (*zend_weakmap_handlers.as_ptr()).clone_obj =
         Some(zend_weakmap_clone_obj);
 }
 #[inline(always)]

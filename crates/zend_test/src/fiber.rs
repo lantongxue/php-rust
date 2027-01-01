@@ -406,7 +406,7 @@ pub const ZEND_FIBER_VM_STACK_SIZE: usize = (1024 as usize)
 static zend_test_fiber_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut zend_test_fiber_handlers: zend_object_handlers = _zend_object_handlers {
+static zend_test_fiber_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -433,7 +433,7 @@ static mut zend_test_fiber_handlers: zend_object_handlers = _zend_object_handler
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn zend_test_fiber_switch_to(
     mut context: *mut zend_fiber_context,
     mut value: *mut zval,
@@ -1252,15 +1252,15 @@ pub unsafe fn zend_test_fiber_init() {
         zend_test_fiber_object_create
            ,
     );
-    (*zend_test_fiber_class.get()).default_object_handlers = &raw mut zend_test_fiber_handlers;
-    zend_test_fiber_handlers = std_object_handlers;
-    zend_test_fiber_handlers.dtor_obj = Some(
+    (*zend_test_fiber_class.get()).default_object_handlers = zend_test_fiber_handlers.as_ptr();
+    zend_test_fiber_handlers.set(std_object_handlers);
+    (*zend_test_fiber_handlers.as_ptr()).dtor_obj = Some(
         zend_test_fiber_object_destroy,
     );
-    zend_test_fiber_handlers.free_obj = Some(
+    (*zend_test_fiber_handlers.as_ptr()).free_obj = Some(
         zend_test_fiber_object_free,
     );
-    zend_test_fiber_handlers.clone_obj = None;
+    (*zend_test_fiber_handlers.as_ptr()).clone_obj = None;
 }
 static arginfo_class__ZendTestFiber___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

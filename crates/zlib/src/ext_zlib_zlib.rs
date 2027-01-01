@@ -4440,7 +4440,7 @@ pub static mut zlib_globals: zend_zlib_globals = _zend_zlib_globals {
 pub static inflate_context_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut inflate_context_object_handlers: zend_object_handlers = _zend_object_handlers {
+static inflate_context_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -4467,7 +4467,7 @@ static mut inflate_context_object_handlers: zend_object_handlers = _zend_object_
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn inflate_context_from_obj(
     mut obj: *mut zend_object,
@@ -4512,7 +4512,7 @@ unsafe fn inflate_context_free_obj(mut object: *mut zend_object) {
 pub static deflate_context_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut deflate_context_object_handlers: zend_object_handlers = _zend_object_handlers {
+static deflate_context_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -4539,7 +4539,7 @@ static mut deflate_context_object_handlers: zend_object_handlers = _zend_object_
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn deflate_context_from_obj(
     mut obj: *mut zend_object,
@@ -15511,23 +15511,23 @@ pub unsafe fn zm_startup_zlib(
         inflate_context_create_object
            ,
     );
-    (*inflate_context_ce.get()).default_object_handlers = &raw mut inflate_context_object_handlers;
+    (*inflate_context_ce.get()).default_object_handlers = inflate_context_object_handlers.as_ptr();
     memcpy(
-        &raw mut inflate_context_object_handlers as *mut ::core::ffi::c_void,
+        inflate_context_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    inflate_context_object_handlers.offset = ::core::mem::offset_of!(RustInflateContext, std)
+    (*inflate_context_object_handlers.as_ptr()).offset = ::core::mem::offset_of!(RustInflateContext, std)
         as ::core::ffi::c_int;
-    inflate_context_object_handlers.free_obj = Some(
+    (*inflate_context_object_handlers.as_ptr()).free_obj = Some(
         inflate_context_free_obj,
     );
-    inflate_context_object_handlers.get_constructor = Some(
+    (*inflate_context_object_handlers.as_ptr()).get_constructor = Some(
         inflate_context_get_constructor
            ,
     );
-    inflate_context_object_handlers.clone_obj = None;
-    inflate_context_object_handlers.compare = Some(
+    (*inflate_context_object_handlers.as_ptr()).clone_obj = None;
+    (*inflate_context_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -15536,23 +15536,23 @@ pub unsafe fn zm_startup_zlib(
         deflate_context_create_object
            ,
     );
-    (*deflate_context_ce.get()).default_object_handlers = &raw mut deflate_context_object_handlers;
+    (*deflate_context_ce.get()).default_object_handlers = deflate_context_object_handlers.as_ptr();
     memcpy(
-        &raw mut deflate_context_object_handlers as *mut ::core::ffi::c_void,
+        deflate_context_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    deflate_context_object_handlers.offset = 176 as ::core::ffi::c_ulong
+    (*deflate_context_object_handlers.as_ptr()).offset = 176 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    deflate_context_object_handlers.free_obj = Some(
+    (*deflate_context_object_handlers.as_ptr()).free_obj = Some(
         deflate_context_free_obj,
     );
-    deflate_context_object_handlers.get_constructor = Some(
+    (*deflate_context_object_handlers.as_ptr()).get_constructor = Some(
         deflate_context_get_constructor
            ,
     );
-    deflate_context_object_handlers.clone_obj = None;
-    deflate_context_object_handlers.compare = Some(
+    (*deflate_context_object_handlers.as_ptr()).clone_obj = None;
+    (*deflate_context_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

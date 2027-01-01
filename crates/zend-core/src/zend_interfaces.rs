@@ -501,7 +501,7 @@ pub static mut zend_ce_stringable: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut zend_ce_internal_iterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut zend_internal_iterator_handlers: zend_object_handlers = _zend_object_handlers {
+static zend_internal_iterator_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -528,7 +528,7 @@ static mut zend_internal_iterator_handlers: zend_object_handlers = _zend_object_
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn zend_call_method(
     mut object: *mut zend_object,
@@ -1926,14 +1926,14 @@ pub unsafe fn zend_register_interfaces() {
            ,
     )
        ;
-    (*zend_ce_internal_iterator).default_object_handlers = &raw mut zend_internal_iterator_handlers;
+    (*zend_ce_internal_iterator).default_object_handlers = zend_internal_iterator_handlers.as_ptr();
     memcpy(
-        &raw mut zend_internal_iterator_handlers as *mut ::core::ffi::c_void,
+        zend_internal_iterator_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_internal_iterator_handlers.clone_obj = None;
-    zend_internal_iterator_handlers.free_obj =
+    (*zend_internal_iterator_handlers.as_ptr()).clone_obj = None;
+    (*zend_internal_iterator_handlers.as_ptr()).free_obj =
         Some(zend_internal_iterator_free);
 }
 use php_zend_helpers::zend_call_method_with_0_params;

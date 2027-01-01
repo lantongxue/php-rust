@@ -2216,7 +2216,7 @@ pub unsafe fn php_zip_pcre(
 static zip_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut zip_object_handlers: zend_object_handlers = _zend_object_handlers {
+static zip_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2243,7 +2243,7 @@ static mut zip_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static mut zip_prop_handlers: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -7163,36 +7163,36 @@ pub unsafe fn zm_startup_zip(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     memcpy(
-        &raw mut zip_object_handlers as *mut ::core::ffi::c_void,
+        zip_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zip_object_handlers.offset = 48 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    zip_object_handlers.free_obj = Some(
+    (*zip_object_handlers.as_ptr()).offset = 48 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*zip_object_handlers.as_ptr()).free_obj = Some(
         php_zip_object_free_storage,
     );
-    zip_object_handlers.clone_obj = None;
-    zip_object_handlers.get_property_ptr_ptr = Some(
+    (*zip_object_handlers.as_ptr()).clone_obj = None;
+    (*zip_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_zip_get_property_ptr_ptr
            ,
     );
-    zip_object_handlers.get_gc = Some(
+    (*zip_object_handlers.as_ptr()).get_gc = Some(
         php_zip_get_gc
            ,
     );
-    zip_object_handlers.get_properties = Some(
+    (*zip_object_handlers.as_ptr()).get_properties = Some(
         php_zip_get_properties
            ,
     );
-    zip_object_handlers.read_property = Some(
+    (*zip_object_handlers.as_ptr()).read_property = Some(
         php_zip_read_property
            ,
     );
-    zip_object_handlers.has_property = Some(
+    (*zip_object_handlers.as_ptr()).has_property = Some(
         php_zip_has_property
            ,
     );
-    zip_object_handlers.write_property = Some(
+    (*zip_object_handlers.as_ptr()).write_property = Some(
         php_zip_write_property
            ,
     );
@@ -7201,7 +7201,7 @@ pub unsafe fn zm_startup_zip(
         php_zip_object_new
            ,
     );
-    (*zip_class_entry.get()).default_object_handlers = &raw mut zip_object_handlers;
+    (*zip_class_entry.get()).default_object_handlers = zip_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut zip_prop_handlers,
         0 as uint32_t,

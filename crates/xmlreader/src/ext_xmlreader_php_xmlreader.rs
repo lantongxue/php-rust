@@ -903,7 +903,7 @@ pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub static xmlreader_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut xmlreader_object_handlers: zend_object_handlers = _zend_object_handlers {
+static xmlreader_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -930,7 +930,7 @@ static mut xmlreader_object_handlers: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static mut xmlreader_prop_handlers: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -3039,40 +3039,40 @@ pub unsafe fn zm_startup_xmlreader(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     memcpy(
-        &raw mut xmlreader_object_handlers as *mut ::core::ffi::c_void,
+        xmlreader_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    xmlreader_object_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    xmlreader_object_handlers.free_obj = Some(
+    (*xmlreader_object_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*xmlreader_object_handlers.as_ptr()).free_obj = Some(
         xmlreader_objects_free_storage,
     );
-    xmlreader_object_handlers.has_property = Some(
+    (*xmlreader_object_handlers.as_ptr()).has_property = Some(
         xmlreader_has_property
            ,
     );
-    xmlreader_object_handlers.read_property = Some(
+    (*xmlreader_object_handlers.as_ptr()).read_property = Some(
         xmlreader_read_property
            ,
     );
-    xmlreader_object_handlers.write_property = Some(
+    (*xmlreader_object_handlers.as_ptr()).write_property = Some(
         xmlreader_write_property
            ,
     );
-    xmlreader_object_handlers.unset_property = Some(
+    (*xmlreader_object_handlers.as_ptr()).unset_property = Some(
         xmlreader_unset_property
            ,
     );
-    xmlreader_object_handlers.get_property_ptr_ptr = Some(
+    (*xmlreader_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         xmlreader_get_property_ptr_ptr
            ,
     );
-    xmlreader_object_handlers.get_method = Some(
+    (*xmlreader_object_handlers.as_ptr()).get_method = Some(
         xmlreader_get_method
            ,
     );
-    xmlreader_object_handlers.clone_obj = None;
-    xmlreader_object_handlers.get_debug_info = Some(
+    (*xmlreader_object_handlers.as_ptr()).clone_obj = None;
+    (*xmlreader_object_handlers.as_ptr()).get_debug_info = Some(
         xmlreader_get_debug_info
            ,
     );
@@ -3081,7 +3081,7 @@ pub unsafe fn zm_startup_xmlreader(
         xmlreader_objects_new
            ,
     );
-    (*xmlreader_class_entry.get()).default_object_handlers = &raw mut xmlreader_object_handlers;
+    (*xmlreader_class_entry.get()).default_object_handlers = xmlreader_object_handlers.as_ptr();
     memcpy(
         &raw mut xmlreader_open_fn as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(

@@ -610,7 +610,7 @@ use php_zend_helpers::zend_rethrow_exception;
 pub static mut zend_ce_generator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static zend_ce_ClosedGeneratorException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut zend_generator_handlers: zend_object_handlers = _zend_object_handlers {
+static zend_generator_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -637,7 +637,7 @@ static mut zend_generator_handlers: zend_object_handlers = _zend_object_handlers
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn zend_generator_restore_call_stack(mut generator: *mut zend_generator) {
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut new_call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
@@ -2613,22 +2613,22 @@ pub unsafe fn zend_register_generator_ce() {
            ,
     )
        ;
-    (*zend_ce_generator).default_object_handlers = &raw mut zend_generator_handlers;
+    (*zend_ce_generator).default_object_handlers = zend_generator_handlers.as_ptr();
     memcpy(
-        &raw mut zend_generator_handlers as *mut ::core::ffi::c_void,
+        zend_generator_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_generator_handlers.free_obj =
+    (*zend_generator_handlers.as_ptr()).free_obj =
         Some(zend_generator_free_storage);
-    zend_generator_handlers.dtor_obj =
+    (*zend_generator_handlers.as_ptr()).dtor_obj =
         Some(zend_generator_dtor_storage);
-    zend_generator_handlers.get_gc = Some(
+    (*zend_generator_handlers.as_ptr()).get_gc = Some(
         zend_generator_get_gc
            ,
     );
-    zend_generator_handlers.clone_obj = None;
-    zend_generator_handlers.get_constructor = Some(
+    (*zend_generator_handlers.as_ptr()).clone_obj = None;
+    (*zend_generator_handlers.as_ptr()).get_constructor = Some(
         zend_generator_get_constructor
            ,
     );

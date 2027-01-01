@@ -1146,7 +1146,7 @@ static zend_test_enum_with_interface: php_zend_helpers::SyncCell<*mut zend_class
 static zend_test_magic_call: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut zend_test_class_handlers: zend_object_handlers = _zend_object_handlers {
+static zend_test_class_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1173,7 +1173,7 @@ static mut zend_test_class_handlers: zend_object_handlers = _zend_object_handler
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static le_throwing_resource: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 unsafe fn zif_zend_test_func(
     mut execute_data: *mut zend_execute_data,
@@ -6388,7 +6388,7 @@ unsafe fn zend_test_class_new(
 ) -> *mut zend_object {
     let mut obj: *mut zend_object = zend_objects_new(class_type);
     object_properties_init(obj, class_type);
-    (*obj).handlers = &raw mut zend_test_class_handlers;
+    (*obj).handlers = zend_test_class_handlers.as_ptr();
     return obj;
 }
 unsafe fn zend_test_class_method_get(
@@ -8260,11 +8260,11 @@ pub unsafe fn zm_startup_zend_test(
        ;
     zend_test_child_class.set(register_class__ZendTestChildClass(zend_test_class.get()));
     memcpy(
-        &raw mut zend_test_class_handlers as *mut ::core::ffi::c_void,
+        zend_test_class_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_test_class_handlers.get_method = Some(
+    (*zend_test_class_handlers.as_ptr()).get_method = Some(
         zend_test_class_method_get
            ,
     );

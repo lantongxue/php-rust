@@ -2008,7 +2008,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 static donc_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
-static mut donc_object_handlers: zend_object_handlers = _zend_object_handlers {
+static donc_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2035,14 +2035,14 @@ static mut donc_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn donc_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    (*obj).handlers = &raw mut donc_object_handlers;
+    (*obj).handlers = donc_object_handlers.as_ptr();
     let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.lval = l;
@@ -2256,7 +2256,7 @@ unsafe fn zim_DoOperationNoCast___construct(
 static long_castable_no_operation_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut long_castable_no_operation_object_handlers: zend_object_handlers = _zend_object_handlers {
+static long_castable_no_operation_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2283,14 +2283,14 @@ static mut long_castable_no_operation_object_handlers: zend_object_handlers = _z
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn long_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    (*obj).handlers = &raw mut long_castable_no_operation_object_handlers;
+    (*obj).handlers = long_castable_no_operation_object_handlers.as_ptr();
     let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.lval = l;
@@ -2326,7 +2326,7 @@ use self::zim_DoOperationNoCast___construct as zim_LongCastableNoOperations___co
 static float_castable_no_operation_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut float_castable_no_operation_object_handlers: zend_object_handlers = _zend_object_handlers {
+static float_castable_no_operation_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2353,14 +2353,14 @@ static mut float_castable_no_operation_object_handlers: zend_object_handlers = _
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn float_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut d: ::core::ffi::c_double,
 ) -> *mut zend_object {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    (*obj).handlers = &raw mut float_castable_no_operation_object_handlers;
+    (*obj).handlers = float_castable_no_operation_object_handlers.as_ptr();
     let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.dval = d;
@@ -2475,7 +2475,7 @@ unsafe fn zim_FloatCastableNoOperations___construct(
 static numeric_castable_no_operation_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut numeric_castable_no_operation_object_handlers: zend_object_handlers = _zend_object_handlers {
+static numeric_castable_no_operation_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2502,14 +2502,14 @@ static mut numeric_castable_no_operation_object_handlers: zend_object_handlers =
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn numeric_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut n: *const zval,
 ) -> *mut zend_object {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    (*obj).handlers = &raw mut numeric_castable_no_operation_object_handlers;
+    (*obj).handlers = numeric_castable_no_operation_object_handlers.as_ptr();
     let mut _z1: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     let mut _z2: *const zval = n;
@@ -2643,7 +2643,7 @@ unsafe fn zim_NumericCastableNoOperations___construct(
 static vm_interrupt_comparable_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut vm_interrupt_comparable_object_handlers: zend_object_handlers = _zend_object_handlers {
+static vm_interrupt_comparable_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2670,14 +2670,14 @@ static mut vm_interrupt_comparable_object_handlers: zend_object_handlers = _zend
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn vm_interrupt_comparable_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
-    (*obj).handlers = &raw mut vm_interrupt_comparable_object_handlers;
+    (*obj).handlers = vm_interrupt_comparable_object_handlers.as_ptr();
     let mut __z: *mut zval = (&raw mut (*obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.lval = l;
@@ -2729,7 +2729,7 @@ use self::zim_DoOperationNoCast___construct as zim_VmInterruptComparable___const
 static dimension_handlers_no_ArrayAccess_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut dimension_handlers_no_ArrayAccess_object_handlers: zend_object_handlers = _zend_object_handlers {
+static dimension_handlers_no_ArrayAccess_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2756,13 +2756,13 @@ static mut dimension_handlers_no_ArrayAccess_object_handlers: zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn dimension_handlers_no_ArrayAccess_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut object: *mut zend_object = zend_objects_new(ce);
     object_properties_init(object, ce);
-    (*object).handlers = &raw mut dimension_handlers_no_ArrayAccess_object_handlers;
+    (*object).handlers = dimension_handlers_no_ArrayAccess_object_handlers.as_ptr();
     return object;
 }
 unsafe fn dimension_common_helper(
@@ -2839,11 +2839,11 @@ pub unsafe fn zend_test_object_handlers_init() {
            ,
     );
     memcpy(
-        &raw mut donc_object_handlers as *mut ::core::ffi::c_void,
+        donc_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    donc_object_handlers.do_operation = Some(
+    (*donc_object_handlers.as_ptr()).do_operation = Some(
         donc_do_operation
            ,
     );
@@ -2853,11 +2853,11 @@ pub unsafe fn zend_test_object_handlers_init() {
            ,
     );
     memcpy(
-        &raw mut long_castable_no_operation_object_handlers as *mut ::core::ffi::c_void,
+        long_castable_no_operation_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    long_castable_no_operation_object_handlers.cast_object = Some(
+    (*long_castable_no_operation_object_handlers.as_ptr()).cast_object = Some(
         long_castable_no_operation_cast_object
            ,
     );
@@ -2867,11 +2867,11 @@ pub unsafe fn zend_test_object_handlers_init() {
            ,
     );
     memcpy(
-        &raw mut float_castable_no_operation_object_handlers as *mut ::core::ffi::c_void,
+        float_castable_no_operation_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    float_castable_no_operation_object_handlers.cast_object = Some(
+    (*float_castable_no_operation_object_handlers.as_ptr()).cast_object = Some(
         float_castable_no_operation_cast_object
            ,
     );
@@ -2881,12 +2881,12 @@ pub unsafe fn zend_test_object_handlers_init() {
            ,
     );
     memcpy(
-        &raw mut numeric_castable_no_operation_object_handlers
+        numeric_castable_no_operation_object_handlers.as_ptr()
             as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    numeric_castable_no_operation_object_handlers.cast_object = Some(
+    (*numeric_castable_no_operation_object_handlers.as_ptr()).cast_object = Some(
         numeric_castable_no_operation_cast_object
            ,
     );
@@ -2896,11 +2896,11 @@ pub unsafe fn zend_test_object_handlers_init() {
            ,
     );
     memcpy(
-        &raw mut vm_interrupt_comparable_object_handlers as *mut ::core::ffi::c_void,
+        vm_interrupt_comparable_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    vm_interrupt_comparable_object_handlers.compare = Some(
+    (*vm_interrupt_comparable_object_handlers.as_ptr()).compare = Some(
         vm_interrupt_comparable_compare
            ,
     );
@@ -2910,24 +2910,24 @@ pub unsafe fn zend_test_object_handlers_init() {
            ,
     );
     memcpy(
-        &raw mut dimension_handlers_no_ArrayAccess_object_handlers
+        dimension_handlers_no_ArrayAccess_object_handlers.as_ptr()
             as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dimension_handlers_no_ArrayAccess_object_handlers.read_dimension = Some(
+    (*dimension_handlers_no_ArrayAccess_object_handlers.as_ptr()).read_dimension = Some(
         dimension_handlers_no_ArrayAccess_read_dimension
            ,
     );
-    dimension_handlers_no_ArrayAccess_object_handlers.write_dimension = Some(
+    (*dimension_handlers_no_ArrayAccess_object_handlers.as_ptr()).write_dimension = Some(
         dimension_handlers_no_ArrayAccess_write_dimension
            ,
     );
-    dimension_handlers_no_ArrayAccess_object_handlers.has_dimension = Some(
+    (*dimension_handlers_no_ArrayAccess_object_handlers.as_ptr()).has_dimension = Some(
         dimension_handlers_no_ArrayAccess_has_dimension
            ,
     );
-    dimension_handlers_no_ArrayAccess_object_handlers.unset_dimension = Some(
+    (*dimension_handlers_no_ArrayAccess_object_handlers.as_ptr()).unset_dimension = Some(
         dimension_handlers_no_ArrayAccess_unset_dimension
            ,
     );
