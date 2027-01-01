@@ -445,11 +445,12 @@ pub const MAX_FLOAT_PRECISION: ::core::ffi::c_int = 53 as ::core::ffi::c_int;
 static hexchars: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static HEXCHARS: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe fn php_sprintf_appendchar(
+fn php_sprintf_appendchar(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut add: ::core::ffi::c_char,
 ) {
+    unsafe {
     if (*pos).wrapping_add(1 as size_t) >= (**buffer).len {
         *buffer = zend_string_extend(
             *buffer,
@@ -460,14 +461,16 @@ unsafe fn php_sprintf_appendchar(
     let fresh0 = *pos;
     *pos = (*pos).wrapping_add(1);
     *(&raw mut (**buffer).val as *mut ::core::ffi::c_char).offset(fresh0 as isize) = add;
+    }
 }
 #[inline]
-unsafe fn php_sprintf_appendchars(
+fn php_sprintf_appendchars(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut add: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) {
+    unsafe {
     if (*pos).wrapping_add(len) >= (**buffer).len {
         let mut nlen: size_t = (**buffer).len;
         loop {
@@ -486,9 +489,10 @@ unsafe fn php_sprintf_appendchars(
         len,
     );
     *pos = (*pos).wrapping_add(len);
+    }
 }
 #[inline]
-unsafe fn php_sprintf_appendstring(
+fn php_sprintf_appendstring(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut add: *mut ::core::ffi::c_char,
@@ -501,6 +505,7 @@ unsafe fn php_sprintf_appendstring(
     mut expprec: ::core::ffi::c_int,
     mut always_sign: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut npad: size_t = 0;
     let mut req_size: size_t = 0;
     let mut copy_len: size_t = 0;
@@ -599,9 +604,10 @@ unsafe fn php_sprintf_appendstring(
                 padding;
         }
     }
+    }
 }
 #[inline]
-unsafe fn php_sprintf_appendint(
+fn php_sprintf_appendint(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut number: zend_long,
@@ -610,6 +616,7 @@ unsafe fn php_sprintf_appendint(
     mut alignment: size_t,
     mut always_sign: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut numbuf: [u8; 500] = [0; 500];
     if php_zend_type_core::value_is_zero(alignment) && padding as ::core::ffi::c_int == '0' as i32 {
         padding = ' ' as i32 as ::core::ffi::c_char;
@@ -628,9 +635,10 @@ unsafe fn php_sprintf_appendint(
         0 as ::core::ffi::c_int,
         always_sign,
     );
+    }
 }
 #[inline]
-unsafe fn php_sprintf_appenduint(
+fn php_sprintf_appenduint(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut number: zend_ulong,
@@ -638,6 +646,7 @@ unsafe fn php_sprintf_appenduint(
     mut padding: ::core::ffi::c_char,
     mut alignment: size_t,
 ) {
+    unsafe {
     let mut numbuf: [u8; 500] = [0; 500];
     if php_zend_type_core::value_is_zero(alignment) && padding as ::core::ffi::c_int == '0' as i32 {
         padding = ' ' as i32 as ::core::ffi::c_char;
@@ -656,9 +665,10 @@ unsafe fn php_sprintf_appenduint(
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
+    }
 }
 #[inline]
-unsafe fn php_sprintf_appenddouble(
+fn php_sprintf_appenddouble(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut number: ::core::ffi::c_double,
@@ -670,6 +680,7 @@ unsafe fn php_sprintf_appenddouble(
     mut fmt: ::core::ffi::c_char,
     mut always_sign: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut num_buf: [::core::ffi::c_char; 500] = [0; 500];
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut s_len: size_t = 0 as size_t;
@@ -821,9 +832,10 @@ unsafe fn php_sprintf_appenddouble(
         0 as ::core::ffi::c_int,
         always_sign,
     );
+    }
 }
 #[inline]
-unsafe fn php_sprintf_append2n(
+fn php_sprintf_append2n(
     mut buffer: *mut *mut zend_string,
     mut pos: *mut size_t,
     mut number: zend_long,
@@ -834,6 +846,7 @@ unsafe fn php_sprintf_append2n(
     mut chartable: *const ::core::ffi::c_char,
     mut expprec: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut numbuf: [u8; 500] = [0; 500];
     let table = ::core::slice::from_raw_parts(chartable as *const u8, 1usize << n);
     let i = crate::sprintf_core::format_2n(number, n as u32, table, &mut numbuf);
@@ -850,12 +863,14 @@ unsafe fn php_sprintf_append2n(
         expprec,
         0 as ::core::ffi::c_int,
     );
+    }
 }
 #[inline]
-unsafe fn php_sprintf_getnumber(
+fn php_sprintf_getnumber(
     mut buffer: *mut *mut ::core::ffi::c_char,
     mut len: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut endptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut num: zend_long =
         strtoll(*buffer, &raw mut endptr, 10 as ::core::ffi::c_int) as zend_long;
@@ -870,6 +885,7 @@ unsafe fn php_sprintf_getnumber(
     } else {
         return num as ::core::ffi::c_int;
     };
+    }
 }
 pub const ARG_NUM_NEXT: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const ARG_NUM_INVALID: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
@@ -904,13 +920,14 @@ pub fn php_sprintf_get_argnum(
     return argnum - 1 as ::core::ffi::c_int;
     }
 }
-unsafe fn php_formatted_print(
+fn php_formatted_print(
     mut format: *mut ::core::ffi::c_char,
     mut format_len: size_t,
     mut args: *mut zval,
     mut argc: ::core::ffi::c_int,
     mut nb_additional_parameters: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut current_block: u64;
     let mut size: size_t = 240 as size_t;
     let mut outpos: size_t = 0 as size_t;
@@ -1400,11 +1417,13 @@ unsafe fn php_formatted_print(
     }
     zend_string_efree(result as *mut zend_string);
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
-unsafe fn php_formatted_print_get_array(
+fn php_formatted_print_get_array(
     mut array: *mut zend_array,
     mut argc: *mut ::core::ffi::c_int,
 ) -> *mut zval {
+    unsafe {
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut n: ::core::ffi::c_int = 0;
@@ -1442,6 +1461,7 @@ unsafe fn php_formatted_print_get_array(
     }
     *argc = n;
     return args;
+    }
 }
 pub fn zif_sprintf(
     mut execute_data: *mut zend_execute_data,

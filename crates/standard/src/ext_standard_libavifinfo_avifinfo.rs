@@ -121,10 +121,11 @@ pub const AVIFINFO_MAX_TILES: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const AVIFINFO_MAX_PROPS: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const AVIFINFO_MAX_FEATURES: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const AVIFINFO_UNDEFINED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn AvifInfoInternalReadBigEndian(
+fn AvifInfoInternalReadBigEndian(
     mut input: *const uint8_t,
     mut num_bytes: uint32_t,
 ) -> uint32_t {
+    unsafe {
     let mut value: uint32_t = 0 as uint32_t;
     let mut i: uint32_t = 0 as uint32_t;
     while i < num_bytes {
@@ -132,12 +133,14 @@ unsafe fn AvifInfoInternalReadBigEndian(
         i = i.wrapping_add(1);
     }
     return value;
+    }
 }
-unsafe fn AvifInfoInternalRead(
+fn AvifInfoInternalRead(
     mut stream: *mut AvifInfoInternalStream,
     mut num_bytes: uint32_t,
     mut data: *mut *const uint8_t,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     *data =
         (*stream).read.expect("non-null function pointer")((*stream).stream, num_bytes as size_t);
     if php_zend_type_core::ptr_is_absent((*data).is_null()) {
@@ -145,11 +148,13 @@ unsafe fn AvifInfoInternalRead(
     }
     (*stream).num_read_bytes = (*stream).num_read_bytes.wrapping_add(num_bytes as uint64_t);
     return kFound;
+    }
 }
-unsafe fn AvifInfoInternalSkip(
+fn AvifInfoInternalSkip(
     mut stream: *mut AvifInfoInternalStream,
     mut num_bytes: uint32_t,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     if php_zend_type_core::value_is_positive(num_bytes) {
         if (*stream).skip.is_none() {
             let mut unused: *const uint8_t = ::core::ptr::null::<uint8_t>();
@@ -170,12 +175,14 @@ unsafe fn AvifInfoInternalSkip(
         (*stream).num_read_bytes = (*stream).num_read_bytes.wrapping_add(num_bytes as uint64_t);
     }
     return kFound;
+    }
 }
-unsafe fn AvifInfoInternalGetItemFeatures(
+fn AvifInfoInternalGetItemFeatures(
     mut f: *mut AvifInfoInternalFeatures,
     mut target_item_id: uint32_t,
     mut tile_depth: uint32_t,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     let mut prop_item: uint32_t = 0 as uint32_t;
     while prop_item < (*f).num_props as uint32_t {
         if !((*f).props[prop_item as usize].item_id as uint32_t != target_item_id) {
@@ -243,10 +250,12 @@ unsafe fn AvifInfoInternalGetItemFeatures(
         tile = tile.wrapping_add(1);
     }
     return kNotFound;
+    }
 }
-unsafe fn AvifInfoInternalGetPrimaryItemFeatures(
+fn AvifInfoInternalGetPrimaryItemFeatures(
     mut f: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     if php_zend_type_core::value_is_zero((*f).has_primary_item) {
         return kNotFound;
     }
@@ -306,14 +315,16 @@ unsafe fn AvifInfoInternalGetPrimaryItemFeatures(
             (*f).primary_item_features.num_channels.wrapping_add(1);
     }
     return kFound;
+    }
 }
-unsafe fn AvifInfoInternalParseBox(
+fn AvifInfoInternalParseBox(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
     mut num_parsed_boxes: *mut uint32_t,
     mut box_0: *mut AvifInfoInternalBox,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     let mut data: *const uint8_t = ::core::ptr::null::<uint8_t>();
     let mut box_header_size: uint32_t = 8 as uint32_t;
     if !(box_header_size <= num_remaining_bytes) {
@@ -504,14 +515,16 @@ unsafe fn AvifInfoInternalParseBox(
         }
     }
     return kFound;
+    }
 }
-unsafe fn ParseIpco(
+fn ParseIpco(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
     mut num_parsed_boxes: *mut uint32_t,
     mut features: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     let mut box_index: uint32_t = 1 as uint32_t;
     loop {
         let mut box_0: AvifInfoInternalBox = AvifInfoInternalBox {
@@ -808,14 +821,16 @@ unsafe fn ParseIpco(
         }
     }
     return kNotFound;
+    }
 }
-unsafe fn ParseIprp(
+fn ParseIprp(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
     mut num_parsed_boxes: *mut uint32_t,
     mut features: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     loop {
         let mut box_0: AvifInfoInternalBox = AvifInfoInternalBox {
             size: 0,
@@ -991,14 +1006,16 @@ unsafe fn ParseIprp(
         }
     }
     return kNotFound;
+    }
 }
-unsafe fn ParseIref(
+fn ParseIref(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
     mut num_parsed_boxes: *mut uint32_t,
     mut features: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     (*features).iref_parsed = 1 as uint8_t;
     while php_zend_type_core::value_is_positive(num_remaining_bytes) {
         let mut box_0: AvifInfoInternalBox = AvifInfoInternalBox {
@@ -1112,8 +1129,9 @@ unsafe fn ParseIref(
         num_remaining_bytes = num_remaining_bytes.wrapping_sub(box_0.size);
     }
     return kNotFound;
+    }
 }
-unsafe fn ParseIinf(
+fn ParseIinf(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
@@ -1121,6 +1139,7 @@ unsafe fn ParseIinf(
     mut num_parsed_boxes: *mut uint32_t,
     mut features: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     (*features).iinf_parsed = 1 as uint8_t;
     let num_bytes_per_entry_count: uint32_t = (if php_zend_type_core::value_is_zero(box_version) {
         2 as ::core::ffi::c_int
@@ -1249,14 +1268,16 @@ unsafe fn ParseIinf(
         i += 1;
     }
     return kNotFound;
+    }
 }
-unsafe fn ParseMeta(
+fn ParseMeta(
     mut nesting_level: ::core::ffi::c_int,
     mut stream: *mut AvifInfoInternalStream,
     mut num_remaining_bytes: uint32_t,
     mut num_parsed_boxes: *mut uint32_t,
     mut features: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     loop {
         let mut box_0: AvifInfoInternalBox = AvifInfoInternalBox {
             size: 0,
@@ -1392,8 +1413,10 @@ unsafe fn ParseMeta(
     } else {
         kInvalid as ::core::ffi::c_int
     }) as AvifInfoInternalStatus;
+    }
 }
-unsafe fn ParseFtyp(mut stream: *mut AvifInfoInternalStream) -> AvifInfoInternalStatus {
+fn ParseFtyp(mut stream: *mut AvifInfoInternalStream) -> AvifInfoInternalStatus {
+    unsafe {
     let mut box_0: AvifInfoInternalBox = AvifInfoInternalBox {
         size: 0,
         type_0: [0; 4],
@@ -1470,12 +1493,14 @@ unsafe fn ParseFtyp(mut stream: *mut AvifInfoInternalStream) -> AvifInfoInternal
         i = i.wrapping_add(4 as uint32_t);
     }
     return kInvalid;
+    }
 }
-unsafe fn ParseFile(
+fn ParseFile(
     mut stream: *mut AvifInfoInternalStream,
     mut num_parsed_boxes: *mut uint32_t,
     mut features: *mut AvifInfoInternalFeatures,
 ) -> AvifInfoInternalStatus {
+    unsafe {
     loop {
         let mut box_0: AvifInfoInternalBox = AvifInfoInternalBox {
             size: 0,
@@ -1518,6 +1543,7 @@ unsafe fn ParseFile(
                 return status_returned_0;
             }
         }
+    }
     }
 }
 

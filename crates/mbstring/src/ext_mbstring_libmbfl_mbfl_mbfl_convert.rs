@@ -171,12 +171,13 @@ use php_zend_helpers::zend_gc_set_refcount;
 
 
 #[inline]
-pub(crate) unsafe fn mb_convert_buf_init(
+pub(crate) fn mb_convert_buf_init(
     mut buf: *mut mb_convert_buf,
     mut initsize: size_t,
     mut repl_char: uint32_t,
     mut err_mode: ::core::ffi::c_uint,
 ) {
+    unsafe {
     (*buf).errors = 0 as uint32_t;
     (*buf).state = (*buf).errors;
     (*buf).str_0 = (if false {
@@ -389,6 +390,7 @@ pub(crate) unsafe fn mb_convert_buf_init(
     (*buf).limit = (*buf).out.offset(initsize as isize);
     (*buf).replacement_char = repl_char;
     (*buf).error_mode = err_mode;
+    }
 }
 
 use php_zend_helpers::mb_convert_buf_ensure;
@@ -396,7 +398,8 @@ use php_zend_helpers::mb_convert_buf_ensure;
 use php_zend_helpers::mb_convert_buf_add;
 
 #[inline]
-pub(crate) unsafe fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
+pub(crate) fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = (*buf).str_0;
     zend_gc_set_refcount(&mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = GC_STRING as uint32_t;
@@ -407,13 +410,15 @@ pub(crate) unsafe fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> 
         as ::core::ffi::c_long as size_t;
     *(*buf).out = '\0' as i32 as ::core::ffi::c_uchar;
     return ret;
+    }
 }
 
 #[inline]
-pub(crate) unsafe fn mb_convert_buf_result(
+pub(crate) fn mb_convert_buf_result(
     mut buf: *mut mb_convert_buf,
     mut enc: *const mbfl_encoding,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = mb_convert_buf_result_raw(buf);
     if enc == &raw const mbfl_encoding_utf8
         && (*buf).error_mode != MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8 as ::core::ffi::c_uint
@@ -421,6 +426,7 @@ pub(crate) unsafe fn mb_convert_buf_result(
         (*ret).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ret).gc.u.type_info).with_bits_set(1 << 9).bits();
     }
     return ret;
+    }
 }
 
 static mbfl_hexchar_table: [::core::ffi::c_char; 16] = [
@@ -452,7 +458,7 @@ static mbfl_special_filter_list: php_zend_helpers::SyncStatic<[*const mbfl_conve
         ::core::ptr::null::<mbfl_convert_vtbl>(),
     ]
 });
-unsafe fn mbfl_convert_filter_init(
+fn mbfl_convert_filter_init(
     mut filter: *mut mbfl_convert_filter,
     mut from: *const mbfl_encoding,
     mut to: *const mbfl_encoding,
@@ -461,6 +467,7 @@ unsafe fn mbfl_convert_filter_init(
     mut flush_function: flush_function_t,
     mut data: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     (*filter).from = from;
     (*filter).to = to;
     if output_function.is_some() {
@@ -488,6 +495,7 @@ unsafe fn mbfl_convert_filter_init(
        ;
     Some((*vtbl).filter_ctor.expect("non-null function pointer"))
         .expect("non-null function pointer")(filter as *mut _mbfl_convert_filter);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_new(
@@ -634,10 +642,11 @@ pub fn mbfl_convert_filter_strcat(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn mbfl_filt_conv_output_hex(
+fn mbfl_filt_conv_output_hex(
     mut w: ::core::ffi::c_uint,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut nonzero: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut shift: ::core::ffi::c_int = 28 as ::core::ffi::c_int;
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -670,6 +679,7 @@ unsafe fn mbfl_filt_conv_output_hex(
         .expect("non-null function pointer")('0' as i32, filter);
     }
     return ret;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_illegal_output(
@@ -867,7 +877,8 @@ pub unsafe extern "C" fn mb_fast_convert(
     *num_errors = buf.errors as ::core::ffi::c_uint;
     return mb_convert_buf_result(&raw mut buf, to);
 }
-unsafe fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut uint32_t {
+fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut uint32_t {
+    unsafe {
     let mut nonzero: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut shift: ::core::ffi::c_int = 28 as ::core::ffi::c_int;
     while shift >= 0 as ::core::ffi::c_int {
@@ -886,13 +897,15 @@ unsafe fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut ui
         *fresh9 = '0' as i32 as uint32_t;
     }
     return out;
+    }
 }
-unsafe fn mb_illegal_marker(
+fn mb_illegal_marker(
     mut bad_cp: uint32_t,
     mut out: *mut uint32_t,
     mut err_mode: ::core::ffi::c_uint,
     mut replacement_char: uint32_t,
 ) -> size_t {
+    unsafe {
     let mut start: *mut uint32_t = out;
     if bad_cp == MBFL_BAD_INPUT as uint32_t {
         if err_mode != MBFL_OUTPUTFILTER_ILLEGAL_MODE_NONE as ::core::ffi::c_uint {
@@ -925,6 +938,7 @@ unsafe fn mb_illegal_marker(
         }
     }
     return out.offset_from(start) as ::core::ffi::c_long as size_t;
+    }
 }
 pub fn mb_illegal_output(
     mut bad_cp: uint32_t,

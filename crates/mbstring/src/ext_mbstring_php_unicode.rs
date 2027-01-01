@@ -166,12 +166,13 @@ use php_zend_helpers::zend_gc_set_refcount;
 
 
 #[inline]
-unsafe fn mb_convert_buf_init(
+fn mb_convert_buf_init(
     mut buf: *mut mb_convert_buf,
     mut initsize: size_t,
     mut repl_char: uint32_t,
     mut err_mode: ::core::ffi::c_uint,
 ) {
+    unsafe {
     (*buf).errors = 0 as uint32_t;
     (*buf).state = (*buf).errors;
     (*buf).str_0 = (if false {
@@ -384,10 +385,12 @@ unsafe fn mb_convert_buf_init(
     (*buf).limit = (*buf).out.offset(initsize as isize);
     (*buf).replacement_char = repl_char;
     (*buf).error_mode = err_mode;
+    }
 }
 
 #[inline]
-unsafe fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
+fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = (*buf).str_0;
     zend_gc_set_refcount(&mut (*ret).gc, 1 as uint32_t);
     (*ret).gc.u.type_info = GC_STRING as uint32_t;
@@ -398,13 +401,15 @@ unsafe fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_s
         as ::core::ffi::c_long as size_t;
     *(*buf).out = '\0' as i32 as ::core::ffi::c_uchar;
     return ret;
+    }
 }
 
 #[inline]
-unsafe fn mb_convert_buf_result(
+fn mb_convert_buf_result(
     mut buf: *mut mb_convert_buf,
     mut enc: *const mbfl_encoding,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = mb_convert_buf_result_raw(buf);
     if enc == &raw const mbfl_encoding_utf8
         && (*buf).error_mode != MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8 as ::core::ffi::c_uint
@@ -412,6 +417,7 @@ unsafe fn mb_convert_buf_result(
         (*ret).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ret).gc.u.type_info).with_bits_set(1 << 9).bits();
     }
     return ret;
+    }
 }
 
 fn prop_lookup(
@@ -454,13 +460,14 @@ fn mph_hash(
 }
 pub const CODE_NOT_FOUND: ::core::ffi::c_uint = -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint;
 #[inline]
-unsafe fn mph_lookup(
+fn mph_lookup(
     mut code: ::core::ffi::c_uint,
     mut g_table: *const ::core::ffi::c_short,
     mut g_table_size: ::core::ffi::c_uint,
     mut table: *const ::core::ffi::c_uint,
     mut table_size: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut g: ::core::ffi::c_short = *g_table
         .wrapping_offset(mph_hash(0 as ::core::ffi::c_uint, code).wrapping_rem(g_table_size) as isize);
     let mut idx: ::core::ffi::c_uint = 0;
@@ -477,11 +484,13 @@ unsafe fn mph_lookup(
         );
     }
     return CODE_NOT_FOUND;
+    }
 }
-unsafe fn php_unicode_toupper_raw(
+fn php_unicode_toupper_raw(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if code < 0xb5 as ::core::ffi::c_uint {
         if code >= 0x61 as ::core::ffi::c_uint && code <= 0x7a as ::core::ffi::c_uint {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x69 as ::core::ffi::c_uint)
@@ -498,11 +507,13 @@ unsafe fn php_unicode_toupper_raw(
         }
         return code;
     };
+    }
 }
-unsafe fn php_unicode_tolower_raw(
+fn php_unicode_tolower_raw(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if code < 0xc0 as ::core::ffi::c_uint {
         if code >= 0x41 as ::core::ffi::c_uint && code <= 0x5a as ::core::ffi::c_uint {
             if (enc == &raw const mbfl_encoding_8859_9
@@ -524,21 +535,25 @@ unsafe fn php_unicode_tolower_raw(
         }
         return code;
     };
+    }
 }
-unsafe fn php_unicode_totitle_raw(
+fn php_unicode_totitle_raw(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut new_code: ::core::ffi::c_uint = mph_lookup(code, &raw const _uccase_title_g as *const ::core::ffi::c_short, _uccase_title_g_size, &raw const _uccase_title_table as *const ::core::ffi::c_uint, _uccase_title_table_size);
     if new_code != CODE_NOT_FOUND {
         return new_code;
     }
     return php_unicode_toupper_raw(code, enc);
+    }
 }
-unsafe fn php_unicode_tofold_raw(
+fn php_unicode_tofold_raw(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     if code < 0x80 as ::core::ffi::c_uint {
         if code >= 0x41 as ::core::ffi::c_uint && code <= 0x5a as ::core::ffi::c_uint {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x49 as ::core::ffi::c_uint)
@@ -559,12 +574,14 @@ unsafe fn php_unicode_tofold_raw(
         }
         return code;
     };
+    }
 }
 #[inline]
-unsafe fn php_unicode_tolower_simple(
+fn php_unicode_tolower_simple(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     code = php_unicode_tolower_raw(code, enc);
     if (code > 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -574,12 +591,14 @@ unsafe fn php_unicode_tolower_simple(
             [(code & 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as usize];
     }
     return code;
+    }
 }
 #[inline]
-unsafe fn php_unicode_toupper_simple(
+fn php_unicode_toupper_simple(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     code = php_unicode_toupper_raw(code, enc);
     if (code > 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -589,12 +608,14 @@ unsafe fn php_unicode_toupper_simple(
             [(code & 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as usize];
     }
     return code;
+    }
 }
 #[inline]
-unsafe fn php_unicode_totitle_simple(
+fn php_unicode_totitle_simple(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     code = php_unicode_totitle_raw(code, enc);
     if (code > 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -604,12 +625,14 @@ unsafe fn php_unicode_totitle_simple(
             [(code & 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as usize];
     }
     return code;
+    }
 }
 #[inline]
-unsafe fn php_unicode_tofold_simple(
+fn php_unicode_tofold_simple(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     code = php_unicode_tofold_raw(code, enc);
     if (code > 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -619,11 +642,13 @@ unsafe fn php_unicode_tofold_simple(
             [(code & 0xffffff as ::core::ffi::c_int as ::core::ffi::c_uint) as usize];
     }
     return code;
+    }
 }
-unsafe fn emit_special_casing_sequence(
+fn emit_special_casing_sequence(
     mut w: uint32_t,
     mut out: *mut uint32_t,
 ) -> *mut uint32_t {
+    unsafe {
     let mut len: ::core::ffi::c_uint = w as ::core::ffi::c_uint >> 24 as ::core::ffi::c_int;
     let mut p: *const ::core::ffi::c_uint =
         (&raw const _uccase_extra_table as *const ::core::ffi::c_uint)
@@ -640,13 +665,15 @@ unsafe fn emit_special_casing_sequence(
         *fresh16 = *p as uint32_t;
     }
     return out;
+    }
 }
-unsafe fn scan_ahead_for_cased_letter(
+fn scan_ahead_for_cased_letter(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut in_len: size_t,
     mut state: ::core::ffi::c_uint,
     mut encoding: *const mbfl_encoding,
 ) -> bool {
+    unsafe {
     let mut wchar_buf: [uint32_t; 64] = [0; 64];
     while php_zend_type_core::value_is_nonzero(in_len) {
         let mut out_len: size_t = (*encoding).to_wchar.expect("non-null function pointer")(
@@ -669,11 +696,13 @@ unsafe fn scan_ahead_for_cased_letter(
         }
     }
     return php_zend_type_core::value_is_nonzero(false_0);
+    }
 }
-unsafe fn scan_back_for_cased_letter(
+fn scan_back_for_cased_letter(
     mut begin: *mut uint32_t,
     mut end: *mut uint32_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_present(end.is_null()) {
         loop {
             end = end.offset(-1);
@@ -690,6 +719,7 @@ unsafe fn scan_back_for_cased_letter(
         }
     }
     return php_zend_type_core::value_is_nonzero(false_0);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_unicode_convert_case(

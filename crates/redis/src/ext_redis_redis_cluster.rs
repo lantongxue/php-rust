@@ -1469,14 +1469,17 @@ pub const REDIS_SCAN_PREFIX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ATOMIC: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
+fn redis_cmd_ctx_free(mut ctx: RedisCmdCtx) {
+    unsafe {
     if ctx.dtor.is_some() {
         ctx.dtor.expect("non-null function pointer")(ctx.c2rust_unnamed.ptr);
+    }
     }
 }
 
 #[inline]
-unsafe fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
+fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
+    unsafe {
     let mut ctx: RedisCmdCtx = (*cmd).ctx;
     memset(
         &raw mut (*cmd).ctx as *mut ::core::ffi::c_void,
@@ -1484,21 +1487,26 @@ unsafe fn redis_cmd_pop_ctx(mut cmd: *mut RedisCmd) -> RedisCmdCtx {
         ::core::mem::size_of::<RedisCmdCtx>() as size_t,
     );
     return ctx;
+    }
 }
 #[inline]
-unsafe fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+    unsafe {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
+    }
 }
 
 pub const REDIS_CLUSTER_SLOTS: ::core::ffi::c_int = 16384 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn cluster_caching_enabled() -> zend_bool {
+fn cluster_caching_enabled() -> zend_bool {
+    unsafe {
     return zend_ini_long(
         b"redis.clusters.cache_slots\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int,
     ) == 1 as zend_long;
+    }
 }
 #[inline(always)]
 fn cluster_slot(
@@ -1508,11 +1516,13 @@ fn cluster_slot(
     return (*c).master[slot as usize];
 }
 #[inline(always)]
-unsafe fn cluster_slot_master_sock(
+fn cluster_slot_master_sock(
     mut c: *const redisCluster,
     mut slot: ::core::ffi::c_ushort,
 ) -> *mut RedisSock {
+    unsafe {
     return (*cluster_slot(&*(c), slot)).sock;
+    }
 }
 #[inline(always)]
 fn cluster_node_is_master(
@@ -1523,8 +1533,10 @@ fn cluster_node_is_master(
         || (*c).master[(*node).slot as usize] == (node as *const redisClusterNode) as *mut redisClusterNode;
 }
 #[inline(always)]
-unsafe fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
+fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
+    unsafe {
     return (*(*c).flags).mode as ::core::ffi::c_int != MULTI;
+    }
 }
 #[inline(always)]
 fn cluster_multi_init(
@@ -1536,32 +1548,38 @@ fn cluster_multi_init(
     (*mc).kw_len = kw_len;
 }
 #[inline(always)]
-unsafe fn cluster_multi_clear(mut mc: *mut clusterMultiCmd) {
+fn cluster_multi_clear(mut mc: *mut clusterMultiCmd) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*mc).cmd.is_null()) {
         redis_cmd_reset((*mc).cmd, (*mc).kw, (*mc).kw_len as size_t);
     }
     (*mc).argc = 0 as ::core::ffi::c_int;
+    }
 }
 #[inline(always)]
-unsafe fn cluster_send_rcmd(
+fn cluster_send_rcmd(
     mut c: *mut redisCluster,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
+    unsafe {
     return cluster_send_command(
         c,
         (*cmd).slot,
         redis_cmd_str(cmd),
         redis_cmd_len(cmd) as ::core::ffi::c_int,
     );
+    }
 }
 #[inline(always)]
-unsafe fn cluster_send_rcmd_ex(
+fn cluster_send_rcmd_ex(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
+    unsafe {
     (*cmd).slot = slot;
     return cluster_send_rcmd(c, cmd);
+    }
 }
 pub static redis_cluster_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -1597,12 +1615,13 @@ pub static RedisCluster_handlers: php_zend_helpers::SyncCell<zend_object_handler
     compare: None,
     get_properties_for: None,
 });
-unsafe fn cluster_enqueue_response(
+fn cluster_enqueue_response(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
     mut cb: cluster_cb,
     mut ctx: RedisCmdCtx,
 ) {
+    unsafe {
     let mut item: *mut clusterFoldItem = ::core::ptr::null_mut::<clusterFoldItem>();
     item = (if false {
         if ::core::mem::size_of::<clusterFoldItem>() as usize <= 8 as usize {
@@ -1687,8 +1706,10 @@ unsafe fn cluster_enqueue_response(
         (*(*c).multi_curr).next = item as *mut clusterFoldItem;
         (*c).multi_curr = item;
     };
+    }
 }
-unsafe fn cluster_free_queue(mut c: *mut redisCluster) {
+fn cluster_free_queue(mut c: *mut redisCluster) {
+    unsafe {
     let mut item: *mut clusterFoldItem = (*c).multi_head;
     let mut tmp: *mut clusterFoldItem = ::core::ptr::null_mut::<clusterFoldItem>();
     while php_zend_type_core::ptr_is_present(item.is_null()) {
@@ -1699,8 +1720,10 @@ unsafe fn cluster_free_queue(mut c: *mut redisCluster) {
     }
     (*c).multi_head = ::core::ptr::null_mut::<clusterFoldItem>();
     (*c).multi_curr = ::core::ptr::null_mut::<clusterFoldItem>();
+    }
 }
-unsafe fn cluster_reset_multi(mut c: *mut redisCluster) {
+fn cluster_reset_multi(mut c: *mut redisCluster) {
+    unsafe {
     let mut node: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
     let mut __ht: *const HashTable = (*c).nodes;
     let mut _count: uint32_t = (*__ht).nNumUsed;
@@ -1728,6 +1751,7 @@ unsafe fn cluster_reset_multi(mut c: *mut redisCluster) {
     }
     (*(*c).flags).watching = false;
     (*(*c).flags).mode = ATOMIC as ::core::ffi::c_short;
+    }
 }
 pub fn cluster_process_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -1897,7 +1921,8 @@ pub fn cluster_process_kw_cmd(
     redis_cmd_ctx_free(ctx);
     }
 }
-unsafe fn redis_cluster_init_object_handlers() {
+fn redis_cluster_init_object_handlers() {
+    unsafe {
     memcpy(
         RedisCluster_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -1908,6 +1933,7 @@ unsafe fn redis_cluster_init_object_handlers() {
         free_cluster_context,
     );
     (*RedisCluster_handlers.as_ptr()).clone_obj = None;
+    }
 }
 pub fn zm_startup_redis_cluster(
     mut type_0: ::core::ffi::c_int,
@@ -1927,15 +1953,19 @@ pub fn zm_startup_redis_cluster(
     return SUCCESS;
     }
 }
-unsafe fn ht_free_seed(mut data: *mut zval) {
+fn ht_free_seed(mut data: *mut zval) {
+    unsafe {
     let mut redis_sock: *mut RedisSock = (*data).value.ptr as *mut RedisSock;
     if php_zend_type_core::ptr_is_present(redis_sock.is_null()) {
         redis_free_socket(redis_sock);
     }
+    }
 }
-unsafe fn ht_free_node(mut data: *mut zval) {
+fn ht_free_node(mut data: *mut zval) {
+    unsafe {
     let mut node: *mut redisClusterNode = (*data).value.ptr as *mut redisClusterNode;
     cluster_free_node(node);
+    }
 }
 pub fn create_cluster_context(
     mut class_type: *mut zend_class_entry,
@@ -2119,7 +2149,7 @@ pub fn free_cluster_context(mut object: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*cluster).std);
     }
 }
-unsafe fn redis_cluster_init(
+fn redis_cluster_init(
     mut c: *mut redisCluster,
     mut ht_seeds: *mut HashTable,
     mut timeout: ::core::ffi::c_double,
@@ -2129,6 +2159,7 @@ unsafe fn redis_cluster_init(
     mut pass: *mut zend_string,
     mut context: *const zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut hash: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut seeds: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
@@ -2190,12 +2221,14 @@ unsafe fn redis_cluster_init(
         zend_string_release(hash as *mut zend_string);
     }
     free_seed_array(seeds, nseeds);
+    }
 }
-unsafe fn redis_cluster_load(
+fn redis_cluster_load(
     mut c: *mut redisCluster,
     mut name: *const ::core::ffi::c_char,
     mut name_len: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut z_seeds: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2386,6 +2419,7 @@ unsafe fn redis_cluster_load(
     }
     if php_zend_type_core::ptr_is_present(pass.is_null()) {
         zend_string_release(pass as *mut zend_string);
+    }
     }
 }
 pub fn zim_RedisCluster___construct(
@@ -2890,12 +2924,14 @@ pub fn zim_RedisCluster_set(
     );
     }
 }
-unsafe extern "C" fn cluster_multi_ctx_dtor(mut ptr: *mut ::core::ffi::c_void) {
+extern "C" fn cluster_multi_ctx_dtor(mut ptr: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut mctx: *mut clusterMultiCtx = ptr as *mut clusterMultiCtx;
     zval_ptr_dtor(&raw mut (*mctx).z_multi);
     _efree(mctx as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn distcmd_resp_handler(
+fn distcmd_resp_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -2905,6 +2941,7 @@ unsafe fn distcmd_resp_handler(
     mut last: ::core::ffi::c_int,
     mut cb: cluster_cb,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut mctx: *mut clusterMultiCtx = ::core::ptr::null_mut::<clusterMultiCtx>();
     let mut ctx: RedisCmdCtx = RedisCmdCtx {
         c2rust_unnamed: C2RustUnnamed_15 {
@@ -3012,13 +3049,15 @@ unsafe fn distcmd_resp_handler(
     }
     cluster_multi_clear(mc);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn get_key_val_ht(
+fn get_key_val_ht(
     mut c: *const redisCluster,
     mut ht: *mut HashTable,
     mut ptr: *mut HashPosition,
     mut kv: *mut clusterKeyValHT,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut z_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut idx: zend_ulong = 0;
     let mut zkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3085,13 +3124,15 @@ unsafe fn get_key_val_ht(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn get_key_ht(
+fn get_key_ht(
     mut c: *const redisCluster,
     mut ht: *mut HashTable,
     mut ptr: *mut HashPosition,
     mut slot: *mut ::core::ffi::c_short,
 ) -> *mut zend_string {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut prefixed: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3115,11 +3156,13 @@ unsafe fn get_key_ht(
     zend_tmp_string_release(tmp);
     *slot = cluster_hash_key_zstr(prefixed) as ::core::ffi::c_short;
     return prefixed;
+    }
 }
-unsafe fn method_args_to_ht(
+fn method_args_to_ht(
     mut z_args: *mut zval,
     mut argc: ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut ht_ret: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut i: ::core::ffi::c_int = 0;
     ht_ret = (if false {
@@ -3199,8 +3242,9 @@ unsafe fn method_args_to_ht(
         i += 1;
     }
     return ht_ret;
+    }
 }
-unsafe fn cluster_mkey_cmd(
+fn cluster_mkey_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *const ::core::ffi::c_char,
@@ -3208,6 +3252,7 @@ unsafe fn cluster_mkey_cmd(
     mut z_ret: *mut zval,
     mut cb: cluster_cb,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
@@ -3396,8 +3441,9 @@ unsafe fn cluster_mkey_cmd(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cluster_mset_cmd(
+fn cluster_mset_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *const ::core::ffi::c_char,
@@ -3405,6 +3451,7 @@ unsafe fn cluster_mset_cmd(
     mut z_ret: *mut zval,
     mut cb: cluster_cb,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
@@ -3630,13 +3677,15 @@ unsafe fn cluster_mset_cmd(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn cluster_generic_delete(
+fn cluster_generic_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut z_ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3752,6 +3801,7 @@ unsafe fn cluster_generic_delete(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     zval_ptr_dtor(&raw mut z_ret);
+    }
 }
 pub fn zim_RedisCluster_del(
     mut execute_data: *mut zend_execute_data,
@@ -4468,16 +4518,18 @@ pub fn zim_RedisCluster_touch(
     }
 }
 #[inline(always)]
-unsafe fn cluster_send_slot_cmd(
+fn cluster_send_slot_cmd(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
     mut cmd: *mut RedisCmd,
     mut type_0: REDIS_REPLY_TYPE,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*cmd).slot = slot;
     let mut str: *const ::core::ffi::c_char = redis_cmd_str(cmd);
     let len: size_t = redis_cmd_len(cmd) as size_t;
     return cluster_send_slot(c, slot, str, len as ::core::ffi::c_int, type_0);
+    }
 }
 pub fn zim_RedisCluster_keys(
     mut execute_data: *mut zend_execute_data,
@@ -9267,13 +9319,14 @@ pub fn zim_RedisCluster_psubscribe(
     );
     }
 }
-unsafe fn generic_unsub_cmd(
+fn generic_unsub_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) {
+    unsafe {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     if (*c).subscribed_slot as ::core::ffi::c_int == -(1 as ::core::ffi::c_int) {
         php_error_docref(
@@ -9308,6 +9361,7 @@ unsafe fn generic_unsub_cmd(
     cluster_unsub_resp(execute_data, return_value, c, ctx);
     redis_cmd_ctx_free(ctx);
     redis_cmd_free(cmd);
+    }
 }
 pub fn zim_RedisCluster_unsubscribe(
     mut execute_data: *mut zend_execute_data,
@@ -9604,11 +9658,12 @@ pub fn zim_RedisCluster_clearlasterror(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn redisSumNodeBytes(
+fn redisSumNodeBytes(
     mut node: *const redisClusterNode,
     mut tx: *mut zend_long,
     mut rx: *mut zend_long,
 ) {
+    unsafe {
     let mut slave: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
     *tx = (*tx as size_t).wrapping_add((*(*node).sock).txBytes) as zend_long
         as zend_long;
@@ -9640,8 +9695,10 @@ unsafe fn redisSumNodeBytes(
             _count = _count.wrapping_sub(1);
         }
     }
+    }
 }
-unsafe fn redisClearNodeBytes(mut node: *mut redisClusterNode) {
+fn redisClearNodeBytes(mut node: *mut redisClusterNode) {
+    unsafe {
     let mut slave: *mut redisClusterNode = ::core::ptr::null_mut::<redisClusterNode>();
     (*(*node).sock).txBytes = 0 as size_t;
     (*(*node).sock).rxBytes = 0 as size_t;
@@ -9668,6 +9725,7 @@ unsafe fn redisClearNodeBytes(mut node: *mut redisClusterNode) {
             _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
             _count = _count.wrapping_sub(1);
         }
+    }
     }
 }
 pub fn zim_RedisCluster_gettransferredbytes(
@@ -10558,10 +10616,11 @@ pub fn zim_RedisCluster_discard(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn cluster_cmd_get_slot(
+fn cluster_cmd_get_slot(
     mut c: *const redisCluster,
     mut z_arg: *mut zval,
 ) -> ::core::ffi::c_short {
+    unsafe {
     let mut key_len: size_t = 0;
     let mut z_host: *const zval = ::core::ptr::null::<zval>();
     let mut z_port: *const zval = ::core::ptr::null::<zval>();
@@ -10623,14 +10682,16 @@ unsafe fn cluster_cmd_get_slot(
         return -(1 as ::core::ffi::c_int) as ::core::ffi::c_short;
     }
     return slot;
+    }
 }
-unsafe fn cluster_process_directed_response(
+fn cluster_process_directed_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
     mut cb: cluster_cb,
 ) {
+    unsafe {
     if cluster_is_atomic(c) {
         cb
             .expect(
@@ -10681,8 +10742,9 @@ unsafe fn cluster_process_directed_response(
             }
         }
     };
+    }
 }
-unsafe fn cluster_empty_node_cmd(
+fn cluster_empty_node_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *const ::core::ffi::c_char,
@@ -10690,6 +10752,7 @@ unsafe fn cluster_empty_node_cmd(
     mut reply_type: REDIS_REPLY_TYPE,
     mut cb: cluster_cb,
 ) {
+    unsafe {
     let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
@@ -10791,14 +10854,16 @@ unsafe fn cluster_empty_node_cmd(
     }
     cluster_process_directed_response(execute_data, return_value, c, slot, cb);
     redis_cmd_free(cmd);
+    }
 }
-unsafe fn cluster_flush_cmd(
+fn cluster_flush_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *const ::core::ffi::c_char,
     mut reply_type: REDIS_REPLY_TYPE,
     mut cb: cluster_cb,
 ) {
+    unsafe {
     let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
@@ -10933,13 +10998,15 @@ unsafe fn cluster_flush_cmd(
     }
     cluster_process_directed_response(execute_data, return_value, c, slot, cb);
     redis_cmd_free(cmd);
+    }
 }
-unsafe fn cluster_raw_cmd(
+fn cluster_raw_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
@@ -11054,12 +11121,14 @@ unsafe fn cluster_raw_cmd(
     }
     cluster_variant_resp(execute_data, return_value, c, *redis_empty_ctx);
     redis_cmd_free(cmd);
+    }
 }
-unsafe fn cluster_kscan_cmd(
+fn cluster_kscan_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: REDIS_SCAN_TYPE,
 ) {
+    unsafe {
     let mut c: *mut redisCluster = (phpredis_zval_object((if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
         {
@@ -11362,10 +11431,12 @@ unsafe fn cluster_kscan_cmd(
         _efree(pat as *mut ::core::ffi::c_void);
     }
     redisSetScanCursor(z_it, cursor);
+    }
 }
-unsafe fn redis_acl_op_readonly(
+fn redis_acl_op_readonly(
     mut op: *const zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*op).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
             .wrapping_sub(1 as usize)
@@ -11440,6 +11511,7 @@ unsafe fn redis_acl_op_readonly(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn zim_RedisCluster_acl(
     mut execute_data: *mut zend_execute_data,
@@ -12987,7 +13059,7 @@ pub fn zim_RedisCluster_randomkey(
     );
     }
 }
-unsafe fn cluster_gen_wait_cmd(
+fn cluster_gen_wait_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *const ::core::ffi::c_char,
@@ -12995,6 +13067,7 @@ unsafe fn cluster_gen_wait_cmd(
     mut has_local: zend_bool,
     mut reply_type: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut numreplicas: zend_long = 0;
     let mut timeout: zend_long = 0;
     let mut numlocal: zend_long = 0 as zend_long;
@@ -13239,6 +13312,7 @@ unsafe fn cluster_gen_wait_cmd(
         ),
     );
     redis_cmd_free(cmd);
+    }
 }
 pub fn zim_RedisCluster_wait(
     mut execute_data: *mut zend_execute_data,
@@ -15239,11 +15313,12 @@ static gperf_downcase: [::core::ffi::c_uchar; 256] = [
     254 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     255 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe fn gperf_case_memcmp(
+fn gperf_case_memcmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     while php_zend_type_core::value_is_positive(n) {
         let fresh0 = s1;
         s1 = s1.wrapping_offset(1);
@@ -15260,12 +15335,14 @@ unsafe fn gperf_case_memcmp(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline]
-unsafe fn redis_readonly_hash(
+fn redis_readonly_hash(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     static asso_values: [::core::ffi::c_uchar; 256] = [
         219 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         219 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -15558,11 +15635,13 @@ unsafe fn redis_readonly_hash(
                 as ::core::ffi::c_uchar as usize] as ::core::ffi::c_uint,
         );
     return hval;
+    }
 }
-unsafe fn redis_readonly_command(
+fn redis_readonly_command(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     static lengthtable: [::core::ffi::c_uchar; 219] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -16024,6 +16103,7 @@ unsafe fn redis_readonly_command(
         }
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
+    }
 }
 pub const PARSE_STRING: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 static arginfo_class_RedisCluster___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 8]> = php_zend_helpers::SyncStatic([
@@ -51650,7 +51730,8 @@ static class_RedisCluster_methods: php_zend_helpers::SyncStatic<[zend_function_e
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
+fn register_class_RedisCluster() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -51980,10 +52061,12 @@ unsafe fn register_class_RedisCluster() -> *mut zend_class_entry {
         attribute_name_SensitiveParameter_func___construct_arg6_0 as *mut zend_string,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_RedisClusterException(
+fn register_class_RedisClusterException(
     mut class_entry_RuntimeException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -52141,6 +52224,7 @@ unsafe fn register_class_RedisClusterException(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;

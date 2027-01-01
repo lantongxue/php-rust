@@ -600,9 +600,10 @@ pub fn mbfl_filt_conv_utf7_wchar(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn mbfl_filt_conv_utf7_wchar_flush(
+fn mbfl_filt_conv_utf7_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*filter).cache) {
         (*filter).cache = 0 as ::core::ffi::c_int;
         Some(
@@ -617,6 +618,7 @@ unsafe fn mbfl_filt_conv_utf7_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn mbfl_filt_conv_wchar_utf7(
     mut c: ::core::ffi::c_int,
@@ -1157,11 +1159,12 @@ fn can_end_base64(mut c: uint32_t) -> bool {
 fn decode_base64(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
     return crate::mbstring_core::decode_base64(c);
 }
-unsafe fn handle_utf16_cp(
+fn handle_utf16_cp(
     mut cp: uint16_t,
     mut out: *mut uint32_t,
     mut surrogate1: *mut uint16_t,
 ) -> *mut uint32_t {
+    unsafe {
     loop {
         if *surrogate1 != 0 {
             if cp as ::core::ffi::c_int >= 0xdc00 as ::core::ffi::c_int
@@ -1201,8 +1204,9 @@ unsafe fn handle_utf16_cp(
         }
     }
     return out;
+    }
 }
-unsafe fn handle_base64_end(
+fn handle_base64_end(
     mut n: ::core::ffi::c_uchar,
     mut p: *mut *mut ::core::ffi::c_uchar,
     mut out: *mut uint32_t,
@@ -1210,6 +1214,7 @@ unsafe fn handle_base64_end(
     mut abrupt: bool,
     mut surrogate1: *mut uint16_t,
 ) -> *mut uint32_t {
+    unsafe {
     if abrupt as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(*surrogate1 as ::core::ffi::c_int) {
         let fresh31 = out;
         out = out.wrapping_offset(1);
@@ -1225,14 +1230,16 @@ unsafe fn handle_base64_end(
     }
     *base64 = php_zend_type_core::value_is_nonzero(false_0);
     return out;
+    }
 }
-unsafe fn mb_utf7_to_wchar(
+fn mb_utf7_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -1403,16 +1410,18 @@ unsafe fn mb_utf7_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 fn should_direct_encode(mut c: uint32_t) -> bool {
     return crate::mbstring_core::should_direct_encode(c);
 }
-unsafe fn mb_wchar_to_utf7(
+fn mb_wchar_to_utf7(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1598,6 +1607,7 @@ unsafe fn mb_wchar_to_utf7(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
     return crate::mbstring_core::is_utf16_cp_valid(cp, is_surrogate);
@@ -1605,10 +1615,11 @@ fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
 fn can_encode_directly(mut c: ::core::ffi::c_uchar) -> bool {
     return crate::mbstring_core::can_encode_directly(c);
 }
-unsafe fn mb_check_utf7(
+fn mb_check_utf7(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut in_len: size_t,
 ) -> bool {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(in_len as isize);
     let mut base64: bool = php_zend_type_core::value_is_nonzero(false_0);
@@ -1753,6 +1764,7 @@ unsafe fn mb_check_utf7(
         }
     }
     return !is_surrogate;
+    }
 }
 pub const DASH: ::core::ffi::c_int = 0xfc as ::core::ffi::c_int;
 pub const DIRECT: ::core::ffi::c_int = 0xfd as ::core::ffi::c_int;

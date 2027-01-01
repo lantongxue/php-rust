@@ -643,7 +643,8 @@ pub fn zif_gethostbyaddr(
     };
     }
 }
-unsafe fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut zend_string {
+fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut zend_string {
+    unsafe {
     let mut sa4: sockaddr_in = sockaddr_in {
         sin_family: 0,
         sin_port: 0,
@@ -724,6 +725,7 @@ unsafe fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut zend_strin
         ) as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 pub fn zif_gethostbyname(
     mut execute_data: *mut zend_execute_data,
@@ -972,7 +974,8 @@ pub fn zif_gethostbynamel(
     }
     }
 }
-unsafe fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *mut zend_string {
+fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *mut zend_string {
+    unsafe {
     let mut hp: *mut hostent = ::core::ptr::null_mut::<hostent>();
     let mut h_addr_0: *mut in_addr = ::core::ptr::null_mut::<in_addr>();
     let mut in_0: in_addr = in_addr { s_addr: 0 };
@@ -1009,8 +1012,10 @@ unsafe fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *mut zend_str
     }
     return zend_string_init(address, strlen(address), false)
         as *mut zend_string;
+    }
 }
-unsafe fn _php_dns_free_res(mut res: *mut __res_state) {
+fn _php_dns_free_res(mut res: *mut __res_state) {
+    unsafe {
     let mut ns: ::core::ffi::c_int = 0;
     ns = 0 as ::core::ffi::c_int;
     while ns < MAXNS {
@@ -1019,6 +1024,7 @@ unsafe fn _php_dns_free_res(mut res: *mut __res_state) {
             (*res)._u._ext.nsaddrs[ns as usize] = ::core::ptr::null_mut::<sockaddr_in6>();
         }
         ns += 1;
+    }
     }
 }
 pub fn zif_dns_check_record(
@@ -1239,7 +1245,7 @@ pub fn zif_dns_check_record(
     }) as uint32_t;
     }
 }
-unsafe fn php_parserr(
+fn php_parserr(
     mut cp: *mut uint8_t,
     mut end: *mut uint8_t,
     mut answer: *mut querybuf,
@@ -1248,6 +1254,7 @@ unsafe fn php_parserr(
     mut raw: bool,
     mut subarray: *mut zval,
 ) -> *mut uint8_t {
+    unsafe {
     let mut current_block: u64;
     let mut type_0: u_short = 0;
     let mut class: u_short = 0;
@@ -3277,6 +3284,7 @@ unsafe fn php_parserr(
     zval_ptr_dtor(subarray as *mut zval);
     (*subarray).u1.type_info = IS_UNDEF as uint32_t;
     return ::core::ptr::null_mut::<uint8_t>();
+    }
 }
 pub fn zif_dns_get_record(
     mut execute_data: *mut zend_execute_data,

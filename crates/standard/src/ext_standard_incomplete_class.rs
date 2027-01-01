@@ -285,7 +285,8 @@ static php_incomplete_object_handlers: php_zend_helpers::SyncCell<zend_object_ha
     compare: None,
     get_properties_for: None,
 });
-unsafe fn incomplete_class_message(mut object: *mut zend_object) {
+fn incomplete_class_message(mut object: *mut zend_object) {
+    unsafe {
     let mut class_name: *mut zend_string = php_lookup_class_name(object);
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -301,11 +302,13 @@ unsafe fn incomplete_class_message(mut object: *mut zend_object) {
     if php_zend_type_core::ptr_is_present(class_name.is_null()) {
         zend_string_release_ex(class_name as *mut zend_string, false);
     }
+    }
 }
-unsafe fn throw_incomplete_class_error(
+fn throw_incomplete_class_error(
     mut object: *mut zend_object,
     mut what: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut class_name: *mut zend_string = php_lookup_class_name(object);
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
@@ -320,14 +323,16 @@ unsafe fn throw_incomplete_class_error(
     if php_zend_type_core::ptr_is_present(class_name.is_null()) {
         zend_string_release_ex(class_name as *mut zend_string, false);
     }
+    }
 }
-unsafe fn incomplete_class_get_property(
+fn incomplete_class_get_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     incomplete_class_message(object);
     if type_0 == BP_VAR_W || type_0 == BP_VAR_RW {
         (*rv).u1.type_info = _IS_ERROR as uint32_t;
@@ -335,69 +340,82 @@ unsafe fn incomplete_class_get_property(
     } else {
         return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     };
+    }
 }
-unsafe fn incomplete_class_write_property(
+fn incomplete_class_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     throw_incomplete_class_error(
         object,
         b"modify a property\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return value;
+    }
 }
-unsafe fn incomplete_class_get_property_ptr_ptr(
+fn incomplete_class_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     throw_incomplete_class_error(
         object,
         b"modify a property\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return &raw mut (*executor_globals.as_ptr()).error_zval;
+    }
 }
-unsafe fn incomplete_class_unset_property(
+fn incomplete_class_unset_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     throw_incomplete_class_error(
         object,
         b"modify a property\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn incomplete_class_has_property(
+fn incomplete_class_has_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut check_empty: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     incomplete_class_message(object);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn incomplete_class_get_method(
+fn incomplete_class_get_method(
     mut object: *mut *mut zend_object,
     mut method: *mut zend_string,
     mut key: *const zval,
 ) -> *mut zend_function {
+    unsafe {
     throw_incomplete_class_error(
         *object,
         b"call a method\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn php_create_incomplete_object(
+fn php_create_incomplete_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     object = zend_objects_new(class_type);
     (*object).handlers = php_incomplete_object_handlers.as_ptr();
     object_properties_init(object, class_type);
     return object;
+    }
 }
 pub fn php_register_incomplete_class_handlers() {
     unsafe {

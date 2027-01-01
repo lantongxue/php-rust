@@ -450,10 +450,12 @@ use php_zend_helpers::zend_string_equal_content;
 use php_zend_helpers::zend_string_equals;
 
 #[inline(always)]
-unsafe fn redis_hash_fetch_ops(
+fn redis_hash_fetch_ops(
     mut zstr: *mut zend_string,
 ) -> *const php_hash_ops {
+    unsafe {
     return php_hash_fetch_ops(zstr);
+    }
 }
 use php_zend_helpers::phpredis_zval_object;
 
@@ -466,7 +468,7 @@ pub const MULTI: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PIPELINE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 use php_zend_helpers::redis_strncmp;
 
-unsafe fn ra_load_hosts(
+fn ra_load_hosts(
     mut ra: *mut RedisArray,
     mut hosts: *mut HashTable,
     mut user: *mut zend_string,
@@ -474,6 +476,7 @@ unsafe fn ra_load_hosts(
     mut retry_interval: ::core::ffi::c_long,
     mut b_lazy_connect: zend_bool,
 ) -> *mut RedisArray {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut host_len: ::core::ffi::c_int = 0;
     let mut host: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -550,6 +553,7 @@ unsafe fn ra_load_hosts(
         _count = _count.wrapping_sub(1);
     }
     return ra;
+    }
 }
 pub fn ra_init_function_table(mut ra: *mut RedisArray) {
     unsafe {
@@ -824,9 +828,10 @@ pub fn ra_init_function_table(mut ra: *mut RedisArray) {
     );
     }
 }
-unsafe fn ra_find_name(
+fn ra_find_name(
     mut name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ini_names: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -861,6 +866,7 @@ unsafe fn ra_find_name(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn ra_load_array(
@@ -1401,10 +1407,11 @@ pub unsafe extern "C" fn ra_load_array(
     zval_ptr_dtor_nogc(&raw mut z_fun);
     return ra;
 }
-unsafe fn ra_points_cmp(
+fn ra_points_cmp(
     mut v1: *const ::core::ffi::c_void,
     mut v2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p1: *const ContinuumPoint = v1 as *const ContinuumPoint;
     let mut p2: *const ContinuumPoint = v2 as *const ContinuumPoint;
     return if (*p1).value < (*p2).value {
@@ -1412,11 +1419,13 @@ unsafe fn ra_points_cmp(
     } else {
         ((*p1).value > (*p2).value) as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn ra_make_continuum(
+fn ra_make_continuum(
     mut hosts: *mut *mut zend_string,
     mut nb_hosts: ::core::ffi::c_int,
 ) -> *mut Continuum {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut j: ::core::ffi::c_int = 0;
     let mut k: ::core::ffi::c_int = 0;
@@ -1491,6 +1500,7 @@ unsafe fn ra_make_continuum(
         ),
     );
     return c;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn ra_make_array(
@@ -1721,11 +1731,12 @@ pub unsafe extern "C" fn ra_make_array(
     }
     return ra;
 }
-unsafe fn ra_call_extractor(
+fn ra_call_extractor(
     mut ra: *mut RedisArray,
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut out: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut z_ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1776,12 +1787,14 @@ unsafe fn ra_call_extractor(
     zval_ptr_dtor_nogc(&raw mut z_argv);
     zval_ptr_dtor_nogc(&raw mut z_ret);
     return out;
+    }
 }
-unsafe fn ra_extract_key(
+fn ra_extract_key(
     mut ra: *mut RedisArray,
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut start: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1806,12 +1819,14 @@ unsafe fn ra_extract_key(
             as size_t,
         false,
     ) as *mut zend_string;
+    }
 }
-unsafe fn ra_call_distributor(
+fn ra_call_distributor(
     mut ra: *mut RedisArray,
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut z_ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1864,6 +1879,7 @@ unsafe fn ra_call_distributor(
     zval_ptr_dtor_nogc(&raw mut z_argv);
     zval_ptr_dtor_nogc(&raw mut z_ret);
     return ret;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn ra_find_node(
@@ -2178,11 +2194,12 @@ pub fn ra_index_multi(
     zval_ptr_dtor_nogc(&raw mut z_ret);
     }
 }
-unsafe fn ra_index_change_keys(
+fn ra_index_change_keys(
     mut cmd: *const ::core::ffi::c_char,
     mut z_keys: *mut zval,
     mut z_redis: *mut zval,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut argc: ::core::ffi::c_int = 0;
     let mut z_fun: zval = _zval_struct {
@@ -2245,6 +2262,7 @@ unsafe fn ra_index_change_keys(
     zval_ptr_dtor_nogc(&raw mut z_fun);
     zval_ptr_dtor_nogc(&raw mut z_ret);
     _efree(z_args as *mut ::core::ffi::c_void);
+    }
 }
 pub fn ra_index_del(mut z_keys: *mut zval, mut z_redis: *mut zval) {
     unsafe {
@@ -2726,13 +2744,14 @@ pub unsafe extern "C" fn ra_is_write_cmd(
     _efree(cmd_up as *mut ::core::ffi::c_void);
     return !ret;
 }
-unsafe fn ra_get_key_type(
+fn ra_get_key_type(
     mut z_redis: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_from: *mut zval,
     mut res: *mut ::core::ffi::c_long,
 ) -> zend_bool {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut z_fun: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2835,12 +2854,14 @@ unsafe fn ra_get_key_type(
     zval_ptr_dtor_nogc(&raw mut z_arg);
     zval_ptr_dtor_nogc(&raw mut z_ret);
     return php_zend_type_core::value_is_nonzero(success);
+    }
 }
-unsafe fn ra_remove_from_index(
+fn ra_remove_from_index(
     mut z_redis: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut z_fun_srem: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2901,12 +2922,14 @@ unsafe fn ra_remove_from_index(
             as *mut zval,
     );
     zval_ptr_dtor_nogc(&raw mut z_ret);
+    }
 }
-unsafe fn ra_del_key(
+fn ra_del_key(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_from: *mut zval,
 ) -> zend_bool {
+    unsafe {
     let mut z_fun_del: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2957,13 +2980,15 @@ unsafe fn ra_del_key(
     ra_remove_from_index(z_from, key, key_len);
     ra_index_exec(z_from, ::core::ptr::null_mut::<zval>(), 0 as ::core::ffi::c_int);
     return true;
+    }
 }
-unsafe fn ra_expire_key(
+fn ra_expire_key(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_to: *mut zval,
     mut ttl: ::core::ffi::c_long,
 ) -> zend_bool {
+    unsafe {
     let mut z_fun_expire: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3017,14 +3042,16 @@ unsafe fn ra_expire_key(
         zval_ptr_dtor_nogc(&raw mut z_ret);
     }
     return true;
+    }
 }
-unsafe fn ra_move_zset(
+fn ra_move_zset(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_from: *mut zval,
     mut z_to: *mut zval,
     mut ttl: ::core::ffi::c_long,
 ) -> zend_bool {
+    unsafe {
     let mut z_fun_zrange: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3230,14 +3257,16 @@ unsafe fn ra_move_zset(
     }
     _efree(z_zadd_args as *mut ::core::ffi::c_void);
     return true;
+    }
 }
-unsafe fn ra_move_string(
+fn ra_move_string(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_from: *mut zval,
     mut z_to: *mut zval,
     mut ttl: ::core::ffi::c_long,
 ) -> zend_bool {
+    unsafe {
     let mut z_fun_get: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3366,14 +3395,16 @@ unsafe fn ra_move_string(
     );
     zval_ptr_dtor_nogc(&raw mut z_ret);
     return true;
+    }
 }
-unsafe fn ra_move_hash(
+fn ra_move_hash(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_from: *mut zval,
     mut z_to: *mut zval,
     mut ttl: ::core::ffi::c_long,
 ) -> zend_bool {
+    unsafe {
     let mut z_fun_hgetall: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3462,8 +3493,9 @@ unsafe fn ra_move_hash(
             as *mut zval,
     );
     return true;
+    }
 }
-unsafe fn ra_move_collection(
+fn ra_move_collection(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_from: *mut zval,
@@ -3474,6 +3506,7 @@ unsafe fn ra_move_collection(
     mut cmd_add: *mut *const ::core::ffi::c_char,
     mut ttl: ::core::ffi::c_long,
 ) -> zend_bool {
+    unsafe {
     let mut z_fun_retrieve: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3651,14 +3684,16 @@ unsafe fn ra_move_collection(
     zval_ptr_dtor_nogc(&raw mut z_ret);
     ra_expire_key(key, key_len, z_to, ttl);
     return true;
+    }
 }
-unsafe fn ra_move_set(
+fn ra_move_set(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_from: *mut zval,
     mut z_to: *mut zval,
     mut ttl: ::core::ffi::c_long,
 ) -> zend_bool {
+    unsafe {
     let mut cmd_list: [*const ::core::ffi::c_char; 1] = [
         b"SMEMBERS\0" as *const u8 as *const ::core::ffi::c_char,
     ];
@@ -3676,14 +3711,16 @@ unsafe fn ra_move_set(
         &raw mut cmd_add as *mut *const ::core::ffi::c_char,
         ttl,
     );
+    }
 }
-unsafe fn ra_move_list(
+fn ra_move_list(
     mut key: *const ::core::ffi::c_char,
     mut key_len: ::core::ffi::c_int,
     mut z_from: *mut zval,
     mut z_to: *mut zval,
     mut ttl: ::core::ffi::c_long,
 ) -> zend_bool {
+    unsafe {
     let mut cmd_list: [*const ::core::ffi::c_char; 3] = [
         b"LRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         b"0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3703,6 +3740,7 @@ unsafe fn ra_move_list(
         &raw mut cmd_add as *mut *const ::core::ffi::c_char,
         ttl,
     );
+    }
 }
 pub fn ra_move_key(
     mut key: *const ::core::ffi::c_char,
@@ -3754,12 +3792,13 @@ pub fn ra_move_key(
     ra_index_exec(z_to, ::core::ptr::null_mut::<zval>(), 0 as ::core::ffi::c_int);
     }
 }
-unsafe fn zval_rehash_callback(
+fn zval_rehash_callback(
     mut z_cb: *mut zend_fcall_info,
     mut z_cb_cache: *mut zend_fcall_info_cache,
     mut hostname: *mut zend_string,
     mut count: ::core::ffi::c_long,
 ) {
+    unsafe {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3794,8 +3833,9 @@ unsafe fn zval_rehash_callback(
             as *mut zval,
     );
     zval_ptr_dtor_nogc(z_ret as *mut zval);
+    }
 }
-unsafe fn ra_rehash_server(
+fn ra_rehash_server(
     mut ra: *mut RedisArray,
     mut z_redis: *mut zval,
     mut hostname: *mut zend_string,
@@ -3803,6 +3843,7 @@ unsafe fn ra_rehash_server(
     mut z_cb: *mut zend_fcall_info,
     mut z_cb_cache: *mut zend_fcall_info_cache,
 ) {
+    unsafe {
     let mut h_keys: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut count: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
     let mut z_fun: zval = _zval_struct {
@@ -3926,6 +3967,7 @@ unsafe fn ra_rehash_server(
         _count = _count.wrapping_sub(1);
     }
     zval_ptr_dtor_nogc(&raw mut z_ret);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn ra_rehash(

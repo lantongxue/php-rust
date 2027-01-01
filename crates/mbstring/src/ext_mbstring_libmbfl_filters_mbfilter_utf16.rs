@@ -179,13 +179,14 @@ use php_zend_helpers::mb_convert_buf_ensure;
 use php_zend_helpers::mb_convert_buf_add2;
 
 #[inline]
-unsafe fn mb_convert_buf_add4(
+fn mb_convert_buf_add4(
     mut out: *mut ::core::ffi::c_uchar,
     mut c1: ::core::ffi::c_char,
     mut c2: ::core::ffi::c_char,
     mut c3: ::core::ffi::c_char,
     mut c4: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_uchar {
+    unsafe {
     let fresh2 = out;
     out = out.offset(1);
     *fresh2 = c1 as ::core::ffi::c_uchar;
@@ -199,6 +200,7 @@ unsafe fn mb_convert_buf_add4(
     out = out.offset(1);
     *fresh5 = c4 as ::core::ffi::c_uchar;
     return out;
+    }
 }
 static utf16be_to_wchar_ptr: php_zend_helpers::SyncCell<mb_to_wchar_fn> = php_zend_helpers::SyncCell::new(None);
 static wchar_to_utf16be_ptr: php_zend_helpers::SyncCell<mb_from_wchar_fn> = php_zend_helpers::SyncCell::new(None);
@@ -211,34 +213,39 @@ static wchar_to_utf16le_ptr: php_zend_helpers::SyncCell<mb_from_wchar_fn> = php_
 // no AVX2. Same deliberate-scalar-fallback precedent as round 11's
 // base64 AVX512 entry points.
 #[cfg(target_arch = "x86_64")]
-unsafe fn mb_utf16be_to_wchar_avx2(
+fn mb_utf16be_to_wchar_avx2(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     return mb_utf16be_to_wchar_default(in_0, in_len, buf, bufsize, state);
+    }
 }
 
 #[cfg(target_arch = "x86_64")]
-unsafe fn mb_utf16le_to_wchar_avx2(
+fn mb_utf16le_to_wchar_avx2(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     return mb_utf16le_to_wchar_default(in_0, in_len, buf, bufsize, state);
+    }
 }
 
-unsafe fn mb_utf16be_to_wchar(
+fn mb_utf16be_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     return (*utf16be_to_wchar_ptr.as_ptr()).expect("non-null function pointer")(
         in_0,
         in_len,
@@ -246,22 +253,26 @@ unsafe fn mb_utf16be_to_wchar(
         bufsize,
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
+    }
 }
-unsafe fn mb_wchar_to_utf16be(
+fn mb_wchar_to_utf16be(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     (*wchar_to_utf16be_ptr.as_ptr()).expect("non-null function pointer")(in_0, len, buf, end);
+    }
 }
-unsafe fn mb_utf16le_to_wchar(
+fn mb_utf16le_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     return (*utf16le_to_wchar_ptr.as_ptr()).expect("non-null function pointer")(
         in_0,
         in_len,
@@ -269,14 +280,17 @@ unsafe fn mb_utf16le_to_wchar(
         bufsize,
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
+    }
 }
-unsafe fn mb_wchar_to_utf16le(
+fn mb_wchar_to_utf16le(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     (*wchar_to_utf16le_ptr.as_ptr()).expect("non-null function pointer")(in_0, len, buf, end);
+    }
 }
 pub fn init_convert_utf16() {
     #[cfg(target_arch = "x86_64")]
@@ -967,9 +981,10 @@ pub fn mbfl_filt_conv_wchar_utf16le(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn mbfl_filt_conv_utf16_wchar_flush(
+fn mbfl_filt_conv_utf16_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*filter).status) {
         (*filter).status = 0 as ::core::ffi::c_int;
         if Some(
@@ -988,16 +1003,18 @@ unsafe fn mbfl_filt_conv_utf16_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const DETECTED_BE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const DETECTED_LE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe fn mb_utf16_to_wchar(
+fn mb_utf16_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     if *state == DETECTED_BE as ::core::ffi::c_uint {
         return mb_utf16be_to_wchar(
             in_0,
@@ -1049,14 +1066,16 @@ unsafe fn mb_utf16_to_wchar(
         bufsize,
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
+    }
 }
-unsafe fn mb_utf16be_to_wchar_default(
+fn mb_utf16be_to_wchar_default(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar =
         p.offset((*in_len & !(1 as ::core::ffi::c_int) as size_t) as isize);
@@ -1135,13 +1154,15 @@ unsafe fn mb_utf16be_to_wchar_default(
     *in_len = (*in_len).wrapping_sub(p.offset_from(*in_0) as ::core::ffi::c_long as size_t);
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_utf16be_default(
+fn mb_wchar_to_utf16be_default(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1225,14 +1246,16 @@ unsafe fn mb_wchar_to_utf16be_default(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_utf16le_to_wchar_default(
+fn mb_utf16le_to_wchar_default(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar =
         p.offset((*in_len & !(1 as ::core::ffi::c_int) as size_t) as isize);
@@ -1311,13 +1334,15 @@ unsafe fn mb_utf16le_to_wchar_default(
     *in_len = (*in_len).wrapping_sub(p.offset_from(*in_0) as ::core::ffi::c_long as size_t);
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_utf16le_default(
+fn mb_wchar_to_utf16le_default(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1401,14 +1426,16 @@ unsafe fn mb_wchar_to_utf16le_default(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 #[cfg(target_arch = "x86_64")]
-unsafe fn mb_wchar_to_utf16be_avx2(
+fn mb_wchar_to_utf16be_avx2(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     if len >= 8 as size_t {
         let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
         let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -1567,14 +1594,16 @@ unsafe fn mb_wchar_to_utf16be_avx2(
     if php_zend_type_core::value_is_nonzero(len) {
         mb_wchar_to_utf16be_default(in_0, len, buf, end);
     }
+    }
 }
 #[cfg(target_arch = "x86_64")]
-unsafe fn mb_wchar_to_utf16le_avx2(
+fn mb_wchar_to_utf16le_avx2(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     if len >= 8 as size_t {
         let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
         let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -1733,13 +1762,15 @@ unsafe fn mb_wchar_to_utf16le_avx2(
     if php_zend_type_core::value_is_nonzero(len) {
         mb_wchar_to_utf16le_default(in_0, len, buf, end);
     }
+    }
 }
-unsafe fn mb_cut_utf16be(
+fn mb_cut_utf16be(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,
     mut end: *mut ::core::ffi::c_uchar,
 ) -> *mut zend_string {
+    unsafe {
     if len > end.offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t {
         len = end.offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t;
     }
@@ -1782,13 +1813,15 @@ unsafe fn mb_cut_utf16be(
         start as *mut ::core::ffi::c_char,
         _end.offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut zend_string;
+    }
 }
-unsafe fn mb_cut_utf16le(
+fn mb_cut_utf16le(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,
     mut end: *mut ::core::ffi::c_uchar,
 ) -> *mut zend_string {
+    unsafe {
     if len > end.offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t {
         len = end.offset_from(str.offset(from as isize)) as ::core::ffi::c_long as size_t;
     }
@@ -1832,13 +1865,15 @@ unsafe fn mb_cut_utf16le(
         start as *mut ::core::ffi::c_char,
         _end.offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut zend_string;
+    }
 }
-unsafe fn mb_cut_utf16(
+fn mb_cut_utf16(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,
     mut end: *mut ::core::ffi::c_uchar,
 ) -> *mut zend_string {
+    unsafe {
     if len < 2 as size_t || (end.offset_from(str) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long
     {
         return zend_empty_string.get() as *mut zend_string;
@@ -1857,6 +1892,7 @@ unsafe fn mb_cut_utf16(
         }
         return mb_cut_utf16be(str, from, len, end);
     };
+    }
 }
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

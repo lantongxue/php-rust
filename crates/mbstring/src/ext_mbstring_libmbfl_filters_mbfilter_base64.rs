@@ -121,13 +121,14 @@ use php_zend_helpers::mb_convert_buf_ensure;
 use php_zend_helpers::mb_convert_buf_add2;
 
 #[inline]
-unsafe fn mb_convert_buf_add4(
+fn mb_convert_buf_add4(
     mut out: *mut ::core::ffi::c_uchar,
     mut c1: ::core::ffi::c_char,
     mut c2: ::core::ffi::c_char,
     mut c3: ::core::ffi::c_char,
     mut c4: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_uchar {
+    unsafe {
     let fresh8 = out;
     out = out.offset(1);
     *fresh8 = c1 as ::core::ffi::c_uchar;
@@ -141,6 +142,7 @@ unsafe fn mb_convert_buf_add4(
     out = out.offset(1);
     *fresh11 = c4 as ::core::ffi::c_uchar;
     return out;
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_base64: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -646,13 +648,14 @@ fn decode_base64(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe fn mb_base64_to_wchar(
+fn mb_base64_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -721,13 +724,15 @@ unsafe fn mb_base64_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_base64(
+fn mb_wchar_to_base64(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut bits: ::core::ffi::c_uint = ((*buf).state as ::core::ffi::c_uint
         & 0x3 as ::core::ffi::c_uint)
         .wrapping_mul(8 as ::core::ffi::c_uint);
@@ -842,6 +847,7 @@ unsafe fn mb_wchar_to_base64(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;

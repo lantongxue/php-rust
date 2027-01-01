@@ -479,9 +479,10 @@ pub fn mbfl_filt_conv_wchar_ucs2le(
     return 0 as ::core::ffi::c_int;
     }
 }
-pub(crate) unsafe fn mbfl_filt_conv_ucs2_wchar_flush(
+pub(crate) fn mbfl_filt_conv_ucs2_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*filter).status) {
         (*filter).status = 0 as ::core::ffi::c_int;
         if Some(
@@ -500,16 +501,18 @@ pub(crate) unsafe fn mbfl_filt_conv_ucs2_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const DETECTED_BE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const DETECTED_LE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe fn mb_ucs2_to_wchar(
+fn mb_ucs2_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     if *state == DETECTED_BE as ::core::ffi::c_uint {
         return mb_ucs2be_to_wchar(
             in_0,
@@ -560,14 +563,16 @@ unsafe fn mb_ucs2_to_wchar(
         bufsize,
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
+    }
 }
-unsafe fn mb_ucs2be_to_wchar(
+fn mb_ucs2be_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar =
         p.offset((*in_len & !(1 as ::core::ffi::c_int) as size_t) as isize);
@@ -595,13 +600,15 @@ unsafe fn mb_ucs2be_to_wchar(
     *in_len = (*in_len).wrapping_sub(p.offset_from(*in_0) as ::core::ffi::c_long as size_t);
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_ucs2be(
+fn mb_wchar_to_ucs2be(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -660,14 +667,16 @@ unsafe fn mb_wchar_to_ucs2be(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_ucs2le_to_wchar(
+fn mb_ucs2le_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar =
         p.offset((*in_len & !(1 as ::core::ffi::c_int) as size_t) as isize);
@@ -695,13 +704,15 @@ unsafe fn mb_ucs2le_to_wchar(
     *in_len = (*in_len).wrapping_sub(p.offset_from(*in_0) as ::core::ffi::c_long as size_t);
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_ucs2le(
+fn mb_wchar_to_ucs2le(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -760,6 +771,7 @@ unsafe fn mb_wchar_to_ucs2le(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const MBFL_ENCTYPE_WCS2: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;

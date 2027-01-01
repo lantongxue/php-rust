@@ -383,7 +383,7 @@ use php_zend_helpers::zend_string_release;
 use php_zend_helpers::zend_string_release_ex;
 
 pub const PHP_TIMEOUT_ULL_MAX: ::core::ffi::c_ulonglong = ULLONG_MAX;
-unsafe fn php_fsockopen_format_host_port(
+fn php_fsockopen_format_host_port(
     mut message: *mut *mut ::core::ffi::c_char,
     mut prefix: *const ::core::ffi::c_char,
     mut prefix_len: size_t,
@@ -391,6 +391,7 @@ unsafe fn php_fsockopen_format_host_port(
     mut host_len: size_t,
     mut port: zend_long,
 ) -> size_t {
+    unsafe {
     let mut portbuf: [::core::ffi::c_char; 32] = [0; 32];
     let mut portlen: ::core::ffi::c_int = ap_php_snprintf(
         &raw mut portbuf as *mut ::core::ffi::c_char,
@@ -490,12 +491,14 @@ unsafe fn php_fsockopen_format_host_port(
     *result.offset(total_len as isize) = '\0' as i32 as ::core::ffi::c_char;
     *message = result;
     return total_len;
+    }
 }
-unsafe fn php_fsockopen_stream(
+fn php_fsockopen_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut persistent: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut host: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut host_len: size_t = 0;
     let mut port: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
@@ -917,6 +920,7 @@ unsafe fn php_fsockopen_stream(
     (*__z_8).value.res = (*stream).res;
     (*__z_8).u1.type_info = IS_RESOURCE_EX as uint32_t;
     (*stream).set___exposed(1 as uint16_t as uint16_t);
+    }
 }
 pub fn zif_fsockopen(
     mut execute_data: *mut zend_execute_data,

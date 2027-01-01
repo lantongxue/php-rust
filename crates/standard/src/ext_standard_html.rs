@@ -466,14 +466,16 @@ use php_zend_helpers::zend_string_copy;
 use php_zend_helpers::zend_string_safe_frealloc;
 
 #[inline(always)]
-unsafe fn zend_string_safe_realloc(
+fn zend_string_safe_realloc(
     mut s: *mut zend_string,
     mut n: size_t,
     mut m: size_t,
     mut l: size_t,
     mut persistent: bool,
 ) -> *mut zend_string {
+    unsafe {
     return zend_string_safe_frealloc(s, n, m, l, persistent, php_zend_type_core::value_is_nonzero(false_0));
+    }
 }
 use php_zend_helpers::zend_string_efree;
 
@@ -484,7 +486,8 @@ use php_zend_helpers::zend_inline_hash_func;
 use php_zend_helpers::zend_safe_address;
 
 use crate::ext_standard_math::zend_safe_addmult as zend_safe_addmult;
-unsafe fn get_default_charset() -> *mut ::core::ffi::c_char {
+fn get_default_charset() -> *mut ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).internal_encoding.is_null())
         && *core_globals.get()
             .internal_encoding
@@ -501,15 +504,17 @@ unsafe fn get_default_charset() -> *mut ::core::ffi::c_char {
         return (*sapi_globals.as_ptr()).default_charset;
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
 #[inline]
-unsafe fn get_next_char(
+fn get_next_char(
     mut charset: entity_charset,
     mut str: *const ::core::ffi::c_uchar,
     mut str_len: size_t,
     mut cursor: *mut size_t,
     mut status: *mut zend_result,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut pos: size_t = *cursor;
     let mut this_char: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     *status = SUCCESS;
@@ -1012,6 +1017,7 @@ unsafe fn get_next_char(
     }
     *cursor = pos;
     return this_char;
+    }
 }
 pub fn php_next_utf8_char(
     mut str: *const ::core::ffi::c_uchar,
@@ -1023,10 +1029,11 @@ pub fn php_next_utf8_char(
     return get_next_char(cs_utf_8, str, str_len, cursor, status);
     }
 }
-unsafe fn determine_charset(
+fn determine_charset(
     mut charset_hint: *const ::core::ffi::c_char,
     mut quiet: bool,
 ) -> entity_charset {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(charset_hint.is_null()) || *charset_hint == 0 {
         charset_hint = get_default_charset();
     }
@@ -1056,12 +1063,14 @@ unsafe fn determine_charset(
         }
     }
     return cs_utf_8;
+    }
 }
 #[inline]
-unsafe fn php_utf32_utf8(
+fn php_utf32_utf8(
     mut buf: *mut ::core::ffi::c_uchar,
     mut k: ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut retval: size_t = 0 as size_t;
     if k < 0x80 as ::core::ffi::c_uint {
         *buf.wrapping_offset(0 as ::core::ffi::c_int as isize) = k as ::core::ffi::c_uchar;
@@ -1095,13 +1104,15 @@ unsafe fn php_utf32_utf8(
         retval = 4 as size_t;
     }
     return retval;
+    }
 }
 #[inline]
-unsafe fn unimap_bsearch(
+fn unimap_bsearch(
     mut table: *const uni_to_enc,
     mut code_key_a: ::core::ffi::c_uint,
     mut num: size_t,
 ) -> ::core::ffi::c_uchar {
+    unsafe {
     let mut l: *const uni_to_enc = table;
     let mut h: *const uni_to_enc =
         table.offset(num.wrapping_sub(1 as size_t) as isize) as *const uni_to_enc;
@@ -1122,13 +1133,15 @@ unsafe fn unimap_bsearch(
         }
     }
     return 0 as ::core::ffi::c_uchar;
+    }
 }
 #[inline]
-unsafe fn map_from_unicode(
+fn map_from_unicode(
     mut code: ::core::ffi::c_uint,
     mut charset: entity_charset,
     mut res: *mut ::core::ffi::c_uint,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut found: ::core::ffi::c_uchar = 0;
     let mut table: *const uni_to_enc = ::core::ptr::null::<uni_to_enc>();
@@ -1269,16 +1282,19 @@ unsafe fn map_from_unicode(
         _ => {}
     }
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn map_to_unicode(
+fn map_to_unicode(
     mut code: ::core::ffi::c_uint,
     mut table: *const enc_to_uni,
     mut res: *mut ::core::ffi::c_uint,
 ) {
+    unsafe {
     *res = (*(*table).inner
         [((code & 0xc0 as ::core::ffi::c_uint) >> 6 as ::core::ffi::c_int) as usize])
         .uni_cp[(code & 0x3f as ::core::ffi::c_uint) as usize] as ::core::ffi::c_uint;
+    }
 }
 #[inline]
 fn unicode_cp_is_allowed(
@@ -1353,10 +1369,11 @@ fn numeric_entity_is_allowed(
     };
 }
 #[inline]
-unsafe fn process_numeric_entity(
+fn process_numeric_entity(
     mut buf: *mut *const ::core::ffi::c_char,
     mut code_point: *mut ::core::ffi::c_uint,
 ) -> zend_result {
+    unsafe {
     let mut code_l: zend_long = 0;
     let mut hexadecimal: ::core::ffi::c_int = (**buf as ::core::ffi::c_int == 'x' as i32
         || **buf as ::core::ffi::c_int == 'X' as i32)
@@ -1399,13 +1416,15 @@ unsafe fn process_numeric_entity(
         *code_point = code_l as ::core::ffi::c_uint;
     }
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn process_named_entity_html(
+fn process_named_entity_html(
     mut buf: *mut *const ::core::ffi::c_char,
     mut start: *mut *const ::core::ffi::c_char,
     mut length: *mut size_t,
 ) -> zend_result {
+    unsafe {
     *start = *buf;
     while **buf as ::core::ffi::c_int >= 'a' as i32 && **buf as ::core::ffi::c_int <= 'z' as i32
         || **buf as ::core::ffi::c_int >= 'A' as i32 && **buf as ::core::ffi::c_int <= 'Z' as i32
@@ -1421,14 +1440,16 @@ unsafe fn process_named_entity_html(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn resolve_named_entity_html(
+fn resolve_named_entity_html(
     mut start: *const ::core::ffi::c_char,
     mut length: size_t,
     mut ht: *const entity_ht,
     mut uni_cp1: *mut ::core::ffi::c_uint,
     mut uni_cp2: *mut ::core::ffi::c_uint,
 ) -> zend_result {
+    unsafe {
     let mut s: *const entity_cp_map = ::core::ptr::null::<entity_cp_map>();
     let mut hash: zend_ulong = zend_inline_hash_func(start, length);
     s = *(*ht)
@@ -1451,13 +1472,15 @@ unsafe fn resolve_named_entity_html(
         s = s.offset(1);
     }
     return FAILURE;
+    }
 }
 #[inline]
-unsafe fn write_octet_sequence(
+fn write_octet_sequence(
     mut buf: *mut ::core::ffi::c_uchar,
     mut charset: entity_charset,
     mut code: ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     match charset as ::core::ffi::c_uint {
         0 => return php_utf32_utf8(buf, code),
         1 | 2 | 3 | 8 | 4 | 5 | 6 | 7 => {
@@ -1474,8 +1497,9 @@ unsafe fn write_octet_sequence(
         }
         _ => return 0 as size_t,
     };
+    }
 }
-unsafe fn traverse_for_entities(
+fn traverse_for_entities(
     mut input: *const zend_string,
     mut output: *mut zend_string,
     all: ::core::ffi::c_int,
@@ -1483,6 +1507,7 @@ unsafe fn traverse_for_entities(
     mut inv_map: *const entity_ht,
     charset: entity_charset,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut current_ptr: *const ::core::ffi::c_char =
         &raw const (*input).val as *const ::core::ffi::c_char;
@@ -1710,6 +1735,7 @@ unsafe fn traverse_for_entities(
     *output_ptr = '\0' as i32 as ::core::ffi::c_char;
     (*output).len = output_ptr.offset_from(&raw mut (*output).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t;
+    }
 }
 fn unescape_inverse_map(
     mut all: ::core::ffi::c_int,
@@ -1810,7 +1836,7 @@ pub fn php_escape_html_entities(
     }
 }
 #[inline]
-unsafe fn find_entity_for_char(
+fn find_entity_for_char(
     mut k: ::core::ffi::c_uint,
     mut charset: entity_charset,
     mut table: *const entity_stage1_row,
@@ -1820,6 +1846,7 @@ unsafe fn find_entity_for_char(
     mut oldlen: size_t,
     mut cursor: *mut size_t,
 ) {
+    unsafe {
     let mut stage1_idx: ::core::ffi::c_uint =
         (k & 0xfff000 as ::core::ffi::c_int as ::core::ffi::c_uint) >> 12 as ::core::ffi::c_int;
     let mut c: *const entity_stage3_row = ::core::ptr::null::<entity_stage3_row>();
@@ -1882,14 +1909,16 @@ unsafe fn find_entity_for_char(
         .leading_entry
         .default_entity_len as size_t;
     };
+    }
 }
 #[inline]
-unsafe fn find_entity_for_char_basic(
+fn find_entity_for_char_basic(
     mut k: ::core::ffi::c_uint,
     mut table: *const entity_stage3_row,
     mut entity: *mut *const ::core::ffi::c_uchar,
     mut entity_len: *mut size_t,
 ) {
+    unsafe {
     if k >= 64 as ::core::ffi::c_uint {
         *entity = ::core::ptr::null::<::core::ffi::c_uchar>();
         *entity_len = 0 as size_t;
@@ -1897,6 +1926,7 @@ unsafe fn find_entity_for_char_basic(
     }
     *entity = (*table.wrapping_offset(k as isize)).data.ent.entity as *const ::core::ffi::c_uchar;
     *entity_len = (*table.wrapping_offset(k as isize)).data.ent.entity_len as size_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_escape_html_entities_ex(
@@ -2266,11 +2296,12 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
     (*replaced).len = len;
     return replaced;
 }
-unsafe fn php_html_entities(
+fn php_html_entities(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut all: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut hint_charset: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut flags: zend_long = (ENT_QUOTES | ENT_SUBSTITUTE) as zend_long;
@@ -2479,6 +2510,7 @@ unsafe fn php_html_entities(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 pub fn zif_htmlspecialchars(
     mut execute_data: *mut zend_execute_data,
@@ -2777,12 +2809,13 @@ pub fn zif_htmlentities(
     }
 }
 #[inline]
-unsafe fn write_s3row_data(
+fn write_s3row_data(
     mut r: *const entity_stage3_row,
     mut orig_cp: ::core::ffi::c_uint,
     mut charset: entity_charset,
     mut arr: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_char; 9] =
         { const __S: &[u8; 9] = b"\0\0\0\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut entity: [::core::ffi::c_char; 33] = [
@@ -2931,6 +2964,7 @@ unsafe fn write_s3row_data(
             i = i.wrapping_add(1);
         }
     };
+    }
 }
 pub fn zif_get_html_translation_table(
     mut execute_data: *mut zend_execute_data,

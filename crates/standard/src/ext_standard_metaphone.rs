@@ -410,12 +410,13 @@ pub fn zif_metaphone(
         }) as uint32_t;
     }
 }
-unsafe fn metaphone(
+fn metaphone(
     word: *const u8,
     word_len: size_t,
     max_phonemes: zend_long,
     phoned_word: *mut *mut zend_string,
 ) {
+    unsafe {
     let limit = max_phonemes as usize;
     let initial = if php_zend_type_core::value_is_zero(limit) { word_len } else { limit };
     let src = if php_zend_type_core::value_is_zero(word_len) {
@@ -446,6 +447,7 @@ unsafe fn metaphone(
         }
         dest = zend_string_extend(dest, len, false);
         capacity = len + 1;
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

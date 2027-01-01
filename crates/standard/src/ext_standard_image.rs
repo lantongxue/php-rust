@@ -721,7 +721,8 @@ static php_image_handlers: php_zend_helpers::SyncCell<zend_array> = php_zend_hel
     pDestructor: None,
 });
 static php_image_handler_next_id: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(IMAGE_FILETYPE_FIXED_COUNT as ::core::ffi::c_int);
-unsafe fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     // Dimension decode lives in the forbid image_core; this adapter
     // owns stream seek/read and php_gfxinfo allocation.
     let mut dim: [::core::ffi::c_uchar; 5] = [0; 5];
@@ -745,8 +746,10 @@ unsafe fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     (*result).bits = info.bits;
     (*result).channels = info.channels;
     return result;
+    }
 }
-unsafe fn php_handle_psd(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_psd(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut dim: [::core::ffi::c_uchar; 8] = [0; 8];
     if _php_stream_seek(stream, 11 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -766,8 +769,10 @@ unsafe fn php_handle_psd(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     (*result).width = info.width;
     (*result).height = info.height;
     return result;
+    }
 }
-unsafe fn php_handle_bmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_bmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut dim: [::core::ffi::c_uchar; 16] = [0; 16];
     if _php_stream_seek(stream, 11 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -791,6 +796,7 @@ unsafe fn php_handle_bmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     (*result).height = info.height;
     (*result).bits = info.bits;
     return result;
+    }
 }
 // Round 488: php_handle_swc ported from a fresh c2rust transpile of
 // ext/standard/image.c with HAVE_ZLIB defined (the original translation
@@ -802,7 +808,8 @@ use php_zend_helpers::zend_gc_delref;
 
 use php_zend_helpers::zend_string_release_ex;
 
-unsafe fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut bits: ::core::ffi::c_long = 0;
     let mut a: [::core::ffi::c_uchar; 64] = [0; 64];
@@ -928,8 +935,10 @@ unsafe fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     }
     _efree(b as *mut ::core::ffi::c_void);
     return result;
+    }
 }
-unsafe fn php_handle_swf(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_swf(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut a: [::core::ffi::c_uchar; 32] = [0; 32];
     if _php_stream_seek(stream, 5 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -951,8 +960,10 @@ unsafe fn php_handle_swf(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     (*result).bits = 0 as ::core::ffi::c_uint;
     (*result).channels = 0 as ::core::ffi::c_uint;
     return result;
+    }
 }
-unsafe fn php_handle_png(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_png(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut dim: [::core::ffi::c_uchar; 9] = [0; 9];
     if _php_stream_seek(stream, 8 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -973,6 +984,7 @@ unsafe fn php_handle_png(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     (*result).height = info.height;
     (*result).bits = info.bits;
     return result;
+    }
 }
 pub const M_SOF0: ::core::ffi::c_uint = 192 as ::core::ffi::c_uint;
 pub const M_SOF1: ::core::ffi::c_uint = 193 as ::core::ffi::c_uint;
@@ -1006,7 +1018,8 @@ pub const M_APP13: ::core::ffi::c_uint = 237 as ::core::ffi::c_uint;
 
 
 pub const M_PSEUDO: ::core::ffi::c_int = 0xffd8 as ::core::ffi::c_int;
-unsafe fn php_read2(mut stream: *mut php_stream) -> ::core::ffi::c_ushort {
+fn php_read2(mut stream: *mut php_stream) -> ::core::ffi::c_ushort {
+    unsafe {
     let mut a: [::core::ffi::c_uchar; 2] = [0; 2];
     if (_php_stream_read(
         stream,
@@ -1021,12 +1034,14 @@ unsafe fn php_read2(mut stream: *mut php_stream) -> ::core::ffi::c_ushort {
         << 8 as ::core::ffi::c_int)
         + a[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_ushort as ::core::ffi::c_int)
         as ::core::ffi::c_ushort;
+    }
 }
-unsafe fn php_next_marker(
+fn php_next_marker(
     mut stream: *mut php_stream,
     mut last_marker: ::core::ffi::c_int,
     mut ff_read: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut a: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut marker: ::core::ffi::c_int = 0;
     if php_zend_type_core::value_is_zero(ff_read) {
@@ -1066,8 +1081,10 @@ unsafe fn php_next_marker(
         return M_EOI as ::core::ffi::c_uint;
     }
     return marker as ::core::ffi::c_uint;
+    }
 }
-unsafe fn php_skip_variable(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn php_skip_variable(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+    unsafe {
     let mut length: zend_off_t = php_read2(stream) as ::core::ffi::c_uint as zend_off_t;
     if length < 2 as zend_off_t {
         return 0 as ::core::ffi::c_int;
@@ -1075,12 +1092,14 @@ unsafe fn php_skip_variable(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     length = length - 2 as zend_off_t;
     _php_stream_seek(stream, length, 1 as ::core::ffi::c_int);
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_read_stream_all_chunks(
+fn php_read_stream_all_chunks(
     mut stream: *mut php_stream,
     mut buffer: *mut ::core::ffi::c_char,
     mut length: size_t,
 ) -> size_t {
+    unsafe {
     let mut read_total: size_t = 0 as size_t;
     loop {
         let mut read_now: ssize_t =
@@ -1095,12 +1114,14 @@ unsafe fn php_read_stream_all_chunks(
         }
     }
     return read_total;
+    }
 }
-unsafe fn php_read_APP(
+fn php_read_APP(
     mut stream: *mut php_stream,
     mut marker: ::core::ffi::c_uint,
     mut info: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut length: size_t = 0;
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut markername: [::core::ffi::c_char; 16] = [0; 16];
@@ -1204,11 +1225,13 @@ unsafe fn php_read_APP(
     }
     _efree(buffer as *mut ::core::ffi::c_void);
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_handle_jpeg(
+fn php_handle_jpeg(
     mut stream: *mut php_stream,
     mut info: *mut zval,
 ) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut marker: ::core::ffi::c_uint = M_PSEUDO as ::core::ffi::c_uint;
     let mut length: ::core::ffi::c_ushort = 0;
@@ -1263,8 +1286,10 @@ unsafe fn php_handle_jpeg(
             }
         }
     }
+    }
 }
-unsafe fn php_read4(mut stream: *mut php_stream) -> ::core::ffi::c_uint {
+fn php_read4(mut stream: *mut php_stream) -> ::core::ffi::c_uint {
+    unsafe {
     let mut a: [::core::ffi::c_uchar; 4] = [0; 4];
     if _php_stream_read(
         stream,
@@ -1285,9 +1310,11 @@ unsafe fn php_read4(mut stream: *mut php_stream) -> ::core::ffi::c_uint {
             (a[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint) << 8 as ::core::ffi::c_int,
         )
         .wrapping_add(a[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
+    }
 }
 pub const JPEG2000_MARKER_SIZ: ::core::ffi::c_int = 0x51 as ::core::ffi::c_int;
-unsafe fn php_handle_jpc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_jpc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut highest_bit_depth: ::core::ffi::c_int = 0;
     let mut bit_depth: ::core::ffi::c_int = 0;
@@ -1335,8 +1362,10 @@ unsafe fn php_handle_jpc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     }
     (*result).bits = highest_bit_depth as ::core::ffi::c_uint;
     return result;
+    }
 }
-unsafe fn php_handle_jp2(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_jp2(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut box_length: ::core::ffi::c_uint = 0;
     let mut box_type: ::core::ffi::c_uint = 0;
@@ -1392,6 +1421,7 @@ unsafe fn php_handle_jp2(mut stream: *mut php_stream) -> *mut php_gfxinfo {
         );
     }
     return result;
+    }
 }
 
 pub const TAG_IMAGEWIDTH: ::core::ffi::c_int = 256;
@@ -1404,10 +1434,11 @@ pub const TAG_FMT_ULONG: ::core::ffi::c_int = 4;
 pub const TAG_FMT_SBYTE: ::core::ffi::c_int = 6;
 pub const TAG_FMT_SSHORT: ::core::ffi::c_int = 8;
 pub const TAG_FMT_SLONG: ::core::ffi::c_int = 9;
-unsafe fn php_ifd_get16u(
+fn php_ifd_get16u(
     mut Short: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(motorola_intel) {
         return (*(Short as *mut ::core::ffi::c_uchar).wrapping_offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int)
@@ -1421,17 +1452,21 @@ unsafe fn php_ifd_get16u(
             | *(Short as *mut ::core::ffi::c_uchar).wrapping_offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int;
     };
+    }
 }
-unsafe fn php_ifd_get16s(
+fn php_ifd_get16s(
     mut Short: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_short {
+    unsafe {
     return php_ifd_get16u(Short, motorola_intel) as ::core::ffi::c_short;
+    }
 }
-unsafe fn php_ifd_get32s(
+fn php_ifd_get32s(
     mut Long: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(motorola_intel) {
         return ((*(Long as *mut ::core::ffi::c_uchar).wrapping_offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_uint)
@@ -1461,19 +1496,23 @@ unsafe fn php_ifd_get32s(
                 << 0 as ::core::ffi::c_int) as ::core::ffi::c_uint)
             as ::core::ffi::c_int;
     };
+    }
 }
-unsafe fn php_ifd_get32u(
+fn php_ifd_get32u(
     mut Long: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     return php_ifd_get32s(Long, motorola_intel) as ::core::ffi::c_uint
         & 0xffffffff as ::core::ffi::c_uint;
+    }
 }
-unsafe fn php_handle_tiff(
+fn php_handle_tiff(
     mut stream: *mut php_stream,
     mut info: *mut zval,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut i: ::core::ffi::c_int = 0;
     let mut num_entries: ::core::ffi::c_int = 0;
@@ -1664,8 +1703,10 @@ unsafe fn php_handle_tiff(
         return result;
     }
     return ::core::ptr::null_mut::<php_gfxinfo>();
+    }
 }
-unsafe fn php_handle_iff(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_iff(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut a: [::core::ffi::c_uchar; 10] = [0; 10];
     let mut chunkId: ::core::ffi::c_int = 0;
@@ -1757,12 +1798,14 @@ unsafe fn php_handle_iff(mut stream: *mut php_stream) -> *mut php_gfxinfo {
             return ::core::ptr::null_mut::<php_gfxinfo>();
         }
     }
+    }
 }
-unsafe fn php_get_wbmp(
+fn php_get_wbmp(
     mut stream: *mut php_stream,
     mut result: *mut *mut php_gfxinfo,
     mut check: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut width: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut height: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1815,8 +1858,10 @@ unsafe fn php_get_wbmp(
         (**result).height = height as ::core::ffi::c_uint;
     }
     return IMAGE_FILETYPE_WBMP as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_handle_wbmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_wbmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo =
         _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t) as *mut php_gfxinfo;
     if php_get_wbmp(stream, &raw mut result, 0 as ::core::ffi::c_int) == 0 {
@@ -1824,11 +1869,13 @@ unsafe fn php_handle_wbmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
     return result;
+    }
 }
-unsafe fn php_get_xbm(
+fn php_get_xbm(
     mut stream: *mut php_stream,
     mut result: *mut *mut php_gfxinfo,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fline: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut iname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut type_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1926,13 +1973,17 @@ unsafe fn php_get_xbm(
         return IMAGE_FILETYPE_XBM as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_handle_xbm(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_xbm(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     php_get_xbm(stream, &raw mut result);
     return result;
+    }
 }
-unsafe fn php_handle_ico(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_ico(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut dim: [::core::ffi::c_uchar; 16] = [0; 16];
     let mut num_icons: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1983,8 +2034,10 @@ unsafe fn php_handle_ico(mut stream: *mut php_stream) -> *mut php_gfxinfo {
         (*result).height = 256 as ::core::ffi::c_uint;
     }
     return result;
+    }
 }
-unsafe fn php_handle_webp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_webp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let sig: [::core::ffi::c_char; 3] = [
         'V' as i32 as ::core::ffi::c_char,
@@ -2063,11 +2116,13 @@ unsafe fn php_handle_webp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     }
     (*result).bits = 8 as ::core::ffi::c_uint;
     return result;
+    }
 }
-unsafe fn php_avif_stream_read(
+fn php_avif_stream_read(
     mut stream: *mut ::core::ffi::c_void,
     mut num_bytes: size_t,
 ) -> *const uint8_t {
+    unsafe {
     let mut avif_stream: *mut php_avif_stream = stream as *mut php_avif_stream;
     if php_zend_type_core::ptr_is_absent(avif_stream.is_null()) || php_zend_type_core::ptr_is_absent((*avif_stream).stream.is_null()) {
         return ::core::ptr::null::<uint8_t>();
@@ -2083,11 +2138,13 @@ unsafe fn php_avif_stream_read(
         return ::core::ptr::null::<uint8_t>();
     }
     return &raw mut (*avif_stream).buffer as *mut uint8_t;
+    }
 }
-unsafe fn php_avif_stream_skip(
+fn php_avif_stream_skip(
     mut stream: *mut ::core::ffi::c_void,
     mut num_bytes: size_t,
 ) {
+    unsafe {
     let mut avif_stream: *mut php_avif_stream = stream as *mut php_avif_stream;
     if php_zend_type_core::ptr_is_absent(avif_stream.is_null()) || php_zend_type_core::ptr_is_absent((*avif_stream).stream.is_null()) {
         return;
@@ -2100,8 +2157,10 @@ unsafe fn php_avif_stream_skip(
     {
         (*avif_stream).stream = ::core::ptr::null_mut::<php_stream>();
     }
+    }
 }
-unsafe fn php_handle_avif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+fn php_handle_avif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    unsafe {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut features: AvifInfoFeatures = AvifInfoFeatures {
         width: 0,
@@ -2137,6 +2196,7 @@ unsafe fn php_handle_avif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
         (*result).channels = features.num_channels as ::core::ffi::c_uint;
     }
     return result;
+    }
 }
 pub fn php_is_image_avif(mut stream: *mut php_stream) -> bool {
     unsafe {
@@ -2678,13 +2738,14 @@ pub fn php_getimagetype(
     return IMAGE_FILETYPE_UNKNOWN as ::core::ffi::c_int;
     }
 }
-unsafe fn php_getimagesize_from_stream(
+fn php_getimagesize_from_stream(
     mut stream: *mut php_stream,
     mut input: *mut ::core::ffi::c_char,
     mut info: *mut zval,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut itype: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut mime_type: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -2878,14 +2939,16 @@ unsafe fn php_getimagesize_from_stream(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 pub const FROM_DATA: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const FROM_PATH: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe fn php_getimagesize_from_any(
+fn php_getimagesize_from_any(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut info: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut input: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3007,6 +3070,7 @@ unsafe fn php_getimagesize_from_any(
         return_value,
     );
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
+    }
 }
 pub fn zif_getimagesize(
     mut execute_data: *mut zend_execute_data,

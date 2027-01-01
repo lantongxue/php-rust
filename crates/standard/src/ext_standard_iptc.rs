@@ -330,13 +330,14 @@ pub const M_SOS: ::core::ffi::c_uint = 218 as ::core::ffi::c_uint;
 pub const M_APP0: ::core::ffi::c_uint = 224 as ::core::ffi::c_uint;
 
 pub const M_APP13: ::core::ffi::c_int = 0xed as ::core::ffi::c_int;
-unsafe fn php_iptc_put1(
+fn php_iptc_put1(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut c: ::core::ffi::c_uchar,
     mut spoolbuf: *mut *mut ::core::ffi::c_uchar,
     mut spoolbuf_end: *const ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if spool > 0 as ::core::ffi::c_int {
         php_output_write(&raw mut c as *const ::core::ffi::c_char, 1 as size_t);
     }
@@ -352,13 +353,15 @@ unsafe fn php_iptc_put1(
         *fresh0 = c;
     }
     return c as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_iptc_get1(
+fn php_iptc_get1(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut spoolbuf: *mut *mut ::core::ffi::c_uchar,
     mut spoolbuf_end: *const ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c: ::core::ffi::c_int = 0;
     let mut cc: ::core::ffi::c_char = 0;
     c = getc(fp);
@@ -381,22 +384,26 @@ unsafe fn php_iptc_get1(
         *fresh1 = c as ::core::ffi::c_uchar;
     }
     return c;
+    }
 }
-unsafe fn php_iptc_read_remaining(
+fn php_iptc_read_remaining(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut spoolbuf: *mut *mut ::core::ffi::c_uchar,
     mut spoolbuf_end: *const ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
+    unsafe {
     while php_iptc_get1(fp, spool, spoolbuf, spoolbuf_end) != EOF {}
     return M_EOI;
+    }
 }
-unsafe fn php_iptc_skip_variable(
+fn php_iptc_skip_variable(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut spoolbuf: *mut *mut ::core::ffi::c_uchar,
     mut spoolbuf_end: *const ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut length: ::core::ffi::c_uint = 0;
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
@@ -422,13 +429,15 @@ unsafe fn php_iptc_skip_variable(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_iptc_next_marker(
+fn php_iptc_next_marker(
     mut fp: *mut FILE,
     mut spool: ::core::ffi::c_int,
     mut spoolbuf: *mut *mut ::core::ffi::c_uchar,
     mut spoolbuf_end: *const ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c: ::core::ffi::c_int = 0;
     c = php_iptc_get1(fp, spool, spoolbuf, spoolbuf_end);
     if c == EOF {
@@ -457,6 +466,7 @@ unsafe fn php_iptc_next_marker(
         }
     }
     return c as ::core::ffi::c_uint as ::core::ffi::c_int;
+    }
 }
 pub fn zif_iptcembed(
     mut execute_data: *mut zend_execute_data,

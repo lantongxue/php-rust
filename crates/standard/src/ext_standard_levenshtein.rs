@@ -175,7 +175,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 #[path = "levenshtein_core.rs"]
 mod levenshtein_core;
 
-unsafe fn reference_levdist(
+fn reference_levdist(
     string1: *const zend_string,
     string2: *const zend_string,
     cost_ins: zend_long,
@@ -183,6 +183,7 @@ unsafe fn reference_levdist(
     cost_del: zend_long,
     result: *mut zend_long,
 ) -> bool {
+    unsafe {
     use levenshtein_core::{distance, Costs};
 
     let bytes = |string: *const zend_string| {
@@ -224,6 +225,7 @@ unsafe fn reference_levdist(
     _efree(second.cast());
     *result = value;
     true
+    }
 }
 pub fn zif_levenshtein(
     mut execute_data: *mut zend_execute_data,

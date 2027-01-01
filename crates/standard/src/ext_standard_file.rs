@@ -818,20 +818,24 @@ unsafe fn file_context_dtor(mut res: *mut zend_resource) {
     }
     php_stream_context_free(context);
 }
-unsafe fn file_globals_ctor(mut file_globals_p: *mut php_file_globals) {
+fn file_globals_ctor(mut file_globals_p: *mut php_file_globals) {
+    unsafe {
     memset(
         file_globals_p as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<php_file_globals>() as size_t,
     );
     (*file_globals_p).def_chunk_size = PHP_SOCK_CHUNK_SIZE as size_t;
+    }
 }
-unsafe fn file_globals_dtor(mut file_globals_p: *mut php_file_globals) {
+fn file_globals_dtor(mut file_globals_p: *mut php_file_globals) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*file_globals_p).tmp_host_buf.is_null()) {
         free((*file_globals_p).tmp_host_buf as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn OnUpdateAutoDetectLineEndings(
+fn OnUpdateAutoDetectLineEndings(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -839,6 +843,7 @@ unsafe fn OnUpdateAutoDetectLineEndings(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if zend_ini_parse_bool(new_value) {
         zend_error(
             E_DEPRECATED,
@@ -846,6 +851,7 @@ unsafe fn OnUpdateAutoDetectLineEndings(
         );
     }
     return OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -6872,10 +6878,11 @@ pub fn zif_fread(
         }) as uint32_t;
     }
 }
-unsafe fn php_fgetcsv_lookup_trailing_spaces(
+fn php_fgetcsv_lookup_trailing_spaces(
     mut ptr: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut inc_len: ::core::ffi::c_int = 0;
     let mut last_chars: [::core::ffi::c_uchar; 2] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -6924,6 +6931,7 @@ unsafe fn php_fgetcsv_lookup_trailing_spaces(
         return ptr.offset(-(1 as ::core::ffi::c_int as isize));
     }
     return ptr;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_csv_handle_escape_argument(

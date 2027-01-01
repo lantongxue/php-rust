@@ -570,7 +570,8 @@ pub const PHP_STREAM_URL_STAT_LINK: ::core::ffi::c_int = 1 as ::core::ffi::c_int
 pub const PHP_STREAM_URL_STAT_QUIET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_URL_STAT_IGNORE_OPEN_BASEDIR: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_is_stream_path(mut filename: *const ::core::ffi::c_char) -> bool {
+fn php_is_stream_path(mut filename: *const ::core::ffi::c_char) -> bool {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     p = filename;
     while *p as ::core::ffi::c_int >= 'a' as i32 && *p as ::core::ffi::c_int <= 'z' as i32
@@ -586,6 +587,7 @@ unsafe fn php_is_stream_path(mut filename: *const ::core::ffi::c_char) -> bool {
         && *p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == ':' as i32
         && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
         && *p.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32;
+    }
 }
 pub const PHP_STREAM_META_TOUCH: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_META_OWNER_NAME: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -620,10 +622,11 @@ pub fn zm_deactivate_filestat(
     return SUCCESS;
     }
 }
-unsafe fn php_disk_total_space(
+fn php_disk_total_space(
     mut path: *mut ::core::ffi::c_char,
     mut space: *mut ::core::ffi::c_double,
 ) -> zend_result {
+    unsafe {
     let mut bytestotal: ::core::ffi::c_double = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
     let mut buf: statvfs = statvfs {
         f_bsize: 0,
@@ -656,6 +659,7 @@ unsafe fn php_disk_total_space(
     }
     *space = bytestotal;
     return SUCCESS;
+    }
 }
 pub fn zif_disk_total_space(
     mut execute_data: *mut zend_execute_data,
@@ -751,10 +755,11 @@ pub fn zif_disk_total_space(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
 }
-unsafe fn php_disk_free_space(
+fn php_disk_free_space(
     mut path: *mut ::core::ffi::c_char,
     mut space: *mut ::core::ffi::c_double,
 ) -> zend_result {
+    unsafe {
     let mut bytesfree: ::core::ffi::c_double = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
     let mut buf: statvfs = statvfs {
         f_bsize: 0,
@@ -787,6 +792,7 @@ unsafe fn php_disk_free_space(
     }
     *space = bytesfree;
     return SUCCESS;
+    }
 }
 pub fn zif_disk_free_space(
     mut execute_data: *mut zend_execute_data,
@@ -894,11 +900,12 @@ pub unsafe extern "C" fn php_get_gid_by_name(
     *gid = (*gr).gr_gid as gid_t;
     return SUCCESS;
 }
-unsafe fn php_do_chgrp(
+fn php_do_chgrp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut do_lchgrp: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut filename_len: size_t = 0;
     let mut group_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1109,6 +1116,7 @@ unsafe fn php_do_chgrp(
         0 as size_t,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub fn zif_chgrp(
     mut execute_data: *mut zend_execute_data,
@@ -1138,11 +1146,12 @@ pub unsafe extern "C" fn php_get_uid_by_name(
     *uid = (*pw).pw_uid as uid_t;
     return SUCCESS;
 }
-unsafe fn php_do_chown(
+fn php_do_chown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut do_lchown: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut filename_len: size_t = 0;
     let mut user_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1353,6 +1362,7 @@ unsafe fn php_do_chown(
         0 as size_t,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub fn zif_chown(
     mut execute_data: *mut zend_execute_data,

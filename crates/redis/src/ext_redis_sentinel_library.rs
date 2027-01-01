@@ -348,7 +348,8 @@ static redis_sentinel_object_handlers: php_zend_helpers::SyncCell<zend_object_ha
     compare: None,
     get_properties_for: None,
 });
-unsafe fn free_redis_sentinel_object(mut object: *mut zend_object) {
+fn free_redis_sentinel_object(mut object: *mut zend_object) {
+    unsafe {
     let mut obj: *mut redis_sentinel_object = (object as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_sentinel_object;
     if php_zend_type_core::ptr_is_present((*obj).sock.is_null()) {
@@ -360,6 +361,7 @@ unsafe fn free_redis_sentinel_object(mut object: *mut zend_object) {
         redis_free_socket((*obj).sock);
     }
     zend_object_std_dtor(&raw mut (*obj).std);
+    }
 }
 pub fn redis_sentinel_init_object_handlers() {
     unsafe {

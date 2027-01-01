@@ -638,15 +638,18 @@ static dir_class_object_handlers: php_zend_helpers::SyncCell<zend_object_handler
     compare: None,
     get_properties_for: None,
 });
-unsafe fn dir_class_get_constructor(mut object: *mut zend_object) -> *mut zend_function {
+fn dir_class_get_constructor(mut object: *mut zend_object) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Directory, use dir() instead\0" as *const u8
             as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn php_set_default_dir(mut res: *mut zend_resource) {
+fn php_set_default_dir(mut res: *mut zend_resource) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*dir_globals.as_ptr()).default_dir.is_null()) {
         zend_list_delete((*dir_globals.as_ptr()).default_dir);
     }
@@ -654,6 +657,7 @@ unsafe fn php_set_default_dir(mut res: *mut zend_resource) {
         zend_gc_addref(&mut (*res).gc);
     }
     (*dir_globals.as_ptr()).default_dir = res;
+    }
 }
 pub fn zm_activate_dir(
     mut type_0: ::core::ffi::c_int,
@@ -692,11 +696,12 @@ pub fn zm_startup_dir(
     return SUCCESS;
     }
 }
-unsafe fn _php_do_opendir(
+fn _php_do_opendir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut createobject: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut dirname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut dir_len: size_t = 0;
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -844,6 +849,7 @@ unsafe fn _php_do_opendir(
         (*__z_3).u1.type_info = IS_RESOURCE_EX as uint32_t;
         (*dirp).set___exposed(1 as uint16_t as uint16_t);
     };
+    }
 }
 pub fn zif_opendir(
     mut execute_data: *mut zend_execute_data,
@@ -861,9 +867,10 @@ pub fn zif_dir(
     _php_do_opendir(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
 }
-unsafe fn php_dir_get_directory_stream_from_user_arg(
+fn php_dir_get_directory_stream_from_user_arg(
     mut dir_stream: *mut php_stream,
 ) -> *mut php_stream {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(dir_stream.is_null()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -887,10 +894,12 @@ unsafe fn php_dir_get_directory_stream_from_user_arg(
         return ::core::ptr::null_mut::<php_stream>();
     }
     return dir_stream;
+    }
 }
-unsafe fn php_dir_get_directory_stream_from_this(
+fn php_dir_get_directory_stream_from_this(
     mut this_z: *mut zval,
 ) -> *mut php_stream {
+    unsafe {
     let mut handle_zv: *mut zval = (&raw mut (*(*this_z).value.obj).properties_table as *mut zval)
         .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
     if (zval_get_type(handle_zv) as ::core::ffi::c_int != 9 as ::core::ffi::c_int)
@@ -922,6 +931,7 @@ unsafe fn php_dir_get_directory_stream_from_this(
         return ::core::ptr::null_mut::<php_stream>();
     }
     return dir_stream;
+    }
 }
 pub fn zif_closedir(
     mut execute_data: *mut zend_execute_data,
@@ -2158,7 +2168,8 @@ static class_Directory_methods: php_zend_helpers::SyncStatic<[zend_function_entr
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_dir_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_dir_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_string_constant(
         b"DIRECTORY_SEPARATOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -2257,8 +2268,10 @@ unsafe fn register_dir_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_Directory() -> *mut zend_class_entry {
+fn register_class_Directory() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2463,6 +2476,7 @@ unsafe fn register_class_Directory() -> *mut zend_class_entry {
     );
     zend_string_release(property_handle_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

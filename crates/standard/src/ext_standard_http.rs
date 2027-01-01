@@ -528,7 +528,7 @@ use php_zend_helpers::smart_str_append;
 
 use php_zend_helpers::smart_str_appendc;
 
-unsafe fn php_url_encode_scalar(
+fn php_url_encode_scalar(
     mut scalar: *mut zval,
     mut form_str: *mut smart_str,
     mut encoding_type: ::core::ffi::c_int,
@@ -540,6 +540,7 @@ unsafe fn php_url_encode_scalar(
     mut key_prefix: *const zend_string,
     mut arg_sep: *const zend_string,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*form_str).s.is_null()) {
         smart_str_append(form_str, arg_sep);
     }
@@ -618,10 +619,13 @@ unsafe fn php_url_encode_scalar(
             }
         }
     }
+    }
 }
 #[inline(always)]
-unsafe fn php_url_check_stack_limit() -> bool {
+fn php_url_check_stack_limit() -> bool {
+    unsafe {
     return zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit);
+    }
 }
 pub fn php_url_encode_hash_ex(
     mut ht: *mut HashTable,
@@ -1194,11 +1198,12 @@ pub fn zif_http_build_query(
         }) as uint32_t;
     }
 }
-unsafe fn cache_request_parse_body_option(
+fn cache_request_parse_body_option(
     mut options: *mut HashTable,
     mut option: *mut zval,
     mut cache_offset: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present(option.is_null()) {
         let mut result: zend_long = 0;
         if (zval_get_type(option) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -1235,8 +1240,10 @@ unsafe fn cache_request_parse_body_option(
             php_zend_type_core::value_is_nonzero(false_0);
     }
     return SUCCESS;
+    }
 }
-unsafe fn cache_request_parse_body_options(mut options: *mut HashTable) -> zend_result {
+fn cache_request_parse_body_options(mut options: *mut HashTable) -> zend_result {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = options;
@@ -1434,6 +1441,7 @@ unsafe fn cache_request_parse_body_options(mut options: *mut HashTable) -> zend_
         _count = _count.wrapping_sub(1);
     }
     return SUCCESS;
+    }
 }
 pub fn zif_request_parse_body(
     mut execute_data: *mut zend_execute_data,

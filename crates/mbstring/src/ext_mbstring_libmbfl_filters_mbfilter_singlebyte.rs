@@ -123,12 +123,13 @@ use php_zend_helpers::mb_convert_buf_add;
 fn coalesce(mut a: uint32_t, mut b: uint32_t) -> uint32_t {
     return if php_zend_type_core::value_is_nonzero(a) { a } else { b };
 }
-unsafe fn mbfl_conv_singlebyte_table(
+fn mbfl_conv_singlebyte_table(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
     mut tbl_min: ::core::ffi::c_int,
     mut tbl: *const ::core::ffi::c_ushort,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < tbl_min {
         if Some(
             (*filter)
@@ -167,13 +168,15 @@ unsafe fn mbfl_conv_singlebyte_table(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_conv_reverselookup_table(
+fn mbfl_conv_reverselookup_table(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
     mut tbl_min: ::core::ffi::c_int,
     mut tbl: *const ::core::ffi::c_ushort,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < tbl_min {
         if Some(
             (*filter)
@@ -212,6 +215,7 @@ unsafe fn mbfl_conv_reverselookup_table(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 static ascii_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 12]> = php_zend_helpers::SyncStatic([
     b"ANSI_X3.4-1968\0" as *const u8 as *const ::core::ffi::c_char,
@@ -288,10 +292,11 @@ static vtbl_ascii_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_ascii_wchar(
+fn mbfl_filt_conv_ascii_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if Some(
         (*filter)
             .output_function
@@ -309,11 +314,13 @@ unsafe fn mbfl_filt_conv_ascii_wchar(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_ascii(
+fn mbfl_filt_conv_wchar_ascii(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < 0x80 as ::core::ffi::c_int && c != MBFL_BAD_INPUT {
         if Some(
             (*filter)
@@ -329,14 +336,16 @@ unsafe fn mbfl_filt_conv_wchar_ascii(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_ascii_to_wchar(
+fn mb_ascii_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -356,13 +365,15 @@ unsafe fn mb_ascii_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_ascii(
+fn mb_wchar_to_ascii(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -407,6 +418,7 @@ unsafe fn mb_wchar_to_ascii(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static iso8859_1_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -474,21 +486,24 @@ static vtbl_8859_1_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_1_wchar(
+fn mbfl_filt_conv_8859_1_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return Some(
         (*filter)
             .output_function
             .expect("non-null function pointer"),
     )
     .expect("non-null function pointer")(c, (*filter).data);
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_8859_1(
+fn mbfl_filt_conv_wchar_8859_1(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < 0x100 as ::core::ffi::c_int && c != MBFL_BAD_INPUT {
         if Some(
             (*filter)
@@ -504,14 +519,16 @@ unsafe fn mbfl_filt_conv_wchar_8859_1(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_8859_1_to_wchar(
+fn mb_8859_1_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -526,13 +543,15 @@ unsafe fn mb_8859_1_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_8859_1(
+fn mb_wchar_to_8859_1(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -577,6 +596,7 @@ unsafe fn mb_wchar_to_8859_1(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static iso8859_2_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-2\0" as *const u8 as *const ::core::ffi::c_char,
@@ -704,12 +724,13 @@ pub static mbfl_encoding_8859_2: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe fn mb_wchar_to_8859_2(
+fn mb_wchar_to_8859_2(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -776,6 +797,7 @@ unsafe fn mb_wchar_to_8859_2(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static vtbl_wchar_8859_2: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -815,35 +837,40 @@ static vtbl_8859_2_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_8859_2(
+fn mbfl_filt_conv_wchar_8859_2(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_2_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mbfl_filt_conv_8859_2_wchar(
+fn mbfl_filt_conv_8859_2_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_2_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mb_8859_2_to_wchar(
+fn mb_8859_2_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -867,6 +894,7 @@ unsafe fn mb_8859_2_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static iso8859_3_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-3\0" as *const u8 as *const ::core::ffi::c_char,
@@ -971,13 +999,14 @@ static iso8859_3_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x15d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2d9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_8859_3_to_wchar(
+fn mb_8859_3_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -1001,17 +1030,20 @@ unsafe fn mb_8859_3_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_8859_3(
+fn mbfl_filt_conv_wchar_8859_3(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_3_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_3_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -1032,16 +1064,18 @@ static vtbl_8859_3_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_3_wchar(
+fn mbfl_filt_conv_8859_3_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_3_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_8859_3: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -1066,12 +1100,13 @@ pub static mbfl_encoding_8859_3: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe fn mb_wchar_to_8859_3(
+fn mb_wchar_to_8859_3(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1138,6 +1173,7 @@ unsafe fn mb_wchar_to_8859_3(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static vtbl_wchar_8859_3: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -1284,12 +1320,13 @@ pub static mbfl_encoding_8859_4: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe fn mb_wchar_to_8859_4(
+fn mb_wchar_to_8859_4(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1356,14 +1393,16 @@ unsafe fn mb_wchar_to_8859_4(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_8859_4_to_wchar(
+fn mb_8859_4_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -1387,17 +1426,20 @@ unsafe fn mb_8859_4_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_8859_4(
+fn mbfl_filt_conv_wchar_8859_4(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_4_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_4_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -1437,16 +1479,18 @@ static vtbl_wchar_8859_4: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_4_wchar(
+fn mbfl_filt_conv_8859_4_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_4_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static iso8859_5_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-5\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1570,24 +1614,27 @@ static vtbl_wchar_8859_5: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_8859_5(
+fn mbfl_filt_conv_wchar_8859_5(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_5_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mb_8859_5_to_wchar(
+fn mb_8859_5_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -1611,17 +1658,20 @@ unsafe fn mb_8859_5_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mbfl_filt_conv_8859_5_wchar(
+fn mbfl_filt_conv_8859_5_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_5_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_5_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -1642,12 +1692,13 @@ static vtbl_8859_5_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mb_wchar_to_8859_5(
+fn mb_wchar_to_8859_5(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1714,6 +1765,7 @@ unsafe fn mb_wchar_to_8859_5(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_8859_5: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -1841,23 +1893,26 @@ static iso8859_6_ucs_table: [::core::ffi::c_ushort; 96] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mbfl_filt_conv_wchar_8859_6(
+fn mbfl_filt_conv_wchar_8859_6(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_6_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mb_wchar_to_8859_6(
+fn mb_wchar_to_8859_6(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1924,6 +1979,7 @@ unsafe fn mb_wchar_to_8859_6(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static vtbl_8859_6_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -1944,16 +2000,18 @@ static vtbl_8859_6_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_6_wchar(
+fn mbfl_filt_conv_8859_6_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_6_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_8859_6: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -1997,13 +2055,14 @@ static vtbl_wchar_8859_6: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mb_8859_6_to_wchar(
+fn mb_8859_6_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -2027,6 +2086,7 @@ unsafe fn mb_8859_6_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static iso8859_7_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-7\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2154,12 +2214,13 @@ pub static mbfl_encoding_8859_7: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe fn mb_wchar_to_8859_7(
+fn mb_wchar_to_8859_7(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -2226,14 +2287,16 @@ unsafe fn mb_wchar_to_8859_7(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_8859_7_to_wchar(
+fn mb_8859_7_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -2257,17 +2320,20 @@ unsafe fn mb_8859_7_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_8859_7(
+fn mbfl_filt_conv_wchar_8859_7(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_7_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_7_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -2307,16 +2373,18 @@ static vtbl_wchar_8859_7: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_7_wchar(
+fn mbfl_filt_conv_8859_7_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_7_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static iso8859_8_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-8\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2421,13 +2489,14 @@ static iso8859_8_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x200f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_8859_8_to_wchar(
+fn mb_8859_8_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -2451,6 +2520,7 @@ unsafe fn mb_8859_8_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_wchar_8859_8: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -2471,16 +2541,18 @@ static vtbl_wchar_8859_8: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_8859_8(
+fn mbfl_filt_conv_wchar_8859_8(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_8_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_8_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -2501,23 +2573,26 @@ static vtbl_8859_8_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_8_wchar(
+fn mbfl_filt_conv_8859_8_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_8_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mb_wchar_to_8859_8(
+fn mb_wchar_to_8859_8(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -2584,6 +2659,7 @@ unsafe fn mb_wchar_to_8859_8(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_8859_8: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -2734,12 +2810,13 @@ pub static mbfl_encoding_8859_9: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe fn mb_wchar_to_8859_9(
+fn mb_wchar_to_8859_9(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -2806,14 +2883,16 @@ unsafe fn mb_wchar_to_8859_9(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_8859_9_to_wchar(
+fn mb_8859_9_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -2837,6 +2916,7 @@ unsafe fn mb_8859_9_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_8859_9_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -2876,27 +2956,31 @@ static vtbl_wchar_8859_9: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_9_wchar(
+fn mbfl_filt_conv_8859_9_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_9_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_8859_9(
+fn mbfl_filt_conv_wchar_8859_9(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_9_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static iso8859_10_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-10\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3024,13 +3108,14 @@ pub static mbfl_encoding_8859_10: php_zend_helpers::SyncStatic<mbfl_encoding> = 
         cut: None,
     }
 });
-unsafe fn mb_8859_10_to_wchar(
+fn mb_8859_10_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -3055,6 +3140,7 @@ unsafe fn mb_8859_10_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_wchar_8859_10: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -3075,16 +3161,18 @@ static vtbl_wchar_8859_10: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_8859_10(
+fn mbfl_filt_conv_wchar_8859_10(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_10_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_10_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -3105,23 +3193,26 @@ static vtbl_8859_10_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_10_wchar(
+fn mbfl_filt_conv_8859_10_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_10_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mb_wchar_to_8859_10(
+fn mb_wchar_to_8859_10(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -3188,6 +3279,7 @@ unsafe fn mb_wchar_to_8859_10(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static iso8859_13_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"ISO8859-13\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3291,12 +3383,13 @@ static iso8859_13_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x17e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2019 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_wchar_to_8859_13(
+fn mb_wchar_to_8859_13(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -3363,6 +3456,7 @@ unsafe fn mb_wchar_to_8859_13(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_8859_13: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -3387,13 +3481,14 @@ pub static mbfl_encoding_8859_13: php_zend_helpers::SyncStatic<mbfl_encoding> = 
         cut: None,
     }
 });
-unsafe fn mb_8859_13_to_wchar(
+fn mb_8859_13_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -3418,6 +3513,7 @@ unsafe fn mb_8859_13_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_wchar_8859_13: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -3438,16 +3534,18 @@ static vtbl_wchar_8859_13: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_8859_13(
+fn mbfl_filt_conv_wchar_8859_13(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_13_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_13_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -3468,16 +3566,18 @@ static vtbl_8859_13_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_13_wchar(
+fn mbfl_filt_conv_8859_13_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_13_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static iso8859_14_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO8859-14\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3582,13 +3682,14 @@ static iso8859_14_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x177 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_8859_14_to_wchar(
+fn mb_8859_14_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -3613,6 +3714,7 @@ unsafe fn mb_8859_14_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_wchar_8859_14: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -3633,16 +3735,18 @@ static vtbl_wchar_8859_14: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_8859_14(
+fn mbfl_filt_conv_wchar_8859_14(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_14_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_14_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -3663,23 +3767,26 @@ static vtbl_8859_14_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_14_wchar(
+fn mbfl_filt_conv_8859_14_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_14_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mb_wchar_to_8859_14(
+fn mb_wchar_to_8859_14(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -3746,6 +3853,7 @@ unsafe fn mb_wchar_to_8859_14(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_8859_14: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -3895,13 +4003,14 @@ pub static mbfl_encoding_8859_15: php_zend_helpers::SyncStatic<mbfl_encoding> = 
         cut: None,
     }
 });
-unsafe fn mb_8859_15_to_wchar(
+fn mb_8859_15_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -3926,6 +4035,7 @@ unsafe fn mb_8859_15_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_wchar_8859_15: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -3946,16 +4056,18 @@ static vtbl_wchar_8859_15: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_8859_15(
+fn mbfl_filt_conv_wchar_8859_15(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_15_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_15_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -3976,23 +4088,26 @@ static vtbl_8859_15_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_15_wchar(
+fn mbfl_filt_conv_8859_15_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_15_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mb_wchar_to_8859_15(
+fn mb_wchar_to_8859_15(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -4059,6 +4174,7 @@ unsafe fn mb_wchar_to_8859_15(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static iso8859_16_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"ISO8859-16\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4162,12 +4278,13 @@ static iso8859_16_ucs_table: [::core::ffi::c_ushort; 96] = [
     0x21b as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_wchar_to_8859_16(
+fn mb_wchar_to_8859_16(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -4234,6 +4351,7 @@ unsafe fn mb_wchar_to_8859_16(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_8859_16: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -4258,13 +4376,14 @@ pub static mbfl_encoding_8859_16: php_zend_helpers::SyncStatic<mbfl_encoding> = 
         cut: None,
     }
 });
-unsafe fn mb_8859_16_to_wchar(
+fn mb_8859_16_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -4289,6 +4408,7 @@ unsafe fn mb_8859_16_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_wchar_8859_16: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -4309,16 +4429,18 @@ static vtbl_wchar_8859_16: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_8859_16(
+fn mbfl_filt_conv_wchar_8859_16(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_16_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_8859_16_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -4339,16 +4461,18 @@ static vtbl_8859_16_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_8859_16_wchar(
+fn mbfl_filt_conv_8859_16_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0xa0 as ::core::ffi::c_int,
         &raw const iso8859_16_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static cp1251_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"CP1251\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4486,12 +4610,13 @@ static cp1251_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x44e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x44f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_wchar_to_cp1251(
+fn mb_wchar_to_cp1251(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -4558,6 +4683,7 @@ unsafe fn mb_wchar_to_cp1251(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_cp1251: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -4601,13 +4727,14 @@ static vtbl_wchar_cp1251: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mb_cp1251_to_wchar(
+fn mb_cp1251_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -4631,28 +4758,33 @@ unsafe fn mb_cp1251_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_cp1251(
+fn mbfl_filt_conv_wchar_cp1251(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const cp1251_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mbfl_filt_conv_cp1251_wchar(
+fn mbfl_filt_conv_cp1251_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const cp1251_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_cp1251_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -4772,10 +4904,11 @@ pub static mbfl_encoding_cp1252: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe fn mbfl_filt_conv_wchar_cp1252(
+fn mbfl_filt_conv_wchar_cp1252(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c < 0 as ::core::ffi::c_int || c == MBFL_BAD_INPUT {
         if mbfl_filt_conv_illegal_output(c, filter) < 0 as ::core::ffi::c_int {
             return -(1 as ::core::ffi::c_int);
@@ -4824,11 +4957,13 @@ unsafe fn mbfl_filt_conv_wchar_cp1252(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_cp1252_wchar(
+fn mbfl_filt_conv_cp1252_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     if c >= 0x80 as ::core::ffi::c_int && c < 0xa0 as ::core::ffi::c_int {
         s = coalesce(
@@ -4849,14 +4984,16 @@ unsafe fn mbfl_filt_conv_cp1252_wchar(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_cp1252_to_wchar(
+fn mb_cp1252_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -4884,13 +5021,15 @@ unsafe fn mb_cp1252_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_cp1252(
+fn mb_wchar_to_cp1252(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -4984,6 +5123,7 @@ unsafe fn mb_wchar_to_cp1252(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static cp1254_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"CP1254\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5144,12 +5284,13 @@ pub static mbfl_encoding_cp1254: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe fn mb_wchar_to_cp1254(
+fn mb_wchar_to_cp1254(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -5216,14 +5357,16 @@ unsafe fn mb_wchar_to_cp1254(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_cp1254_to_wchar(
+fn mb_cp1254_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -5247,17 +5390,20 @@ unsafe fn mb_cp1254_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_cp1254(
+fn mbfl_filt_conv_wchar_cp1254(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const cp1254_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_cp1254_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -5297,16 +5443,18 @@ static vtbl_wchar_cp1254: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_cp1254_wchar(
+fn mbfl_filt_conv_cp1254_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const cp1254_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static cp866_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"CP-866\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5444,13 +5592,14 @@ static cp866_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x25a0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_cp866_to_wchar(
+fn mb_cp866_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -5474,6 +5623,7 @@ unsafe fn mb_cp866_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_wchar_cp866: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -5494,16 +5644,18 @@ static vtbl_wchar_cp866: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_cp866(
+fn mbfl_filt_conv_wchar_cp866(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const cp866_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_cp866_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -5524,23 +5676,26 @@ static vtbl_cp866_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_cp866_wchar(
+fn mbfl_filt_conv_cp866_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const cp866_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mb_wchar_to_cp866(
+fn mb_wchar_to_cp866(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -5607,6 +5762,7 @@ unsafe fn mb_wchar_to_cp866(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_cp866: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -5790,12 +5946,13 @@ pub static mbfl_encoding_cp850: php_zend_helpers::SyncStatic<mbfl_encoding> = ph
         cut: None,
     }
 });
-unsafe fn mb_wchar_to_cp850(
+fn mb_wchar_to_cp850(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -5862,14 +6019,16 @@ unsafe fn mb_wchar_to_cp850(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_cp850_to_wchar(
+fn mb_cp850_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -5893,6 +6052,7 @@ unsafe fn mb_cp850_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_cp850_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -5913,27 +6073,31 @@ static vtbl_cp850_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_cp850_wchar(
+fn mbfl_filt_conv_cp850_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const cp850_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_cp850(
+fn mbfl_filt_conv_wchar_cp850(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const cp850_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_wchar_cp850: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -6088,13 +6252,14 @@ static koi8r_ucs_table: [::core::ffi::c_ushort; 128] = [
     0x427 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x42a as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_koi8r_to_wchar(
+fn mb_koi8r_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -6118,6 +6283,7 @@ unsafe fn mb_koi8r_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 #[no_mangle]
 pub static mbfl_encoding_koi8r: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
@@ -6142,12 +6308,13 @@ pub static mbfl_encoding_koi8r: php_zend_helpers::SyncStatic<mbfl_encoding> = ph
         cut: None,
     }
 });
-unsafe fn mb_wchar_to_koi8r(
+fn mb_wchar_to_koi8r(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -6214,17 +6381,20 @@ unsafe fn mb_wchar_to_koi8r(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_koi8r_wchar(
+fn mbfl_filt_conv_koi8r_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const koi8r_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_koi8r_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -6264,16 +6434,18 @@ static vtbl_wchar_koi8r: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_koi8r(
+fn mbfl_filt_conv_wchar_koi8r(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const koi8r_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static koi8u_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"KOI8U\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6432,12 +6604,13 @@ pub static mbfl_encoding_koi8u: php_zend_helpers::SyncStatic<mbfl_encoding> = ph
         cut: None,
     }
 });
-unsafe fn mb_wchar_to_koi8u(
+fn mb_wchar_to_koi8u(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -6504,14 +6677,16 @@ unsafe fn mb_wchar_to_koi8u(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_koi8u_to_wchar(
+fn mb_koi8u_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -6535,6 +6710,7 @@ unsafe fn mb_koi8u_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static vtbl_wchar_koi8u: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -6555,16 +6731,18 @@ static vtbl_wchar_koi8u: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_wchar_koi8u(
+fn mbfl_filt_conv_wchar_koi8u(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_reverselookup_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const koi8u_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static vtbl_koi8u_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -6585,16 +6763,18 @@ static vtbl_koi8u_wchar: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_koi8u_wchar(
+fn mbfl_filt_conv_koi8u_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return mbfl_conv_singlebyte_table(
         c,
         filter,
         0x80 as ::core::ffi::c_int,
         &raw const koi8u_ucs_table as *const ::core::ffi::c_ushort,
     );
+    }
 }
 static armscii8_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"ArmSCII8\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6771,10 +6951,11 @@ static vtbl_wchar_armscii8: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_conv_armscii8_wchar(
+fn mbfl_filt_conv_armscii8_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if Some(
         (*filter)
             .output_function
@@ -6795,11 +6976,13 @@ unsafe fn mbfl_filt_conv_armscii8_wchar(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_armscii8(
+fn mbfl_filt_conv_wchar_armscii8(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0x28 as ::core::ffi::c_int && c <= 0x2f as ::core::ffi::c_int {
         if Some(
             (*filter)
@@ -6852,14 +7035,16 @@ unsafe fn mbfl_filt_conv_wchar_armscii8(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_armscii8_to_wchar(
+fn mb_armscii8_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -6883,13 +7068,15 @@ unsafe fn mb_armscii8_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_armscii8(
+fn mb_wchar_to_armscii8(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -6962,6 +7149,7 @@ unsafe fn mb_wchar_to_armscii8(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const MBFL_ENCTYPE_SBCS: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

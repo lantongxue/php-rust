@@ -391,7 +391,7 @@ use php_zend_helpers::zend_parse_arg_str;
 use php_zend_helpers::zend_parse_arg_string;
 
 #[inline(always)]
-pub(crate) unsafe fn zend_parse_arg_array_ht_or_long(
+pub(crate) fn zend_parse_arg_array_ht_or_long(
     mut arg: *mut zval,
     mut dest_ht: *mut *mut HashTable,
     mut dest_long: *mut zend_long,
@@ -399,6 +399,7 @@ pub(crate) unsafe fn zend_parse_arg_array_ht_or_long(
     mut allow_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if allow_null {
         *is_null = false;
     }
@@ -421,6 +422,7 @@ pub(crate) unsafe fn zend_parse_arg_array_ht_or_long(
         return zend_parse_arg_long_slow(arg, dest_long, arg_num);
     }
     return true;
+    }
 }
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
@@ -925,7 +927,7 @@ pub fn php_setcookie(
     return result;
     }
 }
-unsafe fn php_head_parse_cookie_options_array(
+fn php_head_parse_cookie_options_array(
     mut options: *mut HashTable,
     mut expires: *mut zend_long,
     mut path: *mut *mut zend_string,
@@ -935,6 +937,7 @@ unsafe fn php_head_parse_cookie_options_array(
     mut samesite: *mut *mut zend_string,
     mut partitioned: *mut bool,
 ) -> zend_result {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = options;
@@ -1028,12 +1031,14 @@ unsafe fn php_head_parse_cookie_options_array(
         _count = _count.wrapping_sub(1);
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_setcookie_common(
+fn php_setcookie_common(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_raw: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut expires: zend_long = 0 as zend_long;
@@ -1422,6 +1427,7 @@ unsafe fn php_setcookie_common(
         }
         _ => {}
     };
+    }
 }
 pub fn zif_setcookie(
     mut execute_data: *mut zend_execute_data,
@@ -1636,13 +1642,15 @@ pub fn zif_headers_sent(
     };
     }
 }
-unsafe fn php_head_apply_header_list_to_hash(
+fn php_head_apply_header_list_to_hash(
     mut data: *mut ::core::ffi::c_void,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut sapi_header: *mut sapi_header_struct = data as *mut sapi_header_struct;
     if php_zend_type_core::ptr_is_present(arg.is_null()) && php_zend_type_core::ptr_is_present(sapi_header.is_null()) {
         add_next_index_string(arg as *mut zval, (*sapi_header).header);
+    }
     }
 }
 pub fn zif_headers_list(

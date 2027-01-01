@@ -1073,13 +1073,14 @@ fn is_html_entity_char(mut c: ::core::ffi::c_uchar) -> bool {
         || c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32
         || c as ::core::ffi::c_int == '#' as i32;
 }
-unsafe fn mb_htmlent_to_wchar(
+fn mb_htmlent_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut current_block: u64;
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
@@ -1233,13 +1234,15 @@ unsafe fn mb_htmlent_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_htmlent(
+fn mb_wchar_to_htmlent(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1344,6 +1347,7 @@ unsafe fn mb_wchar_to_htmlent(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_CHUNK_SIZE: size_t =

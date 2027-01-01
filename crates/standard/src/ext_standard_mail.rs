@@ -503,28 +503,35 @@ use php_zend_helpers::smart_str_appends;
 
 use php_zend_helpers::smart_str_append;
 
-unsafe fn mail_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
+fn mail_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
+    unsafe {
     if php_zend_type_core::value_is_zero((*str).len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
     }
+    }
 }
-unsafe fn php_mail_build_headers_check_field_value(
+fn php_mail_build_headers_check_field_value(
     mut val: *mut zval,
 ) -> php_mail_header_value_error_type {
+    unsafe {
     crate::mail_core::check_header_field_value(mail_string_slice((*val).value.str_0))
         as php_mail_header_value_error_type
+    }
 }
-unsafe fn php_mail_build_headers_check_field_name(mut key: *mut zend_string) -> bool {
+fn php_mail_build_headers_check_field_name(mut key: *mut zend_string) -> bool {
+    unsafe {
     // C returns FAILURE(!=0) for an invalid name, SUCCESS(==0) for valid
     !crate::mail_core::check_header_field_name(mail_string_slice(key))
+    }
 }
-unsafe fn php_mail_build_headers_elem(
+fn php_mail_build_headers_elem(
     mut s: *mut smart_str,
     mut key: *mut zend_string,
     mut val: *mut zval,
 ) {
+    unsafe {
     let mut error_type: php_mail_header_value_error_type = NO_HEADER_ERROR;
     match zval_get_type(val) as ::core::ffi::c_int {
         IS_STRING => {
@@ -610,12 +617,14 @@ unsafe fn php_mail_build_headers_elem(
             );
         }
     };
+    }
 }
-unsafe fn php_mail_build_headers_elems(
+fn php_mail_build_headers_elems(
     mut s: *mut smart_str,
     mut key: *mut zend_string,
     mut val: *mut zval,
 ) {
+    unsafe {
     let mut tmp_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = (*val).value.arr;
@@ -681,6 +690,7 @@ unsafe fn php_mail_build_headers_elems(
             }
         }
         _count = _count.wrapping_sub(1);
+    }
     }
 }
 pub fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_string {
@@ -1581,25 +1591,30 @@ pub fn zif_mail(
     }
     }
 }
-unsafe fn php_mail_log_crlf_to_spaces(mut message: *mut ::core::ffi::c_char) {
+fn php_mail_log_crlf_to_spaces(mut message: *mut ::core::ffi::c_char) {
+    unsafe {
     let len = strlen(message as *const ::core::ffi::c_char);
     if php_zend_type_core::value_is_positive(len) {
         let bytes = ::core::slice::from_raw_parts_mut(message as *mut u8, len);
         crate::mail_core::crlf_to_spaces(bytes);
     }
+    }
 }
-unsafe fn php_mail_log_to_syslog(mut message: *mut ::core::ffi::c_char) {
+fn php_mail_log_to_syslog(mut message: *mut ::core::ffi::c_char) {
+    unsafe {
     php_syslog(
         LOG_NOTICE,
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
         message,
     );
+    }
 }
-unsafe fn php_mail_log_to_file(
+fn php_mail_log_to_file(
     mut filename: *mut ::core::ffi::c_char,
     mut message: *mut ::core::ffi::c_char,
     mut message_size: size_t,
 ) {
+    unsafe {
     let mut flags: uint32_t = (REPORT_ERRORS | STREAM_DISABLE_OPEN_BASEDIR) as uint32_t;
     let mut stream: *mut php_stream = _php_stream_open_wrapper_ex(
         filename,
@@ -1612,10 +1627,12 @@ unsafe fn php_mail_log_to_file(
         _php_stream_write(stream, message, message_size);
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
+    }
 }
-unsafe fn php_mail_detect_multiple_crlf(
+fn php_mail_detect_multiple_crlf(
     mut hdr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(hdr.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
@@ -1626,6 +1643,7 @@ unsafe fn php_mail_detect_multiple_crlf(
         ::core::slice::from_raw_parts(hdr as *const u8, len)
     };
     crate::mail_core::detect_multiple_crlf(bytes) as ::core::ffi::c_int
+    }
 }
 pub fn php_mail(
     mut to: *const ::core::ffi::c_char,

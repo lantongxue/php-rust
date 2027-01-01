@@ -509,9 +509,10 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
     return 0 as ::core::ffi::c_int;
     }
 }
-pub(crate) unsafe fn mbfl_filt_conv_utf7imap_wchar_flush(
+pub(crate) fn mbfl_filt_conv_utf7imap_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*filter).status) {
         Some(
             (*filter)
@@ -526,6 +527,7 @@ pub(crate) unsafe fn mbfl_filt_conv_utf7imap_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 static mbfl_utf7imap_base64_table: [::core::ffi::c_uchar; 65] = [
     0x41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -953,9 +955,10 @@ pub fn mbfl_filt_conv_wchar_utf7imap(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn mbfl_filt_conv_wchar_utf7imap_flush(
+fn mbfl_filt_conv_wchar_utf7imap_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut status: ::core::ffi::c_int = (*filter).status;
     let mut cache: ::core::ffi::c_int = (*filter).cache;
     (*filter).cache = 0 as ::core::ffi::c_int;
@@ -1139,6 +1142,7 @@ unsafe fn mbfl_filt_conv_wchar_utf7imap_flush(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline]
 fn is_base64_end(mut c: ::core::ffi::c_uchar) -> bool {
@@ -1160,11 +1164,12 @@ fn decode_base64(mut c: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
     }
     return ILLEGAL as ::core::ffi::c_uchar;
 }
-unsafe fn handle_utf16_cp(
+fn handle_utf16_cp(
     mut cp: uint16_t,
     mut out: *mut uint32_t,
     mut surrogate1: *mut uint16_t,
 ) -> *mut uint32_t {
+    unsafe {
     loop {
         if *surrogate1 != 0 {
             if cp as ::core::ffi::c_int >= 0xdc00 as ::core::ffi::c_int
@@ -1211,14 +1216,16 @@ unsafe fn handle_utf16_cp(
         }
     }
     return out;
+    }
 }
-unsafe fn handle_base64_end(
+fn handle_base64_end(
     mut n: ::core::ffi::c_uchar,
     mut out: *mut uint32_t,
     mut base64: *mut bool,
     mut abrupt: bool,
     mut surrogate1: *mut uint16_t,
 ) -> *mut uint32_t {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(abrupt as ::core::ffi::c_int)
         || n as ::core::ffi::c_int == ILLEGAL
         || php_zend_type_core::value_is_nonzero(*surrogate1 as ::core::ffi::c_int)
@@ -1230,14 +1237,16 @@ unsafe fn handle_base64_end(
     }
     *base64 = php_zend_type_core::value_is_nonzero(false_0);
     return out;
+    }
 }
-unsafe fn mb_utf7imap_to_wchar(
+fn mb_utf7imap_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -1409,6 +1418,7 @@ unsafe fn mb_utf7imap_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1477,12 +1487,13 @@ static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x2c as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-unsafe fn mb_wchar_to_utf7imap(
+fn mb_wchar_to_utf7imap(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1684,6 +1695,7 @@ unsafe fn mb_wchar_to_utf7imap(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
     if is_surrogate {
@@ -1701,10 +1713,11 @@ fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> bool {
     }
     return php_zend_type_core::value_is_nonzero(true_0);
 }
-unsafe fn mb_check_utf7imap(
+fn mb_check_utf7imap(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut in_len: size_t,
 ) -> bool {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(in_len as isize);
     let mut base64: bool = php_zend_type_core::value_is_nonzero(false_0);
@@ -1848,6 +1861,7 @@ unsafe fn mb_check_utf7imap(
         }
     }
     return !base64;
+    }
 }
 pub const DASH: ::core::ffi::c_int = 0xfc as ::core::ffi::c_int;
 pub const ASCII: ::core::ffi::c_int = 0xfe as ::core::ffi::c_int;

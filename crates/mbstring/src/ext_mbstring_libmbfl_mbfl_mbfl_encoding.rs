@@ -385,10 +385,11 @@ static mbfl_encoding_ptr_list_after_hashing: php_zend_helpers::SyncStatic<[int8_
     -(1 as ::core::ffi::c_int) as int8_t,
     65 as ::core::ffi::c_int as int8_t,
 ]);
-unsafe fn mbfl_name2encoding_perfect_hash(
+fn mbfl_name2encoding_perfect_hash(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     static asso_values: [::core::ffi::c_uchar; 256] = [
         109 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         109 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -712,6 +713,7 @@ unsafe fn mbfl_name2encoding_perfect_hash(
             [*str.wrapping_offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_uchar as usize]
             as ::core::ffi::c_uint,
     );
+    }
 }
 pub const NAME_HASH_MIN_NAME_LENGTH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const NAME_HASH_MAX_NAME_LENGTH: ::core::ffi::c_int = 23 as ::core::ffi::c_int;

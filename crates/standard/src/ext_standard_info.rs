@@ -469,10 +469,11 @@ pub const PHP_API_VERSION: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const ENT_HTML_QUOTE_SINGLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ENT_HTML_QUOTE_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ENT_QUOTES: ::core::ffi::c_int = ENT_HTML_QUOTE_DOUBLE | ENT_HTML_QUOTE_SINGLE;
-unsafe fn php_info_print_html_esc(
+fn php_info_print_html_esc(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     let mut written: size_t = 0;
     let mut new_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     new_str = php_escape_html_entities(
@@ -488,6 +489,7 @@ unsafe fn php_info_print_html_esc(
     );
     zend_string_free(new_str as *mut zend_string);
     return written;
+    }
 }
 unsafe extern "C" fn php_info_printf(mut fmt: *const ::core::ffi::c_char, mut args: ...) -> size_t {
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -501,13 +503,16 @@ unsafe extern "C" fn php_info_printf(mut fmt: *const ::core::ffi::c_char, mut ar
     return written;
 }
 #[inline(always)]
-unsafe fn php_info_print(mut str: *const ::core::ffi::c_char) -> size_t {
+fn php_info_print(mut str: *const ::core::ffi::c_char) -> size_t {
+    unsafe {
     return php_output_write(str, strlen(str));
+    }
 }
-unsafe fn php_info_print_stream_hash(
+fn php_info_print_stream_hash(
     mut name: *const ::core::ffi::c_char,
     mut ht: *mut HashTable,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_present(ht.is_null()) {
         if zend_hash_num_elements(&*(ht)) != 0 {
@@ -587,6 +592,7 @@ unsafe fn php_info_print_stream_hash(
             b"disabled\0" as *const u8 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 pub fn php_info_print_module(mut zend_module: *mut zend_module_entry) {
     unsafe {
@@ -636,10 +642,11 @@ pub fn php_info_print_module(mut zend_module: *mut zend_module_entry) {
     };
     }
 }
-unsafe fn php_print_gpcse_array(
+fn php_print_gpcse_array(
     mut name: *mut ::core::ffi::c_char,
     mut name_length: size_t,
 ) {
+    unsafe {
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -769,6 +776,7 @@ unsafe fn php_print_gpcse_array(
         }
     }
     zend_string_efree(key as *mut zend_string);
+    }
 }
 pub fn php_info_print_style() {
     unsafe {
@@ -848,11 +856,13 @@ pub fn php_print_info_htmlhead() {
     php_info_print(b"<body><div class=\"center\">\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }
-unsafe fn module_name_cmp(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
+fn module_name_cmp(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
+    unsafe {
     return strcasecmp(
         (*((*f).val.value.ptr as *mut zend_module_entry)).name,
         (*((*s).val.value.ptr as *mut zend_module_entry)).name,
     );
+    }
 }
 pub fn php_print_info(mut flag: ::core::ffi::c_int) {
     unsafe {
@@ -1650,11 +1660,12 @@ pub unsafe extern "C" fn php_info_print_table_header(
         php_info_print(b"</tr>\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }
-unsafe fn php_info_print_table_row_internal(
+fn php_info_print_table_row_internal(
     mut num_cols: ::core::ffi::c_int,
     mut value_class: *const ::core::ffi::c_char,
     mut row_elements: ::core::ffi::VaList,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut row_elements = VaListImpl::from_va_list(row_elements);
     let mut row_element: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1697,6 +1708,7 @@ unsafe fn php_info_print_table_row_internal(
     }
     if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_print(b"</tr>\n\0" as *const u8 as *const ::core::ffi::c_char);
+    }
     }
 }
 #[no_mangle]

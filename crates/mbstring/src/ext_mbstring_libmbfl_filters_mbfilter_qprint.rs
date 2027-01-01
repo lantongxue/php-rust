@@ -785,13 +785,14 @@ pub fn mbfl_filt_conv_qprintdec_flush(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn mb_qprint_to_wchar(
+fn mb_qprint_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -852,6 +853,7 @@ unsafe fn mb_qprint_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 fn qprint_enc_nibble(mut nibble: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
     if (nibble as ::core::ffi::c_int) < 10 as ::core::ffi::c_int {
@@ -861,12 +863,13 @@ fn qprint_enc_nibble(mut nibble: ::core::ffi::c_uchar) -> ::core::ffi::c_uchar {
             as ::core::ffi::c_uchar;
     };
 }
-unsafe fn mb_wchar_to_qprint(
+fn mb_wchar_to_qprint(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -965,6 +968,7 @@ unsafe fn mb_wchar_to_qprint(
     (*buf).state = chars_output as uint32_t;
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const MBFL_ENCTYPE_GL_UNSAFE: ::core::ffi::c_int = 0x4000 as ::core::ffi::c_int;

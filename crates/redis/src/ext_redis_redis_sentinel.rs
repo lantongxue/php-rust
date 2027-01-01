@@ -1266,7 +1266,8 @@ static class_RedisSentinel_methods: php_zend_helpers::SyncStatic<[zend_function_
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_RedisSentinel() -> *mut zend_class_entry {
+fn register_class_RedisSentinel() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1448,6 +1449,7 @@ unsafe fn register_class_RedisSentinel() -> *mut zend_class_entry {
         attribute_name_SensitiveParameter_func___construct_arg0_0 as *mut zend_string,
     );
     return class_entry;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

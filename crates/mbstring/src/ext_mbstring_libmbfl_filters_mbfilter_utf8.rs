@@ -931,9 +931,10 @@ pub static vtbl_wchar_utf8_sb: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-unsafe fn mbfl_filt_put_invalid_char(
+fn mbfl_filt_put_invalid_char(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*filter).cache = 0 as ::core::ffi::c_int;
     (*filter).status = (*filter).cache;
     if Some(
@@ -947,11 +948,13 @@ unsafe fn mbfl_filt_put_invalid_char(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_utf8_wchar(
+fn mbfl_filt_conv_utf8_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     let mut c1: ::core::ffi::c_int = 0;
     loop {
@@ -1050,10 +1053,12 @@ unsafe fn mbfl_filt_conv_utf8_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_utf8_wchar_flush(
+fn mbfl_filt_conv_utf8_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*filter).status) {
         Some(
             (*filter)
@@ -1068,11 +1073,13 @@ unsafe fn mbfl_filt_conv_utf8_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_utf8(
+fn mbfl_filt_conv_wchar_utf8(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < 0x110000 as ::core::ffi::c_int {
         if c < 0x80 as ::core::ffi::c_int {
             if Some(
@@ -1207,14 +1214,16 @@ unsafe fn mbfl_filt_conv_wchar_utf8(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_utf8_to_wchar(
+fn mb_utf8_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -1396,13 +1405,15 @@ unsafe fn mb_utf8_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_utf8(
+fn mb_wchar_to_utf8(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1533,13 +1544,15 @@ unsafe fn mb_wchar_to_utf8(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_cut_utf8(
+fn mb_cut_utf8(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,
     mut end: *mut ::core::ffi::c_uchar,
 ) -> *mut zend_string {
+    unsafe {
     let mut start: *mut ::core::ffi::c_uchar = str.offset(from as isize);
     while start > str
         && (*start as ::core::ffi::c_schar as ::core::ffi::c_int) < -(64 as ::core::ffi::c_int)
@@ -1562,11 +1575,13 @@ unsafe fn mb_cut_utf8(
         start as *mut ::core::ffi::c_char,
         _end.offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut zend_string;
+    }
 }
-unsafe fn mbfl_filt_conv_utf8_mobile_wchar(
+fn mbfl_filt_conv_utf8_mobile_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut c1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1725,11 +1740,13 @@ unsafe fn mbfl_filt_conv_utf8_mobile_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_utf8_mobile(
+fn mbfl_filt_conv_wchar_utf8_mobile(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < 0x110000 as ::core::ffi::c_int {
         let mut s1: ::core::ffi::c_int = 0;
         let mut c1: ::core::ffi::c_int = 0;
@@ -1914,6 +1931,7 @@ unsafe fn mbfl_filt_conv_wchar_utf8_mobile(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 static nflags_s: [[::core::ffi::c_char; 2]; 10] = unsafe {
     [
@@ -2165,13 +2183,14 @@ unsafe fn mb_mobile_utf8_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe fn mb_utf8_docomo_to_wchar(
+fn mb_utf8_docomo_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     return mb_mobile_utf8_to_wchar(
         in_0,
         in_len,
@@ -2185,13 +2204,15 @@ unsafe fn mb_utf8_docomo_to_wchar(
         ),
         4 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn mb_wchar_to_utf8_docomo(
+fn mb_wchar_to_utf8_docomo(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -2374,14 +2395,16 @@ unsafe fn mb_wchar_to_utf8_docomo(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_utf8_kddi_a_to_wchar(
+fn mb_utf8_kddi_a_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     return mb_mobile_utf8_to_wchar(
         in_0,
         in_len,
@@ -2395,6 +2418,7 @@ unsafe fn mb_utf8_kddi_a_to_wchar(
         ),
         7 as ::core::ffi::c_int,
     );
+    }
 }
 unsafe fn mb_wchar_to_utf8_kddi(
     mut in_0: *mut uint32_t,
@@ -2647,12 +2671,13 @@ unsafe fn mb_wchar_to_utf8_kddi(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe fn mb_wchar_to_utf8_kddi_a(
+fn mb_wchar_to_utf8_kddi_a(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     mb_wchar_to_utf8_kddi(
         in_0,
         len,
@@ -2665,14 +2690,16 @@ unsafe fn mb_wchar_to_utf8_kddi_a(
                ,
         ),
     );
+    }
 }
-unsafe fn mb_utf8_kddi_b_to_wchar(
+fn mb_utf8_kddi_b_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     return mb_mobile_utf8_to_wchar(
         in_0,
         in_len,
@@ -2686,13 +2713,15 @@ unsafe fn mb_utf8_kddi_b_to_wchar(
         ),
         8 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn mb_wchar_to_utf8_kddi_b(
+fn mb_wchar_to_utf8_kddi_b(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     mb_wchar_to_utf8_kddi(
         in_0,
         len,
@@ -2705,14 +2734,16 @@ unsafe fn mb_wchar_to_utf8_kddi_b(
                ,
         ),
     );
+    }
 }
-unsafe fn mb_utf8_sb_to_wchar(
+fn mb_utf8_sb_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     return mb_mobile_utf8_to_wchar(
         in_0,
         in_len,
@@ -2726,13 +2757,15 @@ unsafe fn mb_utf8_sb_to_wchar(
         ),
         6 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn mb_wchar_to_utf8_sb(
+fn mb_wchar_to_utf8_sb(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -2988,6 +3021,7 @@ unsafe fn mb_wchar_to_utf8_sb(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 static mb_tbl_uni_docomo2code2_min: ::core::ffi::c_int = 0x203c as ::core::ffi::c_int;

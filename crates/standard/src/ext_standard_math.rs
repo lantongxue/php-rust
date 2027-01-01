@@ -320,7 +320,7 @@ use php_zend_helpers::zend_parse_arg_str;
 use php_zend_helpers::zend_parse_arg_string;
 
 #[inline(always)]
-unsafe fn zend_parse_arg_obj_or_long(
+fn zend_parse_arg_obj_or_long(
     mut arg: *mut zval,
     mut dest_obj: *mut *mut zend_object,
     mut ce: *mut zend_class_entry,
@@ -329,6 +329,7 @@ unsafe fn zend_parse_arg_obj_or_long(
     mut allow_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if allow_null {
         *is_null = false;
     }
@@ -353,6 +354,7 @@ unsafe fn zend_parse_arg_obj_or_long(
         return zend_parse_arg_long_slow(arg, dest_long, arg_num);
     }
     return true;
+    }
 }
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
@@ -367,12 +369,13 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_safe_address;
 
 #[inline(always)]
-pub(crate) unsafe fn zend_safe_addmult(
+pub(crate) fn zend_safe_addmult(
     mut nmemb: size_t,
     mut size: size_t,
     mut offset: size_t,
     mut message: *const ::core::ffi::c_char,
 ) -> size_t {
+    unsafe {
     let mut overflow: bool = false;
     let mut ret: size_t = zend_safe_address(nmemb, size, offset, &mut overflow);
     if overflow {
@@ -387,6 +390,7 @@ pub(crate) unsafe fn zend_safe_addmult(
         );
     }
     return ret;
+    }
 }
 use php_zend_helpers::instanceof_function;
 
@@ -3068,10 +3072,11 @@ pub fn _php_math_longtobase(
     }
 }
 #[inline(always)]
-unsafe fn _php_math_longtobase_pwr2(
+fn _php_math_longtobase_pwr2(
     arg: zend_long,
     base_log2: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let value = arg as zend_ulong;
     let len = crate::math_core::long_to_base_pwr2_len(value, base_log2 as usize);
     let ret = zend_string_alloc(len, false) as *mut zend_string;
@@ -3080,6 +3085,7 @@ unsafe fn _php_math_longtobase_pwr2(
     crate::math_core::write_long_to_base_pwr2(value, base_log2 as u32, &mut out[..len]);
     out[len] = 0;
     ret
+    }
 }
 pub fn _php_math_zvaltobase(
     arg: *mut zval,

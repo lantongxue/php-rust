@@ -493,7 +493,7 @@ use php_zend_helpers::zend_parse_arg_str;
 use php_zend_helpers::zend_parse_arg_zval_deref;
 
 #[inline(always)]
-unsafe fn zend_parse_arg_obj_or_str(
+fn zend_parse_arg_obj_or_str(
     mut arg: *mut zval,
     mut destination_object: *mut *mut zend_object,
     mut base_ce: *mut zend_class_entry,
@@ -501,6 +501,7 @@ unsafe fn zend_parse_arg_obj_or_str(
     mut allow_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -517,6 +518,7 @@ unsafe fn zend_parse_arg_obj_or_str(
     }
     *destination_object = ::core::ptr::null_mut::<zend_object>();
     return zend_parse_arg_str(arg, destination_string, allow_null, arg_num);
+    }
 }
 use php_zend_helpers::zend_string_falloc;
 
@@ -553,7 +555,7 @@ fn php_must_emit_ini_deprecation(mut stage: ::core::ffi::c_int) -> bool {
         && stage != ZEND_INI_STAGE_SHUTDOWN
         && stage != ZEND_INI_STAGE_ASSERT_OPTIONS;
 }
-unsafe fn OnChangeCallback(
+fn OnChangeCallback(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -561,6 +563,7 @@ unsafe fn OnChangeCallback(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
         if zval_get_type(&raw mut (*assert_globals.as_ptr()).callback) as ::core::ffi::c_int != IS_UNDEF {
             zval_ptr_dtor(&raw mut (*assert_globals.as_ptr()).callback);
@@ -688,8 +691,9 @@ unsafe fn OnChangeCallback(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateActiveBool(
+fn OnUpdateActiveBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -697,6 +701,7 @@ unsafe fn OnUpdateActiveBool(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut bool =
         (mh_arg2 as *mut ::core::ffi::c_char).offset(mh_arg1 as size_t as isize) as *mut bool;
     *p = zend_ini_parse_bool(new_value);
@@ -708,8 +713,9 @@ unsafe fn OnUpdateActiveBool(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateBailBool(
+fn OnUpdateBailBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -717,6 +723,7 @@ unsafe fn OnUpdateBailBool(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut bool =
         (mh_arg2 as *mut ::core::ffi::c_char).offset(mh_arg1 as size_t as isize) as *mut bool;
     *p = zend_ini_parse_bool(new_value);
@@ -730,8 +737,9 @@ unsafe fn OnUpdateBailBool(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateExceptionBool(
+fn OnUpdateExceptionBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -739,6 +747,7 @@ unsafe fn OnUpdateExceptionBool(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut bool =
         (mh_arg2 as *mut ::core::ffi::c_char).offset(mh_arg1 as size_t as isize) as *mut bool;
     *p = zend_ini_parse_bool(new_value);
@@ -751,8 +760,9 @@ unsafe fn OnUpdateExceptionBool(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateWarningBool(
+fn OnUpdateWarningBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -760,6 +770,7 @@ unsafe fn OnUpdateWarningBool(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut bool =
         (mh_arg2 as *mut ::core::ffi::c_char).offset(mh_arg1 as size_t as isize) as *mut bool;
     *p = zend_ini_parse_bool(new_value);
@@ -772,6 +783,7 @@ unsafe fn OnUpdateWarningBool(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -899,9 +911,11 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = php_
             modifiable: 0 as uint8_t,
         },
     ]);
-unsafe fn php_assert_init_globals(mut assert_globals_p: *mut zend_assert_globals) {
+fn php_assert_init_globals(mut assert_globals_p: *mut zend_assert_globals) {
+    unsafe {
     (*assert_globals_p).callback.u1.type_info = IS_UNDEF as uint32_t;
     (*assert_globals_p).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
 pub fn zm_startup_assert(
     mut type_0: ::core::ffi::c_int,

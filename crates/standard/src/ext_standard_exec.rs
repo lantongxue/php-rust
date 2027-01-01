@@ -680,10 +680,11 @@ pub fn zm_startup_exec(
     return SUCCESS;
     }
 }
-unsafe fn strip_trailing_whitespace(
+fn strip_trailing_whitespace(
     mut buf: *mut ::core::ffi::c_char,
     mut bufl: size_t,
 ) -> size_t {
+    unsafe {
     let mut l: size_t = bufl;
     loop {
         let fresh10 = l;
@@ -703,13 +704,15 @@ unsafe fn strip_trailing_whitespace(
         *buf.offset(bufl as isize) = '\0' as i32 as ::core::ffi::c_char;
     }
     return bufl;
+    }
 }
-unsafe fn handle_line(
+fn handle_line(
     mut type_0: ::core::ffi::c_int,
     mut array: *mut zval,
     mut buf: *mut ::core::ffi::c_char,
     mut bufl: size_t,
 ) -> size_t {
+    unsafe {
     if type_0 == 1 as ::core::ffi::c_int {
         php_output_write(buf, bufl);
         if php_output_get_level() < 1 as ::core::ffi::c_int {
@@ -720,6 +723,7 @@ unsafe fn handle_line(
         add_next_index_stringl(array, buf, bufl);
     }
     return bufl;
+    }
 }
 pub fn php_exec(
     mut type_0: ::core::ffi::c_int,
@@ -891,11 +895,12 @@ pub fn php_exec(
     return pclose_return;
     }
 }
-unsafe fn php_exec_ex(
+fn php_exec_ex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut cmd: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ret_code: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ret_array: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1088,6 +1093,7 @@ unsafe fn php_exec_ex(
             _ => {}
         }
     }
+    }
 }
 pub fn zif_exec(
     mut execute_data: *mut zend_execute_data,
@@ -1113,11 +1119,13 @@ pub fn zif_passthru(
     php_exec_ex(execute_data, return_value, 3 as ::core::ffi::c_int);
     }
 }
-unsafe fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
+fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
+    unsafe {
     if php_zend_type_core::value_is_zero((*str).len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
+    }
     }
 }
 pub fn php_escape_shell_cmd(

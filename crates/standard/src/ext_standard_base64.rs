@@ -350,12 +350,13 @@ use php_zend_helpers::zend_string_efree;
 // forbid(unsafe_code) base64_core; these adapters keep the original
 // signatures for the SIMD tails and the default path.
 #[inline(always)]
-unsafe fn php_base64_encode_impl(
+fn php_base64_encode_impl(
     in_0: *const ::core::ffi::c_uchar,
     inl: size_t,
     out: *mut ::core::ffi::c_uchar,
     flags: zend_long,
 ) -> *mut ::core::ffi::c_uchar {
+    unsafe {
     let input = ::core::slice::from_raw_parts(in_0, inl);
     // Callers allocate 4 * ceil(inl/3) + 1 (plus SIMD headroom).
     let out_slice = ::core::slice::from_raw_parts_mut(out, (inl + 2) / 3 * 4);
@@ -366,15 +367,17 @@ unsafe fn php_base64_encode_impl(
     );
     *out.offset(written as isize) = 0;
     out.offset(written as isize)
+    }
 }
 #[inline(always)]
-unsafe fn php_base64_decode_impl(
+fn php_base64_decode_impl(
     in_0: *const ::core::ffi::c_uchar,
     inl: size_t,
     out: *mut ::core::ffi::c_uchar,
     outl: *mut size_t,
     strict: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let input = ::core::slice::from_raw_parts(in_0, inl);
     // Callers allocate the full input length for the output buffer.
     let out_slice = ::core::slice::from_raw_parts_mut(out, *outl + inl + 1);
@@ -383,6 +386,7 @@ unsafe fn php_base64_decode_impl(
         1
     } else {
         0
+    }
     }
 }
 pub static php_base64_encode_ptr: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<*const ::core::ffi::c_uchar, size_t, zend_long, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);

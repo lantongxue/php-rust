@@ -451,11 +451,12 @@ pub const S_IXUSR: ::core::ffi::c_int = __S_IEXEC;
 pub const S_IXGRP: ::core::ffi::c_int = S_IXUSR >> 3 as ::core::ffi::c_int;
 pub const S_IXOTH: ::core::ffi::c_int = S_IXGRP >> 3 as ::core::ffi::c_int;
 #[inline]
-unsafe fn get_ftp_result(
+fn get_ftp_result(
     mut stream: *mut php_stream,
     mut buffer: *mut ::core::ffi::c_char,
     mut buffer_size: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     *buffer.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32 as ::core::ffi::c_char;
     while !_php_stream_get_line(
         stream,
@@ -490,6 +491,7 @@ unsafe fn get_ftp_result(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn php_stream_ftp_stream_stat(
     mut wrapper: *mut php_stream_wrapper,
@@ -498,10 +500,11 @@ fn php_stream_ftp_stream_stat(
 ) -> ::core::ffi::c_int {
     return -(1 as ::core::ffi::c_int);
 }
-unsafe fn php_stream_ftp_stream_close(
+fn php_stream_ftp_stream_close(
     mut wrapper: *mut php_stream_wrapper,
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut controlstream: *mut php_stream = (*stream).wrapperthis as *mut php_stream;
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present(controlstream.is_null()) {
@@ -538,8 +541,10 @@ unsafe fn php_stream_ftp_stream_close(
         (*stream).wrapperthis = NULL_0;
     }
     return ret;
+    }
 }
-unsafe fn php_ftp_url_decode(mut component: *const zend_string) -> *mut zend_string {
+fn php_ftp_url_decode(mut component: *const zend_string) -> *mut zend_string {
+    unsafe {
     let mut decoded: *mut zend_string =
         zend_string_alloc((*component).len, php_zend_type_core::value_is_nonzero(false_0)) as *mut zend_string;
     (*decoded).len = php_raw_url_decode_ex(
@@ -548,8 +553,10 @@ unsafe fn php_ftp_url_decode(mut component: *const zend_string) -> *mut zend_str
         (*component).len,
     );
     return decoded;
+    }
 }
-unsafe fn php_ftp_has_cntrl(mut str: *const zend_string) -> bool {
+fn php_ftp_has_cntrl(mut str: *const zend_string) -> bool {
+    unsafe {
     let mut i: size_t = 0 as size_t;
     while i < (*str).len {
         if *(*__ctype_b_loc()).offset(
@@ -564,8 +571,9 @@ unsafe fn php_ftp_has_cntrl(mut str: *const zend_string) -> bool {
         i = i.wrapping_add(1);
     }
     return php_zend_type_core::value_is_nonzero(false_0);
+    }
 }
-unsafe fn php_ftp_fopen_connect(
+fn php_ftp_fopen_connect(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -577,6 +585,7 @@ unsafe fn php_ftp_fopen_connect(
     mut puse_ssl: *mut ::core::ffi::c_int,
     mut puse_ssl_on_data: *mut ::core::ffi::c_int,
 ) -> *mut php_stream {
+    unsafe {
     let mut current_block: u64;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut reuseid: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -962,13 +971,15 @@ unsafe fn php_ftp_fopen_connect(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return ::core::ptr::null_mut::<php_stream>();
+    }
 }
-unsafe fn php_fopen_do_pasv(
+fn php_fopen_do_pasv(
     mut stream: *mut php_stream,
     mut ip: *mut ::core::ffi::c_char,
     mut ip_size: size_t,
     mut phoststart: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_ushort {
+    unsafe {
     let mut tmp_line: [::core::ffi::c_char; 512] = [0; 512];
     let mut result: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0;
@@ -1085,6 +1096,7 @@ unsafe fn php_fopen_do_pasv(
         *phoststart = hoststart;
     }
     return portno;
+    }
 }
 pub fn php_stream_url_wrap_ftp(
     mut wrapper: *mut php_stream_wrapper,
@@ -1500,11 +1512,12 @@ pub fn php_stream_url_wrap_ftp(
     return ::core::ptr::null_mut::<php_stream>();
     }
 }
-unsafe fn php_ftp_dirstream_read(
+fn php_ftp_dirstream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut ent: *mut php_stream_dirent = buf as *mut php_stream_dirent;
     let mut innerstream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut tmp_len: size_t = 0;
@@ -1562,11 +1575,13 @@ unsafe fn php_ftp_dirstream_read(
         (*ent).d_name[tmp_len as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
     return ::core::mem::size_of::<php_stream_dirent>() as ssize_t;
+    }
 }
-unsafe fn php_ftp_dirstream_close(
+fn php_ftp_dirstream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut data: *mut php_ftp_dirstream_data = (*stream).abstract_0 as *mut php_ftp_dirstream_data;
     if php_zend_type_core::ptr_is_present((*data).controlstream.is_null()) {
         _php_stream_free((*data).controlstream, PHP_STREAM_FREE_CLOSE);
@@ -1577,6 +1592,7 @@ unsafe fn php_ftp_dirstream_close(
     _efree(data as *mut ::core::ffi::c_void);
     (*stream).abstract_0 = NULL_0;
     return 0 as ::core::ffi::c_int;
+    }
 }
 static php_ftp_dirstream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -1597,7 +1613,7 @@ static php_ftp_dirstream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php
         set_option: None,
     }
 });
-unsafe fn php_stream_ftp_opendir(
+fn php_stream_ftp_opendir(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1605,6 +1621,7 @@ unsafe fn php_stream_ftp_opendir(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut reuseid: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut datastream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -1881,14 +1898,16 @@ unsafe fn php_stream_ftp_opendir(
         );
     }
     return ::core::ptr::null_mut::<php_stream>();
+    }
 }
-unsafe fn php_stream_ftp_url_stat(
+fn php_stream_ftp_url_stat(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
     mut ssb: *mut php_stream_statbuf,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut resource: *mut php_uri = ::core::ptr::null_mut::<php_uri>();
@@ -2102,13 +2121,15 @@ unsafe fn php_stream_ftp_url_stat(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn php_stream_ftp_unlink(
+fn php_stream_ftp_unlink(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut resource: *mut php_uri = ::core::ptr::null_mut::<php_uri>();
     let mut result: ::core::ffi::c_int = 0;
@@ -2176,14 +2197,16 @@ unsafe fn php_stream_ftp_unlink(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_stream_ftp_rename(
+fn php_stream_ftp_rename(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
     mut url_to: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut resource_from: *mut php_uri = ::core::ptr::null_mut::<php_uri>();
     let mut resource_to: *mut php_uri = ::core::ptr::null_mut::<php_uri>();
@@ -2311,14 +2334,16 @@ unsafe fn php_stream_ftp_rename(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_stream_ftp_mkdir(
+fn php_stream_ftp_mkdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut mode: ::core::ffi::c_int,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut resource: *mut php_uri = ::core::ptr::null_mut::<php_uri>();
     let mut result: ::core::ffi::c_int = 0;
@@ -2467,13 +2492,15 @@ unsafe fn php_stream_ftp_mkdir(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_stream_ftp_rmdir(
+fn php_stream_ftp_rmdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut resource: *mut php_uri = ::core::ptr::null_mut::<php_uri>();
     let mut result: ::core::ffi::c_int = 0;
@@ -2541,6 +2568,7 @@ unsafe fn php_stream_ftp_rmdir(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 static ftp_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {

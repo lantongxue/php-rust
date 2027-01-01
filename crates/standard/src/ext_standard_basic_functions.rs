@@ -1866,10 +1866,11 @@ pub const empty_fcall_info_cache: zend_fcall_info_cache = _zend_fcall_info_cache
     closure: ::core::ptr::null_mut::<zend_object>(),
 };
 #[inline(always)]
-unsafe fn zend_fcc_equals(
+fn zend_fcc_equals(
     mut a: *const zend_fcall_info_cache,
     mut b: *const zend_fcall_info_cache,
 ) -> bool {
+    unsafe {
     if ((*(*a).function_handler).common.fn_flags
         & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
         != 0
@@ -1890,6 +1891,7 @@ unsafe fn zend_fcc_equals(
         && (*a).object == (*b).object
         && (*a).calling_scope == (*b).calling_scope
         && (*a).closure == (*b).closure;
+    }
 }
 use php_zend_helpers::zend_fcc_addref;
 
@@ -1964,11 +1966,12 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe fn zend_hash_find_ex_ind(
+fn zend_hash_find_ex_ind(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
     mut known_hash: bool,
 ) -> *mut zval {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find_ex(ht, key, known_hash);
     return if php_zend_type_core::ptr_is_present(zv.is_null()) && zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
@@ -1980,6 +1983,7 @@ unsafe fn zend_hash_find_ex_ind(
     } else {
         zv
     };
+    }
 }
 use php_zend_helpers::zend_symtable_update;
 
@@ -1990,11 +1994,12 @@ use php_zend_helpers::zend_hash_add_mem;
 use php_zend_helpers::zend_hash_str_update_mem;
 
 #[inline(always)]
-unsafe fn zend_hash_next_index_insert_mem(
+fn zend_hash_next_index_insert_mem(
     mut ht: *mut HashTable,
     mut pData: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2089,6 +2094,7 @@ unsafe fn zend_hash_next_index_insert_mem(
         return NULL;
     }
     return p;
+    }
 }
 use php_zend_helpers::zend_hash_find_ptr;
 
@@ -2488,7 +2494,8 @@ pub fn php_putenv_destructor(mut zv: *mut zval) {
     _efree(pe as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn basic_globals_ctor(mut basic_globals_p: *mut php_basic_globals) {
+fn basic_globals_ctor(mut basic_globals_p: *mut php_basic_globals) {
+    unsafe {
     memset(
         basic_globals_p as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2510,8 +2517,10 @@ unsafe fn basic_globals_ctor(mut basic_globals_p: *mut php_basic_globals) {
     );
     (*basic_globals_p).page_uid = -(1 as ::core::ffi::c_int) as zend_long;
     (*basic_globals_p).page_gid = -(1 as ::core::ffi::c_int) as zend_long;
+    }
 }
-unsafe fn basic_globals_dtor(mut basic_globals_p: *mut php_basic_globals) {
+fn basic_globals_dtor(mut basic_globals_p: *mut php_basic_globals) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*basic_globals_p).url_adapt_session_ex.tags.is_null()) {
         zend_hash_destroy((*basic_globals_p).url_adapt_session_ex.tags);
         free((*basic_globals_p).url_adapt_session_ex.tags as *mut ::core::ffi::c_void);
@@ -2522,6 +2531,7 @@ unsafe fn basic_globals_dtor(mut basic_globals_p: *mut php_basic_globals) {
     }
     zend_hash_destroy(&raw mut (*basic_globals_p).url_adapt_session_hosts_ht);
     zend_hash_destroy(&raw mut (*basic_globals_p).url_adapt_output_hosts_ht);
+    }
 }
 pub fn php_get_nan() -> ::core::ffi::c_double {
     return ::core::f32::NAN as ::core::ffi::c_double;
@@ -3578,10 +3588,11 @@ pub fn zif_putenv(
     };
     }
 }
-unsafe fn free_argv(
+fn free_argv(
     mut argv: *mut *mut ::core::ffi::c_char,
     mut argc: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present(argv.is_null()) {
         i = 0 as ::core::ffi::c_int;
@@ -3593,8 +3604,10 @@ unsafe fn free_argv(
         }
         _efree(argv as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn free_longopts(mut longopts: *mut opt_struct) {
+fn free_longopts(mut longopts: *mut opt_struct) {
+    unsafe {
     let mut p: *mut opt_struct = ::core::ptr::null_mut::<opt_struct>();
     if php_zend_type_core::ptr_is_present(longopts.is_null()) {
         p = longopts;
@@ -3605,11 +3618,13 @@ unsafe fn free_longopts(mut longopts: *mut opt_struct) {
             p = p.offset(1);
         }
     }
+    }
 }
-unsafe fn parse_opts(
+fn parse_opts(
     mut opts: *mut ::core::ffi::c_char,
     mut result: *mut *mut opt_struct,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut paras: *mut opt_struct = ::core::ptr::null_mut::<opt_struct>();
     let mut i: ::core::ffi::c_uint = 0;
     let mut count: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
@@ -3659,6 +3674,7 @@ unsafe fn parse_opts(
         paras = paras.offset(1);
     }
     return count as ::core::ffi::c_int;
+    }
 }
 pub fn zif_getopt(
     mut execute_data: *mut zend_execute_data,
@@ -4617,12 +4633,13 @@ pub fn zif_get_current_user(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-unsafe fn add_config_entry(
+fn add_config_entry(
     mut h: zend_ulong,
     mut key: *mut zend_string,
     mut entry: *mut zval,
     mut retval: *mut zval,
 ) {
+    unsafe {
     if zval_get_type(entry) as ::core::ffi::c_int == IS_STRING {
         let mut str_zv: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -4700,8 +4717,10 @@ unsafe fn add_config_entry(
             &raw mut tmp,
         );
     }
+    }
 }
-unsafe fn add_config_entries(mut hash: *mut HashTable, mut return_value: *mut zval) {
+fn add_config_entries(mut hash: *mut HashTable, mut return_value: *mut zval) {
+    unsafe {
     let mut h: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4745,6 +4764,7 @@ unsafe fn add_config_entries(mut hash: *mut HashTable, mut return_value: *mut zv
             add_config_entry(h, key, zv, return_value);
         }
         _count = _count.wrapping_sub(1);
+    }
     }
 }
 pub fn zif_get_cfg_var(
@@ -5878,7 +5898,8 @@ pub fn zif_forward_static_call_array(
     }
     }
 }
-unsafe fn user_shutdown_function_dtor(mut zv: *mut zval) {
+fn user_shutdown_function_dtor(mut zv: *mut zval) {
+    unsafe {
     let mut shutdown_function_entry: *mut php_shutdown_function_entry =
         (*zv).value.ptr as *mut php_shutdown_function_entry;
     let mut i: uint32_t = 0 as uint32_t;
@@ -5889,10 +5910,12 @@ unsafe fn user_shutdown_function_dtor(mut zv: *mut zval) {
     _efree((*shutdown_function_entry).params as *mut ::core::ffi::c_void);
     zend_fcc_dtor(&raw mut (*shutdown_function_entry).fci_cache);
     _efree(shutdown_function_entry as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn user_tick_function_dtor(
+fn user_tick_function_dtor(
     mut tick_function_entry: *mut user_tick_function_entry,
 ) {
+    unsafe {
     let mut i: uint32_t = 0 as uint32_t;
     while i < (*tick_function_entry).param_count {
         zval_ptr_dtor((*tick_function_entry).params.offset(i as isize) as *mut zval);
@@ -5900,8 +5923,10 @@ unsafe fn user_tick_function_dtor(
     }
     _efree((*tick_function_entry).params as *mut ::core::ffi::c_void);
     zend_fcc_dtor(&raw mut (*tick_function_entry).fci_cache);
+    }
 }
-unsafe fn user_shutdown_function_call(mut zv: *mut zval) -> ::core::ffi::c_int {
+fn user_shutdown_function_call(mut zv: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     let mut entry: *mut php_shutdown_function_entry =
         (*zv).value.ptr as *mut php_shutdown_function_entry;
     zend_call_known_fcc(
@@ -5912,8 +5937,10 @@ unsafe fn user_shutdown_function_call(mut zv: *mut zval) -> ::core::ffi::c_int {
         ::core::ptr::null_mut::<HashTable>(),
     );
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn user_tick_function_call(mut tick_fe: *mut user_tick_function_entry) {
+fn user_tick_function_call(mut tick_fe: *mut user_tick_function_entry) {
+    unsafe {
     if !(*tick_fe).calling {
         (*tick_fe).calling = php_zend_type_core::value_is_nonzero(true_0);
         zend_call_known_fcc(
@@ -5925,11 +5952,13 @@ unsafe fn user_tick_function_call(mut tick_fe: *mut user_tick_function_entry) {
         );
         (*tick_fe).calling = php_zend_type_core::value_is_nonzero(false_0);
     }
+    }
 }
-unsafe fn run_user_tick_functions(
+fn run_user_tick_functions(
     mut tick_count: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     zend_llist_apply(
         (*basic_globals.as_ptr()).user_tick_functions,
         ::core::mem::transmute::<
@@ -5939,11 +5968,13 @@ unsafe fn run_user_tick_functions(
             user_tick_function_call,
         )),
     );
+    }
 }
-unsafe fn user_tick_function_compare(
+fn user_tick_function_compare(
     mut tick_fe1: *mut user_tick_function_entry,
     mut tick_fe2: *mut user_tick_function_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut is_equal: bool = zend_fcc_equals(
         &raw mut (*tick_fe1).fci_cache,
         &raw mut (*tick_fe2).fci_cache,
@@ -5957,6 +5988,7 @@ unsafe fn user_tick_function_compare(
         return false_0;
     }
     return is_equal as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_call_shutdown_functions() {
@@ -9028,13 +9060,14 @@ pub fn zif_move_uploaded_file(
     }) as uint32_t;
     }
 }
-unsafe fn php_simple_ini_parser_cb(
+fn php_simple_ini_parser_cb(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
     mut callback_type: ::core::ffi::c_int,
     mut arr: *mut zval,
 ) {
+    unsafe {
     match callback_type {
         ZEND_INI_PARSER_ENTRY => {
             if php_zend_type_core::ptr_is_present(arg2.is_null()) {
@@ -9151,14 +9184,16 @@ unsafe fn php_simple_ini_parser_cb(
         }
         ZEND_INI_PARSER_SECTION | _ => {}
     };
+    }
 }
-unsafe fn php_ini_parser_cb_with_sections(
+fn php_ini_parser_cb_with_sections(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
     mut callback_type: ::core::ffi::c_int,
     mut arr: *mut zval,
 ) {
+    unsafe {
     if callback_type == ZEND_INI_PARSER_SECTION {
         let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -9187,6 +9222,7 @@ unsafe fn php_ini_parser_cb_with_sections(
             active_arr = arr;
         }
         php_simple_ini_parser_cb(arg1, arg2, arg3, callback_type, active_arr);
+    }
     }
 }
 pub fn zif_parse_ini_file(

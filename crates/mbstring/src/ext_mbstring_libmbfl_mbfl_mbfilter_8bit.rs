@@ -184,21 +184,24 @@ pub static vtbl_wchar_8bit: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-pub(crate) unsafe fn mbfl_filt_conv_8bit_wchar(
+pub(crate) fn mbfl_filt_conv_8bit_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return Some(
         (*filter)
             .output_function
             .expect("non-null function pointer"),
     )
     .expect("non-null function pointer")(c, (*filter).data);
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_8bit(
+fn mbfl_filt_conv_wchar_8bit(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c >= 0 as ::core::ffi::c_int && c < 0x100 as ::core::ffi::c_int {
         if Some(
             (*filter)
@@ -214,14 +217,16 @@ unsafe fn mbfl_filt_conv_wchar_8bit(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_8bit_to_wchar(
+fn mb_8bit_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -237,13 +242,15 @@ unsafe fn mb_8bit_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_8bit(
+fn mb_wchar_to_8bit(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -288,6 +295,7 @@ unsafe fn mb_wchar_to_8bit(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const MBFL_ENCTYPE_SBCS: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

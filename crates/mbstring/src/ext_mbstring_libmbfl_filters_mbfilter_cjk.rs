@@ -206,11 +206,12 @@ static nflags_sb: [[::core::ffi::c_char; 2]; 10] = unsafe {
     ]
 };
 pub const DOCOMO_KEYPAD_HASH: ::core::ffi::c_int = 0x2964 as ::core::ffi::c_int;
-unsafe fn mbfl_bisec_srch(
+fn mbfl_bisec_srch(
     mut w: ::core::ffi::c_int,
     mut tbl: *const ::core::ffi::c_ushort,
     mut n: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut l: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut r: ::core::ffi::c_int = n - 1 as ::core::ffi::c_int;
     while l <= r {
@@ -227,6 +228,7 @@ unsafe fn mbfl_bisec_srch(
         }
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 pub fn mbfl_bisec_srch2(
     mut w: ::core::ffi::c_int,
@@ -273,10 +275,11 @@ unsafe fn mbfl_binary_search_paired_sorted_table(
 }
 pub const JISX0201_KANA: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const JISX0208_KANJI: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
-unsafe fn mbfl_filt_conv_jis_wchar(
+fn mbfl_filt_conv_jis_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
@@ -567,10 +570,12 @@ unsafe fn mbfl_filt_conv_jis_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_jis_wchar_flush(
+fn mbfl_filt_conv_jis_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xf as ::core::ffi::c_int != 0 {
         if Some(
             (*filter)
@@ -589,11 +594,13 @@ unsafe fn mbfl_filt_conv_jis_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_jis(
+fn mbfl_filt_conv_wchar_jis(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_jis_table_min && c < ucs_a1_jis_table_max {
         s = ucs_a1_jis_table[(c - ucs_a1_jis_table_min) as usize] as ::core::ffi::c_int;
@@ -860,11 +867,13 @@ unsafe fn mbfl_filt_conv_wchar_jis(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_2022jp(
+fn mbfl_filt_conv_wchar_2022jp(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     s = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_jis_table_min && c < ucs_a1_jis_table_max {
@@ -1061,19 +1070,21 @@ unsafe fn mbfl_filt_conv_wchar_2022jp(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const ASCII: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const JISX_0201_LATIN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const JISX_0201_KANA: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const JISX_0208: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const JISX_0212: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-unsafe fn mb_iso2022jp_to_wchar(
+fn mb_iso2022jp_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -1275,13 +1286,15 @@ unsafe fn mb_iso2022jp_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_iso2022jp(
+fn mb_wchar_to_iso2022jp(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1514,13 +1527,15 @@ unsafe fn mb_wchar_to_iso2022jp(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_wchar_to_jis(
+fn mb_wchar_to_jis(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -1753,9 +1768,11 @@ unsafe fn mb_wchar_to_jis(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const JISX_0201_KANA_SO: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-unsafe fn mb_check_jis(mut in_0: *mut ::core::ffi::c_uchar, mut in_len: size_t) -> bool {
+fn mb_check_jis(mut in_0: *mut ::core::ffi::c_uchar, mut in_len: size_t) -> bool {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(in_len as isize);
     let mut state: ::core::ffi::c_uint = ASCII as ::core::ffi::c_uint;
@@ -1874,11 +1891,13 @@ unsafe fn mb_check_jis(mut in_0: *mut ::core::ffi::c_uchar, mut in_len: size_t) 
         }
     }
     return state == ASCII as ::core::ffi::c_uint;
+    }
 }
-unsafe fn mb_check_iso2022jp(
+fn mb_check_iso2022jp(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut in_len: size_t,
 ) -> bool {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(in_len as isize);
     let mut state: ::core::ffi::c_uint = ASCII as ::core::ffi::c_uint;
@@ -1956,6 +1975,7 @@ unsafe fn mb_check_iso2022jp(
         }
     }
     return state == ASCII as ::core::ffi::c_uint;
+    }
 }
 #[inline]
 fn convert_emoji_cp(mut cp: ::core::ffi::c_int) -> ::core::ffi::c_int {
@@ -2045,10 +2065,11 @@ pub fn mbfilter_sjis_emoji_kddi2unicode(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn mbfl_filt_conv_2022jp_mobile_wchar(
+fn mbfl_filt_conv_2022jp_mobile_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
@@ -2269,10 +2290,12 @@ unsafe fn mbfl_filt_conv_2022jp_mobile_wchar(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_2022jp_mobile_wchar_flush(
+fn mbfl_filt_conv_2022jp_mobile_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xf as ::core::ffi::c_int != 0 {
         Some(
             (*filter)
@@ -2287,12 +2310,14 @@ unsafe fn mbfl_filt_conv_2022jp_mobile_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfilter_unicode2sjis_emoji_kddi(
+fn mbfilter_unicode2sjis_emoji_kddi(
     mut c: ::core::ffi::c_int,
     mut s1: *mut ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xf as ::core::ffi::c_int == 1 as ::core::ffi::c_int {
         let mut c1: ::core::ffi::c_int = (*filter).cache;
         (*filter).cache = 0 as ::core::ffi::c_int;
@@ -2396,11 +2421,13 @@ unsafe fn mbfilter_unicode2sjis_emoji_kddi(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_2022jp_mobile(
+fn mbfl_filt_conv_wchar_2022jp_mobile(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2618,10 +2645,12 @@ unsafe fn mbfl_filt_conv_wchar_2022jp_mobile(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_2022jp_mobile_flush(
+fn mbfl_filt_conv_wchar_2022jp_mobile_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xff00 as ::core::ffi::c_int != 0 {
         Some(
             (*filter)
@@ -2660,14 +2689,16 @@ unsafe fn mbfl_filt_conv_wchar_2022jp_mobile_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_iso2022jp_kddi_to_wchar(
+fn mb_iso2022jp_kddi_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -2849,13 +2880,15 @@ unsafe fn mb_iso2022jp_kddi_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_iso2022jp_kddi(
+fn mb_wchar_to_iso2022jp_kddi(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -3241,11 +3274,13 @@ unsafe fn mb_wchar_to_iso2022jp_kddi(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_jis2004_wchar(
+fn mbfl_filt_conv_jis2004_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut k: ::core::ffi::c_int = 0;
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
@@ -3793,10 +3828,12 @@ unsafe fn mbfl_filt_conv_jis2004_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_jis2004_wchar_flush(
+fn mbfl_filt_conv_jis2004_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xf as ::core::ffi::c_int != 0 {
         if Some(
             (*filter)
@@ -3815,11 +3852,13 @@ unsafe fn mbfl_filt_conv_jis2004_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_jis2004(
+fn mbfl_filt_conv_wchar_jis2004(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut k: ::core::ffi::c_int = 0;
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
@@ -4338,10 +4377,12 @@ unsafe fn mbfl_filt_conv_wchar_jis2004(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_jis2004_flush(
+fn mbfl_filt_conv_wchar_jis2004_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut k: ::core::ffi::c_int = 0;
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
@@ -4487,18 +4528,20 @@ unsafe fn mbfl_filt_conv_wchar_jis2004_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const ASCII_1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const JISX0208: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const JISX0213_PLANE1: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const JISX0213_PLANE2: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe fn mb_iso2022jp2004_to_wchar(
+fn mb_iso2022jp2004_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -4737,13 +4780,15 @@ unsafe fn mb_iso2022jp2004_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_iso2022jp2004(
+fn mb_wchar_to_iso2022jp2004(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -5056,11 +5101,13 @@ unsafe fn mb_wchar_to_iso2022jp2004(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_cp5022x_wchar(
+fn mbfl_filt_conv_cp5022x_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
@@ -5365,6 +5412,7 @@ unsafe fn mbfl_filt_conv_cp5022x_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_jis_wchar_flush as mbfl_filt_conv_cp5022x_wchar_flush;
 static hankana2zenkana_table: [::core::ffi::c_uchar; 64] = [
@@ -6087,10 +6135,11 @@ pub unsafe extern "C" fn mb_convert_kana_codepoint(
     }
     return c;
 }
-unsafe fn mbfl_filt_conv_wchar_cp50220(
+fn mbfl_filt_conv_wchar_cp50220(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut mode: ::core::ffi::c_int = MBFL_HAN2ZEN_KATAKANA | MBFL_HAN2ZEN_GLUE;
     let mut consumed: bool = php_zend_type_core::value_is_nonzero(false_0);
     if php_zend_type_core::value_is_nonzero((*filter).cache) {
@@ -6138,10 +6187,12 @@ unsafe fn mbfl_filt_conv_wchar_cp50220(
         (*filter).cache = c;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_any_jis_flush(
+fn mbfl_filt_conv_any_jis_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xff00 as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
         if Some(
             (*filter)
@@ -6180,10 +6231,12 @@ unsafe fn mbfl_filt_conv_any_jis_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_cp50220_flush(
+fn mbfl_filt_conv_wchar_cp50220_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut mode: ::core::ffi::c_int = MBFL_HAN2ZEN_KATAKANA | MBFL_HAN2ZEN_GLUE;
     if php_zend_type_core::value_is_nonzero((*filter).cache) {
         let mut s: ::core::ffi::c_int = mb_convert_kana_codepoint(
@@ -6207,11 +6260,13 @@ unsafe fn mbfl_filt_conv_wchar_cp50220_flush(
         (*filter).cache = 0 as ::core::ffi::c_int;
     }
     return mbfl_filt_conv_any_jis_flush(filter);
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_cp50221(
+fn mbfl_filt_conv_wchar_cp50221(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_jis_table_min && c < ucs_a1_jis_table_max {
         s = ucs_a1_jis_table[(c - ucs_a1_jis_table_min) as usize] as ::core::ffi::c_int;
@@ -6497,11 +6552,13 @@ unsafe fn mbfl_filt_conv_wchar_cp50221(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_cp50222(
+fn mbfl_filt_conv_wchar_cp50222(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_jis_table_min && c < ucs_a1_jis_table_max {
         s = ucs_a1_jis_table[(c - ucs_a1_jis_table_min) as usize] as ::core::ffi::c_int;
@@ -6806,10 +6863,12 @@ unsafe fn mbfl_filt_conv_wchar_cp50222(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_cp50222_flush(
+fn mbfl_filt_conv_wchar_cp50222_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xff00 as ::core::ffi::c_int == 0x500 as ::core::ffi::c_int {
         if Some(
             (*filter)
@@ -6859,19 +6918,21 @@ unsafe fn mbfl_filt_conv_wchar_cp50222_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const ASCII_2: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const JISX_0201_LATIN_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const JISX_0201_KANA_0: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const JISX_0208_0: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const JISX_0212_0: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-unsafe fn mb_cp5022x_to_wchar(
+fn mb_cp5022x_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -7104,6 +7165,7 @@ unsafe fn mb_cp5022x_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
     let mut s: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
@@ -7177,12 +7239,13 @@ fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
     }
     return s;
 }
-unsafe fn mb_wchar_to_cp50220(
+fn mb_wchar_to_cp50220(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -7378,13 +7441,15 @@ unsafe fn mb_wchar_to_cp50220(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_wchar_to_cp50221(
+fn mb_wchar_to_cp50221(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -7552,13 +7617,15 @@ unsafe fn mb_wchar_to_cp50221(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_wchar_to_cp50222(
+fn mb_wchar_to_cp50222(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -7742,15 +7809,17 @@ unsafe fn mb_wchar_to_cp50222(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const ASCII_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const JISX0201_KANA_0: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const JISX0208_KANJI_0: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const UDC: ::core::ffi::c_int = 0xa0 as ::core::ffi::c_int;
-unsafe fn mbfl_filt_conv_2022jpms_wchar(
+fn mbfl_filt_conv_2022jpms_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
@@ -7968,6 +8037,7 @@ unsafe fn mbfl_filt_conv_2022jpms_wchar(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_2022jp_mobile_wchar_flush as mbfl_filt_conv_2022jpms_wchar_flush;
 fn cp932ext3_cp932ext2_jis(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
@@ -8150,10 +8220,11 @@ fn cp932ext3_cp932ext2_jis(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
         << 8 as ::core::ffi::c_int
         | idx % 94 as ::core::ffi::c_int + 0x21 as ::core::ffi::c_int;
 }
-unsafe fn mbfl_filt_conv_wchar_2022jpms(
+fn mbfl_filt_conv_wchar_2022jpms(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -8446,10 +8517,12 @@ unsafe fn mbfl_filt_conv_wchar_2022jpms(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_any_2022jpms_flush(
+fn mbfl_filt_conv_any_2022jpms_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xff00 as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
         if Some(
             (*filter)
@@ -8488,14 +8561,16 @@ unsafe fn mbfl_filt_conv_any_2022jpms_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_iso2022jpms_to_wchar(
+fn mb_iso2022jpms_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -8672,13 +8747,15 @@ unsafe fn mb_iso2022jpms_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_iso2022jpms(
+fn mb_wchar_to_iso2022jpms(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -8957,11 +9034,13 @@ unsafe fn mb_wchar_to_iso2022jpms(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_2022kr_wchar(
+fn mbfl_filt_conv_2022kr_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut w: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut c1: ::core::ffi::c_int = 0;
     let mut flag: ::core::ffi::c_int = 0;
@@ -9119,12 +9198,14 @@ unsafe fn mbfl_filt_conv_2022kr_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_jis_wchar_flush as mbfl_filt_conv_2022kr_wchar_flush;
-unsafe fn mbfl_filt_conv_wchar_2022kr(
+fn mbfl_filt_conv_wchar_2022kr(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -9273,10 +9354,12 @@ unsafe fn mbfl_filt_conv_wchar_2022kr(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_any_2022kr_flush(
+fn mbfl_filt_conv_any_2022kr_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xf as ::core::ffi::c_int != 0 {
         Some(
             (*filter)
@@ -9304,16 +9387,18 @@ unsafe fn mbfl_filt_conv_any_2022kr_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const ASCII_3: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const KSC5601: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe fn mb_iso2022kr_to_wchar(
+fn mb_iso2022kr_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -9433,14 +9518,16 @@ unsafe fn mb_iso2022kr_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 pub const EMITTED_ESC_SEQUENCE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
-unsafe fn mb_wchar_to_iso2022kr(
+fn mb_wchar_to_iso2022kr(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -9599,6 +9686,7 @@ unsafe fn mb_wchar_to_iso2022kr(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static vtbl_jis_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {
@@ -10173,10 +10261,11 @@ pub static mbfl_encoding_2022kr: php_zend_helpers::SyncStatic<mbfl_encoding> = p
         cut: None,
     }
 });
-unsafe fn mbfl_filt_conv_sjis_wchar(
+fn mbfl_filt_conv_sjis_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s1: ::core::ffi::c_int = 0;
     let mut s2: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
@@ -10283,10 +10372,12 @@ unsafe fn mbfl_filt_conv_sjis_wchar(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_sjis_wchar_flush(
+fn mbfl_filt_conv_sjis_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*filter).status) && (*filter).status != 4 as ::core::ffi::c_int {
         Some(
             (*filter)
@@ -10301,11 +10392,13 @@ unsafe fn mbfl_filt_conv_sjis_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_sjis(
+fn mbfl_filt_conv_wchar_sjis(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -10399,6 +10492,7 @@ unsafe fn mbfl_filt_conv_wchar_sjis(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 static sjis_decode_tbl1: [::core::ffi::c_ushort; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -10916,13 +11010,14 @@ static sjis_decode_tbl2: [::core::ffi::c_ushort; 256] = [
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_sjis_to_wchar(
+fn mb_sjis_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -10993,13 +11088,15 @@ unsafe fn mb_sjis_to_wchar(
     *in_len = (e.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_sjis(
+fn mb_wchar_to_sjis(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -11137,11 +11234,13 @@ unsafe fn mb_wchar_to_sjis(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_sjis_mac_wchar(
+fn mbfl_filt_conv_sjis_mac_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut j: ::core::ffi::c_int = 0;
     let mut n: ::core::ffi::c_int = 0;
@@ -11497,11 +11596,13 @@ unsafe fn mbfl_filt_conv_sjis_mac_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_sjis_mac(
+fn mbfl_filt_conv_wchar_sjis_mac(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
@@ -12237,10 +12338,12 @@ unsafe fn mbfl_filt_conv_wchar_sjis_mac(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_sjis_mac_flush(
+fn mbfl_filt_conv_wchar_sjis_mac_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut c1: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -12288,14 +12391,16 @@ unsafe fn mbfl_filt_conv_wchar_sjis_mac_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_sjismac_to_wchar(
+fn mb_sjismac_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -12556,6 +12661,7 @@ unsafe fn mb_sjismac_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 fn process_s_form(
     mut w: uint32_t,
@@ -12619,12 +12725,13 @@ static transcoding_hint_cp_width: [::core::ffi::c_int; 3] = [
     4 as ::core::ffi::c_int,
     5 as ::core::ffi::c_int,
 ];
-unsafe fn mb_wchar_to_sjismac(
+fn mb_wchar_to_sjismac(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut s: ::core::ffi::c_uint = 0;
     let mut w2_0: uint32_t = 0;
     let mut i_1: ::core::ffi::c_int = 0;
@@ -13205,6 +13312,7 @@ unsafe fn mb_wchar_to_sjismac(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub fn mbfilter_sjis_emoji_docomo2unicode(
     mut s: ::core::ffi::c_int,
@@ -13593,10 +13701,11 @@ pub fn mbfilter_unicode2sjis_emoji_sb(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn mbfl_filt_conv_sjis_mobile_wchar(
+fn mbfl_filt_conv_sjis_mobile_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0;
@@ -13945,11 +14054,13 @@ unsafe fn mbfl_filt_conv_sjis_mobile_wchar(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_sjis_mobile(
+fn mbfl_filt_conv_wchar_sjis_mobile(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -14091,6 +14202,7 @@ unsafe fn mbfl_filt_conv_wchar_sjis_mobile(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_sjis_mobile_flush(
@@ -14381,13 +14493,14 @@ static sjis_mobile_decode_tbl1: [::core::ffi::c_ushort; 256] = [
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xffff as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_sjis_docomo_to_wchar(
+fn mb_sjis_docomo_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -14519,13 +14632,15 @@ unsafe fn mb_sjis_docomo_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_sjis_docomo(
+fn mb_wchar_to_sjis_docomo(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -14838,14 +14953,16 @@ unsafe fn mb_wchar_to_sjis_docomo(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_sjis_kddi_to_wchar(
+fn mb_sjis_kddi_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -14990,13 +15107,15 @@ unsafe fn mb_sjis_kddi_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_sjis_kddi(
+fn mb_wchar_to_sjis_kddi(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -15400,14 +15519,16 @@ unsafe fn mb_wchar_to_sjis_kddi(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_sjis_sb_to_wchar(
+fn mb_sjis_sb_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut c: ::core::ffi::c_uchar = 0;
     let mut c2: ::core::ffi::c_uchar = 0;
     let mut current_block: u64;
@@ -15712,13 +15833,15 @@ unsafe fn mb_sjis_sb_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_sjis_sb(
+fn mb_wchar_to_sjis_sb(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -16122,14 +16245,16 @@ unsafe fn mb_wchar_to_sjis_sb(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_sjis2004_to_wchar(
+fn mb_sjis2004_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -16225,13 +16350,15 @@ unsafe fn mb_sjis2004_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_sjis2004(
+fn mb_wchar_to_sjis2004(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -16443,11 +16570,13 @@ unsafe fn mb_wchar_to_sjis2004(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_cp932_wchar(
+fn mbfl_filt_conv_cp932_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0;
@@ -16590,10 +16719,12 @@ unsafe fn mbfl_filt_conv_cp932_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_cp932_wchar_flush(
+fn mbfl_filt_conv_cp932_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*filter).status) {
         Some(
             (*filter)
@@ -16608,11 +16739,13 @@ unsafe fn mbfl_filt_conv_cp932_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_cp932(
+fn mbfl_filt_conv_wchar_cp932(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0;
@@ -16746,11 +16879,13 @@ unsafe fn mbfl_filt_conv_wchar_cp932(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_sjiswin(
+fn mbfl_filt_conv_wchar_sjiswin(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if c == 0xa5 as ::core::ffi::c_int {
         if Some(
             (*filter)
@@ -16797,14 +16932,16 @@ unsafe fn mbfl_filt_conv_wchar_sjiswin(
         return mbfl_filt_conv_wchar_cp932(c, filter);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_cp932_to_wchar(
+fn mb_cp932_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -16905,13 +17042,15 @@ unsafe fn mb_cp932_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_cp932(
+fn mb_wchar_to_cp932(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -17070,13 +17209,15 @@ unsafe fn mb_wchar_to_cp932(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_wchar_to_sjiswin(
+fn mb_wchar_to_sjiswin(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -17233,6 +17374,7 @@ unsafe fn mb_wchar_to_sjiswin(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static mblen_table_sjis: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -18798,10 +18940,11 @@ pub static mbfl_encoding_sjiswin: php_zend_helpers::SyncStatic<mbfl_encoding> = 
         cut: None,
     }
 });
-unsafe fn mbfl_filt_conv_eucjp_wchar(
+fn mbfl_filt_conv_eucjp_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -18948,12 +19091,14 @@ unsafe fn mbfl_filt_conv_eucjp_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_cp932_wchar_flush as mbfl_filt_conv_eucjp_wchar_flush;
-unsafe fn mbfl_filt_conv_wchar_eucjp(
+fn mbfl_filt_conv_wchar_eucjp(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c == 0xaf as ::core::ffi::c_int {
         s = 0xa2b4 as ::core::ffi::c_int;
@@ -19087,14 +19232,16 @@ unsafe fn mbfl_filt_conv_wchar_eucjp(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_eucjp_to_wchar(
+fn mb_eucjp_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -19205,13 +19352,15 @@ unsafe fn mb_eucjp_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_eucjp(
+fn mb_wchar_to_eucjp(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -19336,11 +19485,13 @@ unsafe fn mb_wchar_to_eucjp(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_eucjpwin_wchar(
+fn mbfl_filt_conv_eucjpwin_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
@@ -19538,12 +19689,14 @@ unsafe fn mbfl_filt_conv_eucjpwin_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_cp932_wchar_flush as mbfl_filt_conv_eucjpwin_wchar_flush;
-unsafe fn mbfl_filt_conv_wchar_eucjpwin(
+fn mbfl_filt_conv_wchar_eucjpwin(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -19734,14 +19887,16 @@ unsafe fn mbfl_filt_conv_wchar_eucjpwin(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_eucjpwin_to_wchar(
+fn mb_eucjpwin_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -19921,13 +20076,15 @@ unsafe fn mb_eucjpwin_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_eucjpwin(
+fn mb_wchar_to_eucjpwin(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -20121,11 +20278,13 @@ unsafe fn mb_wchar_to_eucjpwin(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_cp51932_wchar(
+fn mbfl_filt_conv_cp51932_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
@@ -20250,12 +20409,14 @@ unsafe fn mbfl_filt_conv_cp51932_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_cp932_wchar_flush as mbfl_filt_conv_cp51932_wchar_flush;
-unsafe fn mbfl_filt_conv_wchar_cp51932(
+fn mbfl_filt_conv_wchar_cp51932(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut s1: ::core::ffi::c_int = 0;
@@ -20389,14 +20550,16 @@ unsafe fn mbfl_filt_conv_wchar_cp51932(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_cp51932_to_wchar(
+fn mb_cp51932_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -20494,13 +20657,15 @@ unsafe fn mb_cp51932_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_cp51932(
+fn mb_wchar_to_cp51932(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -20647,14 +20812,16 @@ unsafe fn mb_wchar_to_cp51932(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_eucjp2004_to_wchar(
+fn mb_eucjp2004_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -20861,13 +21028,15 @@ unsafe fn mb_eucjp2004_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_eucjp2004(
+fn mb_wchar_to_eucjp2004(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -21101,11 +21270,13 @@ unsafe fn mb_wchar_to_eucjp2004(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_euccn_wchar(
+fn mbfl_filt_conv_euccn_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
     match (*filter).status {
@@ -21187,11 +21358,13 @@ unsafe fn mbfl_filt_conv_euccn_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_euccn(
+fn mbfl_filt_conv_wchar_euccn(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_cp936_table_min && c < ucs_a1_cp936_table_max {
         if c == 0xb7 as ::core::ffi::c_int
@@ -21287,10 +21460,12 @@ unsafe fn mbfl_filt_conv_wchar_euccn(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_euccn_wchar_flush(
+fn mbfl_filt_conv_euccn_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status == 1 as ::core::ffi::c_int {
         (*filter).status = 0 as ::core::ffi::c_int;
         if Some(
@@ -21309,14 +21484,16 @@ unsafe fn mbfl_filt_conv_euccn_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_euccn_to_wchar(
+fn mb_euccn_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -21379,13 +21556,15 @@ unsafe fn mb_euccn_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_euccn(
+fn mb_wchar_to_euccn(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -21503,11 +21682,13 @@ unsafe fn mb_wchar_to_euccn(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_euctw_wchar(
+fn mbfl_filt_conv_euctw_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
@@ -21691,11 +21872,13 @@ unsafe fn mbfl_filt_conv_euctw_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_euctw(
+fn mbfl_filt_conv_wchar_euctw(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_cns11643_table_min && c < ucs_a1_cns11643_table_max {
         s = ucs_a1_cns11643_table[(c - ucs_a1_cns11643_table_min) as usize] as ::core::ffi::c_int;
@@ -21812,10 +21995,12 @@ unsafe fn mbfl_filt_conv_wchar_euctw(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_euctw_wchar_flush(
+fn mbfl_filt_conv_euctw_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*filter).status) {
         (*filter).status = 0 as ::core::ffi::c_int;
         if Some(
@@ -21834,14 +22019,16 @@ unsafe fn mbfl_filt_conv_euctw_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_euctw_to_wchar(
+fn mb_euctw_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -21965,13 +22152,15 @@ unsafe fn mb_euctw_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_euctw(
+fn mb_wchar_to_euctw(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -22089,11 +22278,13 @@ unsafe fn mb_wchar_to_euctw(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_euckr_wchar(
+fn mbfl_filt_conv_euckr_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
     let mut flag: ::core::ffi::c_int = 0;
@@ -22183,11 +22374,13 @@ unsafe fn mbfl_filt_conv_euckr_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_euckr(
+fn mbfl_filt_conv_wchar_euckr(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_uhc_table_min && c < ucs_a1_uhc_table_max {
         s = ucs_a1_uhc_table[(c - ucs_a1_uhc_table_min) as usize] as ::core::ffi::c_int;
@@ -22257,15 +22450,17 @@ unsafe fn mbfl_filt_conv_wchar_euckr(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_euccn_wchar_flush as mbfl_filt_conv_euckr_wchar_flush;
-unsafe fn mb_euckr_to_wchar(
+fn mb_euckr_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -22330,13 +22525,15 @@ unsafe fn mb_euckr_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_euckr(
+fn mb_wchar_to_euckr(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -22433,11 +22630,13 @@ unsafe fn mb_wchar_to_euckr(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_uhc_wchar(
+fn mbfl_filt_conv_uhc_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
     match (*filter).status {
@@ -22515,12 +22714,14 @@ unsafe fn mbfl_filt_conv_uhc_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_euccn_wchar_flush as mbfl_filt_conv_uhc_wchar_flush;
-unsafe fn mbfl_filt_conv_wchar_uhc(
+fn mbfl_filt_conv_wchar_uhc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_uhc_table_min && c < ucs_a1_uhc_table_max {
         s = ucs_a1_uhc_table[(c - ucs_a1_uhc_table_min) as usize] as ::core::ffi::c_int;
@@ -22581,14 +22782,16 @@ unsafe fn mbfl_filt_conv_wchar_uhc(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_uhc_to_wchar(
+fn mb_uhc_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -22662,13 +22865,15 @@ unsafe fn mb_uhc_to_wchar(
     *in_len = (e.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_uhc(
+fn mb_wchar_to_uhc(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -22759,6 +22964,7 @@ unsafe fn mb_wchar_to_uhc(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static mblen_table_eucjp: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -24066,10 +24272,11 @@ pub static mbfl_encoding_uhc: php_zend_helpers::SyncStatic<mbfl_encoding> = php_
         cut: None,
     }
 });
-unsafe fn mbfl_filt_conv_gb18030_wchar(
+fn mbfl_filt_conv_gb18030_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut c3: ::core::ffi::c_int = 0;
@@ -24392,12 +24599,14 @@ unsafe fn mbfl_filt_conv_gb18030_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_euctw_wchar_flush as mbfl_filt_conv_gb18030_wchar_flush;
-unsafe fn mbfl_filt_conv_wchar_gb18030(
+fn mbfl_filt_conv_wchar_gb18030(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut k: ::core::ffi::c_int = 0;
     let mut k1: ::core::ffi::c_int = 0;
     let mut k2: ::core::ffi::c_int = 0;
@@ -24633,6 +24842,7 @@ unsafe fn mbfl_filt_conv_wchar_gb18030(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 static gb18030_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -24717,13 +24927,14 @@ static gb18030_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe864 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_gb18030_to_wchar(
+fn mb_gb18030_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -24942,13 +25153,15 @@ unsafe fn mb_gb18030_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_gb18030(
+fn mb_wchar_to_gb18030(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -25233,11 +25446,13 @@ unsafe fn mb_wchar_to_gb18030(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mbfl_filt_conv_cp936_wchar(
+fn mbfl_filt_conv_cp936_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut c2: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
@@ -25420,12 +25635,14 @@ unsafe fn mbfl_filt_conv_cp936_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_euctw_wchar_flush as mbfl_filt_conv_cp936_wchar_flush;
-unsafe fn mbfl_filt_conv_wchar_cp936(
+fn mbfl_filt_conv_wchar_cp936(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut k: ::core::ffi::c_int = 0;
     let mut k1: ::core::ffi::c_int = 0;
     let mut k2: ::core::ffi::c_int = 0;
@@ -25560,14 +25777,16 @@ unsafe fn mbfl_filt_conv_wchar_cp936(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_cp936_to_wchar(
+fn mb_cp936_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -25680,13 +25899,15 @@ unsafe fn mb_cp936_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_cp936(
+fn mb_wchar_to_cp936(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -25863,6 +26084,7 @@ unsafe fn mb_wchar_to_cp936(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static gb18030_2022_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -25947,13 +26169,14 @@ static gb18030_2022_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x9fbb as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-unsafe fn mb_gb18030_2022_to_wchar(
+fn mb_gb18030_2022_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -26232,13 +26455,15 @@ unsafe fn mb_gb18030_2022_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_gb18030_2022(
+fn mb_wchar_to_gb18030_2022(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -26560,12 +26785,14 @@ unsafe fn mb_wchar_to_gb18030_2022(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 #[inline(always)]
-unsafe fn step_through_gb18030_str(
+fn step_through_gb18030_str(
     mut p: *mut ::core::ffi::c_uchar,
     mut limit: *mut ::core::ffi::c_uchar,
 ) -> *mut ::core::ffi::c_uchar {
+    unsafe {
     while p < limit {
         let mut c: ::core::ffi::c_uchar = *p;
         if (c as ::core::ffi::c_int) < 0x81 as ::core::ffi::c_int
@@ -26592,13 +26819,15 @@ unsafe fn step_through_gb18030_str(
         }
     }
     return p;
+    }
 }
-unsafe fn mb_cut_gb18030(
+fn mb_cut_gb18030(
     mut str: *mut ::core::ffi::c_uchar,
     mut from: size_t,
     mut len: size_t,
     mut end: *mut ::core::ffi::c_uchar,
 ) -> *mut zend_string {
+    unsafe {
     let mut start: *mut ::core::ffi::c_uchar =
         step_through_gb18030_str(str, str.offset(from as isize));
     if str.offset(from as isize).offset(len as isize) > end {
@@ -26617,6 +26846,7 @@ unsafe fn mb_cut_gb18030(
             _end.offset_from(start) as ::core::ffi::c_long as size_t,
         ) as *mut zend_string;
     };
+    }
 }
 static mbfl_encoding_gb18030_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"gb-18030\0" as *const u8 as *const ::core::ffi::c_char,
@@ -26831,10 +27061,11 @@ fn is_in_cp950_pua(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn mbfl_filt_conv_big5_wchar(
+fn mbfl_filt_conv_big5_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
     match (*filter).status {
@@ -27016,12 +27247,14 @@ unsafe fn mbfl_filt_conv_big5_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use self::mbfl_filt_conv_euccn_wchar_flush as mbfl_filt_conv_big5_wchar_flush;
-unsafe fn mbfl_filt_conv_wchar_big5(
+fn mbfl_filt_conv_wchar_big5(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_big5_table_min && c < ucs_a1_big5_table_max {
         s = ucs_a1_big5_table[(c - ucs_a1_big5_table_min) as usize] as ::core::ffi::c_int;
@@ -27189,14 +27422,16 @@ unsafe fn mbfl_filt_conv_wchar_big5(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mb_big5_to_wchar(
+fn mb_big5_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -27266,13 +27501,15 @@ unsafe fn mb_big5_to_wchar(
     *in_len = (e.offset_from(p) as ::core::ffi::c_long + 1 as ::core::ffi::c_long) as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_big5(
+fn mb_wchar_to_big5(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -27360,14 +27597,16 @@ unsafe fn mb_wchar_to_big5(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
-unsafe fn mb_cp950_to_wchar(
+fn mb_cp950_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -27518,13 +27757,15 @@ unsafe fn mb_cp950_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_cp950(
+fn mb_wchar_to_cp950(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -27699,6 +27940,7 @@ unsafe fn mb_wchar_to_cp950(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static mbfl_encoding_big5_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"CN-BIG5\0" as *const u8 as *const ::core::ffi::c_char,
@@ -27829,10 +28071,11 @@ pub static mbfl_encoding_cp950: php_zend_helpers::SyncStatic<mbfl_encoding> = ph
         cut: None,
     }
 });
-unsafe fn mbfl_filt_conv_hz_wchar(
+fn mbfl_filt_conv_hz_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c1: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut w: ::core::ffi::c_int = 0;
@@ -27962,10 +28205,12 @@ unsafe fn mbfl_filt_conv_hz_wchar(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_hz_wchar_flush(
+fn mbfl_filt_conv_hz_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status == 0x11 as ::core::ffi::c_int {
         if Some(
             (*filter)
@@ -27984,11 +28229,13 @@ unsafe fn mbfl_filt_conv_hz_wchar_flush(
             .expect("non-null function pointer")((*filter).data);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_wchar_hz(
+fn mbfl_filt_conv_wchar_hz(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if c >= ucs_a1_cp936_table_min && c < ucs_a1_cp936_table_max {
         if c == 0xb7 as ::core::ffi::c_int
@@ -28186,10 +28433,12 @@ unsafe fn mbfl_filt_conv_wchar_hz(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn mbfl_filt_conv_any_hz_flush(
+fn mbfl_filt_conv_any_hz_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*filter).status & 0xff00 as ::core::ffi::c_int != 0 {
         if Some(
             (*filter)
@@ -28214,16 +28463,18 @@ unsafe fn mbfl_filt_conv_any_hz_flush(
     }
     (*filter).status = 0 as ::core::ffi::c_int;
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const ASCII_4: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GB2312: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe fn mb_hz_to_wchar(
+fn mb_hz_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -28317,13 +28568,15 @@ unsafe fn mb_hz_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn mb_wchar_to_hz(
+fn mb_wchar_to_hz(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     out = (*buf).out;
@@ -28557,6 +28810,7 @@ unsafe fn mb_wchar_to_hz(
     }
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 static vtbl_hz_wchar: mbfl_convert_vtbl = {
     mbfl_convert_vtbl {

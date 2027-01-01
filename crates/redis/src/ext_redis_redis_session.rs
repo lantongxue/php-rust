@@ -562,14 +562,17 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 use php_zend_helpers::php_hash_bin2hex;
 
 #[inline]
-unsafe fn php_random_bytes_silent(
+fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
+    unsafe {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
+    }
 }
 #[inline(always)]
-unsafe fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> size_t {
+fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> size_t {
+    unsafe {
     if len1 > ZSTR_MAX_LEN || len2 > ZSTR_MAX_LEN.wrapping_sub(len1) {
         zend_error_noreturn(
             E_ERROR,
@@ -578,16 +581,19 @@ unsafe fn redis_concat_length(mut len1: size_t, mut len2: size_t) -> size_t {
         );
     }
     return len1.wrapping_add(len2);
+    }
 }
 #[inline(always)]
-unsafe fn redis_string_concat2(
+fn redis_string_concat2(
     mut str1: *const ::core::ffi::c_char,
     mut len1: size_t,
     mut str2: *const ::core::ffi::c_char,
     mut len2: size_t,
 ) -> *mut zend_string {
+    unsafe {
     redis_concat_length(len1, len2);
     return zend_string_concat2(str1, len1, str2, len2) as *mut zend_string;
+    }
 }
 pub const REDIS_FAILOVER_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const REDIS_FAILOVER_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -599,16 +605,20 @@ pub const REDIS_COMPRESSION_LZ4: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 use php_zend_helpers::redis_strncmp;
 
 #[inline(always)]
-unsafe fn redis_strncasecmp(
+fn redis_strncasecmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return strncasecmp(s1, s2, n);
+    }
 }
 #[inline]
-unsafe fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+fn redis_cmd_free(mut cmd: *mut RedisCmd) {
+    unsafe {
     redis_cmd_free_ex(cmd, 0 as ::core::ffi::c_int);
+    }
 }
 
 pub const CLUSTER_SESSION_PREFIX: [::core::ffi::c_char; 26] = { const __S: &[u8; 26] = b"PHPREDIS_CLUSTER_SESSION:\0"; let mut __a = [0 as ::core::ffi::c_char; 26]; let mut __i = 0usize; while __i < 26 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -633,10 +643,11 @@ static lua_cmd: php_zend_helpers::SyncStatic<[evalCmd; 2]> = php_zend_helpers::S
         },
     ]);
 #[inline]
-unsafe fn is_redis_ok(
+fn is_redis_ok(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_bool {
+    unsafe {
     return len == 3 as size_t
         && memcmp(
             str as *const ::core::ffi::c_void,
@@ -644,6 +655,7 @@ unsafe fn is_redis_ok(
                 as *const ::core::ffi::c_void,
             3 as size_t,
         ) == 0;
+    }
 }
 pub const NEGATIVE_LOCK_RESPONSE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub static ps_mod_redis: php_zend_helpers::SyncCell<ps_module> = php_zend_helpers::SyncCell::new({
@@ -728,11 +740,12 @@ pub static ps_mod_redis_cluster: php_zend_helpers::SyncCell<ps_module> = php_zen
         ),
     }
 });
-unsafe fn redis_pool_add(
+fn redis_pool_add(
     mut pool: *mut redis_pool,
     mut redis_sock: *mut RedisSock,
     mut weight: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut rpm: *mut redis_pool_member = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<redis_pool_member>() as size_t,
@@ -742,6 +755,7 @@ unsafe fn redis_pool_add(
     (*rpm).next = (*pool).head as *mut redis_pool_member_;
     (*pool).head = rpm;
     (*pool).totalWeight += weight;
+    }
 }
 pub fn redis_pool_free(mut pool: *mut redis_pool) {
     unsafe {
@@ -774,7 +788,8 @@ pub fn redis_pool_free(mut pool: *mut redis_pool) {
     _efree(pool as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn session_gc_maxlifetime() -> ::core::ffi::c_int {
+fn session_gc_maxlifetime() -> ::core::ffi::c_int {
+    unsafe {
     let mut value: zend_long = zend_ini_long(
         b"session.gc_maxlifetime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
@@ -799,8 +814,10 @@ unsafe fn session_gc_maxlifetime() -> ::core::ffi::c_int {
         return 1440 as ::core::ffi::c_int;
     }
     return value as ::core::ffi::c_int;
+    }
 }
-unsafe fn session_compression_type() -> ::core::ffi::c_int {
+fn session_compression_type() -> ::core::ffi::c_int {
+    unsafe {
     let mut compression: *const ::core::ffi::c_char = zend_ini_string(
         b"redis.session.compression\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
@@ -869,14 +886,16 @@ unsafe fn session_compression_type() -> ::core::ffi::c_int {
         );
     }
     return REDIS_COMPRESSION_NONE;
+    }
 }
-unsafe fn session_compress_data(
+fn session_compress_data(
     mut redis_sock: *mut RedisSock,
     mut data: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut compressed_data: *mut *mut ::core::ffi::c_char,
     mut compressed_len: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*redis_sock).compression) {
         if redis_compress(redis_sock, compressed_data, compressed_len, data, len) != 0 {
             return 1 as ::core::ffi::c_int;
@@ -885,14 +904,16 @@ unsafe fn session_compress_data(
     *compressed_data = data;
     *compressed_len = len;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn session_uncompress_data(
+fn session_uncompress_data(
     mut redis_sock: *mut RedisSock,
     mut data: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut decompressed_data: *mut *mut ::core::ffi::c_char,
     mut decompressed_len: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*redis_sock).compression) {
         if redis_uncompress(redis_sock, decompressed_data, decompressed_len, data, len)
             != 0
@@ -903,14 +924,16 @@ unsafe fn session_uncompress_data(
     *decompressed_data = data;
     *decompressed_len = len;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn redis_simple_cmd(
+fn redis_simple_cmd(
     mut redis_sock: *mut RedisSock,
     mut cmd: *const ::core::ffi::c_char,
     mut cmdlen: ::core::ffi::c_int,
     mut reply: *mut *mut ::core::ffi::c_char,
     mut replylen: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     *reply = ::core::ptr::null_mut::<::core::ffi::c_char>();
     *replylen = 0 as ::core::ffi::c_int;
     let mut len_written: ::core::ffi::c_int = redis_sock_write(
@@ -922,9 +945,11 @@ unsafe fn redis_simple_cmd(
         *reply = redis_sock_read(redis_sock, replylen);
     }
     return len_written;
+    }
 }
 #[inline]
-unsafe fn weighted_seed(mut key: *mut zend_string) -> ::core::ffi::c_uint {
+fn weighted_seed(mut key: *mut zend_string) -> ::core::ffi::c_uint {
+    unsafe {
     let mut u: C2RustUnnamed_17 = C2RustUnnamed_17 { pos: 0 };
     if ((*key).len >= ::core::mem::size_of::<::core::ffi::c_uint>() as usize)
     {
@@ -943,6 +968,7 @@ unsafe fn weighted_seed(mut key: *mut zend_string) -> ::core::ffi::c_uint {
         (*key).len,
     );
     return u.pos;
+    }
 }
 pub fn redis_pool_get_sock(
     mut pool: *mut redis_pool,
@@ -974,11 +1000,12 @@ pub fn redis_pool_get_sock(
     return ::core::ptr::null_mut::<redis_pool_member>();
     }
 }
-unsafe fn set_session_lock_key(
+fn set_session_lock_key(
     mut redis_sock: *mut RedisSock,
     mut cmd: *const ::core::ffi::c_char,
     mut cmd_len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut reply: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1003,8 +1030,10 @@ unsafe fn set_session_lock_key(
     } else {
         FAILURE as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn generate_lock_key(mut status: *mut redis_session_lock_status) {
+fn generate_lock_key(mut status: *mut redis_session_lock_status) {
+    unsafe {
     static suffix: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"_LOCK\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     if php_zend_type_core::ptr_is_present((*status).lock_key.is_null()) {
         zend_string_release((*status).lock_key as *mut zend_string);
@@ -1016,8 +1045,10 @@ unsafe fn generate_lock_key(mut status: *mut redis_session_lock_status) {
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
+    }
 }
-unsafe fn generate_lock_secret(mut status: *mut redis_session_lock_status) {
+fn generate_lock_secret(mut status: *mut redis_session_lock_status) {
+    unsafe {
     let mut buf: [::core::ffi::c_uchar; 16] = [0; 16];
     let mut hostname: [::core::ffi::c_char; 64] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_char,
@@ -1118,11 +1149,13 @@ unsafe fn generate_lock_secret(mut status: *mut redis_session_lock_status) {
         &raw mut hostname as *mut ::core::ffi::c_char,
         getpid() as ::core::ffi::c_long,
     );
+    }
 }
-unsafe fn lock_acquire(
+fn lock_acquire(
     mut pool: *mut redis_pool,
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut lock_status: *mut redis_session_lock_status = &raw mut (*pool).lock_status;
     let mut wait_time: zend_long = 0;
     let mut expiry: zend_long = 0;
@@ -1232,21 +1265,25 @@ unsafe fn lock_acquire(
     } else {
         FAILURE as ::core::ffi::c_int
     };
+    }
 }
 #[inline(always)]
-unsafe fn is_lock_secret(
+fn is_lock_secret(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut secret: *mut zend_string,
 ) -> zend_bool {
+    unsafe {
     return len == (*secret).len
         && redis_strncmp(str, &raw mut (*secret).val as *mut ::core::ffi::c_char, len)
             == 0;
+    }
 }
-unsafe fn write_allowed(
+fn write_allowed(
     mut redis_sock: *mut RedisSock,
     mut lock_status: *mut redis_session_lock_status,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     if zend_ini_long(
         b"redis.session.locking_enabled\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1303,12 +1340,14 @@ unsafe fn write_allowed(
         }
     }
     return (*lock_status).is_locked as ::core::ffi::c_int;
+    }
 }
-unsafe fn get_del_result(
+fn get_del_result(
     mut redis_sock: *mut RedisSock,
     mut reply: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> delResult {
+    unsafe {
     let mut nocmd: zend_bool = false;
     if php_zend_type_core::ptr_is_absent(reply.is_null()) {
         if php_zend_type_core::ptr_is_present((*redis_sock).err.is_null()) {
@@ -1336,11 +1375,13 @@ unsafe fn get_del_result(
     } else {
         return DEL_FAILURE
     };
+    }
 }
-unsafe fn lock_release_delex(
+fn lock_release_delex(
     mut redis_sock: *mut RedisSock,
     mut status: *mut redis_session_lock_status,
 ) -> delResult {
+    unsafe {
     let mut result: delResult = DEL_SUCCESS;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut reply: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1374,11 +1415,13 @@ unsafe fn lock_release_delex(
     }
     redis_cmd_free(cmd);
     return result;
+    }
 }
-unsafe fn lock_release_delifeq(
+fn lock_release_delifeq(
     mut redis_sock: *mut RedisSock,
     mut status: *mut redis_session_lock_status,
 ) -> delResult {
+    unsafe {
     let mut result: delResult = DEL_SUCCESS;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut reply: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1406,11 +1449,13 @@ unsafe fn lock_release_delifeq(
     }
     redis_cmd_free(cmd);
     return result;
+    }
 }
-unsafe fn lock_release_lua(
+fn lock_release_lua(
     mut redis_sock: *mut RedisSock,
     mut status: *mut redis_session_lock_status,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut replylen: ::core::ffi::c_int = 0;
     let mut cmd: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
@@ -1454,8 +1499,10 @@ unsafe fn lock_release_lua(
                 as *const ::core::ffi::c_char,
         );
     }
+    }
 }
-unsafe fn lock_release_cmd() -> lockDelCmd {
+fn lock_release_cmd() -> lockDelCmd {
+    unsafe {
     let mut cmd: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     cmd = zend_ini_string(
         b"redis.session.lock_release_cmd\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1475,11 +1522,13 @@ unsafe fn lock_release_cmd() -> lockDelCmd {
         return LOCK_DEL_DELIFEQ
     }
     return LOCK_DEL_EVAL;
+    }
 }
-unsafe fn lock_release(
+fn lock_release(
     mut redis_sock: *mut RedisSock,
     mut status: *mut redis_session_lock_status,
 ) {
+    unsafe {
     let mut res: delResult = DEL_NO_CMD;
     if !(*status).is_locked || php_zend_type_core::ptr_is_absent((*status).lock_key.is_null()) {
         return;
@@ -1520,6 +1569,7 @@ unsafe fn lock_release(
                 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 pub fn ps_open_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
@@ -1948,10 +1998,11 @@ pub fn ps_close_redis(
     return SUCCESS;
     }
 }
-unsafe fn redis_session_key(
+fn redis_session_key(
     mut redis_sock: *mut RedisSock,
     mut key: *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*redis_sock).prefix.is_null()) {
         return redis_string_concat2(
             b"PHPREDIS_SESSION:\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1967,6 +2018,7 @@ unsafe fn redis_session_key(
         &raw mut (*key).val as *mut ::core::ffi::c_char,
         (*key).len,
     );
+    }
 }
 pub fn ps_create_sid_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
@@ -2517,11 +2569,12 @@ pub fn ps_gc_redis(
 ) -> zend_long {
     return SUCCESS as ::core::ffi::c_int as zend_long;
 }
-unsafe fn cluster_session_key(
+fn cluster_session_key(
     mut c: *mut redisCluster,
     mut key: *mut zend_string,
     mut slot: *mut ::core::ffi::c_short,
 ) -> *mut zend_string {
+    unsafe {
     if (*(*(*c).flags).prefix).len > 0 as size_t {
         key = redis_string_concat2(
             &raw mut (*(*(*c).flags).prefix).val as *mut ::core::ffi::c_char,
@@ -2534,6 +2587,7 @@ unsafe fn cluster_session_key(
     }
     *slot = cluster_hash_key_zstr(key) as ::core::ffi::c_short;
     return key;
+    }
 }
 pub fn ps_open_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
@@ -3235,41 +3289,49 @@ pub fn ps_gc_rediscluster(
     return SUCCESS as ::core::ffi::c_int as zend_long;
 }
 #[inline(always)]
-unsafe fn redis_sock_write_cmd(
+fn redis_sock_write_cmd(
     mut redis_sock: *mut RedisSock,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return redis_sock_write(redis_sock, redis_cmd_str(cmd), redis_cmd_len(cmd));
+    }
 }
 #[inline(always)]
-unsafe fn cluster_caching_enabled() -> zend_bool {
+fn cluster_caching_enabled() -> zend_bool {
+    unsafe {
     return zend_ini_long(
         b"redis.clusters.cache_slots\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int,
     ) == 1 as zend_long;
+    }
 }
 #[inline(always)]
-unsafe fn cluster_send_rcmd(
+fn cluster_send_rcmd(
     mut c: *mut redisCluster,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
+    unsafe {
     return cluster_send_command(
         c,
         (*cmd).slot,
         redis_cmd_str(cmd),
         redis_cmd_len(cmd) as ::core::ffi::c_int,
     );
+    }
 }
 #[inline(always)]
-unsafe fn cluster_send_rcmd_ex(
+fn cluster_send_rcmd_ex(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
+    unsafe {
     (*cmd).slot = slot;
     return cluster_send_rcmd(c, cmd);
+    }
 }
 pub const PARSE_STRING: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;

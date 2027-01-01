@@ -436,7 +436,7 @@ use php_zend_helpers::zend_tmp_string_release;
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static rot13_from: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static rot13_to: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn strfilter_rot13_filter(
+fn strfilter_rot13_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -444,6 +444,7 @@ unsafe fn strfilter_rot13_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
     while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
@@ -462,6 +463,7 @@ unsafe fn strfilter_rot13_filter(
         *bytes_consumed = consumed;
     }
     return PSFS_PASS_ON;
+    }
 }
 static strfilter_rot13_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
@@ -473,16 +475,18 @@ static strfilter_rot13_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> 
         label: b"string.rot13\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn strfilter_rot13_create(
+fn strfilter_rot13_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     return _php_stream_filter_alloc(
         &raw const strfilter_rot13_ops as *const _,
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
         persistent,
     );
+    }
 }
 static strfilter_rot13_factory: php_zend_helpers::SyncStatic<php_stream_filter_factory> = php_zend_helpers::SyncStatic({
     _php_stream_filter_factory {
@@ -494,7 +498,7 @@ static strfilter_rot13_factory: php_zend_helpers::SyncStatic<php_stream_filter_f
 });
 static lowercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"abcdefghijklmnopqrstuvwxyz\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static uppercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn strfilter_toupper_filter(
+fn strfilter_toupper_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -502,6 +506,7 @@ unsafe fn strfilter_toupper_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
     while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
@@ -520,8 +525,9 @@ unsafe fn strfilter_toupper_filter(
         *bytes_consumed = consumed;
     }
     return PSFS_PASS_ON;
+    }
 }
-unsafe fn strfilter_tolower_filter(
+fn strfilter_tolower_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -529,6 +535,7 @@ unsafe fn strfilter_tolower_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
     while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
@@ -547,6 +554,7 @@ unsafe fn strfilter_tolower_filter(
         *bytes_consumed = consumed;
     }
     return PSFS_PASS_ON;
+    }
 }
 static strfilter_toupper_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
@@ -568,27 +576,31 @@ static strfilter_tolower_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops
         label: b"string.tolower\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn strfilter_toupper_create(
+fn strfilter_toupper_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     return _php_stream_filter_alloc(
         &raw const strfilter_toupper_ops as *const _,
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
         persistent,
     );
+    }
 }
-unsafe fn strfilter_tolower_create(
+fn strfilter_tolower_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     return _php_stream_filter_alloc(
         &raw const strfilter_tolower_ops as *const _,
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
         persistent,
     );
+    }
 }
 static strfilter_toupper_factory: php_zend_helpers::SyncStatic<php_stream_filter_factory> = php_zend_helpers::SyncStatic({
     _php_stream_filter_factory {
@@ -864,7 +876,7 @@ static b64_tbl_enc: [::core::ffi::c_uchar; 256] = [
     '+' as i32 as ::core::ffi::c_uchar,
     '/' as i32 as ::core::ffi::c_uchar,
 ];
-unsafe fn php_conv_base64_encode_ctor(
+fn php_conv_base64_encode_ctor(
     mut inst: *mut php_conv_base64_encode,
     mut line_len: ::core::ffi::c_uint,
     mut lbchars: *const ::core::ffi::c_char,
@@ -872,6 +884,7 @@ unsafe fn php_conv_base64_encode_ctor(
     mut lbchars_dup: ::core::ffi::c_int,
     mut persistent: bool,
 ) -> php_conv_err_t {
+    unsafe {
     (*inst)._super.convert_op = ::core::mem::transmute::<
         php_zend_layout::OptRustFn5<*mut php_conv_base64_encode, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>,
         php_conv_convert_func,
@@ -905,8 +918,10 @@ unsafe fn php_conv_base64_encode_ctor(
     (*inst).lbchars_dup = lbchars_dup;
     (*inst).persistent = persistent;
     return PHP_CONV_ERR_SUCCESS;
+    }
 }
-unsafe fn php_conv_base64_encode_dtor(mut inst: *mut php_conv_base64_encode) {
+fn php_conv_base64_encode_dtor(mut inst: *mut php_conv_base64_encode) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*inst).lbchars_dup) && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
         if php_zend_type_core::value_is_nonzero((*inst).persistent as ::core::ffi::c_int) {
             free((*inst).lbchars as *mut ::core::ffi::c_void);
@@ -914,14 +929,16 @@ unsafe fn php_conv_base64_encode_dtor(mut inst: *mut php_conv_base64_encode) {
             _efree((*inst).lbchars as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
-unsafe fn php_conv_base64_encode_flush(
+fn php_conv_base64_encode_flush(
     mut inst: *mut php_conv_base64_encode,
     mut in_pp: *mut *const ::core::ffi::c_char,
     mut in_left_p: *mut size_t,
     mut out_pp: *mut *mut ::core::ffi::c_char,
     mut out_left_p: *mut size_t,
 ) -> php_conv_err_t {
+    unsafe {
     let mut err: php_conv_err_t = PHP_CONV_ERR_SUCCESS;
     let mut pd: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut ocnt: size_t = 0;
@@ -1023,14 +1040,16 @@ unsafe fn php_conv_base64_encode_flush(
     *out_left_p = ocnt;
     (*inst).line_ccnt = line_ccnt;
     return err;
+    }
 }
-unsafe fn php_conv_base64_encode_convert(
+fn php_conv_base64_encode_convert(
     mut inst: *mut php_conv_base64_encode,
     mut in_pp: *mut *const ::core::ffi::c_char,
     mut in_left_p: *mut size_t,
     mut out_pp: *mut *mut ::core::ffi::c_char,
     mut out_left_p: *mut size_t,
 ) -> php_conv_err_t {
+    unsafe {
     let mut current_block: u64;
     let mut err: php_conv_err_t = PHP_CONV_ERR_SUCCESS;
     let mut ocnt: size_t = 0;
@@ -1261,6 +1280,7 @@ unsafe fn php_conv_base64_encode_convert(
     *out_left_p = ocnt;
     (*inst).line_ccnt = line_ccnt;
     return err;
+    }
 }
 static b64_tbl_dec: [::core::ffi::c_uint; 256] = [
     64 as ::core::ffi::c_int as ::core::ffi::c_uint,
@@ -1520,7 +1540,8 @@ static b64_tbl_dec: [::core::ffi::c_uint; 256] = [
     64 as ::core::ffi::c_int as ::core::ffi::c_uint,
     64 as ::core::ffi::c_int as ::core::ffi::c_uint,
 ];
-unsafe fn php_conv_base64_decode_ctor(mut inst: *mut php_conv_base64_decode) {
+fn php_conv_base64_decode_ctor(mut inst: *mut php_conv_base64_decode) {
+    unsafe {
     (*inst)._super.convert_op = ::core::mem::transmute::<
         php_zend_layout::OptRustFn5<*mut php_conv_base64_decode, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>,
         php_conv_convert_func,
@@ -1538,15 +1559,17 @@ unsafe fn php_conv_base64_decode_ctor(mut inst: *mut php_conv_base64_decode) {
     (*inst).urem_nbits = 0 as ::core::ffi::c_uint;
     (*inst).ustat = 0 as ::core::ffi::c_uint;
     (*inst).eos = 0 as ::core::ffi::c_int;
+    }
 }
 fn php_conv_base64_decode_dtor(mut inst: *mut php_conv_base64_decode) {}
-unsafe fn php_conv_base64_decode_convert(
+fn php_conv_base64_decode_convert(
     mut inst: *mut php_conv_base64_decode,
     mut in_pp: *mut *const ::core::ffi::c_char,
     mut in_left_p: *mut size_t,
     mut out_pp: *mut *mut ::core::ffi::c_char,
     mut out_left_p: *mut size_t,
 ) -> php_conv_err_t {
+    unsafe {
     let mut err: php_conv_err_t = PHP_CONV_ERR_SUCCESS;
     let mut urem: ::core::ffi::c_uint = 0;
     let mut urem_nbits: ::core::ffi::c_uint = 0;
@@ -1653,10 +1676,12 @@ unsafe fn php_conv_base64_decode_convert(
     *out_pp = pd as *mut ::core::ffi::c_char;
     *out_left_p = ocnt;
     return err;
+    }
 }
 pub const PHP_CONV_QPRINT_OPT_BINARY: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_CONV_QPRINT_OPT_FORCE_ENCODE_FIRST: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-unsafe fn php_conv_qprint_encode_dtor(base: *mut php_conv) {
+fn php_conv_qprint_encode_dtor(base: *mut php_conv) {
+    unsafe {
     let inst = base.cast::<php_conv_qprint_encode>();
     if php_zend_type_core::value_is_nonzero((*inst).lbchars_dup) && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
         if php_zend_type_core::value_is_nonzero((*inst).persistent as ::core::ffi::c_int) {
@@ -1665,14 +1690,16 @@ unsafe fn php_conv_qprint_encode_dtor(base: *mut php_conv) {
             _efree((*inst).lbchars as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
-unsafe fn php_conv_qprint_encode_convert(
+fn php_conv_qprint_encode_convert(
     base: *mut php_conv,
     in_pp: *mut *const ::core::ffi::c_char,
     in_left_p: *mut size_t,
     out_pp: *mut *mut ::core::ffi::c_char,
     out_left_p: *mut size_t,
 ) -> php_conv_err_t {
+    unsafe {
     // In the filter ABI, base points to the leading converter header.
     let inst = &mut *base.cast::<php_conv_qprint_encode>();
     if php_zend_type_core::ptr_is_absent(in_pp.is_null()) || php_zend_type_core::ptr_is_absent(in_left_p.is_null()) {
@@ -1716,8 +1743,9 @@ unsafe fn php_conv_qprint_encode_convert(
     } else {
         PHP_CONV_ERR_SUCCESS
     }
+    }
 }
-unsafe fn php_conv_qprint_encode_ctor(
+fn php_conv_qprint_encode_ctor(
     mut inst: *mut php_conv_qprint_encode,
     mut line_len: ::core::ffi::c_uint,
     mut lbchars: *const ::core::ffi::c_char,
@@ -1726,6 +1754,7 @@ unsafe fn php_conv_qprint_encode_ctor(
     mut opts: ::core::ffi::c_int,
     mut persistent: bool,
 ) -> php_conv_err_t {
+    unsafe {
     if line_len < 4 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present(lbchars.is_null()) {
         return PHP_CONV_ERR_TOO_BIG;
     }
@@ -1755,8 +1784,10 @@ unsafe fn php_conv_qprint_encode_ctor(
     (*inst).lbchars_dup = lbchars_dup;
     (*inst).persistent = persistent;
     return PHP_CONV_ERR_SUCCESS;
+    }
 }
-unsafe fn php_conv_qprint_decode_dtor(base: *mut php_conv) {
+fn php_conv_qprint_decode_dtor(base: *mut php_conv) {
+    unsafe {
     let inst = base.cast::<php_conv_qprint_decode>();
     if php_zend_type_core::value_is_nonzero((*inst).lbchars_dup) && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
         if php_zend_type_core::value_is_nonzero((*inst).persistent as ::core::ffi::c_int) {
@@ -1765,14 +1796,16 @@ unsafe fn php_conv_qprint_decode_dtor(base: *mut php_conv) {
             _efree((*inst).lbchars as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
-unsafe fn php_conv_qprint_decode_convert(
+fn php_conv_qprint_decode_convert(
     base: *mut php_conv,
     in_pp: *mut *const ::core::ffi::c_char,
     in_left_p: *mut size_t,
     out_pp: *mut *mut ::core::ffi::c_char,
     out_left_p: *mut size_t,
 ) -> php_conv_err_t {
+    unsafe {
     use php_quoted_printable::DecodeStatus;
 
     // In the filter ABI, base points to the leading converter header.
@@ -1822,14 +1855,16 @@ unsafe fn php_conv_qprint_decode_convert(
         DecodeStatus::OutputFull => PHP_CONV_ERR_TOO_BIG,
         DecodeStatus::InvalidSequence => PHP_CONV_ERR_INVALID_SEQ,
     }
+    }
 }
-unsafe fn php_conv_qprint_decode_ctor(
+fn php_conv_qprint_decode_ctor(
     mut inst: *mut php_conv_qprint_decode,
     mut lbchars: *const ::core::ffi::c_char,
     mut lbchars_len: size_t,
     mut lbchars_dup: ::core::ffi::c_int,
     mut persistent: bool,
 ) -> php_conv_err_t {
+    unsafe {
     (*inst)._super.convert_op = Some(php_conv_qprint_decode_convert);
     (*inst)._super.dtor = Some(php_conv_qprint_decode_dtor);
     (&raw mut (*inst).state).write(php_quoted_printable::StreamDecoder::default());
@@ -1851,12 +1886,13 @@ unsafe fn php_conv_qprint_decode_ctor(
     (*inst).lbchars_dup = lbchars_dup;
     (*inst).persistent = persistent;
     return PHP_CONV_ERR_SUCCESS;
+    }
 }
 pub const PHP_CONV_BASE64_ENCODE: ::core::ffi::c_int = 1;
 pub const PHP_CONV_BASE64_DECODE: ::core::ffi::c_int = 2;
 pub const PHP_CONV_QPRINT_ENCODE: ::core::ffi::c_int = 3;
 pub const PHP_CONV_QPRINT_DECODE: ::core::ffi::c_int = 4;
-unsafe fn php_conv_get_string_prop_ex(
+fn php_conv_get_string_prop_ex(
     mut ht: *const HashTable,
     mut pretval: *mut *mut ::core::ffi::c_char,
     mut pretval_len: *mut size_t,
@@ -1864,6 +1900,7 @@ unsafe fn php_conv_get_string_prop_ex(
     mut field_name_len: size_t,
     mut persistent: bool,
 ) -> php_conv_err_t {
+    unsafe {
     let mut tmpval: *mut zval = ::core::ptr::null_mut::<zval>();
     *pretval = ::core::ptr::null_mut::<::core::ffi::c_char>();
     *pretval_len = 0 as size_t;
@@ -1957,13 +1994,15 @@ unsafe fn php_conv_get_string_prop_ex(
         return PHP_CONV_ERR_NOT_FOUND;
     }
     return PHP_CONV_ERR_SUCCESS;
+    }
 }
-unsafe fn php_conv_get_ulong_prop_ex(
+fn php_conv_get_ulong_prop_ex(
     mut ht: *const HashTable,
     mut pretval: *mut zend_ulong,
     mut field_name: *mut ::core::ffi::c_char,
     mut field_name_len: size_t,
 ) -> php_conv_err_t {
+    unsafe {
     let mut tmpval: *mut zval = zend_hash_str_find(
         ht as *mut HashTable,
         field_name,
@@ -1981,13 +2020,15 @@ unsafe fn php_conv_get_ulong_prop_ex(
         *pretval = 0 as zend_ulong;
         return PHP_CONV_ERR_NOT_FOUND;
     };
+    }
 }
-unsafe fn php_conv_get_bool_prop_ex(
+fn php_conv_get_bool_prop_ex(
     mut ht: *const HashTable,
     mut pretval: *mut bool,
     mut field_name: *mut ::core::ffi::c_char,
     mut field_name_len: size_t,
 ) -> php_conv_err_t {
+    unsafe {
     let mut tmpval: *mut zval = zend_hash_str_find(
         ht as *mut HashTable,
         field_name,
@@ -2000,13 +2041,15 @@ unsafe fn php_conv_get_bool_prop_ex(
         *pretval = php_zend_type_core::value_is_nonzero(false_0);
         return PHP_CONV_ERR_NOT_FOUND;
     };
+    }
 }
-unsafe fn php_conv_get_uint_prop_ex(
+fn php_conv_get_uint_prop_ex(
     mut ht: *const HashTable,
     mut pretval: *mut ::core::ffi::c_uint,
     mut field_name: *mut ::core::ffi::c_char,
     mut field_name_len: size_t,
 ) -> php_conv_err_t {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut err: php_conv_err_t = PHP_CONV_ERR_SUCCESS;
     *pretval = 0 as ::core::ffi::c_uint;
@@ -2017,12 +2060,14 @@ unsafe fn php_conv_get_uint_prop_ex(
         *pretval = l as ::core::ffi::c_uint;
     }
     return err;
+    }
 }
-unsafe fn php_conv_open(
+fn php_conv_open(
     mut conv_mode: ::core::ffi::c_int,
     mut options: *const HashTable,
     mut persistent: bool,
 ) -> *mut php_conv {
+    unsafe {
     let mut current_block: u64;
     let mut retval: *mut php_conv = ::core::ptr::null_mut::<php_conv>();
     match conv_mode {
@@ -2662,14 +2707,16 @@ unsafe fn php_conv_open(
             return ::core::ptr::null_mut::<php_conv>();
         }
     };
+    }
 }
-unsafe fn php_convert_filter_ctor(
+fn php_convert_filter_ctor(
     mut inst: *mut php_convert_filter,
     mut conv_mode: ::core::ffi::c_int,
     mut conv_opts: *mut HashTable,
     mut filtername: *const ::core::ffi::c_char,
     mut persistent: bool,
 ) -> zend_result {
+    unsafe {
     (*inst).persistent = persistent;
     (*inst).filtername = if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_strdup(filtername)
@@ -2689,8 +2736,10 @@ unsafe fn php_convert_filter_ctor(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_convert_filter_dtor(mut inst: *mut php_convert_filter) {
+fn php_convert_filter_dtor(mut inst: *mut php_convert_filter) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*inst).cd.is_null()) {
         (*(*inst).cd).dtor.expect("non-null function pointer")((*inst).cd);
         if php_zend_type_core::value_is_nonzero((*inst).persistent as ::core::ffi::c_int) {
@@ -2706,8 +2755,9 @@ unsafe fn php_convert_filter_dtor(mut inst: *mut php_convert_filter) {
             _efree((*inst).filtername as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
-unsafe fn strfilter_convert_append_bucket(
+fn strfilter_convert_append_bucket(
     mut inst: *mut php_convert_filter,
     mut stream: *mut php_stream,
     mut filter: *mut php_stream_filter,
@@ -2717,6 +2767,7 @@ unsafe fn strfilter_convert_append_bucket(
     mut consumed: *mut size_t,
     mut persistent: bool,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut err: php_conv_err_t = PHP_CONV_ERR_SUCCESS;
     let mut new_bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
@@ -3250,8 +3301,9 @@ unsafe fn strfilter_convert_append_bucket(
     }
     *consumed = (*consumed).wrapping_add(buf_len.wrapping_sub(icnt));
     return SUCCESS;
+    }
 }
-unsafe fn strfilter_convert_filter(
+fn strfilter_convert_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -3259,6 +3311,7 @@ unsafe fn strfilter_convert_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
@@ -3326,8 +3379,10 @@ unsafe fn strfilter_convert_filter(
         php_stream_bucket_delref(bucket);
     }
     return PSFS_ERR_FATAL;
+    }
 }
-unsafe fn strfilter_convert_dtor(mut thisfilter: *mut php_stream_filter) {
+fn strfilter_convert_dtor(mut thisfilter: *mut php_stream_filter) {
+    unsafe {
     php_convert_filter_dtor((*thisfilter).abstract_0.value.ptr as *mut php_convert_filter);
     if (*((*thisfilter).abstract_0.value.ptr as *mut php_convert_filter)).persistent
         as ::core::ffi::c_int
@@ -3337,6 +3392,7 @@ unsafe fn strfilter_convert_dtor(mut thisfilter: *mut php_stream_filter) {
     } else {
         _efree((*thisfilter).abstract_0.value.ptr);
     };
+    }
 }
 static strfilter_convert_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
@@ -3348,11 +3404,12 @@ static strfilter_convert_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops
         label: b"convert.*\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn strfilter_convert_create(
+fn strfilter_convert_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     let mut inst: *mut php_convert_filter = ::core::ptr::null_mut::<php_convert_filter>();
     let mut dot: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut conv_mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3492,6 +3549,7 @@ unsafe fn strfilter_convert_create(
         inst as *mut ::core::ffi::c_void,
         persistent,
     );
+    }
 }
 static strfilter_convert_factory: php_zend_helpers::SyncStatic<php_stream_filter_factory> = php_zend_helpers::SyncStatic({
     _php_stream_filter_factory {
@@ -3501,7 +3559,7 @@ static strfilter_convert_factory: php_zend_helpers::SyncStatic<php_stream_filter
         ),
     }
 });
-unsafe fn consumed_filter_filter(
+fn consumed_filter_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -3509,6 +3567,7 @@ unsafe fn consumed_filter_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut data: *mut php_consumed_filter_data =
         (*thisfilter).abstract_0.value.ptr as *mut php_consumed_filter_data;
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
@@ -3535,8 +3594,10 @@ unsafe fn consumed_filter_filter(
      * lost (and re-read) — GH-25959, R214. Deleted to match C. */
     (*data).consumed = (*data).consumed.wrapping_add(consumed);
     return PSFS_PASS_ON;
+    }
 }
-unsafe fn consumed_filter_dtor(mut thisfilter: *mut php_stream_filter) {
+fn consumed_filter_dtor(mut thisfilter: *mut php_stream_filter) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_consumed_filter_data =
             (*thisfilter).abstract_0.value.ptr as *mut php_consumed_filter_data;
@@ -3545,6 +3606,7 @@ unsafe fn consumed_filter_dtor(mut thisfilter: *mut php_stream_filter) {
         } else {
             _efree(data as *mut ::core::ffi::c_void);
         };
+    }
     }
 }
 static consumed_filter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
@@ -3557,11 +3619,12 @@ static consumed_filter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> 
         label: b"consumed\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn consumed_filter_create(
+fn consumed_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     let mut fops: *const php_stream_filter_ops = ::core::ptr::null::<php_stream_filter_ops>();
     let mut data: *mut php_consumed_filter_data =
         ::core::ptr::null_mut::<php_consumed_filter_data>();
@@ -3588,6 +3651,7 @@ unsafe fn consumed_filter_create(
     (*data).offset = !(0 as ::core::ffi::c_int) as zend_off_t;
     fops = &raw const consumed_filter_ops as *const _;
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
+    }
 }
 static consumed_filter_factory: php_zend_helpers::SyncStatic<php_stream_filter_factory> = php_zend_helpers::SyncStatic({
     _php_stream_filter_factory {
@@ -3597,11 +3661,12 @@ static consumed_filter_factory: php_zend_helpers::SyncStatic<php_stream_filter_f
         ),
     }
 });
-unsafe fn php_dechunk(
+fn php_dechunk(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut data: *mut php_chunked_filter_data,
 ) -> size_t {
+    unsafe {
     let slice = if php_zend_type_core::value_is_zero(len) {
         &mut []
     } else {
@@ -3613,8 +3678,9 @@ unsafe fn php_dechunk(
     (*data).state = state as php_chunked_filter_state;
     (*data).chunk_size = chunk_size;
     out_len
+    }
 }
-unsafe fn php_chunked_filter(
+fn php_chunked_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -3622,6 +3688,7 @@ unsafe fn php_chunked_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
     let mut data: *mut php_chunked_filter_data =
@@ -3636,8 +3703,10 @@ unsafe fn php_chunked_filter(
         *bytes_consumed = consumed;
     }
     return PSFS_PASS_ON;
+    }
 }
-unsafe fn php_chunked_dtor(mut thisfilter: *mut php_stream_filter) {
+fn php_chunked_dtor(mut thisfilter: *mut php_stream_filter) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_chunked_filter_data =
             (*thisfilter).abstract_0.value.ptr as *mut php_chunked_filter_data;
@@ -3646,6 +3715,7 @@ unsafe fn php_chunked_dtor(mut thisfilter: *mut php_stream_filter) {
         } else {
             _efree(data as *mut ::core::ffi::c_void);
         };
+    }
     }
 }
 static chunked_filter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
@@ -3658,11 +3728,12 @@ static chunked_filter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> =
         label: b"dechunk\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn chunked_filter_create(
+fn chunked_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     let mut fops: *const php_stream_filter_ops = ::core::ptr::null::<php_stream_filter_ops>();
     let mut data: *mut php_chunked_filter_data = ::core::ptr::null_mut::<php_chunked_filter_data>();
     if strcasecmp(
@@ -3688,6 +3759,7 @@ unsafe fn chunked_filter_create(
     (*data).persistent = php_zend_type_core::value_is_nonzero(persistent);
     fops = &raw const chunked_filter_ops as *const _;
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
+    }
 }
 static chunked_filter_factory: php_zend_helpers::SyncStatic<php_stream_filter_factory> = php_zend_helpers::SyncStatic({
     _php_stream_filter_factory {

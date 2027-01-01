@@ -312,13 +312,14 @@ pub fn mbfl_filt_conv_uudec(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn mb_uuencode_to_wchar(
+fn mb_uuencode_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = *in_0;
     let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
     let mut out: *mut uint32_t = buf;
@@ -418,6 +419,7 @@ unsafe fn mb_uuencode_to_wchar(
     *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+    }
 }
 fn uuencode_six_bits(mut bits: ::core::ffi::c_uint) -> ::core::ffi::c_uchar {
     if bits == 0 as ::core::ffi::c_uint {
@@ -426,12 +428,13 @@ fn uuencode_six_bits(mut bits: ::core::ffi::c_uint) -> ::core::ffi::c_uchar {
         return bits.wrapping_add(32 as ::core::ffi::c_uint) as ::core::ffi::c_uchar;
     };
 }
-unsafe fn mb_wchar_to_uuencode(
+fn mb_wchar_to_uuencode(
     mut in_0: *mut uint32_t,
     mut len: size_t,
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
+    unsafe {
     let mut w_0: uint32_t = 0;
     let mut w2_1: uint32_t = 0;
     let mut w3_1: uint32_t = 0;
@@ -729,6 +732,7 @@ unsafe fn mb_wchar_to_uuencode(
         | (*buf).state & 1 as uint32_t;
     (*buf).out = out;
     (*buf).limit = limit;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const MBFL_ENCTYPE_SBCS: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
