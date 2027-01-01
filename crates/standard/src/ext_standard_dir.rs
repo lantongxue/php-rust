@@ -606,9 +606,9 @@ pub const PHP_STREAM_FLAG_NO_FCLOSE: ::core::ffi::c_int = 0x80 as ::core::ffi::c
 use php_zend_helpers::php_stream_zend_parse_arg_into_stream;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-pub static mut dir_globals: php_dir_globals = php_dir_globals {
+pub static dir_globals: php_zend_helpers::SyncCell<php_dir_globals> = php_zend_helpers::SyncCell::new(php_dir_globals {
     default_dir: ::core::ptr::null::<zend_resource>() as *mut zend_resource,
-};
+});
 static dir_class_entry_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static dir_class_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -647,19 +647,19 @@ unsafe fn dir_class_get_constructor(mut object: *mut zend_object) -> *mut zend_f
     return ::core::ptr::null_mut::<zend_function>();
 }
 unsafe fn php_set_default_dir(mut res: *mut zend_resource) {
-    if php_zend_type_core::ptr_is_present(dir_globals.default_dir.is_null()) {
-        zend_list_delete(dir_globals.default_dir);
+    if php_zend_type_core::ptr_is_present((*dir_globals.as_ptr()).default_dir.is_null()) {
+        zend_list_delete((*dir_globals.as_ptr()).default_dir);
     }
     if php_zend_type_core::ptr_is_present(res.is_null()) {
         zend_gc_addref(&mut (*res).gc);
     }
-    dir_globals.default_dir = res;
+    (*dir_globals.as_ptr()).default_dir = res;
 }
 pub unsafe fn zm_activate_dir(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    dir_globals.default_dir = ::core::ptr::null_mut::<zend_resource>();
+    (*dir_globals.as_ptr()).default_dir = ::core::ptr::null_mut::<zend_resource>();
     return SUCCESS;
 }
 pub unsafe fn zm_startup_dir(
@@ -805,11 +805,11 @@ unsafe fn _php_do_opendir(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     dirp = _php_stream_opendir(dirname, 0x8 as ::core::ffi::c_int, context);
@@ -863,11 +863,11 @@ unsafe fn php_dir_get_directory_stream_from_user_arg(
             b"Passing null is deprecated, instead the last opened directory stream should be provided\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_absent(dir_globals.default_dir.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*dir_globals.as_ptr()).default_dir.is_null()) {
             zend_type_error(b"No resource supplied\0" as *const u8 as *const ::core::ffi::c_char);
             return ::core::ptr::null_mut::<php_stream>();
         }
-        let mut res: *mut zend_resource = dir_globals.default_dir;
+        let mut res: *mut zend_resource = (*dir_globals.as_ptr()).default_dir;
         dir_stream = (*res).ptr as *mut php_stream;
     }
     if ((*dir_stream).flags & 0x40 as uint32_t != 0) == false
@@ -992,7 +992,7 @@ pub unsafe fn zif_closedir(
     }
     let mut res: *mut zend_resource = (*dirp).res;
     zend_list_close(res);
-    if res == dir_globals.default_dir {
+    if res == (*dir_globals.as_ptr()).default_dir {
         php_set_default_dir(::core::ptr::null_mut::<zend_resource>());
     }
 }
@@ -1014,7 +1014,7 @@ pub unsafe fn zim_Directory_close(
     }
     let mut res: *mut zend_resource = (*dirp).res;
     zend_list_close(res);
-    if res == dir_globals.default_dir {
+    if res == (*dir_globals.as_ptr()).default_dir {
         php_set_default_dir(::core::ptr::null_mut::<zend_resource>());
     }
 }
@@ -1905,11 +1905,11 @@ pub unsafe fn zif_scandir(
         } else {
             (if false {
                 ::core::ptr::null_mut::<php_stream_context>()
-            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                file_globals.default_context
+            } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                (*file_globals.as_ptr()).default_context
             } else {
-                file_globals.default_context = php_stream_context_alloc();
-                file_globals.default_context
+                (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                (*file_globals.as_ptr()).default_context
             }) as *mut ::core::ffi::c_void
         }) as *mut php_stream_context;
     }

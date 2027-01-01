@@ -618,7 +618,7 @@ pub unsafe fn uriNormalizeSyntaxExMmA(
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
@@ -1014,7 +1014,7 @@ pub unsafe fn uriMakeOwnerMmA(
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
@@ -1331,7 +1331,7 @@ pub unsafe fn uriMakeOwnerMmW(
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }

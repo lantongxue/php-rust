@@ -621,7 +621,7 @@ unsafe fn php_do_mcast_opt(
         if retval != -(2 as ::core::ffi::c_int) {
             let mut _err: ::core::ffi::c_int = *__errno_location();
             (*php_sock).error = _err;
-            sockets_globals.last_error = _err;
+            (*sockets_globals.as_ptr()).last_error = _err;
             if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -721,7 +721,7 @@ pub unsafe fn php_do_setsockopt_ip_mcast(
     if retval != 0 as ::core::ffi::c_int {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -814,7 +814,7 @@ pub unsafe fn php_do_setsockopt_ipv6_mcast(
     if retval != 0 as ::core::ffi::c_int {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),

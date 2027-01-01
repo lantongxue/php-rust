@@ -560,14 +560,14 @@ use php_zend_helpers::zend_memnstr;
 use php_zend_helpers::zend_string_tolower;
 
 pub const BROWSCAP_NUM_CONTAINS: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-static mut global_bdata: browser_data = browser_data {
+static global_bdata: php_zend_helpers::SyncCell<browser_data> = php_zend_helpers::SyncCell::new(browser_data {
     htab: ::core::ptr::null::<HashTable>() as *mut HashTable,
     kv: ::core::ptr::null::<browscap_kv>() as *mut browscap_kv,
     kv_used: 0,
     kv_size: 0,
     filename: [0; 4096],
-};
-pub static mut browscap_globals: zend_browscap_globals = _zend_browscap_globals {
+});
+pub static browscap_globals: php_zend_helpers::SyncCell<zend_browscap_globals> = php_zend_helpers::SyncCell::new(_zend_browscap_globals {
     activation_bdata: browser_data {
         htab: ::core::ptr::null::<HashTable>() as *mut HashTable,
         kv: ::core::ptr::null::<browscap_kv>() as *mut browscap_kv,
@@ -575,7 +575,7 @@ pub static mut browscap_globals: zend_browscap_globals = _zend_browscap_globals 
         kv_size: 0,
         filename: [0; 4096],
     },
-};
+});
 pub const DEFAULT_SECTION_NAME: [::core::ffi::c_char; 36] = { const __S: &[u8; 36] = b"Default Browser Capability Settings\0"; let mut __a = [0 as ::core::ffi::c_char; 36]; let mut __i = 0usize; while __i < 36 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn browscap_entry_dtor(mut zvalue: *mut zval) {
     let mut entry: *mut browscap_entry = (*zvalue).value.ptr as *mut browscap_entry;
@@ -669,7 +669,7 @@ unsafe fn browscap_intern_str(
     } else {
         interned = zend_string_copy(str as *mut zend_string) as *mut zend_string;
         if persistent {
-            interned = zend_new_interned_string.expect("non-null function pointer")(
+            interned = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
                 interned as *mut zend_string,
             ) as *mut zend_string;
         }
@@ -1006,7 +1006,7 @@ unsafe fn browscap_intern_str_ci(
             persistent,
         ) as *mut zend_string;
         if persistent {
-            interned = zend_new_interned_string.expect("non-null function pointer")(
+            interned = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
                 interned as *mut zend_string,
             ) as *mut zend_string;
         }
@@ -1352,7 +1352,7 @@ unsafe fn php_browscap_parser_cb(
                 );
             } else {
                 if persistent {
-                    pattern = zend_new_interned_string.expect("non-null function pointer")(
+                    pattern = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
                         zend_string_copy(pattern as *mut zend_string),
                     ) as *mut zend_string;
                     if php_zend_type_core::flags_any_set(zval_gc_flags((*pattern).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
@@ -1851,7 +1851,7 @@ pub unsafe fn OnChangeBrowscap(
     if stage == PHP_INI_STAGE_STARTUP {
         return SUCCESS as ::core::ffi::c_int;
     } else if stage == PHP_INI_STAGE_ACTIVATE {
-        let mut bdata: *mut browser_data = &raw mut browscap_globals.activation_bdata;
+        let mut bdata: *mut browser_data = &raw mut (*browscap_globals.as_ptr()).activation_bdata;
         if (*bdata).filename[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != '\0' as i32
         {
             browscap_bdata_dtor(bdata, false);
@@ -1881,7 +1881,7 @@ pub unsafe fn zm_startup_browscap(
     if php_zend_type_core::ptr_is_present(browscap.is_null())
         && php_zend_type_core::value_is_nonzero(*browscap.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
     {
-        if browscap_read_file(browscap, &raw mut global_bdata, php_zend_type_core::value_is_nonzero(true_0)) as ::core::ffi::c_int
+        if browscap_read_file(browscap, global_bdata.as_ptr(), php_zend_type_core::value_is_nonzero(true_0)) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
             return FAILURE;
@@ -1893,7 +1893,7 @@ pub unsafe fn zm_deactivate_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    let mut bdata: *mut browser_data = &raw mut browscap_globals.activation_bdata;
+    let mut bdata: *mut browser_data = &raw mut (*browscap_globals.as_ptr()).activation_bdata;
     if (*bdata).filename[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != '\0' as i32 {
         browscap_bdata_dtor(bdata, false);
     }
@@ -1903,7 +1903,7 @@ pub unsafe fn zm_shutdown_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    browscap_bdata_dtor(&raw mut global_bdata, true);
+    browscap_bdata_dtor(global_bdata.as_ptr(), true);
     return SUCCESS;
 }
 #[inline]
@@ -2466,11 +2466,11 @@ pub unsafe fn zif_get_browser(
         }
         return;
     }
-    if browscap_globals.activation_bdata.filename[0 as ::core::ffi::c_int as usize]
+    if (*browscap_globals.as_ptr()).activation_bdata.filename[0 as ::core::ffi::c_int as usize]
         as ::core::ffi::c_int
         != '\0' as i32
     {
-        bdata = &raw mut browscap_globals.activation_bdata;
+        bdata = &raw mut (*browscap_globals.as_ptr()).activation_bdata;
         if php_zend_type_core::ptr_is_absent((*bdata).htab.is_null()) {
             if browscap_read_file(
                 &raw mut (*bdata).filename as *mut ::core::ffi::c_char,
@@ -2484,7 +2484,7 @@ pub unsafe fn zif_get_browser(
             }
         }
     } else {
-        if php_zend_type_core::ptr_is_absent(global_bdata.htab.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*global_bdata.as_ptr()).htab.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -2493,7 +2493,7 @@ pub unsafe fn zif_get_browser(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        bdata = &raw mut global_bdata;
+        bdata = global_bdata.as_ptr();
     }
     if php_zend_type_core::ptr_is_absent(agent_name.is_null()) {
         let mut http_user_agent: *mut zval = ::core::ptr::null_mut::<zval>();

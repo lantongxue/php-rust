@@ -515,7 +515,7 @@ pub unsafe fn parse_packet_soap(
                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<zval>(),
-            soap_lang_en,
+            soap_lang_en.get(),
         );
         return false_0 != 0;
     }
@@ -528,7 +528,7 @@ pub unsafe fn parse_packet_soap(
                 as *mut ::core::ffi::c_char,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<zval>(),
-            soap_lang_en,
+            soap_lang_en.get(),
         );
         xmlFreeDoc(response);
         return false_0 != 0;
@@ -570,7 +570,7 @@ pub unsafe fn parse_packet_soap(
                         as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 xmlFreeDoc(response);
                 return false_0 != 0;
@@ -587,7 +587,7 @@ pub unsafe fn parse_packet_soap(
                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<zval>(),
-            soap_lang_en,
+            soap_lang_en.get(),
         );
         xmlFreeDoc(response);
         return false_0 != 0;
@@ -604,7 +604,7 @@ pub unsafe fn parse_packet_soap(
                     as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 ::core::ptr::null_mut::<zval>(),
-                soap_lang_en,
+                soap_lang_en.get(),
             );
             xmlFreeDoc(response);
             return false_0 != 0;
@@ -623,7 +623,7 @@ pub unsafe fn parse_packet_soap(
                         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 xmlFreeDoc(response);
                 return false_0 != 0;
@@ -640,7 +640,7 @@ pub unsafe fn parse_packet_soap(
                         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 xmlFreeDoc(response);
                 return false_0 != 0;
@@ -698,7 +698,7 @@ pub unsafe fn parse_packet_soap(
                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<zval>(),
-            soap_lang_en,
+            soap_lang_en.get(),
         );
         xmlFreeDoc(response);
         return false_0 != 0;
@@ -716,7 +716,7 @@ pub unsafe fn parse_packet_soap(
                         as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 xmlFreeDoc(response);
                 return false_0 != 0;
@@ -736,7 +736,7 @@ pub unsafe fn parse_packet_soap(
                         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 xmlFreeDoc(response);
                 return false_0 != 0;
@@ -753,7 +753,7 @@ pub unsafe fn parse_packet_soap(
                         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 xmlFreeDoc(response);
                 return false_0 != 0;
@@ -770,7 +770,7 @@ pub unsafe fn parse_packet_soap(
                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
             ::core::ptr::null_mut::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<zval>(),
-            soap_lang_en,
+            soap_lang_en.get(),
         );
         xmlFreeDoc(response);
         return false_0 != 0;
@@ -788,7 +788,7 @@ pub unsafe fn parse_packet_soap(
                         as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 xmlFreeDoc(response);
                 return false_0 != 0;
@@ -807,7 +807,7 @@ pub unsafe fn parse_packet_soap(
                             as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                         ::core::ptr::null_mut::<::core::ffi::c_char>(),
                         ::core::ptr::null_mut::<zval>(),
-                        soap_lang_en,
+                        soap_lang_en.get(),
                     );
                     xmlFreeDoc(response);
                     return false_0 != 0;
@@ -824,7 +824,7 @@ pub unsafe fn parse_packet_soap(
                             as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                         ::core::ptr::null_mut::<::core::ffi::c_char>(),
                         ::core::ptr::null_mut::<zval>(),
-                        soap_lang_en,
+                        soap_lang_en.get(),
                     );
                     xmlFreeDoc(response);
                     return false_0 != 0;

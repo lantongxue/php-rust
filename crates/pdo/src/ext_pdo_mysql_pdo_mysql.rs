@@ -1136,9 +1136,9 @@ pub(crate) unsafe fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut 
 }
 
 static pdo_mysql_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut pdo_mysql_globals: zend_pdo_mysql_globals = _zend_pdo_mysql_globals {
+pub static pdo_mysql_globals: php_zend_helpers::SyncCell<zend_pdo_mysql_globals> = php_zend_helpers::SyncCell::new(_zend_pdo_mysql_globals {
     default_socket: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
-};
+});
 unsafe fn pdo_mysql_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
         && instanceof_function((*(*zv).value.obj).ce, php_pdo_get_dbh_ce()) as ::core::ffi::c_int
@@ -1206,7 +1206,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut pdo_mysql_globals as *mut ::core::ffi::c_void,
+            mh_arg2: pdo_mysql_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"/tmp/mysql.sock\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1239,7 +1239,7 @@ pub unsafe fn zm_startup_pdo_mysql(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_pdo_mysql(&raw mut pdo_mysql_globals);
+        zm_globals_ctor_pdo_mysql(pdo_mysql_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -1463,7 +1463,7 @@ pub static mut pdo_mysql_module_entry: zend_module_entry = unsafe {
         info_func: Some(zm_info_pdo_mysql),
         version: PHP_PDO_MYSQL_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_pdo_mysql_globals>() as size_t,
-        globals_ptr: &raw const pdo_mysql_globals as *mut zend_pdo_mysql_globals
+        globals_ptr: (pdo_mysql_globals.as_ptr() as *const _) as *mut zend_pdo_mysql_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_pdo_mysql_globals, ()>,

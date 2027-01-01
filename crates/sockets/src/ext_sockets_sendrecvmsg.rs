@@ -401,7 +401,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 use php_zend_helpers::socket_from_obj;
 
 pub const KEY_RECVMSG_RET: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"recvmsg_ret\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut ancillary_registry: C2RustUnnamed_18 = C2RustUnnamed_18 {
+static ancillary_registry: php_zend_helpers::SyncCell<C2RustUnnamed_18> = php_zend_helpers::SyncCell::new(C2RustUnnamed_18 {
     initialized: 0,
     ht: _zend_array {
         gc: _zend_refcounted_h {
@@ -427,7 +427,7 @@ static mut ancillary_registry: C2RustUnnamed_18 = C2RustUnnamed_18 {
         nNextFreeElement: 0,
         pDestructor: None,
     },
-};
+});
 unsafe fn ancillary_registery_free_elem(mut el: *mut zval) {
     if true {
         free((*el).value.ptr);
@@ -447,9 +447,9 @@ unsafe fn init_ancillary_registry() {
         cmsg_level: 0,
         cmsg_type: 0,
     };
-    ancillary_registry.initialized = 1 as ::core::ffi::c_int;
+    (*ancillary_registry.as_ptr()).initialized = 1 as ::core::ffi::c_int;
     _zend_hash_init(
-        &raw mut ancillary_registry.ht,
+        &raw mut (*ancillary_registry.as_ptr()).ht,
         32 as uint32_t,
         Some(ancillary_registery_free_elem),
         true,
@@ -468,7 +468,7 @@ unsafe fn init_ancillary_registry() {
     key.cmsg_level = IPPROTO_IPV6 as ::core::ffi::c_int;
     key.cmsg_type = 50 as ::core::ffi::c_int;
     zend_hash_str_update_mem(
-        &raw mut ancillary_registry.ht,
+        &raw mut (*ancillary_registry.as_ptr()).ht,
         &raw mut key as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<anc_reg_key>() as size_t,
         &raw mut entry as *mut ::core::ffi::c_void,
@@ -488,7 +488,7 @@ unsafe fn init_ancillary_registry() {
     key.cmsg_level = IPPROTO_IPV6 as ::core::ffi::c_int;
     key.cmsg_type = 52 as ::core::ffi::c_int;
     zend_hash_str_update_mem(
-        &raw mut ancillary_registry.ht,
+        &raw mut (*ancillary_registry.as_ptr()).ht,
         &raw mut key as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<anc_reg_key>() as size_t,
         &raw mut entry as *mut ::core::ffi::c_void,
@@ -508,7 +508,7 @@ unsafe fn init_ancillary_registry() {
     key.cmsg_level = IPPROTO_IPV6 as ::core::ffi::c_int;
     key.cmsg_type = 67 as ::core::ffi::c_int;
     zend_hash_str_update_mem(
-        &raw mut ancillary_registry.ht,
+        &raw mut (*ancillary_registry.as_ptr()).ht,
         &raw mut key as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<anc_reg_key>() as size_t,
         &raw mut entry as *mut ::core::ffi::c_void,
@@ -528,7 +528,7 @@ unsafe fn init_ancillary_registry() {
     key.cmsg_level = 1 as ::core::ffi::c_int;
     key.cmsg_type = SCM_CREDENTIALS as ::core::ffi::c_int;
     zend_hash_str_update_mem(
-        &raw mut ancillary_registry.ht,
+        &raw mut (*ancillary_registry.as_ptr()).ht,
         &raw mut key as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<anc_reg_key>() as size_t,
         &raw mut entry as *mut ::core::ffi::c_void,
@@ -551,7 +551,7 @@ unsafe fn init_ancillary_registry() {
     key.cmsg_level = 1 as ::core::ffi::c_int;
     key.cmsg_type = SCM_RIGHTS as ::core::ffi::c_int;
     zend_hash_str_update_mem(
-        &raw mut ancillary_registry.ht,
+        &raw mut (*ancillary_registry.as_ptr()).ht,
         &raw mut key as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<anc_reg_key>() as size_t,
         &raw mut entry as *mut ::core::ffi::c_void,
@@ -559,9 +559,9 @@ unsafe fn init_ancillary_registry() {
     );
 }
 unsafe fn destroy_ancillary_registry() {
-    if php_zend_type_core::value_is_nonzero(ancillary_registry.initialized) {
-        zend_hash_destroy(&raw mut ancillary_registry.ht);
-        ancillary_registry.initialized = 0 as ::core::ffi::c_int;
+    if php_zend_type_core::value_is_nonzero((*ancillary_registry.as_ptr()).initialized) {
+        zend_hash_destroy(&raw mut (*ancillary_registry.as_ptr()).ht);
+        (*ancillary_registry.as_ptr()).initialized = 0 as ::core::ffi::c_int;
     }
 }
 #[no_mangle]
@@ -576,11 +576,11 @@ pub unsafe extern "C" fn get_ancillary_reg_entry(
     let mut entry: *mut ancillary_reg_entry = ::core::ptr::null_mut::<
         ancillary_reg_entry,
     >();
-    if php_zend_type_core::value_is_zero(ancillary_registry.initialized) {
+    if php_zend_type_core::value_is_zero((*ancillary_registry.as_ptr()).initialized) {
         init_ancillary_registry();
     }
     entry = zend_hash_str_find_ptr(
-        &raw mut ancillary_registry.ht,
+        &raw mut (*ancillary_registry.as_ptr()).ht,
         &raw mut key as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<anc_reg_key>() as size_t,
     ) as *mut ancillary_reg_entry;
@@ -665,7 +665,7 @@ pub unsafe fn zif_socket_sendmsg(
     } else {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -796,7 +796,7 @@ pub unsafe fn zif_socket_recvmsg(
         (*__z).value.lval = res as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
     } else {
-        sockets_globals.last_error = *__errno_location();
+        (*sockets_globals.as_ptr()).last_error = *__errno_location();
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -964,7 +964,7 @@ pub unsafe fn php_do_setsockopt_ipv6_rfc3542(
             if retval != 0 as ::core::ffi::c_int {
                 let mut _err: ::core::ffi::c_int = *__errno_location();
                 (*php_sock).error = _err;
-                sockets_globals.last_error = _err;
+                (*sockets_globals.as_ptr()).last_error = _err;
                 if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1026,7 +1026,7 @@ pub unsafe fn php_do_getsockopt_ipv6_rfc3542(
     if res != 0 as ::core::ffi::c_int {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),

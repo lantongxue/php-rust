@@ -395,7 +395,7 @@ pub static mut sysvshm_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub static mut php_sysvshm: sysvshm_module = sysvshm_module { init_mem: 0 };
+pub static php_sysvshm: php_zend_helpers::SyncCell<sysvshm_module> = php_zend_helpers::SyncCell::new(sysvshm_module { init_mem: 0 });
 pub unsafe fn zm_startup_sysvshm(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -426,10 +426,10 @@ pub unsafe fn zm_startup_sysvshm(
     );
     if cfg_get_long(
         b"sysvshm.init_mem\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut php_sysvshm.init_mem,
+        &raw mut (*php_sysvshm.as_ptr()).init_mem,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        php_sysvshm.init_mem = 10000 as zend_long;
+        (*php_sysvshm.as_ptr()).init_mem = 10000 as zend_long;
     }
     return SUCCESS;
 }
@@ -495,7 +495,7 @@ pub unsafe fn zif_shm_attach(
         return;
     }
     if shm_size_is_null {
-        shm_size = php_sysvshm.init_mem;
+        shm_size = (*php_sysvshm.as_ptr()).init_mem;
     }
     if shm_size < 1 as zend_long {
         zend_argument_value_error(

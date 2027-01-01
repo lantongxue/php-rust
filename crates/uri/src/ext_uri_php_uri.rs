@@ -6663,8 +6663,7 @@ static class_Uri_Rfc3986_Uri_methods: php_zend_helpers::SyncStatic<[zend_functio
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_Uri_WhatWg_InvalidUrlException_methods: [zend_function_entry; 2] =
-    [_zend_function_entry {
+static class_Uri_WhatWg_InvalidUrlException_methods: php_zend_helpers::SyncCell<[zend_function_entry; 2]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -6672,9 +6671,8 @@ static mut class_Uri_WhatWg_InvalidUrlException_methods: [zend_function_entry; 2
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
-static mut class_Uri_WhatWg_UrlValidationError_methods: [zend_function_entry; 2] =
-    [_zend_function_entry {
+    }; 2]);
+static class_Uri_WhatWg_UrlValidationError_methods: php_zend_helpers::SyncCell<[zend_function_entry; 2]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -6682,7 +6680,7 @@ static mut class_Uri_WhatWg_UrlValidationError_methods: [zend_function_entry; 2]
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
+    }; 2]);
 static class_Uri_WhatWg_Url_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 27]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"parse\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7888,7 +7886,7 @@ unsafe fn register_class_Uri_WhatWg_InvalidUrlException(
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_Uri_WhatWg_InvalidUrlException_methods
+    ce.info.internal.builtin_functions = (class_Uri_WhatWg_InvalidUrlException_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -8220,7 +8218,7 @@ unsafe fn register_class_Uri_WhatWg_UrlValidationError() -> *mut zend_class_entr
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_Uri_WhatWg_UrlValidationError_methods
+    ce.info.internal.builtin_functions = (class_Uri_WhatWg_UrlValidationError_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -8492,7 +8490,7 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe fn run_static_initializers() {
-    class_Uri_WhatWg_UrlValidationError_methods = [
+    class_Uri_WhatWg_UrlValidationError_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -8517,8 +8515,8 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    class_Uri_WhatWg_InvalidUrlException_methods = [
+    ]);
+    class_Uri_WhatWg_InvalidUrlException_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -8543,7 +8541,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

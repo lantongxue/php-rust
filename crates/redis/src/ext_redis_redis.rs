@@ -1789,9 +1789,9 @@ static redis_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 5]> = php_zend
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-pub static mut redis_globals: zend_redis_globals = _zend_redis_globals {
+pub static redis_globals: php_zend_helpers::SyncCell<zend_redis_globals> = php_zend_helpers::SyncCell::new(_zend_redis_globals {
     salt: [0; 65],
-};
+});
 pub static redis_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
@@ -1814,7 +1814,7 @@ pub static redis_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = p
         ),
         version: PHP_REDIS_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_redis_globals>() as size_t,
-        globals_ptr: &raw const redis_globals as *mut zend_redis_globals
+        globals_ptr: (redis_globals.as_ptr() as *const _) as *mut zend_redis_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: None,
         globals_dtor: None,
@@ -2774,11 +2774,11 @@ pub unsafe fn zm_startup_redis(
     gettimeofday(&raw mut tv, NULL_1);
     srand((tv.tv_usec as __time_t * tv.tv_sec) as ::core::ffi::c_uint);
     redis_random_hex_bytes(
-        &raw mut redis_globals.salt as *mut ::core::ffi::c_char,
+        &raw mut (*redis_globals.as_ptr()).salt as *mut ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 65]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
-    redis_globals
+    redis_globals.get()
         .salt[(::core::mem::size_of::<[::core::ffi::c_char; 65]>() as usize)
         .wrapping_sub(1 as usize) as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
@@ -2805,8 +2805,8 @@ pub unsafe fn zm_startup_redis(
     redis_exception_ce.set(register_class_RedisException(spl_ce_RuntimeException.get()));
     redis_bless_scan_register();
     if redis_first_minit {
-        php_session_register_module(&raw mut ps_mod_redis);
-        php_session_register_module(&raw mut ps_mod_redis_cluster);
+        php_session_register_module(ps_mod_redis.as_ptr());
+        php_session_register_module(ps_mod_redis_cluster.as_ptr());
     }
     if redis_first_minit {
     le_redis_pconnect.set(zend_register_list_destructors_ex(

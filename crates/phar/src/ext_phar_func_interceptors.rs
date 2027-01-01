@@ -533,11 +533,11 @@ pub unsafe fn zif_phar_opendir(
                             } else {
                                 (if false {
                                     ::core::ptr::null_mut::<php_stream_context>()
-                                } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                                    file_globals.default_context
+                                } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                                    (*file_globals.as_ptr()).default_context
                                 } else {
-                                    file_globals.default_context = php_stream_context_alloc();
-                                    file_globals.default_context
+                                    (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                                    (*file_globals.as_ptr()).default_context
                                 }) as *mut ::core::ffi::c_void
                             }) as *mut php_stream_context;
                         }
@@ -758,11 +758,11 @@ pub unsafe fn zif_phar_file_get_contents(
                             } else {
                                 (if false {
                                     ::core::ptr::null_mut::<php_stream_context>()
-                                } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                                    file_globals.default_context
+                                } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                                    (*file_globals.as_ptr()).default_context
                                 } else {
-                                    file_globals.default_context = php_stream_context_alloc();
-                                    file_globals.default_context
+                                    (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                                    (*file_globals.as_ptr()).default_context
                                 }) as *mut ::core::ffi::c_void
                             }) as *mut php_stream_context;
                         }
@@ -888,11 +888,11 @@ pub unsafe fn zif_phar_readfile(
                         } else {
                             (if false {
                                 ::core::ptr::null_mut::<php_stream_context>()
-                            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                                file_globals.default_context
+                            } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                                (*file_globals.as_ptr()).default_context
                             } else {
-                                file_globals.default_context = php_stream_context_alloc();
-                                file_globals.default_context
+                                (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                                (*file_globals.as_ptr()).default_context
                             }) as *mut ::core::ffi::c_void
                         }) as *mut php_stream_context;
                         stream = _php_stream_open_wrapper_ex(
@@ -979,11 +979,11 @@ pub unsafe fn zif_phar_fopen(
                         } else {
                             (if false {
                                 ::core::ptr::null_mut::<php_stream_context>()
-                            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                                file_globals.default_context
+                            } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                                (*file_globals.as_ptr()).default_context
                             } else {
-                                file_globals.default_context = php_stream_context_alloc();
-                                file_globals.default_context
+                                (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                                (*file_globals.as_ptr()).default_context
                             }) as *mut ::core::ffi::c_void
                         }) as *mut php_stream_context;
                         stream = _php_stream_open_wrapper_ex(
@@ -3254,7 +3254,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     phar_globals.orig_readfile = None;
     phar_globals.intercepted = false;
 }
-static mut phar_orig_functions: _phar_orig_functions = _phar_orig_functions {
+static phar_orig_functions: php_zend_helpers::SyncCell<_phar_orig_functions> = php_zend_helpers::SyncCell::new(_phar_orig_functions {
     orig_fopen: None,
     orig_file_get_contents: None,
     orig_is_file: None,
@@ -3277,54 +3277,54 @@ static mut phar_orig_functions: _phar_orig_functions = _phar_orig_functions {
     orig_lstat: None,
     orig_readfile: None,
     orig_stat: None,
-};
+});
 pub unsafe fn phar_save_orig_functions() {
-    phar_orig_functions.orig_fopen = phar_globals.orig_fopen;
-    phar_orig_functions.orig_file_get_contents = phar_globals.orig_file_get_contents;
-    phar_orig_functions.orig_is_file = phar_globals.orig_is_file;
-    phar_orig_functions.orig_is_link = phar_globals.orig_is_link;
-    phar_orig_functions.orig_is_dir = phar_globals.orig_is_dir;
-    phar_orig_functions.orig_opendir = phar_globals.orig_opendir;
-    phar_orig_functions.orig_file_exists = phar_globals.orig_file_exists;
-    phar_orig_functions.orig_fileperms = phar_globals.orig_fileperms;
-    phar_orig_functions.orig_fileinode = phar_globals.orig_fileinode;
-    phar_orig_functions.orig_filesize = phar_globals.orig_filesize;
-    phar_orig_functions.orig_fileowner = phar_globals.orig_fileowner;
-    phar_orig_functions.orig_filegroup = phar_globals.orig_filegroup;
-    phar_orig_functions.orig_fileatime = phar_globals.orig_fileatime;
-    phar_orig_functions.orig_filemtime = phar_globals.orig_filemtime;
-    phar_orig_functions.orig_filectime = phar_globals.orig_filectime;
-    phar_orig_functions.orig_filetype = phar_globals.orig_filetype;
-    phar_orig_functions.orig_is_writable = phar_globals.orig_is_writable;
-    phar_orig_functions.orig_is_readable = phar_globals.orig_is_readable;
-    phar_orig_functions.orig_is_executable = phar_globals.orig_is_executable;
-    phar_orig_functions.orig_lstat = phar_globals.orig_lstat;
-    phar_orig_functions.orig_readfile = phar_globals.orig_readfile;
-    phar_orig_functions.orig_stat = phar_globals.orig_stat;
+    (*phar_orig_functions.as_ptr()).orig_fopen = phar_globals.orig_fopen;
+    (*phar_orig_functions.as_ptr()).orig_file_get_contents = phar_globals.orig_file_get_contents;
+    (*phar_orig_functions.as_ptr()).orig_is_file = phar_globals.orig_is_file;
+    (*phar_orig_functions.as_ptr()).orig_is_link = phar_globals.orig_is_link;
+    (*phar_orig_functions.as_ptr()).orig_is_dir = phar_globals.orig_is_dir;
+    (*phar_orig_functions.as_ptr()).orig_opendir = phar_globals.orig_opendir;
+    (*phar_orig_functions.as_ptr()).orig_file_exists = phar_globals.orig_file_exists;
+    (*phar_orig_functions.as_ptr()).orig_fileperms = phar_globals.orig_fileperms;
+    (*phar_orig_functions.as_ptr()).orig_fileinode = phar_globals.orig_fileinode;
+    (*phar_orig_functions.as_ptr()).orig_filesize = phar_globals.orig_filesize;
+    (*phar_orig_functions.as_ptr()).orig_fileowner = phar_globals.orig_fileowner;
+    (*phar_orig_functions.as_ptr()).orig_filegroup = phar_globals.orig_filegroup;
+    (*phar_orig_functions.as_ptr()).orig_fileatime = phar_globals.orig_fileatime;
+    (*phar_orig_functions.as_ptr()).orig_filemtime = phar_globals.orig_filemtime;
+    (*phar_orig_functions.as_ptr()).orig_filectime = phar_globals.orig_filectime;
+    (*phar_orig_functions.as_ptr()).orig_filetype = phar_globals.orig_filetype;
+    (*phar_orig_functions.as_ptr()).orig_is_writable = phar_globals.orig_is_writable;
+    (*phar_orig_functions.as_ptr()).orig_is_readable = phar_globals.orig_is_readable;
+    (*phar_orig_functions.as_ptr()).orig_is_executable = phar_globals.orig_is_executable;
+    (*phar_orig_functions.as_ptr()).orig_lstat = phar_globals.orig_lstat;
+    (*phar_orig_functions.as_ptr()).orig_readfile = phar_globals.orig_readfile;
+    (*phar_orig_functions.as_ptr()).orig_stat = phar_globals.orig_stat;
 }
 pub unsafe fn phar_restore_orig_functions() {
-    phar_globals.orig_fopen = phar_orig_functions.orig_fopen;
-    phar_globals.orig_file_get_contents = phar_orig_functions.orig_file_get_contents;
-    phar_globals.orig_is_file = phar_orig_functions.orig_is_file;
-    phar_globals.orig_is_link = phar_orig_functions.orig_is_link;
-    phar_globals.orig_is_dir = phar_orig_functions.orig_is_dir;
-    phar_globals.orig_opendir = phar_orig_functions.orig_opendir;
-    phar_globals.orig_file_exists = phar_orig_functions.orig_file_exists;
-    phar_globals.orig_fileperms = phar_orig_functions.orig_fileperms;
-    phar_globals.orig_fileinode = phar_orig_functions.orig_fileinode;
-    phar_globals.orig_filesize = phar_orig_functions.orig_filesize;
-    phar_globals.orig_fileowner = phar_orig_functions.orig_fileowner;
-    phar_globals.orig_filegroup = phar_orig_functions.orig_filegroup;
-    phar_globals.orig_fileatime = phar_orig_functions.orig_fileatime;
-    phar_globals.orig_filemtime = phar_orig_functions.orig_filemtime;
-    phar_globals.orig_filectime = phar_orig_functions.orig_filectime;
-    phar_globals.orig_filetype = phar_orig_functions.orig_filetype;
-    phar_globals.orig_is_writable = phar_orig_functions.orig_is_writable;
-    phar_globals.orig_is_readable = phar_orig_functions.orig_is_readable;
-    phar_globals.orig_is_executable = phar_orig_functions.orig_is_executable;
-    phar_globals.orig_lstat = phar_orig_functions.orig_lstat;
-    phar_globals.orig_readfile = phar_orig_functions.orig_readfile;
-    phar_globals.orig_stat = phar_orig_functions.orig_stat;
+    phar_globals.orig_fopen = (*phar_orig_functions.as_ptr()).orig_fopen;
+    phar_globals.orig_file_get_contents = (*phar_orig_functions.as_ptr()).orig_file_get_contents;
+    phar_globals.orig_is_file = (*phar_orig_functions.as_ptr()).orig_is_file;
+    phar_globals.orig_is_link = (*phar_orig_functions.as_ptr()).orig_is_link;
+    phar_globals.orig_is_dir = (*phar_orig_functions.as_ptr()).orig_is_dir;
+    phar_globals.orig_opendir = (*phar_orig_functions.as_ptr()).orig_opendir;
+    phar_globals.orig_file_exists = (*phar_orig_functions.as_ptr()).orig_file_exists;
+    phar_globals.orig_fileperms = (*phar_orig_functions.as_ptr()).orig_fileperms;
+    phar_globals.orig_fileinode = (*phar_orig_functions.as_ptr()).orig_fileinode;
+    phar_globals.orig_filesize = (*phar_orig_functions.as_ptr()).orig_filesize;
+    phar_globals.orig_fileowner = (*phar_orig_functions.as_ptr()).orig_fileowner;
+    phar_globals.orig_filegroup = (*phar_orig_functions.as_ptr()).orig_filegroup;
+    phar_globals.orig_fileatime = (*phar_orig_functions.as_ptr()).orig_fileatime;
+    phar_globals.orig_filemtime = (*phar_orig_functions.as_ptr()).orig_filemtime;
+    phar_globals.orig_filectime = (*phar_orig_functions.as_ptr()).orig_filectime;
+    phar_globals.orig_filetype = (*phar_orig_functions.as_ptr()).orig_filetype;
+    phar_globals.orig_is_writable = (*phar_orig_functions.as_ptr()).orig_is_writable;
+    phar_globals.orig_is_readable = (*phar_orig_functions.as_ptr()).orig_is_readable;
+    phar_globals.orig_is_executable = (*phar_orig_functions.as_ptr()).orig_is_executable;
+    phar_globals.orig_lstat = (*phar_orig_functions.as_ptr()).orig_lstat;
+    phar_globals.orig_readfile = (*phar_orig_functions.as_ptr()).orig_readfile;
+    phar_globals.orig_stat = (*phar_orig_functions.as_ptr()).orig_stat;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

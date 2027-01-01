@@ -331,14 +331,14 @@ pub struct CliShellCallbacks {
     pub cli_shell_run: php_zend_layout::OptRustFn0<::core::ffi::c_int>,
 }
 
-pub static mut CLI_SHELL_CALLBACKS: CliShellCallbacks = CliShellCallbacks {
+pub static CLI_SHELL_CALLBACKS: php_zend_helpers::SyncCell<CliShellCallbacks> = php_zend_helpers::SyncCell::new(CliShellCallbacks {
     cli_shell_write: None,
     cli_shell_ub_write: None,
     cli_shell_run: None,
-};
+});
 
 pub extern "C" fn php_cli_get_shell_callbacks() -> *mut CliShellCallbacks {
-    &raw mut CLI_SHELL_CALLBACKS
+    CLI_SHELL_CALLBACKS.as_ptr()
 }
 
 unsafe fn capture_write(s: *const c_char, len: usize) -> usize {
@@ -357,13 +357,13 @@ unsafe fn capture_write(s: *const c_char, len: usize) -> usize {
         && !CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
         && crate::zend_type_core::value_is_positive(len)
     {
-        if let Some(ub) = CLI_SHELL_CALLBACKS.cli_shell_ub_write {
+        if let Some(ub) = (*CLI_SHELL_CALLBACKS.as_ptr()).cli_shell_ub_write {
             let wrote = ub(s, len);
             if wrote != usize::MAX {
                 return wrote;
             }
         }
-        if let Some(write) = CLI_SHELL_CALLBACKS.cli_shell_write {
+        if let Some(write) = (*CLI_SHELL_CALLBACKS.as_ptr()).cli_shell_write {
             write(s, len);
         }
     }
@@ -837,19 +837,19 @@ struct CliServerGlobals {
     color: bool,
 }
 
-static mut CLI_SERVER_GLOBALS: CliServerGlobals = CliServerGlobals { color: false };
+static CLI_SERVER_GLOBALS: php_zend_helpers::SyncCell<CliServerGlobals> = php_zend_helpers::SyncCell::new(CliServerGlobals { color: false });
 
 /// Round 54: read the cli_server.color ini value for the access log
 /// (php_cli_server_log_response colors the line when
 /// CLI_SERVER_G(color) is on AND stdout is a tty —
 /// sapi/cli/php_cli_server.c:1208).
 pub unsafe fn cli_server_color() -> bool {
-    CLI_SERVER_GLOBALS.color
+    (*CLI_SERVER_GLOBALS.as_ptr()).color
 }
 
 /// Round 35: the cli_server ini table (sapi/cli/php_cli_server.c:469-471):
 /// one boolean entry, cli_server.color, default "0" (Off),
-/// PHP_INI_ALL, OnUpdateBool into CLI_SERVER_GLOBALS.color, boolean
+/// PHP_INI_ALL, OnUpdateBool into (*CLI_SERVER_GLOBALS.as_ptr()).color, boolean
 /// displayer. The trailing all-zero entry is the terminator, like
 /// every translated table.
 static CLI_SERVER_INI_ENTRIES: php_zend_helpers::SyncStatic<[zi::zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
@@ -857,7 +857,7 @@ static CLI_SERVER_INI_ENTRIES: php_zend_helpers::SyncStatic<[zi::zend_ini_entry_
         name: b"cli_server.color\0" as *const u8 as *const c_char,
         on_modify: Some(zi::OnUpdateBool),
         mh_arg1: 0 as *mut ::core::ffi::c_void,
-        mh_arg2: &raw mut CLI_SERVER_GLOBALS as *mut ::core::ffi::c_void,
+        mh_arg2: CLI_SERVER_GLOBALS.as_ptr() as *mut ::core::ffi::c_void,
         mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
         value: b"0\0" as *const u8 as *const c_char,
         displayer: Some(zi::zend_ini_boolean_displayer_cb),
@@ -1190,7 +1190,7 @@ fn normalize_ini_bool_word(value: &str) -> Option<String> {
 /// returns without registering and leaks the opened streams — the
 /// path is unreachable in practice (fds 0/1/2 always exist).
 /// Round 505: C's static s_in_process (php_cli.c:528,555).
-static mut S_IN_PROCESS: *mut ms::php_stream = std::ptr::null_mut();
+static S_IN_PROCESS: php_zend_helpers::SyncCell<*mut ms::php_stream> = php_zend_helpers::SyncCell::new(std::ptr::null_mut());
 
 /// Round 505: php_auto_globals_create_globals (Zend/zend.c:918) —
 /// $GLOBALS is registered as an auto-global but no variable is
@@ -1243,7 +1243,7 @@ unsafe fn cli_register_file_handles() {
     // sees the stream buffer the line reader already filled
     // (sapi/cli/tests/010.phpt). The harness loop used std::io
     // separately, so the script saw EOF and the loop ran per line.
-    S_IN_PROCESS = s_in;
+    S_IN_PROCESS.set(s_in);
     // php_stream_to_zval + zend_register_constant, one per handle.
     // The zval/resource/string types are each module's own
     // layout-identical copies — transmute across (established
@@ -2233,7 +2233,7 @@ pub unsafe fn request_startup() {
         // reallocs it, and realloc on the static const would
         // crash. Nothing frees it in tests (process lifetime).
         z::zend_version_info.set(libc::strdup(z::ZEND_CORE_VERSION_INFO.as_ptr()));
-        z::zend_version_info_length = 57;
+        z::zend_version_info_length.set(57);
         // Round 517: the OPcache Zend-extension entry is the real
         // translated one now. C registers it in the module MINIT
         // (zm_startup_zend_accelerator -> start_accel_extension) and
@@ -2254,11 +2254,11 @@ pub unsafe fn request_startup() {
     // with the html_errors ini, which the CLI forces to 0 via
     // HARDCODED_INI) and passes the table to
     // zend_set_utility_values. The harness never runs
-    // php_module_startup, so zend_uv.html_errors stayed false and
+    // php_module_startup, so (*zend_uv.as_ptr()).html_errors stayed false and
     // the highlight.* ini displayer (zend_ini_color_displayer_cb)
     // printed the bare values instead of the oracle's
     // `<span style="color: ...">...</span>` in phpinfo().
-    z::zend_uv.html_errors = true;
+    (*z::zend_uv.as_ptr()).html_errors = true;
     // Round 19 (reflection agent — unblocks verification): the
     // `zend_printf_to_smart_str` / `zend_printf_to_smart_string`
     // wiring (round 8, moved up from the zend_startup wiring
@@ -2518,7 +2518,7 @@ pub unsafe fn request_startup() {
         // Once but left the later Once-block calls in place, so the
         // clobber survived — the later calls are removed below.
         mn::zm_globals_ctor_mysqlnd(&raw mut mn::mysqlnd_globals);
-        mi::zm_globals_ctor_mysqli(&raw mut mi::mysqli_globals);
+        mi::zm_globals_ctor_mysqli(mi::mysqli_globals.as_ptr());
         // Round 36: sqlite3 (memset-zero) + mbstring GINITs, same
         // round-33 rule — before any ini registration below, since
         // registration fires each entry's on_modify with its
@@ -2526,26 +2526,26 @@ pub unsafe fn request_startup() {
         // (language, internal_encoding NULL, http_output pass,
         // filter_illegal_mode/substchar) that the on_modify
         // handlers then refine.
-        sq::zm_globals_ctor_sqlite3(&raw mut sq::sqlite3_globals);
+        sq::zm_globals_ctor_sqlite3(sq::sqlite3_globals.as_ptr());
         // Round 488: zlib GINIT, same round-33 rule.
-        zb::zm_globals_ctor_zlib(&raw mut zb::zlib_globals);
+        zb::zm_globals_ctor_zlib(zb::zlib_globals.as_ptr());
         // Round 489: session GINIT (zm_globals_ctor_ps), same rule.
         sess::zm_globals_ctor_ps(&raw mut sess::ps_globals);
         // Round 490: sockets GINIT, same rule.
-        sock::zm_globals_ctor_sockets(&raw mut sock::sockets_globals);
+        sock::zm_globals_ctor_sockets(sock::sockets_globals.as_ptr());
         // Round 491: libxml GINIT, same rule.
-        lx::zm_globals_ctor_libxml(&raw mut lx::libxml_globals);
+        lx::zm_globals_ctor_libxml(lx::libxml_globals.as_ptr());
         // Round 492: xml GINIT (default_encoding = "UTF-8"), same rule.
-        xm::zm_globals_ctor_xml(&raw mut xm::xml_globals);
+        xm::zm_globals_ctor_xml(xm::xml_globals.as_ptr());
         mb::zm_globals_ctor_mbstring(&raw mut mb::mbstring_globals);
         // Round 496: openssl GINIT, same round-33 rule (creates the
         // custom libctx; openssl.libctx on_modify reads it).
-        ossl::zm_globals_ctor_openssl(&raw mut ossl::openssl_globals);
+        ossl::zm_globals_ctor_openssl(ossl::openssl_globals.as_ptr());
         // Round 497: curl GINIT, same round-33 rule (inits the
         // persistent_curlsh hash for CurlSharePersistentHandle).
-        cu::zm_globals_ctor_curl(&raw mut cu::curl_globals);
+        cu::zm_globals_ctor_curl(cu::curl_globals.as_ptr());
         // Round 499: dom GINIT (suppress_warnings = false), same rule.
-        dom::zm_globals_ctor_dom(&raw mut dom::dom_globals);
+        dom::zm_globals_ctor_dom(dom::dom_globals.as_ptr());
         // Round 508: filter globals ctor (php_filter_init_globals,
         // called from ZEND_INIT_MODULE_GLOBALS in the C MINIT;
         // stripped from the per-request MINIT), same round-33
@@ -2562,11 +2562,11 @@ pub unsafe fn request_startup() {
         // round-33 rule — NULLs input/output/internal_encoding
         // before ini registration, whose on_modify handlers
         // write them.
-        icv::zm_globals_ctor_iconv(&raw mut icv::iconv_globals);
+        icv::zm_globals_ctor_iconv(icv::iconv_globals.as_ptr());
         // Round 513: gmp GINIT (zm_globals_ctor_gmp), same
         // round-33 rule — mpz_init the three zpp_arg slots;
         // no ini entries read them, but the functions do.
-        gmp::zm_globals_ctor_gmp(&raw mut gmp::gmp_globals);
+        gmp::zm_globals_ctor_gmp(gmp::gmp_globals.as_ptr());
         // Round 518: intl GINIT (zm_globals_ctor_intl, memset 0),
         // same round-33 rule — before ini registration, whose
         // on_modify handlers write default_locale/error_level/
@@ -2579,46 +2579,46 @@ pub unsafe fn request_startup() {
         // called php_json_encode() (which reads
         // JSON_G(encode_max_depth)) and every array/object lost
         // its closing bracket to the depth check.
-        js::zm_globals_ctor_json(&raw mut js::json_globals);
+        js::zm_globals_ctor_json(js::json_globals.as_ptr());
         // Round 526: pcntl GINIT (memset 0) + posix GINIT
         // (last_error = 0), same round-33 rule. Neither module
         // has ini entries (probed --ri: support row only).
         #[cfg(unix)]
         {
-            pcntl::zm_globals_ctor_pcntl(&raw mut pcntl::pcntl_globals);
-            posix::zm_globals_ctor_posix(&raw mut posix::posix_globals);
+            pcntl::zm_globals_ctor_pcntl(pcntl::pcntl_globals.as_ptr());
+            posix::zm_globals_ctor_posix(posix::posix_globals.as_ptr());
         }
         // Round 527: exif GINIT (NULLs the six encoding pointers +
         // tag_table_cache), same round-33 rule — before ini
         // registration, whose OnUpdateEncode/Decode handlers write
         // the defaults. calendar/sodium have no globals/ini.
-        exif::zm_globals_ctor_exif(&raw mut exif::exif_globals);
+        exif::zm_globals_ctor_exif(exif::exif_globals.as_ptr());
         // Round 528: ldap GINIT (num_links = 0) + pgsql GINIT
         // (memset, persistent connections hash, 10 type-regex
         // strings), same round-33 rule — before ini registration,
         // whose on_modify handlers write max_links/allow_persistent
         // etc. pdo_pgsql has no globals/ini.
-        ldap::zm_globals_ctor_ldap(&raw mut ldap::ldap_globals);
-        pgsql::zm_globals_ctor_pgsql(&raw mut pgsql::pgsql_globals);
+        ldap::zm_globals_ctor_ldap(ldap::ldap_globals.as_ptr());
+        pgsql::zm_globals_ctor_pgsql(pgsql::pgsql_globals.as_ptr());
         // Round 529: bcmath GINIT (bc_precision = 0, arena NULL,
         // bc_init_numbers() allocates the persistent _zero_/
         // _one_/_two_ bc_nums), same round-33 rule — before ini
         // registration, whose OnUpdateScale handler writes
         // bc_precision. Once only: re-running it would leak and
         // replace the persistent numbers.
-        bcmath::zm_globals_ctor_bcmath(&raw mut bcmath::bcmath_globals);
+        bcmath::zm_globals_ctor_bcmath(bcmath::bcmath_globals.as_ptr());
         // Round 531: soap GINIT (php_soap_init_globals: typemap/
         // error_code/sdl/encoding NULL, soap_version SOAP_1_1,
         // mem_cache NULL, decode_depth 0), same round-33 rule —
         // before ini registration, whose OnUpdate handlers write
         // cache_enabled/cache_dir/cache_ttl/cache_mode/cache_limit.
-        soap::php_soap_init_globals(&raw mut soap::soap_globals);
+        soap::php_soap_init_globals(soap::soap_globals.as_ptr());
         // Round 534: dba GINIT (default_handler = "",
         // default_hptr NULL, persistent connections hash),
         // same round-33 rule — before ini registration, whose
         // OnUpdateDefaultHandler writes default_handler/
         // default_hptr.
-        dba::zm_globals_ctor_dba(&raw mut dba::dba_globals);
+        dba::zm_globals_ctor_dba(dba::dba_globals.as_ptr());
         // Round 535: ffi GINIT (memset + persistent predefined-
         // types hash), same round-33 rule — before ini
         // registration, whose OnUpdateFFIEnable/OnUpdateString
@@ -2632,20 +2632,20 @@ pub unsafe fn request_startup() {
         // defaultbinmode/check_persistent/default_cursortype.
         // Once only: re-running it would re-init the hash and
         // drop live persistent connections.
-        odbc::zm_globals_ctor_odbc(&raw mut odbc::odbc_globals);
+        odbc::zm_globals_ctor_odbc(odbc::odbc_globals.as_ptr());
         // Round 539: snmp GINIT (valueretrieval =
         // SNMP_VALUE_LIBRARY), same round-33 rule. No ini
         // entries (probed --ri: NET-SNMP support/version rows
         // only). Once only: C has no RINIT, so a value set by
         // snmp_set_valueretrieval persists across requests.
-        snmp::zm_globals_ctor_snmp(&raw mut snmp::snmp_globals);
+        snmp::zm_globals_ctor_snmp(snmp::snmp_globals.as_ptr());
         // Round 541: pdo_dblib GINIT (memset 0 + err.sqlstate
         // points at the globals sqlstate buffer), same round-33
         // rule. No ini entries (probed --ri: PDO Driver for
         // FreeTDS/Sybase DB-lib + Flavour freetds rows only).
         // Once only: re-running it would orphan the error
         // strings RSHUTDOWN frees.
-        pdodblib::zm_globals_ctor_dblib(&raw mut pdodblib::dblib_globals);
+        pdodblib::zm_globals_ctor_dblib(pdodblib::dblib_globals.as_ptr());
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -2948,7 +2948,7 @@ pub unsafe fn request_startup() {
         // OnUpdate* handlers write into initialised globals
         // and -d apc.* values survive into the first MINIT's
         // shm setup.
-        apcu::php_apc_init_globals(&raw mut apcu::apcu_globals);
+        apcu::php_apc_init_globals(apcu::apcu_globals.as_ptr());
         let apcu_ini = &raw const apcu::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
             apcu_ini,
@@ -2965,7 +2965,7 @@ pub unsafe fn request_startup() {
         // OnUpdateBool/OnUpdateLong handlers write into
         // initialised globals and -d imagick.* values survive
         // into the first MINIT's version check.
-        imagick::php_imagick_init_globals(&mut imagick::imagick_globals);
+        imagick::php_imagick_init_globals(&mut imagick::imagick_globals.get());
         let imagick_ini =
             &raw const imagick::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
@@ -2982,7 +2982,7 @@ pub unsafe fn request_startup() {
         // MINITs. init_globals first (apcu pattern) so -d
         // values survive; msgpack_init_globals reads
         // PG(display_errors) like C's MINIT.
-        igbinary::php_igbinary_init_globals(&mut igbinary::igbinary_globals);
+        igbinary::php_igbinary_init_globals(&mut igbinary::igbinary_globals.get());
         let igbinary_ini =
             &raw const igbinary::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
@@ -2991,7 +2991,7 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
-        msgpack::msgpack_init_globals(&raw mut msgpack::msgpack_globals);
+        msgpack::msgpack_init_globals(msgpack::msgpack_globals.as_ptr());
         let msgpack_ini =
             &raw const msgpack::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
@@ -3007,7 +3007,7 @@ pub unsafe fn request_startup() {
         // so the OnUpdateString handlers write into
         // initialised globals.
         readline_cli::cli_readline_init_globals(
-            &raw mut readline_cli::cli_readline_globals,
+            readline_cli::cli_readline_globals.as_ptr(),
         );
         let readline_ini =
             &raw const readline_cli::ini_entries as *const zi::zend_ini_entry_def;
@@ -3452,7 +3452,7 @@ pub unsafe fn request_startup() {
     // ("file")). Per request like php/http/ftp above.
     let result = if fast_request { ms::SUCCESS } else { ms::php_register_url_stream_wrapper(
         b"file\0".as_ptr() as *const c_char,
-        std::mem::transmute(&raw const mpw::php_plain_files_wrapper),
+        std::mem::transmute((mpw::php_plain_files_wrapper.as_ptr() as *const _)),
     ) };
     assert_eq!(result, ms::SUCCESS);
     // Round 18: same for "glob" (ext/standard/basic_functions.c
@@ -3503,7 +3503,7 @@ pub unsafe fn request_startup() {
     // `file_get_contents` still works — it sets NO_BUFFER and reads
     // directly. (The ctor also memsets the struct, which is a no-op
     // here: the Rust static is already zero-initialized.)
-    ef::file_globals.def_chunk_size = 8192;
+    (*ef::file_globals.as_ptr()).def_chunk_size = 8192;
     // Round 18: RINIT reset (ext/standard/basic_functions.c:421,
     // zm_activate_basic: FG(default_context) = NULL). The default
     // context is allocated lazily by php_stream_context_alloc —
@@ -3513,7 +3513,7 @@ pub unsafe fn request_startup() {
     // stream_socket_server segfaults in php_stream_context_get_option
     // (the tcp_loopback_socket scanner test). C resets it every
     // RINIT for exactly this reason.
-    ef::file_globals.default_context = ::core::ptr::null_mut();
+    (*ef::file_globals.as_ptr()).default_context = ::core::ptr::null_mut();
     // Round 25: browscap MINIT (ext/standard/basic_functions.c:306,
     // BASIC_MINIT_SUBMODULE(browscap) in zm_startup_basic — C order
     // is var, file, browscap; the harness mirrors basic's MINIT
@@ -5704,11 +5704,11 @@ pub unsafe fn request_startup() {
     // before the MINIT segfaulted in strlen(NULL) — the second
     // R46 verification crash. The pcre table + RINIT stay below
     // (function order unchanged); the MINIT only needs the ini
-    // system (up since INI_INIT) and pcre_globals, which the
+    // system (up since INI_INIT) and pcre_globals.get(), which the
     // GINIT in this same Once sets up first.
     static PCRE_INIT: Once = Once::new();
     PCRE_INIT.call_once(|| {
-        pc::zm_globals_ctor_pcre(&raw mut pc::pcre_globals);
+        pc::zm_globals_ctor_pcre(pc::pcre_globals.as_ptr());
         let result = pc::zm_startup_pcre(0, PCRE_MODULE_NUMBER);
         assert_eq!(result, pc::SUCCESS);
     });
@@ -5926,7 +5926,7 @@ pub unsafe fn request_startup() {
     // Round 46: mbstring MINIT moved here (right after the json
     // MINIT) — the mbstring symbols below need it:
     // register_mbstring_symbols registers MB_ONIGURUMA_VERSION
-    // from `php_mb_oniguruma_version`, which is all zeros until
+    // from `php_mb_oniguruma_version.get()`, which is all zeros until
     // zm_startup_mb_regex (called by this MINIT) runs onig_init()
     // + snprintf with the onig version ("6.9.9"). Running the
     // symbols before the MINIT registered it as "" (the --re
@@ -6123,7 +6123,7 @@ pub unsafe fn request_startup() {
     // MINIT + RINIT run here (the table is in phase 1 above). The GINIT (`zm_globals_ctor_pcre`)
     // inits the persistent pattern cache + the pcre2 contexts
     // (gctx/cctx/mctx/jit_stack/mdata) — Once-only, and it must
-    // run BEFORE the MINIT (the MINIT reads pcre_globals.jit).
+    // run BEFORE the MINIT (the MINIT reads (*pcre_globals.as_ptr()).jit).
     // The MINIT (`zm_startup_pcre`) registers the three pcre ini
     // entries (backtrack_limit/recursion_limit/jit — the ini
     // system is up since zend_ini_startup above) + sets
@@ -6791,7 +6791,7 @@ pub unsafe fn request_startup() {
     // categories ...,exif,soap,sockets,...). Registers the 8
     // classes + 81 constants and installs soap_error_handler
     // (old handler captured unless already installed);
-    // php_soap_prepare_globals + soap_lang_en are Once-guarded
+    // php_soap_prepare_globals + soap_lang_en.get() are Once-guarded
     // in the translation, GINIT/ini Once in INI_INIT (stripped
     // from the MINIT), RINIT below. MSHUTDOWN (destroy the
     // persistent hashes/mem_cache, restore error handler,
@@ -12013,10 +12013,10 @@ unsafe fn run_script_inner(
                     // the script's fread(STDIN, ...) (010.phpt).
                     // std::io remains the fallback when no CLI
                     // handles were registered (lib-test path).
-                    if crate::zend_type_core::ptr_is_present(S_IN_PROCESS.is_null()) {
+                    if crate::zend_type_core::ptr_is_present((*S_IN_PROCESS.as_ptr()).is_null()) {
                         let mut line_len: usize = 0;
                         let line = ms::_php_stream_get_line(
-                            S_IN_PROCESS,
+                            S_IN_PROCESS.get(),
                             std::ptr::null_mut(),
                             0,
                             &raw mut line_len,
@@ -12092,7 +12092,7 @@ unsafe fn run_script_inner(
             print!("Interactive shell\n\n");
             use std::io::Write;
             let _ = std::io::stdout().flush();
-            let rc = match CLI_SHELL_CALLBACKS.cli_shell_run {
+            let rc = match (*CLI_SHELL_CALLBACKS.as_ptr()).cli_shell_run {
                 Some(run) => run(),
                 // Unreachable: readline's MINIT installs it every
                 // request; the bin only selects this mode with -a.

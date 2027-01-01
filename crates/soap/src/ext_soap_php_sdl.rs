@@ -1445,11 +1445,11 @@ pub unsafe extern "C" fn sdl_set_uri_credentials(
             } else {
                 (if true {
                     ::core::ptr::null_mut::<php_stream_context>()
-                } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                    file_globals.default_context
+                } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                    (*file_globals.as_ptr()).default_context
                 } else {
-                    file_globals.default_context = php_stream_context_alloc();
-                    file_globals.default_context
+                    (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                    (*file_globals.as_ptr()).default_context
                 }) as *mut ::core::ffi::c_void
             }) as *mut php_stream_context;
             if php_zend_type_core::ptr_is_present((*ctx).context.is_null())
@@ -8795,7 +8795,7 @@ unsafe fn get_sdl_from_cache(
         i -= 1;
     }
     i = num_encoders;
-    enc = &raw mut defaultEncoding as *mut encode;
+    enc = defaultEncoding.as_ptr() as *mut encode;
     while (*enc).details.type_0 != END_KNOWN_TYPES {
         i += 1;
         enc = enc.offset(1);
@@ -8888,7 +8888,7 @@ unsafe fn get_sdl_from_cache(
         i -= 1;
     }
     i = num_encoders;
-    enc = &raw mut defaultEncoding as *mut encode;
+    enc = defaultEncoding.as_ptr() as *mut encode;
     while (*enc).details.type_0 != END_KNOWN_TYPES {
         let fresh9 = enc;
         enc = enc.offset(1);
@@ -11661,7 +11661,7 @@ unsafe fn add_sdl_to_cache(
     };
     let mut temp_file_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     f = php_open_temporary_fd_ex(
-        soap_globals.cache_dir,
+        (*soap_globals.as_ptr()).cache_dir,
         b"tmp.wsdl.\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut temp_file_path,
         PHP_TMP_FILE_SILENT as uint32_t,
@@ -11950,7 +11950,7 @@ unsafe fn add_sdl_to_cache(
             _count_0 = _count_0.wrapping_sub(1);
         }
     }
-    enc = &raw mut defaultEncoding as *mut encode;
+    enc = defaultEncoding.as_ptr() as *mut encode;
     while (*enc).details.type_0 != END_KNOWN_TYPES {
         let mut zv_3: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -12601,9 +12601,9 @@ unsafe fn make_persistent_sdl_encoder_ref(
     mut bp_encoders: *mut HashTable,
 ) {
     let mut tmp: encodePtr = ::core::ptr::null_mut::<_encode>();
-    if *enc >= &raw mut defaultEncoding as *mut encode
+    if *enc >= defaultEncoding.as_ptr() as *mut encode
         && *enc
-            < (&raw mut defaultEncoding as *mut encode)
+            < (defaultEncoding.as_ptr() as *mut encode)
                 .offset(numDefaultEncodings as isize)
     {
         return;
@@ -14222,7 +14222,7 @@ pub unsafe fn get_sdl(
     let mut current_block: u64;
     let mut fn_0: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut sdl: sdlPtr = ::core::ptr::null_mut::<_sdl>();
-    let mut old_error_code: *mut ::core::ffi::c_char = soap_globals.error_code;
+    let mut old_error_code: *mut ::core::ffi::c_char = (*soap_globals.as_ptr()).error_code;
     let mut uri_len: size_t = 0 as size_t;
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<
         php_stream_context,
@@ -14262,13 +14262,13 @@ pub unsafe fn get_sdl(
         uri_len = strlen(uri);
     }
     if php_zend_type_core::flags_any_set(cache_wsdl, WSDL_CACHE_MEMORY as zend_long)
-        && php_zend_type_core::ptr_is_present(soap_globals.mem_cache.is_null())
+        && php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).mem_cache.is_null())
     {
         let mut p: *mut sdl_cache_bucket = ::core::ptr::null_mut::<sdl_cache_bucket>();
-        p = zend_hash_str_find_ptr(soap_globals.mem_cache, uri, uri_len)
+        p = zend_hash_str_find_ptr((*soap_globals.as_ptr()).mem_cache, uri, uri_len)
             as *mut sdl_cache_bucket;
         if php_zend_type_core::ptr_is_present(p.is_null()) {
-            if ((*p).time as zend_long) < t as zend_long - soap_globals.cache_ttl {
+            if ((*p).time as zend_long) < t as zend_long - (*soap_globals.as_ptr()).cache_ttl {
                 zend_hash_str_del(
                     &raw mut executor_globals.persistent_list,
                     uri,
@@ -14293,7 +14293,7 @@ pub unsafe fn get_sdl(
             block: [0; 16],
         };
         let mut digest: [::core::ffi::c_uchar; 16] = [0; 16];
-        let mut len: size_t = strlen(soap_globals.cache_dir);
+        let mut len: size_t = strlen((*soap_globals.as_ptr()).cache_dir);
         let mut cached: time_t = 0;
         let mut user: *mut ::core::ffi::c_char = php_get_current_user();
         let mut user_len: size_t = if php_zend_type_core::ptr_is_present(user.is_null()) {
@@ -14736,7 +14736,7 @@ pub unsafe fn get_sdl(
         }) as *mut ::core::ffi::c_char;
         memcpy(
             key as *mut ::core::ffi::c_void,
-            soap_globals.cache_dir as *const ::core::ffi::c_void,
+            (*soap_globals.as_ptr()).cache_dir as *const ::core::ffi::c_void,
             len,
         );
         memcpy(
@@ -14795,7 +14795,7 @@ pub unsafe fn get_sdl(
             key,
             uri,
             uri_len,
-            t_0 - soap_globals.cache_ttl as time_t,
+            t_0 - (*soap_globals.as_ptr()).cache_ttl as time_t,
             &raw mut cached,
         );
         if php_zend_type_core::ptr_is_present(sdl.is_null()) {
@@ -14824,11 +14824,11 @@ pub unsafe fn get_sdl(
                     } else {
                         (if false {
                             ::core::ptr::null_mut::<php_stream_context>()
-                        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                            file_globals.default_context
+                        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                            (*file_globals.as_ptr()).default_context
                         } else {
-                            file_globals.default_context = php_stream_context_alloc();
-                            file_globals.default_context
+                            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                            (*file_globals.as_ptr()).default_context
                         }) as *mut ::core::ffi::c_void
                     }) as *mut php_stream_context;
                     zend_gc_addref(&mut (*(*context).res).gc);
@@ -15001,13 +15001,13 @@ pub unsafe fn get_sdl(
                 (*__z_2).u1.type_info = IS_RESOURCE_EX as uint32_t;
                 php_libxml_switch_context(&raw mut new_context, &raw mut orig_context);
             }
-            soap_globals.error_code = b"WSDL\0" as *const u8
+            (*soap_globals.as_ptr()).error_code = b"WSDL\0" as *const u8
                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             sdl = load_wsdl(this_ptr, uri);
             if php_zend_type_core::ptr_is_present(sdl.is_null()) {
                 (*sdl).is_persistent = false;
             }
-            soap_globals.error_code = old_error_code;
+            (*soap_globals.as_ptr()).error_code = old_error_code;
             if php_zend_type_core::ptr_is_present(context.is_null()) {
                 php_libxml_switch_context(
                     &raw mut orig_context,
@@ -15031,19 +15031,19 @@ pub unsafe fn get_sdl(
                 sdl: ::core::ptr::null_mut::<_sdl>(),
                 time: 0,
             };
-            if php_zend_type_core::ptr_is_absent(soap_globals.mem_cache.is_null()) {
-                soap_globals.mem_cache = malloc(
+            if php_zend_type_core::ptr_is_absent((*soap_globals.as_ptr()).mem_cache.is_null()) {
+                (*soap_globals.as_ptr()).mem_cache = malloc(
                     ::core::mem::size_of::<HashTable>() as size_t,
                 ) as *mut HashTable;
                 _zend_hash_init(
-                    soap_globals.mem_cache,
+                    (*soap_globals.as_ptr()).mem_cache,
                     0 as uint32_t,
                     Some(delete_psdl),
                     true,
                 );
-            } else if php_zend_type_core::value_is_positive(soap_globals.cache_limit)
-                && soap_globals.cache_limit
-                    <= zend_hash_num_elements(&*(soap_globals.mem_cache)) as zend_long
+            } else if php_zend_type_core::value_is_positive((*soap_globals.as_ptr()).cache_limit)
+                && (*soap_globals.as_ptr()).cache_limit
+                    <= zend_hash_num_elements(&*((*soap_globals.as_ptr()).mem_cache)) as zend_long
             {
                 let mut q: *mut sdl_cache_bucket = ::core::ptr::null_mut::<
                     sdl_cache_bucket,
@@ -15053,7 +15053,7 @@ pub unsafe fn get_sdl(
                     zend_string,
                 >();
                 let mut key_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-                let mut __ht: *const HashTable = soap_globals.mem_cache;
+                let mut __ht: *const HashTable = (*soap_globals.as_ptr()).mem_cache;
                 let mut _p: *mut Bucket = (*__ht)
                     .c2rust_unnamed
                     .arData
@@ -15084,7 +15084,7 @@ pub unsafe fn get_sdl(
                 }
                 if php_zend_type_core::ptr_is_present(latest_key.is_null()) {
                     zend_hash_del(
-                        soap_globals.mem_cache,
+                        (*soap_globals.as_ptr()).mem_cache,
                         latest_key as *mut zend_string,
                     );
                 } else {
@@ -15096,7 +15096,7 @@ pub unsafe fn get_sdl(
             p_0.time = t;
             p_0.sdl = psdl;
             zend_hash_str_update_mem(
-                soap_globals.mem_cache,
+                (*soap_globals.as_ptr()).mem_cache,
                 uri,
                 uri_len,
                 &raw mut p_0 as *mut ::core::ffi::c_void,

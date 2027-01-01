@@ -464,35 +464,35 @@ pub const PHP_INI_USER: ::core::ffi::c_int = ZEND_INI_USER;
 pub const PHP_INI_STAGE_RUNTIME: ::core::ffi::c_int = ZEND_INI_STAGE_RUNTIME;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DEFAULT_PROMPT: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"\\b \\> \0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub static mut cli_readline_globals: zend_cli_readline_globals = _zend_cli_readline_globals {
+pub static cli_readline_globals: php_zend_helpers::SyncCell<zend_cli_readline_globals> = php_zend_helpers::SyncCell::new(_zend_cli_readline_globals {
     pager: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     prompt: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     prompt_str: ::core::ptr::null::<smart_str>() as *mut smart_str,
-};
+});
 static mut php_last_char: ::core::ffi::c_char = '\0' as i32 as ::core::ffi::c_char;
-static mut pager_pipe: *mut FILE = ::core::ptr::null::<FILE>() as *mut FILE;
+static pager_pipe: php_zend_helpers::SyncCell<*mut FILE> = php_zend_helpers::SyncCell::new(::core::ptr::null::<FILE>() as *mut FILE);
 unsafe fn readline_shell_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: size_t,
 ) -> size_t {
-    if php_zend_type_core::ptr_is_present(cli_readline_globals.prompt_str.is_null()) {
-        smart_str_appendl(cli_readline_globals.prompt_str, str, str_length);
+    if php_zend_type_core::ptr_is_present((*cli_readline_globals.as_ptr()).prompt_str.is_null()) {
+        smart_str_appendl((*cli_readline_globals.as_ptr()).prompt_str, str, str_length);
         return str_length;
     }
-    if php_zend_type_core::ptr_is_present(cli_readline_globals.pager.is_null())
-        && php_zend_type_core::value_is_nonzero(*cli_readline_globals.pager as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent(pager_pipe.is_null())
+    if php_zend_type_core::ptr_is_present((*cli_readline_globals.as_ptr()).pager.is_null())
+        && php_zend_type_core::value_is_nonzero(*(*cli_readline_globals.as_ptr()).pager as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent((*pager_pipe.as_ptr()).is_null())
     {
-        pager_pipe = popen(
-            cli_readline_globals.pager,
+        pager_pipe.set(popen(
+            (*cli_readline_globals.as_ptr()).pager,
             b"w\0" as *const u8 as *const ::core::ffi::c_char,
-        );
+        ));
     }
-    if php_zend_type_core::ptr_is_present(pager_pipe.is_null()) {
+    if php_zend_type_core::ptr_is_present((*pager_pipe.as_ptr()).is_null()) {
         return fwrite(
             str as *const ::core::ffi::c_void,
             1 as size_t,
             if str_length < 16384 as size_t { str_length } else { 16384 as size_t },
-            pager_pipe,
+            pager_pipe.get(),
         ) as size_t;
     }
     return -(1 as ::core::ffi::c_int) as size_t;
@@ -517,7 +517,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut cli_readline_globals as *mut ::core::ffi::c_void,
+            mh_arg2: cli_readline_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -536,7 +536,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut cli_readline_globals as *mut ::core::ffi::c_void,
+            mh_arg2: cli_readline_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\\b \\> \0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -569,11 +569,11 @@ unsafe fn cli_get_prompt(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    let mut prompt_spec: *mut ::core::ffi::c_char = (if !cli_readline_globals
+    let mut prompt_spec: *mut ::core::ffi::c_char = (if !cli_readline_globals.get()
         .prompt
         .is_null()
     {
-        cli_readline_globals.prompt as *const ::core::ffi::c_char
+        (*cli_readline_globals.as_ptr()).prompt as *const ::core::ffi::c_char
     } else {
         DEFAULT_PROMPT.as_ptr()
     }) as *mut ::core::ffi::c_char;
@@ -651,7 +651,7 @@ unsafe fn cli_get_prompt(
                     (prompt_end.offset_from(prompt_spec) as ::core::ffi::c_long
                         - 1 as ::core::ffi::c_long) as size_t,
                 );
-                cli_readline_globals.prompt_str = &raw mut retval;
+                (*cli_readline_globals.as_ptr()).prompt_str = &raw mut retval;
                 let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
                 let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                     __jmpbuf: [0; 8],
@@ -673,7 +673,7 @@ unsafe fn cli_get_prompt(
                     );
                 }
                 executor_globals.bailout = __orig_bailout;
-                cli_readline_globals.prompt_str = ::core::ptr::null_mut::<smart_str>();
+                (*cli_readline_globals.as_ptr()).prompt_str = ::core::ptr::null_mut::<smart_str>();
                 _efree(code as *mut ::core::ffi::c_void);
                 prompt_spec = prompt_end;
             }
@@ -1321,7 +1321,7 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
             }
             executor_globals.bailout = __orig_bailout;
             pos = 0 as size_t;
-            if php_zend_type_core::ptr_is_absent(pager_pipe.is_null()) && php_last_char as ::core::ffi::c_int != '\0' as i32
+            if php_zend_type_core::ptr_is_absent((*pager_pipe.as_ptr()).is_null()) && php_last_char as ::core::ffi::c_int != '\0' as i32
                 && php_last_char as ::core::ffi::c_int != '\n' as i32
             {
                 php_write(
@@ -1333,9 +1333,9 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
             if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 zend_exception_error(executor_globals.exception, E_WARNING);
             }
-            if php_zend_type_core::ptr_is_present(pager_pipe.is_null()) {
-                pclose(pager_pipe);
-                pager_pipe = ::core::ptr::null_mut::<FILE>();
+            if php_zend_type_core::ptr_is_present((*pager_pipe.as_ptr()).is_null()) {
+                pclose(pager_pipe.get());
+                pager_pipe.set(::core::ptr::null_mut::<FILE>());
             }
             php_last_char = '\0' as i32 as ::core::ffi::c_char;
         }
@@ -1355,7 +1355,7 @@ pub unsafe fn zm_startup_cli_readline(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        cli_readline_init_globals(&raw mut cli_readline_globals);
+        cli_readline_init_globals(cli_readline_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,

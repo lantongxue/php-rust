@@ -896,10 +896,10 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-pub static mut sqlite3_globals: zend_sqlite3_globals = _zend_sqlite3_globals {
+pub static sqlite3_globals: php_zend_helpers::SyncCell<zend_sqlite3_globals> = php_zend_helpers::SyncCell::new(_zend_sqlite3_globals {
     extension_dir: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     dbconfig_defensive: 0,
-};
+});
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"sqlite3.extension_dir\0" as *const u8 as *const ::core::ffi::c_char,
@@ -908,7 +908,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut sqlite3_globals as *mut ::core::ffi::c_void,
+            mh_arg2: sqlite3_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -925,7 +925,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut sqlite3_globals as *mut ::core::ffi::c_void,
+            mh_arg2: sqlite3_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1166,7 +1166,7 @@ pub unsafe fn zim_SQLite3_open(
         ),
         db_obj as *mut ::core::ffi::c_void,
     );
-    if php_zend_type_core::value_is_nonzero(sqlite3_globals.dbconfig_defensive) {
+    if php_zend_type_core::value_is_nonzero((*sqlite3_globals.as_ptr()).dbconfig_defensive) {
         sqlite3_db_config(
             (*db_obj).db,
             SQLITE_DBCONFIG_DEFENSIVE,
@@ -1570,7 +1570,7 @@ pub unsafe fn zim_SQLite3_loadExtension(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_absent(sqlite3_globals.extension_dir.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*sqlite3_globals.as_ptr()).extension_dir.is_null()) {
         php_sqlite3_error(
             db_obj,
             0 as ::core::ffi::c_int,
@@ -1583,8 +1583,8 @@ pub unsafe fn zim_SQLite3_loadExtension(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    extension_dir = sqlite3_globals.extension_dir;
-    extension_dir_len = strlen(sqlite3_globals.extension_dir);
+    extension_dir = (*sqlite3_globals.as_ptr()).extension_dir;
+    extension_dir_len = strlen((*sqlite3_globals.as_ptr()).extension_dir);
     if *extension_dir.offset(extension_dir_len.wrapping_sub(1 as size_t) as isize)
         as ::core::ffi::c_int
         == '/' as i32
@@ -5628,7 +5628,7 @@ pub unsafe fn zm_startup_sqlite3(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_sqlite3(&raw mut sqlite3_globals);
+        zm_globals_ctor_sqlite3(sqlite3_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -5744,7 +5744,7 @@ pub static mut sqlite3_module_entry: zend_module_entry = unsafe {
         info_func: Some(zm_info_sqlite3),
         version: PHP_SQLITE3_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_sqlite3_globals>() as size_t,
-        globals_ptr: &raw const sqlite3_globals as *mut zend_sqlite3_globals
+        globals_ptr: (sqlite3_globals.as_ptr() as *const _) as *mut zend_sqlite3_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_sqlite3_globals, ()>,

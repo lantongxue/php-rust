@@ -2084,7 +2084,7 @@ pub unsafe extern "C" fn zend_jit_debug_config(
 //   diagnosis here.
 // - zend_jit_status: C fills ret["jit"] with enabled/on/kind/
 //   opt_level/opt_flags read from JIT_G plus buffer_size/buffer_free
-//   (0 when dasm_buf is NULL, i.e. JIT never started). The harness
+//   (0 when dasm_buf.get() is NULL, i.e. JIT never started). The harness
 //   never starts JIT, so the faithful result is the same array read
 //   from the live jit_globals with buffer 0/0. Unreachable today too
 //   (zif_opcache_get_status returns false early while

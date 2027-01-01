@@ -276,10 +276,10 @@ unsafe fn php_random_bytes_silent(
 ) -> zend_result {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
 }
-static mut prev_tv: timeval = timeval {
+static prev_tv: php_zend_helpers::SyncCell<timeval> = php_zend_helpers::SyncCell::new(timeval {
     tv_sec: 0 as __time_t,
     tv_usec: 0 as __suseconds_t,
-};
+});
 pub unsafe fn zif_uniqid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -469,12 +469,12 @@ pub unsafe fn zif_uniqid(
     }
     loop {
         gettimeofday(&raw mut tv, NULL_0 as *mut timezone as *mut ::core::ffi::c_void);
-        if !(tv.tv_sec == prev_tv.tv_sec && tv.tv_usec == prev_tv.tv_usec) {
+        if !(tv.tv_sec == (*prev_tv.as_ptr()).tv_sec && tv.tv_usec == (*prev_tv.as_ptr()).tv_usec) {
             break;
         }
     }
-    prev_tv.tv_sec = tv.tv_sec;
-    prev_tv.tv_usec = tv.tv_usec;
+    (*prev_tv.as_ptr()).tv_sec = tv.tv_sec;
+    (*prev_tv.as_ptr()).tv_usec = tv.tv_usec;
     sec = tv.tv_sec as ::core::ffi::c_int;
     usec = (tv.tv_usec % 0x100000 as __suseconds_t) as ::core::ffi::c_int;
     let seed = if more_entropy {

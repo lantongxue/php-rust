@@ -254,7 +254,7 @@ pub unsafe extern "C" fn php_set_inet6_addr(
             let mut _err: ::core::ffi::c_int = -(10000 as ::core::ffi::c_int)
                 - *__h_errno_location();
             (*php_sock).error = _err;
-            sockets_globals.last_error = _err;
+            (*sockets_globals.as_ptr()).last_error = _err;
             if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -341,7 +341,7 @@ pub unsafe fn php_set_inet_addr(
             let mut _err: ::core::ffi::c_int = -(10000 as ::core::ffi::c_int)
                 - *__h_errno_location();
             (*php_sock).error = _err;
-            sockets_globals.last_error = _err;
+            (*sockets_globals.as_ptr()).last_error = _err;
             if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),

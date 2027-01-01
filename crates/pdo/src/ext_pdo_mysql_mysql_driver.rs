@@ -2106,7 +2106,7 @@ unsafe fn pdo_mysql_handle_factory(
         },
         pdo_data_src_parser {
             optname: b"unix_socket\0" as *const u8 as *const ::core::ffi::c_char,
-            optval: pdo_mysql_globals.default_socket,
+            optval: (*pdo_mysql_globals.as_ptr()).default_socket,
             freeme: 0 as ::core::ffi::c_int,
         },
         pdo_data_src_parser {

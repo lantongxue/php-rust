@@ -1386,7 +1386,7 @@ unsafe fn php_stream_url_wrap_http_ex(
             * 1000000 as ::core::ffi::c_int as ::core::ffi::c_double)
             as size_t as __suseconds_t;
     } else {
-        timeout.tv_sec = file_globals.default_socket_timeout as __time_t;
+        timeout.tv_sec = (*file_globals.as_ptr()).default_socket_timeout as __time_t;
         timeout.tv_usec = 0 as __suseconds_t;
     }
     stream = _php_stream_xport_create(
@@ -2006,12 +2006,12 @@ unsafe fn php_stream_url_wrap_http_ex(
             zend_string_efree(scratch_str as *mut zend_string);
             zend_string_free(stmp as *mut zend_string);
         }
-        if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_FROM) && php_zend_type_core::ptr_is_present(file_globals.from_address.is_null()) {
+        if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_FROM) && php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).from_address.is_null()) {
             smart_str_appends(
                 &raw mut req_buf,
                 b"From: \0" as *const u8 as *const ::core::ffi::c_char,
             );
-            smart_str_appends(&raw mut req_buf, file_globals.from_address);
+            smart_str_appends(&raw mut req_buf, (*file_globals.as_ptr()).from_address);
             smart_str_appends(
                 &raw mut req_buf,
                 b"\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2059,8 +2059,8 @@ unsafe fn php_stream_url_wrap_http_ex(
             && zval_get_type(ua_zval) as ::core::ffi::c_int == IS_STRING
         {
             ua_str = &raw mut (*(*ua_zval).value.str_0).val as *mut ::core::ffi::c_char;
-        } else if php_zend_type_core::ptr_is_present(file_globals.user_agent.is_null()) {
-            ua_str = file_globals.user_agent;
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).user_agent.is_null()) {
+            ua_str = (*file_globals.as_ptr()).user_agent;
         }
         if php_zend_type_core::flags_are_clear(have_header, HTTP_HEADER_USER_AGENT) && php_zend_type_core::ptr_is_present(ua_str.is_null()) {
             let mut ua: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();

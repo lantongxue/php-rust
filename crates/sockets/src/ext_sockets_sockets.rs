@@ -769,10 +769,10 @@ pub const INET6_ADDRSTRLEN: ::core::ffi::c_int = 46 as ::core::ffi::c_int;
 pub const IP_MULTICAST_IF: zend_long = 32 as zend_long;
 pub const O_NONBLOCK: ::core::ffi::c_int = 0o4000 as ::core::ffi::c_int;
 pub const F_GETFL: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-pub static mut sockets_globals: zend_sockets_globals = _zend_sockets_globals {
+pub static sockets_globals: php_zend_helpers::SyncCell<zend_sockets_globals> = php_zend_helpers::SyncCell::new(_zend_sockets_globals {
     last_error: 0,
     strerror_buf: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
-};
+});
 pub static socket_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
 static socket_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
@@ -946,7 +946,7 @@ pub static mut sockets_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_SOCKETS_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_sockets_globals>() as size_t,
-        globals_ptr: &raw const sockets_globals as *mut zend_sockets_globals
+        globals_ptr: (sockets_globals.as_ptr() as *const _) as *mut zend_sockets_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_sockets_globals, ()>,
@@ -1009,7 +1009,7 @@ unsafe fn php_open_listen_sock(
     if (*sock).bsd_socket < 0 as ::core::ffi::c_int {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1034,7 +1034,7 @@ unsafe fn php_open_listen_sock(
     {
         let mut _err_0: ::core::ffi::c_int = *__errno_location();
         (*sock).error = _err_0;
-        sockets_globals.last_error = _err_0;
+        (*sockets_globals.as_ptr()).last_error = _err_0;
         if _err_0 != EAGAIN && _err_0 != EWOULDBLOCK && _err_0 != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1054,7 +1054,7 @@ unsafe fn php_open_listen_sock(
     {
         let mut _err_1: ::core::ffi::c_int = *__errno_location();
         (*sock).error = _err_1;
-        sockets_globals.last_error = _err_1;
+        (*sockets_globals.as_ptr()).last_error = _err_1;
         if _err_1 != EAGAIN && _err_1 != EWOULDBLOCK && _err_1 != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1090,7 +1090,7 @@ unsafe fn php_accept_connect(
     if (*out_sock).bsd_socket < 0 as ::core::ffi::c_int {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*out_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1275,11 +1275,11 @@ pub unsafe fn zm_deactivate_sockets(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(sockets_globals.strerror_buf.is_null()) {
-        _efree(sockets_globals.strerror_buf as *mut ::core::ffi::c_void);
-        sockets_globals.strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*sockets_globals.as_ptr()).strerror_buf.is_null()) {
+        _efree((*sockets_globals.as_ptr()).strerror_buf as *mut ::core::ffi::c_void);
+        (*sockets_globals.as_ptr()).strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    sockets_globals.last_error = 0 as ::core::ffi::c_int;
+    (*sockets_globals.as_ptr()).last_error = 0 as ::core::ffi::c_int;
     return SUCCESS;
 }
 unsafe fn php_sock_array_to_fd_set(
@@ -1802,7 +1802,7 @@ pub unsafe fn zif_socket_select(
         tv_p,
     );
     if retval == -(1 as ::core::ffi::c_int) {
-        sockets_globals.last_error = *__errno_location();
+        (*sockets_globals.as_ptr()).last_error = *__errno_location();
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -2199,7 +2199,7 @@ pub unsafe fn zif_socket_set_nonblock(
     } else {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2341,7 +2341,7 @@ pub unsafe fn zif_socket_set_block(
     } else {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2493,7 +2493,7 @@ pub unsafe fn zif_socket_listen(
     {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2821,7 +2821,7 @@ pub unsafe fn zif_socket_write(
     if retval < 0 as ::core::ffi::c_int {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3033,11 +3033,11 @@ pub unsafe fn zif_socket_read(
     if retval == -(1 as ::core::ffi::c_int) {
         if *__errno_location() == EAGAIN {
             (*php_sock).error = *__errno_location();
-            sockets_globals.last_error = *__errno_location();
+            (*sockets_globals.as_ptr()).last_error = *__errno_location();
         } else {
             let mut _err: ::core::ffi::c_int = *__errno_location();
             (*php_sock).error = _err;
-            sockets_globals.last_error = _err;
+            (*sockets_globals.as_ptr()).last_error = _err;
             if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3243,7 +3243,7 @@ pub unsafe fn zif_socket_getsockname(
     {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3740,7 +3740,7 @@ pub unsafe fn zif_socket_getpeername(
     {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4156,7 +4156,7 @@ pub unsafe fn zif_socket_create(
     ) as PHP_SOCKET;
     (*php_sock).type_0 = domain as ::core::ffi::c_int;
     if (*php_sock).bsd_socket < 0 as ::core::ffi::c_int {
-        sockets_globals.last_error = *__errno_location();
+        (*sockets_globals.as_ptr()).last_error = *__errno_location();
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -4465,7 +4465,7 @@ pub unsafe fn zif_socket_connect(
     if retval != 0 as ::core::ffi::c_int {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -4877,7 +4877,7 @@ pub unsafe fn zif_socket_bind(
     if php_zend_type_core::value_is_nonzero(retval) {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5159,7 +5159,7 @@ pub unsafe fn zif_socket_recv(
     if retval == -(1 as ::core::ffi::c_int) {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5399,7 +5399,7 @@ pub unsafe fn zif_socket_send(
     if retval == -(1 as ::core::ffi::c_int) as size_t {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5718,7 +5718,7 @@ pub unsafe fn zif_socket_recvfrom(
             if retval < 0 as ::core::ffi::c_int {
                 let mut _err: ::core::ffi::c_int = *__errno_location();
                 (*php_sock).error = _err;
-                sockets_globals.last_error = _err;
+                (*sockets_globals.as_ptr()).last_error = _err;
                 if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5834,7 +5834,7 @@ pub unsafe fn zif_socket_recvfrom(
             if retval < 0 as ::core::ffi::c_int {
                 let mut _err_0: ::core::ffi::c_int = *__errno_location();
                 (*php_sock).error = _err_0;
-                sockets_globals.last_error = _err_0;
+                (*sockets_globals.as_ptr()).last_error = _err_0;
                 if _err_0 != EAGAIN && _err_0 != EWOULDBLOCK && _err_0 != EINPROGRESS {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5996,7 +5996,7 @@ pub unsafe fn zif_socket_recvfrom(
             if retval < 0 as ::core::ffi::c_int {
                 let mut _err_1: ::core::ffi::c_int = *__errno_location();
                 (*php_sock).error = _err_1;
-                sockets_globals.last_error = _err_1;
+                (*sockets_globals.as_ptr()).last_error = _err_1;
                 if _err_1 != EAGAIN && _err_1 != EWOULDBLOCK && _err_1 != EINPROGRESS {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6597,7 +6597,7 @@ pub unsafe fn zif_socket_sendto(
     if retval == -(1 as ::core::ffi::c_int) {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6802,7 +6802,7 @@ pub unsafe fn zif_socket_get_option(
                 {
                     let mut _err: ::core::ffi::c_int = *__errno_location();
                     (*php_sock).error = _err;
-                    sockets_globals.last_error = _err;
+                    (*sockets_globals.as_ptr()).last_error = _err;
                     if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6862,7 +6862,7 @@ pub unsafe fn zif_socket_get_option(
                 {
                     let mut _err_0: ::core::ffi::c_int = *__errno_location();
                     (*php_sock).error = _err_0;
-                    sockets_globals.last_error = _err_0;
+                    (*sockets_globals.as_ptr()).last_error = _err_0;
                     if _err_0 != EAGAIN && _err_0 != EWOULDBLOCK && _err_0 != EINPROGRESS
                     {
                         php_error_docref(
@@ -6916,7 +6916,7 @@ pub unsafe fn zif_socket_get_option(
                 {
                     let mut _err_1: ::core::ffi::c_int = *__errno_location();
                     (*php_sock).error = _err_1;
-                    sockets_globals.last_error = _err_1;
+                    (*sockets_globals.as_ptr()).last_error = _err_1;
                     if _err_1 != EAGAIN && _err_1 != EWOULDBLOCK && _err_1 != EINPROGRESS
                     {
                         php_error_docref(
@@ -6969,7 +6969,7 @@ pub unsafe fn zif_socket_get_option(
                 {
                     let mut _err_2: ::core::ffi::c_int = *__errno_location();
                     (*php_sock).error = _err_2;
-                    sockets_globals.last_error = _err_2;
+                    (*sockets_globals.as_ptr()).last_error = _err_2;
                     if _err_2 != EAGAIN && _err_2 != EWOULDBLOCK && _err_2 != EINPROGRESS
                     {
                         php_error_docref(
@@ -7025,7 +7025,7 @@ pub unsafe fn zif_socket_get_option(
                 {
                     let mut _err_3: ::core::ffi::c_int = *__errno_location();
                     (*php_sock).error = _err_3;
-                    sockets_globals.last_error = _err_3;
+                    (*sockets_globals.as_ptr()).last_error = _err_3;
                     if _err_3 != EAGAIN && _err_3 != EWOULDBLOCK && _err_3 != EINPROGRESS
                     {
                         php_error_docref(
@@ -7130,7 +7130,7 @@ pub unsafe fn zif_socket_get_option(
     {
         let mut _err_4: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err_4;
-        sockets_globals.last_error = _err_4;
+        (*sockets_globals.as_ptr()).last_error = _err_4;
         if _err_4 != EAGAIN && _err_4 != EWOULDBLOCK && _err_4 != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -7475,7 +7475,7 @@ pub unsafe fn zif_socket_set_option(
                     {
                         let mut _err: ::core::ffi::c_int = *__errno_location();
                         (*php_sock).error = _err;
-                        sockets_globals.last_error = _err;
+                        (*sockets_globals.as_ptr()).last_error = _err;
                         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
                             php_error_docref(
                                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8830,7 +8830,7 @@ pub unsafe fn zif_socket_set_option(
     if retval != 0 as ::core::ffi::c_int {
         let mut _err_0: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err_0;
-        sockets_globals.last_error = _err_0;
+        (*sockets_globals.as_ptr()).last_error = _err_0;
         if _err_0 != EAGAIN && _err_0 != EWOULDBLOCK && _err_0 != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -9054,7 +9054,7 @@ pub unsafe fn zif_socket_create_pair(
         &raw mut fds_array as *mut ::core::ffi::c_int,
     ) != 0 as ::core::ffi::c_int
     {
-        sockets_globals.last_error = *__errno_location();
+        (*sockets_globals.as_ptr()).last_error = *__errno_location();
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -9256,7 +9256,7 @@ pub unsafe fn zif_socket_shutdown(
     {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -9371,7 +9371,7 @@ pub unsafe fn zif_socket_atmark(
     if r < 0 as ::core::ffi::c_int {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -9492,7 +9492,7 @@ pub unsafe fn zif_socket_last_error(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     } else {
         let mut __z_1: *mut zval = return_value;
-        (*__z_1).value.lval = sockets_globals.last_error as zend_long;
+        (*__z_1).value.lval = (*sockets_globals.as_ptr()).last_error as zend_long;
         (*__z_1).u1.type_info = IS_LONG as uint32_t;
     };
 }
@@ -9593,7 +9593,7 @@ pub unsafe fn zif_socket_clear_error(
         }
         (*php_sock).error = 0 as ::core::ffi::c_int;
     } else {
-        sockets_globals.last_error = 0 as ::core::ffi::c_int;
+        (*sockets_globals.as_ptr()).last_error = 0 as ::core::ffi::c_int;
     };
 }
 pub unsafe fn socket_import_file_descriptor(
@@ -9633,7 +9633,7 @@ pub unsafe fn socket_import_file_descriptor(
     } else {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*retsock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -9651,7 +9651,7 @@ pub unsafe fn socket_import_file_descriptor(
     if t == -(1 as ::core::ffi::c_int) {
         let mut _err_0: ::core::ffi::c_int = *__errno_location();
         (*retsock).error = _err_0;
-        sockets_globals.last_error = _err_0;
+        (*sockets_globals.as_ptr()).last_error = _err_0;
         if _err_0 != EAGAIN && _err_0 != EWOULDBLOCK && _err_0 != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -9983,7 +9983,7 @@ pub unsafe fn zif_socket_export_stream(
     stream_data = (*stream).abstract_0 as *mut php_netstream_data_t;
     (*stream_data).socket = (*socket_0).bsd_socket as php_socket_t;
     (*stream_data).is_blocked = php_zend_type_core::value_is_nonzero((*socket_0).blocking);
-    (*stream_data).timeout.tv_sec = file_globals.default_socket_timeout as __time_t;
+    (*stream_data).timeout.tv_sec = (*file_globals.as_ptr()).default_socket_timeout as __time_t;
     (*stream_data).timeout.tv_usec = 0 as __suseconds_t;
     let mut __z_0: *mut zval = &raw mut (*socket_0).zstream;
     (*__z_0).value.res = (*stream).res;
@@ -10557,7 +10557,7 @@ pub unsafe fn zif_socket_addrinfo_bind(
     ) as PHP_SOCKET;
     (*php_sock).type_0 = (*ai).addrinfo.ai_family;
     if (*php_sock).bsd_socket < 0 as ::core::ffi::c_int {
-        sockets_globals.last_error = *__errno_location();
+        (*sockets_globals.as_ptr()).last_error = *__errno_location();
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -10582,7 +10582,7 @@ pub unsafe fn zif_socket_addrinfo_bind(
     {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -10698,7 +10698,7 @@ pub unsafe fn zif_socket_addrinfo_connect(
     ) as PHP_SOCKET;
     (*php_sock).type_0 = (*ai).addrinfo.ai_family;
     if (*php_sock).bsd_socket < 0 as ::core::ffi::c_int {
-        sockets_globals.last_error = *__errno_location();
+        (*sockets_globals.as_ptr()).last_error = *__errno_location();
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -10723,7 +10723,7 @@ pub unsafe fn zif_socket_addrinfo_connect(
     {
         let mut _err: ::core::ffi::c_int = *__errno_location();
         (*php_sock).error = _err;
-        sockets_globals.last_error = _err;
+        (*sockets_globals.as_ptr()).last_error = _err;
         if _err != EAGAIN && _err != EWOULDBLOCK && _err != EINPROGRESS {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),

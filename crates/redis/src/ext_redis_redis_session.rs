@@ -646,7 +646,7 @@ unsafe fn is_redis_ok(
         ) == 0;
 }
 pub const NEGATIVE_LOCK_RESPONSE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub static mut ps_mod_redis: ps_module = {
+pub static ps_mod_redis: php_zend_helpers::SyncCell<ps_module> = php_zend_helpers::SyncCell::new({
     ps_module_struct {
         s_name: b"redis\0" as *const u8 as *const ::core::ffi::c_char,
         s_open: Some(
@@ -686,8 +686,8 @@ pub static mut ps_mod_redis: ps_module = {
                ,
         ),
     }
-};
-pub static mut ps_mod_redis_cluster: ps_module = {
+});
+pub static ps_mod_redis_cluster: php_zend_helpers::SyncCell<ps_module> = php_zend_helpers::SyncCell::new({
     ps_module_struct {
         s_name: b"rediscluster\0" as *const u8 as *const ::core::ffi::c_char,
         s_open: Some(
@@ -727,7 +727,7 @@ pub static mut ps_mod_redis_cluster: ps_module = {
                ,
         ),
     }
-};
+});
 unsafe fn redis_pool_add(
     mut pool: *mut redis_pool,
     mut redis_sock: *mut RedisSock,

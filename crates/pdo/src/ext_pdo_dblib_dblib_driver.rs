@@ -557,9 +557,9 @@ unsafe fn dblib_fetch_error(
     }
     if php_zend_type_core::ptr_is_present((*einfo).lastmsg.is_null()) {
         msg = (*einfo).lastmsg;
-    } else if php_zend_type_core::ptr_is_present(dblib_globals.err.lastmsg.is_null()) {
-        msg = dblib_globals.err.lastmsg;
-        dblib_globals.err.lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    } else if php_zend_type_core::ptr_is_present((*dblib_globals.as_ptr()).err.lastmsg.is_null()) {
+        msg = (*dblib_globals.as_ptr()).err.lastmsg;
+        (*dblib_globals.as_ptr()).err.lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     } else {
         msg = (*einfo).dberrstr;
     }
@@ -1580,12 +1580,12 @@ unsafe fn pdo_dblib_handle_factory(
     if php_zend_type_core::value_is_zero(ret) {
         zend_throw_exception_ex(
             php_pdo_get_exception(),
-            dblib_globals.err.dberr as zend_long,
+            (*dblib_globals.as_ptr()).err.dberr as zend_long,
             b"SQLSTATE[%s] %s (severity %d)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            dblib_globals.err.sqlstate,
-            dblib_globals.err.dberrstr,
-            dblib_globals.err.severity,
+            (*dblib_globals.as_ptr()).err.sqlstate,
+            (*dblib_globals.as_ptr()).err.dberrstr,
+            (*dblib_globals.as_ptr()).err.severity,
         );
     }
     return ret;

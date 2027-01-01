@@ -1129,7 +1129,7 @@ pub unsafe fn zif_stream_socket_client(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     if timeout_is_null {
-        timeout = file_globals.default_socket_timeout as ::core::ffi::c_double;
+        timeout = (*file_globals.as_ptr()).default_socket_timeout as ::core::ffi::c_double;
     } else if php_zend_type_core::value_is_zero(timeout.is_finite() as i32) {
         zend_argument_value_error(
             4 as uint32_t,
@@ -1146,11 +1146,11 @@ pub unsafe fn zif_stream_socket_client(
     } else {
         (if flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     if php_zend_type_core::flags_any_set(flags, PHP_STREAM_CLIENT_PERSISTENT as zend_long) {
@@ -1562,11 +1562,11 @@ pub unsafe fn zif_stream_socket_server(
     } else {
         (if flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     if php_zend_type_core::ptr_is_present(zerrno.is_null()) {
@@ -1866,7 +1866,7 @@ pub unsafe fn zif_stream_socket_accept(
         return;
     }
     if timeout_is_null {
-        timeout = file_globals.default_socket_timeout as ::core::ffi::c_double;
+        timeout = (*file_globals.as_ptr()).default_socket_timeout as ::core::ffi::c_double;
     } else if php_zend_type_core::value_is_zero(timeout.is_finite() as i32) {
         zend_argument_value_error(
             2 as uint32_t,
@@ -5030,10 +5030,10 @@ pub unsafe fn zif_stream_context_get_default(
         }
         return;
     }
-    if php_zend_type_core::ptr_is_absent(file_globals.default_context.is_null()) {
-        file_globals.default_context = php_stream_context_alloc();
+    if php_zend_type_core::ptr_is_absent((*file_globals.as_ptr()).default_context.is_null()) {
+        (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
     }
-    context = file_globals.default_context;
+    context = (*file_globals.as_ptr()).default_context;
     if php_zend_type_core::ptr_is_present(params.is_null()) {
         if parse_context_options(context, params) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
@@ -5115,10 +5115,10 @@ pub unsafe fn zif_stream_context_set_default(
         }
         return;
     }
-    if php_zend_type_core::ptr_is_absent(file_globals.default_context.is_null()) {
-        file_globals.default_context = php_stream_context_alloc();
+    if php_zend_type_core::ptr_is_absent((*file_globals.as_ptr()).default_context.is_null()) {
+        (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
     }
-    context = file_globals.default_context;
+    context = (*file_globals.as_ptr()).default_context;
     if parse_context_options(context, options) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {

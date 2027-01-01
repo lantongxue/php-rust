@@ -1189,7 +1189,7 @@ unsafe fn spl_filesystem_dir_open(
     (*intern).u.dir.dirp = _php_stream_opendir(
         &raw mut (*path).val as *mut ::core::ffi::c_char,
         0x8 as ::core::ffi::c_int,
-        file_globals.default_context,
+        (*file_globals.as_ptr()).default_context,
     );
     if php_zend_type_core::ptr_is_present((*intern).u.dir.dirp.is_null()) {
         (*(*intern).u.dir.dirp).flags |= PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
@@ -1265,11 +1265,11 @@ unsafe fn spl_filesystem_file_open(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     (*intern).u.file.stream = _php_stream_open_wrapper_ex(
@@ -10523,8 +10523,7 @@ static class_FilesystemIterator_methods: php_zend_helpers::SyncStatic<[zend_func
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_RecursiveDirectoryIterator_methods: [zend_function_entry; 6] =
-    [_zend_function_entry {
+static class_RecursiveDirectoryIterator_methods: php_zend_helpers::SyncCell<[zend_function_entry; 6]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -10532,7 +10531,7 @@ static mut class_RecursiveDirectoryIterator_methods: [zend_function_entry; 6] =
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 6];
+    }; 6]);
 static class_GlobIterator_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 3]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -12066,7 +12065,7 @@ unsafe fn register_class_RecursiveDirectoryIterator(
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_RecursiveDirectoryIterator_methods
+    ce.info.internal.builtin_functions = (class_RecursiveDirectoryIterator_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -12684,7 +12683,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const __S_IFMT: ::core::ffi::c_int = 0o170000 as ::core::ffi::c_int;
 unsafe fn run_static_initializers() {
-    class_RecursiveDirectoryIterator_methods = [
+    class_RecursiveDirectoryIterator_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -12769,7 +12768,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

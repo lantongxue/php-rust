@@ -2649,7 +2649,7 @@ pub unsafe fn pgsqlCopyFromFile_internal(
         b"rb\0" as *const u8 as *const ::core::ffi::c_char,
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<*mut zend_string>(),
-        file_globals.default_context,
+        (*file_globals.as_ptr()).default_context,
     );
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         _pdo_pgsql_error(
@@ -2937,7 +2937,7 @@ pub unsafe fn pgsqlCopyToFile_internal(
         b"wb\0" as *const u8 as *const ::core::ffi::c_char,
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<*mut zend_string>(),
-        file_globals.default_context,
+        (*file_globals.as_ptr()).default_context,
     );
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         _pdo_pgsql_error(

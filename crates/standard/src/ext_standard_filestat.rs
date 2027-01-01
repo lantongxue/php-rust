@@ -1003,7 +1003,7 @@ unsafe fn php_do_chgrp(
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
         0 as ::core::ffi::c_int,
     );
-    if wrapper != &raw mut php_plain_files_wrapper
+    if wrapper != php_plain_files_wrapper.as_ptr()
         || strncasecmp(
             b"file://\0" as *const u8 as *const ::core::ffi::c_char,
             filename,
@@ -1243,7 +1243,7 @@ unsafe fn php_do_chown(
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
         0 as ::core::ffi::c_int,
     );
-    if wrapper != &raw mut php_plain_files_wrapper
+    if wrapper != php_plain_files_wrapper.as_ptr()
         || strncasecmp(
             b"file://\0" as *const u8 as *const ::core::ffi::c_char,
             filename,
@@ -1469,7 +1469,7 @@ pub unsafe fn zif_chmod(
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
         0 as ::core::ffi::c_int,
     );
-    if wrapper != &raw mut php_plain_files_wrapper
+    if wrapper != php_plain_files_wrapper.as_ptr()
         || strncasecmp(
             b"file://\0" as *const u8 as *const ::core::ffi::c_char,
             filename,
@@ -1708,7 +1708,7 @@ pub unsafe fn zif_touch(
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
         0 as ::core::ffi::c_int,
     );
-    if wrapper != &raw mut php_plain_files_wrapper
+    if wrapper != php_plain_files_wrapper.as_ptr()
         || strncasecmp(
             b"file://\0" as *const u8 as *const ::core::ffi::c_char,
             filename,
@@ -1995,11 +1995,11 @@ pub unsafe fn php_stat(
             &raw mut local,
             0 as ::core::ffi::c_int,
         );
-        if wrapper == &raw mut php_plain_files_wrapper && php_check_open_basedir(local) != 0 {
+        if wrapper == php_plain_files_wrapper.as_ptr() && php_check_open_basedir(local) != 0 {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        if wrapper == &raw mut php_plain_files_wrapper {
+        if wrapper == php_plain_files_wrapper.as_ptr() {
             let mut realpath: [::core::ffi::c_char; 4096] = [0; 4096];
             let mut file_path_to_check: *const ::core::ffi::c_char =
                 ::core::ptr::null::<::core::ffi::c_char>();
@@ -2128,7 +2128,7 @@ pub unsafe fn php_stat(
                     &raw mut local,
                     0 as ::core::ffi::c_int,
                 );
-                if wrapper == &raw mut php_plain_files_wrapper && php_check_open_basedir(local) != 0
+                if wrapper == php_plain_files_wrapper.as_ptr() && php_check_open_basedir(local) != 0
                 {
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                     return;
@@ -2241,7 +2241,7 @@ pub unsafe fn php_stat(
         }
     }
     if (type_0 == FS_IS_R || type_0 == FS_IS_W || type_0 == FS_IS_X) && php_zend_type_core::value_is_zero(getuid()) {
-        if wrapper == &raw mut php_plain_files_wrapper {
+        if wrapper == php_plain_files_wrapper.as_ptr() {
             if type_0 == FS_IS_X {
                 xmask = S_IXROOT;
             } else {

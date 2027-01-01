@@ -1251,10 +1251,10 @@ fn zend_lazy_object_initialized(obj: &zend_object) -> bool {
 pub const REFLECTION_ATTRIBUTE_IS_INSTANCEOF: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const REFLECTION_KEY_LEN: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-pub static mut reflection_globals: zend_reflection_globals = _zend_reflection_globals {
+pub static reflection_globals: php_zend_helpers::SyncCell<zend_reflection_globals> = php_zend_helpers::SyncCell::new(_zend_reflection_globals {
     key_initialized: false,
     key: [0; 16],
-};
+});
 #[inline(always)]
 unsafe fn reflection_prop_name(mut object: *mut zval) -> *mut zval {
     return (&raw mut (*(*object).value.obj).properties_table as *mut zval)
@@ -18296,16 +18296,16 @@ pub unsafe fn zim_ReflectionReference_getId(
         );
         return;
     }
-    if !reflection_globals.key_initialized {
+    if !(*reflection_globals.as_ptr()).key_initialized {
         if php_random_bytes_throw(
-            &raw mut reflection_globals.key as *mut ::core::ffi::c_void,
+            &raw mut (*reflection_globals.as_ptr()).key as *mut ::core::ffi::c_void,
             16 as size_t,
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
             return;
         }
-        reflection_globals.key_initialized = true;
+        (*reflection_globals.as_ptr()).key_initialized = true;
     }
     PHP_SHA1InitArgs(&raw mut context, ::core::ptr::null_mut::<HashTable>());
     PHP_SHA1Update(
@@ -18315,7 +18315,7 @@ pub unsafe fn zim_ReflectionReference_getId(
     );
     PHP_SHA1Update(
         &raw mut context,
-        &raw mut reflection_globals.key as *mut ::core::ffi::c_uchar,
+        &raw mut (*reflection_globals.as_ptr()).key as *mut ::core::ffi::c_uchar,
         REFLECTION_KEY_LEN as size_t,
     );
     PHP_SHA1Final(
@@ -20365,7 +20365,7 @@ pub unsafe fn zm_startup_reflection(
        ;
     (*reflection_constant_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_property_hook_type_ptr.set(register_class_PropertyHookType());
-    reflection_globals.key_initialized = false;
+    (*reflection_globals.as_ptr()).key_initialized = false;
     return SUCCESS;
 }
 pub unsafe fn zm_info_reflection(mut zend_module: *mut zend_module_entry) {
@@ -20398,7 +20398,7 @@ pub static mut reflection_module_entry: zend_module_entry = {
         info_func: Some(zm_info_reflection),
         version: PHP_REFLECTION_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_reflection_globals>() as size_t,
-        globals_ptr: &raw const reflection_globals as *mut zend_reflection_globals
+        globals_ptr: (reflection_globals.as_ptr() as *const _) as *mut zend_reflection_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: None,
         globals_dtor: None,
@@ -26667,8 +26667,7 @@ static class_Reflection_methods: php_zend_helpers::SyncStatic<[zend_function_ent
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_ReflectionFunctionAbstract_methods: [zend_function_entry; 33] =
-    [_zend_function_entry {
+static class_ReflectionFunctionAbstract_methods: php_zend_helpers::SyncCell<[zend_function_entry; 33]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -26676,7 +26675,7 @@ static mut class_ReflectionFunctionAbstract_methods: [zend_function_entry; 33] =
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 33];
+    }; 33]);
 static class_ReflectionFunction_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 8]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -28822,8 +28821,7 @@ static class_ReflectionProperty_methods: php_zend_helpers::SyncStatic<[zend_func
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_ReflectionClassConstant_methods: [zend_function_entry; 18] =
-    [_zend_function_entry {
+static class_ReflectionClassConstant_methods: php_zend_helpers::SyncCell<[zend_function_entry; 18]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -28831,7 +28829,7 @@ static mut class_ReflectionClassConstant_methods: [zend_function_entry; 18] =
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 18];
+    }; 18]);
 static class_ReflectionParameter_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 24]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
@@ -29317,8 +29315,7 @@ static class_ReflectionUnionType_methods: php_zend_helpers::SyncStatic<[zend_fun
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_ReflectionIntersectionType_methods: [zend_function_entry; 2] =
-    [_zend_function_entry {
+static class_ReflectionIntersectionType_methods: php_zend_helpers::SyncCell<[zend_function_entry; 2]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -29326,7 +29323,7 @@ static mut class_ReflectionIntersectionType_methods: [zend_function_entry; 2] =
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 2];
+    }; 2]);
 static class_ReflectionExtension_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 15]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
@@ -29548,8 +29545,7 @@ static class_ReflectionExtension_methods: php_zend_helpers::SyncStatic<[zend_fun
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_ReflectionZendExtension_methods: [zend_function_entry; 9] =
-    [_zend_function_entry {
+static class_ReflectionZendExtension_methods: php_zend_helpers::SyncCell<[zend_function_entry; 9]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -29557,7 +29553,7 @@ static mut class_ReflectionZendExtension_methods: [zend_function_entry; 9] =
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 9];
+    }; 9]);
 static class_ReflectionReference_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 5]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"fromArrayElement\0" as *const u8 as *const ::core::ffi::c_char,
@@ -29919,8 +29915,7 @@ static class_ReflectionEnumUnitCase_methods: php_zend_helpers::SyncStatic<[zend_
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_ReflectionEnumBackedCase_methods: [zend_function_entry; 3] =
-    [_zend_function_entry {
+static class_ReflectionEnumBackedCase_methods: php_zend_helpers::SyncCell<[zend_function_entry; 3]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -29928,7 +29923,7 @@ static mut class_ReflectionEnumBackedCase_methods: [zend_function_entry; 3] =
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 3];
+    }; 3]);
 static class_ReflectionFiber_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 7]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -30816,7 +30811,7 @@ unsafe fn register_class_ReflectionFunctionAbstract(
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_ReflectionFunctionAbstract_methods
+    ce.info.internal.builtin_functions = (class_ReflectionFunctionAbstract_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -32843,7 +32838,7 @@ unsafe fn register_class_ReflectionClassConstant(
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_ReflectionClassConstant_methods
+    ce.info.internal.builtin_functions = (class_ReflectionClassConstant_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -33952,7 +33947,7 @@ unsafe fn register_class_ReflectionIntersectionType(
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_ReflectionIntersectionType_methods
+    ce.info.internal.builtin_functions = (class_ReflectionIntersectionType_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -34287,7 +34282,7 @@ unsafe fn register_class_ReflectionZendExtension(
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_ReflectionZendExtension_methods
+    ce.info.internal.builtin_functions = (class_ReflectionZendExtension_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -35139,7 +35134,7 @@ unsafe fn register_class_ReflectionEnumBackedCase(
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_ReflectionEnumBackedCase_methods
+    ce.info.internal.builtin_functions = (class_ReflectionEnumBackedCase_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -35567,7 +35562,7 @@ unsafe fn run_static_initializers() {
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }];
-    class_ReflectionEnumBackedCase_methods = [
+    class_ReflectionEnumBackedCase_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -35607,7 +35602,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
     arginfo_class_ReflectionFunctionAbstract_getClosureUsedVariables = [_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
@@ -35652,7 +35647,7 @@ unsafe fn run_static_initializers() {
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }];
-    class_ReflectionZendExtension_methods = [
+    class_ReflectionZendExtension_methods.set([
         _zend_function_entry {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -35782,7 +35777,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
     arginfo_class_ReflectionParameter_getDefaultValueConstantName = [_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
@@ -35827,7 +35822,7 @@ unsafe fn run_static_initializers() {
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }];
-    class_ReflectionClassConstant_methods = [
+    class_ReflectionClassConstant_methods.set([
         _zend_function_entry {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -36092,7 +36087,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
     arginfo_class_ReflectionFunctionAbstract_getTentativeReturnType = [_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
@@ -36208,7 +36203,7 @@ unsafe fn run_static_initializers() {
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }];
-    class_ReflectionIntersectionType_methods = [
+    class_ReflectionIntersectionType_methods.set([
         _zend_function_entry {
             fname: b"getTypes\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -36233,7 +36228,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
     arginfo_class_ReflectionFunctionAbstract_getClosureScopeClass = [_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {
@@ -36261,7 +36256,7 @@ unsafe fn run_static_initializers() {
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }];
-    class_ReflectionFunctionAbstract_methods = [
+    class_ReflectionFunctionAbstract_methods.set([
         _zend_function_entry {
             fname: b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -36751,7 +36746,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -1934,7 +1934,7 @@ unsafe fn uriParseUriExMmA(
         return URI_ERROR_NULL;
     }
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
@@ -1979,7 +1979,7 @@ pub unsafe fn uriParseSingleUriExMmA(
         return URI_ERROR_NULL;
     }
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
@@ -2002,7 +2002,7 @@ pub unsafe fn uriFreeUriMembersMmA(
         return URI_ERROR_NULL;
     }
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
@@ -3968,7 +3968,7 @@ unsafe fn uriParseUriExMmW(
         return URI_ERROR_NULL;
     }
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
@@ -4013,7 +4013,7 @@ pub unsafe fn uriParseSingleUriExMmW(
         return URI_ERROR_NULL;
     }
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }
@@ -4036,7 +4036,7 @@ pub unsafe fn uriFreeUriMembersMmW(
         return URI_ERROR_NULL;
     }
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
-        memory = &raw mut defaultMemoryManager;
+        memory = defaultMemoryManager.as_ptr();
     } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
         return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
     }

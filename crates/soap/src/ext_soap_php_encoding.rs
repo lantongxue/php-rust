@@ -854,7 +854,7 @@ pub const SOAP_ENC_OBJECT: ::core::ffi::c_int = 301 as ::core::ffi::c_int;
 pub const SOAP_ENC_OBJECT_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"Struct\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const UNKNOWN_TYPE: ::core::ffi::c_int = 999998 as ::core::ffi::c_int;
 pub const END_KNOWN_TYPES: ::core::ffi::c_int = 999999 as ::core::ffi::c_int;
-pub static mut defaultEncoding: [encode; 74] = {
+pub static defaultEncoding: php_zend_helpers::SyncCell<[encode; 74]> = php_zend_helpers::SyncCell::new({
     [
         _encode {
             details: _encodeType {
@@ -2202,7 +2202,7 @@ pub static mut defaultEncoding: [encode; 74] = {
             ),
         },
     ]
-};
+});
 pub static numDefaultEncodings: ::core::ffi::c_int = (::core::mem::size_of::<[encode; 74]>() as usize)
         .wrapping_div(::core::mem::size_of::<encode>() as usize) as ::core::ffi::c_int;
 pub unsafe fn whiteSpace_replace(mut str: *mut xmlChar) {
@@ -2269,11 +2269,11 @@ unsafe fn soap_check_zval_ref(
     mut node: xmlNodePtr,
 ) -> bool {
     let mut node_ptr: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    if php_zend_type_core::ptr_is_present(soap_globals.ref_map.is_null()) {
+    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).ref_map.is_null()) {
         if zval_get_type(data) as ::core::ffi::c_int == IS_OBJECT {
             data = (*data).value.obj as *mut zval;
         }
-        node_ptr = zend_hash_index_find_ptr(soap_globals.ref_map, data as zend_ulong)
+        node_ptr = zend_hash_index_find_ptr((*soap_globals.as_ptr()).ref_map, data as zend_ulong)
             as xmlNodePtr;
         if php_zend_type_core::ptr_is_present(node_ptr.is_null()) {
             let mut attr: xmlAttrPtr = (*node_ptr).properties as xmlAttrPtr;
@@ -2287,7 +2287,7 @@ unsafe fn soap_check_zval_ref(
             if node_ptr == node {
                 return false;
             }
-            if soap_globals.soap_version == SOAP_1_1 {
+            if (*soap_globals.as_ptr()).soap_version == SOAP_1_1 {
                 attr = get_attribute_ex(
                     attr,
                     b"id\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2303,7 +2303,7 @@ unsafe fn soap_check_zval_ref(
                     smart_str_0(&raw mut prefix);
                     id = &raw mut (*prefix.s).val as *mut ::core::ffi::c_char;
                 } else {
-                    soap_globals.cur_uniq_ref += 1;
+                    (*soap_globals.as_ptr()).cur_uniq_ref += 1;
                     smart_str_appendl(
                         &raw mut prefix,
                         b"#ref\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2311,7 +2311,7 @@ unsafe fn soap_check_zval_ref(
                     );
                     smart_str_append_long(
                         &raw mut prefix,
-                        soap_globals.cur_uniq_ref as zend_long,
+                        (*soap_globals.as_ptr()).cur_uniq_ref as zend_long,
                     );
                     smart_str_0(&raw mut prefix);
                     id = &raw mut (*prefix.s).val as *mut ::core::ffi::c_char;
@@ -2343,7 +2343,7 @@ unsafe fn soap_check_zval_ref(
                     smart_str_0(&raw mut prefix);
                     id = &raw mut (*prefix.s).val as *mut ::core::ffi::c_char;
                 } else {
-                    soap_globals.cur_uniq_ref += 1;
+                    (*soap_globals.as_ptr()).cur_uniq_ref += 1;
                     smart_str_appendl(
                         &raw mut prefix,
                         b"#ref\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2351,7 +2351,7 @@ unsafe fn soap_check_zval_ref(
                     );
                     smart_str_append_long(
                         &raw mut prefix,
-                        soap_globals.cur_uniq_ref as zend_long,
+                        (*soap_globals.as_ptr()).cur_uniq_ref as zend_long,
                     );
                     smart_str_0(&raw mut prefix);
                     id = &raw mut (*prefix.s).val as *mut ::core::ffi::c_char;
@@ -2375,7 +2375,7 @@ unsafe fn soap_check_zval_ref(
             return true;
         } else {
             zend_hash_index_update_ptr(
-                soap_globals.ref_map,
+                (*soap_globals.as_ptr()).ref_map,
                 data as zend_ulong,
                 node as *mut ::core::ffi::c_void,
             );
@@ -2388,8 +2388,8 @@ unsafe fn soap_check_xml_ref(
     mut node: xmlNodePtr,
 ) -> bool {
     let mut data_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
-    if php_zend_type_core::ptr_is_present(soap_globals.ref_map.is_null()) {
-        data_ptr = zend_hash_index_find(soap_globals.ref_map, node as zend_ulong)
+    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).ref_map.is_null()) {
+        data_ptr = zend_hash_index_find((*soap_globals.as_ptr()).ref_map, node as zend_ulong)
             as *mut zval;
         if php_zend_type_core::ptr_is_present(data_ptr.is_null()) {
             if !((*data).u1.v.type_flags as ::core::ffi::c_int
@@ -2415,13 +2415,13 @@ unsafe fn soap_check_xml_ref(
     return false;
 }
 unsafe fn soap_add_xml_ref(mut data: *mut zval, mut node: xmlNodePtr) {
-    if php_zend_type_core::ptr_is_present(soap_globals.ref_map.is_null()) {
+    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).ref_map.is_null()) {
         let mut _pz: *mut zval = data;
         if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
             zval_addref_p(_pz as *mut zval);
         }
         zend_hash_index_update(
-            soap_globals.ref_map,
+            (*soap_globals.as_ptr()).ref_map,
             node as zend_ulong,
             data as *mut zval,
         );
@@ -2468,19 +2468,19 @@ unsafe fn master_to_xml_int(
             );
             if zval_get_type(zns) as ::core::ffi::c_int == IS_STRING {
                 enc = get_encoder(
-                    soap_globals.sdl,
+                    (*soap_globals.as_ptr()).sdl,
                     &raw mut (*(*zns).value.str_0).val as *mut ::core::ffi::c_char,
                     &raw mut (*(*zstype).value.str_0).val as *mut ::core::ffi::c_char,
                 );
             } else {
                 zns = ::core::ptr::null_mut::<zval>();
                 enc = get_encoder_ex(
-                    soap_globals.sdl,
+                    (*soap_globals.as_ptr()).sdl,
                     &raw mut (*(*zstype).value.str_0).val as *mut ::core::ffi::c_char,
                     (*(*zstype).value.str_0).len,
                 );
             }
-            if php_zend_type_core::ptr_is_absent(enc.is_null()) && php_zend_type_core::ptr_is_present(soap_globals.typemap.is_null()) {
+            if php_zend_type_core::ptr_is_absent(enc.is_null()) && php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).typemap.is_null()) {
                 let mut nscat: smart_str = smart_str {
                     s: ::core::ptr::null_mut::<zend_string>(),
                     a: 0,
@@ -2492,7 +2492,7 @@ unsafe fn master_to_xml_int(
                 smart_str_append(&raw mut nscat, (*zstype).value.str_0);
                 smart_str_0(&raw mut nscat);
                 enc = zend_hash_find_ptr(
-                    soap_globals.typemap,
+                    (*soap_globals.as_ptr()).typemap,
                     nscat.s as *mut zend_string,
                 ) as encodePtr;
                 smart_str_free(&raw mut nscat);
@@ -2514,7 +2514,7 @@ unsafe fn master_to_xml_int(
             parent,
         );
         if style == SOAP_ENCODED as ::core::ffi::c_int
-            || php_zend_type_core::ptr_is_present(soap_globals.sdl.is_null()) && encode != enc
+            || php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).sdl.is_null()) && encode != enc
         {
             let mut zstype_0: *mut zval = php_soap_deref(
                 (&raw mut (*(*data).value.obj).properties_table as *mut zval)
@@ -2565,7 +2565,7 @@ unsafe fn master_to_xml_int(
             xmlSetNs(node, nsp);
         }
     } else {
-        if php_zend_type_core::value_is_nonzero(check_class_map) && php_zend_type_core::ptr_is_present(soap_globals.class_map.is_null()) && php_zend_type_core::ptr_is_present(data.is_null())
+        if php_zend_type_core::value_is_nonzero(check_class_map) && php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).class_map.is_null()) && php_zend_type_core::ptr_is_present(data.is_null())
             && zval_get_type(data) as ::core::ffi::c_int == IS_OBJECT
             && zval_gc_flags(
                 (*(*(*(*data).value.obj).handlers)
@@ -2582,7 +2582,7 @@ unsafe fn master_to_xml_int(
                 as *mut zend_class_entry;
             let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut type_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-            let mut __ht: *const HashTable = soap_globals.class_map;
+            let mut __ht: *const HashTable = (*soap_globals.as_ptr()).class_map;
             let mut _p: *mut Bucket = (*__ht)
                 .c2rust_unnamed
                 .arData
@@ -2620,15 +2620,15 @@ unsafe fn master_to_xml_int(
                         ) == 0 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present(type_name.is_null())
                     {
                         let mut enc_0: encodePtr = ::core::ptr::null_mut::<_encode>();
-                        if php_zend_type_core::ptr_is_present(soap_globals.sdl.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).sdl.is_null()) {
                             enc_0 = get_encoder(
-                                soap_globals.sdl,
-                                (*soap_globals.sdl).target_ns,
+                                (*soap_globals.as_ptr()).sdl,
+                                (*(*soap_globals.as_ptr()).sdl).target_ns,
                                 &raw mut (*type_name).val as *mut ::core::ffi::c_char,
                             );
                             if php_zend_type_core::ptr_is_absent(enc_0.is_null()) {
                                 enc_0 = find_encoder_by_type_name(
-                                    soap_globals.sdl,
+                                    (*soap_globals.as_ptr()).sdl,
                                     &raw mut (*type_name).val as *mut ::core::ffi::c_char,
                                 );
                             }
@@ -2650,7 +2650,7 @@ unsafe fn master_to_xml_int(
         if php_zend_type_core::ptr_is_absent(encode.is_null()) {
             encode = get_conversion(UNKNOWN_TYPE);
         }
-        if php_zend_type_core::ptr_is_present(soap_globals.typemap.is_null()) && php_zend_type_core::ptr_is_present((*encode).details.type_str.is_null()) {
+        if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).typemap.is_null()) && php_zend_type_core::ptr_is_present((*encode).details.type_str.is_null()) {
             let mut nscat_0: smart_str = smart_str {
                 s: ::core::ptr::null_mut::<zend_string>(),
                 a: 0,
@@ -2663,7 +2663,7 @@ unsafe fn master_to_xml_int(
             smart_str_appends(&raw mut nscat_0, (*encode).details.type_str);
             smart_str_0(&raw mut nscat_0);
             new_enc = zend_hash_find_ptr(
-                soap_globals.typemap,
+                (*soap_globals.as_ptr()).typemap,
                 nscat_0.s as *mut zend_string,
             ) as encodePtr;
             if php_zend_type_core::ptr_is_present(new_enc.is_null()) {
@@ -2697,7 +2697,7 @@ unsafe fn master_to_zval_int(
     mut encode: encodePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
-    if php_zend_type_core::ptr_is_present(soap_globals.typemap.is_null()) {
+    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).typemap.is_null()) {
         if php_zend_type_core::ptr_is_present((*encode).details.type_str.is_null()) {
             let mut nscat: smart_str = smart_str {
                 s: ::core::ptr::null_mut::<zend_string>(),
@@ -2711,7 +2711,7 @@ unsafe fn master_to_zval_int(
             smart_str_appends(&raw mut nscat, (*encode).details.type_str);
             smart_str_0(&raw mut nscat);
             new_enc = zend_hash_find_ptr(
-                soap_globals.typemap,
+                (*soap_globals.as_ptr()).typemap,
                 nscat.s as *mut zend_string,
             ) as encodePtr;
             if php_zend_type_core::ptr_is_present(new_enc.is_null()) {
@@ -2759,7 +2759,7 @@ unsafe fn master_to_zval_int(
                     _efree(ns as *mut ::core::ffi::c_void);
                 }
                 new_enc_0 = zend_hash_find_ptr(
-                    soap_globals.typemap,
+                    (*soap_globals.as_ptr()).typemap,
                     nscat_0.s as *mut zend_string,
                 ) as encodePtr;
                 if php_zend_type_core::ptr_is_present(new_enc_0.is_null()) {
@@ -2770,18 +2770,18 @@ unsafe fn master_to_zval_int(
         }
     }
     if (*encode).to_zval.is_some() {
-        if soap_globals.decode_depth >= SOAP_MAX_DECODE_DEPTH as ::core::ffi::c_uint {
+        if (*soap_globals.as_ptr()).decode_depth >= SOAP_MAX_DECODE_DEPTH as ::core::ffi::c_uint {
             zend_error(
                 (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
                 b"SOAP-ERROR: Encoding: Nesting level too deep\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
         }
-        soap_globals.decode_depth = soap_globals.decode_depth.wrapping_add(1);
+        (*soap_globals.as_ptr()).decode_depth = (*soap_globals.as_ptr()).decode_depth.wrapping_add(1);
         ret = (*encode)
             .to_zval
             .expect("non-null function pointer")(ret, &raw mut (*encode).details, data);
-        soap_globals.decode_depth = soap_globals.decode_depth.wrapping_sub(1);
+        (*soap_globals.as_ptr()).decode_depth = (*soap_globals.as_ptr()).decode_depth.wrapping_sub(1);
     }
     return ret;
 }
@@ -2801,7 +2801,7 @@ pub unsafe fn master_to_zval(
         );
         if php_zend_type_core::ptr_is_present(type_attr.is_null()) {
             let mut enc: encodePtr = get_encoder_from_prefix(
-                soap_globals.sdl,
+                (*soap_globals.as_ptr()).sdl,
                 data,
                 (*(*type_attr).children).content,
             );
@@ -2983,14 +2983,14 @@ unsafe fn to_zval_string(
             == XML_TEXT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             && (*(*data).children).next.is_null()
         {
-            if php_zend_type_core::ptr_is_present(soap_globals.encoding.is_null()) {
+            if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).encoding.is_null()) {
                 let mut in_0: xmlBufferPtr = xmlBufferCreateStatic(
                     (*(*data).children).content as *mut ::core::ffi::c_void,
                     xmlStrlen((*(*data).children).content) as size_t,
                 );
                 let mut out: xmlBufferPtr = xmlBufferCreate();
                 let mut n: ::core::ffi::c_int = xmlCharEncOutFunc(
-                    soap_globals.encoding as *mut xmlCharEncodingHandler,
+                    (*soap_globals.as_ptr()).encoding as *mut xmlCharEncodingHandler,
                     out,
                     in_0,
                 );
@@ -3089,14 +3089,14 @@ unsafe fn to_zval_stringr(
             && (*(*data).children).next.is_null()
         {
             whiteSpace_replace((*(*data).children).content);
-            if php_zend_type_core::ptr_is_present(soap_globals.encoding.is_null()) {
+            if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).encoding.is_null()) {
                 let mut in_0: xmlBufferPtr = xmlBufferCreateStatic(
                     (*(*data).children).content as *mut ::core::ffi::c_void,
                     xmlStrlen((*(*data).children).content) as size_t,
                 );
                 let mut out: xmlBufferPtr = xmlBufferCreate();
                 let mut n: ::core::ffi::c_int = xmlCharEncOutFunc(
-                    soap_globals.encoding as *mut xmlCharEncodingHandler,
+                    (*soap_globals.as_ptr()).encoding as *mut xmlCharEncodingHandler,
                     out,
                     in_0,
                 );
@@ -3195,14 +3195,14 @@ unsafe fn to_zval_stringc(
             && (*(*data).children).next.is_null()
         {
             whiteSpace_collapse((*(*data).children).content);
-            if php_zend_type_core::ptr_is_present(soap_globals.encoding.is_null()) {
+            if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).encoding.is_null()) {
                 let mut in_0: xmlBufferPtr = xmlBufferCreateStatic(
                     (*(*data).children).content as *mut ::core::ffi::c_void,
                     xmlStrlen((*(*data).children).content) as size_t,
                 );
                 let mut out: xmlBufferPtr = xmlBufferCreate();
                 let mut n: ::core::ffi::c_int = xmlCharEncOutFunc(
-                    soap_globals.encoding as *mut xmlCharEncodingHandler,
+                    (*soap_globals.as_ptr()).encoding as *mut xmlCharEncodingHandler,
                     out,
                     in_0,
                 );
@@ -3569,14 +3569,14 @@ unsafe fn to_xml_string(
     let mut str: *mut ::core::ffi::c_char = &raw mut (*serialization).val
         as *mut ::core::ffi::c_char;
     let mut new_len: size_t = (*serialization).len;
-    if php_zend_type_core::ptr_is_present(soap_globals.encoding.is_null()) {
+    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).encoding.is_null()) {
         let mut in_0: xmlBufferPtr = xmlBufferCreateStatic(
             str as *mut ::core::ffi::c_void,
             new_len,
         );
         let mut out: xmlBufferPtr = xmlBufferCreate();
         let mut n: ::core::ffi::c_int = xmlCharEncInFunc(
-            soap_globals.encoding as *mut xmlCharEncodingHandler,
+            (*soap_globals.as_ptr()).encoding as *mut xmlCharEncodingHandler,
             out,
             in_0,
         );
@@ -4714,7 +4714,7 @@ unsafe fn model_to_zval_object(
                         (*_z1).u1.type_info = _t as uint32_t;
                     } else if (zval_get_type(&raw mut val) as ::core::ffi::c_int
                         != IS_NULL || (*(*model).u.element).nillable == 0)
-                        && php_zend_type_core::flags_any_set(soap_globals.features, SOAP_SINGLE_ELEMENT_ARRAYS)
+                        && php_zend_type_core::flags_any_set((*soap_globals.as_ptr()).features, SOAP_SINGLE_ELEMENT_ARRAYS)
                         && ((*model).max_occurs == -(1 as ::core::ffi::c_int)
                             || (*model).max_occurs > 1 as ::core::ffi::c_int)
                     {
@@ -4815,18 +4815,18 @@ unsafe fn to_zval_object_ex(
     };
     if php_zend_type_core::ptr_is_present(pce.is_null()) {
         ce = pce;
-    } else if php_zend_type_core::ptr_is_present(soap_globals.class_map.is_null()) && php_zend_type_core::ptr_is_present((*type_0).type_str.is_null()) {
+    } else if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).class_map.is_null()) && php_zend_type_core::ptr_is_present((*type_0).type_str.is_null()) {
         let mut classname: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut tmp: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
         if php_zend_type_core::ptr_is_present((*type_0).clark_notation.is_null()) {
             classname = zend_hash_find_deref(
-                soap_globals.class_map,
+                (*soap_globals.as_ptr()).class_map,
                 (*type_0).clark_notation as *mut zend_string,
             ) as *mut zval;
         }
         if php_zend_type_core::ptr_is_absent(classname.is_null()) {
             classname = zend_hash_str_find_deref(
-                soap_globals.class_map,
+                (*soap_globals.as_ptr()).class_map,
                 (*type_0).type_str,
                 strlen((*type_0).type_str),
             ) as *mut zval;
@@ -4844,7 +4844,7 @@ unsafe fn to_zval_object_ex(
             ce = tmp;
         }
     }
-    sdl = soap_globals.sdl;
+    sdl = (*soap_globals.as_ptr()).sdl;
     if php_zend_type_core::ptr_is_present(sdlType.is_null()) {
         if (*sdlType).kind as ::core::ffi::c_uint
             == XSD_TYPEKIND_RESTRICTION as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -5988,7 +5988,7 @@ unsafe fn to_xml_object(
                     u1: C2RustUnnamed_0 { type_info: 0 },
                     u2: C2RustUnnamed { next: 0 },
                 };
-                let mut ref_map: *mut *mut HashTable = &raw mut soap_globals.ref_map;
+                let mut ref_map: *mut *mut HashTable = &raw mut (*soap_globals.as_ptr()).ref_map;
                 let mut old_ref_map: *mut HashTable = *ref_map;
                 *ref_map = ::core::ptr::null_mut::<HashTable>();
                 let mut __ht_0: *const HashTable = (*sdlType).attributes;
@@ -6596,7 +6596,7 @@ unsafe fn to_xml_array(
         u2: C2RustUnnamed { next: 0 },
     };
     array_copy.u1.type_info = IS_UNDEF as uint32_t;
-    soap_version = soap_globals.soap_version;
+    soap_version = (*soap_globals.as_ptr()).soap_version;
     xmlParam = xmlNewDocNode(
         (*parent).doc as xmlDocPtr,
         ::core::ptr::null_mut::<xmlNs>(),
@@ -6607,7 +6607,7 @@ unsafe fn to_xml_array(
     if php_zend_type_core::ptr_is_absent(data.is_null()) || zval_get_type(data) as ::core::ffi::c_int == IS_NULL {
         if style == SOAP_ENCODED as ::core::ffi::c_int {
             set_xsi_nil(xmlParam);
-            if php_zend_type_core::flags_any_set(soap_globals.features, SOAP_USE_XSI_ARRAY_TYPE) {
+            if php_zend_type_core::flags_any_set((*soap_globals.as_ptr()).features, SOAP_USE_XSI_ARRAY_TYPE) {
                 set_ns_and_type_ex(
                     xmlParam,
                     (if soap_version == SOAP_1_1 {
@@ -6798,7 +6798,7 @@ unsafe fn to_xml_array(
                 dimension = calc_dimension(end);
             }
             if php_zend_type_core::ptr_is_present((*ext).ns.is_null()) {
-                enc = get_encoder(soap_globals.sdl, (*ext).ns, value);
+                enc = get_encoder((*soap_globals.as_ptr()).sdl, (*ext).ns, value);
                 get_type_str(xmlParam, (*ext).ns, value, &raw mut array_type);
             } else {
                 smart_str_appends(&raw mut array_type, value);
@@ -6920,7 +6920,7 @@ unsafe fn to_xml_array(
             }
         {
             if php_zend_type_core::ptr_is_present((*ext).ns.is_null()) {
-                enc = get_encoder(soap_globals.sdl, (*ext).ns, (*ext).val);
+                enc = get_encoder((*soap_globals.as_ptr()).sdl, (*ext).ns, (*ext).val);
                 get_type_str(xmlParam, (*ext).ns, (*ext).val, &raw mut array_type);
             } else {
                 smart_str_appends(&raw mut array_type, (*ext).val);
@@ -7291,7 +7291,7 @@ unsafe fn to_xml_array(
         _efree(dims as *mut ::core::ffi::c_void);
     }
     if style == SOAP_ENCODED as ::core::ffi::c_int {
-        if php_zend_type_core::flags_any_set(soap_globals.features, SOAP_USE_XSI_ARRAY_TYPE) {
+        if php_zend_type_core::flags_any_set((*soap_globals.as_ptr()).features, SOAP_USE_XSI_ARRAY_TYPE) {
             set_ns_and_type_ex(
                 xmlParam,
                 (if soap_version == SOAP_1_1 {
@@ -7398,7 +7398,7 @@ unsafe fn to_zval_array(
         }
         if php_zend_type_core::ptr_is_present(nsptr.is_null()) {
             enc = get_encoder(
-                soap_globals.sdl,
+                (*soap_globals.as_ptr()).sdl,
                 (*nsptr).href as *mut ::core::ffi::c_char,
                 type_dup,
             );
@@ -7432,7 +7432,7 @@ unsafe fn to_zval_array(
             );
             if php_zend_type_core::ptr_is_present(nsptr_0.is_null()) {
                 enc = get_encoder(
-                    soap_globals.sdl,
+                    (*soap_globals.as_ptr()).sdl,
                     (*nsptr_0).href as *mut ::core::ffi::c_char,
                     type_2,
                 );
@@ -7642,7 +7642,7 @@ unsafe fn to_zval_array(
                     *end_0 = '\0' as i32 as ::core::ffi::c_char;
                 }
                 if php_zend_type_core::ptr_is_present((*ext).ns.is_null()) {
-                    enc = get_encoder(soap_globals.sdl, (*ext).ns, type_3);
+                    enc = get_encoder((*soap_globals.as_ptr()).sdl, (*ext).ns, type_3);
                 }
                 _efree(type_3 as *mut ::core::ffi::c_void);
                 dims = (if false {
@@ -7805,7 +7805,7 @@ unsafe fn to_zval_array(
                 }
             {
                 if php_zend_type_core::ptr_is_present((*ext).ns.is_null()) {
-                    enc = get_encoder(soap_globals.sdl, (*ext).ns, (*ext).val);
+                    enc = get_encoder((*soap_globals.as_ptr()).sdl, (*ext).ns, (*ext).val);
                 }
                 arrayType = zend_hash_str_find_ptr(
                     (*(*type_0).sdl_type).attributes,
@@ -8636,7 +8636,7 @@ unsafe fn guess_zval_convert(
         if php_zend_type_core::ptr_is_present(tmpattr.is_null()) {
             type_name = (*(*tmpattr).children).content;
             enc = get_encoder_from_prefix(
-                soap_globals.sdl,
+                (*soap_globals.as_ptr()).sdl,
                 data,
                 (*(*tmpattr).children).content,
             );
@@ -8697,7 +8697,7 @@ unsafe fn guess_zval_convert(
         }
     }
     master_to_zval_int(ret, enc, data);
-    if php_zend_type_core::ptr_is_present(soap_globals.sdl.is_null()) && php_zend_type_core::ptr_is_present(type_name.is_null())
+    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).sdl.is_null()) && php_zend_type_core::ptr_is_present(type_name.is_null())
         && php_zend_type_core::ptr_is_present((*enc).details.sdl_type.is_null())
     {
         let mut soapvar: zval = _zval_struct {
@@ -9188,7 +9188,7 @@ unsafe fn to_xml_list(
         }
         return ret;
     }
-    let mut ref_map: *mut *mut HashTable = &raw mut soap_globals.ref_map;
+    let mut ref_map: *mut *mut HashTable = &raw mut (*soap_globals.as_ptr()).ref_map;
     let mut old_ref_map: *mut HashTable = *ref_map;
     *ref_map = ::core::ptr::null_mut::<HashTable>();
     if zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY {
@@ -9396,7 +9396,7 @@ unsafe fn to_zval_any(
     mut data: xmlNodePtr,
 ) -> *mut zval {
     let mut buf: xmlBufferPtr = ::core::ptr::null_mut::<xmlBuffer>();
-    if php_zend_type_core::ptr_is_present(soap_globals.sdl.is_null()) && php_zend_type_core::ptr_is_present((*soap_globals.sdl).elements.is_null())
+    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).sdl.is_null()) && php_zend_type_core::ptr_is_present((*(*soap_globals.as_ptr()).sdl).elements.is_null())
         && php_zend_type_core::ptr_is_present((*data).name.is_null())
     {
         let mut nscat: smart_str = smart_str {
@@ -9414,7 +9414,7 @@ unsafe fn to_zval_any(
         smart_str_appends(&raw mut nscat, (*data).name as *mut ::core::ffi::c_char);
         smart_str_0(&raw mut nscat);
         sdl_type = zend_hash_find_ptr(
-            (*soap_globals.sdl).elements,
+            (*(*soap_globals.as_ptr()).sdl).elements,
             nscat.s as *mut zend_string,
         ) as sdlTypePtr;
         if php_zend_type_core::ptr_is_present(sdl_type.is_null()) && php_zend_type_core::ptr_is_present((*sdl_type).encode.is_null()) {
@@ -9802,8 +9802,8 @@ pub unsafe fn encode_add_ns(
                 s: ::core::ptr::null_mut::<zend_string>(),
                 a: 0,
             };
-            soap_globals.cur_uniq_ns += 1;
-            let mut num: ::core::ffi::c_int = soap_globals.cur_uniq_ns;
+            (*soap_globals.as_ptr()).cur_uniq_ns += 1;
+            let mut num: ::core::ffi::c_int = (*soap_globals.as_ptr()).cur_uniq_ns;
             loop {
                 smart_str_appendl(
                     &raw mut prefix_0,
@@ -9824,8 +9824,8 @@ pub unsafe fn encode_add_ns(
                 }
                 smart_str_free(&raw mut prefix_0);
                 prefix_0.s = ::core::ptr::null_mut::<zend_string>();
-                soap_globals.cur_uniq_ns += 1;
-                num = soap_globals.cur_uniq_ns;
+                (*soap_globals.as_ptr()).cur_uniq_ns += 1;
+                num = (*soap_globals.as_ptr()).cur_uniq_ns;
             }
             let mut enc_ns: *mut xmlChar = xmlEncodeSpecialChars(
                 (*node).doc,
@@ -9881,13 +9881,13 @@ unsafe fn set_xsi_type(
     );
 }
 pub unsafe fn encode_reset_ns() {
-    soap_globals.cur_uniq_ns = 0 as ::core::ffi::c_int;
-    soap_globals.cur_uniq_ref = 0 as ::core::ffi::c_int;
-    soap_globals.decode_depth = 0 as ::core::ffi::c_uint;
-    if php_zend_type_core::ptr_is_present(soap_globals.ref_map.is_null()) {
-        zend_hash_destroy(soap_globals.ref_map);
+    (*soap_globals.as_ptr()).cur_uniq_ns = 0 as ::core::ffi::c_int;
+    (*soap_globals.as_ptr()).cur_uniq_ref = 0 as ::core::ffi::c_int;
+    (*soap_globals.as_ptr()).decode_depth = 0 as ::core::ffi::c_uint;
+    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).ref_map.is_null()) {
+        zend_hash_destroy((*soap_globals.as_ptr()).ref_map);
     } else {
-        soap_globals.ref_map = (if false {
+        (*soap_globals.as_ptr()).ref_map = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -9960,20 +9960,20 @@ pub unsafe fn encode_reset_ns() {
         }) as *mut HashTable;
     }
     _zend_hash_init(
-        soap_globals.ref_map,
+        (*soap_globals.as_ptr()).ref_map,
         0 as uint32_t,
         Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
 }
 pub unsafe fn encode_finish() {
-    soap_globals.cur_uniq_ns = 0 as ::core::ffi::c_int;
-    soap_globals.cur_uniq_ref = 0 as ::core::ffi::c_int;
-    soap_globals.decode_depth = 0 as ::core::ffi::c_uint;
-    if php_zend_type_core::ptr_is_present(soap_globals.ref_map.is_null()) {
-        zend_hash_destroy(soap_globals.ref_map);
-        _efree(soap_globals.ref_map as *mut ::core::ffi::c_void);
-        soap_globals.ref_map = ::core::ptr::null_mut::<HashTable>();
+    (*soap_globals.as_ptr()).cur_uniq_ns = 0 as ::core::ffi::c_int;
+    (*soap_globals.as_ptr()).cur_uniq_ref = 0 as ::core::ffi::c_int;
+    (*soap_globals.as_ptr()).decode_depth = 0 as ::core::ffi::c_uint;
+    if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).ref_map.is_null()) {
+        zend_hash_destroy((*soap_globals.as_ptr()).ref_map);
+        _efree((*soap_globals.as_ptr()).ref_map as *mut ::core::ffi::c_void);
+        (*soap_globals.as_ptr()).ref_map = ::core::ptr::null_mut::<HashTable>();
     }
 }
 #[no_mangle]
@@ -10173,7 +10173,7 @@ unsafe fn get_array_type(
             smart_str_appends(&raw mut array_type, cur_stype);
             smart_str_0(&raw mut array_type);
             enc = get_encoder_ex(
-                soap_globals.sdl,
+                (*soap_globals.as_ptr()).sdl,
                 &raw mut (*array_type.s).val as *mut ::core::ffi::c_char,
                 (*array_type.s).len,
             );
@@ -10194,11 +10194,11 @@ unsafe fn get_type_str(
 ) {
     if php_zend_type_core::ptr_is_present(ns.is_null()) {
         let mut xmlns: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
-        if soap_globals.soap_version == SOAP_1_2
+        if (*soap_globals.as_ptr()).soap_version == SOAP_1_2
             && strcmp(ns, SOAP_1_1_ENC_NAMESPACE.as_ptr()) == 0 as ::core::ffi::c_int
         {
             ns = SOAP_1_2_ENC_NAMESPACE.as_ptr();
-        } else if soap_globals.soap_version == SOAP_1_1
+        } else if (*soap_globals.as_ptr()).soap_version == SOAP_1_1
             && strcmp(ns, SOAP_1_2_ENC_NAMESPACE.as_ptr()) == 0 as ::core::ffi::c_int
         {
             ns = SOAP_1_1_ENC_NAMESPACE.as_ptr();

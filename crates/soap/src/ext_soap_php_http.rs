@@ -1360,11 +1360,11 @@ pub unsafe fn make_http_soap_request(
         } else {
             (if false {
                 ::core::ptr::null_mut::<php_stream_context>()
-            } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-                file_globals.default_context
+            } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+                (*file_globals.as_ptr()).default_context
             } else {
-                file_globals.default_context = php_stream_context_alloc();
-                file_globals.default_context
+                (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+                (*file_globals.as_ptr()).default_context
             }) as *mut ::core::ffi::c_void
         }) as *mut php_stream_context;
     }
@@ -1411,7 +1411,7 @@ pub unsafe fn make_http_soap_request(
                     as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 ::core::ptr::null_mut::<zval>(),
-                soap_lang_en,
+                soap_lang_en.get(),
             );
             smart_str_free(&raw mut soap_headers_z);
             _efree(http_msg as *mut ::core::ffi::c_void);
@@ -1450,7 +1450,7 @@ pub unsafe fn make_http_soap_request(
                     as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 ::core::ptr::null_mut::<zval>(),
-                soap_lang_en,
+                soap_lang_en.get(),
             );
             smart_str_free(&raw mut soap_headers_z);
             _efree(http_msg as *mut ::core::ffi::c_void);
@@ -1481,7 +1481,7 @@ pub unsafe fn make_http_soap_request(
                     as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 ::core::ptr::null_mut::<zval>(),
-                soap_lang_en,
+                soap_lang_en.get(),
             );
             core_globals.allow_url_fopen = old_allow_url_fopen;
             smart_str_free(&raw mut soap_headers_z);
@@ -1592,7 +1592,7 @@ pub unsafe fn make_http_soap_request(
                         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 core_globals.allow_url_fopen = old_allow_url_fopen;
                 smart_str_free(&raw mut soap_headers_z);
@@ -1806,14 +1806,14 @@ pub unsafe fn make_http_soap_request(
                             .wrapping_sub(1 as size_t),
                     );
                 }
-            } else if php_zend_type_core::ptr_is_present(file_globals.user_agent.is_null()) {
+            } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).user_agent.is_null()) {
                 smart_str_appendl(
                     &raw mut soap_headers,
                     b"User-Agent: \0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 );
-                smart_str_appends(&raw mut soap_headers, file_globals.user_agent);
+                smart_str_appends(&raw mut soap_headers, (*file_globals.as_ptr()).user_agent);
                 smart_str_appendl(
                     &raw mut soap_headers,
                     b"\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2750,7 +2750,7 @@ pub unsafe fn make_http_soap_request(
                         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 smart_str_free(&raw mut soap_headers_z);
                 _efree(http_msg as *mut ::core::ffi::c_void);
@@ -2766,7 +2766,7 @@ pub unsafe fn make_http_soap_request(
                     as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 ::core::ptr::null_mut::<zval>(),
-                soap_lang_en,
+                soap_lang_en.get(),
             );
             smart_str_free(&raw mut soap_headers_z);
             _efree(http_msg as *mut ::core::ffi::c_void);
@@ -2800,7 +2800,7 @@ pub unsafe fn make_http_soap_request(
                             as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                         ::core::ptr::null_mut::<::core::ffi::c_char>(),
                         ::core::ptr::null_mut::<zval>(),
-                        soap_lang_en,
+                        soap_lang_en.get(),
                     );
                     smart_str_free(&raw mut soap_headers_z);
                     _efree(http_msg as *mut ::core::ffi::c_void);
@@ -3198,7 +3198,7 @@ pub unsafe fn make_http_soap_request(
                     as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 ::core::ptr::null_mut::<zval>(),
-                soap_lang_en,
+                soap_lang_en.get(),
             );
             if php_zend_type_core::ptr_is_present(http_msg.is_null()) {
                 _efree(http_msg as *mut ::core::ffi::c_void);
@@ -3356,7 +3356,7 @@ pub unsafe fn make_http_soap_request(
                         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<::core::ffi::c_char>(),
                     ::core::ptr::null_mut::<zval>(),
-                    soap_lang_en,
+                    soap_lang_en.get(),
                 );
                 smart_str_free(&raw mut soap_headers_z);
                 _efree(http_msg as *mut ::core::ffi::c_void);
@@ -3735,7 +3735,7 @@ pub unsafe fn make_http_soap_request(
                     as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 ::core::ptr::null_mut::<zval>(),
-                soap_lang_en,
+                soap_lang_en.get(),
             );
             return FALSE;
         }
@@ -3778,7 +3778,7 @@ pub unsafe fn make_http_soap_request(
                     as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 ::core::ptr::null_mut::<zval>(),
-                soap_lang_en,
+                soap_lang_en.get(),
             );
             if php_zend_type_core::ptr_is_present(http_msg.is_null()) {
                 _efree(http_msg as *mut ::core::ffi::c_void);
@@ -3836,7 +3836,7 @@ pub unsafe fn make_http_soap_request(
                 http_msg,
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 ::core::ptr::null_mut::<zval>(),
-                soap_lang_en,
+                soap_lang_en.get(),
             );
             _efree(http_msg as *mut ::core::ffi::c_void);
             return FALSE;

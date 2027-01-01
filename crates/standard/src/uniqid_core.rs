@@ -2,7 +2,7 @@
 
 //! Safe kernel for ext/standard uniqid.c formatting. The unsafe
 //! adapter in ext_standard_uniqid.rs owns gettimeofday, the
-//! prev_tv busy-wait, the random seed bytes and the zend_string
+//! prev_tv.get() busy-wait, the random seed bytes and the zend_string
 //! allocation. The C code formats with
 //! zend_strpprintf("%s%08x%05x", prefix, sec, usec) or, with
 //! more_entropy, "%s%08x%05x%.8F" with seed in [0, 10]. The

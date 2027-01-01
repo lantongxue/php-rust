@@ -707,7 +707,7 @@ unsafe fn php_fsockopen_stream(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     if timeout_is_null {
-        timeout = file_globals.default_socket_timeout as ::core::ffi::c_double;
+        timeout = (*file_globals.as_ptr()).default_socket_timeout as ::core::ffi::c_double;
     }
     if php_zend_type_core::value_is_nonzero(persistent) {
         let mut escaped: *mut zend_string = php_stream_escape_persistent_key(host, host_len);

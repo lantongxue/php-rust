@@ -2285,7 +2285,7 @@ unsafe fn redis_hash_auth(
     }
     smart_str_appendl_ex(
         &raw mut salted,
-        &raw mut redis_globals.salt as *mut ::core::ffi::c_char,
+        &raw mut (*redis_globals.as_ptr()).salt as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 65]>() as size_t,
         false,
     );

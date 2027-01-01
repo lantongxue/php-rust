@@ -81,7 +81,7 @@ pub unsafe fn uriMemoryManagerIsComplete(
 
 
 
-pub static mut defaultMemoryManager: UriMemoryManager = {
+pub static defaultMemoryManager: php_zend_helpers::SyncCell<UriMemoryManager> = php_zend_helpers::SyncCell::new({
     UriMemoryManagerStruct {
         malloc: Some(
             uriDefaultMalloc
@@ -105,4 +105,4 @@ pub static mut defaultMemoryManager: UriMemoryManager = {
         ),
         userData: NULL,
     }
-};
+});

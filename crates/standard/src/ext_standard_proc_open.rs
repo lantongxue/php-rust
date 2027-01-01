@@ -1082,7 +1082,7 @@ unsafe fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
         }
         i += 1;
     }
-    if php_zend_type_core::value_is_zero(file_globals.pclose_wait) || php_zend_type_core::value_is_nonzero(pipe_kept_open as ::core::ffi::c_int) {
+    if php_zend_type_core::value_is_zero((*file_globals.as_ptr()).pclose_wait) || php_zend_type_core::value_is_nonzero(pipe_kept_open as ::core::ffi::c_int) {
         waitpid_options = WNOHANG;
     }
     loop {
@@ -1092,12 +1092,12 @@ unsafe fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
         }
     }
     if wait_pid <= 0 as ::core::ffi::c_int {
-        file_globals.pclose_ret = -(1 as ::core::ffi::c_int);
+        (*file_globals.as_ptr()).pclose_ret = -(1 as ::core::ffi::c_int);
     } else {
         if wstatus & 0x7f as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
             wstatus = (wstatus & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int;
         }
-        file_globals.pclose_ret = wstatus;
+        (*file_globals.as_ptr()).pclose_ret = wstatus;
     }
     _php_free_envp((*proc_0).env);
     _efree((*proc_0).pipes as *mut ::core::ffi::c_void);
@@ -1325,11 +1325,11 @@ pub unsafe fn zif_proc_close(
         }
         i += 1;
     }
-    file_globals.pclose_wait = 1 as ::core::ffi::c_int;
+    (*file_globals.as_ptr()).pclose_wait = 1 as ::core::ffi::c_int;
     zend_list_close((*zproc).value.res);
-    file_globals.pclose_wait = 0 as ::core::ffi::c_int;
+    (*file_globals.as_ptr()).pclose_wait = 0 as ::core::ffi::c_int;
     let mut __z_1: *mut zval = return_value;
-    (*__z_1).value.lval = file_globals.pclose_ret as zend_long;
+    (*__z_1).value.lval = (*file_globals.as_ptr()).pclose_ret as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
 pub unsafe fn zif_proc_get_status(

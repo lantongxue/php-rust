@@ -596,7 +596,7 @@ unsafe fn php_random_int_throw(
 ) -> zend_result {
     return php_random_int(min, max, result, true_0 != 0);
 }
-pub static mut random_globals: zend_random_globals = _zend_random_globals {
+pub static random_globals: php_zend_helpers::SyncCell<zend_random_globals> = php_zend_helpers::SyncCell::new(_zend_random_globals {
     combined_lcg_seeded: false,
     mt19937_seeded: false,
     fallback_seed_state: _php_random_fallback_seed_state {
@@ -609,7 +609,7 @@ pub static mut random_globals: zend_random_globals = _zend_random_globals {
         mode: MT_RAND_MT19937,
         state: [0; 624],
     },
-};
+});
 pub static random_ce_Random_Engine: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static random_ce_Random_CryptoSafeEngine: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static random_ce_Random_Engine_Mt19937: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -1024,11 +1024,11 @@ pub extern "C" fn php_random_default_algo() -> *const php_random_algo {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_random_default_status() -> *mut ::core::ffi::c_void {
-    let mut state: *mut php_random_status_state_mt19937 = &raw mut random_globals.mt19937;
-    if !random_globals.mt19937_seeded {
+    let mut state: *mut php_random_status_state_mt19937 = &raw mut (*random_globals.as_ptr()).mt19937;
+    if !(*random_globals.as_ptr()).mt19937_seeded {
         (*state).mode = MT_RAND_MT19937;
         php_random_mt19937_seed_default(state);
-        random_globals.mt19937_seeded = true_0 != 0;
+        (*random_globals.as_ptr()).mt19937_seeded = true_0 != 0;
     }
     return state as *mut ::core::ffi::c_void;
 }
@@ -1134,8 +1134,8 @@ pub unsafe fn php_random_hex2bin_le(
     return true_0 != 0;
 }
 pub unsafe fn php_combined_lcg() -> ::core::ffi::c_double {
-    let mut state: *mut int32_t = &raw mut random_globals.combined_lcg as *mut int32_t;
-    if !random_globals.combined_lcg_seeded {
+    let mut state: *mut int32_t = &raw mut (*random_globals.as_ptr()).combined_lcg as *mut int32_t;
+    if !(*random_globals.as_ptr()).combined_lcg_seeded {
         let mut seed: uint64_t = 0 as uint64_t;
         if php_random_bytes_silent(
             &raw mut seed as *mut ::core::ffi::c_void,
@@ -1149,7 +1149,7 @@ pub unsafe fn php_combined_lcg() -> ::core::ffi::c_double {
             (seed & 0xffffffff as uint64_t) as int32_t;
         *state.offset(1 as ::core::ffi::c_int as isize) =
             (seed >> 32 as ::core::ffi::c_int) as int32_t;
-        random_globals.combined_lcg_seeded = true_0 != 0;
+        (*random_globals.as_ptr()).combined_lcg_seeded = true_0 != 0;
     }
     let mut q: int32_t = 0;
     let mut z: int32_t = 0;
@@ -1229,7 +1229,7 @@ pub unsafe fn zif_mt_srand(
     let mut seed: zend_long = 0 as zend_long;
     let mut seed_is_null: bool = true_0 != 0;
     let mut mode: zend_long = MT_RAND_MT19937 as ::core::ffi::c_int as zend_long;
-    let mut state: *mut php_random_status_state_mt19937 = &raw mut random_globals.mt19937;
+    let mut state: *mut php_random_status_state_mt19937 = &raw mut (*random_globals.as_ptr()).mt19937;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
     let mut _max_num_args: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -1348,7 +1348,7 @@ pub unsafe fn zif_mt_srand(
     } else {
         php_random_mt19937_seed32(state, seed as uint64_t as uint32_t);
     }
-    random_globals.mt19937_seeded = true_0 != 0;
+    (*random_globals.as_ptr()).mt19937_seeded = true_0 != 0;
 }
 pub unsafe fn zif_mt_rand(
     mut execute_data: *mut zend_execute_data,
@@ -1957,7 +1957,7 @@ pub unsafe extern "C" fn php_random_generate_fallback_seed_ex(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_random_generate_fallback_seed() -> uint64_t {
-    return php_random_generate_fallback_seed_ex(&raw mut random_globals.fallback_seed_state);
+    return php_random_generate_fallback_seed_ex(&raw mut (*random_globals.as_ptr()).fallback_seed_state);
 }
 unsafe fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals) {
     (*random_globals_0).fallback_seed_state.initialized = false_0 != 0;
@@ -2107,8 +2107,8 @@ pub unsafe fn zm_activate_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    random_globals.combined_lcg_seeded = false_0 != 0;
-    random_globals.mt19937_seeded = false_0 != 0;
+    (*random_globals.as_ptr()).combined_lcg_seeded = false_0 != 0;
+    (*random_globals.as_ptr()).mt19937_seeded = false_0 != 0;
     return SUCCESS;
 }
 #[no_mangle]
@@ -2138,7 +2138,7 @@ pub static mut random_module_entry: zend_module_entry = unsafe {
         info_func: None,
         version: PHP_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_random_globals>() as size_t,
-        globals_ptr: &raw const random_globals as *mut zend_random_globals
+        globals_ptr: (random_globals.as_ptr() as *const _) as *mut zend_random_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_random_globals, ()>,
@@ -4110,8 +4110,7 @@ static class_Random_Engine_Mt19937_methods: php_zend_helpers::SyncStatic<[zend_f
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_Random_Engine_PcgOneseq128XslRr64_methods: [zend_function_entry; 7] =
-    [_zend_function_entry {
+static class_Random_Engine_PcgOneseq128XslRr64_methods: php_zend_helpers::SyncCell<[zend_function_entry; 7]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -4119,9 +4118,8 @@ static mut class_Random_Engine_PcgOneseq128XslRr64_methods: [zend_function_entry
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 7];
-static mut class_Random_Engine_Xoshiro256StarStar_methods: [zend_function_entry; 8] =
-    [_zend_function_entry {
+    }; 7]);
+static class_Random_Engine_Xoshiro256StarStar_methods: php_zend_helpers::SyncCell<[zend_function_entry; 8]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
         handler: None,
         arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -4129,7 +4127,7 @@ static mut class_Random_Engine_Xoshiro256StarStar_methods: [zend_function_entry;
         flags: 0,
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-    }; 8];
+    }; 8]);
 static class_Random_Engine_Secure_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 2]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"generate\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4815,7 +4813,7 @@ unsafe fn register_class_Random_Engine_PcgOneseq128XslRr64(
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_Random_Engine_PcgOneseq128XslRr64_methods
+    ce.info.internal.builtin_functions = (class_Random_Engine_PcgOneseq128XslRr64_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -4978,7 +4976,7 @@ unsafe fn register_class_Random_Engine_Xoshiro256StarStar(
         true,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_Random_Engine_Xoshiro256StarStar_methods
+    ce.info.internal.builtin_functions = (class_Random_Engine_Xoshiro256StarStar_methods.as_ptr() as *const _)
         as *const zend_function_entry
         as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -6167,7 +6165,7 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe fn run_static_initializers() {
-    class_Random_Engine_Xoshiro256StarStar_methods = [
+    class_Random_Engine_Xoshiro256StarStar_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -6282,7 +6280,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
     arginfo_class_Random_Engine_PcgOneseq128XslRr64___construct = [
         _zend_internal_arg_info {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6328,7 +6326,7 @@ unsafe fn run_static_initializers() {
             default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ];
-    class_Random_Engine_PcgOneseq128XslRr64_methods = [
+    class_Random_Engine_PcgOneseq128XslRr64_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -6428,7 +6426,7 @@ unsafe fn run_static_initializers() {
             frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -249,9 +249,9 @@ unsafe fn zend_atomic_int_load_ex(
     )
     .load(::core::sync::atomic::Ordering::SeqCst);
 }
-static mut random_fd: zend_atomic_int = zend_atomic_int_s {
+static random_fd: php_zend_helpers::SyncCell<zend_atomic_int> = php_zend_helpers::SyncCell::new(zend_atomic_int_s {
     value: -(1 as ::core::ffi::c_int),
-};
+});
 #[no_mangle]
 pub unsafe fn php_random_bytes_ex(
     mut bytes: *mut ::core::ffi::c_void,
@@ -298,7 +298,7 @@ pub unsafe fn php_random_bytes_ex(
     }
     match current_block_45 {
         7746791466490516765 => {
-            let mut fd: ::core::ffi::c_int = zend_atomic_int_load_ex(&raw mut random_fd);
+            let mut fd: ::core::ffi::c_int = zend_atomic_int_load_ex(random_fd.as_ptr());
             let mut st: stat = stat {
                 st_dev: 0,
                 st_ino: 0,
@@ -410,7 +410,7 @@ pub unsafe fn php_random_bytes_ex(
                     let mut expected: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
                     let mut current_block_28: u64;
                     if !zend_atomic_int_compare_exchange_ex(
-                        &raw mut random_fd,
+                        random_fd.as_ptr(),
                         &raw mut expected,
                         fd,
                     ) {
@@ -600,7 +600,7 @@ pub unsafe fn php_random_int(
 }
 pub unsafe fn php_random_csprng_shutdown() {
     let mut fd: ::core::ffi::c_int = zend_atomic_int_exchange(
-        &raw mut random_fd,
+        random_fd.as_ptr(),
         -(1 as ::core::ffi::c_int),
     );
     let mut current_block_1: u64;

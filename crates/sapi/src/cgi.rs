@@ -40,7 +40,7 @@ pub struct CgiGlobals {
     pub fcgi_logging: bool,
 }
 
-pub static mut CGI_GLOBALS: CgiGlobals = CgiGlobals {
+pub static CGI_GLOBALS: php_zend_helpers::SyncCell<CgiGlobals> = php_zend_helpers::SyncCell::new(CgiGlobals {
     user_config_cache: unsafe { std::mem::zeroed() },
     redirect_status_env: std::ptr::null_mut(),
     rfc2616_headers: false,
@@ -50,7 +50,7 @@ pub static mut CGI_GLOBALS: CgiGlobals = CgiGlobals {
     force_redirect: true,
     discard_path: false,
     fcgi_logging: true,
-};
+});
 
 /// user_config_cache_entry (cgi_main.c:176-179).
 #[repr(C)]
@@ -77,7 +77,7 @@ pub unsafe fn cgi_globals_ctor() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         crate::zend_hash::_zend_hash_init(
-            &raw mut CGI_GLOBALS.user_config_cache,
+            &raw mut (*CGI_GLOBALS.as_ptr()).user_config_cache,
             8,
             Some(user_config_cache_entry_dtor),
             true,
@@ -102,7 +102,7 @@ pub static CGI_INI_ENTRIES: php_zend_helpers::SyncStatic<[crate::zend_ini::zend_
             name: name.as_ptr() as *const c_char,
             on_modify: Some(crate::zend_ini::OnUpdateBool),
             mh_arg1: offset as *mut c_void,
-            mh_arg2: &raw mut CGI_GLOBALS as *mut c_void,
+            mh_arg2: CGI_GLOBALS.as_ptr() as *mut c_void,
             mh_arg3: std::ptr::null_mut(),
             value: value.as_ptr() as *const c_char,
             displayer: Some(crate::zend_ini::zend_ini_boolean_displayer_cb),
@@ -141,7 +141,7 @@ pub static CGI_INI_ENTRIES: php_zend_helpers::SyncStatic<[crate::zend_ini::zend_
             on_modify: Some(crate::zend_ini::OnUpdateString),
             mh_arg1: std::mem::offset_of!(CgiGlobals, redirect_status_env)
                 as *mut c_void,
-            mh_arg2: &raw mut CGI_GLOBALS as *mut c_void,
+            mh_arg2: CGI_GLOBALS.as_ptr() as *mut c_void,
             mh_arg3: std::ptr::null_mut(),
             value: std::ptr::null(),
             displayer: None,
@@ -189,14 +189,13 @@ pub static CGI_INI_ENTRIES: php_zend_helpers::SyncStatic<[crate::zend_ini::zend_
 /// the sapi_fcgi_* callbacks read them. NULL request = no
 /// FastCGI request in flight (plain CGI, or between requests),
 /// which is also the harness output router's gate.
-pub static mut FCGI_REQUEST: *mut crate::main_fastcgi::fcgi_request =
-    std::ptr::null_mut();
+pub static FCGI_REQUEST: php_zend_helpers::SyncCell<*mut crate::main_fastcgi::fcgi_request> = php_zend_helpers::SyncCell::new(std::ptr::null_mut());
 pub static FCGI_PARENT: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true);
 
 pub unsafe fn set_fcgi_request(
     req: *mut crate::main_fastcgi::fcgi_request,
 ) {
-    FCGI_REQUEST = req;
+    FCGI_REQUEST.set(req);
 }
 pub unsafe fn set_fcgi_parent(parent: bool) {
     FCGI_PARENT.set(parent);
@@ -209,7 +208,7 @@ pub unsafe fn is_fastcgi() -> bool {
     crate::main_fastcgi::fcgi_is_fastcgi() != 0
 }
 fn fcgi_request() -> *mut crate::main_fastcgi::fcgi_request {
-    unsafe { FCGI_REQUEST }
+    unsafe { FCGI_REQUEST.get() }
 }
 
 /// sapi_fcgi_ub_write (cgi_main.c:328-347): write the whole
@@ -320,13 +319,13 @@ pub unsafe fn sapi_fcgi_read_cookies() -> *mut c_char {
 }
 
 pub unsafe fn check_shebang_line() -> bool {
-    CGI_GLOBALS.check_shebang_line
+    (*CGI_GLOBALS.as_ptr()).check_shebang_line
 }
 pub unsafe fn force_redirect() -> bool {
-    CGI_GLOBALS.force_redirect
+    (*CGI_GLOBALS.as_ptr()).force_redirect
 }
 pub unsafe fn redirect_status_env() -> *mut c_char {
-    CGI_GLOBALS.redirect_status_env
+    (*CGI_GLOBALS.as_ptr()).redirect_status_env
 }
 
 /// PHPWRITE_H (main/php_output.h:159): unbuffered output write.
@@ -414,11 +413,11 @@ pub unsafe fn sapi_cgi_send_headers(
         return 1;
     }
 
-    if CGI_GLOBALS.nph || (*sg).sapi_headers.http_response_code != 200 {
+    if (*CGI_GLOBALS.as_ptr()).nph || (*sg).sapi_headers.http_response_code != 200 {
         let mut has_status = false;
         // buf[SAPI_CGI_MAX_HEADER_LENGTH], len from slprintf.
         let mut buf: Vec<u8> = Vec::new();
-        if CGI_GLOBALS.rfc2616_headers
+        if (*CGI_GLOBALS.as_ptr()).rfc2616_headers
             && crate::zend_type_core::ptr_is_present((*sg).sapi_headers.http_status_line.is_null())
         {
             let line = std::ffi::CStr::from_ptr(
@@ -621,7 +620,7 @@ pub unsafe fn sapi_cgi_log_message(
     if crate::zend_type_core::ptr_is_absent(message.is_null()) {
         return;
     }
-    if is_fastcgi() && CGI_GLOBALS.fcgi_logging {
+    if is_fastcgi() && (*CGI_GLOBALS.as_ptr()).fcgi_logging {
         let sg = &raw mut sapi_globals;
         let request = (*sg).server_context
             as *mut crate::main_fastcgi::fcgi_request;
@@ -787,7 +786,7 @@ pub unsafe fn sapi_cgi_register_variables(
     }
     let sg = &raw mut sapi_globals;
     let module = &raw mut sapi_module;
-    let php_self: Vec<u8> = if CGI_GLOBALS.fix_pathinfo {
+    let php_self: Vec<u8> = if (*CGI_GLOBALS.as_ptr()).fix_pathinfo {
         let script_name = (*sg).request_info.request_uri;
         // cgi_main.c:706-712: PATH_INFO from the FastCGI params
         // under FastCGI, the environment otherwise.
@@ -864,7 +863,7 @@ unsafe fn php_cgi_ini_activate_user_config(
     let request_time =
         crate::zend_alloc_shim::sapi_get_request_time() as libc::time_t;
     // Find or create the cache entry keyed by path.
-    let cache = &raw mut CGI_GLOBALS.user_config_cache;
+    let cache = &raw mut (*CGI_GLOBALS.as_ptr()).user_config_cache;
     let mut entry = crate::zend_hash::zend_hash_str_find_ptr(
         std::mem::transmute(cache),
         path.as_ptr() as *const c_char,
@@ -1198,7 +1197,7 @@ pub unsafe fn init_request_info(
     let mut env_path_info = getenv_c(request, has_env, b"PATH_INFO\0");
     let mut env_script_name = getenv_c(request, has_env, b"SCRIPT_NAME\0");
 
-    if CGI_GLOBALS.fix_pathinfo {
+    if (*CGI_GLOBALS.as_ptr()).fix_pathinfo {
         let env_redirect_url = getenv_c(request, has_env, b"REDIRECT_URL\0");
         let mut env_document_root = getenv_c(request, has_env, b"DOCUMENT_ROOT\0");
         let orig_path_translated = env_path_translated;
@@ -1444,7 +1443,7 @@ pub unsafe fn init_request_info(
         } else {
             (*sg).request_info.request_uri = env_script_name;
         }
-        if !CGI_GLOBALS.discard_path && crate::zend_type_core::ptr_is_present(env_path_translated.is_null()) {
+        if !(*CGI_GLOBALS.as_ptr()).discard_path && crate::zend_type_core::ptr_is_present(env_path_translated.is_null()) {
             script_path_translated = env_path_translated;
         }
     }

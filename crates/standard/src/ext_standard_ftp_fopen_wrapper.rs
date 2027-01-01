@@ -858,12 +858,12 @@ unsafe fn php_ftp_fopen_connect(
                                                 current_block = 12264624100856317061;
                                             }
                                         } else {
-                                            if php_zend_type_core::ptr_is_present(file_globals.from_address.is_null()) {
+                                            if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).from_address.is_null()) {
                                                 _php_stream_printf(
                                                     stream,
                                                     b"PASS %s\r\n\0" as *const u8
                                                         as *const ::core::ffi::c_char,
-                                                    file_globals.from_address,
+                                                    (*file_globals.as_ptr()).from_address,
                                                 );
                                             } else {
                                                 _php_stream_write(

@@ -4070,8 +4070,8 @@ unsafe fn main_0(
                     phpdbg_globals.io[PHPDBG_STDIN as usize].fd = fileno(stdin);
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd = fileno(stdout);
                     phpdbg_globals.io[PHPDBG_STDERR as usize].fd = fileno(stderr);
-                    phpdbg_globals.php_stdiop_write = php_zend_helpers::transmute_const(php_stream_stdio_ops.write);
-                    php_stream_stdio_ops.write = Some(
+                    phpdbg_globals.php_stdiop_write = php_zend_helpers::transmute_const((*php_stream_stdio_ops.as_ptr()).write);
+                    (*php_stream_stdio_ops.as_ptr()).write = Some(
                         phpdbg_stdiop_write
                            ,
                     )
@@ -4555,7 +4555,7 @@ unsafe fn main_0(
                     as *mut ::core::ffi::c_void;
                 signal(SIGSEGV, SIG_DFL);
                 signal(SIGBUS, SIG_DFL);
-                php_stream_stdio_ops.write = phpdbg_globals.php_stdiop_write;
+                (*php_stream_stdio_ops.as_ptr()).write = phpdbg_globals.php_stdiop_write;
                 current_block = 14561420262778215304;
             }
         } else {

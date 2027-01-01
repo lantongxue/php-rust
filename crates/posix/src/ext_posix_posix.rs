@@ -765,9 +765,9 @@ fn gnu_dev_makedev(
     return __dev;
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub static mut posix_globals: zend_posix_globals = _zend_posix_globals {
+pub static posix_globals: php_zend_helpers::SyncCell<zend_posix_globals> = php_zend_helpers::SyncCell::new(_zend_posix_globals {
     last_error: 0,
-};
+});
 unsafe fn zm_info_posix(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -793,7 +793,7 @@ pub unsafe fn zm_deactivate_posix(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    posix_globals.last_error = 0 as ::core::ffi::c_int;
+    (*posix_globals.as_ptr()).last_error = 0 as ::core::ffi::c_int;
     return SUCCESS;
 }
 #[no_mangle]
@@ -822,7 +822,7 @@ pub static mut posix_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_POSIX_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_posix_globals>() as size_t,
-        globals_ptr: &raw const posix_globals as *mut zend_posix_globals
+        globals_ptr: (posix_globals.as_ptr() as *const _) as *mut zend_posix_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_posix_globals, ()>,
@@ -963,7 +963,7 @@ pub unsafe fn zif_posix_kill(
         return;
     }
     if kill(pid as __pid_t, sig as ::core::ffi::c_int) < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1128,7 +1128,7 @@ pub unsafe fn zif_posix_setuid(
         return;
     }
     if setuid(val as __uid_t) < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1209,7 +1209,7 @@ pub unsafe fn zif_posix_setgid(
         return;
     }
     if setgid(val as __gid_t) < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1290,7 +1290,7 @@ pub unsafe fn zif_posix_seteuid(
         return;
     }
     if seteuid(val as __uid_t) < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1371,7 +1371,7 @@ pub unsafe fn zif_posix_setegid(
         return;
     }
     if setegid(val as __gid_t) < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1392,7 +1392,7 @@ pub unsafe fn zif_posix_getgroups(
     }
     result = getgroups(0 as ::core::ffi::c_int, ::core::ptr::null_mut::<__gid_t>());
     if result < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1537,7 +1537,7 @@ pub unsafe fn zif_posix_getgroups(
     }) as *mut gid_t;
     result = getgroups(result, gidlist as *mut __gid_t);
     if result < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         _efree(gidlist as *mut ::core::ffi::c_void);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -1579,7 +1579,7 @@ pub unsafe fn zif_posix_getlogin(
     }
     p = getlogin();
     if php_zend_type_core::ptr_is_absent(p.is_null()) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1749,7 +1749,7 @@ pub unsafe fn zif_posix_setpgid(
         return;
     }
     if setpgid(pid as __pid_t, pgid as __pid_t) < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1831,7 +1831,7 @@ pub unsafe fn zif_posix_getpgid(
     }
     val = getpgid(val as __pid_t) as zend_long;
     if php_zend_type_core::value_is_negative(val) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1924,7 +1924,7 @@ pub unsafe fn zif_posix_getsid(
     }
     val = getsid(val as __pid_t) as zend_long;
     if php_zend_type_core::value_is_negative(val) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -1951,7 +1951,7 @@ pub unsafe fn zif_posix_uname(
         return;
     }
     if uname(&raw mut u) < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2017,7 +2017,7 @@ pub unsafe fn zif_posix_times(
     }
     ticks = times(&raw mut t);
     if ticks == -(1 as ::core::ffi::c_int) as clock_t {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2071,7 +2071,7 @@ pub unsafe fn zif_posix_ctermid(
         return;
     }
     if ctermid(&raw mut buffer as *mut ::core::ffi::c_char).is_null() {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2237,14 +2237,14 @@ pub unsafe fn zif_posix_ttyname(
                     as *const ::core::ffi::c_char,
                 INT_MAX,
             );
-            posix_globals.last_error = EBADF;
+            (*posix_globals.as_ptr()).last_error = EBADF;
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
     }
     p = ttyname(fd as ::core::ffi::c_int);
     if php_zend_type_core::ptr_is_absent(p.is_null()) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2355,7 +2355,7 @@ pub unsafe fn zif_posix_isatty(
                 as *const ::core::ffi::c_char,
             INT_MAX,
         );
-        posix_globals.last_error = EBADF;
+        (*posix_globals.as_ptr()).last_error = EBADF;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2363,7 +2363,7 @@ pub unsafe fn zif_posix_isatty(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
@@ -2382,7 +2382,7 @@ pub unsafe fn zif_posix_getcwd(
     }
     p = getcwd(&raw mut buffer as *mut ::core::ffi::c_char, 4096 as size_t);
     if php_zend_type_core::ptr_is_absent(p.is_null()) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2515,7 +2515,7 @@ pub unsafe fn zif_posix_mkfifo(
     }
     result = mkfifo(&raw mut (*path).val as *mut ::core::ffi::c_char, mode as __mode_t);
     if result < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2733,7 +2733,7 @@ pub unsafe fn zif_posix_mknod(
         php_dev as __dev_t,
     );
     if result < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2946,20 +2946,20 @@ pub unsafe fn zif_posix_access(
     }
     path = expand_filepath(filename, ::core::ptr::null_mut::<::core::ffi::c_char>());
     if php_zend_type_core::ptr_is_absent(path.is_null()) {
-        posix_globals.last_error = EIO;
+        (*posix_globals.as_ptr()).last_error = EIO;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     if php_check_open_basedir_ex(path, 0 as ::core::ffi::c_int) != 0 {
         _efree(path as *mut ::core::ffi::c_void);
-        posix_globals.last_error = EPERM;
+        (*posix_globals.as_ptr()).last_error = EPERM;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     ret = access(path, mode as ::core::ffi::c_int) as size_t;
     _efree(path as *mut ::core::ffi::c_void);
     if php_zend_type_core::value_is_nonzero(ret) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3089,14 +3089,14 @@ pub unsafe fn zif_posix_eaccess(
     }
     if php_check_open_basedir_ex(path, 0 as ::core::ffi::c_int) != 0 {
         _efree(path as *mut ::core::ffi::c_void);
-        posix_globals.last_error = EPERM;
+        (*posix_globals.as_ptr()).last_error = EPERM;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     ret = eaccess(path, mode as ::core::ffi::c_int) as size_t;
     _efree(path as *mut ::core::ffi::c_void);
     if php_zend_type_core::value_is_nonzero(ret) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3182,7 +3182,7 @@ pub unsafe fn zif_posix_getgrnam(
     }
     g = getgrnam(name);
     if php_zend_type_core::ptr_is_absent(g.is_null()) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3277,7 +3277,7 @@ pub unsafe fn zif_posix_getgrgid(
     }
     g = getgrgid(gid as __gid_t);
     if php_zend_type_core::ptr_is_absent(g.is_null()) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3450,7 +3450,7 @@ pub unsafe fn zif_posix_getpwnam(
     }
     pw = getpwnam(name);
     if php_zend_type_core::ptr_is_absent(pw.is_null()) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3545,7 +3545,7 @@ pub unsafe fn zif_posix_getpwuid(
     }
     pw = getpwuid(uid as __uid_t);
     if php_zend_type_core::ptr_is_absent(pw.is_null()) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -3587,7 +3587,7 @@ unsafe fn posix_addlimit(
     );
     result = getrlimit(limit as __rlimit_resource_t, &raw mut rl);
     if result < 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         return FAILURE;
     }
     if rl.rlim_cur == RLIM_INFINITY {
@@ -3780,7 +3780,7 @@ pub unsafe fn zif_posix_getrlimit(
             &raw mut rl,
         );
         if result < 0 as ::core::ffi::c_int {
-            posix_globals.last_error = *__errno_location();
+            (*posix_globals.as_ptr()).last_error = *__errno_location();
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -3993,7 +3993,7 @@ pub unsafe fn zif_posix_setrlimit(
     rl.rlim_cur = cur as rlim_t;
     rl.rlim_max = max as rlim_t;
     if setrlimit(res as __rlimit_resource_t, &raw mut rl) == -(1 as ::core::ffi::c_int) {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4010,7 +4010,7 @@ pub unsafe fn zif_posix_get_last_error(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = posix_globals.last_error as zend_long;
+    (*__z).value.lval = (*posix_globals.as_ptr()).last_error as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 pub unsafe fn zif_posix_strerror(
@@ -4429,7 +4429,7 @@ pub unsafe fn zif_posix_pathconf(
     }
     ret = pathconf(path, name as ::core::ffi::c_int) as zend_long;
     if php_zend_type_core::value_is_negative(ret) && *__errno_location() != 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4567,13 +4567,13 @@ pub unsafe fn zif_posix_fpathconf(
                 as *const ::core::ffi::c_char,
             INT_MAX,
         );
-        posix_globals.last_error = EBADF;
+        (*posix_globals.as_ptr()).last_error = EBADF;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     ret = fpathconf(fd as ::core::ffi::c_int, name as ::core::ffi::c_int) as zend_long;
     if php_zend_type_core::value_is_negative(ret) && *__errno_location() != 0 as ::core::ffi::c_int {
-        posix_globals.last_error = *__errno_location();
+        (*posix_globals.as_ptr()).last_error = *__errno_location();
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

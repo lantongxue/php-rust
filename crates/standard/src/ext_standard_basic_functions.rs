@@ -2633,7 +2633,7 @@ pub unsafe fn zm_startup_basic(
     );
     php_register_url_stream_wrapper(
         b"file\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut php_plain_files_wrapper,
+        php_plain_files_wrapper.as_ptr(),
     );
     php_register_url_stream_wrapper(
         b"glob\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2713,9 +2713,9 @@ pub unsafe fn zm_activate_basic(
     zm_activate_dir(type_0, module_number);
     zm_activate_url_scanner_ex(type_0, module_number);
     basic_globals.last_http_headers.u1.type_info = IS_UNDEF as uint32_t;
-    file_globals.default_context = ::core::ptr::null_mut::<php_stream_context>();
-    file_globals.stream_wrappers = ::core::ptr::null_mut::<HashTable>();
-    file_globals.stream_filters = ::core::ptr::null_mut::<HashTable>();
+    (*file_globals.as_ptr()).default_context = ::core::ptr::null_mut::<php_stream_context>();
+    (*file_globals.as_ptr()).stream_wrappers = ::core::ptr::null_mut::<HashTable>();
+    (*file_globals.as_ptr()).stream_filters = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
 }
 pub unsafe fn zm_deactivate_basic(

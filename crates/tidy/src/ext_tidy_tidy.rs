@@ -1077,11 +1077,11 @@ fn php_tidy_fetch_object(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut PHPTidyObj;
 }
-pub static mut tidy_globals: zend_tidy_globals = _zend_tidy_globals {
+pub static tidy_globals: php_zend_helpers::SyncCell<zend_tidy_globals> = php_zend_helpers::SyncCell::new(_zend_tidy_globals {
     default_config: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
     clean_output: false,
-};
+});
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"tidy.default_config\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1090,7 +1090,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut tidy_globals as *mut ::core::ffi::c_void,
+            mh_arg2: tidy_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1107,7 +1107,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut tidy_globals as *mut ::core::ffi::c_void,
+            mh_arg2: tidy_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1225,7 +1225,7 @@ pub static mut tidy_module_entry: zend_module_entry = {
         ),
         version: PHP_TIDY_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_tidy_globals>() as size_t,
-        globals_ptr: &raw const tidy_globals as *mut zend_tidy_globals
+        globals_ptr: (tidy_globals.as_ptr() as *const _) as *mut zend_tidy_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: None,
         globals_dtor: None,
@@ -1863,11 +1863,11 @@ unsafe fn php_tidy_quick_repair(
     }
     tidyOptSetBool(doc, TidyForceOutput, yes);
     tidyOptSetBool(doc, TidyMark, no);
-    if php_zend_type_core::ptr_is_present(tidy_globals.default_config.is_null())
-        && *tidy_globals.default_config.offset(0 as ::core::ffi::c_int as isize)
+    if php_zend_type_core::ptr_is_present((*tidy_globals.as_ptr()).default_config.is_null())
+        && *(*tidy_globals.as_ptr()).default_config.offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int != 0
     {
-        php_tidy_load_config(doc, tidy_globals.default_config);
+        php_tidy_load_config(doc, (*tidy_globals.as_ptr()).default_config);
     }
     if php_tidy_apply_config(doc, config_str, config_ht, 2 as uint32_t)
         as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
@@ -2180,13 +2180,13 @@ unsafe fn tidy_object_new(
             }
             tidyOptSetBool((*(*intern).ptdoc).doc, TidyForceOutput, yes);
             tidyOptSetBool((*(*intern).ptdoc).doc, TidyMark, no);
-            if php_zend_type_core::ptr_is_present(tidy_globals.default_config.is_null())
-                && *tidy_globals.default_config.offset(0 as ::core::ffi::c_int as isize)
+            if php_zend_type_core::ptr_is_present((*tidy_globals.as_ptr()).default_config.is_null())
+                && *(*tidy_globals.as_ptr()).default_config.offset(0 as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int != 0
             {
                 php_tidy_load_config(
                     (*(*intern).ptdoc).doc,
-                    tidy_globals.default_config,
+                    (*tidy_globals.as_ptr()).default_config,
                 );
             }
         }
@@ -2940,7 +2940,7 @@ pub unsafe fn zm_deactivate_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    tidy_globals.clean_output = zend_ini_long(
+    (*tidy_globals.as_ptr()).clean_output = zend_ini_long(
         b"tidy.clean_output\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"tidy.clean_output\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int,
@@ -3027,7 +3027,7 @@ unsafe fn php_tidy_clean_output_start(
     mut name_len: size_t,
 ) {
     let mut h: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
-    if php_zend_type_core::value_is_nonzero(tidy_globals.clean_output as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*tidy_globals.as_ptr()).clean_output as ::core::ffi::c_int)
         && {
             h = php_tidy_output_handler_init(
                 name,
@@ -3056,8 +3056,8 @@ unsafe fn php_tidy_output_handler_init(
         );
         return ::core::ptr::null_mut::<php_output_handler>();
     }
-    if !tidy_globals.clean_output {
-        tidy_globals.clean_output = true;
+    if !(*tidy_globals.as_ptr()).clean_output {
+        (*tidy_globals.as_ptr()).clean_output = true;
     }
     return php_zend_helpers::transmute_const::<_, *mut php_output_handler>(php_output_handler_create_internal(
         handler_name,
@@ -3097,7 +3097,7 @@ unsafe fn php_tidy_output_handler(
         allocated: 0,
         next: 0,
     };
-    if php_zend_type_core::value_is_nonzero(tidy_globals.clean_output as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*tidy_globals.as_ptr()).clean_output as ::core::ffi::c_int)
         && php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START)
         && php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_FINAL)
     {
@@ -3119,11 +3119,11 @@ unsafe fn php_tidy_output_handler(
         if 0 as ::core::ffi::c_int == tidySetErrorBuffer(doc, &raw mut errbuf) {
             tidyOptSetBool(doc, TidyForceOutput, yes);
             tidyOptSetBool(doc, TidyMark, no);
-            if php_zend_type_core::ptr_is_present(tidy_globals.default_config.is_null())
-                && *tidy_globals.default_config.offset(0 as ::core::ffi::c_int as isize)
+            if php_zend_type_core::ptr_is_present((*tidy_globals.as_ptr()).default_config.is_null())
+                && *(*tidy_globals.as_ptr()).default_config.offset(0 as ::core::ffi::c_int as isize)
                     as ::core::ffi::c_int != 0
             {
-                php_tidy_load_config(doc, tidy_globals.default_config);
+                php_tidy_load_config(doc, (*tidy_globals.as_ptr()).default_config);
             }
             tidyBufInit(&raw mut inbuf);
             tidyBufAttach(

@@ -866,7 +866,7 @@ pub const PREG_GREP_INVERT: ::core::ffi::c_int =
 pub const PREG_JIT: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const PCRE_CACHE_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 pub static php_pcre_version: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
-pub static mut pcre_globals: zend_pcre_globals = _zend_pcre_globals {
+pub static pcre_globals: php_zend_helpers::SyncCell<zend_pcre_globals> = php_zend_helpers::SyncCell::new(_zend_pcre_globals {
     pcre_cache: _zend_array {
         gc: _zend_refcounted_h {
             refcount: 0,
@@ -906,7 +906,7 @@ pub static mut pcre_globals: zend_pcre_globals = _zend_pcre_globals {
         u2: C2RustUnnamed { next: 0 },
     },
     gctx_zmm: ::core::ptr::null::<pcre2_general_context_8>() as *mut pcre2_general_context_8,
-};
+});
 pub const PCRE_JIT_STACK_MIN_SIZE: ::core::ffi::c_int =
     32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
 pub const PCRE_JIT_STACK_MAX_SIZE: ::core::ffi::c_int =
@@ -922,7 +922,7 @@ static mut mctx: *mut pcre2_match_context_8 =
 static mut mdata: *mut pcre2_match_data_8 =
     ::core::ptr::null::<pcre2_match_data_8>() as *mut pcre2_match_data_8;
 static mdata_used: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
-static mut pcre2_init_ok: uint8_t = 0 as uint8_t;
+static pcre2_init_ok: php_zend_helpers::SyncCell<uint8_t> = php_zend_helpers::SyncCell::new(0 as uint8_t);
 static char_tables: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -978,7 +978,7 @@ unsafe fn pcre_handle_exec_error(mut pcre_code: ::core::ffi::c_int) {
             }
         }
     }
-    pcre_globals.error_code = preg_code as php_pcre_error_code;
+    (*pcre_globals.as_ptr()).error_code = preg_code as php_pcre_error_code;
 }
 fn php_pcre_get_error_msg(
     mut error_code: php_pcre_error_code,
@@ -1183,21 +1183,21 @@ unsafe fn php_pcre_init_pcre2(mut jit: uint8_t) {
             NULL_0,
         );
         if php_zend_type_core::ptr_is_absent(gctx.is_null()) {
-            pcre2_init_ok = 0 as uint8_t;
+            pcre2_init_ok.set(0 as uint8_t);
             return;
         }
     }
     if php_zend_type_core::ptr_is_absent(cctx.is_null()) {
         cctx = php_pcre2_compile_context_create(gctx);
         if php_zend_type_core::ptr_is_absent(cctx.is_null()) {
-            pcre2_init_ok = 0 as uint8_t;
+            pcre2_init_ok.set(0 as uint8_t);
             return;
         }
     }
     if php_zend_type_core::ptr_is_absent(mctx.is_null()) {
         mctx = php_pcre2_match_context_create(gctx);
         if php_zend_type_core::ptr_is_absent(mctx.is_null()) {
-            pcre2_init_ok = 0 as uint8_t;
+            pcre2_init_ok.set(0 as uint8_t);
             return;
         }
     }
@@ -1208,18 +1208,18 @@ unsafe fn php_pcre_init_pcre2(mut jit: uint8_t) {
             gctx,
         );
         if php_zend_type_core::ptr_is_absent(jit_stack.is_null()) {
-            pcre2_init_ok = 0 as uint8_t;
+            pcre2_init_ok.set(0 as uint8_t);
             return;
         }
     }
     if php_zend_type_core::ptr_is_absent(mdata.is_null()) {
         mdata = php_pcre2_match_data_create(PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t, gctx);
         if php_zend_type_core::ptr_is_absent(mdata.is_null()) {
-            pcre2_init_ok = 0 as uint8_t;
+            pcre2_init_ok.set(0 as uint8_t);
             return;
         }
     }
-    pcre2_init_ok = 1 as uint8_t;
+    pcre2_init_ok.set(1 as uint8_t);
 }
 unsafe fn php_pcre_shutdown_pcre2() {
     if php_zend_type_core::ptr_is_present(gctx.is_null()) {
@@ -1242,7 +1242,7 @@ unsafe fn php_pcre_shutdown_pcre2() {
         php_pcre2_match_data_free(mdata);
         mdata = ::core::ptr::null_mut::<pcre2_match_data_8>();
     }
-    pcre2_init_ok = 0 as uint8_t;
+    pcre2_init_ok.set(0 as uint8_t);
 }
 pub unsafe fn zm_globals_ctor_pcre(mut pcre_globals_0: *mut zend_pcre_globals) {
     _zend_hash_init(
@@ -1280,7 +1280,7 @@ unsafe fn OnUpdateBacktrackLimit(
 ) -> ::core::ffi::c_int {
     OnUpdateLong(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     if php_zend_type_core::ptr_is_present(mctx.is_null()) {
-        php_pcre2_set_match_limit(mctx, pcre_globals.backtrack_limit as uint32_t);
+        php_pcre2_set_match_limit(mctx, (*pcre_globals.as_ptr()).backtrack_limit as uint32_t);
     }
     return SUCCESS as ::core::ffi::c_int;
 }
@@ -1294,7 +1294,7 @@ unsafe fn OnUpdateRecursionLimit(
 ) -> ::core::ffi::c_int {
     OnUpdateLong(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     if php_zend_type_core::ptr_is_present(mctx.is_null()) {
-        php_pcre2_set_depth_limit(mctx, pcre_globals.recursion_limit as uint32_t);
+        php_pcre2_set_depth_limit(mctx, (*pcre_globals.as_ptr()).recursion_limit as uint32_t);
     }
     return SUCCESS as ::core::ffi::c_int;
 }
@@ -1307,7 +1307,7 @@ unsafe fn OnUpdateJit(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
-    if php_zend_type_core::value_is_nonzero(pcre_globals.jit as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(jit_stack.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*pcre_globals.as_ptr()).jit as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(jit_stack.is_null()) {
         php_pcre2_jit_stack_assign(mctx, None, jit_stack as *mut ::core::ffi::c_void);
     } else {
         php_pcre2_jit_stack_assign(mctx, None, NULL_0);
@@ -1322,7 +1322,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = php_
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
+            mh_arg2: pcre_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1000000\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1342,7 +1342,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = php_
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
+            mh_arg2: pcre_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"100000\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1362,7 +1362,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = php_
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut pcre_globals as *mut ::core::ffi::c_void,
+            mh_arg2: pcre_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1464,9 +1464,9 @@ pub unsafe fn zm_startup_pcre(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if (php_zend_type_core::value_is_zero(pcre2_init_ok)) {
-        php_pcre_init_pcre2(pcre_globals.jit as uint8_t);
-        if php_zend_type_core::value_is_zero(pcre2_init_ok) {
+    if (php_zend_type_core::value_is_zero(pcre2_init_ok.get())) {
+        php_pcre_init_pcre2((*pcre_globals.as_ptr()).jit as uint8_t);
+        if php_zend_type_core::value_is_zero(pcre2_init_ok.get()) {
             return FAILURE;
         }
     }
@@ -1494,15 +1494,15 @@ pub unsafe fn zm_activate_pcre(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if (php_zend_type_core::value_is_zero(pcre2_init_ok)) {
-        php_pcre_init_pcre2(pcre_globals.jit as uint8_t);
-        if php_zend_type_core::value_is_zero(pcre2_init_ok) {
+    if (php_zend_type_core::value_is_zero(pcre2_init_ok.get())) {
+        php_pcre_init_pcre2((*pcre_globals.as_ptr()).jit as uint8_t);
+        if php_zend_type_core::value_is_zero(pcre2_init_ok.get()) {
             return FAILURE;
         }
     }
     mdata_used.set(false);
-    pcre_globals.error_code = PHP_PCRE_NO_ERROR;
-    pcre_globals.gctx_zmm = php_pcre2_general_context_create(
+    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_NO_ERROR;
+    (*pcre_globals.as_ptr()).gctx_zmm = php_pcre2_general_context_create(
         Some(
             php_pcre_emalloc
                ,
@@ -1513,7 +1513,7 @@ pub unsafe fn zm_activate_pcre(
         ),
         NULL_0,
     );
-    if php_zend_type_core::ptr_is_absent(pcre_globals.gctx_zmm.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*pcre_globals.as_ptr()).gctx_zmm.is_null()) {
         return FAILURE;
     }
     return SUCCESS;
@@ -1523,7 +1523,7 @@ pub unsafe fn zm_deactivate_pcre(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     let mut pce: *mut pcre_cache_entry = ::core::ptr::null_mut::<pcre_cache_entry>();
-    let mut __ht: *const HashTable = &raw mut pcre_globals.pcre_cache;
+    let mut __ht: *const HashTable = &raw mut (*pcre_globals.as_ptr()).pcre_cache;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -1550,12 +1550,12 @@ pub unsafe fn zm_deactivate_pcre(
         }
         _p = _p.offset(1);
     }
-    php_pcre2_general_context_free(pcre_globals.gctx_zmm);
-    pcre_globals.gctx_zmm = ::core::ptr::null_mut::<pcre2_general_context_8>();
-    zval_ptr_dtor(&raw mut pcre_globals.unmatched_null_pair);
-    zval_ptr_dtor(&raw mut pcre_globals.unmatched_empty_pair);
-    pcre_globals.unmatched_null_pair.u1.type_info = IS_UNDEF as uint32_t;
-    pcre_globals.unmatched_empty_pair.u1.type_info = IS_UNDEF as uint32_t;
+    php_pcre2_general_context_free((*pcre_globals.as_ptr()).gctx_zmm);
+    (*pcre_globals.as_ptr()).gctx_zmm = ::core::ptr::null_mut::<pcre2_general_context_8>();
+    zval_ptr_dtor(&raw mut (*pcre_globals.as_ptr()).unmatched_null_pair);
+    zval_ptr_dtor(&raw mut (*pcre_globals.as_ptr()).unmatched_empty_pair);
+    (*pcre_globals.as_ptr()).unmatched_null_pair.u1.type_info = IS_UNDEF as uint32_t;
+    (*pcre_globals.as_ptr()).unmatched_empty_pair.u1.type_info = IS_UNDEF as uint32_t;
     return SUCCESS;
 }
 unsafe fn pcre_clean_cache(
@@ -1725,7 +1725,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
     } else {
         key = regex;
     }
-    zv = zend_hash_find(&raw mut pcre_globals.pcre_cache, key as *mut zend_string) as *mut zval;
+    zv = zend_hash_find(&raw mut (*pcre_globals.as_ptr()).pcre_cache, key as *mut zend_string) as *mut zval;
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
         if key != regex {
             zend_string_release_ex(key as *mut zend_string, false);
@@ -1976,7 +1976,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
         _efree(pattern as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<pcre_cache_entry>();
     }
-    if pcre_globals.jit {
+    if (*pcre_globals.as_ptr()).jit {
         rc = php_pcre2_jit_compile(re, PCRE2_JIT_COMPLETE as uint32_t);
         if (rc >= 0 as ::core::ffi::c_int) {
             let mut jit_size: size_t = 0 as size_t;
@@ -1996,7 +1996,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
                 b"Allocation of JIT memory failed, PCRE JIT will be disabled. This is likely caused by security restrictions. Either grant PHP permission to allocate executable memory, or set pcre.jit=0\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            pcre_globals.jit = false;
+            (*pcre_globals.as_ptr()).jit = false;
         } else {
             php_pcre2_get_error_message(
                 rc,
@@ -2013,10 +2013,10 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
         }
     }
     _efree(pattern as *mut ::core::ffi::c_void);
-    if zend_hash_num_elements(&pcre_globals.pcre_cache) == PCRE_CACHE_SIZE as uint32_t {
+    if zend_hash_num_elements(&(*pcre_globals.as_ptr()).pcre_cache) == PCRE_CACHE_SIZE as uint32_t {
         let mut num_clean: ::core::ffi::c_int = PCRE_CACHE_SIZE / 8 as ::core::ffi::c_int;
         zend_hash_apply_with_argument(
-            &raw mut pcre_globals.pcre_cache,
+            &raw mut (*pcre_globals.as_ptr()).pcre_cache,
             Some(
                 pcre_clean_cache
                    ,
@@ -2074,7 +2074,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
             true,
         ) as *mut zend_string;
         ret = zend_hash_add_new_mem(
-            &raw mut pcre_globals.pcre_cache,
+            &raw mut (*pcre_globals.as_ptr()).pcre_cache,
             str as *mut zend_string,
             &raw mut new_entry as *mut ::core::ffi::c_void,
             ::core::mem::size_of::<pcre_cache_entry>() as size_t,
@@ -2082,7 +2082,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
         zend_string_release(str as *mut zend_string);
     } else {
         ret = zend_hash_add_new_mem(
-            &raw mut pcre_globals.pcre_cache,
+            &raw mut (*pcre_globals.as_ptr()).pcre_cache,
             key as *mut zend_string,
             &raw mut new_entry as *mut ::core::ffi::c_void,
             ::core::mem::size_of::<pcre_cache_entry>() as size_t,
@@ -2267,7 +2267,7 @@ unsafe fn add_offset_pair(
     if PCRE2_UNSET == start_offset {
         if php_zend_type_core::value_is_nonzero(unmatched_as_null) {
             let mut current_block_11: u64;
-            if zval_get_type(&raw mut pcre_globals.unmatched_null_pair) as ::core::ffi::c_int
+            if zval_get_type(&raw mut (*pcre_globals.as_ptr()).unmatched_null_pair) as ::core::ffi::c_int
                 == IS_UNDEF
             {
                 if (executor_globals.flags as ::core::ffi::c_int
@@ -2277,7 +2277,7 @@ unsafe fn add_offset_pair(
                     init_unmatched_null_pair(&raw mut match_pair);
                     current_block_11 = 15652330335145281839;
                 } else {
-                    init_unmatched_null_pair(&raw mut pcre_globals.unmatched_null_pair);
+                    init_unmatched_null_pair(&raw mut (*pcre_globals.as_ptr()).unmatched_null_pair);
                     current_block_11 = 7815301370352969686;
                 }
             } else {
@@ -2286,7 +2286,7 @@ unsafe fn add_offset_pair(
             match current_block_11 {
                 7815301370352969686 => {
                     let mut _z1: *mut zval = &raw mut match_pair;
-                    let mut _z2: *const zval = &raw mut pcre_globals.unmatched_null_pair;
+                    let mut _z2: *const zval = &raw mut (*pcre_globals.as_ptr()).unmatched_null_pair;
                     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
                     let mut _t: uint32_t = (*_z2).u1.type_info;
                     (*_z1).value.counted = _gc;
@@ -2299,7 +2299,7 @@ unsafe fn add_offset_pair(
             }
         } else {
             let mut current_block_25: u64;
-            if zval_get_type(&raw mut pcre_globals.unmatched_empty_pair) as ::core::ffi::c_int
+            if zval_get_type(&raw mut (*pcre_globals.as_ptr()).unmatched_empty_pair) as ::core::ffi::c_int
                 == IS_UNDEF
             {
                 if (executor_globals.flags as ::core::ffi::c_int
@@ -2309,7 +2309,7 @@ unsafe fn add_offset_pair(
                     init_unmatched_empty_pair(&raw mut match_pair);
                     current_block_25 = 18153031941552419006;
                 } else {
-                    init_unmatched_empty_pair(&raw mut pcre_globals.unmatched_empty_pair);
+                    init_unmatched_empty_pair(&raw mut (*pcre_globals.as_ptr()).unmatched_empty_pair);
                     current_block_25 = 13472856163611868459;
                 }
             } else {
@@ -2318,7 +2318,7 @@ unsafe fn add_offset_pair(
             match current_block_25 {
                 13472856163611868459 => {
                     let mut _z1_0: *mut zval = &raw mut match_pair;
-                    let mut _z2_0: *const zval = &raw mut pcre_globals.unmatched_empty_pair;
+                    let mut _z2_0: *const zval = &raw mut (*pcre_globals.as_ptr()).unmatched_empty_pair;
                     let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
                     let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                     (*_z1_0).value.counted = _gc_0;
@@ -2906,15 +2906,15 @@ pub unsafe extern "C" fn php_pcre_match_impl(
         }
     }
     matched = 0 as ::core::ffi::c_int;
-    pcre_globals.error_code = PHP_PCRE_NO_ERROR;
+    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_NO_ERROR;
     old_mdata_used = mdata_used.get();
     if !old_mdata_used && num_subpats <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t {
         mdata_used.set(true_0 != 0);
         match_data = mdata;
     } else {
-        match_data = php_pcre2_match_data_create_from_pattern((*pce).re, pcre_globals.gctx_zmm);
+        match_data = php_pcre2_match_data_create_from_pattern((*pce).re, (*pcre_globals.as_ptr()).gctx_zmm);
         if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
-            pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
+            (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
@@ -3432,7 +3432,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
                     );
                 }
             }
-            if pcre_globals.error_code as ::core::ffi::c_uint
+            if (*pcre_globals.as_ptr()).error_code as ::core::ffi::c_uint
                 == PHP_PCRE_NO_ERROR as ::core::ffi::c_int as ::core::ffi::c_uint
             {
                 if php_zend_type_core::flags_any_set((*pce).compile_options, PCRE2_UTF as uint32_t)
@@ -3766,15 +3766,15 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
     start_offset = 0 as size_t;
     last_end_offset = 0 as size_t;
     result_len = 0 as size_t;
-    pcre_globals.error_code = PHP_PCRE_NO_ERROR;
+    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_NO_ERROR;
     old_mdata_used = mdata_used.get();
     if !old_mdata_used && num_subpats <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t {
         mdata_used.set(true_0 != 0);
         match_data = mdata;
     } else {
-        match_data = php_pcre2_match_data_create_from_pattern((*pce).re, pcre_globals.gctx_zmm);
+        match_data = php_pcre2_match_data_create_from_pattern((*pce).re, (*pcre_globals.as_ptr()).gctx_zmm);
         if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
-            pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
+            (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;
             return ::core::ptr::null_mut::<zend_string>();
         }
     }
@@ -3823,7 +3823,7 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
                 if (*offsets.offset(1 as ::core::ffi::c_int as isize)
                     < *offsets.offset(0 as ::core::ffi::c_int as isize))
                 {
-                    pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
+                    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;
                     if php_zend_type_core::ptr_is_present(result.is_null()) {
                         zend_string_release_ex(
                             result as *mut zend_string,
@@ -4160,15 +4160,15 @@ unsafe fn php_pcre_replace_func_impl(
     start_offset = 0 as size_t;
     last_end_offset = 0 as size_t;
     result_len = 0 as size_t;
-    pcre_globals.error_code = PHP_PCRE_NO_ERROR;
+    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_NO_ERROR;
     old_mdata_used = mdata_used.get();
     if !old_mdata_used && num_subpats <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t {
         mdata_used.set(true);
         match_data = mdata;
     } else {
-        match_data = php_pcre2_match_data_create_from_pattern((*pce).re, pcre_globals.gctx_zmm);
+        match_data = php_pcre2_match_data_create_from_pattern((*pce).re, (*pcre_globals.as_ptr()).gctx_zmm);
         if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
-            pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
+            (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;
             mdata_used.set(old_mdata_used);
             return ::core::ptr::null_mut::<zend_string>();
         }
@@ -4218,7 +4218,7 @@ unsafe fn php_pcre_replace_func_impl(
                 if (*offsets.offset(1 as ::core::ffi::c_int as isize)
                     < *offsets.offset(0 as ::core::ffi::c_int as isize))
                 {
-                    pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
+                    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;
                     if php_zend_type_core::ptr_is_present(result.is_null()) {
                         zend_string_release_ex(
                             result as *mut zend_string,
@@ -6399,7 +6399,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
     num_subpats = (*pce).capture_count.wrapping_add(1 as uint32_t);
     start_offset = 0 as size_t;
     last_match_offset = 0 as size_t;
-    pcre_globals.error_code = PHP_PCRE_NO_ERROR;
+    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_NO_ERROR;
     if limit_val == -(1 as ::core::ffi::c_int) as zend_long {
         current_block = 6057473163062296781;
     } else if php_zend_type_core::value_is_zero(limit_val) {
@@ -6418,9 +6418,9 @@ pub unsafe extern "C" fn php_pcre_split_impl(
                 match_data = mdata;
             } else {
                 match_data =
-                    php_pcre2_match_data_create_from_pattern((*pce).re, pcre_globals.gctx_zmm);
+                    php_pcre2_match_data_create_from_pattern((*pce).re, (*pcre_globals.as_ptr()).gctx_zmm);
                 if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
-                    pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
+                    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;
                     zval_ptr_dtor(return_value as *mut zval);
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                     return;
@@ -6458,7 +6458,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
                 if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
-                    pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
+                    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;
                     break;
                 } else {
                     if count >= 0 as ::core::ffi::c_int {
@@ -6481,7 +6481,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
+                                (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;
                                 break 's_183;
                             } else {
                                 if php_zend_type_core::value_is_zero(no_empty)
@@ -6659,7 +6659,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
                 php_pcre2_match_data_free(match_data);
             }
             mdata_used.set(old_mdata_used);
-            if pcre_globals.error_code as ::core::ffi::c_uint
+            if (*pcre_globals.as_ptr()).error_code as ::core::ffi::c_uint
                 != PHP_PCRE_NO_ERROR as ::core::ffi::c_int as ::core::ffi::c_uint
             {
                 zval_ptr_dtor(return_value as *mut zval);
@@ -7034,15 +7034,15 @@ pub unsafe fn php_pcre_grep_impl(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     let mut return_value_ht: *mut HashTable = (*return_value).value.arr as *mut HashTable;
-    pcre_globals.error_code = PHP_PCRE_NO_ERROR;
+    (*pcre_globals.as_ptr()).error_code = PHP_PCRE_NO_ERROR;
     old_mdata_used = mdata_used.get();
     if !old_mdata_used && num_subpats <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t {
         mdata_used.set(true_0 != 0);
         match_data = mdata;
     } else {
-        match_data = php_pcre2_match_data_create_from_pattern((*pce).re, pcre_globals.gctx_zmm);
+        match_data = php_pcre2_match_data_create_from_pattern((*pce).re, (*pcre_globals.as_ptr()).gctx_zmm);
         if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
-            pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
+            (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;
             return;
         }
     }
@@ -7179,7 +7179,7 @@ pub unsafe fn zif_preg_last_error(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = pcre_globals.error_code as zend_long;
+    (*__z).value.lval = (*pcre_globals.as_ptr()).error_code as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 pub unsafe fn zif_preg_last_error_msg(
@@ -7193,7 +7193,7 @@ pub unsafe fn zif_preg_last_error_msg(
         zend_wrong_parameters_none_error();
         return;
     }
-    let mut _s: *const ::core::ffi::c_char = php_pcre_get_error_msg(pcre_globals.error_code);
+    let mut _s: *const ::core::ffi::c_char = php_pcre_get_error_msg((*pcre_globals.as_ptr()).error_code);
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
@@ -7229,7 +7229,7 @@ pub static pcre_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
         info_func: Some(zm_info_pcre),
         version: PHP_PCRE_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_pcre_globals>() as size_t,
-        globals_ptr: &raw const pcre_globals as *mut zend_pcre_globals as *mut ::core::ffi::c_void,
+        globals_ptr: (pcre_globals.as_ptr() as *const _) as *mut zend_pcre_globals as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_pcre_globals, ()>,
             php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,

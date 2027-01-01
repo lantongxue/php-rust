@@ -1007,9 +1007,9 @@ pub const PF_INET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PF_INET6: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
-pub static mut snmp_globals: zend_snmp_globals = _zend_snmp_globals {
+pub static snmp_globals: php_zend_helpers::SyncCell<zend_snmp_globals> = php_zend_helpers::SyncCell::new(_zend_snmp_globals {
     valueretrieval: 0,
-};
+});
 static objid_mib: php_zend_helpers::SyncStatic<[oid; 6]> = php_zend_helpers::SyncStatic([
     1 as ::core::ffi::c_int as oid,
     3 as ::core::ffi::c_int as oid,
@@ -3520,7 +3520,7 @@ unsafe fn php_snmp(
     };
     objid_query.errindex = -(1 as ::core::ffi::c_int) as zend_long;
     objid_query.errstat = 0 as zend_long;
-    objid_query.valueretrieval = snmp_globals.valueretrieval;
+    objid_query.valueretrieval = (*snmp_globals.as_ptr()).valueretrieval;
     objid_query.oid_increasing_check = true_0 != 0;
     if php_zend_type_core::value_is_nonzero(session_less_mode) {
         if version == SNMP_VERSION_3 {
@@ -5781,7 +5781,7 @@ pub unsafe fn zif_snmp_set_valueretrieval(
         && method
             <= (SNMP_VALUE_LIBRARY | SNMP_VALUE_PLAIN | SNMP_VALUE_OBJECT) as zend_long
     {
-        snmp_globals.valueretrieval = method as ::core::ffi::c_int;
+        (*snmp_globals.as_ptr()).valueretrieval = method as ::core::ffi::c_int;
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
@@ -5809,7 +5809,7 @@ pub unsafe fn zif_snmp_get_valueretrieval(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = snmp_globals.valueretrieval as zend_long;
+    (*__z).value.lval = (*snmp_globals.as_ptr()).valueretrieval as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 pub unsafe fn zif_snmp_read_mib(
@@ -5897,7 +5897,7 @@ pub unsafe fn zim_SNMP___construct(
         return;
     }
     (*snmp_object).max_oids = 0 as ::core::ffi::c_int;
-    (*snmp_object).valueretrieval = snmp_globals.valueretrieval;
+    (*snmp_object).valueretrieval = (*snmp_globals.as_ptr()).valueretrieval;
     (*snmp_object).enum_print = netsnmp_ds_get_boolean(
         NETSNMP_DS_LIBRARY_ID,
         NETSNMP_DS_LIB_PRINT_NUMERIC_ENUM,
@@ -6876,7 +6876,7 @@ pub static mut snmp_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_SNMP_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_snmp_globals>() as size_t,
-        globals_ptr: &raw const snmp_globals as *mut zend_snmp_globals
+        globals_ptr: (snmp_globals.as_ptr() as *const _) as *mut zend_snmp_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_snmp_globals, ()>,

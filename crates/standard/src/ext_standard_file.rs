@@ -855,7 +855,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = 
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut file_globals as *mut ::core::ffi::c_void,
+            mh_arg2: file_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -875,7 +875,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = 
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut file_globals as *mut ::core::ffi::c_void,
+            mh_arg2: file_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -895,7 +895,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = 
                    ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut file_globals as *mut ::core::ffi::c_void,
+            mh_arg2: file_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"60\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -915,7 +915,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = 
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut file_globals as *mut ::core::ffi::c_void,
+            mh_arg2: file_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -954,7 +954,7 @@ pub unsafe fn zm_startup_file(
         b"stream-context\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     ));
-    file_globals_ctor(&raw mut file_globals);
+    file_globals_ctor(file_globals.as_ptr());
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
         module_number,
@@ -984,7 +984,7 @@ pub unsafe fn zm_shutdown_file(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    file_globals_dtor(&raw mut file_globals);
+    file_globals_dtor(file_globals.as_ptr());
     return SUCCESS;
 }
 pub unsafe fn php_flock_common(
@@ -1781,11 +1781,11 @@ pub unsafe fn zif_file_get_contents(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     stream = _php_stream_open_wrapper_ex(
@@ -1803,7 +1803,7 @@ pub unsafe fn zif_file_get_contents(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*stream).ops == &raw mut php_stream_stdio_ops as *const php_stream_ops {
+    if (*stream).ops == php_stream_stdio_ops.as_ptr() as *const php_stream_ops {
         _php_stream_set_option(
             stream,
             2 as ::core::ffi::c_int,
@@ -2051,11 +2051,11 @@ pub unsafe fn zif_file_put_contents(
     } else {
         (if flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     if php_zend_type_core::flags_any_set(flags, PHP_FILE_APPEND as zend_long) {
@@ -2490,11 +2490,11 @@ pub unsafe fn zif_file(
     } else {
         (if flags & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long != 0 {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     stream = _php_stream_open_wrapper_ex(
@@ -3006,11 +3006,11 @@ pub unsafe fn zif_fopen(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     stream = _php_stream_open_wrapper_ex(
@@ -3388,11 +3388,11 @@ pub unsafe fn zif_pclose(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
         return;
     }
-    file_globals.pclose_wait = 1 as ::core::ffi::c_int;
+    (*file_globals.as_ptr()).pclose_wait = 1 as ::core::ffi::c_int;
     zend_list_close((*stream).res);
-    file_globals.pclose_wait = 0 as ::core::ffi::c_int;
+    (*file_globals.as_ptr()).pclose_wait = 0 as ::core::ffi::c_int;
     let mut __z_1: *mut zval = return_value;
-    (*__z_1).value.lval = file_globals.pclose_ret as zend_long;
+    (*__z_1).value.lval = (*file_globals.as_ptr()).pclose_ret as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
 pub unsafe fn zif_feof(
@@ -4657,11 +4657,11 @@ pub unsafe fn zif_mkdir(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     (*return_value).u1.type_info = (if _php_stream_mkdir(
@@ -4795,11 +4795,11 @@ pub unsafe fn zif_rmdir(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     (*return_value).u1.type_info =
@@ -4965,11 +4965,11 @@ pub unsafe fn zif_readfile(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     stream = _php_stream_open_wrapper_ex(
@@ -5353,11 +5353,11 @@ pub unsafe fn zif_rename(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     (*return_value).u1.type_info = (if (*(*wrapper).wops)
@@ -5491,11 +5491,11 @@ pub unsafe fn zif_unlink(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     wrapper = php_stream_locate_url_wrapper(
@@ -6389,7 +6389,7 @@ pub unsafe fn zif_copy(
         source,
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
         0 as ::core::ffi::c_int,
-    ) == &raw mut php_plain_files_wrapper
+    ) == php_plain_files_wrapper.as_ptr()
         && php_check_open_basedir(source) != 0
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -6404,11 +6404,11 @@ pub unsafe fn zif_copy(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     (*return_value).u1.type_info =

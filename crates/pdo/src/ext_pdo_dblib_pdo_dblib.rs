@@ -436,7 +436,7 @@ use php_zend_helpers::zend_add_class_constant_attribute;
 
 use php_zend_helpers::pdo_declare_deprecated_class_constant_long;
 
-pub static mut dblib_globals: zend_dblib_globals = _zend_dblib_globals {
+pub static dblib_globals: php_zend_helpers::SyncCell<zend_dblib_globals> = php_zend_helpers::SyncCell::new(_zend_dblib_globals {
     err: pdo_dblib_err {
         severity: 0,
         oserr: 0,
@@ -447,7 +447,7 @@ pub static mut dblib_globals: zend_dblib_globals = _zend_dblib_globals {
         lastmsg: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     },
     sqlstate: [0; 6],
-};
+});
 static PdoDblib_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
 static pdo_dblib_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
@@ -493,7 +493,7 @@ pub static mut pdo_dblib_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_PDO_DBLIB_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_dblib_globals>() as size_t,
-        globals_ptr: &raw const dblib_globals as *mut zend_dblib_globals
+        globals_ptr: (dblib_globals.as_ptr() as *const _) as *mut zend_dblib_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_dblib_globals, ()>,
@@ -527,10 +527,10 @@ pub unsafe fn pdo_dblib_error_handler(
     if php_zend_type_core::ptr_is_present(dbproc.is_null()) {
         einfo = dbgetuserdata(dbproc) as *mut pdo_dblib_err;
         if php_zend_type_core::ptr_is_absent(einfo.is_null()) {
-            einfo = &raw mut dblib_globals.err;
+            einfo = &raw mut (*dblib_globals.as_ptr()).err;
         }
     } else {
-        einfo = &raw mut dblib_globals.err;
+        einfo = &raw mut (*dblib_globals.as_ptr()).err;
     }
     (*einfo).severity = severity;
     (*einfo).oserr = oserr;
@@ -584,7 +584,7 @@ pub unsafe fn pdo_dblib_msg_handler(
     if php_zend_type_core::value_is_nonzero(severity) {
         einfo = dbgetuserdata(dbproc) as *mut pdo_dblib_err;
         if php_zend_type_core::ptr_is_absent(einfo.is_null()) {
-            einfo = &raw mut dblib_globals.err;
+            einfo = &raw mut (*dblib_globals.as_ptr()).err;
         }
         if php_zend_type_core::ptr_is_present((*einfo).lastmsg.is_null()) {
             _efree((*einfo).lastmsg as *mut ::core::ffi::c_void);
@@ -625,17 +625,17 @@ pub unsafe fn zm_deactivate_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(dblib_globals.err.oserrstr.is_null()) {
-        _efree(dblib_globals.err.oserrstr as *mut ::core::ffi::c_void);
-        dblib_globals.err.oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*dblib_globals.as_ptr()).err.oserrstr.is_null()) {
+        _efree((*dblib_globals.as_ptr()).err.oserrstr as *mut ::core::ffi::c_void);
+        (*dblib_globals.as_ptr()).err.oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if php_zend_type_core::ptr_is_present(dblib_globals.err.dberrstr.is_null()) {
-        _efree(dblib_globals.err.dberrstr as *mut ::core::ffi::c_void);
-        dblib_globals.err.dberrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*dblib_globals.as_ptr()).err.dberrstr.is_null()) {
+        _efree((*dblib_globals.as_ptr()).err.dberrstr as *mut ::core::ffi::c_void);
+        (*dblib_globals.as_ptr()).err.dberrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if php_zend_type_core::ptr_is_present(dblib_globals.err.lastmsg.is_null()) {
-        _efree(dblib_globals.err.lastmsg as *mut ::core::ffi::c_void);
-        dblib_globals.err.lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*dblib_globals.as_ptr()).err.lastmsg.is_null()) {
+        _efree((*dblib_globals.as_ptr()).err.lastmsg as *mut ::core::ffi::c_void);
+        (*dblib_globals.as_ptr()).err.lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return SUCCESS;
 }
