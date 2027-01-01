@@ -531,10 +531,11 @@ pub unsafe extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
 pub unsafe extern "C" fn php_pdo_get_exception() -> *mut zend_class_entry {
     return pdo_exception_ce.get();
 }
-pub unsafe fn zif_pdo_drivers(
+pub fn zif_pdo_drivers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pdriver: *mut pdo_driver_t = ::core::ptr::null_mut::<pdo_driver_t>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -579,6 +580,7 @@ pub unsafe fn zif_pdo_drivers(
             );
         }
         _p = _p.offset(1);
+    }
     }
 }
 static pdo_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([

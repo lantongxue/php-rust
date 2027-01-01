@@ -1775,11 +1775,13 @@ pub unsafe fn pdo_sqlite_create_function_internal(
     zend_release_fcall_info_cache(&raw mut fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe fn zim_PDO_SQLite_Ext_sqliteCreateFunction(
+pub fn zim_PDO_SQLite_Ext_sqliteCreateFunction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pdo_sqlite_create_function_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pdo_sqlite_create_aggregate_internal(
     mut execute_data: *mut zend_execute_data,
@@ -2035,11 +2037,13 @@ pub unsafe fn pdo_sqlite_create_aggregate_internal(
     zend_release_fcall_info_cache(&raw mut fini_fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe fn zim_PDO_SQLite_Ext_sqliteCreateAggregate(
+pub fn zim_PDO_SQLite_Ext_sqliteCreateAggregate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pdo_sqlite_create_aggregate_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pdo_sqlite_create_collation_internal(
     mut execute_data: *mut zend_execute_data,
@@ -2198,10 +2202,11 @@ pub unsafe fn pdo_sqlite_create_collation_internal(
         return;
     };
 }
-pub unsafe fn zim_PDO_SQLite_Ext_sqliteCreateCollation(
+pub fn zim_PDO_SQLite_Ext_sqliteCreateCollation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pdo_sqlite_create_collation_internal(
         execute_data,
         return_value,
@@ -2210,6 +2215,7 @@ pub unsafe fn zim_PDO_SQLite_Ext_sqliteCreateCollation(
                ,
         ),
     );
+    }
 }
 fn get_driver_methods(
     mut dbh: *mut pdo_dbh_t,

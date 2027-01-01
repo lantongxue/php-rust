@@ -1167,10 +1167,11 @@ static pdo_mysql_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> 
         ),
     }
 });
-pub unsafe fn zim_Pdo_Mysql_getWarningCount(
+pub fn zim_Pdo_Mysql_getWarningCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dbh: *mut pdo_dbh_t = ::core::ptr::null_mut::<pdo_dbh_t>();
     let mut H: *mut pdo_mysql_db_handle = ::core::ptr::null_mut::<pdo_mysql_db_handle>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1197,6 +1198,7 @@ pub unsafe fn zim_Pdo_Mysql_getWarningCount(
         .expect("non-null function pointer")((*(*H).server).data)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {

@@ -165,10 +165,11 @@ pub type zend_mysqli_globals = _zend_mysqli_globals;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const SERVER_QUERY_NO_GOOD_INDEX_USED: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const SERVER_QUERY_NO_INDEX_USED: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-pub unsafe fn zif_mysqli_report(
+pub fn zif_mysqli_report(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut flags: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -181,6 +182,7 @@ pub unsafe fn zif_mysqli_report(
     }
     (*mysqli_globals.as_ptr()).report_mode = flags;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub unsafe fn php_mysqli_report_error(
     mut sqlstate: *const ::core::ffi::c_char,

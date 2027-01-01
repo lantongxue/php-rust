@@ -1216,20 +1216,23 @@ unsafe fn zend_weakref_get_debug_info(
     );
     return ht;
 }
-pub unsafe fn zim_WeakReference___construct(
+pub fn zim_WeakReference___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Direct instantiation of WeakReference is not allowed, use WeakReference::create instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_WeakReference_create(
+pub fn zim_WeakReference_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut referent: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1297,11 +1300,13 @@ pub unsafe fn zim_WeakReference_create(
         return;
     }
     zend_weakref_create(referent, return_value);
+    }
 }
-pub unsafe fn zim_WeakReference_get(
+pub fn zim_WeakReference_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1310,6 +1315,7 @@ pub unsafe fn zim_WeakReference_get(
         return;
     }
     zend_weakref_get(&raw mut (*execute_data).This, return_value);
+    }
 }
 unsafe fn zend_weakmap_create_object(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut wm: *mut zend_weakmap =
@@ -2208,10 +2214,11 @@ unsafe fn zend_weakmap_get_iterator(
     (*iter).ht_iter = zend_hash_iterator_add(&raw mut (*wm).ht, 0 as HashPosition);
     return &raw mut (*iter).it;
 }
-pub unsafe fn zim_WeakMap_offsetGet(
+pub fn zim_WeakMap_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -2251,11 +2258,13 @@ pub unsafe fn zim_WeakMap_offsetGet(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_WeakMap_offsetSet(
+pub fn zim_WeakMap_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -2273,11 +2282,13 @@ pub unsafe fn zim_WeakMap_offsetSet(
         key,
         value,
     );
+    }
 }
-pub unsafe fn zim_WeakMap_offsetExists(
+pub fn zim_WeakMap_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -2298,11 +2309,13 @@ pub unsafe fn zim_WeakMap_offsetExists(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_WeakMap_offsetUnset(
+pub fn zim_WeakMap_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -2314,11 +2327,13 @@ pub unsafe fn zim_WeakMap_offsetUnset(
         return;
     }
     zend_weakmap_unset_dimension((*execute_data).This.value.obj as *mut zend_object, key);
+    }
 }
-pub unsafe fn zim_WeakMap_count(
+pub fn zim_WeakMap_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (crate::zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2339,11 +2354,13 @@ pub unsafe fn zim_WeakMap_count(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_WeakMap_getIterator(
+pub fn zim_WeakMap_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (crate::zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2357,6 +2374,7 @@ pub unsafe fn zim_WeakMap_getIterator(
         return;
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
+    }
 }
 pub unsafe fn zend_register_weakref_ce() {
     zend_ce_weakref.set(register_class_WeakReference());

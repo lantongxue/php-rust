@@ -263,10 +263,11 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
     );
     zend_throw_exception_object(&raw mut sql_ex);
 }
-pub unsafe fn zim_mysqli_sql_exception_getSqlState(
+pub fn zim_mysqli_sql_exception_getSqlState(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -304,6 +305,7 @@ pub unsafe fn zim_mysqli_sql_exception_getSqlState(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

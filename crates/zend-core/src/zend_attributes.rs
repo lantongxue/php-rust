@@ -740,10 +740,11 @@ unsafe fn validate_deprecated(
     }
     ::core::ptr::null_mut::<zend_string>()
 }
-pub unsafe fn zim_Attribute___construct(
+pub fn zim_Attribute___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut flags: zend_long = ZEND_ATTRIBUTE_TARGET_ALL as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -814,11 +815,13 @@ pub unsafe fn zim_Attribute___construct(
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z_0).value.lval = flags;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReturnTypeWillChange___construct(
+pub fn zim_ReturnTypeWillChange___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -826,11 +829,13 @@ pub unsafe fn zim_ReturnTypeWillChange___construct(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_AllowDynamicProperties___construct(
+pub fn zim_AllowDynamicProperties___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -838,17 +843,20 @@ pub unsafe fn zim_AllowDynamicProperties___construct(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_SensitiveParameter___construct(
+pub fn zim_SensitiveParameter___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         zend_wrong_parameters_none_error();
         return;
+    }
     }
 }
 pub unsafe fn zend_sensitive_parameter_value_init(
@@ -863,10 +871,11 @@ pub unsafe fn zend_sensitive_parameter_value_init(
         value,
     );
 }
-pub unsafe fn zim_SensitiveParameterValue___construct(
+pub fn zim_SensitiveParameterValue___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -918,11 +927,13 @@ pub unsafe fn zim_SensitiveParameterValue___construct(
         return;
     }
     zend_sensitive_parameter_value_init((*execute_data).This.value.obj as *mut zend_object, value);
+    }
 }
-pub unsafe fn zim_SensitiveParameterValue_getValue(
+pub fn zim_SensitiveParameterValue_getValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -941,11 +952,13 @@ pub unsafe fn zim_SensitiveParameterValue_getValue(
     if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
     }
+    }
 }
-pub unsafe fn zim_SensitiveParameterValue___debugInfo(
+pub fn zim_SensitiveParameterValue___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -956,6 +969,7 @@ pub unsafe fn zim_SensitiveParameterValue___debugInfo(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY as uint32_t;
+    }
 }
 fn attributes_sensitive_parameter_value_get_properties_for(
     mut zobj: *mut zend_object,
@@ -963,10 +977,11 @@ fn attributes_sensitive_parameter_value_get_properties_for(
 ) -> *mut HashTable {
     return ::core::ptr::null_mut::<HashTable>();
 }
-pub unsafe fn zim_Override___construct(
+pub fn zim_Override___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -974,11 +989,13 @@ pub unsafe fn zim_Override___construct(
         zend_wrong_parameters_none_error();
         return;
     }
+    }
 }
-pub unsafe fn zim_Deprecated___construct(
+pub fn zim_Deprecated___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut since: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: zval = _zval_struct {
@@ -1125,6 +1142,7 @@ pub unsafe fn zim_Deprecated___construct(
     if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
+    }
 }
 unsafe fn validate_nodiscard(
     mut attr: *mut zend_attribute,
@@ -1147,10 +1165,11 @@ unsafe fn validate_nodiscard(
     (*op_array).fn_flags |= crate::zend_type_core::nodiscard_flag();
     return ::core::ptr::null_mut::<zend_string>();
 }
-pub unsafe fn zim_NoDiscard___construct(
+pub fn zim_NoDiscard___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1237,6 +1256,7 @@ pub unsafe fn zim_NoDiscard___construct(
     );
     if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
+    }
     }
 }
 unsafe fn get_attribute(

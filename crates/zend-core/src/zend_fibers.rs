@@ -1284,10 +1284,11 @@ unsafe fn zend_fiber_object_gc(
     zend_get_gc_buffer_use(buf, table as *mut *mut zval, num);
     return lastSymTable;
 }
-pub unsafe fn zim_Fiber___construct(
+pub fn zim_Fiber___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
         function_name: _zval_struct {
@@ -1395,11 +1396,13 @@ pub unsafe fn zim_Fiber___construct(
     (*fiber).fci = fci;
     (*fiber).fci_cache = fcc;
     zend_fiber_addref_callable(fiber);
+    }
 }
-pub unsafe fn zim_Fiber_start(
+pub fn zim_Fiber_start(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber = (*execute_data).This.value.obj as *mut zend_fiber;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -1476,11 +1479,13 @@ pub unsafe fn zim_Fiber_start(
     let mut transfer: zend_fiber_transfer =
         zend_fiber_resume_internal(fiber, ::core::ptr::null_mut::<zval>(), false_0 != 0);
     zend_fiber_delegate_transfer_result(&raw mut transfer, execute_data, return_value);
+    }
 }
-pub unsafe fn zim_Fiber_suspend(
+pub fn zim_Fiber_suspend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -1563,11 +1568,13 @@ pub unsafe fn zim_Fiber_suspend(
     (*(*fiber).stack_bottom).prev_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut transfer: zend_fiber_transfer = zend_fiber_suspend_internal(fiber, value);
     zend_fiber_delegate_transfer_result(&raw mut transfer, execute_data, return_value);
+    }
 }
-pub unsafe fn zim_Fiber_resume(
+pub fn zim_Fiber_resume(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1648,11 +1655,13 @@ pub unsafe fn zim_Fiber_resume(
         executor_globals.current_execute_data as *mut zend_execute_data;
     let mut transfer: zend_fiber_transfer = zend_fiber_resume_internal(fiber, value, false_0 != 0);
     zend_fiber_delegate_transfer_result(&raw mut transfer, execute_data, return_value);
+    }
 }
-pub unsafe fn zim_Fiber_throw(
+pub fn zim_Fiber_throw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
     let mut exception: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1752,11 +1761,13 @@ pub unsafe fn zim_Fiber_throw(
     let mut transfer: zend_fiber_transfer =
         zend_fiber_resume_internal(fiber, exception, true_0 != 0);
     zend_fiber_delegate_transfer_result(&raw mut transfer, execute_data, return_value);
+    }
 }
-pub unsafe fn zim_Fiber_isStarted(
+pub fn zim_Fiber_isStarted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1773,11 +1784,13 @@ pub unsafe fn zim_Fiber_isStarted(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Fiber_isSuspended(
+pub fn zim_Fiber_isSuspended(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1795,11 +1808,13 @@ pub unsafe fn zim_Fiber_isSuspended(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Fiber_isRunning(
+pub fn zim_Fiber_isRunning(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1817,11 +1832,13 @@ pub unsafe fn zim_Fiber_isRunning(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Fiber_isTerminated(
+pub fn zim_Fiber_isTerminated(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1838,11 +1855,13 @@ pub unsafe fn zim_Fiber_isTerminated(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Fiber_getReturn(
+pub fn zim_Fiber_getReturn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
     let mut message: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1897,11 +1916,13 @@ pub unsafe fn zim_Fiber_getReturn(
         b"Cannot get fiber return value: %s\0" as *const u8 as *const ::core::ffi::c_char,
         message,
     );
+    }
 }
-pub unsafe fn zim_Fiber_getCurrent(
+pub fn zim_Fiber_getCurrent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1919,17 +1940,20 @@ pub unsafe fn zim_Fiber_getCurrent(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FiberError___construct(
+pub fn zim_FiberError___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"The \"%s\" class is reserved for internal use and cannot be manually instantiated\0"
             as *const u8 as *const ::core::ffi::c_char,
         &raw mut (*(*(*(*execute_data).This.value.obj).ce).name).val as *mut ::core::ffi::c_char,
     );
+    }
 }
 pub unsafe fn zend_register_fiber_ce() {
     zend_ce_fiber.set(register_class_Fiber());

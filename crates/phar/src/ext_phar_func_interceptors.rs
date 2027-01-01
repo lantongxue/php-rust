@@ -426,10 +426,11 @@ pub const FS_IS_LINK: ::core::ffi::c_int = 14;
 pub const FS_EXISTS: ::core::ffi::c_int = 15;
 pub const FS_LSTAT: ::core::ffi::c_int = 16;
 pub const FS_STAT: ::core::ffi::c_int = 17;
-pub unsafe fn zif_phar_opendir(
+pub fn zif_phar_opendir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -564,6 +565,7 @@ pub unsafe fn zif_phar_opendir(
     phar_globals.get()
         .orig_opendir
         .expect("non-null function pointer")(execute_data, return_value);
+    }
 }
 unsafe fn phar_get_name_for_relative_paths(
     mut filename: *mut zend_string,
@@ -688,10 +690,11 @@ unsafe fn phar_get_name_for_relative_paths(
     _efree(arch as *mut ::core::ffi::c_void);
     return name;
 }
-pub unsafe fn zif_phar_file_get_contents(
+pub fn zif_phar_file_get_contents(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut contents: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut use_include_path: bool = false;
@@ -836,11 +839,13 @@ pub unsafe fn zif_phar_file_get_contents(
     phar_globals.get()
         .orig_file_get_contents
         .expect("non-null function pointer")(execute_data, return_value);
+    }
 }
-pub unsafe fn zif_phar_readfile(
+pub fn zif_phar_readfile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut use_include_path: bool = false;
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -921,11 +926,13 @@ pub unsafe fn zif_phar_readfile(
     phar_globals.get()
         .orig_readfile
         .expect("non-null function pointer")(execute_data, return_value);
+    }
 }
-pub unsafe fn zif_phar_fopen(
+pub fn zif_phar_fopen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mode: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1014,6 +1021,7 @@ pub unsafe fn zif_phar_fopen(
     phar_globals.get()
         .orig_fopen
         .expect("non-null function pointer")(execute_data, return_value);
+    }
 }
 unsafe fn phar_fancy_stat(
     mut stat_sb: *mut zend_stat_t,
@@ -1831,10 +1839,11 @@ unsafe fn phar_file_stat(
     }
     orig_stat_func.expect("non-null function pointer")(execute_data, return_value);
 }
-pub unsafe fn zif_phar_fileperms(
+pub fn zif_phar_fileperms(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_fileperms
@@ -1862,11 +1871,13 @@ pub unsafe fn zif_phar_fileperms(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_fileinode(
+pub fn zif_phar_fileinode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_fileinode
@@ -1894,11 +1905,13 @@ pub unsafe fn zif_phar_fileinode(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_filesize(
+pub fn zif_phar_filesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_filesize
@@ -1926,11 +1939,13 @@ pub unsafe fn zif_phar_filesize(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_fileowner(
+pub fn zif_phar_fileowner(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_fileowner
@@ -1958,11 +1973,13 @@ pub unsafe fn zif_phar_fileowner(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_filegroup(
+pub fn zif_phar_filegroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_filegroup
@@ -1990,11 +2007,13 @@ pub unsafe fn zif_phar_filegroup(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_fileatime(
+pub fn zif_phar_fileatime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_fileatime
@@ -2022,11 +2041,13 @@ pub unsafe fn zif_phar_fileatime(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_filemtime(
+pub fn zif_phar_filemtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_filemtime
@@ -2054,11 +2075,13 @@ pub unsafe fn zif_phar_filemtime(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_filectime(
+pub fn zif_phar_filectime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_filectime
@@ -2086,11 +2109,13 @@ pub unsafe fn zif_phar_filectime(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_filetype(
+pub fn zif_phar_filetype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_filetype
@@ -2118,11 +2143,13 @@ pub unsafe fn zif_phar_filetype(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_is_writable(
+pub fn zif_phar_is_writable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_is_writable
@@ -2150,11 +2177,13 @@ pub unsafe fn zif_phar_is_writable(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_is_readable(
+pub fn zif_phar_is_readable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_is_readable
@@ -2182,11 +2211,13 @@ pub unsafe fn zif_phar_is_readable(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_is_executable(
+pub fn zif_phar_is_executable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_is_executable
@@ -2214,11 +2245,13 @@ pub unsafe fn zif_phar_is_executable(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_file_exists(
+pub fn zif_phar_file_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_file_exists
@@ -2246,11 +2279,13 @@ pub unsafe fn zif_phar_file_exists(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_is_dir(
+pub fn zif_phar_is_dir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_is_dir
@@ -2278,11 +2313,13 @@ pub unsafe fn zif_phar_is_dir(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_is_file(
+pub fn zif_phar_is_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2417,11 +2454,13 @@ pub unsafe fn zif_phar_is_file(
     phar_globals.get()
         .orig_is_file
         .expect("non-null function pointer")(execute_data, return_value);
+    }
 }
-pub unsafe fn zif_phar_is_link(
+pub fn zif_phar_is_link(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2555,11 +2594,13 @@ pub unsafe fn zif_phar_is_link(
     phar_globals.get()
         .orig_is_link
         .expect("non-null function pointer")(execute_data, return_value);
+    }
 }
-pub unsafe fn zif_phar_lstat(
+pub fn zif_phar_lstat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_lstat
@@ -2587,11 +2628,13 @@ pub unsafe fn zif_phar_lstat(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zif_phar_stat(
+pub fn zif_phar_stat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if !(*phar_globals.as_ptr()).intercepted {
         phar_globals.get()
             .orig_stat
@@ -2619,6 +2662,7 @@ pub unsafe fn zif_phar_stat(
             return_value,
         );
     };
+    }
 }
 pub unsafe fn phar_intercept_functions() {
     if !(*phar_globals.as_ptr()).request_init {

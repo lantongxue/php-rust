@@ -892,10 +892,11 @@ pub unsafe fn zend_startup_builtin_functions() -> zend_result {
     }
     return SUCCESS;
 }
-pub unsafe fn zif_clone(
+pub fn zif_clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zobj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut with: *mut HashTable = &raw const zend_empty_array as *mut HashTable;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1039,11 +1040,13 @@ pub unsafe fn zif_clone(
         (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_exit(
+pub fn zif_exit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut status: zend_long = 0 as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1126,11 +1129,13 @@ pub unsafe fn zif_exit(
         (*executor_globals.as_ptr()).exit_status = status as ::core::ffi::c_int;
     }
     zend_throw_unwind_exit();
+    }
 }
-pub unsafe fn zif_zend_version(
+pub fn zif_zend_version(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1146,11 +1151,13 @@ pub unsafe fn zif_zend_version(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_gc_mem_caches(
+pub fn zif_gc_mem_caches(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1161,11 +1168,13 @@ pub unsafe fn zif_gc_mem_caches(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = zend_mm_gc(zend_mm_get_heap()) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gc_collect_cycles(
+pub fn zif_gc_collect_cycles(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1176,11 +1185,13 @@ pub unsafe fn zif_gc_collect_cycles(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*gc_collect_cycles.as_ptr()).expect("non-null function pointer")() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_gc_enabled(
+pub fn zif_gc_enabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1193,11 +1204,13 @@ pub unsafe fn zif_gc_enabled(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_gc_enable(
+pub fn zif_gc_enable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1219,11 +1232,13 @@ pub unsafe fn zif_gc_enable(
         ZEND_INI_STAGE_RUNTIME,
     );
     zend_string_release_ex(key as *mut zend_string, false);
+    }
 }
-pub unsafe fn zif_gc_disable(
+pub fn zif_gc_disable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1245,11 +1260,13 @@ pub unsafe fn zif_gc_disable(
         ZEND_INI_STAGE_RUNTIME,
     );
     zend_string_release_ex(key as *mut zend_string, false);
+    }
 }
-pub unsafe fn zif_gc_status(
+pub fn zif_gc_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status: zend_gc_status = _zend_gc_status {
         active: false,
         gc_protected: false,
@@ -1360,11 +1377,13 @@ pub unsafe fn zif_gc_status(
         status.free_time as ::core::ffi::c_double
             / 1000000000 as ::core::ffi::c_ulong as ::core::ffi::c_double,
     );
+    }
 }
-pub unsafe fn zif_func_num_args(
+pub fn zif_func_num_args(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ex: *mut zend_execute_data = (*execute_data).prev_execute_data;
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1394,11 +1413,13 @@ pub unsafe fn zif_func_num_args(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (*ex).This.u2.num_args as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_func_get_arg(
+pub fn zif_func_get_arg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg_count: uint32_t = 0;
     let mut first_extra_arg: uint32_t = 0;
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1496,11 +1517,13 @@ pub unsafe fn zif_func_get_arg(
         (*_z1).u1.type_info = _t;
         return;
     }
+    }
 }
-pub unsafe fn zif_func_get_args(
+pub fn zif_func_get_args(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut q: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg_count: uint32_t = 0;
@@ -1626,11 +1649,13 @@ pub unsafe fn zif_func_get_args(
         (*__z_0).u1.type_info = IS_ARRAY as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_strlen(
+pub fn zif_strlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut s: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1697,11 +1722,13 @@ pub unsafe fn zif_strlen(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (*s).len as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_strcmp(
+pub fn zif_strcmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut s1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1809,11 +1836,13 @@ pub unsafe fn zif_strcmp(
         (*s2).len,
     ) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_strncmp(
+pub fn zif_strncmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut s1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut len: zend_long = 0;
@@ -1970,11 +1999,13 @@ pub unsafe fn zif_strncmp(
         len as size_t,
     ) as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_strcasecmp(
+pub fn zif_strcasecmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut s1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2082,11 +2113,13 @@ pub unsafe fn zif_strcasecmp(
         (*s2).len,
     ) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_strncasecmp(
+pub fn zif_strncasecmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut s1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut len: zend_long = 0;
@@ -2243,11 +2276,13 @@ pub unsafe fn zif_strncasecmp(
         len as size_t,
     ) as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_error_reporting(
+pub fn zif_error_reporting(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut err: zend_long = 0;
     let mut err_is_null: bool = true;
     let mut old_error_reporting: ::core::ffi::c_int = 0;
@@ -2431,6 +2466,7 @@ pub unsafe fn zif_error_reporting(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = old_error_reporting as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn validate_constant_array_argument(
     mut ht: *mut HashTable,
@@ -2568,10 +2604,11 @@ unsafe fn copy_constant_array(mut dst: *mut zval, mut src: *mut zval) {
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe fn zif_define(
+pub fn zif_define(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2788,11 +2825,13 @@ pub unsafe fn zif_define(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_defined(
+pub fn zif_defined(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2867,11 +2906,13 @@ pub unsafe fn zif_defined(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_get_class(
+pub fn zif_get_class(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut obj: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -2927,11 +2968,13 @@ pub unsafe fn zif_get_class(
         zend_gc_addref(&mut (*__s_0).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_get_called_class(
+pub fn zif_get_called_class(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut called_scope: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2959,11 +3002,13 @@ pub unsafe fn zif_get_called_class(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_get_parent_class(
+pub fn zif_get_parent_class(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -3057,6 +3102,7 @@ pub unsafe fn zif_get_parent_class(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 unsafe fn is_a_impl(
     mut execute_data: *mut zend_execute_data,
@@ -3240,17 +3286,21 @@ unsafe fn is_a_impl(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe fn zif_is_subclass_of(
+pub fn zif_is_subclass_of(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     is_a_impl(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zif_is_a(
+pub fn zif_is_a(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     is_a_impl(execute_data, return_value, false);
+    }
 }
 unsafe fn add_class_vars(
     mut scope: *mut zend_class_entry,
@@ -3360,10 +3410,11 @@ unsafe fn add_class_vars(
         _p = _p.offset(1);
     }
 }
-pub unsafe fn zif_get_class_vars(
+pub fn zif_get_class_vars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut scope: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if zend_parse_parameters(
@@ -3397,11 +3448,13 @@ pub unsafe fn zif_get_class_vars(
     scope = zend_get_executed_scope();
     add_class_vars(scope, ce, false, return_value);
     add_class_vars(scope, ce, true, return_value);
+    }
 }
-pub unsafe fn zif_get_object_vars(
+pub fn zif_get_object_vars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut properties: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3718,11 +3771,13 @@ pub unsafe fn zif_get_object_vars(
     if crate::zend_type_core::ptr_is_present(properties.is_null()) {
         zend_array_release(properties as *mut zend_array);
     }
+    }
 }
-pub unsafe fn zif_get_mangled_object_vars(
+pub fn zif_get_mangled_object_vars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut properties: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3806,11 +3861,13 @@ pub unsafe fn zif_get_mangled_object_vars(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.arr = __arr_0 as *mut zend_array;
     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_get_class_methods(
+pub fn zif_get_class_methods(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut method_name: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3928,6 +3985,7 @@ pub unsafe fn zif_get_class_methods(
         }
         _p = _p.offset(1);
     }
+    }
 }
 unsafe fn _property_exists(
     mut return_value: *mut zval,
@@ -3986,10 +4044,11 @@ unsafe fn _property_exists(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe fn zif_property_exists(
+pub fn zif_property_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut property: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -4003,6 +4062,7 @@ pub unsafe fn zif_property_exists(
         return;
     }
     _property_exists(return_value, object, property);
+    }
 }
 pub unsafe fn zflf_property_exists_2(
     mut return_value: *mut zval,
@@ -4243,16 +4303,18 @@ unsafe fn class_exists_impl(
     }
     _class_exists_impl(return_value, name, autoload, flags, skip_flags);
 }
-pub unsafe fn zif_class_exists(
+pub fn zif_class_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     class_exists_impl(
         execute_data,
         return_value,
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).0,
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).1,
     );
+    }
 }
 pub unsafe fn zflf_class_exists_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     let mut current_block: u64;
@@ -4372,43 +4434,50 @@ pub unsafe fn zflf_class_exists_2(
         zval_ptr_dtor(arg1 as *mut zval);
     }
 }
-pub unsafe fn zif_interface_exists(
+pub fn zif_interface_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     class_exists_impl(
         execute_data,
         return_value,
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Interface).0,
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Interface).1,
     );
+    }
 }
-pub unsafe fn zif_trait_exists(
+pub fn zif_trait_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     class_exists_impl(
         execute_data,
         return_value,
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Trait).0,
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Trait).1,
     );
+    }
 }
-pub unsafe fn zif_enum_exists(
+pub fn zif_enum_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     class_exists_impl(
         execute_data,
         return_value,
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Enum).0,
         crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Enum).1,
     );
+    }
 }
-pub unsafe fn zif_function_exists(
+pub fn zif_function_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut exists: bool = false;
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4500,11 +4569,13 @@ pub unsafe fn zif_function_exists(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_class_alias(
+pub fn zif_class_alias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut alias_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -4680,11 +4751,13 @@ pub unsafe fn zif_class_alias(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_get_included_files(
+pub fn zif_get_included_files(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut entry: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4731,11 +4804,13 @@ pub unsafe fn zif_get_included_files(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zif_trigger_error(
+pub fn zif_trigger_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut error_type: zend_long = E_USER_NOTICE as zend_long;
     let mut message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -4778,11 +4853,13 @@ pub unsafe fn zif_trigger_error(
         message,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_set_error_handler(
+pub fn zif_set_error_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
         function_name: _zval_struct {
@@ -4947,11 +5024,13 @@ pub unsafe fn zif_set_error_handler(
         zend_gc_addref(&mut (*_gc_0).gc);
     }
     (*executor_globals.as_ptr()).user_error_handler_error_reporting = error_type as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn zif_restore_error_handler(
+pub fn zif_restore_error_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if crate::zend_type_core::handler_none_args_rejected((*execute_data).This.u2.num_args) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -4992,11 +5071,13 @@ pub unsafe fn zif_restore_error_handler(
         zend_stack_del_top(&raw mut (*executor_globals.as_ptr()).user_error_handlers);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_get_error_handler(
+pub fn zif_get_error_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if crate::zend_type_core::handler_none_args_rejected((*execute_data).This.u2.num_args) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5017,11 +5098,13 @@ pub unsafe fn zif_get_error_handler(
         }
         return;
     }
+    }
 }
-pub unsafe fn zif_set_exception_handler(
+pub fn zif_set_exception_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
         function_name: _zval_struct {
@@ -5143,11 +5226,13 @@ pub unsafe fn zif_set_exception_handler(
     if crate::zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc_0).gc);
     }
+    }
 }
-pub unsafe fn zif_restore_exception_handler(
+pub fn zif_restore_exception_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if crate::zend_type_core::handler_none_args_rejected((*execute_data).This.u2.num_args) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5173,11 +5258,13 @@ pub unsafe fn zif_restore_exception_handler(
         zend_stack_del_top(&raw mut (*executor_globals.as_ptr()).user_exception_handlers);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_get_exception_handler(
+pub fn zif_get_exception_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if crate::zend_type_core::handler_none_args_rejected((*execute_data).This.u2.num_args) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5197,6 +5284,7 @@ pub unsafe fn zif_get_exception_handler(
             zend_gc_addref(&mut (*_gc).gc);
         }
         return;
+    }
     }
 }
 #[inline]
@@ -5313,32 +5401,39 @@ unsafe fn get_declared_class_impl(
     (*__fill_ht).nNextFreeElement = __fill_idx as zend_long;
     (*__fill_ht).nInternalPointer = 0 as uint32_t;
 }
-pub unsafe fn zif_get_declared_traits(
+pub fn zif_get_declared_traits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     get_declared_class_impl(execute_data, return_value, crate::zend_type_core::declared_kind_flags(crate::zend_type_core::DeclaredKind::Traits));
+    }
 }
-pub unsafe fn zif_get_declared_classes(
+pub fn zif_get_declared_classes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     get_declared_class_impl(execute_data, return_value, crate::zend_type_core::declared_kind_flags(crate::zend_type_core::DeclaredKind::Classes));
+    }
 }
-pub unsafe fn zif_get_declared_interfaces(
+pub fn zif_get_declared_interfaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     get_declared_class_impl(
         execute_data,
         return_value,
         crate::zend_type_core::declared_kind_flags(crate::zend_type_core::DeclaredKind::Interfaces),
     );
+    }
 }
-pub unsafe fn zif_get_defined_functions(
+pub fn zif_get_defined_functions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internal: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5459,11 +5554,13 @@ pub unsafe fn zif_get_defined_functions(
         *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USER as ::core::ffi::c_int as isize),
         &raw mut user,
     );
+    }
 }
-pub unsafe fn zif_get_defined_vars(
+pub fn zif_get_defined_vars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut symbol_table: *mut zend_array = ::core::ptr::null_mut::<zend_array>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5486,11 +5583,13 @@ pub unsafe fn zif_get_defined_vars(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.arr = __arr as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_get_resource_type(
+pub fn zif_get_resource_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut resource_type: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut z_resource_type: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -5525,11 +5624,13 @@ pub unsafe fn zif_get_resource_type(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_get_resource_id(
+pub fn zif_get_resource_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut resource: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5595,11 +5696,13 @@ pub unsafe fn zif_get_resource_id(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (*(*resource).value.res).handle;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_get_resources(
+pub fn zif_get_resources(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut type_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut index: zend_ulong = 0;
@@ -5817,6 +5920,7 @@ pub unsafe fn zif_get_resources(
             _count_1 = _count_1.wrapping_sub(1);
         }
     };
+    }
 }
 unsafe fn add_zendext_info(
     mut ext: *mut zend_extension,
@@ -5825,10 +5929,11 @@ unsafe fn add_zendext_info(
     let mut name_array: *mut zval = arg as *mut zval;
     add_next_index_string(name_array as *mut zval, (*ext).name);
 }
-pub unsafe fn zif_get_loaded_extensions(
+pub fn zif_get_loaded_extensions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zendext: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -5889,11 +5994,13 @@ pub unsafe fn zif_get_loaded_extensions(
             _p = _p.offset(1);
         }
     };
+    }
 }
-pub unsafe fn zif_get_defined_constants(
+pub fn zif_get_defined_constants(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut categorize: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -6318,6 +6425,7 @@ pub unsafe fn zif_get_defined_constants(
             _p_1 = _p_1.offset(1);
         }
     };
+    }
 }
 unsafe fn debug_backtrace_get_args(
     mut call: *mut zend_execute_data,
@@ -6768,10 +6876,11 @@ unsafe fn debug_backtrace_get_args(
     (*__z_1).u1.type_info = IS_ARRAY as uint32_t;
     return false_0 != 0;
 }
-pub unsafe fn zif_debug_print_backtrace(
+pub fn zif_debug_print_backtrace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut options: zend_long = 0 as zend_long;
     let mut limit: zend_long = 0 as zend_long;
     let mut backtrace: zval = _zval_struct {
@@ -6802,6 +6911,7 @@ pub unsafe fn zif_debug_print_backtrace(
     );
     zend_string_release(str as *mut zend_string);
     zval_ptr_dtor(&raw mut backtrace);
+    }
 }
 pub unsafe fn zend_fetch_debug_backtrace(
     mut return_value: *mut zval,
@@ -7644,10 +7754,11 @@ pub unsafe fn zend_fetch_debug_backtrace(
         }
     }
 }
-pub unsafe fn zif_debug_backtrace(
+pub fn zif_debug_backtrace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut options: zend_long = DEBUG_BACKTRACE_PROVIDE_OBJECT as zend_long;
     let mut limit: zend_long = 0 as zend_long;
     if zend_parse_parameters(
@@ -7666,11 +7777,13 @@ pub unsafe fn zif_debug_backtrace(
         options as ::core::ffi::c_int,
         limit as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zif_extension_loaded(
+pub fn zif_extension_loaded(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut extension_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -7687,11 +7800,13 @@ pub unsafe fn zif_extension_loaded(
         zend_hash_exists(module_registry.as_ptr(), lcname as *mut zend_string),
     ) as uint32_t;
     zend_string_release_ex(lcname as *mut zend_string, false);
+    }
 }
-pub unsafe fn zif_get_extension_funcs(
+pub fn zif_get_extension_funcs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut extension_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut array: bool = false;
@@ -7802,6 +7917,7 @@ pub unsafe fn zif_get_extension_funcs(
     if !array {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -13450,10 +13566,11 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // here; gen-shim stubs it NULL until zend_closures.c lands.
 
 
-pub unsafe fn zif_method_exists(
+pub fn zif_method_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut klass: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut method_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -13577,4 +13694,5 @@ pub unsafe fn zif_method_exists(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }

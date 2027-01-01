@@ -974,10 +974,11 @@ use php_zend_helpers::zend_string_truncate;
 pub const TRANS_COR_NO_OPT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::php_mysqli_fetch_object;
 
-pub unsafe fn zif_mysqli_affected_rows(
+pub fn zif_mysqli_affected_rows(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rc: uint64_t = 0;
@@ -1057,11 +1058,13 @@ pub unsafe fn zif_mysqli_affected_rows(
             }) as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_mysqli_autocommit(
+pub fn zif_mysqli_autocommit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut automode: bool = false;
@@ -1143,6 +1146,7 @@ pub unsafe fn zif_mysqli_autocommit(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn mysqli_stmt_bind_param_do_bind(
     mut stmt: *mut MY_STMT,
@@ -1217,10 +1221,11 @@ unsafe fn mysqli_stmt_bind_param_do_bind(
     }
     return ret;
 }
-pub unsafe fn zif_mysqli_stmt_bind_param(
+pub fn zif_mysqli_stmt_bind_param(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut argc: uint32_t = 0;
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
@@ -1335,6 +1340,7 @@ pub unsafe fn zif_mysqli_stmt_bind_param(
                 .expect("non-null function pointer")((*stmt).stmt),
         );
     }
+    }
 }
 unsafe fn mysqli_stmt_bind_result_do_bind(
     mut stmt: *mut MY_STMT,
@@ -1362,10 +1368,11 @@ unsafe fn mysqli_stmt_bind_result_do_bind(
     }
     return FAIL;
 }
-pub unsafe fn zif_mysqli_stmt_bind_result(
+pub fn zif_mysqli_stmt_bind_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut argc: uint32_t = 0;
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
@@ -1428,11 +1435,13 @@ pub unsafe fn zif_mysqli_stmt_bind_result(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_change_user(
+pub fn zif_mysqli_change_user(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut user: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1528,11 +1537,13 @@ pub unsafe fn zif_mysqli_change_user(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_character_set_name(
+pub fn zif_mysqli_character_set_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -1590,6 +1601,7 @@ pub unsafe fn zif_mysqli_character_set_name(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub unsafe fn php_mysqli_close(
     mut mysql: *mut MY_MYSQL,
@@ -1650,10 +1662,11 @@ pub unsafe fn php_mysqli_close(
     (*mysql).mysql = ::core::ptr::null_mut::<MYSQLND>();
     php_clear_mysql(mysql);
 }
-pub unsafe fn zif_mysqli_close(
+pub fn zif_mysqli_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     if zend_parse_method_parameters(
@@ -1718,11 +1731,13 @@ pub unsafe fn zif_mysqli_close(
     (*intern_0).ptr = NULL_0;
     _efree(mysql as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_commit(
+pub fn zif_mysqli_commit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut flags: zend_long = TRANS_COR_NO_OPT as zend_long;
@@ -1810,11 +1825,13 @@ pub unsafe fn zif_mysqli_commit(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_data_seek(
+pub fn zif_mysqli_data_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut offset: zend_long = 0;
@@ -1890,11 +1907,13 @@ pub unsafe fn zif_mysqli_data_seek(
     }
     (*result).m.seek_data.expect("non-null function pointer")(result, offset as uint64_t);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_debug(
+pub fn zif_mysqli_debug(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut debug: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut debug_len: size_t = 0;
     if zend_parse_parameters(
@@ -1909,11 +1928,13 @@ pub unsafe fn zif_mysqli_debug(
     }
     mysqlnd_debug(debug);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_dump_debug_info(
+pub fn zif_mysqli_dump_debug_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -1972,11 +1993,13 @@ pub unsafe fn zif_mysqli_dump_debug_info(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_errno(
+pub fn zif_mysqli_errno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -2031,11 +2054,13 @@ pub unsafe fn zif_mysqli_errno(
         .expect("non-null function pointer")((*(*mysql).mysql).data)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_error(
+pub fn zif_mysqli_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -2093,11 +2118,13 @@ pub unsafe fn zif_mysqli_error(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_execute(
+pub fn zif_mysqli_stmt_execute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut input_params: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -2271,6 +2298,7 @@ pub unsafe fn zif_mysqli_stmt_execute(
                 .expect("non-null function pointer")((*stmt).stmt),
         );
     }
+    }
 }
 pub unsafe fn close_stmt_and_copy_errors(
     mut stmt: *mut MY_STMT,
@@ -2292,10 +2320,11 @@ pub unsafe fn close_stmt_and_copy_errors(
     *(*(*(*mysql).mysql).data).error_info = error_info;
     (*(*(*(*mysql).mysql).data).upsert_status).affected_rows = affected_rows;
 }
-pub unsafe fn zif_mysqli_execute_query(
+pub fn zif_mysqli_execute_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut query: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2606,6 +2635,7 @@ pub unsafe fn zif_mysqli_execute_query(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh5 = mysqli_resource as *mut ::core::ffi::c_void;
     close_stmt_and_copy_errors(stmt, mysql);
+    }
 }
 pub unsafe fn mysqli_stmt_fetch_mysqlnd(
     mut execute_data: *mut zend_execute_data,
@@ -2687,11 +2717,13 @@ pub unsafe fn mysqli_stmt_fetch_mysqlnd(
         return;
     };
 }
-pub unsafe fn zif_mysqli_stmt_fetch(
+pub fn zif_mysqli_stmt_fetch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     mysqli_stmt_fetch_mysqlnd(execute_data, return_value);
+    }
 }
 unsafe fn php_add_field_properties(
     mut value: *mut zval,
@@ -2788,10 +2820,11 @@ unsafe fn php_add_field_properties(
         (*field).decimals as zend_long,
     );
 }
-pub unsafe fn zif_mysqli_fetch_field(
+pub fn zif_mysqli_fetch_field(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut field: *const MYSQLND_FIELD = ::core::ptr::null::<MYSQLND_FIELD>();
@@ -2840,11 +2873,13 @@ pub unsafe fn zif_mysqli_fetch_field(
     }
     object_init(return_value);
     php_add_field_properties(return_value, field);
+    }
 }
-pub unsafe fn zif_mysqli_fetch_fields(
+pub fn zif_mysqli_fetch_fields(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut obj: zval = _zval_struct {
@@ -2917,11 +2952,13 @@ pub unsafe fn zif_mysqli_fetch_fields(
         add_index_zval(return_value, i as zend_ulong, &raw mut obj);
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn zif_mysqli_fetch_field_direct(
+pub fn zif_mysqli_fetch_field_direct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut field: *const MYSQLND_FIELD = ::core::ptr::null::<MYSQLND_FIELD>();
@@ -2998,11 +3035,13 @@ pub unsafe fn zif_mysqli_fetch_field_direct(
     }
     object_init(return_value);
     php_add_field_properties(return_value, field);
+    }
 }
-pub unsafe fn zif_mysqli_fetch_lengths(
+pub fn zif_mysqli_fetch_lengths(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut i: ::core::ffi::c_uint = 0;
@@ -3076,22 +3115,26 @@ pub unsafe fn zif_mysqli_fetch_lengths(
         );
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn zif_mysqli_fetch_row(
+pub fn zif_mysqli_fetch_row(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_mysqli_fetch_into_hash(
         execute_data,
         return_value,
         MYSQLI_NUM,
         0 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zif_mysqli_field_count(
+pub fn zif_mysqli_field_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -3146,11 +3189,13 @@ pub unsafe fn zif_mysqli_field_count(
         .expect("non-null function pointer")((*(*mysql).mysql).data)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_field_seek(
+pub fn zif_mysqli_field_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut fieldnr: zend_long = 0;
@@ -3223,11 +3268,13 @@ pub unsafe fn zif_mysqli_field_seek(
         fieldnr as MYSQLND_FIELD_OFFSET,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_field_tell(
+pub fn zif_mysqli_field_tell(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -3272,11 +3319,13 @@ pub unsafe fn zif_mysqli_field_tell(
     (*__z).value.lval =
         (*result).m.field_tell.expect("non-null function pointer")(result) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_free_result(
+pub fn zif_mysqli_free_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -3325,11 +3374,13 @@ pub unsafe fn zif_mysqli_free_result(
         php_mysqli_fetch_object((*mysql_result).value.obj as *mut zend_object);
     _efree((*intern_0).ptr);
     (*intern_0).ptr = NULL_0;
+    }
 }
-pub unsafe fn zif_mysqli_get_client_info(
+pub fn zif_mysqli_get_client_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
         if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -3370,11 +3421,13 @@ pub unsafe fn zif_mysqli_get_client_info(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_get_client_version(
+pub fn zif_mysqli_get_client_version(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3390,11 +3443,13 @@ pub unsafe fn zif_mysqli_get_client_version(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = mysqlnd_get_client_version() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_get_host_info(
+pub fn zif_mysqli_get_host_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -3453,11 +3508,13 @@ pub unsafe fn zif_mysqli_get_host_info(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_get_proto_info(
+pub fn zif_mysqli_get_proto_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -3512,11 +3569,13 @@ pub unsafe fn zif_mysqli_get_proto_info(
         .expect("non-null function pointer")((*(*mysql).mysql).data)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_get_server_info(
+pub fn zif_mysqli_get_server_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -3574,11 +3633,13 @@ pub unsafe fn zif_mysqli_get_server_info(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_get_server_version(
+pub fn zif_mysqli_get_server_version(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -3633,11 +3694,13 @@ pub unsafe fn zif_mysqli_get_server_version(
         .expect("non-null function pointer")((*(*mysql).mysql).data)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_info(
+pub fn zif_mysqli_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut info: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -3698,6 +3761,7 @@ pub unsafe fn zif_mysqli_info(
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
+    }
     }
 }
 pub unsafe fn php_mysqli_init(
@@ -3764,10 +3828,11 @@ pub unsafe fn php_mysqli_init(
         *fresh4 = mysqli_resource as *mut ::core::ffi::c_void;
     };
 }
-pub unsafe fn zif_mysqli_init(
+pub fn zif_mysqli_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3776,11 +3841,13 @@ pub unsafe fn zif_mysqli_init(
         return;
     }
     php_mysqli_init(execute_data, return_value, false_0 != 0);
+    }
 }
-pub unsafe fn zif_mysqli_insert_id(
+pub fn zif_mysqli_insert_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut rc: uint64_t = 0;
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3854,11 +3921,13 @@ pub unsafe fn zif_mysqli_insert_id(
             }) as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_mysqli_kill(
+pub fn zif_mysqli_kill(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut processid: zend_long = 0;
@@ -3951,11 +4020,13 @@ pub unsafe fn zif_mysqli_kill(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_more_results(
+pub fn zif_mysqli_more_results(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -4015,11 +4086,13 @@ pub unsafe fn zif_mysqli_more_results(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_next_result(
+pub fn zif_mysqli_next_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -4096,11 +4169,13 @@ pub unsafe fn zif_mysqli_next_result(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_more_results(
+pub fn zif_mysqli_stmt_more_results(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -4151,11 +4226,13 @@ pub unsafe fn zif_mysqli_stmt_more_results(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_next_result(
+pub fn zif_mysqli_stmt_next_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -4224,11 +4301,13 @@ pub unsafe fn zif_mysqli_stmt_next_result(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_num_fields(
+pub fn zif_mysqli_num_fields(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -4273,11 +4352,13 @@ pub unsafe fn zif_mysqli_num_fields(
     (*__z).value.lval =
         (*result).m.num_fields.expect("non-null function pointer")(result) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_num_rows(
+pub fn zif_mysqli_num_rows(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_result: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -4349,16 +4430,18 @@ pub unsafe fn zif_mysqli_num_rows(
             }) as uint32_t;
         return;
     };
+    }
 }
 fn mysqli_options_get_option_zval_type(
     mut option: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return crate::mysqli_core::options_get_option_zval_type(option);
 }
-pub unsafe fn zif_mysqli_options(
+pub fn zif_mysqli_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut mysql_value: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4507,11 +4590,13 @@ pub unsafe fn zif_mysqli_options(
         }
     }
     (*return_value).u1.type_info = (if php_zend_type_core::value_is_zero(ret) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_ping(
+pub fn zif_mysqli_ping(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rc: zend_long = 0;
@@ -4584,11 +4669,13 @@ pub unsafe fn zif_mysqli_ping(
         );
     }
     (*return_value).u1.type_info = (if php_zend_type_core::value_is_zero(rc) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_prepare(
+pub fn zif_mysqli_prepare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut query: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4711,17 +4798,21 @@ pub unsafe fn zif_mysqli_prepare(
     let ref mut fresh6 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh6 = mysqli_resource as *mut ::core::ffi::c_void;
+    }
 }
-pub unsafe fn zif_mysqli_real_connect(
+pub fn zif_mysqli_real_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     mysqli_common_connect(execute_data, return_value, true_0 != 0, false_0 != 0);
+    }
 }
-pub unsafe fn zif_mysqli_real_query(
+pub fn zif_mysqli_real_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut query: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4825,11 +4916,13 @@ pub unsafe fn zif_mysqli_real_query(
         }
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_real_escape_string(
+pub fn zif_mysqli_real_escape_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut escapestr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4906,11 +4999,13 @@ pub unsafe fn zif_mysqli_real_escape_string(
     let mut __s: *mut zend_string = newstr;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_rollback(
+pub fn zif_mysqli_rollback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut flags: zend_long = TRANS_COR_NO_OPT as zend_long;
@@ -4998,11 +5093,13 @@ pub unsafe fn zif_mysqli_rollback(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_send_long_data(
+pub fn zif_mysqli_stmt_send_long_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5074,11 +5171,13 @@ pub unsafe fn zif_mysqli_stmt_send_long_data(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_affected_rows(
+pub fn zif_mysqli_stmt_affected_rows(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rc: uint64_t = 0;
@@ -5150,11 +5249,13 @@ pub unsafe fn zif_mysqli_stmt_affected_rows(
             }) as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_mysqli_stmt_close(
+pub fn zif_mysqli_stmt_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -5205,11 +5306,13 @@ pub unsafe fn zif_mysqli_stmt_close(
     _efree((*intern_0).ptr);
     (*intern_0).ptr = NULL_0;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_data_seek(
+pub fn zif_mysqli_stmt_data_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut offset: zend_long = 0;
@@ -5266,11 +5369,13 @@ pub unsafe fn zif_mysqli_stmt_data_seek(
     (*(*(*stmt).stmt).m)
         .seek_data
         .expect("non-null function pointer")((*stmt).stmt, offset as uint64_t);
+    }
 }
-pub unsafe fn zif_mysqli_stmt_field_count(
+pub fn zif_mysqli_stmt_field_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -5316,11 +5421,13 @@ pub unsafe fn zif_mysqli_stmt_field_count(
         .get_field_count
         .expect("non-null function pointer")((*stmt).stmt) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_free_result(
+pub fn zif_mysqli_stmt_free_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -5364,11 +5471,13 @@ pub unsafe fn zif_mysqli_stmt_free_result(
     (*(*(*stmt).stmt).m)
         .free_result
         .expect("non-null function pointer")((*stmt).stmt);
+    }
 }
-pub unsafe fn zif_mysqli_stmt_insert_id(
+pub fn zif_mysqli_stmt_insert_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut rc: uint64_t = 0;
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5434,11 +5543,13 @@ pub unsafe fn zif_mysqli_stmt_insert_id(
             }) as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_mysqli_stmt_param_count(
+pub fn zif_mysqli_stmt_param_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -5484,11 +5595,13 @@ pub unsafe fn zif_mysqli_stmt_param_count(
         .get_param_count
         .expect("non-null function pointer")((*stmt).stmt) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_reset(
+pub fn zif_mysqli_stmt_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -5538,11 +5651,13 @@ pub unsafe fn zif_mysqli_stmt_reset(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_num_rows(
+pub fn zif_mysqli_stmt_num_rows(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rc: uint64_t = 0;
@@ -5608,11 +5723,13 @@ pub unsafe fn zif_mysqli_stmt_num_rows(
             }) as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_mysqli_select_db(
+pub fn zif_mysqli_select_db(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dbname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5697,11 +5814,13 @@ pub unsafe fn zif_mysqli_select_db(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_sqlstate(
+pub fn zif_mysqli_sqlstate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -5759,11 +5878,13 @@ pub unsafe fn zif_mysqli_sqlstate(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_ssl_set(
+pub fn zif_mysqli_ssl_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ssl_parm: [*mut ::core::ffi::c_char; 5] =
@@ -5854,11 +5975,13 @@ pub unsafe fn zif_mysqli_ssl_set(
         ssl_parm[4 as ::core::ffi::c_int as usize],
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stat(
+pub fn zif_mysqli_stat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut stat: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -5928,11 +6051,13 @@ pub unsafe fn zif_mysqli_stat(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_mysqli_refresh(
+pub fn zif_mysqli_refresh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut options: zend_long = 0;
@@ -5994,11 +6119,13 @@ pub unsafe fn zif_mysqli_refresh(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_attr_set(
+pub fn zif_mysqli_stmt_attr_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut mode_in: zend_long = 0;
@@ -6128,11 +6255,13 @@ pub unsafe fn zif_mysqli_stmt_attr_set(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_attr_get(
+pub fn zif_mysqli_stmt_attr_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: ::core::ffi::c_ulong = 0 as ::core::ffi::c_ulong;
@@ -6202,11 +6331,13 @@ pub unsafe fn zif_mysqli_stmt_attr_get(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = value as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_errno(
+pub fn zif_mysqli_stmt_errno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -6252,11 +6383,13 @@ pub unsafe fn zif_mysqli_stmt_errno(
         .get_error_no
         .expect("non-null function pointer")((*stmt).stmt) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_error(
+pub fn zif_mysqli_stmt_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -6306,11 +6439,13 @@ pub unsafe fn zif_mysqli_stmt_error(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_init(
+pub fn zif_mysqli_stmt_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6382,11 +6517,13 @@ pub unsafe fn zif_mysqli_stmt_init(
     let ref mut fresh7 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh7 = mysqli_resource as *mut ::core::ffi::c_void;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_prepare(
+pub fn zif_mysqli_stmt_prepare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut query: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -6462,11 +6599,13 @@ pub unsafe fn zif_mysqli_stmt_prepare(
         php_mysqli_fetch_object((*mysql_stmt).value.obj as *mut zend_object);
     (*((*intern_0).ptr as *mut MYSQLI_RESOURCE)).status = MYSQLI_STATUS_VALID;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_result_metadata(
+pub fn zif_mysqli_stmt_result_metadata(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6547,11 +6686,13 @@ pub unsafe fn zif_mysqli_stmt_result_metadata(
     let ref mut fresh8 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh8 = mysqli_resource as *mut ::core::ffi::c_void;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_store_result(
+pub fn zif_mysqli_stmt_store_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -6631,11 +6772,13 @@ pub unsafe fn zif_mysqli_stmt_store_result(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_stmt_sqlstate(
+pub fn zif_mysqli_stmt_sqlstate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut mysql_stmt: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -6685,11 +6828,13 @@ pub unsafe fn zif_mysqli_stmt_sqlstate(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_store_result(
+pub fn zif_mysqli_store_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6801,11 +6946,13 @@ pub unsafe fn zif_mysqli_store_result(
     let ref mut fresh9 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh9 = mysqli_resource as *mut ::core::ffi::c_void;
+    }
 }
-pub unsafe fn zif_mysqli_thread_id(
+pub fn zif_mysqli_thread_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -6860,11 +7007,13 @@ pub unsafe fn zif_mysqli_thread_id(
         .expect("non-null function pointer")((*(*mysql).mysql).data)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_thread_safe(
+pub fn zif_mysqli_thread_safe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -6882,11 +7031,13 @@ pub unsafe fn zif_mysqli_thread_safe(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_mysqli_use_result(
+pub fn zif_mysqli_use_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6983,11 +7134,13 @@ pub unsafe fn zif_mysqli_use_result(
     let ref mut fresh10 =
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh10 = mysqli_resource as *mut ::core::ffi::c_void;
+    }
 }
-pub unsafe fn zif_mysqli_warning_count(
+pub fn zif_mysqli_warning_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -7042,6 +7195,7 @@ pub unsafe fn zif_mysqli_warning_count(
         .expect("non-null function pointer")((*(*mysql).mysql).data)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub const MYSQLI_NUM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const MYSQLI_REPORT_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

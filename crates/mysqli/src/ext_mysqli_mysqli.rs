@@ -2649,10 +2649,11 @@ pub static mysqli_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = 
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zim_mysqli_stmt___construct(
+pub fn zim_mysqli_stmt___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
@@ -2761,11 +2762,13 @@ pub unsafe fn zim_mysqli_stmt___construct(
         }
         (*mysqli_resource).status = MYSQLI_STATUS_VALID;
     }
+    }
 }
-pub unsafe fn zim_mysqli_result___construct(
+pub fn zim_mysqli_result___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut mysql_link: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2883,11 +2886,13 @@ pub unsafe fn zim_mysqli_result___construct(
     ))
     .ptr;
     *fresh45 = mysqli_resource as *mut ::core::ffi::c_void;
+    }
 }
-pub unsafe fn zim_mysqli_result_getIterator(
+pub fn zim_mysqli_result_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2901,6 +2906,7 @@ pub unsafe fn zim_mysqli_result_getIterator(
         return;
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
+    }
 }
 pub unsafe fn php_mysqli_fetch_into_hash_aux(
     mut return_value: *mut zval,

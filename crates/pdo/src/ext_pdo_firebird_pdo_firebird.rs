@@ -575,10 +575,11 @@ pub unsafe fn zm_info_pdo_firebird(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zim_Pdo_Firebird_getApiVersion(
+pub fn zim_Pdo_Firebird_getApiVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -593,6 +594,7 @@ pub unsafe fn zim_Pdo_Firebird_getApiVersion(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = 30 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub const PHP_PDO_FIREBIRD_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const FB_API_VER: ::core::ffi::c_int = 30 as ::core::ffi::c_int;

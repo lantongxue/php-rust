@@ -840,16 +840,19 @@ pub static pdo_sqlite_module_entry: php_zend_helpers::SyncCell<zend_module_entry
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zim_Pdo_Sqlite_createFunction(
+pub fn zim_Pdo_Sqlite_createFunction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pdo_sqlite_create_function_internal(execute_data, return_value);
+    }
 }
-pub unsafe fn zim_Pdo_Sqlite_loadExtension(
+pub fn zim_Pdo_Sqlite_loadExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut extension: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut errtext: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut fullpath: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -926,6 +929,7 @@ pub unsafe fn zim_Pdo_Sqlite_loadExtension(
         0 as ::core::ffi::c_int,
         NULL_0,
     );
+    }
 }
 unsafe fn php_pdosqlite3_stream_write(
     mut stream: *mut php_stream,
@@ -1131,10 +1135,11 @@ static php_stream_pdosqlite3_ops: php_zend_helpers::SyncStatic<php_stream_ops> =
         set_option: None,
     }
 });
-pub unsafe fn zim_Pdo_Sqlite_openBlob(
+pub fn zim_Pdo_Sqlite_openBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut table: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut column: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut dbname: *mut ::core::ffi::c_char =
@@ -1298,11 +1303,13 @@ pub unsafe fn zim_Pdo_Sqlite_openBlob(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_Pdo_Sqlite_setAuthorizer(
+pub fn zim_Pdo_Sqlite_setAuthorizer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_handle: *mut pdo_sqlite_db_handle = ::core::ptr::null_mut::<pdo_sqlite_db_handle>();
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -1417,6 +1424,7 @@ pub unsafe fn zim_Pdo_Sqlite_setAuthorizer(
         }
         return;
     };
+    }
 }
 unsafe extern "C" fn php_sqlite_collation_callback(
     mut context: *mut ::core::ffi::c_void,
@@ -1493,16 +1501,19 @@ unsafe extern "C" fn php_sqlite_collation_callback(
     }
     return ret;
 }
-pub unsafe fn zim_Pdo_Sqlite_createAggregate(
+pub fn zim_Pdo_Sqlite_createAggregate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pdo_sqlite_create_aggregate_internal(execute_data, return_value);
+    }
 }
-pub unsafe fn zim_Pdo_Sqlite_createCollation(
+pub fn zim_Pdo_Sqlite_createCollation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pdo_sqlite_create_collation_internal(
         execute_data,
         return_value,
@@ -1511,6 +1522,7 @@ pub unsafe fn zim_Pdo_Sqlite_createCollation(
                ,
         ),
     );
+    }
 }
 pub unsafe fn zm_startup_pdo_sqlite(
     mut type_0: ::core::ffi::c_int,

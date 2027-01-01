@@ -1166,10 +1166,11 @@ pub unsafe fn zm_info_sodium(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_sodium_memzero(
+pub fn zif_sodium_memzero(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut buf_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -1203,11 +1204,13 @@ pub unsafe fn zif_sodium_memzero(
         }
     }
     convert_to_null(buf_zv as *mut zval);
+    }
 }
-pub unsafe fn zif_sodium_increment(
+pub fn zif_sodium_increment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut val_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut val: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -1239,11 +1242,13 @@ pub unsafe fn zif_sodium_increment(
         as *mut ::core::ffi::c_uchar;
     val_len = (*(*val_zv).value.str_0).len;
     sodium_increment(val, val_len);
+    }
 }
-pub unsafe fn zif_sodium_add(
+pub fn zif_sodium_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut val_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut val: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -1290,11 +1295,13 @@ pub unsafe fn zif_sodium_add(
         return;
     }
     sodium_add(val, addv, val_len);
+    }
 }
-pub unsafe fn zif_sodium_memcmp(
+pub fn zif_sodium_memcmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut buf1: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1331,11 +1338,13 @@ pub unsafe fn zif_sodium_memcmp(
         len1,
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_shorthash(
+pub fn zif_sodium_crypto_shorthash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -1391,11 +1400,13 @@ pub unsafe fn zif_sodium_crypto_shorthash(
     let mut __s: *mut zend_string = hash;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_secretbox(
+pub fn zif_sodium_crypto_secretbox(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -1477,11 +1488,13 @@ pub unsafe fn zif_sodium_crypto_secretbox(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_secretbox_open(
+pub fn zif_sodium_crypto_secretbox_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -1557,11 +1570,13 @@ pub unsafe fn zif_sodium_crypto_secretbox_open(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_sodium_crypto_generichash(
+pub fn zif_sodium_crypto_generichash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -1631,11 +1646,13 @@ pub unsafe fn zif_sodium_crypto_generichash(
     let mut __s: *mut zend_string = hash;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_generichash_init(
+pub fn zif_sodium_crypto_generichash_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut state_tmp: crypto_generichash_state = crypto_generichash_blake2b_state(crypto_generichash_blake2b_state_Inner {
         opaque: [0; 384],
     });
@@ -1720,11 +1737,13 @@ pub unsafe fn zif_sodium_crypto_generichash_init(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_generichash_update(
+pub fn zif_sodium_crypto_generichash_update(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut state_tmp: crypto_generichash_state = crypto_generichash_blake2b_state(crypto_generichash_blake2b_state_Inner {
         opaque: [0; 384],
     });
@@ -1805,11 +1824,13 @@ pub unsafe fn zif_sodium_crypto_generichash_update(
         ::core::mem::size_of::<crypto_generichash_state>() as size_t,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_generichash_final(
+pub fn zif_sodium_crypto_generichash_final(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut state_tmp: crypto_generichash_state = crypto_generichash_blake2b_state(crypto_generichash_blake2b_state_Inner {
         opaque: [0; 384],
     });
@@ -1902,11 +1923,13 @@ pub unsafe fn zif_sodium_crypto_generichash_final(
     let mut __s: *mut zend_string = hash;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_box_keypair(
+pub fn zif_sodium_crypto_box_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut keypair: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair_len: size_t = 0;
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1945,11 +1968,13 @@ pub unsafe fn zif_sodium_crypto_box_keypair(
     let mut __s: *mut zend_string = keypair;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_box_seed_keypair(
+pub fn zif_sodium_crypto_box_seed_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut keypair: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut seed: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2001,11 +2026,13 @@ pub unsafe fn zif_sodium_crypto_box_seed_keypair(
     let mut __s: *mut zend_string = keypair;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_box_keypair_from_secretkey_and_publickey(
+pub fn zif_sodium_crypto_box_keypair_from_secretkey_and_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut keypair: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut publickey: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -2072,11 +2099,13 @@ pub unsafe fn zif_sodium_crypto_box_keypair_from_secretkey_and_publickey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_box_secretkey(
+pub fn zif_sodium_crypto_box_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut secretkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2124,11 +2153,13 @@ pub unsafe fn zif_sodium_crypto_box_secretkey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_box_publickey(
+pub fn zif_sodium_crypto_box_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut publickey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2176,11 +2207,13 @@ pub unsafe fn zif_sodium_crypto_box_publickey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_box_publickey_from_secretkey(
+pub fn zif_sodium_crypto_box_publickey_from_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut publickey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut secretkey: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2225,11 +2258,13 @@ pub unsafe fn zif_sodium_crypto_box_publickey_from_secretkey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_box(
+pub fn zif_sodium_crypto_box(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2322,11 +2357,13 @@ pub unsafe fn zif_sodium_crypto_box(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_box_open(
+pub fn zif_sodium_crypto_box_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ciphertext: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2413,11 +2450,13 @@ pub unsafe fn zif_sodium_crypto_box_open(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_sodium_crypto_box_seal(
+pub fn zif_sodium_crypto_box_seal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut msg: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2483,11 +2522,13 @@ pub unsafe fn zif_sodium_crypto_box_seal(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_box_seal_open(
+pub fn zif_sodium_crypto_box_seal_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ciphertext: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2558,11 +2599,13 @@ pub unsafe fn zif_sodium_crypto_box_seal_open(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_keypair(
+pub fn zif_sodium_crypto_sign_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut keypair: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair_len: size_t = 0;
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2601,11 +2644,13 @@ pub unsafe fn zif_sodium_crypto_sign_keypair(
     let mut __s: *mut zend_string = keypair;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_seed_keypair(
+pub fn zif_sodium_crypto_sign_seed_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut keypair: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut seed: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2657,11 +2702,13 @@ pub unsafe fn zif_sodium_crypto_sign_seed_keypair(
     let mut __s: *mut zend_string = keypair;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey(
+pub fn zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut keypair: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut publickey: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -2728,11 +2775,13 @@ pub unsafe fn zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_publickey_from_secretkey(
+pub fn zif_sodium_crypto_sign_publickey_from_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut publickey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut secretkey: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -2786,11 +2835,13 @@ pub unsafe fn zif_sodium_crypto_sign_publickey_from_secretkey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_secretkey(
+pub fn zif_sodium_crypto_sign_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut secretkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2838,11 +2889,13 @@ pub unsafe fn zif_sodium_crypto_sign_secretkey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_publickey(
+pub fn zif_sodium_crypto_sign_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut publickey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2891,11 +2944,13 @@ pub unsafe fn zif_sodium_crypto_sign_publickey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign(
+pub fn zif_sodium_crypto_sign(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg_signed: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut msg: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -2974,11 +3029,13 @@ pub unsafe fn zif_sodium_crypto_sign(
     let mut __s: *mut zend_string = msg_signed;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_open(
+pub fn zif_sodium_crypto_sign_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut msg_signed: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -3051,11 +3108,13 @@ pub unsafe fn zif_sodium_crypto_sign_open(
     let mut __s: *mut zend_string = msg;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_detached(
+pub fn zif_sodium_crypto_sign_detached(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut signature: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut msg: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -3132,11 +3191,13 @@ pub unsafe fn zif_sodium_crypto_sign_detached(
     let mut __s: *mut zend_string = signature;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_verify_detached(
+pub fn zif_sodium_crypto_sign_verify_detached(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -3192,11 +3253,13 @@ pub unsafe fn zif_sodium_crypto_sign_verify_detached(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_stream(
+pub fn zif_sodium_crypto_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -3272,11 +3335,13 @@ pub unsafe fn zif_sodium_crypto_stream(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_stream_xor(
+pub fn zif_sodium_crypto_stream_xor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -3349,11 +3414,13 @@ pub unsafe fn zif_sodium_crypto_stream_xor(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_stream_xchacha20(
+pub fn zif_sodium_crypto_stream_xchacha20(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -3429,11 +3496,13 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor(
+pub fn zif_sodium_crypto_stream_xchacha20_xor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -3505,11 +3574,13 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor_ic(
+pub fn zif_sodium_crypto_stream_xchacha20_xor_ic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -3584,11 +3655,13 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor_ic(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_pwhash(
+pub fn zif_sodium_crypto_pwhash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut salt: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -3751,11 +3824,13 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     let mut __s: *mut zend_string = hash;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_pwhash_str(
+pub fn zif_sodium_crypto_pwhash_str(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut passwd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -3856,11 +3931,13 @@ pub unsafe fn zif_sodium_crypto_pwhash_str(
     let mut __s: *mut zend_string = hash_str;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_pwhash_str_needs_rehash(
+pub fn zif_sodium_crypto_pwhash_str_needs_rehash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -3888,11 +3965,13 @@ pub unsafe fn zif_sodium_crypto_pwhash_str_needs_rehash(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_pwhash_str_verify(
+pub fn zif_sodium_crypto_pwhash_str_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -3937,11 +4016,13 @@ pub unsafe fn zif_sodium_crypto_pwhash_str_verify(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
+pub fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut salt: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -4057,11 +4138,13 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     let mut __s: *mut zend_string = hash;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
+pub fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut passwd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -4153,11 +4236,13 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
     let mut __s: *mut zend_string = hash_str;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify(
+pub fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -4206,11 +4291,13 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_aes256gcm_is_available(
+pub fn zif_sodium_crypto_aead_aes256gcm_is_available(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4227,11 +4314,13 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_is_available(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_aes256gcm_encrypt(
+pub fn zif_sodium_crypto_aead_aes256gcm_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -4352,11 +4441,13 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_encrypt(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_aes256gcm_decrypt(
+pub fn zif_sodium_crypto_aead_aes256gcm_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -4473,11 +4564,13 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_decrypt(
     let mut __s: *mut zend_string = msg;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
+pub fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -4584,11 +4677,13 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
+pub fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -4690,11 +4785,13 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
     let mut __s: *mut zend_string = msg;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
+pub fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -4815,11 +4912,13 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
+pub fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -4937,11 +5036,13 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
     let mut __s: *mut zend_string = msg;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
+pub fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ciphertext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -5049,11 +5150,13 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
     let mut __s: *mut zend_string = ciphertext;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
+pub fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -5172,11 +5275,13 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
     let mut __s: *mut zend_string = msg;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_bin2hex(
+pub fn zif_sodium_bin2hex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hex: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut bin: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -5220,11 +5325,13 @@ pub unsafe fn zif_sodium_bin2hex(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_hex2bin(
+pub fn zif_sodium_hex2bin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut bin: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut hex: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -5287,11 +5394,13 @@ pub unsafe fn zif_sodium_hex2bin(
     let mut __s: *mut zend_string = bin;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_bin2base64(
+pub fn zif_sodium_bin2base64(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut b64: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut bin: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -5350,11 +5459,13 @@ pub unsafe fn zif_sodium_bin2base64(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_base642bin(
+pub fn zif_sodium_base642bin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut bin: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut b64: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -5431,11 +5542,13 @@ pub unsafe fn zif_sodium_base642bin(
     let mut __s: *mut zend_string = bin;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_scalarmult(
+pub fn zif_sodium_crypto_scalarmult(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut q: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut n: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -5499,11 +5612,13 @@ pub unsafe fn zif_sodium_crypto_scalarmult(
     let mut __s: *mut zend_string = q;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255(
+pub fn zif_sodium_crypto_scalarmult_ristretto255(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut q: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut n: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -5568,11 +5683,13 @@ pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255(
     let mut __s: *mut zend_string = q;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255_base(
+pub fn zif_sodium_crypto_scalarmult_ristretto255_base(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut q: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut n: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -5622,11 +5739,13 @@ pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255_base(
     let mut __s: *mut zend_string = q;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_kx_seed_keypair(
+pub fn zif_sodium_crypto_kx_seed_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sk: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -5693,11 +5812,13 @@ pub unsafe fn zif_sodium_crypto_kx_seed_keypair(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_kx_keypair(
+pub fn zif_sodium_crypto_kx_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sk: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -5745,11 +5866,13 @@ pub unsafe fn zif_sodium_crypto_kx_keypair(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_kx_secretkey(
+pub fn zif_sodium_crypto_kx_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut secretkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -5795,11 +5918,13 @@ pub unsafe fn zif_sodium_crypto_kx_secretkey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_kx_publickey(
+pub fn zif_sodium_crypto_kx_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut publickey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut keypair: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -5845,11 +5970,13 @@ pub unsafe fn zif_sodium_crypto_kx_publickey(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_kx_client_session_keys(
+pub fn zif_sodium_crypto_kx_client_session_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut h: crypto_generichash_state = crypto_generichash_blake2b_state(crypto_generichash_blake2b_state_Inner {
         opaque: [0; 384],
     });
@@ -5971,11 +6098,13 @@ pub unsafe fn zif_sodium_crypto_kx_client_session_keys(
             .offset(crypto_kx_SESSIONKEYBYTES as isize),
         crypto_kx_SESSIONKEYBYTES as size_t,
     );
+    }
 }
-pub unsafe fn zif_sodium_crypto_kx_server_session_keys(
+pub fn zif_sodium_crypto_kx_server_session_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut h: crypto_generichash_state = crypto_generichash_blake2b_state(crypto_generichash_blake2b_state_Inner {
         opaque: [0; 384],
     });
@@ -6097,11 +6226,13 @@ pub unsafe fn zif_sodium_crypto_kx_server_session_keys(
         &raw mut session_keys as *mut ::core::ffi::c_uchar as *const ::core::ffi::c_char,
         crypto_kx_SESSIONKEYBYTES as size_t,
     );
+    }
 }
-pub unsafe fn zif_sodium_crypto_auth(
+pub fn zif_sodium_crypto_auth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mac: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -6160,11 +6291,13 @@ pub unsafe fn zif_sodium_crypto_auth(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_auth_verify(
+pub fn zif_sodium_crypto_auth_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut mac: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -6220,11 +6353,13 @@ pub unsafe fn zif_sodium_crypto_auth_verify(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_ed25519_sk_to_curve25519(
+pub fn zif_sodium_crypto_sign_ed25519_sk_to_curve25519(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ecdhkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut eddsakey: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -6277,11 +6412,13 @@ pub unsafe fn zif_sodium_crypto_sign_ed25519_sk_to_curve25519(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_sign_ed25519_pk_to_curve25519(
+pub fn zif_sodium_crypto_sign_ed25519_pk_to_curve25519(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ecdhkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut eddsakey: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -6334,11 +6471,13 @@ pub unsafe fn zif_sodium_crypto_sign_ed25519_pk_to_curve25519(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_compare(
+pub fn zif_sodium_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut buf1: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -6377,11 +6516,13 @@ pub unsafe fn zif_sodium_compare(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_aes256gcm_keygen(
+pub fn zif_sodium_crypto_aead_aes256gcm_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6406,11 +6547,13 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_keygen(
+pub fn zif_sodium_crypto_aead_chacha20poly1305_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6435,11 +6578,13 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_keygen(
+pub fn zif_sodium_crypto_aead_chacha20poly1305_ietf_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6464,11 +6609,13 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_keygen(
+pub fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6493,11 +6640,13 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_auth_keygen(
+pub fn zif_sodium_crypto_auth_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6522,11 +6671,13 @@ pub unsafe fn zif_sodium_crypto_auth_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_generichash_keygen(
+pub fn zif_sodium_crypto_generichash_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6551,11 +6702,13 @@ pub unsafe fn zif_sodium_crypto_generichash_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_kdf_keygen(
+pub fn zif_sodium_crypto_kdf_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6580,11 +6733,13 @@ pub unsafe fn zif_sodium_crypto_kdf_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_secretbox_keygen(
+pub fn zif_sodium_crypto_secretbox_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6609,11 +6764,13 @@ pub unsafe fn zif_sodium_crypto_secretbox_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_shorthash_keygen(
+pub fn zif_sodium_crypto_shorthash_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 16] = [0; 16];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6638,11 +6795,13 @@ pub unsafe fn zif_sodium_crypto_shorthash_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_stream_keygen(
+pub fn zif_sodium_crypto_stream_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6667,11 +6826,13 @@ pub unsafe fn zif_sodium_crypto_stream_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_stream_xchacha20_keygen(
+pub fn zif_sodium_crypto_stream_xchacha20_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -6696,11 +6857,13 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_kdf_derive_from_key(
+pub fn zif_sodium_crypto_kdf_derive_from_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctx_padded: [::core::ffi::c_uchar; 16] = [0; 16];
     let mut ctx: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -6804,11 +6967,13 @@ pub unsafe fn zif_sodium_crypto_kdf_derive_from_key(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_pad(
+pub fn zif_sodium_pad(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut padded: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut unpadded: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -6920,11 +7085,13 @@ pub unsafe fn zif_sodium_pad(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_unpad(
+pub fn zif_sodium_unpad(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut unpadded: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut padded: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -6997,11 +7164,13 @@ pub unsafe fn zif_sodium_unpad(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_keygen(
+pub fn zif_sodium_crypto_secretstream_xchacha20poly1305_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: [::core::ffi::c_uchar; 32] = [0; 32];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -7026,11 +7195,13 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_keygen(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_push(
+pub fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_push(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut state: crypto_secretstream_xchacha20poly1305_state = crypto_secretstream_xchacha20poly1305_state {
         k: [0; 32],
         nonce: [0; 12],
@@ -7095,11 +7266,13 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_push(
         &raw mut header as *mut ::core::ffi::c_uchar as *const ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_uchar; 24]>() as size_t,
     );
+    }
 }
-pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
+pub fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut state_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut c: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
@@ -7256,11 +7429,13 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
     let mut __s: *mut zend_string = c;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull(
+pub fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut state: crypto_secretstream_xchacha20poly1305_state = crypto_secretstream_xchacha20poly1305_state {
         k: [0; 32],
         nonce: [0; 12],
@@ -7325,11 +7500,13 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
+pub fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut state_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ad: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
@@ -7437,11 +7614,13 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     add_next_index_str(return_value, msg);
     add_next_index_long(return_value, tag as zend_long);
+    }
 }
-pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_rekey(
+pub fn zif_sodium_crypto_secretstream_xchacha20poly1305_rekey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut state_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut state: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -7487,11 +7666,13 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_rekey(
         state as *mut ::core::ffi::c_void
             as *mut crypto_secretstream_xchacha20poly1305_state,
     );
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_add(
+pub fn zif_sodium_crypto_core_ristretto255_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut p: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -7555,11 +7736,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_add(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_from_hash(
+pub fn zif_sodium_crypto_core_ristretto255_from_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -7608,11 +7791,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_from_hash(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_is_valid_point(
+pub fn zif_sodium_crypto_core_ristretto255_is_valid_point(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut s: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -7641,11 +7826,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_is_valid_point(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_random(
+pub fn zif_sodium_crypto_core_ristretto255_random(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -7671,11 +7858,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_random(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_add(
+pub fn zif_sodium_crypto_core_ristretto255_scalar_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut p: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -7731,11 +7920,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_add(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_complement(
+pub fn zif_sodium_crypto_core_ristretto255_scalar_complement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -7775,11 +7966,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_complement(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_invert(
+pub fn zif_sodium_crypto_core_ristretto255_scalar_invert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -7828,11 +8021,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_invert(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_mul(
+pub fn zif_sodium_crypto_core_ristretto255_scalar_mul(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut x: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -7888,11 +8083,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_mul(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_negate(
+pub fn zif_sodium_crypto_core_ristretto255_scalar_negate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -7932,11 +8129,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_negate(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_random(
+pub fn zif_sodium_crypto_core_ristretto255_scalar_random(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -7963,11 +8162,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_random(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_reduce(
+pub fn zif_sodium_crypto_core_ristretto255_scalar_reduce(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -8007,11 +8208,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_reduce(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_sub(
+pub fn zif_sodium_crypto_core_ristretto255_scalar_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut p: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -8067,11 +8270,13 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_sub(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_sodium_crypto_core_ristretto255_sub(
+pub fn zif_sodium_crypto_core_ristretto255_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut p: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -8135,6 +8340,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_sub(
     let mut __s: *mut zend_string = r;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub const SODIUM_VERSION_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"1.0.18\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const crypto_aead_aes256gcm_KEYBYTES: ::core::ffi::c_uint = 32

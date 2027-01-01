@@ -1928,10 +1928,11 @@ unsafe fn zend_generator_rewind(mut generator: *mut zend_generator) {
         );
     }
 }
-pub unsafe fn zim_Generator_rewind(
+pub fn zim_Generator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1942,11 +1943,13 @@ pub unsafe fn zim_Generator_rewind(
     }
     generator = (*execute_data).This.value.obj as *mut zend_generator;
     zend_generator_rewind(generator);
+    }
 }
-pub unsafe fn zim_Generator_valid(
+pub fn zim_Generator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -1966,11 +1969,13 @@ pub unsafe fn zim_Generator_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Generator_current(
+pub fn zim_Generator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     let mut root: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2008,11 +2013,13 @@ pub unsafe fn zim_Generator_current(
         (*_z1).u1.type_info = _t;
         return;
     }
+    }
 }
-pub unsafe fn zim_Generator_key(
+pub fn zim_Generator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     let mut root: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2050,11 +2057,13 @@ pub unsafe fn zim_Generator_key(
         (*_z1).u1.type_info = _t;
         return;
     }
+    }
 }
-pub unsafe fn zim_Generator_next(
+pub fn zim_Generator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2066,11 +2075,13 @@ pub unsafe fn zim_Generator_next(
     generator = (*execute_data).This.value.obj as *mut zend_generator;
     zend_generator_ensure_initialized(generator);
     zend_generator_resume(generator);
+    }
 }
-pub unsafe fn zim_Generator_send(
+pub fn zim_Generator_send(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     let mut root: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
@@ -2167,11 +2178,13 @@ pub unsafe fn zim_Generator_send(
         (*_z1_0).u1.type_info = _t_0;
         return;
     }
+    }
 }
-pub unsafe fn zim_Generator_throw(
+pub fn zim_Generator_throw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut exception: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2287,11 +2300,13 @@ pub unsafe fn zim_Generator_throw(
     } else {
         zend_throw_exception_object(exception);
     };
+    }
 }
-pub unsafe fn zim_Generator_getReturn(
+pub fn zim_Generator_getReturn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2323,11 +2338,13 @@ pub unsafe fn zim_Generator_getReturn(
     if crate::zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
     }
+    }
 }
-pub unsafe fn zim_Generator___debugInfo(
+pub fn zim_Generator___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator = ::core::ptr::null_mut::<zend_generator>();
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2386,6 +2403,7 @@ pub unsafe fn zim_Generator___debugInfo(
         *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
         &raw mut val,
     );
+    }
 }
 unsafe fn zend_generator_iterator_dtor(mut iterator: *mut zend_object_iterator) {
     zval_ptr_dtor(&raw mut (*iterator).data);

@@ -2568,11 +2568,13 @@ pub unsafe fn pgsqlCopyFromArray_internal(
         return;
     };
 }
-pub unsafe fn zim_PDO_PGSql_Ext_pgsqlCopyFromArray(
+pub fn zim_PDO_PGSql_Ext_pgsqlCopyFromArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pgsqlCopyFromArray_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pgsqlCopyFromFile_internal(
     mut execute_data: *mut zend_execute_data,
@@ -2855,11 +2857,13 @@ pub unsafe fn pgsqlCopyFromFile_internal(
         return;
     };
 }
-pub unsafe fn zim_PDO_PGSql_Ext_pgsqlCopyFromFile(
+pub fn zim_PDO_PGSql_Ext_pgsqlCopyFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pgsqlCopyFromFile_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pgsqlCopyToFile_internal(
     mut execute_data: *mut zend_execute_data,
@@ -3116,11 +3120,13 @@ pub unsafe fn pgsqlCopyToFile_internal(
         return;
     };
 }
-pub unsafe fn zim_PDO_PGSql_Ext_pgsqlCopyToFile(
+pub fn zim_PDO_PGSql_Ext_pgsqlCopyToFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pgsqlCopyToFile_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pgsqlCopyToArray_internal(
     mut execute_data: *mut zend_execute_data,
@@ -3322,11 +3328,13 @@ pub unsafe fn pgsqlCopyToArray_internal(
         return;
     };
 }
-pub unsafe fn zim_PDO_PGSql_Ext_pgsqlCopyToArray(
+pub fn zim_PDO_PGSql_Ext_pgsqlCopyToArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pgsqlCopyToArray_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pgsqlLOBCreate_internal(
     mut execute_data: *mut zend_execute_data,
@@ -3400,11 +3408,13 @@ pub unsafe fn pgsqlLOBCreate_internal(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe fn zim_PDO_PGSql_Ext_pgsqlLOBCreate(
+pub fn zim_PDO_PGSql_Ext_pgsqlLOBCreate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pgsqlLOBCreate_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pgsqlLOBOpen_internal(
     mut execute_data: *mut zend_execute_data,
@@ -3504,11 +3514,13 @@ pub unsafe fn pgsqlLOBOpen_internal(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe fn zim_PDO_PGSql_Ext_pgsqlLOBOpen(
+pub fn zim_PDO_PGSql_Ext_pgsqlLOBOpen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pgsqlLOBOpen_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pgsqlLOBUnlink_internal(
     mut execute_data: *mut zend_execute_data,
@@ -3586,11 +3598,13 @@ pub unsafe fn pgsqlLOBUnlink_internal(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe fn zim_PDO_PGSql_Ext_pgsqlLOBUnlink(
+pub fn zim_PDO_PGSql_Ext_pgsqlLOBUnlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pgsqlLOBUnlink_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pgsqlGetNotify_internal(
     mut execute_data: *mut zend_execute_data,
@@ -3762,11 +3776,13 @@ pub unsafe fn pgsqlGetNotify_internal(
     }
     PQfreemem(pgsql_notify as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zim_PDO_PGSql_Ext_pgsqlGetNotify(
+pub fn zim_PDO_PGSql_Ext_pgsqlGetNotify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pgsqlGetNotify_internal(execute_data, return_value);
+    }
 }
 pub unsafe fn pgsqlGetPid_internal(
     mut execute_data: *mut zend_execute_data,
@@ -3795,11 +3811,13 @@ pub unsafe fn pgsqlGetPid_internal(
     (*__z).value.lval = PQbackendPID((*H).server) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe fn zim_PDO_PGSql_Ext_pgsqlGetPid(
+pub fn zim_PDO_PGSql_Ext_pgsqlGetPid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     pgsqlGetPid_internal(execute_data, return_value);
+    }
 }
 
 fn pdo_pgsql_get_driver_methods(

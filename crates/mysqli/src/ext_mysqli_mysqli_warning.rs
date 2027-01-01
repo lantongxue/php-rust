@@ -902,10 +902,11 @@ pub unsafe extern "C" fn php_get_warnings(
     );
     return first;
 }
-pub unsafe fn zim_mysqli_warning_next(
+pub fn zim_mysqli_warning_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     let mut obj: *mut mysqli_object =
         php_mysqli_fetch_object((*execute_data).This.value.obj as *mut zend_object);
@@ -954,6 +955,7 @@ pub unsafe fn zim_mysqli_warning_next(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 unsafe fn mysqli_warning_message(
     mut obj: *mut mysqli_object,
@@ -1033,10 +1035,11 @@ unsafe fn mysqli_warning_errno(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe fn zim_mysqli_warning___construct(
+pub fn zim_mysqli_warning___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1048,6 +1051,7 @@ pub unsafe fn zim_mysqli_warning___construct(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct mysqli_warning\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
 pub static mysqli_warning_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 4]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {

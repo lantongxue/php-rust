@@ -1219,15 +1219,17 @@ unsafe fn zend_default_exception_new(
     }
     return object;
 }
-pub unsafe fn zim_Exception___clone(
+pub fn zim_Exception___clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception(
         ::core::ptr::null_mut::<zend_class_entry>(),
         crate::zend_type_core::exception_clone_literal().as_ptr() as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
 pub unsafe fn zend_update_exception_properties(
     mut execute_data: *mut zend_execute_data,
@@ -1296,10 +1298,11 @@ pub unsafe fn zend_update_exception_properties(
     }
     return SUCCESS;
 }
-pub unsafe fn zim_Exception___construct(
+pub fn zim_Exception___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut code: zend_long = 0 as zend_long;
     let mut previous: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1319,11 +1322,13 @@ pub unsafe fn zim_Exception___construct(
     ) {
         return;
     }
+    }
 }
-pub unsafe fn zim_Exception___wakeup(
+pub fn zim_Exception___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
@@ -1381,11 +1386,13 @@ pub unsafe fn zim_Exception___wakeup(
             (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)).len,
         );
     }
+    }
 }
-pub unsafe fn zim_ErrorException___construct(
+pub fn zim_ErrorException___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut code: zend_long = 0 as zend_long;
@@ -1486,11 +1493,13 @@ pub unsafe fn zim_ErrorException___construct(
             return;
         }
     }
+    }
 }
-pub unsafe fn zim_Exception_getFile(
+pub fn zim_Exception_getFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1518,11 +1527,13 @@ pub unsafe fn zim_Exception_getFile(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Exception_getLine(
+pub fn zim_Exception_getLine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1544,11 +1555,13 @@ pub unsafe fn zim_Exception_getLine(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = zval_get_long(prop);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Exception_getMessage(
+pub fn zim_Exception_getMessage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1576,11 +1589,13 @@ pub unsafe fn zim_Exception_getMessage(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Exception_getCode(
+pub fn zim_Exception_getCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1614,11 +1629,13 @@ pub unsafe fn zim_Exception_getCode(
     if crate::zend_type_core::exception_copy_addref(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
     }
+    }
 }
-pub unsafe fn zim_Exception_getTrace(
+pub fn zim_Exception_getTrace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1652,11 +1669,13 @@ pub unsafe fn zim_Exception_getTrace(
     if crate::zend_type_core::exception_copy_addref(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
     }
+    }
 }
-pub unsafe fn zim_ErrorException_getSeverity(
+pub fn zim_ErrorException_getSeverity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1689,6 +1708,7 @@ pub unsafe fn zim_ErrorException_getSeverity(
     (*_z1).u1.type_info = _t;
     if crate::zend_type_core::exception_copy_addref(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
+    }
     }
 }
 unsafe fn _build_trace_args(mut arg: *mut zval, mut str: *mut smart_str) {
@@ -2014,10 +2034,11 @@ pub unsafe fn zend_trace_to_string(
         zend_empty_string.get() as *mut zend_string
     };
 }
-pub unsafe fn zim_Exception_getTraceAsString(
+pub fn zim_Exception_getTraceAsString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
@@ -2051,11 +2072,13 @@ pub unsafe fn zim_Exception_getTraceAsString(
         zend_trace_to_string((*trace).value.arr, true);
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_Exception_getPrevious(
+pub fn zim_Exception_getPrevious(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2100,11 +2123,13 @@ pub unsafe fn zim_Exception_getPrevious(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_Exception___toString(
+pub fn zim_Exception___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut trace: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2358,6 +2383,7 @@ pub unsafe fn zim_Exception___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 unsafe fn zend_init_exception_class_entry(mut ce: *mut zend_class_entry) {
     (*ce).c2rust_unnamed_0.create_object = Some(

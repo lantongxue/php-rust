@@ -1679,19 +1679,22 @@ unsafe fn zend_internal_iterator_ensure_rewound(
     }
     return SUCCESS;
 }
-pub unsafe fn zim_InternalIterator___construct(
+pub fn zim_InternalIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot manually construct InternalIterator\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_InternalIterator_current(
+pub fn zim_InternalIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1737,11 +1740,13 @@ pub unsafe fn zim_InternalIterator_current(
         (*_z1).u1.type_info = _t;
         return;
     }
+    }
 }
-pub unsafe fn zim_InternalIterator_key(
+pub fn zim_InternalIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1772,11 +1777,13 @@ pub unsafe fn zim_InternalIterator_key(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_InternalIterator_next(
+pub fn zim_InternalIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1798,11 +1805,13 @@ pub unsafe fn zim_InternalIterator_next(
     (*(*(*intern).iter).funcs)
         .move_forward
         .expect("non-null function pointer")((*intern).iter as *mut zend_object_iterator);
+    }
 }
-pub unsafe fn zim_InternalIterator_valid(
+pub fn zim_InternalIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1831,11 +1840,13 @@ pub unsafe fn zim_InternalIterator_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_InternalIterator_rewind(
+pub fn zim_InternalIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (crate::zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1864,6 +1875,7 @@ pub unsafe fn zim_InternalIterator_rewind(
         .rewind
         .expect("non-null function pointer")((*intern).iter as *mut zend_object_iterator);
     (*(*intern).iter).index = 0 as zend_ulong;
+    }
 }
 pub unsafe fn zend_register_interfaces() {
     zend_ce_traversable.set(register_class_Traversable());
