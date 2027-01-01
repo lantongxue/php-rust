@@ -2281,7 +2281,7 @@ pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
     let mut file_function_lines_list: *mut xdebug_lines_list = ::core::ptr::null_mut::<
         xdebug_lines_list,
     >();
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2438,7 +2438,7 @@ pub unsafe fn zif_xdebug_break(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2463,7 +2463,7 @@ pub unsafe fn zif_xdebug_connect_to_client(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2499,7 +2499,7 @@ pub unsafe fn zif_xdebug_notify(
         function_stack_entry,
     >();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

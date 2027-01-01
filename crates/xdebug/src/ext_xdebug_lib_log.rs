@@ -965,7 +965,7 @@ unsafe fn print_feature_row(
         let mut __str_2: *const ::core::ffi::c_char = b"</td><td class=\"v\">\0"
             as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str_2, strlen(__str_2));
-        let mut __str_3: *const ::core::ffi::c_char = if if xdebug_global_mode & flag
+        let mut __str_3: *const ::core::ffi::c_char = if if xdebug_global_mode.get() & flag
             != 0
         {
             1 as ::core::ffi::c_int
@@ -992,7 +992,7 @@ unsafe fn print_feature_row(
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             name,
-            if if xdebug_global_mode & flag != 0 {
+            if if xdebug_global_mode.get() & flag != 0 {
                 1 as ::core::ffi::c_int
             } else {
                 0 as ::core::ffi::c_int
@@ -1214,8 +1214,8 @@ unsafe fn xdebug_print_php_section() {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Additional .ini files parsed\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present(php_ini_scanned_files.is_null()) {
-            php_ini_scanned_files as *const ::core::ffi::c_char
+        if php_zend_type_core::ptr_is_present((*php_ini_scanned_files.as_ptr()).is_null()) {
+            php_ini_scanned_files.get() as *const ::core::ffi::c_char
         } else {
             b"(none)\0" as *const u8 as *const ::core::ffi::c_char
         },
@@ -1652,7 +1652,7 @@ unsafe fn print_profile_information() {
     let mut file_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1712,7 +1712,7 @@ unsafe fn print_profile_information() {
 }
 unsafe fn print_step_debug_information() {
     let mut is_active: ::core::ffi::c_int = 0;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2018,7 +2018,7 @@ unsafe fn print_trace_information() {
     let mut file_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2102,7 +2102,7 @@ unsafe fn info_modes_set(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2115,7 +2115,7 @@ unsafe fn info_modes_set(
             8 as size_t,
         );
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2128,7 +2128,7 @@ unsafe fn info_modes_set(
             5 as size_t,
         );
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2141,7 +2141,7 @@ unsafe fn info_modes_set(
             7 as size_t,
         );
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2154,7 +2154,7 @@ unsafe fn info_modes_set(
             7 as size_t,
         );
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2167,7 +2167,7 @@ unsafe fn info_modes_set(
             7 as size_t,
         );
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

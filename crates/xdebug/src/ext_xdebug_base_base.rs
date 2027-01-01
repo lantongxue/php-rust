@@ -1498,13 +1498,13 @@ pub unsafe fn xdebug_add_stack_frame(
     (*tmp).memory = zend_memory_usage(false)
         as ::core::ffi::c_long;
     xdebug_globals.globals.base.prev_memory = (*tmp).memory as ::core::ffi::c_uint;
-    if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
     }) != 0
-        || (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+        || (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
@@ -1551,14 +1551,14 @@ pub unsafe fn xdebug_add_stack_frame(
             as ::core::ffi::c_uchar;
         (*tmp).is_trampoline = (php_zend_type_core::flags_any_set((*(*zdata).func).common.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t)) as ::core::ffi::c_int
             as ::core::ffi::c_uchar;
-        if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+        if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
         }) != 0
-            || (if xdebug_global_mode
+            || (if xdebug_global_mode.get()
                 & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
             {
                 1 as ::core::ffi::c_int
@@ -1595,7 +1595,7 @@ unsafe fn xdebug_execute_user_code_begin(
         && php_zend_type_core::value_is_zero((*xdebug_globals.globals.base.stack).count)
         && php_zend_type_core::flags_are_clear(executor_globals.flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN)
     {
-        if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+        if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
@@ -1606,7 +1606,7 @@ unsafe fn xdebug_execute_user_code_begin(
             xdebug_debugger_set_program_name((*op_array).filename);
             xdebug_debug_init_if_requested_at_startup();
         }
-        if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
+        if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
@@ -1616,7 +1616,7 @@ unsafe fn xdebug_execute_user_code_begin(
         {
             xdebug_gcstats_init_if_requested(op_array);
         }
-        if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+        if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
@@ -1626,7 +1626,7 @@ unsafe fn xdebug_execute_user_code_begin(
         {
             xdebug_profiler_init_if_requested(op_array);
         }
-        if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+        if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
@@ -1637,7 +1637,7 @@ unsafe fn xdebug_execute_user_code_begin(
             xdebug_tracing_init_if_requested(op_array);
         }
     }
-    if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1677,7 +1677,7 @@ unsafe fn xdebug_execute_user_code_begin(
             );
     }
     xdebug_control_socket_dispatch();
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1686,7 +1686,7 @@ unsafe fn xdebug_execute_user_code_begin(
     {
         xdebug_monitor_handler(fse);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1699,7 +1699,7 @@ unsafe fn xdebug_execute_user_code_begin(
     if php_zend_type_core::flags_any_set((*execute_data).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t) {
         (*fse).symbol_table = (*execute_data).symbol_table as *mut HashTable;
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1713,7 +1713,7 @@ unsafe fn xdebug_execute_user_code_begin(
             &raw mut (*fse).code_coverage_function_name,
         ) != 0;
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1729,7 +1729,7 @@ unsafe fn xdebug_execute_user_code_begin(
             ::core::ptr::null_mut::<zval>(),
         );
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1751,7 +1751,7 @@ unsafe fn xdebug_execute_user_code_end(
         xdebug_globals.globals.base.stack,
         (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1768,7 +1768,7 @@ unsafe fn xdebug_execute_user_code_end(
             (*fse).code_coverage_function_name,
         );
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1777,7 +1777,7 @@ unsafe fn xdebug_execute_user_code_end(
     {
         xdebug_tracing_execute_ex_end(fse, execute_data, retval);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1909,7 +1909,7 @@ unsafe fn xdebug_execute_internal_begin(
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
-    if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1934,7 +1934,7 @@ unsafe fn xdebug_execute_internal_begin(
         XDEBUG_BUILT_IN,
     );
     (*fse).function.internal = 1 as ::core::ffi::c_int;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1943,7 +1943,7 @@ unsafe fn xdebug_execute_internal_begin(
     {
         xdebug_monitor_handler(fse);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1956,7 +1956,7 @@ unsafe fn xdebug_execute_internal_begin(
     if php_zend_type_core::flags_any_set((*execute_data).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t) {
         (*fse).symbol_table = (*execute_data).symbol_table as *mut HashTable;
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1973,7 +1973,7 @@ unsafe fn xdebug_execute_internal_begin(
         (*fse).soap_error_cb = zend_error_cb;
         xdebug_base_use_original_error_cb();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1994,7 +1994,7 @@ unsafe fn xdebug_execute_internal_end(
         xdebug_globals.globals.base.stack,
         (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2006,7 +2006,7 @@ unsafe fn xdebug_execute_internal_end(
     if (*fse).soap_error_cb.is_some() {
         zend_error_cb = (*fse).soap_error_cb;
     }
-    if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2015,7 +2015,7 @@ unsafe fn xdebug_execute_internal_end(
     {
         xdebug_tracing_execute_internal_end(fse, return_value);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2350,8 +2350,8 @@ extern "C" {
 // "name not declared: 'zend_ce_closure'" (base.c:1326); faithful
 // translation of base.c xdebug_base_rinit (see cleanup.py header).
 pub unsafe fn xdebug_base_rinit() {
-    if (xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
-        || xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0)
+    if (xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+        || xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0)
         && zend_hash_str_find(
             core_globals.http_globals[3].value.arr,
             b"HTTP_SOAPACTION\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2495,7 +2495,7 @@ unsafe fn xdebug_error_cb(
     error_lineno: ::core::ffi::c_uint,
     mut message: *mut zend_string,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2513,7 +2513,7 @@ unsafe fn xdebug_error_cb(
         );
         free(error_type_str as *mut ::core::ffi::c_void);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2555,13 +2555,13 @@ unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
     }) == 0
-        && (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+        && (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
@@ -2634,7 +2634,7 @@ unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
         _convert_to_string(file as *mut zval);
     }
     convert_to_long(line as *mut zval);
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -2650,7 +2650,7 @@ unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
             message,
         );
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

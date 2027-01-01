@@ -431,7 +431,7 @@ pub unsafe fn zif_xdebug_start_function_monitor(
     mut return_value: *mut zval,
 ) {
     let mut functions_to_monitor: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -489,7 +489,7 @@ pub unsafe fn zif_xdebug_stop_function_monitor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -525,7 +525,7 @@ pub unsafe fn zif_xdebug_get_monitored_functions(
     let mut mfe: *mut xdebug_monitored_function_entry = ::core::ptr::null_mut::<
         xdebug_monitored_function_entry,
     >();
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

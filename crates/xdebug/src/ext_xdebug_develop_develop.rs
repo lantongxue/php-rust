@@ -524,7 +524,7 @@ unsafe fn xdebug_silence_handler(
 ) -> ::core::ffi::c_int {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
     let mut cur_opcode: *const zend_op = (*execute_data).opline;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

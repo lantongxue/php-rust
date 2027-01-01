@@ -3120,7 +3120,7 @@ pub unsafe fn zif_xdebug_get_stack_depth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3150,7 +3150,7 @@ pub unsafe fn zif_xdebug_get_function_stack(
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut add_local_vars: bool = false_0 != 0;
     let mut params_as_values: bool = false_0 != 0;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

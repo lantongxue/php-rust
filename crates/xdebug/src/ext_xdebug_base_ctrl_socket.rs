@@ -789,7 +789,7 @@ unsafe fn xdebug_ctrl_handle_pause(
     );
     xdebug_xml_add_text(pid, pid_str);
     xdebug_xml_add_child(response, pid);
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

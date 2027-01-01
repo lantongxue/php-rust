@@ -1001,7 +1001,7 @@ pub static mut zend_printf_to_smart_string: Option<
 pub static mut zend_printf_to_smart_str: Option<
     unsafe extern "C" fn(*mut smart_str, *const ::core::ffi::c_char, ::core::ffi::VaList) -> (),
 > = None;
-pub static mut zend_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char> = None;
+pub static zend_getenv: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static mut zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> = None;
 pub static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
@@ -2175,7 +2175,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_on_timeout = (*utility_functions).on_timeout;
     zend_printf_to_smart_string = (*utility_functions).printf_to_smart_string_function;
     zend_printf_to_smart_str = (*utility_functions).printf_to_smart_str_function;
-    zend_getenv = (*utility_functions).getenv_function;
+    zend_getenv.set((*utility_functions).getenv_function);
     zend_resolve_path = (*utility_functions).resolve_path_function;
     zend_interrupt_function = None;
     zend_compile_file = Some(

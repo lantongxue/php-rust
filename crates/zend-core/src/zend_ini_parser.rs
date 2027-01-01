@@ -655,7 +655,7 @@ unsafe fn zend_ini_get_var(
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
-        envvar = zend_getenv.expect("non-null function pointer")(
+        envvar = (*zend_getenv.as_ptr()).expect("non-null function pointer")(
             &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
             (*(*name).value.str_0).len,
         );

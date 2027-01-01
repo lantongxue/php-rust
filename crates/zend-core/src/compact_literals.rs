@@ -920,7 +920,7 @@ pub unsafe fn zend_optimizer_compact_literals(
         property_slot = bind_var_slot.offset(j as isize);
         method_slot = property_slot.offset(j as isize);
         jmp_slot = method_slot.offset(j as isize);
-        cache_size = (zend_op_array_extension_handles as usize)
+        cache_size = (zend_op_array_extension_handles.get() as usize)
             .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
             as uint32_t;
         opline = (*op_array).opcodes as *mut zend_op;

@@ -795,7 +795,7 @@ pub unsafe fn init_op_array(
     (*op_array).num_dynamic_func_defs = 0 as uint32_t;
     (*op_array).dynamic_func_defs = ::core::ptr::null_mut::<*mut zend_op_array>();
     (*op_array).run_time_cache__ptr = ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
-    (*op_array).cache_size = (zend_op_array_extension_handles as usize)
+    (*op_array).cache_size = (zend_op_array_extension_handles.get() as usize)
         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
         as ::core::ffi::c_int;
     memset(
@@ -804,7 +804,7 @@ pub unsafe fn init_op_array(
         (ZEND_MAX_RESERVED_RESOURCES as size_t)
             .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
     );
-    if crate::zend_type_core::flags_any_set(zend_extension_flags, ZEND_EXTENSIONS_HAVE_OP_ARRAY_CTOR as uint32_t) {
+    if crate::zend_type_core::flags_any_set(zend_extension_flags.get(), ZEND_EXTENSIONS_HAVE_OP_ARRAY_CTOR as uint32_t) {
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
@@ -1701,7 +1701,7 @@ pub unsafe fn destroy_op_array(mut op_array: *mut zend_op_array) {
     if crate::zend_type_core::ptr_is_present((*op_array).try_catch_array.is_null()) {
         _efree((*op_array).try_catch_array as *mut ::core::ffi::c_void);
     }
-    if crate::zend_type_core::flags_any_set(zend_extension_flags, ZEND_EXTENSIONS_HAVE_OP_ARRAY_DTOR as uint32_t) {
+    if crate::zend_type_core::flags_any_set(zend_extension_flags.get(), ZEND_EXTENSIONS_HAVE_OP_ARRAY_DTOR as uint32_t) {
         if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
             zend_llist_apply_with_argument(
                 &raw mut zend_extensions,
@@ -2458,7 +2458,7 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
         zend_update_extended_stmts(op_array);
     }
     if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_HANDLE_OP_ARRAY as uint32_t) {
-        if crate::zend_type_core::flags_any_set(zend_extension_flags, ZEND_EXTENSIONS_HAVE_OP_ARRAY_HANDLER as uint32_t) {
+        if crate::zend_type_core::flags_any_set(zend_extension_flags.get(), ZEND_EXTENSIONS_HAVE_OP_ARRAY_HANDLER as uint32_t) {
             zend_llist_apply_with_argument(
                 &raw mut zend_extensions,
                 ::core::mem::transmute::<

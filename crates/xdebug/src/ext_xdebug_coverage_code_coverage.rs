@@ -1705,7 +1705,7 @@ pub unsafe fn zif_xdebug_start_code_coverage(
     mut return_value: *mut zval,
 ) {
     let mut options: zend_long = 0 as zend_long;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1739,7 +1739,7 @@ pub unsafe fn zif_xdebug_stop_code_coverage(
     mut return_value: *mut zval,
 ) {
     let mut cleanup: zend_bool = true;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

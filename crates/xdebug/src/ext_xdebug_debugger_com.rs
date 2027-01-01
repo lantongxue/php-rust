@@ -1544,7 +1544,7 @@ pub unsafe fn xdebug_should_ignore() -> bool {
     return true_0 != 0;
 }
 pub unsafe fn xdebug_debug_init_if_requested_on_connect_to_client() {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1561,7 +1561,7 @@ pub unsafe fn xdebug_debug_init_if_requested_on_connect_to_client() {
     }
 }
 pub unsafe fn xdebug_debug_init_if_requested_on_error() {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1578,7 +1578,7 @@ pub unsafe fn xdebug_debug_init_if_requested_on_error() {
     }
 }
 pub unsafe fn xdebug_debug_init_if_requested_on_xdebug_break() {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

@@ -653,7 +653,7 @@ pub unsafe fn zif_xdebug_start_error_collection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -683,7 +683,7 @@ pub unsafe fn zif_xdebug_stop_error_collection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -730,7 +730,7 @@ pub unsafe fn zif_xdebug_time_index(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -769,7 +769,7 @@ pub unsafe fn zif_xdebug_print_function_stack(
         ::core::ffi::c_char,
     >();
     let mut options: zend_long = 0 as zend_long;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -825,7 +825,7 @@ pub unsafe fn zif_xdebug_call_class(
         function_stack_entry,
     >();
     let mut depth: zend_long = 2 as zend_long;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -874,7 +874,7 @@ pub unsafe fn zif_xdebug_call_function(
         function_stack_entry,
     >();
     let mut depth: zend_long = 2 as zend_long;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -923,7 +923,7 @@ pub unsafe fn zif_xdebug_call_line(
         function_stack_entry,
     >();
     let mut depth: zend_long = 2 as zend_long;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -962,7 +962,7 @@ pub unsafe fn zif_xdebug_call_file(
         function_stack_entry,
     >();
     let mut depth: zend_long = 2 as zend_long;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -1010,7 +1010,7 @@ pub unsafe fn zif_xdebug_get_collected_errors(
         ::core::ffi::c_char,
     >();
     let mut clear: zend_bool = false;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

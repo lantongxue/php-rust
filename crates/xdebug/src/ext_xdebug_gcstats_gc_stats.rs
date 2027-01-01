@@ -784,7 +784,7 @@ pub unsafe fn zif_xdebug_get_gc_total_collected_roots(
 pub unsafe fn xdebug_gcstats_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

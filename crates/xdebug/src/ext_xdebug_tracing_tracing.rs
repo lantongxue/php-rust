@@ -605,7 +605,7 @@ pub unsafe fn zif_xdebug_start_trace(
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -667,7 +667,7 @@ pub unsafe fn zif_xdebug_stop_trace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {

@@ -255,7 +255,7 @@ pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
 
-pub static mut zend_system_id: [::core::ffi::c_char; 32] = [0; 32];
+pub static zend_system_id: php_zend_helpers::SyncCell<[::core::ffi::c_char; 32]> = php_zend_helpers::SyncCell::new([0; 32]);
 static mut context: PHP_MD5_CTX = PHP_MD5_CTX {
     lo: 0,
     hi: 0,
@@ -363,7 +363,7 @@ pub unsafe fn zend_startup_system_id() {
         }
         _ => {}
     }
-    zend_system_id[0 as ::core::ffi::c_int as usize] = '\0' as i32
+    (*zend_system_id.as_ptr())[0 as ::core::ffi::c_int as usize] = '\0' as i32
         as ::core::ffi::c_char;
 }
 pub const ZEND_HOOK_AST_PROCESS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
@@ -585,7 +585,7 @@ pub unsafe fn zend_finalize_system_id() {
     }
     PHP_MD5Final(&raw mut digest as *mut ::core::ffi::c_uchar, &raw mut context);
     php_hash_bin2hex(
-        &raw mut zend_system_id as *mut ::core::ffi::c_char,
+        zend_system_id.as_ptr() as *mut ::core::ffi::c_char,
         &raw mut digest as *mut ::core::ffi::c_uchar,
         ::core::mem::size_of::<[::core::ffi::c_uchar; 16]>() as size_t,
     );

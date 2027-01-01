@@ -11822,11 +11822,11 @@ pub unsafe fn zend_set_user_opcode_handler(
 ) -> zend_result {
     if opcode as ::core::ffi::c_int != ZEND_USER_OPCODE {
         if handler.is_none() {
-            zend_user_opcodes[opcode as usize] = opcode as uint8_t;
+            (*zend_user_opcodes.as_ptr())[opcode as usize] = opcode as uint8_t;
         } else {
-            zend_user_opcodes[opcode as usize] = ZEND_USER_OPCODE as uint8_t;
+            (*zend_user_opcodes.as_ptr())[opcode as usize] = ZEND_USER_OPCODE as uint8_t;
         }
-        zend_user_opcode_handlers[opcode as usize] = handler;
+        (*zend_user_opcode_handlers.as_ptr())[opcode as usize] = handler;
         return SUCCESS;
     }
     return FAILURE;
@@ -11835,7 +11835,7 @@ pub unsafe fn zend_set_user_opcode_handler(
 pub unsafe extern "C" fn zend_get_user_opcode_handler(
     mut opcode: zend_uchar,
 ) -> user_opcode_handler_t {
-    return zend_user_opcode_handlers[opcode as usize];
+    return (*zend_user_opcode_handlers.as_ptr())[opcode as usize];
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_zval_ptr(
@@ -11909,8 +11909,8 @@ use php_zend_helpers::zend_get_gc_buffer_add_zval;
 
 use php_zend_helpers::zend_get_gc_buffer_add_obj;
 
-static mut zend_user_opcode_handlers: [user_opcode_handler_t; 256] = [None; 256];
-static mut zend_user_opcodes: [uint8_t; 256] = [
+static zend_user_opcode_handlers: php_zend_helpers::SyncCell<[user_opcode_handler_t; 256]> = php_zend_helpers::SyncCell::new([None; 256]);
+static zend_user_opcodes: php_zend_helpers::SyncCell<[uint8_t; 256]> = php_zend_helpers::SyncCell::new([
     0 as ::core::ffi::c_int as uint8_t,
     1 as ::core::ffi::c_int as uint8_t,
     2 as ::core::ffi::c_int as uint8_t,
@@ -12167,7 +12167,7 @@ static mut zend_user_opcodes: [uint8_t; 256] = [
     253 as ::core::ffi::c_int as uint8_t,
     254 as ::core::ffi::c_int as uint8_t,
     255 as ::core::ffi::c_int as uint8_t,
-];
+]);
 pub const SPEC_START_MASK: ::core::ffi::c_int = 0xffff as ::core::ffi::c_int;
 pub const SPEC_EXTRA_MASK: ::core::ffi::c_uint = 0xfffc0000 as ::core::ffi::c_uint;
 pub const SPEC_RULE_OP1: ::core::ffi::c_int = 0x10000 as ::core::ffi::c_int;
@@ -18506,7 +18506,7 @@ unsafe fn ZEND_USER_OPCODE_SPEC_HANDLER(
 ) -> *const zend_op {
     let mut ret: ::core::ffi::c_int = 0;
     (*execute_data).opline = opline as *const zend_op;
-    ret = zend_user_opcode_handlers[(*opline).opcode as usize].expect("non-null function pointer")(
+    ret = (*zend_user_opcode_handlers.as_ptr())[(*opline).opcode as usize].expect("non-null function pointer")(
         execute_data as *mut zend_execute_data,
     );
     opline = (*execute_data).opline as *const zend_op;
@@ -176614,7 +176614,7 @@ unsafe fn zend_vm_get_opcode_handler(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_vm_set_opcode_handler(mut op: *mut zend_op) {
-    let mut opcode: uint8_t = zend_user_opcodes[(*op).opcode as usize];
+    let mut opcode: uint8_t = (*zend_user_opcodes.as_ptr())[(*op).opcode as usize];
     if crate::zend_type_core::flags_any_set(*zend_spec_handlers.get().offset((*op).opcode as isize), SPEC_RULE_COMMUTATIVE as uint32_t) {
         if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
             zend_swap_operands(&mut *(op));
@@ -176632,7 +176632,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
     mut op2_info: uint32_t,
     mut res_info: uint32_t,
 ) {
-    let mut opcode: uint8_t = zend_user_opcodes[(*op).opcode as usize];
+    let mut opcode: uint8_t = (*zend_user_opcodes.as_ptr())[(*op).opcode as usize];
     let mut spec: uint32_t = *zend_spec_handlers.get().offset(opcode as isize);
     match opcode as ::core::ffi::c_int {
         ZEND_ADD => {

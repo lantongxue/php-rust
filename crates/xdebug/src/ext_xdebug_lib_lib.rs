@@ -617,7 +617,7 @@ unsafe fn xdebug_lib_set_mode_item(
     if strncmp(mode, b"off\0" as *const u8 as *const ::core::ffi::c_char, len as size_t)
         == 0 as ::core::ffi::c_int
     {
-        xdebug_global_mode |= XDEBUG_MODE_OFF;
+        xdebug_global_mode.set(xdebug_global_mode.get() | (XDEBUG_MODE_OFF));
         return 1 as ::core::ffi::c_int;
     }
     if strncmp(
@@ -626,7 +626,7 @@ unsafe fn xdebug_lib_set_mode_item(
         len as size_t,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_global_mode |= XDEBUG_MODE_DEVELOP;
+        xdebug_global_mode.set(xdebug_global_mode.get() | (XDEBUG_MODE_DEVELOP));
         return 1 as ::core::ffi::c_int;
     }
     if strncmp(
@@ -635,7 +635,7 @@ unsafe fn xdebug_lib_set_mode_item(
         len as size_t,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_global_mode |= XDEBUG_MODE_COVERAGE;
+        xdebug_global_mode.set(xdebug_global_mode.get() | (XDEBUG_MODE_COVERAGE));
         return 1 as ::core::ffi::c_int;
     }
     if strncmp(
@@ -644,7 +644,7 @@ unsafe fn xdebug_lib_set_mode_item(
         len as size_t,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_global_mode |= XDEBUG_MODE_STEP_DEBUG;
+        xdebug_global_mode.set(xdebug_global_mode.get() | (XDEBUG_MODE_STEP_DEBUG));
         return 1 as ::core::ffi::c_int;
     }
     if strncmp(
@@ -653,7 +653,7 @@ unsafe fn xdebug_lib_set_mode_item(
         len as size_t,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_global_mode |= XDEBUG_MODE_GCSTATS;
+        xdebug_global_mode.set(xdebug_global_mode.get() | (XDEBUG_MODE_GCSTATS));
         return 1 as ::core::ffi::c_int;
     }
     if strncmp(
@@ -662,7 +662,7 @@ unsafe fn xdebug_lib_set_mode_item(
         len as size_t,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_global_mode |= XDEBUG_MODE_PROFILING;
+        xdebug_global_mode.set(xdebug_global_mode.get() | (XDEBUG_MODE_PROFILING));
         return 1 as ::core::ffi::c_int;
     }
     if strncmp(
@@ -671,7 +671,7 @@ unsafe fn xdebug_lib_set_mode_item(
         len as size_t,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_global_mode |= XDEBUG_MODE_TRACING;
+        xdebug_global_mode.set(xdebug_global_mode.get() | (XDEBUG_MODE_TRACING));
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
@@ -684,7 +684,7 @@ unsafe fn xdebug_lib_set_mode_from_setting(
         ::core::ffi::c_char,
     >();
     let mut errors: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    xdebug_global_mode = 0 as ::core::ffi::c_int;
+    xdebug_global_mode.set(0 as ::core::ffi::c_int);
     comma = strchr(mode_ptr, ',' as i32);
     while php_zend_type_core::ptr_is_present(comma.is_null()) {
         errors
@@ -814,7 +814,7 @@ pub unsafe fn xdebug_lib_start_with_request(
         == XDEBUG_START_WITH_REQUEST_DEFAULT
     {
         if for_mode == XDEBUG_MODE_PROFILING
-            && (if xdebug_global_mode
+            && (if xdebug_global_mode.get()
                 & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
             {
                 1 as ::core::ffi::c_int
@@ -1141,7 +1141,7 @@ unsafe fn trigger_enabled(
     );
     trigger_value = xdebug_lib_find_in_globals(trigger_name, &raw mut found_in_global);
     if php_zend_type_core::ptr_is_absent(trigger_value.is_null()) {
-        if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
+        if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
@@ -1151,7 +1151,7 @@ unsafe fn trigger_enabled(
         {
             trigger_name = b"XDEBUG_PROFILE\0" as *const u8
                 as *const ::core::ffi::c_char;
-        } else if (if xdebug_global_mode
+        } else if (if xdebug_global_mode.get()
             & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
         {
             1 as ::core::ffi::c_int
@@ -1160,7 +1160,7 @@ unsafe fn trigger_enabled(
         }) != 0 && for_mode == XDEBUG_MODE_TRACING
         {
             trigger_name = b"XDEBUG_TRACE\0" as *const u8 as *const ::core::ffi::c_char;
-        } else if (if xdebug_global_mode
+        } else if (if xdebug_global_mode.get()
             & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
         {
             1 as ::core::ffi::c_int
@@ -1238,14 +1238,14 @@ unsafe fn is_mode_trigger_and_enabled(
     if xdebug_globals.globals.library.start_with_request
         == XDEBUG_START_WITH_REQUEST_DEFAULT
     {
-        if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+        if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
         } else {
             0 as ::core::ffi::c_int
         }) != 0
-            || (if xdebug_global_mode
+            || (if xdebug_global_mode.get()
                 & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
             {
                 1 as ::core::ffi::c_int

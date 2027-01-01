@@ -531,7 +531,7 @@ pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::c_int;
 static xdebug_orig_post_startup_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub static zend_xdebug_initialised: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
-pub static mut xdebug_global_mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub static xdebug_global_mode: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 pub static xdebug_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
@@ -3045,7 +3045,7 @@ pub unsafe fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     );
     xdebug_init_library_globals(&raw mut (*xg).globals.library);
     xdebug_init_base_globals(&raw mut (*xg).globals.base);
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3054,7 +3054,7 @@ pub unsafe fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     {
         xdebug_init_coverage_globals(&raw mut (*xg).globals.coverage);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3063,7 +3063,7 @@ pub unsafe fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     {
         xdebug_init_debugger_globals(&raw mut (*xg).globals.debugger);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3072,7 +3072,7 @@ pub unsafe fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     {
         xdebug_init_develop_globals(&raw mut (*xg).globals.develop);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3081,7 +3081,7 @@ pub unsafe fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     {
         xdebug_init_profiler_globals(&raw mut (*xg).globals.profiler);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3090,7 +3090,7 @@ pub unsafe fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     {
         xdebug_init_gc_stats_globals(&raw mut (*xg).globals.gc_stats);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3101,7 +3101,7 @@ pub unsafe fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     }
 }
 unsafe fn php_xdebug_shutdown_globals(mut xg: *mut zend_xdebug_globals) {
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3268,12 +3268,12 @@ pub unsafe fn zm_startup_xdebug(
     if xdebug_lib_set_mode(xdebug_globals.settings.library.requested_mode) == 0 {
         xdebug_lib_set_mode(b"develop\0" as *const u8 as *const ::core::ffi::c_char);
     }
-    if xdebug_global_mode == XDEBUG_MODE_OFF {
+    if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return SUCCESS;
     }
     xdebug_library_minit();
     xdebug_base_minit(type_0, module_number);
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3282,7 +3282,7 @@ pub unsafe fn zm_startup_xdebug(
     {
         xdebug_debugger_minit();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3291,7 +3291,7 @@ pub unsafe fn zm_startup_xdebug(
     {
         xdebug_develop_minit(type_0, module_number);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3300,7 +3300,7 @@ pub unsafe fn zm_startup_xdebug(
     {
         xdebug_gcstats_minit();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3309,7 +3309,7 @@ pub unsafe fn zm_startup_xdebug(
     {
         xdebug_profiler_minit();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3318,13 +3318,13 @@ pub unsafe fn zm_startup_xdebug(
     {
         xdebug_tracing_minit(type_0, module_number);
     }
-    if (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
         0 as ::core::ffi::c_int
     }) != 0
-        || (if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
+        || (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int
             != 0
         {
             1 as ::core::ffi::c_int
@@ -3340,7 +3340,7 @@ pub unsafe fn zm_startup_xdebug(
             ),
         );
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3362,10 +3362,10 @@ pub unsafe fn zm_shutdown_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if xdebug_global_mode == XDEBUG_MODE_OFF {
+    if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return SUCCESS;
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3374,7 +3374,7 @@ pub unsafe fn zm_shutdown_xdebug(
     {
         xdebug_gcstats_mshutdown();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3439,12 +3439,12 @@ pub unsafe fn zm_activate_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if xdebug_global_mode == XDEBUG_MODE_OFF {
+    if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return SUCCESS;
     }
     xdebug_env_config();
     xdebug_library_rinit();
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3453,7 +3453,7 @@ pub unsafe fn zm_activate_xdebug(
     {
         xdebug_coverage_rinit();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3469,7 +3469,7 @@ pub unsafe fn zm_activate_xdebug(
             );
         }
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3478,7 +3478,7 @@ pub unsafe fn zm_activate_xdebug(
     {
         xdebug_develop_rinit();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3487,7 +3487,7 @@ pub unsafe fn zm_activate_xdebug(
     {
         xdebug_gcstats_rinit();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3496,7 +3496,7 @@ pub unsafe fn zm_activate_xdebug(
     {
         xdebug_profiler_rinit();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3512,10 +3512,10 @@ pub unsafe fn zm_activate_xdebug(
     return SUCCESS;
 }
 pub unsafe fn zm_post_zend_deactivate_xdebug() -> zend_result {
-    if xdebug_global_mode == XDEBUG_MODE_OFF {
+    if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return SUCCESS;
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3524,7 +3524,7 @@ pub unsafe fn zm_post_zend_deactivate_xdebug() -> zend_result {
     {
         xdebug_coverage_post_deactivate();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3533,7 +3533,7 @@ pub unsafe fn zm_post_zend_deactivate_xdebug() -> zend_result {
     {
         xdebug_debugger_post_deactivate();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3542,7 +3542,7 @@ pub unsafe fn zm_post_zend_deactivate_xdebug() -> zend_result {
     {
         xdebug_develop_post_deactivate();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3551,7 +3551,7 @@ pub unsafe fn zm_post_zend_deactivate_xdebug() -> zend_result {
     {
         xdebug_profiler_post_deactivate();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3568,10 +3568,10 @@ pub unsafe fn zm_deactivate_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if xdebug_global_mode == XDEBUG_MODE_OFF {
+    if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return SUCCESS;
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3580,7 +3580,7 @@ pub unsafe fn zm_deactivate_xdebug(
     {
         xdebug_develop_rshutdown();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3603,7 +3603,7 @@ pub unsafe fn zm_info_xdebug(mut zend_module: *mut zend_module_entry) {
         );
         php_info_print_table_end();
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3617,7 +3617,7 @@ pub unsafe fn zm_info_xdebug(mut zend_module: *mut zend_module_entry) {
 pub unsafe fn xdebug_statement_call(mut frame: *mut zend_execute_data) {
     let mut op_array: *mut zend_op_array = &raw mut (*(*frame).func).op_array;
     let mut lineno: ::core::ffi::c_int = 0;
-    if xdebug_global_mode == XDEBUG_MODE_OFF {
+    if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return;
     }
     if php_zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
@@ -3625,7 +3625,7 @@ pub unsafe fn xdebug_statement_call(mut frame: *mut zend_execute_data) {
     }
     lineno = (*(*executor_globals.current_execute_data).opline).lineno
         as ::core::ffi::c_int;
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3634,7 +3634,7 @@ pub unsafe fn xdebug_statement_call(mut frame: *mut zend_execute_data) {
     {
         xdebug_coverage_count_line_if_active(op_array, (*op_array).filename, lineno);
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3676,10 +3676,10 @@ pub unsafe fn xdebug_zend_shutdown(mut extension: *mut zend_extension) {
     xdebug_library_zend_shutdown();
 }
 pub unsafe fn xdebug_init_oparray(mut op_array: *mut zend_op_array) {
-    if xdebug_global_mode == XDEBUG_MODE_OFF {
+    if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return;
     }
-    if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
+    if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
     } else {
@@ -3689,11 +3689,11 @@ pub unsafe fn xdebug_init_oparray(mut op_array: *mut zend_op_array) {
         xdebug_coverage_init_oparray(op_array);
     }
 }
-pub static mut extension_version_info: zend_extension_version_info = _zend_extension_version_info {
+pub static extension_version_info: php_zend_helpers::SyncCell<zend_extension_version_info> = php_zend_helpers::SyncCell::new(_zend_extension_version_info {
     zend_extension_api_no: ZEND_EXTENSION_API_NO,
     build_id: b"API420250925,NTS\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char,
-};
+});
 pub static zend_extension_entry: php_zend_helpers::SyncStatic<zend_extension> = php_zend_helpers::SyncStatic({
     _zend_extension {
         name: XDEBUG_NAME.as_ptr() as *mut ::core::ffi::c_char,
