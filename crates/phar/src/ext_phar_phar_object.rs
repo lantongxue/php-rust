@@ -1,3 +1,5 @@
+use php_zend_core::zend_interfaces::zend_ce_arrayaccess;
+use php_zend_core::zend_compile::zend_compile_file;
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_UnexpectedValueException;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_interfaces::zend_ce_traversable;
@@ -182,14 +184,12 @@ extern "C" {
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    static mut zend_ce_arrayaccess: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1380,7 +1380,7 @@ unsafe fn phar_file_action(
                         );
                     }
                 }
-                new_op_array = zend_compile_file
+                new_op_array = php_zend_helpers::transmute_const::<_, php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>>(zend_compile_file.get())
                     .expect(
                         "non-null function pointer",
                     )(&raw mut file_handle, ZEND_REQUIRE);
@@ -11437,12 +11437,12 @@ pub unsafe fn phar_object_init() {
     phar_ce_archive.set(register_class_Phar(
         spl_ce_RecursiveDirectoryIterator.get(),
         zend_ce_countable.get(),
-        zend_ce_arrayaccess,
+        zend_ce_arrayaccess.get(),
     ));
     phar_ce_data.set(register_class_PharData(
         spl_ce_RecursiveDirectoryIterator.get(),
         zend_ce_countable.get(),
-        zend_ce_arrayaccess,
+        zend_ce_arrayaccess.get(),
     ));
     phar_ce_entry.set(register_class_PharFileInfo(spl_ce_SplFileInfo.get()));
 }

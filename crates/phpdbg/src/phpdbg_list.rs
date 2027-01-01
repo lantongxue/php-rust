@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::zend_compile_string;
+use php_zend_core::zend_compile::zend_compile_file;
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
@@ -78,8 +80,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn phpdbg_get_param_type(_: *const phpdbg_param_t) -> *const ::core::ffi::c_char;
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1663,28 +1663,24 @@ pub unsafe fn phpdbg_compile_string(
     return op_array;
 }
 pub unsafe fn phpdbg_init_list() {
-    (*phpdbg_globals.as_ptr()).compile_file = php_zend_helpers::transmute_const(zend_compile_file)
+    (*phpdbg_globals.as_ptr()).compile_file = php_zend_helpers::transmute_const(zend_compile_file.get())
        ;
-    (*phpdbg_globals.as_ptr()).compile_string = php_zend_helpers::transmute_const(zend_compile_string);
-    zend_compile_file = Some(
-        phpdbg_compile_file
-           ,
-    )
-       ;
-    zend_compile_string = Some(
+    (*phpdbg_globals.as_ptr()).compile_string = php_zend_helpers::transmute_const(zend_compile_string.get());
+    zend_compile_file.set(php_zend_helpers::transmute_const(Some(
+        phpdbg_compile_file,
+    )));
+    zend_compile_string.set(Some(
         phpdbg_compile_string
            ,
     )
-       ;
+       );
 }
 pub unsafe fn phpdbg_list_update() {
-    (*phpdbg_globals.as_ptr()).init_compile_file = php_zend_helpers::transmute_const(zend_compile_file)
+    (*phpdbg_globals.as_ptr()).init_compile_file = php_zend_helpers::transmute_const(zend_compile_file.get())
        ;
-    zend_compile_file = Some(
-        phpdbg_init_compile_file
-           ,
-    )
-       ;
+    zend_compile_file.set(php_zend_helpers::transmute_const(Some(
+        phpdbg_init_compile_file,
+    )));
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

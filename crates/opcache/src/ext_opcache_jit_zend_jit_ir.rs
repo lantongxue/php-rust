@@ -70,6 +70,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_execute_API::zend_execute_internal;
 use php_zend_core::zend_execute_API::zend_execute_ex;
 use php_zend_core::zend_exceptions::zend_ce_division_by_zero_error;
 use php_zend_core::zend_exceptions::zend_ce_arithmetic_error;
@@ -17584,7 +17585,7 @@ pub unsafe fn zend_jit_status(ret: *mut zval) {
 // ---- zend_jit_leave_func_helper. Real externs:
 // ---- zend_fcall_interrupt,
 // ---- zend_free_extra_named_params,
-// ---- zend_execute_internal, zend_get_func_info,
+// ---- zend_execute_internal.get(), zend_get_func_info,
 // ---- zend_missing_arg_error,
 // ---- zval_update_constant_ex,
 // ---- zend_free_compiled_variables,
@@ -17649,8 +17650,6 @@ extern "C" {
         ce: *mut *mut zend_class_entry,
         ce_is_instanceof: *mut bool,
     ) -> u32;
-    static mut zend_execute_internal:
-        php_zend_layout::OptRustFn2<*mut c_void, *mut zval, ()>;
 }
 
 // zend_jit_deprecated_helper real body: round 601 vm_helpers module.
@@ -17991,7 +17990,7 @@ pub unsafe fn zend_jit_needs_arg_dtor(
 //     zend_fcall_interrupt (zend_execute.h:627,
 //     address only), zend_free_extra_named_params
 //     (zend_execute.h:449, address only),
-//     zend_execute_internal (zend_execute.h:35,
+//     zend_execute_internal.get() (zend_execute.h:35,
 //     static mut Option<unsafe extern "C" fn
 //     (*mut c_void, *mut zval)>, zend_interrupt_
 //     function shape; tested and address taken),
@@ -19088,15 +19087,15 @@ pub unsafe fn zend_jit_do_fcall(
 
         zend_jit_reset_last_valid_opline(jit);
 
-        // JIT: (zend_execute_internal ? zend_execute_internal : fbc->internal_function.handler)(call, ret);
+        // JIT: (zend_execute_internal.get() ? zend_execute_internal : fbc->internal_function.handler)(call, ret);
         let res_ref = jit_zval_addr(jit, res_addr);
-        if zend_execute_internal.is_some() {
+        if (*zend_execute_internal.as_ptr()).is_some() {
             // ir_CALL_2(IR_VOID,
-            //   ir_CONST_FUNC(zend_execute_internal),
+            //   ir_CONST_FUNC(zend_execute_internal.get()),
             //   rx, res_ref) right-to-left.
             let f = jit_const_func(
                 jit,
-                zend_execute_internal.map(|f| f as usize).unwrap_or(0),
+                (*zend_execute_internal.as_ptr()).map(|f| f as usize).unwrap_or(0),
                 0,
             );
             _ir_call_2(jctx(jit), IR_VOID as ir_type, f, rx, res_ref);

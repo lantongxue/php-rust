@@ -1,3 +1,6 @@
+use php_zend_core::zend_execute_API::zend_execute_ex;
+use php_zend_core::zend_compile::zend_compile_string;
+use php_zend_core::zend_compile::zend_compile_file;
 use php_c2rust_main::main_output::output_globals;
 use crate::phpdbg_help::phpdbg_do_help;
 // Round 550: sapi/phpdbg TU translated mechanically with
@@ -197,15 +200,12 @@ extern "C" {
         __fmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_register_module_ex(
         module: *mut zend_module_entry,
         module_type: ::core::ffi::c_int,
     ) -> *mut zend_module_entry;
     fn zend_startup_module_ex(module: *mut zend_module_entry) -> zend_result;
     fn zend_rebuild_symbol_table() -> *mut zend_array;
-    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn zend_eval_stringl(
         str: *const ::core::ffi::c_char,
@@ -2228,7 +2228,7 @@ pub unsafe fn phpdbg_do_stdin(
 pub unsafe fn phpdbg_compile_stdin(
     mut code: *mut zend_string,
 ) -> ::core::ffi::c_int {
-    (*phpdbg_globals.as_ptr()).ops = zend_compile_string
+    (*phpdbg_globals.as_ptr()).ops = zend_compile_string.get()
         .expect(
             "non-null function pointer",
         )(
@@ -2326,7 +2326,7 @@ pub unsafe fn phpdbg_compile() -> ::core::ffi::c_int {
             as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
         (*compiler_globals.as_ptr()).skip_shebang = true;
-        (*phpdbg_globals.as_ptr()).ops = zend_compile_file
+        (*phpdbg_globals.as_ptr()).ops = php_zend_helpers::transmute_const::<_, php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>>(zend_compile_file.get())
             .expect("non-null function pointer")(&raw mut fh, ZEND_INCLUDE);
         zend_destroy_file_handle((&raw mut fh) as *mut _);
         if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
@@ -4906,12 +4906,12 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
             && (*(*(*execute_data).call).func).type_0 as ::core::ffi::c_int
                 == ZEND_USER_FUNCTION
         {
-            zend_execute_ex = Some(php_zend_helpers::transmute_const(execute_ex as *const ()));
+            zend_execute_ex.set(Some(php_zend_helpers::transmute_const(execute_ex as *const ())));
         }
         (*phpdbg_globals.as_ptr()).vmret = zend_vm_call_opcode_handler(execute_data);
-        zend_execute_ex = Some(
+        zend_execute_ex.set(Some(
             phpdbg_execute_ex,
-        );
+        ));
         if (*phpdbg_globals.as_ptr()).vmret != 0 as ::core::ffi::c_int {
             if (*phpdbg_globals.as_ptr()).vmret < 0 as ::core::ffi::c_int {
                 (*phpdbg_globals.as_ptr()).in_execution = original_in_execution;

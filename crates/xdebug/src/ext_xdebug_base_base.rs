@@ -1,3 +1,7 @@
+use php_zend_core::zend_API::module_registry;
+use php_zend_core::zend_execute_API::zend_execute_internal;
+use php_zend_core::zend_execute_API::zend_execute_ex;
+use php_zend_core::zend_compile::zend_compile_file;
 use php_zend_core::zend::zend_error_cb;
 use php_zend_core::zend_exceptions::zend_throw_exception_hook;
 use php_zend_core::zend_exceptions::zend_ce_error;
@@ -125,10 +129,6 @@ extern "C" {
         lineno: ::core::ffi::c_int,
     );
     fn xdebug_control_socket_dispatch();
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut module_registry: HashTable;
-    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     static zend_pass_function: zend_internal_function;
 }
 pub type size_t = usize;
@@ -1855,7 +1855,7 @@ unsafe fn check_soap_call(
         && zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == IS_OBJECT
         && !zend_hash_str_find_ptr(
-                &raw mut module_registry,
+                module_registry.as_ptr(),
                 b"soap\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -2310,10 +2310,10 @@ pub unsafe fn xdebug_base_minit(
                ,
         ),
     );
-    xdebug_old_execute_ex.set(zend_execute_ex);
-    zend_execute_ex = Some(
+    xdebug_old_execute_ex.set(zend_execute_ex.get());
+    zend_execute_ex.set(Some(
         xdebug_execute_ex,
-    );
+    ));
     (*xdebug_globals.as_ptr()).globals.base.error_reporting_override = 0 as zend_long;
     (*xdebug_globals.as_ptr()).globals.base.error_reporting_overridden = 0 as ::core::ffi::c_int
         != 0;
@@ -2336,12 +2336,10 @@ pub unsafe fn xdebug_base_minit(
 }
 
 pub unsafe fn xdebug_base_post_startup() {
-    old_compile_file.set(zend_compile_file);
-    zend_compile_file = Some(
-        xdebug_compile_file
-           ,
-    )
-       ;
+    old_compile_file.set(php_zend_helpers::transmute_const(zend_compile_file.get()));
+    zend_compile_file.set(php_zend_helpers::transmute_const(Some(
+        xdebug_compile_file,
+    )));
 }
 
 extern "C" {

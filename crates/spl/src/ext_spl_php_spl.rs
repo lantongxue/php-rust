@@ -7,6 +7,8 @@
     unused_mut
 )]
 #![feature(core_intrinsics, extern_types, raw_ref_op)]
+use php_zend_core::zend_execute_API::zend_autoload;
+use php_zend_core::zend_compile::zend_compile_file;
 use crate::ext_spl_exceptions::spl_ce_UnexpectedValueException;
 // Opaque C types (round 14): c2rust emitted these as extern
 // types, which need nightly `extern_types`. They are only ever
@@ -200,9 +202,6 @@ extern "C" {
         handle: *mut zend_file_handle,
         mode: ::core::ffi::c_int,
     ) -> zend_result;
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut zend_autoload:
-        php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry>;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1296,7 +1295,7 @@ unsafe fn spl_autoload(
         )
         .is_null()
         {
-            new_op_array = zend_compile_file.expect("non-null function pointer")(
+            new_op_array = php_zend_helpers::transmute_const::<_, php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>>(zend_compile_file.get()).expect("non-null function pointer")(
                 &raw mut file_handle,
                 ZEND_REQUIRE,
             );
@@ -3571,11 +3570,11 @@ pub unsafe fn zm_startup_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_autoload = Some(
+    zend_autoload.set(Some(
         spl_perform_autoload
            ,
     )
-       ;
+       );
     zm_startup_spl_exceptions(type_0, module_number);
     zm_startup_spl_iterators(type_0, module_number);
     zm_startup_spl_array(type_0, module_number);
