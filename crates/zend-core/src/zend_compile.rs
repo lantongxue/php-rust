@@ -23260,7 +23260,7 @@ unsafe fn zend_observer_function_declared_notify(
     mut op_array: *mut zend_op_array,
     mut name: *mut zend_string,
 ) {
-    if zend_observer_function_declared_observed {
+    if zend_observer_function_declared_observed.get() {
         _zend_observer_function_declared_notify(op_array, name);
     }
 }

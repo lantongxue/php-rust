@@ -647,7 +647,7 @@ pub unsafe fn sapi_cgi_log_message(
     );
 }
 
-/// The original php_import_environment_variables, saved before
+/// The original php_import_environment_variables.get(), saved before
 /// the CGI override is installed (cgi_main.c:1978-1980).
 static mut ORIG_IMPORT_ENV: Option<
     unsafe extern "C" fn(*mut crate::main_variables::zval),
@@ -769,10 +769,9 @@ unsafe fn cgi_php_load_env_var(
 /// harness calls this in CGI mode before php_hash_environment.
 pub unsafe fn install_import_env_override() {
     if ORIG_IMPORT_ENV.is_none() {
-        ORIG_IMPORT_ENV = php_zend_helpers::transmute_const(crate::main_variables::php_import_environment_variables);
+        ORIG_IMPORT_ENV = php_zend_helpers::transmute_const(crate::main_variables::php_import_environment_variables.get());
     }
-    crate::main_variables::php_import_environment_variables =
-        Some(cgi_import_environment_variables);
+    crate::main_variables::php_import_environment_variables.set(Some(cgi_import_environment_variables));
 }
 
 /// sapi_cgi_register_variables (cgi_main.c:649-753): import the
@@ -782,7 +781,7 @@ pub unsafe fn sapi_cgi_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
     if let Some(import_env) =
-        crate::main_variables::php_import_environment_variables
+        crate::main_variables::php_import_environment_variables.get()
     {
         import_env(std::mem::transmute(track_vars_array));
     }

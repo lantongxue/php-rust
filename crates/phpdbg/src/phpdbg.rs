@@ -2647,7 +2647,7 @@ unsafe fn php_sapi_phpdbg_register_vars(mut track_vars_array: *mut zval) {
     let mut len: size_t = 0;
     let mut docroot: *mut ::core::ffi::c_char = b"\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-    php_import_environment_variables
+    php_import_environment_variables.get()
         .expect("non-null function pointer")(track_vars_array as *mut zval);
     if php_zend_type_core::ptr_is_present(phpdbg_globals.exec.is_null()) {
         len = phpdbg_globals.exec_len;
@@ -2973,7 +2973,7 @@ pub unsafe fn phpdbg_register_file_handles() {
     zend_hash_del(executor_globals.zend_constants, ec.name as *mut zend_string);
     zend_register_constant(&raw mut ec);
 }
-static mut phpdbg_sapi_module: sapi_module_struct = {
+static phpdbg_sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zend_helpers::SyncCell::new({
     _sapi_module_struct {
         name: b"phpdbg\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -3050,7 +3050,7 @@ static mut phpdbg_sapi_module: sapi_module_struct = {
         input_filter_init: None,
         pre_request_init: None,
     }
-};
+});
 static mut OPTIONS: [opt_struct; 19] = [
     _opt_struct {
         opt_char: 'c' as i32 as ::core::ffi::c_char,
@@ -3336,7 +3336,7 @@ unsafe fn main_0(
     mut argv: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut current_block: u64;
-    let mut phpdbg: *mut sapi_module_struct = &raw mut phpdbg_sapi_module;
+    let mut phpdbg: *mut sapi_module_struct = phpdbg_sapi_module.as_ptr();
     let mut sapi_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -3642,7 +3642,7 @@ unsafe fn main_0(
                     phpdbg_do_help_cmd(exec);
                 } else if show_version {
                     let mut version_info: *mut ::core::ffi::c_char = php_get_version(
-                        &raw mut phpdbg_sapi_module,
+                        phpdbg_sapi_module.as_ptr(),
                     );
                     let mut prepended_version_info: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,

@@ -8341,7 +8341,7 @@ pub unsafe fn zm_startup_session(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     
-    if PHP_C2RUST_REAL_STARTUP {
+    if PHP_C2RUST_REAL_STARTUP.get() {
         zm_globals_ctor_ps(&raw mut ps_globals);
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
@@ -8367,12 +8367,12 @@ pub unsafe fn zm_startup_session(
     ps_globals.session_status = php_session_none;
     // Round 489: REGISTER_INI_ENTRIES stripped; harness registers
     // the ini table Once (round-20 pattern).
-    php_session_rfc1867_orig_callback.set(php_rfc1867_callback);
-    php_rfc1867_callback = Some(
+    php_session_rfc1867_orig_callback.set(php_rfc1867_callback.get());
+    php_rfc1867_callback.set(Some(
         php_session_rfc1867_callback
            ,
     )
-       ;
+       );
     php_session_iface_entry.set(register_class_SessionHandlerInterface());
     php_session_id_iface_entry.set(register_class_SessionIdInterface());
     php_session_update_timestamp_iface_entry.set(register_class_SessionUpdateTimestampHandlerInterface());
@@ -8389,13 +8389,13 @@ pub unsafe fn zm_shutdown_session(
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
     php_session_rfc1867_orig_callback.set(None);
-    if php_rfc1867_callback
+    if php_rfc1867_callback.get()
         == Some(
             php_session_rfc1867_callback
                ,
         )
     {
-        php_rfc1867_callback = None;
+        php_rfc1867_callback.set(None);
     }
     ps_serializers[PREDEFINED_SERIALIZERS as usize].name = ::core::ptr::null::<
         ::core::ffi::c_char,

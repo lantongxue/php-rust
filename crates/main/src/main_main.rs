@@ -1952,7 +1952,7 @@ pub unsafe fn php_get_output_encoding() -> *const ::core::ffi::c_char {
     }
     return b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char;
 }
-pub static mut php_internal_encoding_changed: php_zend_layout::OptRustFn0<()> = None;
+pub static php_internal_encoding_changed: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<()>> = php_zend_helpers::SyncCell::new(None);
 unsafe fn OnUpdateDefaultCharset(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1976,8 +1976,8 @@ unsafe fn OnUpdateDefaultCharset(
         return FAILURE as ::core::ffi::c_int;
     }
     OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
-    if php_internal_encoding_changed.is_some() {
-        php_internal_encoding_changed.expect("non-null function pointer")();
+    if (*php_internal_encoding_changed.as_ptr()).is_some() {
+        (*php_internal_encoding_changed.as_ptr()).expect("non-null function pointer")();
     }
     php_zend_type_core::ptr_is_present(new_value.is_null());
     return SUCCESS as ::core::ffi::c_int;
@@ -2015,8 +2015,8 @@ unsafe fn OnUpdateInternalEncoding(
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
-    if php_internal_encoding_changed.is_some() {
-        php_internal_encoding_changed.expect("non-null function pointer")();
+    if (*php_internal_encoding_changed.as_ptr()).is_some() {
+        (*php_internal_encoding_changed.as_ptr()).expect("non-null function pointer")();
     }
     php_zend_type_core::ptr_is_present(new_value.is_null());
     return SUCCESS as ::core::ffi::c_int;
@@ -4883,7 +4883,7 @@ unsafe fn php_free_request_globals() {
     executor_globals.lineno_override = -(1 as ::core::ffi::c_int) as zend_long;
 }
 // Round 18: made pub — the harness wires this to
-// zend_message_dispatcher_p (the zend_startup equivalent,
+// zend_message_dispatcher_p.get() (the zend_startup equivalent,
 // Zend/zend.c:968).
 pub unsafe fn php_message_handler_for_zend(
     mut message: zend_long,
@@ -5427,12 +5427,12 @@ pub unsafe fn php_module_startup(
     zend_reset_lc_ctype_locale();
     zend_update_current_locale();
     tzset();
-    le_index_ptr = zend_register_list_destructors_ex(
+    le_index_ptr.set(zend_register_list_destructors_ex(
         None,
         None,
         b"index pointer\0" as *const u8 as *const ::core::ffi::c_char,
         0 as ::core::ffi::c_int,
-    );
+    ));
     php_binary_init();
     register_main_symbols(module_number);
     zend_stream_init();
@@ -5650,9 +5650,9 @@ pub unsafe fn php_module_shutdown() {
     );
     php_output_shutdown();
     zend_interned_strings_dtor();
-    if zend_post_shutdown_cb.is_some() {
-        let mut cb: php_zend_layout::OptRustFn0<()> = zend_post_shutdown_cb;
-        zend_post_shutdown_cb = None;
+    if (*zend_post_shutdown_cb.as_ptr()).is_some() {
+        let mut cb: php_zend_layout::OptRustFn0<()> = zend_post_shutdown_cb.get();
+        zend_post_shutdown_cb.set(None);
         cb.expect("non-null function pointer")();
     }
     module_initialized = false_0 != 0;

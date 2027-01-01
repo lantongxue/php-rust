@@ -585,7 +585,7 @@ pub unsafe fn xdebug_trace_flamegraph_function_exit(
     );
     free(str.d as *mut ::core::ffi::c_void);
 }
-pub static mut xdebug_trace_handler_flamegraph_cost: xdebug_trace_handler_t = {
+pub static xdebug_trace_handler_flamegraph_cost: php_zend_helpers::SyncCell<xdebug_trace_handler_t> = php_zend_helpers::SyncCell::new({
     xdebug_trace_handler_t {
         init: Some(
             xdebug_trace_flamegraph_init_cost
@@ -613,8 +613,8 @@ pub static mut xdebug_trace_handler_flamegraph_cost: xdebug_trace_handler_t = {
         generator_return_value: None,
         assignment: None,
     }
-};
-pub static mut xdebug_trace_handler_flamegraph_mem: xdebug_trace_handler_t = {
+});
+pub static xdebug_trace_handler_flamegraph_mem: php_zend_helpers::SyncCell<xdebug_trace_handler_t> = php_zend_helpers::SyncCell::new({
     xdebug_trace_handler_t {
         init: Some(
             xdebug_trace_flamegraph_init_mem
@@ -642,7 +642,7 @@ pub static mut xdebug_trace_handler_flamegraph_mem: xdebug_trace_handler_t = {
         generator_return_value: None,
         assignment: None,
     }
-};
+});
 pub const XDEBUG_SHOW_FNAME_ADD_FILE_NAME: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

@@ -1195,8 +1195,8 @@ unsafe fn xdebug_print_php_section() {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Loaded Configuration File\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present(php_ini_opened_path.is_null()) {
-            php_ini_opened_path as *const ::core::ffi::c_char
+        if php_zend_type_core::ptr_is_present((*php_ini_opened_path.as_ptr()).is_null()) {
+            php_ini_opened_path.get() as *const ::core::ffi::c_char
         } else {
             b"(none)\0" as *const u8 as *const ::core::ffi::c_char
         },
@@ -1205,8 +1205,8 @@ unsafe fn xdebug_print_php_section() {
         2 as ::core::ffi::c_int,
         b"Scan this dir for additional .ini files\0" as *const u8
             as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present(php_ini_scanned_path.is_null()) {
-            php_ini_scanned_path as *const ::core::ffi::c_char
+        if php_zend_type_core::ptr_is_present((*php_ini_scanned_path.as_ptr()).is_null()) {
+            php_ini_scanned_path.get() as *const ::core::ffi::c_char
         } else {
             b"(none)\0" as *const u8 as *const ::core::ffi::c_char
         },

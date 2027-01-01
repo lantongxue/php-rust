@@ -1720,7 +1720,7 @@ pub unsafe fn zm_startup_odbc(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     
-    if PHP_C2RUST_REAL_STARTUP {
+    if PHP_C2RUST_REAL_STARTUP.get() {
         zm_globals_ctor_odbc(&raw mut odbc_globals);
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,

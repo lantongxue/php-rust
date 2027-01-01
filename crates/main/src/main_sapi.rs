@@ -395,7 +395,7 @@ pub unsafe fn php_register_internal_extensions() -> c_int {
 // MSHUTDOWN+MINIT cycles in one process, where those guards
 // must not skip re-initialisation (soap's encoding hashes
 // are destroyed by MSHUTDOWN and rebuilt by MINIT in C).
-pub static mut PHP_C2RUST_REAL_STARTUP: bool = false;
+pub static PHP_C2RUST_REAL_STARTUP: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 
 // Round 551: main/SAPI.c sapi_add_request_header, needed by
 // fpm_main's apache_request_headers (the CLI/CGI paths never

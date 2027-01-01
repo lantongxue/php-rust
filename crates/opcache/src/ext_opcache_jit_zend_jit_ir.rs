@@ -3295,7 +3295,7 @@ extern "C" {
 // Globals whose real definitions land with
 // zend_jit.c / zend_jit_trace.c; initial values as
 // upstream (profile counter rid starts at -1).
-pub static mut zend_jit_profile_counter: zend_ulong = 0;
+pub static zend_jit_profile_counter: php_zend_helpers::SyncCell<zend_ulong> = php_zend_helpers::SyncCell::new(0);
 pub static mut zend_jit_profile_counter_rid: c_int = -1;
 pub static mut zend_jit_halt_op: *const zend_op = core::ptr::null();
 
@@ -3919,7 +3919,7 @@ pub unsafe fn zend_jit_hybrid_profile_jit_stub(jit: *mut zend_jit_ctx) -> c_int 
         return 0;
     }
 
-    let mut addr = jit_const_addr(jit, &raw const zend_jit_profile_counter as usize);
+    let mut addr = jit_const_addr(jit, (zend_jit_profile_counter.as_ptr() as *const _) as usize);
     let loaded = _ir_load(jctx(jit), IR_I64 as ir_type, addr);
     let one = ir_const_i64(jctx(jit), 1);
     let sum = binop(jit, IR_ADD, IR_I64, loaded, one);
@@ -60836,7 +60836,7 @@ pub unsafe fn zend_jit_trace_restart() {
 //   globals jit_globals (extern; trigger/
 //     opt_level/opt_flags/debug/prof_threshold/
 //     hot_loop/hot_func), dasm_end / dasm_ptr,
-//     zend_jit_profile_counter /
+//     zend_jit_profile_counter.get() /
 //     zend_jit_profile_counter_rid,
 //     zend_jit_hot_counters, and the three trace
 //     handler statics named above.
@@ -67029,7 +67029,7 @@ pub unsafe fn zend_jit_check_funcs(
                 as *mut zend_jit_op_array_extension;
             (*opline).handler = (*jit_extension).orig_handler;
             if (counter as f64
-                / zend_jit_profile_counter as f64)
+                / zend_jit_profile_counter.get() as f64)
                 > jit_globals.prof_threshold
             {
                 zend_real_jit_func(
@@ -68818,7 +68818,7 @@ pub unsafe fn zend_jit_debug_config(
 // marked *): dasm_buf / dasm_end / dasm_ptr
 // (zend_jit.c:86-88), jit_globals* (extern;
 // enabled/on/trigger/buffer_size/debug),
-// zend_jit_halt_op, zend_jit_profile_counter,
+// zend_jit_halt_op, zend_jit_profile_counter.get(),
 // zend_jit_profile_counter_rid,
 // zend_jit_hot_counters + ZEND_HOT_COUNTERS_COUNT
 // + ZEND_JIT_COUNTER_INIT,
@@ -69251,7 +69251,7 @@ pub unsafe fn zend_jit_activate() {
     //   if (!zend_jit_startup_ok) {
     //       JIT_G(enabled) = 0; JIT_G(on) = 0; return;
     //   }
-    zend_jit_profile_counter = 0;
+    zend_jit_profile_counter.set(0);
     if jit_globals.on {
         if jit_globals.trigger == ZEND_JIT_ON_HOT_COUNTERS {
             zend_jit_reset_counters();
@@ -69268,7 +69268,7 @@ pub unsafe fn zend_jit_activate() {
 // exported zend_jit_deactivate is still the shim
 // no-op (see header).
 pub unsafe fn zend_jit_deactivate() {
-    if zend_jit_profile_counter != 0
+    if zend_jit_profile_counter.get() != 0
         // !CG(unclean_shutdown) (raw read at the
         // probed offset)
         && *((&raw const compiler_globals as *const u8)
@@ -69339,7 +69339,7 @@ pub unsafe fn zend_jit_deactivate() {
         zend_shared_alloc_unlock();
     }
 
-    zend_jit_profile_counter = 0;
+    zend_jit_profile_counter.set(0);
 }
 
 // zend_jit.c:4060-4089 (static upstream;

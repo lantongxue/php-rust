@@ -1814,7 +1814,7 @@ unsafe fn sapi_cgi_register_variables(mut track_vars_array: *mut zval) {
     let mut php_self: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    php_import_environment_variables
+    php_import_environment_variables.get()
         .expect("non-null function pointer")(track_vars_array);
     if php_cgi_globals.fix_pathinfo {
         let mut script_name: *mut ::core::ffi::c_char = sapi_globals
@@ -5750,15 +5750,15 @@ unsafe fn main_0(
                                ,
                         ),
                     );
-                    php_php_import_environment_variables.set(php_import_environment_variables);
-                    php_import_environment_variables = Some(
+                    php_php_import_environment_variables.set(php_import_environment_variables.get());
+                    php_import_environment_variables.set(Some(
                         cgi_php_import_environment_variables
                            ,
-                    );
-                    php_load_environment_variables = Some(
+                    ));
+                    php_load_environment_variables.set(Some(
                         cgi_php_load_environment_variables
                            ,
-                    );
+                    ));
                     request = fpm_init_request(fcgi_fd);
                     executor_globals.bailout = ::core::ptr::null_mut::<sigjmp_buf>();
                     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;

@@ -110,8 +110,8 @@ pub const SIGUSR1: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const SIGUSR2: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const __SIGRTMAX: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 static mut sp: [::core::ffi::c_int; 2] = [0; 2];
-static mut block_sigset: sigset_t = __sigset_t { __val: [0; 16] };
-static mut child_block_sigset: sigset_t = __sigset_t { __val: [0; 16] };
+static block_sigset: php_zend_helpers::SyncCell<sigset_t> = php_zend_helpers::SyncCell::new(__sigset_t { __val: [0; 16] });
+static child_block_sigset: php_zend_helpers::SyncCell<sigset_t> = php_zend_helpers::SyncCell::new(__sigset_t { __val: [0; 16] });
 pub static fpm_signal_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 66]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"SIGHUP\0" as *const u8 as *const ::core::ffi::c_char,
@@ -451,8 +451,8 @@ pub unsafe fn fpm_signals_init_mask() -> ::core::ffi::c_int {
     let mut size: size_t = (::core::mem::size_of::<[::core::ffi::c_int; 3]>() as size_t)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_int>() as size_t);
     let mut i: size_t = 0 as size_t;
-    if 0 as ::core::ffi::c_int > sigemptyset(&raw mut block_sigset)
-        || 0 as ::core::ffi::c_int > sigemptyset(&raw mut child_block_sigset)
+    if 0 as ::core::ffi::c_int > sigemptyset(block_sigset.as_ptr())
+        || 0 as ::core::ffi::c_int > sigemptyset(child_block_sigset.as_ptr())
     {
         zlog_ex(
             b"fpm_signals_init_mask\0" as *const u8 as *const ::core::ffi::c_char,
@@ -466,8 +466,8 @@ pub unsafe fn fpm_signals_init_mask() -> ::core::ffi::c_int {
     i = 0 as size_t;
     while i < size {
         let mut sig_i: ::core::ffi::c_int = init_signal_array[i as usize];
-        if 0 as ::core::ffi::c_int > sigaddset(&raw mut block_sigset, sig_i)
-            || 0 as ::core::ffi::c_int > sigaddset(&raw mut child_block_sigset, sig_i)
+        if 0 as ::core::ffi::c_int > sigaddset(block_sigset.as_ptr(), sig_i)
+            || 0 as ::core::ffi::c_int > sigaddset(child_block_sigset.as_ptr(), sig_i)
         {
             if sig_i <= NSIG && !fpm_signal_names[sig_i as usize].is_null() {
                 zlog_ex(
@@ -494,8 +494,8 @@ pub unsafe fn fpm_signals_init_mask() -> ::core::ffi::c_int {
         }
         i = i.wrapping_add(1);
     }
-    if 0 as ::core::ffi::c_int > sigaddset(&raw mut child_block_sigset, SIGTERM)
-        || 0 as ::core::ffi::c_int > sigaddset(&raw mut child_block_sigset, SIGQUIT)
+    if 0 as ::core::ffi::c_int > sigaddset(child_block_sigset.as_ptr(), SIGTERM)
+        || 0 as ::core::ffi::c_int > sigaddset(child_block_sigset.as_ptr(), SIGQUIT)
     {
         zlog_ex(
             b"fpm_signals_init_mask\0" as *const u8 as *const ::core::ffi::c_char,
@@ -512,7 +512,7 @@ pub unsafe fn fpm_signals_block() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int
         > sigprocmask(
             SIG_BLOCK,
-            &raw mut block_sigset,
+            block_sigset.as_ptr(),
             ::core::ptr::null_mut::<sigset_t>(),
         )
     {
@@ -530,7 +530,7 @@ pub unsafe fn fpm_signals_child_block() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int
         > sigprocmask(
             SIG_BLOCK,
-            &raw mut child_block_sigset,
+            child_block_sigset.as_ptr(),
             ::core::ptr::null_mut::<sigset_t>(),
         )
     {

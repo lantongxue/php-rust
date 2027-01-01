@@ -405,19 +405,19 @@ unsafe fn xdebug_select_trace_handler(
     >();
     match xdebug_globals.settings.tracing.trace_format {
         0 => {
-            tmp = &raw mut xdebug_trace_handler_textual;
+            tmp = xdebug_trace_handler_textual.as_ptr();
         }
         1 => {
-            tmp = &raw mut xdebug_trace_handler_computerized;
+            tmp = xdebug_trace_handler_computerized.as_ptr();
         }
         2 => {
-            tmp = &raw mut xdebug_trace_handler_html;
+            tmp = xdebug_trace_handler_html.as_ptr();
         }
         3 => {
-            tmp = &raw mut xdebug_trace_handler_flamegraph_cost;
+            tmp = xdebug_trace_handler_flamegraph_cost.as_ptr();
         }
         4 => {
-            tmp = &raw mut xdebug_trace_handler_flamegraph_mem;
+            tmp = xdebug_trace_handler_flamegraph_mem.as_ptr();
         }
         _ => {
             zend_error(
@@ -426,20 +426,20 @@ unsafe fn xdebug_select_trace_handler(
                     as *const u8 as *const ::core::ffi::c_char,
                 xdebug_globals.settings.tracing.trace_format as ::core::ffi::c_int,
             );
-            tmp = &raw mut xdebug_trace_handler_textual;
+            tmp = xdebug_trace_handler_textual.as_ptr();
         }
     }
     if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_FLAMEGRAPH_COST) {
-        tmp = &raw mut xdebug_trace_handler_flamegraph_cost;
+        tmp = xdebug_trace_handler_flamegraph_cost.as_ptr();
     }
     if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM) {
-        tmp = &raw mut xdebug_trace_handler_flamegraph_mem;
+        tmp = xdebug_trace_handler_flamegraph_mem.as_ptr();
     }
     if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_COMPUTERIZED) {
-        tmp = &raw mut xdebug_trace_handler_computerized;
+        tmp = xdebug_trace_handler_computerized.as_ptr();
     }
     if php_zend_type_core::flags_any_set(options, XDEBUG_TRACE_OPTION_HTML) {
-        tmp = &raw mut xdebug_trace_handler_html;
+        tmp = xdebug_trace_handler_html.as_ptr();
     }
     if (*tmp).init.is_none() || (*tmp).deinit.is_none() || (*tmp).get_filename.is_none()
     {

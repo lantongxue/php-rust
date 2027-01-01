@@ -643,9 +643,9 @@ unsafe fn php_output_stderr(
     );
     return str_len;
 }
-pub static mut php_output_direct: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t> = {
+pub static php_output_direct: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t>> = php_zend_helpers::SyncCell::new({
     Some(php_output_stderr)
-};
+});
 unsafe fn php_output_header() {
     if php_zend_type_core::value_is_zero(sapi_globals.headers_sent) {
         if php_zend_type_core::ptr_is_absent(output_globals.output_start_filename.is_null()) {
@@ -690,16 +690,16 @@ pub unsafe fn php_output_startup() {
         Some(reverse_conflict_dtor),
         true,
     );
-    php_output_direct = Some(
+    php_output_direct.set(Some(
         php_output_stdout,
     )
-       ;
+       );
 }
 pub unsafe fn php_output_shutdown() {
-    php_output_direct = Some(
+    php_output_direct.set(Some(
         php_output_stderr,
     )
-       ;
+       );
     zend_hash_destroy(php_output_handler_aliases.as_ptr());
     zend_hash_destroy(php_output_handler_conflicts.as_ptr());
     zend_hash_destroy(php_output_handler_reverse_conflicts.as_ptr());
@@ -770,7 +770,7 @@ pub unsafe fn php_output_write_unbuffered(
     if php_zend_type_core::flags_any_set(output_globals.flags, PHP_OUTPUT_ACTIVATED) {
         return sapi_module.ub_write.expect("non-null function pointer")(str, len);
     }
-    return php_output_direct.expect("non-null function pointer")(str, len);
+    return (*php_output_direct.as_ptr()).expect("non-null function pointer")(str, len);
 }
 #[no_mangle]
 pub unsafe fn php_output_write(
@@ -784,7 +784,7 @@ pub unsafe fn php_output_write(
     if php_zend_type_core::flags_any_set(output_globals.flags, PHP_OUTPUT_DISABLED) {
         return 0 as size_t;
     }
-    return php_output_direct.expect("non-null function pointer")(str, len);
+    return (*php_output_direct.as_ptr()).expect("non-null function pointer")(str, len);
 }
 pub unsafe fn php_output_flush() -> zend_result {
     let mut context: php_output_context = _php_output_context {

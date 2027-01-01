@@ -837,7 +837,7 @@ pub unsafe fn xdebug_trace_textual_assignment(
     xdebug_file_flush((*context).trace_file);
     free(str.d as *mut ::core::ffi::c_void);
 }
-pub static mut xdebug_trace_handler_textual: xdebug_trace_handler_t = {
+pub static xdebug_trace_handler_textual: php_zend_helpers::SyncCell<xdebug_trace_handler_t> = php_zend_helpers::SyncCell::new({
     xdebug_trace_handler_t {
         init: Some(
             xdebug_trace_textual_init
@@ -877,7 +877,7 @@ pub static mut xdebug_trace_handler_textual: xdebug_trace_handler_t = {
                ,
         ),
     }
-};
+});
 pub const XDEBUG_SHOW_FNAME_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

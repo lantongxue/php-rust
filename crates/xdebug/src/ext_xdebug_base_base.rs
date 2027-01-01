@@ -713,8 +713,8 @@ pub static orig_pcntl_exec_func: php_zend_helpers::SyncCell<zif_handler> = php_z
 pub static orig_pcntl_fork_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
 pub static orig_exit_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
 pub static xdebug_old_error_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(None);
-pub static mut xdebug_new_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
-pub static mut old_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
+pub static xdebug_new_error_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(None);
+pub static old_compile_file: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>> = php_zend_helpers::SyncCell::new(None);
 static mut xdebug_old_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
 
 pub unsafe fn xdebug_compile_file(
@@ -722,7 +722,7 @@ pub unsafe fn xdebug_compile_file(
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
-    op_array = old_compile_file.expect("non-null function pointer")(file_handle, type_0);
+    op_array = (*old_compile_file.as_ptr()).expect("non-null function pointer")(file_handle, type_0);
     if php_zend_type_core::ptr_is_absent(op_array.is_null()) {
         return ::core::ptr::null_mut::<zend_op_array>();
     }
@@ -2298,11 +2298,11 @@ pub unsafe fn xdebug_base_minit(
     mut module_number: ::core::ffi::c_int,
 ) {
     xdebug_old_error_cb.set(zend_error_cb);
-    xdebug_new_error_cb = Some(
+    xdebug_new_error_cb.set(Some(
         xdebug_error_cb
            ,
     )
-       ;
+       );
     zend_observer_fcall_register(
         Some(
             xdebug_observer_init
@@ -2335,7 +2335,7 @@ pub unsafe fn xdebug_base_minit(
 }
 
 pub unsafe fn xdebug_base_post_startup() {
-    old_compile_file = zend_compile_file;
+    old_compile_file.set(zend_compile_file);
     zend_compile_file = Some(
         xdebug_compile_file
            ,
@@ -2537,7 +2537,7 @@ pub unsafe fn xdebug_base_use_original_error_cb() {
     zend_error_cb = xdebug_old_error_cb.get();
 }
 pub unsafe fn xdebug_base_use_xdebug_error_cb() {
-    zend_error_cb = xdebug_new_error_cb;
+    zend_error_cb = xdebug_new_error_cb.get();
 }
 unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
     let mut code: *mut zval = ::core::ptr::null_mut::<zval>();

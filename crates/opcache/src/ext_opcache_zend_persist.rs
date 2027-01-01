@@ -5692,7 +5692,7 @@ pub unsafe fn zend_accel_script_persist(
         zend_persist_early_bindings((*script).num_early_bindings, (*script).early_bindings);
     if php_zend_type_core::value_is_nonzero(for_shm) {
         (*accel_shared_globals).map_ptr_last = compiler_globals.map_ptr_last;
-        (*accel_shared_globals).map_ptr_static_last = zend_map_ptr_static_last;
+        (*accel_shared_globals).map_ptr_static_last = zend_map_ptr_static_last.get();
         zend_accel_pending_ce_cache_commit();
     }
     if php_zend_type_core::value_is_nonzero(jit_globals.on as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(for_shm) {

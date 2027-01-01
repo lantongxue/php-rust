@@ -7310,7 +7310,7 @@ unsafe fn phar_zend_stream_fsizer(
 ) -> size_t {
     return (*(handle as *mut phar_archive_data)).halt_offset.wrapping_add(32 as size_t);
 }
-pub static mut phar_orig_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
+pub static phar_orig_compile_file: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>> = php_zend_helpers::SyncCell::new(None);
 pub unsafe fn phar_resolve_path(
     mut filename: *mut zend_string,
 ) -> *mut zend_string {
@@ -7332,7 +7332,7 @@ pub unsafe fn phar_compile_file(
     let mut failed: ::core::ffi::c_int = 0;
     let mut phar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     if php_zend_type_core::ptr_is_absent(file_handle.is_null()) || php_zend_type_core::ptr_is_absent((*file_handle).filename.is_null()) {
-        return phar_orig_compile_file
+        return phar_orig_compile_file.get()
             .expect("non-null function pointer")(file_handle, type_0);
     }
     if !strstr(
@@ -7447,7 +7447,7 @@ pub unsafe fn phar_compile_file(
     {
         failed = 0 as ::core::ffi::c_int;
         compiler_globals.zend_lineno = 0 as ::core::ffi::c_int;
-        res = phar_orig_compile_file
+        res = phar_orig_compile_file.get()
             .expect("non-null function pointer")(file_handle, type_0);
     } else {
         executor_globals.bailout = __orig_bailout;
@@ -8029,7 +8029,7 @@ pub unsafe fn zm_startup_phar(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     
-    if PHP_C2RUST_REAL_STARTUP {
+    if PHP_C2RUST_REAL_STARTUP.get() {
         zm_globals_ctor_phar(&raw mut phar_globals);
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
@@ -8054,7 +8054,7 @@ pub unsafe fn zm_startup_phar(
             &raw const php_stream_phar_wrapper as *const _,
         );
     }
-    phar_orig_compile_file = zend_compile_file;
+    phar_orig_compile_file.set(zend_compile_file);
     zend_compile_file = Some(
         phar_compile_file
            ,
@@ -8086,7 +8086,7 @@ pub unsafe fn zm_shutdown_phar(
                ,
         )
     {
-        zend_compile_file = phar_orig_compile_file;
+        zend_compile_file = phar_orig_compile_file.get();
     }
     if phar_globals.manifest_cached {
         zend_hash_destroy(&raw mut cached_phars);

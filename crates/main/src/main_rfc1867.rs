@@ -593,7 +593,7 @@ static mut php_rfc1867_getword_conf: php_rfc1867_getword_conf_t = {
     )
 };
 static mut php_rfc1867_basename: php_rfc1867_basename_t = None;
-pub static mut php_rfc1867_callback: php_zend_layout::OptRustFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result> = None;
+pub static php_rfc1867_callback: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub const MAX_SIZE_OF_INDEX: usize = ::core::mem::size_of::<[::core::ffi::c_char; 12]>();
 pub const MAX_SIZE_ANONNAME: ::core::ffi::c_int = 33 as ::core::ffi::c_int;
 unsafe fn normalize_protected_variable(mut varname: *mut ::core::ffi::c_char) {
@@ -1826,10 +1826,10 @@ pub unsafe fn rfc1867_post_handler(
         )),
         0 as ::core::ffi::c_uchar,
     );
-    if php_rfc1867_callback.is_some() {
+    if (*php_rfc1867_callback.as_ptr()).is_some() {
         let mut event_start: multipart_event_start = _multipart_event_start { content_length: 0 };
         event_start.content_length = sapi_globals.request_info.content_length as size_t;
-        if php_rfc1867_callback.expect("non-null function pointer")(
+        if (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
             MULTIPART_EVENT_START as ::core::ffi::c_uint,
             &raw mut event_start as *mut ::core::ffi::c_void,
             &raw mut event_extra_data,
@@ -2126,7 +2126,7 @@ pub unsafe fn rfc1867_post_handler(
                                     current_block = 3918111823007403713;
                                     continue;
                                 } else {
-                                    if php_rfc1867_callback.is_some() {
+                                    if (*php_rfc1867_callback.as_ptr()).is_some() {
                                         let mut event_formdata: multipart_event_formdata =
                                             _multipart_event_formdata {
                                                 post_bytes_processed: 0,
@@ -2146,7 +2146,7 @@ pub unsafe fn rfc1867_post_handler(
                                         event_formdata.value = &raw mut value;
                                         event_formdata.length = new_val_len;
                                         event_formdata.newlength = &raw mut newlength;
-                                        if php_rfc1867_callback.expect("non-null function pointer")(
+                                        if (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
                                             MULTIPART_EVENT_FORMDATA as ::core::ffi::c_uint,
                                             &raw mut event_formdata as *mut ::core::ffi::c_void,
                                             &raw mut event_extra_data,
@@ -2207,7 +2207,7 @@ pub unsafe fn rfc1867_post_handler(
                                         );
                                     }
                                 }
-                                if php_rfc1867_callback.is_some() {
+                                if (*php_rfc1867_callback.as_ptr()).is_some() {
                                     let mut event_formdata_0: multipart_event_formdata =
                                         _multipart_event_formdata {
                                             post_bytes_processed: 0,
@@ -2223,7 +2223,7 @@ pub unsafe fn rfc1867_post_handler(
                                     event_formdata_0.value = &raw mut value;
                                     event_formdata_0.length = value_len;
                                     event_formdata_0.newlength = ::core::ptr::null_mut::<size_t>();
-                                    php_rfc1867_callback.expect("non-null function pointer")(
+                                    (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
                                         MULTIPART_EVENT_FORMDATA as ::core::ffi::c_uint,
                                         &raw mut event_formdata_0 as *mut ::core::ffi::c_void,
                                         &raw mut event_extra_data,
@@ -2433,7 +2433,7 @@ pub unsafe fn rfc1867_post_handler(
                             total_bytes = cancel_upload as int64_t;
                             temp_filename = ::core::ptr::null_mut::<zend_string>();
                             fd = -(1 as ::core::ffi::c_int);
-                            if php_zend_type_core::value_is_zero(skip_upload) && php_rfc1867_callback.is_some() {
+                            if php_zend_type_core::value_is_zero(skip_upload) && (*php_rfc1867_callback.as_ptr()).is_some() {
                                 let mut event_file_start: multipart_event_file_start =
                                     _multipart_event_file_start {
                                         post_bytes_processed: 0,
@@ -2445,7 +2445,7 @@ pub unsafe fn rfc1867_post_handler(
                                     sapi_globals.read_post_bytes as size_t;
                                 event_file_start.name = param;
                                 event_file_start.filename = &raw mut filename;
-                                if php_rfc1867_callback.expect("non-null function pointer")(
+                                if (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
                                     MULTIPART_EVENT_FILE_START as ::core::ffi::c_uint,
                                     &raw mut event_file_start as *mut ::core::ffi::c_void,
                                     &raw mut event_extra_data,
@@ -2519,7 +2519,7 @@ pub unsafe fn rfc1867_post_handler(
                                     }
                                 }
                                 while php_zend_type_core::value_is_zero(cancel_upload) && php_zend_type_core::value_is_positive(blen) {
-                                    if php_rfc1867_callback.is_some() {
+                                    if (*php_rfc1867_callback.as_ptr()).is_some() {
                                         let mut event_file_data: multipart_event_file_data =
                                             _multipart_event_file_data {
                                                 post_bytes_processed: 0,
@@ -2536,7 +2536,7 @@ pub unsafe fn rfc1867_post_handler(
                                             &raw mut buff as *mut ::core::ffi::c_char;
                                         event_file_data.length = blen;
                                         event_file_data.newlength = &raw mut blen;
-                                        if php_rfc1867_callback.expect("non-null function pointer")(
+                                        if (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
                                             MULTIPART_EVENT_FILE_DATA as ::core::ffi::c_uint,
                                             &raw mut event_file_data as *mut ::core::ffi::c_void,
                                             &raw mut event_extra_data,
@@ -2601,7 +2601,7 @@ pub unsafe fn rfc1867_post_handler(
                                 if php_zend_type_core::value_is_zero(cancel_upload) && php_zend_type_core::value_is_zero(end) {
                                     cancel_upload = PHP_UPLOAD_ERROR_C;
                                 }
-                                if php_rfc1867_callback.is_some() {
+                                if (*php_rfc1867_callback.as_ptr()).is_some() {
                                     let mut event_file_end: multipart_event_file_end =
                                         _multipart_event_file_end {
                                             post_bytes_processed: 0,
@@ -2619,7 +2619,7 @@ pub unsafe fn rfc1867_post_handler(
                                         ::core::ptr::null_mut::<::core::ffi::c_char>()
                                     };
                                     event_file_end.cancel_upload = cancel_upload;
-                                    if php_rfc1867_callback.expect("non-null function pointer")(
+                                    if (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
                                         MULTIPART_EVENT_FILE_END as ::core::ffi::c_uint,
                                         &raw mut event_file_end as *mut ::core::ffi::c_void,
                                         &raw mut event_extra_data,
@@ -3120,12 +3120,12 @@ pub unsafe fn rfc1867_post_handler(
             }
         }
     }
-    if php_rfc1867_callback.is_some() {
+    if (*php_rfc1867_callback.as_ptr()).is_some() {
         let mut event_end: multipart_event_end = _multipart_event_end {
             post_bytes_processed: 0,
         };
         event_end.post_bytes_processed = sapi_globals.read_post_bytes as size_t;
-        php_rfc1867_callback.expect("non-null function pointer")(
+        (*php_rfc1867_callback.as_ptr()).expect("non-null function pointer")(
             MULTIPART_EVENT_END as ::core::ffi::c_uint,
             &raw mut event_end as *mut ::core::ffi::c_void,
             &raw mut event_extra_data,

@@ -865,8 +865,7 @@ pub const PREG_GREP_INVERT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const PREG_JIT: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const PCRE_CACHE_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-pub static mut php_pcre_version: *mut ::core::ffi::c_char =
-    ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
+pub static php_pcre_version: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
 pub static mut pcre_globals: zend_pcre_globals = _zend_pcre_globals {
     pcre_cache: _zend_array {
         gc: _zend_refcounted_h {
@@ -1476,7 +1475,7 @@ pub unsafe fn zm_startup_pcre(
         module_number,
         type_0,
     );
-    php_pcre_version = _pcre2_config_str(PCRE2_CONFIG_VERSION as uint32_t);
+    php_pcre_version.set(_pcre2_config_str(PCRE2_CONFIG_VERSION as uint32_t));
     // NOTE (round 14): register_php_pcre_symbols() is NOT called
     // here — the harness calls it per request (same split as the
     // round-12 password / round-14 hash fixups: the constants
@@ -1488,7 +1487,7 @@ unsafe fn zm_shutdown_pcre(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
-    free(php_pcre_version as *mut ::core::ffi::c_void);
+    free(php_pcre_version.get() as *mut ::core::ffi::c_void);
     return SUCCESS;
 }
 pub unsafe fn zm_activate_pcre(
@@ -8996,7 +8995,7 @@ pub unsafe fn register_php_pcre_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"PCRE_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
-        php_pcre_version,
+        php_pcre_version.get(),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );

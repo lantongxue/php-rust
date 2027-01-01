@@ -1374,7 +1374,7 @@ pub unsafe fn zend_accel_load_script(
         }
     }
     if zend_hash_num_elements(&(*persistent_script).script.function_table) > 0 as uint32_t {
-        if !zend_observer_function_declared_observed as ::core::ffi::c_int as ::core::ffi::c_long
+        if !zend_observer_function_declared_observed.get() as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_accel_function_hash_copy(
@@ -1389,7 +1389,7 @@ pub unsafe fn zend_accel_load_script(
         }
     }
     if zend_hash_num_elements(&(*persistent_script).script.class_table) > 0 as uint32_t {
-        if !zend_observer_class_linked_observed {
+        if !zend_observer_class_linked_observed.get() {
             zend_accel_class_hash_copy(
                 compiler_globals.class_table,
                 &raw mut (*persistent_script).script.class_table,

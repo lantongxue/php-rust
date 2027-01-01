@@ -1413,11 +1413,11 @@ unsafe fn pdo_odbc_handle_factory(
                 495 as ::core::ffi::c_int,
             );
         } else {
-            if pdo_odbc_pool_on != SQL_CP_OFF as zend_ulong {
+            if pdo_odbc_pool_on.get() != SQL_CP_OFF as zend_ulong {
                 rc = SQLSetEnvAttr(
                     (*H).env as SQLHENV,
                     SQL_ATTR_CP_MATCH as SQLINTEGER,
-                    pdo_odbc_pool_mode as SQLPOINTER,
+                    pdo_odbc_pool_mode.get() as SQLPOINTER,
                     0 as SQLINTEGER,
                 ) as RETCODE;
                 if rc as ::core::ffi::c_int != SQL_SUCCESS {

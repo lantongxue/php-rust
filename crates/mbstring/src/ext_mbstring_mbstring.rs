@@ -2175,7 +2175,7 @@ unsafe fn php_mb_zend_internal_encoding_setter(
     mbstring_globals.internal_encoding = encoding as *const mbfl_encoding;
     return SUCCESS;
 }
-static mut php_mb_zend_multibyte_functions: zend_multibyte_functions = {
+static php_mb_zend_multibyte_functions: php_zend_helpers::SyncCell<zend_multibyte_functions> = php_zend_helpers::SyncCell::new({
     _zend_multibyte_functions {
         provider_name: b"mbstring\0" as *const u8 as *const ::core::ffi::c_char,
         encoding_fetcher: Some(
@@ -2210,7 +2210,7 @@ static mut php_mb_zend_multibyte_functions: zend_multibyte_functions = {
                ,
         ),
     }
-};
+});
 unsafe fn _php_mb_compile_regex(
     mut pattern: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
@@ -3250,7 +3250,7 @@ pub unsafe fn zm_startup_mbstring(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     
-    if PHP_C2RUST_REAL_STARTUP {
+    if PHP_C2RUST_REAL_STARTUP.get() {
         zm_globals_ctor_mbstring(&raw mut mbstring_globals);
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
@@ -3258,9 +3258,8 @@ pub unsafe fn zm_startup_mbstring(
             type_0,
         );
     }
-    php_internal_encoding_changed =
-        Some(mbstring_internal_encoding_changed_hook)
-           ;
+    php_internal_encoding_changed.set(Some(mbstring_internal_encoding_changed_hook)
+           );
     mbstring_internal_encoding_changed_hook();
     sapi_register_treat_data(Some(
         mbstr_treat_data
@@ -3274,7 +3273,7 @@ pub unsafe fn zm_startup_mbstring(
     // here — the harness registers the 9 MB_* constants per
     // request (round-12 lesson; the pcre round-14 pattern).
     if FAILURE as ::core::ffi::c_int
-        == zend_multibyte_set_functions(&raw mut php_mb_zend_multibyte_functions)
+        == zend_multibyte_set_functions(php_mb_zend_multibyte_functions.as_ptr())
             as ::core::ffi::c_int
     {
         return FAILURE;
@@ -3309,7 +3308,7 @@ pub unsafe fn zm_shutdown_mbstring(
     zend_unregister_ini_entries_ex(module_number, type_0);
     zend_multibyte_restore_functions();
     zm_shutdown_mb_regex(type_0, module_number);
-    php_internal_encoding_changed = None;
+    php_internal_encoding_changed.set(None);
     return SUCCESS;
 }
 pub unsafe fn zm_activate_mbstring(

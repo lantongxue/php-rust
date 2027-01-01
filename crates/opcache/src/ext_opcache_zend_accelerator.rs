@@ -1286,7 +1286,7 @@ pub static mut accel_globals: zend_accel_globals = _zend_accel_globals {
 };
 pub static mut accel_shared_globals: *mut zend_accel_shared_globals =
     ::core::ptr::null::<zend_accel_shared_globals>() as *mut zend_accel_shared_globals;
-pub static mut accel_startup_ok: bool = false_0 != 0;
+pub static accel_startup_ok: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 static zps_failure_reason: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>());
 pub static zps_api_failure_reason: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>());
 pub static mut file_cache_only: bool = false_0 != 0;
@@ -4054,7 +4054,7 @@ pub unsafe extern "C" fn persistent_compile_file(
         if php_zend_type_core::ptr_is_present((*file_handle).filename.is_null())
             && php_zend_type_core::ptr_is_present(accel_globals.accel_directives.file_cache.is_null())
             && php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
-            && php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int)
+            && php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int)
         {
             return file_cache_compile_file(file_handle, type_0);
         }
@@ -4794,7 +4794,7 @@ unsafe fn zend_reset_cache_vars() {
     (*accel_shared_globals).restart_pending = false_0 != 0;
     (*accel_shared_globals).force_restart_time = 0 as time_t;
     (*accel_shared_globals).map_ptr_last = compiler_globals.map_ptr_last;
-    (*accel_shared_globals).map_ptr_static_last = zend_map_ptr_static_last;
+    (*accel_shared_globals).map_ptr_static_last = zend_map_ptr_static_last.get();
 }
 unsafe fn accel_reset_pcre_cache() {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
@@ -4827,7 +4827,7 @@ pub unsafe fn zm_activate_zend_accelerator(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if !accel_globals.enabled || !accel_startup_ok {
+    if !accel_globals.enabled || !accel_startup_ok.get() {
         accel_globals.accelerator_enabled = false_0 != 0;
         return SUCCESS;
     }
@@ -5016,7 +5016,7 @@ pub unsafe fn accel_post_deactivate() -> zend_result {
         accel_globals.cwd = ::core::ptr::null_mut::<zend_string>();
     }
     zend_accel_pending_ce_cache_discard();
-    if !accel_globals.enabled || !accel_startup_ok {
+    if !accel_globals.enabled || !accel_startup_ok.get() {
         return SUCCESS;
     }
     zend_shared_alloc_safe_unlock();
@@ -5042,7 +5042,7 @@ unsafe fn zps_startup_failure(
     mut api_reason: *const ::core::ffi::c_char,
     mut cb: php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_extension, ::core::ffi::c_int>,
 ) {
-    accel_startup_ok = false_0 != 0;
+    accel_startup_ok.set(false_0 != 0);
     zps_failure_reason.set(reason);
     zps_api_failure_reason.set(if php_zend_type_core::ptr_is_present(api_reason.is_null()) {
         api_reason
@@ -5521,7 +5521,7 @@ unsafe fn accel_startup(mut extension: *mut zend_extension) -> ::core::ffi::c_in
     }
     if !accel_globals.accel_directives.enable_cli && php_zend_type_core::value_is_nonzero(accel_sapi_is_cli() as ::core::ffi::c_int)
     {
-        accel_startup_ok = false_0 != 0;
+        accel_startup_ok.set(false_0 != 0);
         zps_startup_failure(
             b"Opcode Caching is disabled for CLI\0" as *const u8 as *const ::core::ffi::c_char,
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5579,12 +5579,12 @@ unsafe fn accel_post_startup() -> zend_result {
         match zend_shared_alloc_startup(shm_size, jit_size) {
             ALLOC_SUCCESS => {
                 if zend_accel_init_shm() as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
-                    accel_startup_ok = false_0 != 0;
+                    accel_startup_ok.set(false_0 != 0);
                     return FAILURE;
                 }
             }
             ALLOC_FAILURE => {
-                accel_startup_ok = false_0 != 0;
+                accel_startup_ok.set(false_0 != 0);
                 zend_accel_error_noreturn(
                     ACCEL_LOG_FATAL,
                     b"Failure to initialize shared memory structures - probably not enough shared memory.\0"
@@ -5629,7 +5629,7 @@ unsafe fn accel_post_startup() -> zend_result {
                 zend_shared_alloc_unlock();
             }
             FAILED_REATTACHED => {
-                accel_startup_ok = false_0 != 0;
+                accel_startup_ok.set(false_0 != 0);
                 zend_accel_error_noreturn(
                     ACCEL_LOG_FATAL,
                     b"Failure to initialize shared memory structures - cannot reattach to exiting shared memory.\0"
@@ -5661,7 +5661,7 @@ unsafe fn accel_post_startup() -> zend_result {
             zend_accel_shared_protect(true_0 != 0);
         }
     } else if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.file_cache.is_null()) {
-        accel_startup_ok = false_0 != 0;
+        accel_startup_ok.set(false_0 != 0);
         zend_accel_error_noreturn(
             ACCEL_LOG_FATAL,
             b"opcache.file_cache_only is set without a proper setting of opcache.file_cache\0"
@@ -5682,7 +5682,7 @@ unsafe fn accel_post_startup() -> zend_result {
             b"opcache.file_cache is in read-only mode\0" as *const u8 as *const ::core::ffi::c_char,
         );
         if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.file_cache.is_null()) {
-            accel_startup_ok = false_0 != 0;
+            accel_startup_ok.set(false_0 != 0);
             zend_accel_error_noreturn(
                 ACCEL_LOG_FATAL,
                 b"opcache.file_cache_read_only is set without a proper setting of opcache.file_cache\0"
@@ -5739,7 +5739,7 @@ unsafe fn accel_post_startup() -> zend_result {
                 file_cache_access_mode,
             ) != 0 as ::core::ffi::c_int
         {
-            accel_startup_ok = false_0 != 0;
+            accel_startup_ok.set(false_0 != 0);
             zend_accel_error_noreturn(
                 ACCEL_LOG_FATAL,
                 b"opcache.file_cache must be a full path of an accessible directory\0" as *const u8
@@ -5789,11 +5789,11 @@ unsafe fn accel_post_startup() -> zend_result {
         )
            ;
     }
-    accel_startup_ok = true_0 != 0;
+    accel_startup_ok.set(true_0 != 0);
     zend_accel_override_file_functions();
     accel_blacklist.entries = ::core::ptr::null_mut::<zend_blacklist_entry>();
     if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int)
         && !accel_globals
             .accel_directives
             .user_blacklist_filename
@@ -5813,7 +5813,7 @@ unsafe fn accel_post_startup() -> zend_result {
         return FAILURE;
     }
     if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int)
     {
         accelerator_orig_inheritance_cache_get.set(zend_inheritance_cache_get.get());
         accelerator_orig_inheritance_cache_add.set(zend_inheritance_cache_add.get());
@@ -5842,7 +5842,7 @@ pub unsafe fn accel_shutdown() {
     let mut _file_cache_only: bool = false_0 != 0;
     zend_jit_shutdown();
     zend_accel_blacklist_shutdown(&raw mut accel_blacklist);
-    if !accel_globals.enabled || !accel_startup_ok {
+    if !accel_globals.enabled || !accel_startup_ok.get() {
         accel_globals_dtor(&raw mut accel_globals);
         return;
     }
@@ -5853,9 +5853,9 @@ pub unsafe fn accel_shutdown() {
     accel_reset_pcre_cache();
     accel_globals_dtor(&raw mut accel_globals);
     if !_file_cache_only {
-        orig_post_shutdown_cb.set(zend_post_shutdown_cb);
-        zend_post_shutdown_cb = Some(accel_post_shutdown)
-           ;
+        orig_post_shutdown_cb.set(zend_post_shutdown_cb.get());
+        zend_post_shutdown_cb.set(Some(accel_post_shutdown)
+           );
     } else {
         free(accel_shared_globals as *mut ::core::ffi::c_void);
     }
@@ -5870,7 +5870,7 @@ pub unsafe fn accel_shutdown() {
     if php_zend_type_core::ptr_is_present(ini_entry.is_null()) {
         (*ini_entry).on_modify = orig_include_path_on_modify.get();
     }
-    accel_startup_ok = false_0 != 0;
+    accel_startup_ok.set(false_0 != 0);
 }
 pub unsafe fn zend_accel_schedule_restart(mut reason: zend_accel_restart_reason) {
     let mut zend_accel_restart_reason_text: [*const ::core::ffi::c_char; 3] = [
@@ -7882,7 +7882,7 @@ unsafe fn preload_load(mut orig_map_ptr_static_last: size_t) {
         }
     }
     let mut old_map_ptr_last: size_t = compiler_globals.map_ptr_last;
-    if zend_map_ptr_static_last != (*accel_shared_globals).map_ptr_static_last
+    if zend_map_ptr_static_last.get() != (*accel_shared_globals).map_ptr_static_last
         || old_map_ptr_last != (*accel_shared_globals).map_ptr_last
     {
         compiler_globals.map_ptr_last = (*accel_shared_globals).map_ptr_last;
@@ -7891,11 +7891,11 @@ unsafe fn preload_load(mut orig_map_ptr_static_last: size_t) {
             .wrapping_add(1 as size_t)
             .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t;
-        zend_map_ptr_static_last = (*accel_shared_globals).map_ptr_static_last;
-        let mut new_static_size: size_t = zend_map_ptr_static_last
+        zend_map_ptr_static_last.set((*accel_shared_globals).map_ptr_static_last);
+        let mut new_static_size: size_t = zend_map_ptr_static_last.get()
             .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t;
-        if zend_map_ptr_static_size != new_static_size {
+        if zend_map_ptr_static_size.get() != new_static_size {
             let mut new_base: *mut ::core::ffi::c_void = if true {
                 __zend_malloc(
                     new_static_size
@@ -8115,11 +8115,11 @@ unsafe fn preload_load(mut orig_map_ptr_static_last: size_t) {
                 memcpy(
                     (new_base as *mut *mut ::core::ffi::c_void)
                         .offset(new_static_size as isize)
-                        .offset(-(zend_map_ptr_static_size as isize))
+                        .offset(-(zend_map_ptr_static_size.get() as isize))
                         as *mut ::core::ffi::c_void,
                     compiler_globals.map_ptr_real_base,
                     old_map_ptr_last
-                        .wrapping_add(zend_map_ptr_static_size)
+                        .wrapping_add(zend_map_ptr_static_size.get())
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 );
                 if true {
@@ -8129,19 +8129,19 @@ unsafe fn preload_load(mut orig_map_ptr_static_last: size_t) {
                 };
             }
             compiler_globals.map_ptr_real_base = new_base;
-            zend_map_ptr_static_size = new_static_size;
+            zend_map_ptr_static_size.set(new_static_size);
         } else {
             compiler_globals.map_ptr_real_base = if true {
                 __zend_realloc(
                     compiler_globals.map_ptr_real_base,
-                    zend_map_ptr_static_size
+                    zend_map_ptr_static_size.get()
                         .wrapping_add(compiler_globals.map_ptr_size)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 )
             } else {
                 _erealloc(
                     compiler_globals.map_ptr_real_base,
-                    zend_map_ptr_static_size
+                    zend_map_ptr_static_size.get()
                         .wrapping_add(compiler_globals.map_ptr_size)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 )
@@ -8149,7 +8149,7 @@ unsafe fn preload_load(mut orig_map_ptr_static_last: size_t) {
         }
         memset(
             (compiler_globals.map_ptr_real_base as *mut *mut ::core::ffi::c_void)
-                .offset(zend_map_ptr_static_size as isize)
+                .offset(zend_map_ptr_static_size.get() as isize)
                 .offset(old_map_ptr_last as isize) as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             compiler_globals
@@ -8159,15 +8159,15 @@ unsafe fn preload_load(mut orig_map_ptr_static_last: size_t) {
         );
         compiler_globals.map_ptr_base = (compiler_globals.map_ptr_real_base as uintptr_t)
             .wrapping_add(
-                (zend_map_ptr_static_size as uintptr_t)
+                (zend_map_ptr_static_size.get() as uintptr_t)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as uintptr_t),
             )
             .wrapping_sub(1 as ::core::ffi::c_int as uintptr_t)
             as *mut ::core::ffi::c_void;
     }
-    if orig_map_ptr_static_last != zend_map_ptr_static_last {
+    if orig_map_ptr_static_last != zend_map_ptr_static_last.get() {
         let mut runtime_cache_size: size_t = zend_internal_run_time_cache_reserved_size();
-        accel_globals.preloaded_internal_run_time_cache_size = zend_map_ptr_static_last
+        accel_globals.preloaded_internal_run_time_cache_size = zend_map_ptr_static_last.get()
             .wrapping_sub(orig_map_ptr_static_last)
             .wrapping_mul(runtime_cache_size);
         let mut cache: *mut ::core::ffi::c_char = (if true {
@@ -8244,10 +8244,10 @@ unsafe fn preload_load(mut orig_map_ptr_static_last: size_t) {
         }) as *mut ::core::ffi::c_char;
         accel_globals.preloaded_internal_run_time_cache = cache as *mut ::core::ffi::c_void;
         let mut cur_static_map_ptr: size_t = orig_map_ptr_static_last;
-        while cur_static_map_ptr < zend_map_ptr_static_last {
+        while cur_static_map_ptr < zend_map_ptr_static_last.get() {
             let ref mut fresh5 = *(compiler_globals.map_ptr_real_base
                 as *mut *mut ::core::ffi::c_void)
-                .offset(zend_map_ptr_static_size as isize)
+                .offset(zend_map_ptr_static_size.get() as isize)
                 .offset(
                     -((cur_static_map_ptr.wrapping_add(1 as size_t).wrapping_add(
                         (4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t,
@@ -8378,7 +8378,7 @@ unsafe fn accel_preload(
     )
        );
     orig_map_ptr_last = compiler_globals.map_ptr_last;
-    orig_map_ptr_static_last = zend_map_ptr_static_last;
+    orig_map_ptr_static_last = zend_map_ptr_static_last.get();
     zend_stream_init_filename((&raw mut file_handle) as *mut _, config as *mut ::core::ffi::c_char);
     preload_scripts.set((if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -9119,7 +9119,7 @@ unsafe fn accel_finish_startup_preload_subprocess(mut pid: *mut pid_t) -> zend_r
     return SUCCESS;
 }
 unsafe fn accel_finish_startup() -> zend_result {
-    if !accel_globals.enabled || !accel_startup_ok {
+    if !accel_globals.enabled || !accel_startup_ok.get() {
         return SUCCESS;
     }
     if !(php_zend_type_core::ptr_is_present(accel_globals.accel_directives.preload.is_null())
@@ -9137,7 +9137,7 @@ unsafe fn accel_finish_startup() -> zend_result {
     }
     zend_shared_alloc_lock();
     if php_zend_type_core::ptr_is_present((*accel_shared_globals).preload_script.is_null()) {
-        preload_load(zend_map_ptr_static_last);
+        preload_load(zend_map_ptr_static_last.get());
         zend_shared_alloc_unlock();
         return SUCCESS;
     }
@@ -9172,7 +9172,7 @@ unsafe fn accel_finish_startup() -> zend_result {
             );
         }
         if php_zend_type_core::ptr_is_present((*accel_shared_globals).preload_script.is_null()) {
-            preload_load(zend_map_ptr_static_last);
+            preload_load(zend_map_ptr_static_last.get());
         }
         zend_shared_alloc_unlock();
         if status & 0x7f as ::core::ffi::c_int == 0 as ::core::ffi::c_int
@@ -9201,7 +9201,7 @@ unsafe fn accel_activate() {
 // save the current (fresh) chdir handler as orig_chdir.get() and replace
 // it with zif_accel_chdir. No-op unless the accelerator started.
 pub unsafe fn accel_override_chdir() {
-    if !accel_globals.enabled || !accel_startup_ok {
+    if !accel_globals.enabled || !accel_startup_ok.get() {
         return;
     }
     let func = zend_hash_str_find_ptr(

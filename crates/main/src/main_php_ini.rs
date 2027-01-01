@@ -476,8 +476,7 @@ pub static mut configuration_hash: HashTable = _zend_array {
 };
 static has_per_dir_config: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 static has_per_host_config: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
-pub static mut php_ini_opened_path: *mut ::core::ffi::c_char =
-    ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
+pub static php_ini_opened_path: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
 static mut extension_lists: php_extension_lists = php_extension_lists {
     engine: _zend_llist {
         head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
@@ -498,8 +497,7 @@ static mut extension_lists: php_extension_lists = php_extension_lists {
         traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     },
 };
-pub static mut php_ini_scanned_path: *mut ::core::ffi::c_char =
-    ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
+pub static php_ini_scanned_path: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
 pub static mut php_ini_scanned_files: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
 unsafe fn php_ini_displayer_cb(
@@ -884,7 +882,7 @@ unsafe fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
     php_load_extension(
         *(arg as *mut *mut ::core::ffi::c_char),
         MODULE_PERSISTENT,
-        if PHP_C2RUST_REAL_STARTUP {
+        if PHP_C2RUST_REAL_STARTUP.get() {
             0 as ::core::ffi::c_int
         } else {
             1 as ::core::ffi::c_int
@@ -1295,20 +1293,20 @@ pub unsafe fn php_init_config() {
         if php_zend_type_core::ptr_is_present(opened_path.is_null()) {
             zend_string_release_ex(opened_path as *mut zend_string, false_0 != 0);
         }
-        php_ini_opened_path = zend_strndup(
+        php_ini_opened_path.set(zend_strndup(
             &raw mut (*tmp.value.str_0).val as *mut ::core::ffi::c_char,
             (*tmp.value.str_0).len,
-        );
+        ));
         zend_destroy_file_handle((&raw mut fh) as *mut _);
         if free_filename {
             _efree(filename as *mut ::core::ffi::c_void);
         }
     }
-    php_ini_scanned_path = getenv(b"PHP_INI_SCAN_DIR\0" as *const u8 as *const ::core::ffi::c_char);
-    if php_zend_type_core::ptr_is_absent(php_ini_scanned_path.is_null()) {
-        php_ini_scanned_path = PHP_CONFIG_FILE_SCAN_DIR.as_ptr() as *mut ::core::ffi::c_char;
+    php_ini_scanned_path.set(getenv(b"PHP_INI_SCAN_DIR\0" as *const u8 as *const ::core::ffi::c_char));
+    if php_zend_type_core::ptr_is_absent((*php_ini_scanned_path.as_ptr()).is_null()) {
+        php_ini_scanned_path.set(PHP_CONFIG_FILE_SCAN_DIR.as_ptr() as *mut ::core::ffi::c_char);
     }
-    php_ini_scanned_path_len = strlen(php_ini_scanned_path);
+    php_ini_scanned_path_len = strlen(php_ini_scanned_path.get());
     if php_zend_type_core::value_is_zero(sapi_module.php_ini_ignore) && php_zend_type_core::value_is_nonzero(php_ini_scanned_path_len) {
         let mut namelist: *mut *mut dirent = ::core::ptr::null_mut::<*mut dirent>();
         let mut sb: zend_stat_t = stat {
@@ -1364,7 +1362,7 @@ pub unsafe fn php_init_config() {
             )),
             true_0 as ::core::ffi::c_uchar,
         );
-        bufpath = _estrdup(php_ini_scanned_path);
+        bufpath = _estrdup(php_ini_scanned_path.get());
         debpath = bufpath;
         while php_zend_type_core::ptr_is_present(debpath.is_null()) {
             endpath = strchr(debpath, DEFAULT_DIR_SEPARATOR);
@@ -1539,7 +1537,7 @@ pub unsafe fn php_init_config() {
         }
         zend_llist_destroy(&raw mut scanned_ini_list);
     } else {
-        php_ini_scanned_path = ::core::ptr::null_mut::<::core::ffi::c_char>();
+        php_ini_scanned_path.set(::core::ptr::null_mut::<::core::ffi::c_char>());
     }
     if php_zend_type_core::ptr_is_present(sapi_module.ini_entries.is_null()) {
         active_ini_hash.set(::core::ptr::null_mut::<HashTable>());
@@ -1561,9 +1559,9 @@ pub unsafe fn php_init_config() {
 }
 pub unsafe fn php_shutdown_config() {
     zend_hash_destroy(&raw mut configuration_hash);
-    if php_zend_type_core::ptr_is_present(php_ini_opened_path.is_null()) {
-        free(php_ini_opened_path as *mut ::core::ffi::c_void);
-        php_ini_opened_path = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*php_ini_opened_path.as_ptr()).is_null()) {
+        free(php_ini_opened_path.get() as *mut ::core::ffi::c_void);
+        php_ini_opened_path.set(::core::ptr::null_mut::<::core::ffi::c_char>());
     }
     if php_zend_type_core::ptr_is_present(php_ini_scanned_files.is_null()) {
         free(php_ini_scanned_files as *mut ::core::ffi::c_void);

@@ -1182,11 +1182,11 @@ pub unsafe fn sapi_cli_server_register_variables(
 pub unsafe fn sapi_cli_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
-    // php_import_environment_variables(track_vars_array) — via the
+    // php_import_environment_variables.get()(track_vars_array) — via the
     // function-pointer static in main_variables.rs. The SG zval type
     // is the ext_opcache module's copy; transmute to the
     // main_variables copy the callee expects (layout-identical).
-    if let Some(import_env) = crate::main_variables::php_import_environment_variables {
+    if let Some(import_env) = crate::main_variables::php_import_environment_variables.get() {
         import_env(std::mem::transmute::<
             *mut crate::ext_opcache_zend_accelerator::zval,
             *mut crate::main_variables::zval,
@@ -2088,7 +2088,7 @@ pub unsafe extern "C" fn zend_jit_debug_config(
 //   never starts JIT, so the faithful result is the same array read
 //   from the live jit_globals with buffer 0/0. Unreachable today too
 //   (zif_opcache_get_status returns false early while
-//   !accel_startup_ok); this only removes the abort if the accelerator
+//   !accel_startup_ok.get()); this only removes the abort if the accelerator
 //   ever starts.
 // ---------------------------------------------------------------------------
 // Round 604: genuine JIT enable. The exported entry

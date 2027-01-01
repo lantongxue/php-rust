@@ -476,8 +476,8 @@ pub static mut pdo_odbc_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub static mut pdo_odbc_pool_on: zend_ulong = SQL_CP_OFF as zend_ulong;
-pub static mut pdo_odbc_pool_mode: zend_ulong = SQL_CP_ONE_PER_HENV as zend_ulong;
+pub static pdo_odbc_pool_on: php_zend_helpers::SyncCell<zend_ulong> = php_zend_helpers::SyncCell::new(SQL_CP_OFF as zend_ulong);
+pub static pdo_odbc_pool_mode: php_zend_helpers::SyncCell<zend_ulong> = php_zend_helpers::SyncCell::new(SQL_CP_ONE_PER_HENV as zend_ulong);
 pub unsafe fn zm_startup_pdo_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -504,20 +504,20 @@ pub unsafe fn zm_startup_pdo_odbc(
         || strcmp(pooling_val, b"1\0" as *const u8 as *const ::core::ffi::c_char)
             == 0 as ::core::ffi::c_int
     {
-        pdo_odbc_pool_on = SQL_CP_ONE_PER_HENV as zend_ulong;
-        pdo_odbc_pool_mode = SQL_CP_STRICT_MATCH as zend_ulong;
+        pdo_odbc_pool_on.set(SQL_CP_ONE_PER_HENV as zend_ulong);
+        pdo_odbc_pool_mode.set(SQL_CP_STRICT_MATCH as zend_ulong);
     } else if strcasecmp(
         pooling_val,
         b"relaxed\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int
     {
-        pdo_odbc_pool_on = SQL_CP_ONE_PER_HENV as zend_ulong;
-        pdo_odbc_pool_mode = SQL_CP_RELAXED_MATCH as zend_ulong;
+        pdo_odbc_pool_on.set(SQL_CP_ONE_PER_HENV as zend_ulong);
+        pdo_odbc_pool_mode.set(SQL_CP_RELAXED_MATCH as zend_ulong);
     } else if *pooling_val as ::core::ffi::c_int == '\0' as i32
         || strcasecmp(pooling_val, b"off\0" as *const u8 as *const ::core::ffi::c_char)
             == 0 as ::core::ffi::c_int
     {
-        pdo_odbc_pool_on = SQL_CP_OFF as zend_ulong;
+        pdo_odbc_pool_on.set(SQL_CP_OFF as zend_ulong);
     } else {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -527,11 +527,11 @@ pub unsafe fn zm_startup_pdo_odbc(
         );
         return FAILURE;
     }
-    if pdo_odbc_pool_on != SQL_CP_OFF as zend_ulong {
+    if pdo_odbc_pool_on.get() != SQL_CP_OFF as zend_ulong {
         SQLSetEnvAttr(
             ::core::ptr::null_mut::<::core::ffi::c_void>(),
             SQL_ATTR_CONNECTION_POOLING as SQLINTEGER,
-            pdo_odbc_pool_on as SQLPOINTER,
+            pdo_odbc_pool_on.get() as SQLPOINTER,
             0 as SQLINTEGER,
         );
     }
@@ -604,9 +604,9 @@ pub unsafe fn zm_info_pdo_odbc(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"ODBC Connection Pooling\0" as *const u8 as *const ::core::ffi::c_char,
-        if pdo_odbc_pool_on == SQL_CP_OFF as zend_ulong {
+        if pdo_odbc_pool_on.get() == SQL_CP_OFF as zend_ulong {
             b"Disabled\0" as *const u8 as *const ::core::ffi::c_char
-        } else if pdo_odbc_pool_mode == SQL_CP_STRICT_MATCH as zend_ulong {
+        } else if pdo_odbc_pool_mode.get() == SQL_CP_STRICT_MATCH as zend_ulong {
             b"Enabled, strict matching\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"Enabled, relaxed matching\0" as *const u8 as *const ::core::ffi::c_char

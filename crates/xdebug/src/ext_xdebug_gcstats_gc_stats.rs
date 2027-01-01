@@ -383,7 +383,7 @@ use php_zend_helpers::zend_string_release;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const XDEBUG_MODE_GCSTATS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
-pub static mut xdebug_old_gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int> = None;
+pub static xdebug_old_gc_collect_cycles: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<::core::ffi::c_int>> = php_zend_helpers::SyncCell::new(None);
 unsafe fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut collected: uint32_t = 0;
@@ -416,14 +416,14 @@ unsafe fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
         free_time: 0,
     };
     if !xdebug_globals.globals.gc_stats.active {
-        return xdebug_old_gc_collect_cycles.expect("non-null function pointer")();
+        return (*xdebug_old_gc_collect_cycles.as_ptr()).expect("non-null function pointer")();
     }
     execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
     zend_gc_get_status(&raw mut status);
     collected = status.collected;
     start = xdebug_get_nanotime();
     memory = zend_memory_usage(false) as ::core::ffi::c_long;
-    ret = xdebug_old_gc_collect_cycles.expect("non-null function pointer")();
+    ret = (*xdebug_old_gc_collect_cycles.as_ptr()).expect("non-null function pointer")();
     run = malloc(::core::mem::size_of::<xdebug_gc_run>() as size_t)
         as *mut xdebug_gc_run;
     (*run).function_name = ::core::ptr::null_mut::<zend_string>();
@@ -815,13 +815,13 @@ pub unsafe fn xdebug_init_gc_stats_globals(
     (*xg).active = false;
 }
 pub unsafe fn xdebug_gcstats_minit() {
-    xdebug_old_gc_collect_cycles = gc_collect_cycles;
+    xdebug_old_gc_collect_cycles.set(gc_collect_cycles);
     gc_collect_cycles = Some(
         xdebug_gc_collect_cycles,
     );
 }
 pub unsafe fn xdebug_gcstats_mshutdown() {
-    gc_collect_cycles = xdebug_old_gc_collect_cycles;
+    gc_collect_cycles = xdebug_old_gc_collect_cycles.get();
 }
 pub unsafe fn xdebug_gcstats_rinit() {
     xdebug_init_gc_stats_globals(&raw mut xdebug_globals.globals.gc_stats);

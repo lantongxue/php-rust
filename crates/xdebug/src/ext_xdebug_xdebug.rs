@@ -530,7 +530,7 @@ pub const PHP_INI_SYSTEM: ::core::ffi::c_int = ZEND_INI_SYSTEM;
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::c_int;
 static xdebug_orig_post_startup_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<zend_result>> = php_zend_helpers::SyncCell::new(None);
-pub static mut zend_xdebug_initialised: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub static zend_xdebug_initialised: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 pub static mut xdebug_global_mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub static xdebug_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
@@ -3349,7 +3349,7 @@ pub unsafe fn zm_startup_xdebug(
     {
         xdebug_coverage_minit(type_0, module_number);
     }
-    if zend_xdebug_initialised == 0 as ::core::ffi::c_int {
+    if zend_xdebug_initialised.get() == 0 as ::core::ffi::c_int {
         zend_error(
             E_WARNING,
             b"Xdebug MUST be loaded as a Zend extension\0" as *const u8
@@ -3594,7 +3594,7 @@ pub unsafe fn zm_deactivate_xdebug(
 }
 pub unsafe fn zm_info_xdebug(mut zend_module: *mut zend_module_entry) {
     xdebug_print_info();
-    if zend_xdebug_initialised == 0 as ::core::ffi::c_int {
+    if zend_xdebug_initialised.get() == 0 as ::core::ffi::c_int {
         php_info_print_table_start();
         php_info_print_table_header(
             1 as ::core::ffi::c_int,
@@ -3650,7 +3650,7 @@ pub unsafe fn xdebug_zend_startup(
 ) -> ::core::ffi::c_int {
     xdebug_library_zend_startup();
     xdebug_debugger_zend_startup();
-    zend_xdebug_initialised = 1 as ::core::ffi::c_int;
+    zend_xdebug_initialised.set(1 as ::core::ffi::c_int);
     xdebug_orig_post_startup_cb.set(zend_post_startup_cb);
     zend_post_startup_cb = Some(
         xdebug_post_startup,

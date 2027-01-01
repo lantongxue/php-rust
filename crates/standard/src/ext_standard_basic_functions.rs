@@ -3371,7 +3371,7 @@ pub unsafe fn zif_getenv(
         let mut __z_1: *mut zval = return_value;
         (*__z_1).value.arr = __arr_1 as *mut zend_array;
         (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-        php_load_environment_variables.expect("non-null function pointer")(return_value);
+        (*php_load_environment_variables.as_ptr()).expect("non-null function pointer")(return_value);
         return;
     }
     if !local_only {

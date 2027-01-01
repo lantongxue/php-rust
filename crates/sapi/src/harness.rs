@@ -2148,7 +2148,7 @@ pub unsafe fn request_startup() {
     if crate::zend_type_core::value_is_nonzero(map_ptr_base) && crate::zend_type_core::ptr_is_present(c::compiler_globals.map_ptr_real_base.is_null()) {
         std::ptr::write_bytes(
             (c::compiler_globals.map_ptr_real_base as *mut *mut std::ffi::c_void)
-                .add(z::zend_map_ptr_static_size),
+                .add(z::zend_map_ptr_static_size.get()),
             0u8,
             map_ptr_base,
         );
@@ -2221,18 +2221,18 @@ pub unsafe fn request_startup() {
         zo::zend_update_current_locale();
     });
     // Round 12: mirror zend_startup (Zend/zend.c:3651):
-    // `zend_version_info = strdup(ZEND_CORE_VERSION_INFO)`.
+    // `zend_version_info.set(strdup(ZEND_CORE_VERSION_INFO)`.
     // The harness never calls zend_startup, so get_zend_version()
     // returns NULL and phpinfo()'s Zend Engine section segfaults
     // on strlen(zend_version). The base is strdup'd (round 22),
-    // so zend_append_version_info can realloc it; length is 57.
+    // so zend_append_version_info can realloc it); length is 57.
     static ZEND_VERSION_INIT: std::sync::Once = std::sync::Once::new();
     ZEND_VERSION_INIT.call_once(|| {
         // Round 22: strdup the base string (like C) instead of
         // pointing at the const: zend_append_version_info below
         // reallocs it, and realloc on the static const would
         // crash. Nothing frees it in tests (process lifetime).
-        z::zend_version_info = libc::strdup(z::ZEND_CORE_VERSION_INFO.as_ptr());
+        z::zend_version_info.set(libc::strdup(z::ZEND_CORE_VERSION_INFO.as_ptr()));
         z::zend_version_info_length = 57;
         // Round 517: the OPcache Zend-extension entry is the real
         // translated one now. C registers it in the module MINIT
@@ -2290,7 +2290,7 @@ pub unsafe fn request_startup() {
         ::core::ffi::VaList,
     ) = sp::php_printf_to_smart_string;
     z::zend_printf_to_smart_string = Some(std::mem::transmute(printf_to_smart_string_fn));
-    // Round 19: wire `zend_get_configuration_directive_p` (the
+    // Round 19: wire `zend_get_configuration_directive_p.get()` (the
     // zend_startup equivalent, Zend/zend.c:968 — the harness never
     // calls zend_startup). `zend_register_ini_entries_ex` reads each
     // entry's initial value from `configuration_hash` through this
@@ -2308,7 +2308,7 @@ pub unsafe fn request_startup() {
     ) -> *mut z::zval {
         std::mem::transmute(ini::cfg_get_entry_ex(std::mem::transmute(name)))
     }
-    z::zend_get_configuration_directive_p = Some(get_configuration_directive_for_zend);
+    z::zend_get_configuration_directive_p.set(Some(get_configuration_directive_for_zend));
     // Round 27 (moved up from below, where round 25 put it):
     // `zend_startup` (Zend/zend.c:974) sets `zend_getenv` from the
     // utility table (`zuf.getenv_function = sapi_getenv`,
@@ -2367,7 +2367,7 @@ pub unsafe fn request_startup() {
     // later files overriding earlier ones, building
     // `php_ini_scanned_files`), and finally `sapi_module.ini_entries`
     // (HARDCODED_INI + `-d` pairs, so `-d` overrides php.ini) —
-    // plus `cfg_file_path` and `php_ini_opened_path`. MUST run
+    // plus `cfg_file_path` and `php_ini_opened_path.get()`. MUST run
     // before INI_INIT below: `zend_register_ini_entries_ex` reads
     // each entry's initial value from `configuration_hash` via
     // `zend_get_configuration_directive`, so only values present
@@ -2440,12 +2440,12 @@ pub unsafe fn request_startup() {
     // php_module_startup (main/main.c:2255, 2275): php_output_startup()
     // once, then route echo through php_output_write. The SAPI write
     // (sapi_module.ub_write) is the harness capture.
-    // php_output_direct is pointed at the capture too (it is the
+    // php_output_direct.get() is pointed at the capture too (it is the
     // fallback for unbuffered/disabled writes).
     // Round 52: this Once runs BEFORE INI_INIT, not after it. C's
     // php_module_startup calls php_output_startup() before the
     // module MINITs, and php_output_startup() is what flips
-    // php_output_direct from its stderr default (main/output.c:98)
+    // php_output_direct.get() from its stderr default (main/output.c:98)
     // to stdout (output.c:142). The harness had it after INI_INIT,
     // so the round-52 cli_error_cb routing (display via
     // mo::php_output_write) sent startup warnings — the browscap
@@ -2459,7 +2459,7 @@ pub unsafe fn request_startup() {
     OUTPUT_INIT.call_once(|| {
         mo::php_output_startup();
         shim::sapi_module.ub_write = Some(capture_write);
-        mo::php_output_direct = Some(capture_write);
+        mo::php_output_direct.set(Some(capture_write));
     });
     static INI_INIT: std::sync::Once = std::sync::Once::new();
     INI_INIT.call_once(|| {
@@ -5699,7 +5699,7 @@ pub unsafe fn request_startup() {
     // Round 46: pcre GINIT + MINIT moved here (right after the
     // date symbols) — the pcre symbols below need it:
     // register_php_pcre_symbols registers PCRE_VERSION from
-    // `php_pcre_version`, which is NULL until zm_startup_pcre
+    // `php_pcre_version.get()`, which is NULL until zm_startup_pcre
     // sets it (via _pcre2_config_str). Running the symbols
     // before the MINIT segfaulted in strlen(NULL) — the second
     // R46 verification crash. The pcre table + RINIT stay below
@@ -6127,7 +6127,7 @@ pub unsafe fn request_startup() {
     // The MINIT (`zm_startup_pcre`) registers the three pcre ini
     // entries (backtrack_limit/recursion_limit/jit — the ini
     // system is up since zend_ini_startup above) + sets
-    // php_pcre_version — Once-only. `zm_activate_pcre` (RINIT)
+    // php_pcre_version.get() — Once-only. `zm_activate_pcre` (RINIT)
     // creates the per-request
     // gctx_zmm with the Zend MM allocators — per request; the
     // matching `zm_deactivate_pcre` runs at the end of run_script
@@ -6167,7 +6167,7 @@ pub unsafe fn request_startup() {
     // interfaces/class and the PHP_SESSION_* constants; ini
     // registration is stripped (table registered Once above).
     // Round 497: session MINIT chains the rfc1867 upload-progress
-    // callback (session.c:3057-3058: orig = php_rfc1867_callback;
+    // callback (session.c:3057-3058: orig = php_rfc1867_callback.get();
     // php_rfc1867_callback = php_session_rfc1867_callback). C runs
     // MINIT once; here it re-runs per request, so from the second
     // request on orig pointed at the session callback itself and
@@ -6183,11 +6183,12 @@ pub unsafe fn request_startup() {
     static SESSION_RFC1867_SAVED: std::sync::atomic::AtomicBool =
         std::sync::atomic::AtomicBool::new(false);
     if !fast_request && SESSION_RFC1867_SAVED.swap(true, std::sync::atomic::Ordering::SeqCst) {
-        crate::main_rfc1867::php_rfc1867_callback =
-            std::mem::transmute(SESSION_RFC1867_ORIG.load(std::sync::atomic::Ordering::SeqCst));
+        crate::main_rfc1867::php_rfc1867_callback.set(std::mem::transmute(
+            SESSION_RFC1867_ORIG.load(std::sync::atomic::Ordering::SeqCst),
+        ));
     } else if !fast_request {
         SESSION_RFC1867_ORIG.store(
-            std::mem::transmute(crate::main_rfc1867::php_rfc1867_callback),
+            std::mem::transmute(crate::main_rfc1867::php_rfc1867_callback.get()),
             std::sync::atomic::Ordering::SeqCst,
         );
     }
@@ -7089,7 +7090,7 @@ pub unsafe fn request_startup() {
         // redirection (debugger.c); without it the stdout
         // command had no effect (bug00790 et al).
         php_c2rust_xdebug::ext_xdebug_debugger_debugger::xdebug_debugger_zend_startup();
-        xdebug::zend_xdebug_initialised = 1;
+        xdebug::zend_xdebug_initialised.set(1);
         xdebug_base::xdebug_base_post_startup();
     });
     // Round 610: xdebug_base_minit captures zend_execute_ex
@@ -7281,7 +7282,7 @@ pub unsafe fn request_startup() {
     // Round 509: the wiring above reset zend_compile_file /
     // zend_resolve_path to the base implementations, undoing the
     // phar MINIT hooks installed in phase 2. Re-install them:
-    // phar_orig_compile_file / phar_save_resolve_path already
+    // phar_orig_compile_file.get() / phar_save_resolve_path already
     // hold the base pointers (the MINIT block reset the globals
     // to the base fns before hooking), so this only restores
     // the outer pointers, exactly C's post-MINIT state.
@@ -7303,7 +7304,7 @@ pub unsafe fn request_startup() {
     // the xdebug MINIT site, undoing Xdebug's hooks. Re-install
     // them outermost, as in C (zend_startup_extensions runs
     // after zend_startup_modules, so xdebug_compile_file wraps
-    // phar_compile_file — captured as old_compile_file at
+    // phar_compile_file — captured as old_compile_file.get() at
     // base_post_startup — and zend_execute_ex is
     // xdebug_execute_ex, which the JIT check_support reads).
     if XDEBUG_HOOKS_INSTALLED.load(std::sync::atomic::Ordering::SeqCst) {
@@ -7327,18 +7328,17 @@ pub unsafe fn request_startup() {
     // shift e2e outputs; the full suite will tell.
     // Round 614: xdebug gcstats MINIT (mode gcstats) already
     // replaced gc_collect_cycles with its wrapper, capturing the
-    // then-None pointer as xdebug_old_gc_collect_cycles; in C
+    // then-None pointer as xdebug_old_gc_collect_cycles.get(); in C
     // zend_startup wires the base pointer before extension
     // MINIT. Preserve the wrapper and give it the base pointer
     // instead of overwriting it (gcstats report rows were lost).
     if crate::zend_gc::gc_collect_cycles.is_none() {
         crate::zend_gc::gc_collect_cycles =
             Some(crate::zend_gc::zend_gc_collect_cycles);
-    } else if php_c2rust_xdebug::ext_xdebug_gcstats_gc_stats::xdebug_old_gc_collect_cycles
+    } else if php_c2rust_xdebug::ext_xdebug_gcstats_gc_stats::xdebug_old_gc_collect_cycles.get()
         .is_none()
     {
-        php_c2rust_xdebug::ext_xdebug_gcstats_gc_stats::xdebug_old_gc_collect_cycles =
-            Some(crate::zend_gc::zend_gc_collect_cycles);
+        php_c2rust_xdebug::ext_xdebug_gcstats_gc_stats::xdebug_old_gc_collect_cycles.set(Some(crate::zend_gc::zend_gc_collect_cycles));
     }
     // Round 14 (rest): mirror main/main.c `php_module_startup` for
     // ticks — `php_startup_ticks` (llist_init of PG(tick_functions),
@@ -7385,7 +7385,7 @@ pub unsafe fn request_startup() {
     // Round 18: `zend_startup` (Zend/zend.c:967-968) also wires
     // `zend_stream_open_function` (zuf.stream_open_function =
     // php_stream_open_for_zend, main/main.c:2281) and
-    // `zend_message_dispatcher_p` (zuf.message_handler =
+    // `zend_message_dispatcher_p.get()` (zuf.message_handler =
     // php_message_handler_for_zend, main/main.c:2283). The harness
     // wired neither, so include/require and highlight_file opened
     // streams through the zend_fopen fallback — which fails for
@@ -7400,7 +7400,7 @@ pub unsafe fn request_startup() {
     let stream_open_fn: unsafe extern "C" fn(*mut mm::zend_file_handle) -> mm::zend_result =
         mm::php_stream_open_for_zend;
     z::zend_stream_open_function = Some(std::mem::transmute(stream_open_fn));
-    z::zend_message_dispatcher_p = Some(mm::php_message_handler_for_zend);
+    z::zend_message_dispatcher_p.set(Some(mm::php_message_handler_for_zend));
     // Round 11: mirror `zend_startup` (Zend/zend.c) calling
     // `zend_startup_system_id()` — it inits the MD5 context that
     // the real `zend_add_system_entropy` (zend_system_id.c, landed
@@ -7711,7 +7711,7 @@ pub unsafe fn request_startup() {
                     std::ptr::write_bytes(
                         (c::compiler_globals.map_ptr_real_base
                             as *mut *mut std::ffi::c_void)
-                            .add(z::zend_map_ptr_static_size),
+                            .add(z::zend_map_ptr_static_size.get()),
                         0u8,
                         c::compiler_globals.map_ptr_last,
                     );
@@ -7754,7 +7754,7 @@ pub unsafe fn request_startup() {
     if !MODULE_STARTUP_ONLY.load(std::sync::atomic::Ordering::SeqCst) {
         crate::zend_string::zend_interned_strings_switch_storage(true);
     }
-    if accel::accel_startup_ok
+    if accel::accel_startup_ok.get()
         && !MODULE_STARTUP_ONLY.load(std::sync::atomic::Ordering::SeqCst)
     {
         {
@@ -8862,7 +8862,7 @@ unsafe fn cli_error_cb(
     // bails out regardless of display — a removed-directive E_CORE_ERROR
     // with display_startup_errors=0 still exits 1). Under -S the display
     // is NOT dropped: C's php_printf at module startup falls through to
-    // php_output_direct (real stdout — the output layer is inactive, so
+    // php_output_direct.get() (real stdout — the output layer is inactive, so
     // the cli-server ub_write's NULL client never sees it), in HTML
     // format since html_errors=1 under -S (probed with stdbuf -oL: the
     // -S console shows the extension warning and the auto_detect
@@ -9040,7 +9040,7 @@ unsafe fn cli_error_cb(
             // the warning's line, and let a later header() through
             // (probed: hs.php/hs2.php/hs3.php). With the output
             // layer inactive (startup/tail warnings) php_output_write
-            // falls through to php_output_direct → capture_write →
+            // falls through to php_output_direct.get() → capture_write →
             // output_write, i.e. exactly the old destination
             // (real stdout while OUTPUT_ACTIVE is false), so the
             // round-49/50 startup behavior is unchanged.
@@ -12321,7 +12321,7 @@ unsafe fn request_tail() {
     // deactivation (step 6). An on_modify that warns while
     // restoring (e.g. auto_detect_line_endings back to "1" after a
     // runtime ini_set('1')) therefore goes through
-    // php_output_direct (real stdout), never into the response:
+    // php_output_direct.get() (real stdout), never into the response:
     // the oracle's served ade.php response is just the runtime
     // deprecation + "X", while the harness used to append the
     // restore deprecation to the response body. The harness runs
@@ -12478,7 +12478,7 @@ unsafe fn request_tail() {
     // (C shutdown step 3) — nothing after this point
     // (sapi_send_headers, the resource destroy, the RSHUTDOWN
     // mirrors) may write into it; their errors go straight to real
-    // stdout, like C's post-deactivation php_output_direct.
+    // stdout, like C's post-deactivation (*php_output_direct.as_ptr()).
     OUTPUT_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
     // Round 18: exceptions from __destruct (step 2) and from the
     // output flush (step 3) are swallowed in C — both steps run

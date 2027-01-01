@@ -967,8 +967,8 @@ pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"Loaded Configuration File\0" as *const u8 as *const ::core::ffi::c_char,
-            if php_zend_type_core::ptr_is_present(php_ini_opened_path.is_null()) {
-                php_ini_opened_path as *const ::core::ffi::c_char
+            if php_zend_type_core::ptr_is_present((*php_ini_opened_path.as_ptr()).is_null()) {
+                php_ini_opened_path.get() as *const ::core::ffi::c_char
             } else {
                 b"(none)\0" as *const u8 as *const ::core::ffi::c_char
             },
@@ -976,8 +976,8 @@ pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"Scan this dir for additional .ini files\0" as *const u8 as *const ::core::ffi::c_char,
-            if php_zend_type_core::ptr_is_present(php_ini_scanned_path.is_null()) {
-                php_ini_scanned_path as *const ::core::ffi::c_char
+            if php_zend_type_core::ptr_is_present((*php_ini_scanned_path.as_ptr()).is_null()) {
+                php_ini_scanned_path.get() as *const ::core::ffi::c_char
             } else {
                 b"(none)\0" as *const u8 as *const ::core::ffi::c_char
             },
@@ -2092,8 +2092,8 @@ pub unsafe fn zif_php_ini_loaded_file(
         zend_wrong_parameters_none_error();
         return;
     }
-    if php_zend_type_core::ptr_is_present(php_ini_opened_path.is_null()) {
-        let mut _s: *const ::core::ffi::c_char = php_ini_opened_path;
+    if php_zend_type_core::ptr_is_present((*php_ini_opened_path.as_ptr()).is_null()) {
+        let mut _s: *const ::core::ffi::c_char = php_ini_opened_path.get();
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
             zend_string_init(_s, strlen(_s), false) as *mut zend_string;

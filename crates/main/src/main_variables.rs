@@ -674,10 +674,8 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-pub static mut php_import_environment_variables: php_zend_layout::OptRustFn1<*mut zval, ()> =
-    { Some(_php_import_environment_variables) };
-pub static mut php_load_environment_variables: php_zend_layout::OptRustFn1<*mut zval, ()> =
-    { Some(_php_load_environment_variables) };
+pub static php_import_environment_variables: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zval, ()>> = php_zend_helpers::SyncCell::new({ Some(_php_import_environment_variables) });
+pub static php_load_environment_variables: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zval, ()>> = php_zend_helpers::SyncCell::new({ Some(_php_load_environment_variables) });
 pub unsafe fn php_register_variable(
     mut var: *const ::core::ffi::c_char,
     mut strval: *const ::core::ffi::c_char,
@@ -9810,7 +9808,7 @@ unsafe fn _php_import_environment_variables(mut array_ptr: *mut zval) {
     }
 }
 unsafe fn _php_load_environment_variables(mut array_ptr: *mut zval) {
-    php_import_environment_variables.expect("non-null function pointer")(array_ptr);
+    (*php_import_environment_variables.as_ptr()).expect("non-null function pointer")(array_ptr);
 }
 pub unsafe fn php_build_argv(
     mut s: *const ::core::ffi::c_char,
@@ -10450,7 +10448,7 @@ unsafe fn php_auto_globals_create_env(mut name: *mut zend_string) -> bool {
         && (!strchr(core_globals.variables_order, 'E' as i32).is_null()
             || !strchr(core_globals.variables_order, 'e' as i32).is_null())
     {
-        php_import_environment_variables.expect("non-null function pointer")(
+        (*php_import_environment_variables.as_ptr()).expect("non-null function pointer")(
             (&raw mut core_globals.http_globals as *mut zval).offset(TRACK_VARS_ENV as isize)
                 as *mut zval,
         );

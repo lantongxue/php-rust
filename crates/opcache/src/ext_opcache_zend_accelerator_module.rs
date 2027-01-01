@@ -1216,7 +1216,7 @@ unsafe fn OnUpdateMemoryConsumption(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int) && stage != ZEND_INI_STAGE_STARTUP {
+    if php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int) && stage != ZEND_INI_STAGE_STARTUP {
         if strcmp(
             sapi_module.name,
             b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1268,7 +1268,7 @@ unsafe fn OnUpdateInternedStringsBuffer(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int) && stage != ZEND_INI_STAGE_STARTUP {
+    if php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int) && stage != ZEND_INI_STAGE_STARTUP {
         if strcmp(
             sapi_module.name,
             b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2883,7 +2883,7 @@ pub unsafe fn zend_accel_register_ini_entries() {
 pub unsafe fn zend_accel_override_file_functions() {
     let mut old_function: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.file_override_enabled as ::core::ffi::c_int)
     {
         if file_cache_only {
@@ -2982,7 +2982,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
         );
     }
     if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.optimization_level)
     {
         php_info_print_table_row(
@@ -3045,7 +3045,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
         );
     }
     if file_cache_only {
-        if !accel_startup_ok || php_zend_type_core::ptr_is_present(zps_api_failure_reason.get().is_null()) {
+        if !accel_startup_ok.get() || php_zend_type_core::ptr_is_present(zps_api_failure_reason.get().is_null()) {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"Startup Failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3059,7 +3059,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
             );
         }
     } else if accel_globals.enabled {
-        if !accel_startup_ok || php_zend_type_core::ptr_is_present(zps_api_failure_reason.get().is_null()) {
+        if !accel_startup_ok.get() || php_zend_type_core::ptr_is_present(zps_api_failure_reason.get().is_null()) {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"Startup Failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3491,7 +3491,7 @@ pub unsafe fn zif_opcache_get_status(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !accel_startup_ok {
+    if !accel_startup_ok.get() {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4349,7 +4349,7 @@ pub unsafe fn zif_opcache_reset(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !accel_globals.enabled || !accel_startup_ok || !(*accel_shared_globals).accelerator_enabled {
+    if !accel_globals.enabled || !accel_startup_ok.get() || !(*accel_shared_globals).accelerator_enabled {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4418,7 +4418,7 @@ pub unsafe fn zif_opcache_compile_file(
     {
         return;
     }
-    if !accel_startup_ok {
+    if !accel_startup_ok.get() {
         zend_error(
             E_NOTICE,
             b"Zend OPcache has not been properly started, can't compile file\0" as *const u8

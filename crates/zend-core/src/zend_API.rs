@@ -10633,7 +10633,7 @@ pub(crate) unsafe fn zend_observer_class_linked_notify(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) {
-    if zend_observer_class_linked_observed {
+    if zend_observer_class_linked_observed.get() {
         _zend_observer_class_linked_notify(ce, name);
     }
 }

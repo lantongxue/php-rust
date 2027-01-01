@@ -2035,7 +2035,7 @@ pub unsafe fn zm_startup_soap(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     
-    if PHP_C2RUST_REAL_STARTUP {
+    if PHP_C2RUST_REAL_STARTUP.get() {
         php_soap_init_globals(&raw mut soap_globals);
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
@@ -2059,9 +2059,9 @@ pub unsafe fn zm_startup_soap(
     // MSHUTDOWN (which destroys these hashes) + MINIT cycles,
     // so under the real startup path prepare every MINIT,
     // exactly like C; the Once guard is harness-only.
-    // (PHP_C2RUST_REAL_STARTUP declared in the round-551
+    // (PHP_C2RUST_REAL_STARTUP.get() declared in the round-551
     // block above.)
-    if PHP_C2RUST_REAL_STARTUP
+    if PHP_C2RUST_REAL_STARTUP.get()
         || !SOAP_PREPARE_DONE.swap(true, ::core::sync::atomic::Ordering::SeqCst)
     {
         php_soap_prepare_globals();
@@ -2158,7 +2158,7 @@ pub unsafe fn zm_startup_soap(
     if zend_error_cb.map(|f| f as usize)
         != Some(soap_error_handler as usize)
         && zend_error_cb.map(|f| f as usize)
-            != xdebug_new_error_cb.map(|f| f as usize)
+            != (*xdebug_new_error_cb.as_ptr()).map(|f| f as usize)
     {
         old_error_handler = zend_error_cb;
     }
@@ -2174,7 +2174,7 @@ pub unsafe fn zm_startup_soap(
     // buffer is freed, so re-create every MINIT like C; the
     // stale pointer otherwise corrupts reused heap at the next
     // MSHUTDOWN (stream_wrapper test).
-    if PHP_C2RUST_REAL_STARTUP || php_zend_type_core::ptr_is_absent(soap_lang_en.is_null()) {
+    if PHP_C2RUST_REAL_STARTUP.get() || php_zend_type_core::ptr_is_absent(soap_lang_en.is_null()) {
         soap_lang_en = zend_string_init_interned
         .expect(
             "non-null function pointer",

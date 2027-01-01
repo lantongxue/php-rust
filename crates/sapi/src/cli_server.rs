@@ -4025,7 +4025,7 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
                 (*sg).request_info.auth_digest = ::core::ptr::null_mut();
                 // The translated php_handle_auth_data decodes Basic
                 // credentials via php_base64_decode_ex, which calls
-                // through php_base64_decode_ex_ptr — set only by the
+                // through php_base64_decode_ex_ptr.get() — set only by the
                 // base64-intrin submodule MINIT in request_startup,
                 // which runs later (inside run_script_file). Calling
                 // the MINIT here first: it is pure (CPUID dispatch
