@@ -1,3 +1,4 @@
+use crate::ext_xdebug_debugger_handler_dbgp::xdebug_handler_dbgp;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use php_zend_core::sapi_globals::core_globals;
@@ -53,7 +54,6 @@ pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
-    static mut xdebug_handler_dbgp: xdebug_remote_handler;
     fn sprintf(
         __s: *mut ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,
@@ -1388,7 +1388,7 @@ unsafe fn warn_if_opcache_is_loaded_after_xdebug() {
 }
 unsafe fn xdebug_init_debugger() {
     let mut connection_attempts: *mut xdebug_str = xdebug_str_new();
-    (*xdebug_globals.as_ptr()).globals.debugger.context.handler = &raw mut xdebug_handler_dbgp as *mut _;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.handler = xdebug_handler_dbgp.as_ptr() as *mut _;
     warn_if_opcache_is_loaded_after_xdebug();
     if strcmp(
         (*xdebug_globals.as_ptr()).settings.debugger.cloud_id,

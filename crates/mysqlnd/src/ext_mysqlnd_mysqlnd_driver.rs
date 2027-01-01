@@ -1,3 +1,5 @@
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_mysqlnd_conn_data_methods;
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_mysqlnd_conn_methods;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 use crate::ext_mysqlnd_mysqlnd_auth::mysqlnd_register_builtin_authentication_plugins;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_connection_state_init;
@@ -39,8 +41,6 @@ extern "C" {
     ) -> *mut MYSQLND_PFC;
     static mut mysqlnd_mysqlnd_protocol_payload_decoder_factory_methods:
         st_mysqlnd_protocol_payload_decoder_factory_methods;
-    static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods;
-    static mut mysqlnd_mysqlnd_conn_data_methods: st_mysqlnd_conn_data_methods;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;
@@ -1030,11 +1030,11 @@ pub unsafe fn mysqlnd_library_init() {
         mysqlnd_plugin_methods_xetters
             .connection
             .set
-            .expect("non-null function pointer")(&raw mut mysqlnd_mysqlnd_conn_methods);
+            .expect("non-null function pointer")(mysqlnd_mysqlnd_conn_methods.as_ptr());
         mysqlnd_plugin_methods_xetters
             .connection_data
             .set
-            .expect("non-null function pointer")(&raw mut mysqlnd_mysqlnd_conn_data_methods);
+            .expect("non-null function pointer")(mysqlnd_mysqlnd_conn_data_methods.as_ptr());
         _mysqlnd_init_ps_subsystem();
         mysqlnd_stats_init(
             mysqlnd_global_stats.as_ptr(),

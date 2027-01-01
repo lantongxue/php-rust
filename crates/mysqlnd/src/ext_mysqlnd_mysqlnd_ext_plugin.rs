@@ -1,5 +1,7 @@
+use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_mysqlnd_object_factory_methods;
+use crate::ext_mysqlnd_mysqlnd_vio::mysqlnd_mysqlnd_vio_methods;
+use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_mysqlnd_error_info_methods;
 extern "C" {
-    static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods;
     static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbuffered_methods;
     static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffered_methods;
     static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods;
@@ -7,8 +9,6 @@ extern "C" {
         st_mysqlnd_protocol_payload_decoder_factory_methods;
     static mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods:
         st_mysqlnd_protocol_packet_frame_codec_methods;
-    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
-    static mut mysqlnd_mysqlnd_error_info_methods: st_mysqlnd_error_info_methods;
     static mut mysqlnd_mysqlnd_command_methods: st_mysqlnd_command_methods;
 }
 pub type size_t = usize;
@@ -954,12 +954,12 @@ unsafe fn mysqlnd_plugin__get_plugin_pfc_data(
 
 fn _mysqlnd_object_factory_get_methods() -> *mut st_mysqlnd_object_factory_methods
 {
-    return &raw mut mysqlnd_mysqlnd_object_factory_methods;
+    return mysqlnd_mysqlnd_object_factory_methods.as_ptr() as *mut _;
 }
 unsafe fn _mysqlnd_object_factory_set_methods(
     mut methods: *mut st_mysqlnd_object_factory_methods,
 ) {
-    mysqlnd_mysqlnd_object_factory_methods = *methods;
+    mysqlnd_mysqlnd_object_factory_methods.set(php_zend_helpers::transmute_const(*methods));
 }
 fn _mysqlnd_conn_get_methods() -> *mut st_mysqlnd_conn_methods {
     return mysqlnd_conn_methods.get();
@@ -1024,10 +1024,10 @@ unsafe fn _mysqlnd_pfc_set_methods(
     mysqlnd_mysqlnd_protocol_packet_frame_codec_methods = *methods;
 }
 fn _mysqlnd_vio_get_methods() -> *mut st_mysqlnd_vio_methods {
-    return &raw mut mysqlnd_mysqlnd_vio_methods;
+    return mysqlnd_mysqlnd_vio_methods.as_ptr();
 }
 unsafe fn _mysqlnd_vio_set_methods(mut methods: *mut st_mysqlnd_vio_methods) {
-    mysqlnd_mysqlnd_vio_methods = *methods;
+    mysqlnd_mysqlnd_vio_methods.set(*methods);
 }
 fn _mysqlnd_command_factory_get() -> *mut st_mysqlnd_command_methods {
     return &raw mut mysqlnd_mysqlnd_command_methods;
@@ -1036,12 +1036,12 @@ unsafe fn _mysqlnd_command_factory_set(mut methods: *mut st_mysqlnd_command_meth
     mysqlnd_mysqlnd_command_methods = *methods;
 }
 fn _mysqlnd_error_info_get_methods() -> *mut st_mysqlnd_error_info_methods {
-    return &raw mut mysqlnd_mysqlnd_error_info_methods;
+    return mysqlnd_mysqlnd_error_info_methods.as_ptr();
 }
 unsafe fn _mysqlnd_error_info_set_methods(
     mut methods: *mut st_mysqlnd_error_info_methods,
 ) {
-    mysqlnd_mysqlnd_error_info_methods = *methods;
+    mysqlnd_mysqlnd_error_info_methods.set(*methods);
 }
 #[no_mangle]
 pub static mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters = {

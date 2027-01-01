@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_mysqlnd_object_factory_methods;
 use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -25,7 +26,6 @@ use php_c2rust_main::main_streams_transports::_php_stream_xport_create;
 use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_setup;
 use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_enable;
 extern "C" {
-    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2224,7 +2224,7 @@ pub unsafe extern "C" fn mysqlnd_vio_init(
     let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
-        &raw mut mysqlnd_mysqlnd_object_factory_methods
+        mysqlnd_mysqlnd_object_factory_methods.as_ptr() as *mut _
     };
     let mut vio: *mut MYSQLND_VIO = ::core::ptr::null_mut::<MYSQLND_VIO>();
     DBG_ENTER(b"mysqlnd_vio_init\0" as *const u8 as *const ::core::ffi::c_char);
