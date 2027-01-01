@@ -754,7 +754,7 @@ pub unsafe fn zif_xdebug_dump_superglobals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut html: ::core::ffi::c_int = core_globals.html_errors as ::core::ffi::c_int;
+    let mut html: ::core::ffi::c_int = (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int;
     let mut superglobal_info: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();

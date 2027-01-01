@@ -2377,7 +2377,7 @@ pub unsafe fn zend_register_weakref_ce() {
            ,
     );
     (*zend_weakref_handlers.as_ptr()).clone_obj = None;
-    zend_ce_weakmap.set(register_class_WeakMap(zend_ce_arrayaccess, zend_ce_countable, zend_ce_aggregate));
+    zend_ce_weakmap.set(register_class_WeakMap(zend_ce_arrayaccess, zend_ce_countable, zend_ce_aggregate.get()));
     (*zend_ce_weakmap.get()).c2rust_unnamed_0.create_object = Some(
         zend_weakmap_create_object
            ,

@@ -379,8 +379,8 @@ pub unsafe fn zend_inline_hash_func(
 pub static zend_new_interned_string: php_zend_helpers::SyncCell<zend_new_interned_string_func_t> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static zend_string_init_interned: php_zend_helpers::SyncCell<zend_string_init_interned_func_t> = php_zend_helpers::SyncCell::new(None);
-pub static mut zend_string_init_existing_interned: zend_string_init_existing_interned_func_t = None;
-static mut interned_strings_permanent: HashTable = _zend_array {
+pub static zend_string_init_existing_interned: php_zend_helpers::SyncCell<zend_string_init_existing_interned_func_t> = php_zend_helpers::SyncCell::new(None);
+static interned_strings_permanent: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -403,7 +403,7 @@ static mut interned_strings_permanent: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 static interned_string_request_handler: php_zend_helpers::SyncCell<zend_new_interned_string_func_t> = php_zend_helpers::SyncCell::new({
     Some(
         zend_new_interned_string_request
@@ -575,7 +575,7 @@ pub unsafe fn zend_interned_strings_init() {
     zend_empty_string.set(::core::ptr::null_mut::<zend_string>());
     zend_known_strings.set(::core::ptr::null_mut::<*mut zend_string>());
     zend_init_interned_strings_ht(
-        &raw mut interned_strings_permanent,
+        interned_strings_permanent.as_ptr(),
         true,
     );
     zend_new_interned_string.set(Some(
@@ -586,10 +586,10 @@ pub unsafe fn zend_interned_strings_init() {
         zend_string_init_interned_permanent
            ,
     ));
-    zend_string_init_existing_interned = Some(
+    zend_string_init_existing_interned.set(Some(
         zend_string_init_existing_interned_permanent
            ,
-    );
+    ));
     zend_empty_string.set(zend_string_init_interned_permanent(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         0 as size_t,
@@ -887,7 +887,7 @@ pub unsafe fn zend_interned_strings_init() {
     }
 }
 pub unsafe fn zend_interned_strings_dtor() {
-    zend_hash_destroy(&raw mut interned_strings_permanent);
+    zend_hash_destroy(interned_strings_permanent.as_ptr());
     free(zend_known_strings.get() as *mut ::core::ffi::c_void);
     zend_known_strings.set(::core::ptr::null_mut::<*mut zend_string>());
 }
@@ -899,7 +899,7 @@ pub unsafe fn zend_string_finit_existing_interned(
 ) -> *mut zend_string {
     let mut was_fallible: bool = (*compiler_globals.as_ptr()).interned_strings_fallible;
     (*compiler_globals.as_ptr()).interned_strings_fallible = fallible;
-    let mut ret: *mut zend_string = zend_string_init_existing_interned
+    let mut ret: *mut zend_string = zend_string_init_existing_interned.get()
         .expect("non-null function pointer")(str, len, permanent)
         as *mut zend_string;
     (*compiler_globals.as_ptr()).interned_strings_fallible = was_fallible;
@@ -1004,7 +1004,7 @@ pub unsafe fn zend_new_interned_string_permanent(
         return str;
     }
     zend_string_hash_val(str as *mut zend_string);
-    ret = zend_interned_string_ht_lookup(str, &raw mut interned_strings_permanent);
+    ret = zend_interned_string_ht_lookup(str, interned_strings_permanent.as_ptr());
     if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         zend_string_release(str as *mut zend_string);
         return ret;
@@ -1014,7 +1014,7 @@ pub unsafe fn zend_new_interned_string_permanent(
     }
     return zend_add_interned_string(
         str,
-        &raw mut interned_strings_permanent,
+        interned_strings_permanent.as_ptr(),
         IS_STR_PERMANENT as uint32_t,
     );
 }
@@ -1026,7 +1026,7 @@ pub unsafe fn zend_new_interned_string_request(
         return str;
     }
     zend_string_hash_val(str as *mut zend_string);
-    ret = zend_interned_string_ht_lookup(str, &raw mut interned_strings_permanent);
+    ret = zend_interned_string_ht_lookup(str, interned_strings_permanent.as_ptr());
     if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         zend_string_release(str as *mut zend_string);
         return ret;
@@ -1053,7 +1053,7 @@ pub unsafe fn zend_string_init_interned_permanent(
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
-    ret = zend_interned_string_ht_lookup_ex(h, str, size, &raw mut interned_strings_permanent);
+    ret = zend_interned_string_ht_lookup_ex(h, str, size, interned_strings_permanent.as_ptr());
     if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
@@ -1061,7 +1061,7 @@ pub unsafe fn zend_string_init_interned_permanent(
     (*ret).h = h;
     return zend_add_interned_string(
         ret,
-        &raw mut interned_strings_permanent,
+        interned_strings_permanent.as_ptr(),
         IS_STR_PERMANENT as uint32_t,
     );
 }
@@ -1072,7 +1072,7 @@ pub unsafe fn zend_string_init_existing_interned_permanent(
 ) -> *mut zend_string {
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     let mut ret: *mut zend_string =
-        zend_interned_string_ht_lookup_ex(h, str, size, &raw mut interned_strings_permanent);
+        zend_interned_string_ht_lookup_ex(h, str, size, interned_strings_permanent.as_ptr());
     if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
@@ -1095,7 +1095,7 @@ pub unsafe fn zend_string_init_interned_request(
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
-    ret = zend_interned_string_ht_lookup_ex(h, str, size, &raw mut interned_strings_permanent);
+    ret = zend_interned_string_ht_lookup_ex(h, str, size, interned_strings_permanent.as_ptr());
     if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
@@ -1119,7 +1119,7 @@ pub unsafe fn zend_string_init_existing_interned_request(
 ) -> *mut zend_string {
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     let mut ret: *mut zend_string =
-        zend_interned_string_ht_lookup_ex(h, str, size, &raw mut interned_strings_permanent);
+        zend_interned_string_ht_lookup_ex(h, str, size, interned_strings_permanent.as_ptr());
     if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
@@ -1162,7 +1162,7 @@ pub unsafe fn zend_interned_strings_switch_storage(mut request: bool) {
     if request {
         zend_new_interned_string.set(interned_string_request_handler.get());
         zend_string_init_interned.set(interned_string_init_request_handler.get());
-        zend_string_init_existing_interned = interned_string_init_existing_request_handler;
+        zend_string_init_existing_interned.set(interned_string_init_existing_request_handler);
     } else {
         zend_new_interned_string.set(Some(
             zend_new_interned_string_permanent
@@ -1172,10 +1172,10 @@ pub unsafe fn zend_interned_strings_switch_storage(mut request: bool) {
             zend_string_init_interned_permanent
                ,
         ));
-        zend_string_init_existing_interned = Some(
+        zend_string_init_existing_interned.set(Some(
             zend_string_init_existing_interned_permanent
                ,
-        );
+        ));
     };
 }
 

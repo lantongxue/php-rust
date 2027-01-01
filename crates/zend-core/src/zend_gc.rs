@@ -379,7 +379,7 @@ pub const Z_FROM_WEAKMAP_KEY: ::core::ffi::c_int =
 pub const Z_FROM_WEAKMAP: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int> = None;
-static mut gc_globals: zend_gc_globals = _zend_gc_globals {
+static gc_globals: php_zend_helpers::SyncCell<zend_gc_globals> = php_zend_helpers::SyncCell::new(_zend_gc_globals {
     buf: ::core::ptr::null::<gc_root_buffer>() as *mut gc_root_buffer,
     gc_enabled: false,
     gc_active: false,
@@ -400,7 +400,7 @@ static mut gc_globals: zend_gc_globals = _zend_gc_globals {
     dtor_end: 0,
     dtor_fiber: ::core::ptr::null::<zend_fiber>() as *mut zend_fiber,
     dtor_fiber_running: false,
-};
+});
 pub const GC_STACK_SEGMENT_SIZE: usize = ((4096 as ::core::ffi::c_int - ZEND_MM_OVERHEAD) as usize)
     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
     .wrapping_sub(2 as usize);
@@ -539,7 +539,7 @@ unsafe fn gc_decompress(
     mut ref_0: *mut zend_refcounted,
     mut idx: uint32_t,
 ) -> *mut gc_root_buffer {
-    let mut root: *mut gc_root_buffer = gc_globals.buf.offset(idx as isize);
+    let mut root: *mut gc_root_buffer = (*gc_globals.as_ptr()).buf.offset(idx as isize);
     if (((*root).ref_0 as uintptr_t & !(0x3 as ::core::ffi::c_int) as uintptr_t)
         as *mut ::core::ffi::c_void
         == ref_0 as *mut ::core::ffi::c_void)
@@ -548,7 +548,7 @@ unsafe fn gc_decompress(
     }
     loop {
         idx = idx.wrapping_add(GC_MAX_UNCOMPRESSED as uint32_t);
-        root = gc_globals.buf.offset(idx as isize);
+        root = (*gc_globals.as_ptr()).buf.offset(idx as isize);
         if ((*root).ref_0 as uintptr_t & !GC_BITS as uintptr_t) as *mut ::core::ffi::c_void
             == ref_0 as *mut ::core::ffi::c_void
         {
@@ -560,32 +560,32 @@ unsafe fn gc_decompress(
 unsafe fn gc_fetch_unused() -> uint32_t {
     let mut idx: uint32_t = 0;
     let mut root: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
-    idx = gc_globals.unused;
-    root = gc_globals.buf.offset(idx as isize);
-    gc_globals.unused = ((*root).ref_0 as uintptr_t as uint32_t as usize)
+    idx = (*gc_globals.as_ptr()).unused;
+    root = (*gc_globals.as_ptr()).buf.offset(idx as isize);
+    (*gc_globals.as_ptr()).unused = ((*root).ref_0 as uintptr_t as uint32_t as usize)
         .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
         as uint32_t;
     return idx;
 }
 #[inline(always)]
 unsafe fn gc_link_unused(mut root: *mut gc_root_buffer) {
-    (*root).ref_0 = ((gc_globals.unused as usize)
+    (*root).ref_0 = (((*gc_globals.as_ptr()).unused as usize)
         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
         | GC_UNUSED as usize) as uintptr_t as *mut ::core::ffi::c_void
         as *mut zend_refcounted;
-    gc_globals.unused = root.offset_from(gc_globals.buf) as ::core::ffi::c_long as uint32_t;
+    (*gc_globals.as_ptr()).unused = root.offset_from((*gc_globals.as_ptr()).buf) as ::core::ffi::c_long as uint32_t;
 }
 #[inline(always)]
 unsafe fn gc_fetch_next_unused() -> uint32_t {
     let mut idx: uint32_t = 0;
-    idx = gc_globals.first_unused;
-    gc_globals.first_unused = gc_globals.first_unused.wrapping_add(1 as uint32_t);
+    idx = (*gc_globals.as_ptr()).first_unused;
+    (*gc_globals.as_ptr()).first_unused = (*gc_globals.as_ptr()).first_unused.wrapping_add(1 as uint32_t);
     return idx;
 }
 #[inline(always)]
 unsafe fn gc_remove_from_roots(mut root: *mut gc_root_buffer) {
     gc_link_unused(root);
-    gc_globals.num_roots = gc_globals.num_roots.wrapping_sub(1);
+    (*gc_globals.as_ptr()).num_roots = (*gc_globals.as_ptr()).num_roots.wrapping_sub(1);
 }
 unsafe fn root_buffer_dtor(mut gc_globals_0: *mut zend_gc_globals) {
     if crate::zend_type_core::ptr_is_present((*gc_globals_0).buf.is_null()) {
@@ -616,37 +616,37 @@ unsafe fn gc_globals_ctor_ex(mut gc_globals_0: *mut zend_gc_globals) {
     (*gc_globals_0).dtor_fiber_running = false_0 != 0;
 }
 pub unsafe fn gc_globals_ctor() {
-    gc_globals_ctor_ex(&raw mut gc_globals);
+    gc_globals_ctor_ex(gc_globals.as_ptr());
 }
 pub unsafe fn gc_globals_dtor() {
-    root_buffer_dtor(&raw mut gc_globals);
+    root_buffer_dtor(gc_globals.as_ptr());
 }
 pub unsafe fn gc_reset() {
-    if crate::zend_type_core::ptr_is_present(gc_globals.buf.is_null()) {
-        gc_globals.gc_active = false;
-        gc_globals.gc_protected = false;
-        gc_globals.gc_full = false;
-        gc_globals.unused = GC_INVALID as uint32_t;
-        gc_globals.first_unused = GC_FIRST_ROOT as uint32_t;
-        gc_globals.num_roots = 0 as uint32_t;
-        gc_globals.gc_runs = 0 as uint32_t;
-        gc_globals.collected = 0 as uint32_t;
-        gc_globals.collector_time = 0 as zend_hrtime_t;
-        gc_globals.dtor_time = 0 as zend_hrtime_t;
-        gc_globals.free_time = 0 as zend_hrtime_t;
-        gc_globals.dtor_idx = GC_FIRST_ROOT as uint32_t;
-        gc_globals.dtor_end = 0 as uint32_t;
-        gc_globals.dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
-        gc_globals.dtor_fiber_running = false_0 != 0;
+    if crate::zend_type_core::ptr_is_present((*gc_globals.as_ptr()).buf.is_null()) {
+        (*gc_globals.as_ptr()).gc_active = false;
+        (*gc_globals.as_ptr()).gc_protected = false;
+        (*gc_globals.as_ptr()).gc_full = false;
+        (*gc_globals.as_ptr()).unused = GC_INVALID as uint32_t;
+        (*gc_globals.as_ptr()).first_unused = GC_FIRST_ROOT as uint32_t;
+        (*gc_globals.as_ptr()).num_roots = 0 as uint32_t;
+        (*gc_globals.as_ptr()).gc_runs = 0 as uint32_t;
+        (*gc_globals.as_ptr()).collected = 0 as uint32_t;
+        (*gc_globals.as_ptr()).collector_time = 0 as zend_hrtime_t;
+        (*gc_globals.as_ptr()).dtor_time = 0 as zend_hrtime_t;
+        (*gc_globals.as_ptr()).free_time = 0 as zend_hrtime_t;
+        (*gc_globals.as_ptr()).dtor_idx = GC_FIRST_ROOT as uint32_t;
+        (*gc_globals.as_ptr()).dtor_end = 0 as uint32_t;
+        (*gc_globals.as_ptr()).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
+        (*gc_globals.as_ptr()).dtor_fiber_running = false_0 != 0;
     }
-    gc_globals.activated_at = zend_hrtime();
+    (*gc_globals.as_ptr()).activated_at = zend_hrtime();
 }
 #[no_mangle]
 pub unsafe extern "C" fn gc_enable(mut enable: bool) -> bool {
-    let mut old_enabled: bool = gc_globals.gc_enabled;
-    gc_globals.gc_enabled = enable;
-    if crate::zend_type_core::value_is_nonzero(enable as ::core::ffi::c_int) && !old_enabled && crate::zend_type_core::ptr_is_absent(gc_globals.buf.is_null()) {
-        gc_globals.buf = (if true {
+    let mut old_enabled: bool = (*gc_globals.as_ptr()).gc_enabled;
+    (*gc_globals.as_ptr()).gc_enabled = enable;
+    if crate::zend_type_core::value_is_nonzero(enable as ::core::ffi::c_int) && !old_enabled && crate::zend_type_core::ptr_is_absent((*gc_globals.as_ptr()).buf.is_null()) {
+        (*gc_globals.as_ptr()).buf = (if true {
             __zend_malloc(
                 (::core::mem::size_of::<gc_root_buffer>() as size_t).wrapping_mul(
                     (16 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t,
@@ -826,95 +826,95 @@ pub unsafe extern "C" fn gc_enable(mut enable: bool) -> bool {
                 ),
             )
         }) as *mut gc_root_buffer;
-        let ref mut fresh0 = (*gc_globals.buf.offset(0 as ::core::ffi::c_int as isize)).ref_0;
+        let ref mut fresh0 = (*(*gc_globals.as_ptr()).buf.offset(0 as ::core::ffi::c_int as isize)).ref_0;
         *fresh0 = ::core::ptr::null_mut::<zend_refcounted>();
-        gc_globals.buf_size = GC_DEFAULT_BUF_SIZE as uint32_t;
-        gc_globals.gc_threshold = GC_THRESHOLD_DEFAULT as uint32_t;
+        (*gc_globals.as_ptr()).buf_size = GC_DEFAULT_BUF_SIZE as uint32_t;
+        (*gc_globals.as_ptr()).gc_threshold = GC_THRESHOLD_DEFAULT as uint32_t;
         gc_reset();
     }
     return old_enabled;
 }
 #[no_mangle]
 pub unsafe extern "C" fn gc_enabled() -> bool {
-    return gc_globals.gc_enabled;
+    return (*gc_globals.as_ptr()).gc_enabled;
 }
 pub unsafe fn gc_protect(mut protect: bool) -> bool {
-    let mut old_protected: bool = gc_globals.gc_protected;
-    gc_globals.gc_protected = protect;
+    let mut old_protected: bool = (*gc_globals.as_ptr()).gc_protected;
+    (*gc_globals.as_ptr()).gc_protected = protect;
     return old_protected;
 }
 pub unsafe fn gc_protected() -> bool {
-    return gc_globals.gc_protected;
+    return (*gc_globals.as_ptr()).gc_protected;
 }
 unsafe fn gc_grow_root_buffer() {
     let mut new_size: size_t = 0;
-    if gc_globals.buf_size >= GC_MAX_BUF_SIZE as uint32_t {
-        if !gc_globals.gc_full {
+    if (*gc_globals.as_ptr()).buf_size >= GC_MAX_BUF_SIZE as uint32_t {
+        if !(*gc_globals.as_ptr()).gc_full {
             zend_error(
                 E_WARNING,
                 b"GC buffer overflow (GC disabled)\n\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            gc_globals.gc_active = true;
-            gc_globals.gc_protected = true;
-            gc_globals.gc_full = true;
+            (*gc_globals.as_ptr()).gc_active = true;
+            (*gc_globals.as_ptr()).gc_protected = true;
+            (*gc_globals.as_ptr()).gc_full = true;
             return;
         }
     }
-    if gc_globals.buf_size < GC_BUF_GROW_STEP as uint32_t {
-        new_size = gc_globals.buf_size.wrapping_mul(2 as uint32_t) as size_t;
+    if (*gc_globals.as_ptr()).buf_size < GC_BUF_GROW_STEP as uint32_t {
+        new_size = (*gc_globals.as_ptr()).buf_size.wrapping_mul(2 as uint32_t) as size_t;
     } else {
-        new_size = gc_globals
+        new_size = gc_globals.get()
             .buf_size
             .wrapping_add(GC_BUF_GROW_STEP as uint32_t) as size_t;
     }
     if new_size > GC_MAX_BUF_SIZE as size_t {
         new_size = GC_MAX_BUF_SIZE as size_t;
     }
-    gc_globals.buf = (if true {
+    (*gc_globals.as_ptr()).buf = (if true {
         __zend_realloc(
-            gc_globals.buf as *mut ::core::ffi::c_void,
+            (*gc_globals.as_ptr()).buf as *mut ::core::ffi::c_void,
             (::core::mem::size_of::<gc_root_buffer>() as size_t).wrapping_mul(new_size),
         )
     } else {
         _erealloc(
-            gc_globals.buf as *mut ::core::ffi::c_void,
+            (*gc_globals.as_ptr()).buf as *mut ::core::ffi::c_void,
             (::core::mem::size_of::<gc_root_buffer>() as size_t).wrapping_mul(new_size),
         )
     }) as *mut gc_root_buffer;
-    gc_globals.buf_size = new_size as uint32_t;
+    (*gc_globals.as_ptr()).buf_size = new_size as uint32_t;
 }
 unsafe fn gc_adjust_threshold(mut count: ::core::ffi::c_int) {
     let mut new_threshold: uint32_t = 0;
-    if count < GC_THRESHOLD_TRIGGER || gc_globals.num_roots >= gc_globals.gc_threshold {
-        if gc_globals.gc_threshold < GC_THRESHOLD_MAX as uint32_t {
-            new_threshold = gc_globals
+    if count < GC_THRESHOLD_TRIGGER || (*gc_globals.as_ptr()).num_roots >= (*gc_globals.as_ptr()).gc_threshold {
+        if (*gc_globals.as_ptr()).gc_threshold < GC_THRESHOLD_MAX as uint32_t {
+            new_threshold = gc_globals.get()
                 .gc_threshold
                 .wrapping_add(GC_THRESHOLD_STEP as uint32_t);
             if new_threshold > GC_THRESHOLD_MAX as uint32_t {
                 new_threshold = GC_THRESHOLD_MAX as uint32_t;
             }
-            if new_threshold > gc_globals.buf_size {
+            if new_threshold > (*gc_globals.as_ptr()).buf_size {
                 gc_grow_root_buffer();
             }
-            if new_threshold <= gc_globals.buf_size {
-                gc_globals.gc_threshold = new_threshold;
+            if new_threshold <= (*gc_globals.as_ptr()).buf_size {
+                (*gc_globals.as_ptr()).gc_threshold = new_threshold;
             }
         }
-    } else if gc_globals.gc_threshold > GC_THRESHOLD_DEFAULT as uint32_t {
-        new_threshold = gc_globals
+    } else if (*gc_globals.as_ptr()).gc_threshold > GC_THRESHOLD_DEFAULT as uint32_t {
+        new_threshold = gc_globals.get()
             .gc_threshold
             .wrapping_sub(GC_THRESHOLD_STEP as uint32_t);
         if new_threshold < GC_THRESHOLD_DEFAULT as uint32_t {
             new_threshold = GC_THRESHOLD_DEFAULT as uint32_t;
         }
-        gc_globals.gc_threshold = new_threshold;
+        (*gc_globals.as_ptr()).gc_threshold = new_threshold;
     }
 }
 #[inline(never)]
 unsafe fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted) {
     let mut idx: uint32_t = 0;
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
-    if crate::zend_type_core::value_is_nonzero(gc_globals.gc_enabled as ::core::ffi::c_int) && !gc_globals.gc_active {
+    if crate::zend_type_core::value_is_nonzero((*gc_globals.as_ptr()).gc_enabled as ::core::ffi::c_int) && !(*gc_globals.as_ptr()).gc_active {
         zend_gc_addref(&mut (*ref_0).gc);
         gc_adjust_threshold(gc_collect_cycles.expect("non-null function pointer")());
         if (zend_gc_delref(&mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
@@ -930,16 +930,16 @@ unsafe fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted) {
             return;
         }
     }
-    if gc_globals.unused != GC_INVALID as uint32_t {
+    if (*gc_globals.as_ptr()).unused != GC_INVALID as uint32_t {
         idx = gc_fetch_unused();
-    } else if (gc_globals.first_unused != gc_globals.buf_size) as ::core::ffi::c_int
+    } else if ((*gc_globals.as_ptr()).first_unused != (*gc_globals.as_ptr()).buf_size) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         idx = gc_fetch_next_unused();
     } else {
         gc_grow_root_buffer();
-        if !(gc_globals.first_unused != gc_globals.buf_size) as ::core::ffi::c_int
+        if !((*gc_globals.as_ptr()).first_unused != (*gc_globals.as_ptr()).buf_size) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -947,23 +947,23 @@ unsafe fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted) {
         }
         idx = gc_fetch_next_unused();
     }
-    newRoot = gc_globals.buf.offset(idx as isize);
+    newRoot = (*gc_globals.as_ptr()).buf.offset(idx as isize);
     (*newRoot).ref_0 = ref_0;
     idx = gc_compress(idx);
     (*ref_0).gc.u.type_info = (*ref_0).gc.u.type_info & (GC_TYPE_MASK | GC_FLAGS_MASK) as uint32_t
         | (idx | 0x300000 as uint32_t) << GC_INFO_SHIFT;
-    gc_globals.num_roots = gc_globals.num_roots.wrapping_add(1);
+    (*gc_globals.as_ptr()).num_roots = (*gc_globals.as_ptr()).num_roots.wrapping_add(1);
 }
 #[no_mangle]
 pub unsafe extern "C" fn gc_possible_root(mut ref_0: *mut zend_refcounted) {
     let mut idx: uint32_t = 0;
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
-    if gc_globals.gc_protected {
+    if (*gc_globals.as_ptr()).gc_protected {
         return;
     }
-    if (crate::zend_type_core::value_is_nonzero(gc_globals.unused)) {
+    if (crate::zend_type_core::value_is_nonzero((*gc_globals.as_ptr()).unused)) {
         idx = gc_fetch_unused();
-    } else if (gc_globals.first_unused < gc_globals.gc_threshold) as ::core::ffi::c_int
+    } else if ((*gc_globals.as_ptr()).first_unused < (*gc_globals.as_ptr()).gc_threshold) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -972,26 +972,26 @@ pub unsafe extern "C" fn gc_possible_root(mut ref_0: *mut zend_refcounted) {
         gc_possible_root_when_full(ref_0);
         return;
     }
-    newRoot = gc_globals.buf.offset(idx as isize);
+    newRoot = (*gc_globals.as_ptr()).buf.offset(idx as isize);
     (*newRoot).ref_0 = ref_0;
     idx = gc_compress(idx);
     (*ref_0).gc.u.type_info = (*ref_0).gc.u.type_info & (GC_TYPE_MASK | GC_FLAGS_MASK) as uint32_t
         | (idx | 0x300000 as uint32_t) << GC_INFO_SHIFT;
-    gc_globals.num_roots = gc_globals.num_roots.wrapping_add(1);
+    (*gc_globals.as_ptr()).num_roots = (*gc_globals.as_ptr()).num_roots.wrapping_add(1);
 }
 unsafe fn gc_extra_root(mut ref_0: *mut zend_refcounted) {
     let mut idx: uint32_t = 0;
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
-    if (crate::zend_type_core::value_is_nonzero(gc_globals.unused)) {
+    if (crate::zend_type_core::value_is_nonzero((*gc_globals.as_ptr()).unused)) {
         idx = gc_fetch_unused();
-    } else if (gc_globals.first_unused != gc_globals.buf_size) as ::core::ffi::c_int
+    } else if ((*gc_globals.as_ptr()).first_unused != (*gc_globals.as_ptr()).buf_size) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         idx = gc_fetch_next_unused();
     } else {
         gc_grow_root_buffer();
-        if !(gc_globals.first_unused != gc_globals.buf_size) as ::core::ffi::c_int
+        if !((*gc_globals.as_ptr()).first_unused != (*gc_globals.as_ptr()).buf_size) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -999,7 +999,7 @@ unsafe fn gc_extra_root(mut ref_0: *mut zend_refcounted) {
         }
         idx = gc_fetch_next_unused();
     }
-    newRoot = gc_globals.buf.offset(idx as isize);
+    newRoot = (*gc_globals.as_ptr()).buf.offset(idx as isize);
     (*newRoot).ref_0 = ref_0;
     idx = gc_compress(idx);
     (*ref_0).gc.u.type_info = (*ref_0).gc.u.type_info & (GC_TYPE_MASK | GC_FLAGS_MASK) as uint32_t
@@ -1007,7 +1007,7 @@ unsafe fn gc_extra_root(mut ref_0: *mut zend_refcounted) {
             | ((*ref_0).gc.u.type_info & (0x300000 as uint32_t) << 10 as ::core::ffi::c_int)
                 >> 10 as ::core::ffi::c_int)
             << GC_INFO_SHIFT;
-    gc_globals.num_roots = gc_globals.num_roots.wrapping_add(1);
+    (*gc_globals.as_ptr()).num_roots = (*gc_globals.as_ptr()).num_roots.wrapping_add(1);
 }
 #[inline(never)]
 unsafe fn gc_remove_compressed(mut ref_0: *mut zend_refcounted, mut idx: uint32_t) {
@@ -1023,13 +1023,13 @@ pub unsafe extern "C" fn gc_remove_from_buffer(mut ref_0: *mut zend_refcounted) 
         == (0 as uint32_t) << GC_INFO_SHIFT);
     (*ref_0).gc.u.type_info = (*ref_0).gc.u.type_info & (GC_TYPE_MASK | GC_FLAGS_MASK) as uint32_t
         | ((0 as ::core::ffi::c_int) << GC_INFO_SHIFT) as uint32_t;
-    if (gc_globals.first_unused
+    if ((*gc_globals.as_ptr()).first_unused
         >= (512 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as uint32_t)
     {
         gc_remove_compressed(ref_0, idx);
         return;
     }
-    root = gc_globals.buf.offset(idx as isize);
+    root = (*gc_globals.as_ptr()).buf.offset(idx as isize);
     gc_remove_from_roots(root);
 }
 unsafe fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack) {
@@ -1626,14 +1626,14 @@ unsafe fn gc_mark_grey(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack
     }
 }
 unsafe fn gc_compact() {
-    if gc_globals.num_roots.wrapping_add(GC_FIRST_ROOT as uint32_t) != gc_globals.first_unused {
-        if crate::zend_type_core::value_is_nonzero(gc_globals.num_roots) {
+    if (*gc_globals.as_ptr()).num_roots.wrapping_add(GC_FIRST_ROOT as uint32_t) != (*gc_globals.as_ptr()).first_unused {
+        if crate::zend_type_core::value_is_nonzero((*gc_globals.as_ptr()).num_roots) {
             let mut free_0: *mut gc_root_buffer =
-                gc_globals.buf.offset(1 as ::core::ffi::c_int as isize);
-            let mut scan: *mut gc_root_buffer = gc_globals
+                (*gc_globals.as_ptr()).buf.offset(1 as ::core::ffi::c_int as isize);
+            let mut scan: *mut gc_root_buffer = gc_globals.get()
                 .buf
-                .offset(gc_globals.first_unused.wrapping_sub(1 as uint32_t) as isize);
-            let mut end: *mut gc_root_buffer = gc_globals.buf.offset(gc_globals.num_roots as isize);
+                .offset((*gc_globals.as_ptr()).first_unused.wrapping_sub(1 as uint32_t) as isize);
+            let mut end: *mut gc_root_buffer = (*gc_globals.as_ptr()).buf.offset((*gc_globals.as_ptr()).num_roots as isize);
             let mut idx: uint32_t = 0;
             let mut p: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
             while free_0 < scan {
@@ -1653,7 +1653,7 @@ unsafe fn gc_compact() {
                 p = (p as uintptr_t & !GC_BITS as uintptr_t) as *mut ::core::ffi::c_void
                     as *mut zend_refcounted;
                 idx = gc_compress(
-                    free_0.offset_from(gc_globals.buf) as ::core::ffi::c_long as uint32_t
+                    free_0.offset_from((*gc_globals.as_ptr()).buf) as ::core::ffi::c_long as uint32_t
                 );
                 (*p).gc.u.type_info = (*p).gc.u.type_info
                     & (GC_TYPE_MASK | GC_FLAGS_MASK) as uint32_t
@@ -1669,16 +1669,16 @@ unsafe fn gc_compact() {
                 }
             }
         }
-        gc_globals.unused = GC_INVALID as uint32_t;
-        gc_globals.first_unused = gc_globals.num_roots.wrapping_add(GC_FIRST_ROOT as uint32_t);
+        (*gc_globals.as_ptr()).unused = GC_INVALID as uint32_t;
+        (*gc_globals.as_ptr()).first_unused = (*gc_globals.as_ptr()).num_roots.wrapping_add(GC_FIRST_ROOT as uint32_t);
     }
 }
 unsafe fn gc_mark_roots(mut stack: *mut gc_stack) {
     let mut current: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     let mut last: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     gc_compact();
-    current = gc_globals.buf.offset(1 as ::core::ffi::c_int as isize);
-    last = gc_globals.buf.offset(gc_globals.first_unused as isize);
+    current = (*gc_globals.as_ptr()).buf.offset(1 as ::core::ffi::c_int as isize);
+    last = (*gc_globals.as_ptr()).buf.offset((*gc_globals.as_ptr()).first_unused as isize);
     while current != last {
         if (*current).ref_0 as uintptr_t & GC_BITS as uintptr_t == GC_ROOT as uintptr_t {
             if (*(*current).ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
@@ -1972,9 +1972,9 @@ unsafe fn gc_scan_roots(mut stack: *mut gc_stack) {
     let mut end: uint32_t = 0;
     let mut current: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     idx = GC_FIRST_ROOT as uint32_t;
-    end = gc_globals.first_unused;
+    end = (*gc_globals.as_ptr()).first_unused;
     while idx != end {
-        current = gc_globals.buf.offset(idx as isize);
+        current = (*gc_globals.as_ptr()).buf.offset(idx as isize);
         if (*current).ref_0 as uintptr_t & GC_BITS as uintptr_t == GC_ROOT as uintptr_t {
             if (*(*current).ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                 == (0x200000 as uint32_t) << GC_INFO_SHIFT
@@ -1987,8 +1987,8 @@ unsafe fn gc_scan_roots(mut stack: *mut gc_stack) {
         }
         idx = idx.wrapping_add(1);
     }
-    while idx != gc_globals.first_unused {
-        current = gc_globals.buf.offset(idx as isize);
+    while idx != (*gc_globals.as_ptr()).first_unused {
+        current = (*gc_globals.as_ptr()).buf.offset(idx as isize);
         if (*current).ref_0 as uintptr_t & GC_BITS as uintptr_t == GC_ROOT as uintptr_t {
             if (*(*current).ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
                 == (0x200000 as uint32_t) << GC_INFO_SHIFT
@@ -2005,13 +2005,13 @@ unsafe fn gc_scan_roots(mut stack: *mut gc_stack) {
 unsafe fn gc_add_garbage(mut ref_0: *mut zend_refcounted) {
     let mut idx: uint32_t = 0;
     let mut buf: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
-    if gc_globals.unused != GC_INVALID as uint32_t {
+    if (*gc_globals.as_ptr()).unused != GC_INVALID as uint32_t {
         idx = gc_fetch_unused();
-    } else if gc_globals.first_unused != gc_globals.buf_size {
+    } else if (*gc_globals.as_ptr()).first_unused != (*gc_globals.as_ptr()).buf_size {
         idx = gc_fetch_next_unused();
     } else {
         gc_grow_root_buffer();
-        if !(gc_globals.first_unused != gc_globals.buf_size) as ::core::ffi::c_int
+        if !((*gc_globals.as_ptr()).first_unused != (*gc_globals.as_ptr()).buf_size) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -2019,13 +2019,13 @@ unsafe fn gc_add_garbage(mut ref_0: *mut zend_refcounted) {
         }
         idx = gc_fetch_next_unused();
     }
-    buf = gc_globals.buf.offset(idx as isize);
+    buf = (*gc_globals.as_ptr()).buf.offset(idx as isize);
     (*buf).ref_0 = (ref_0 as uintptr_t | GC_GARBAGE as uintptr_t) as *mut ::core::ffi::c_void
         as *mut zend_refcounted;
     idx = gc_compress(idx);
     (*ref_0).gc.u.type_info = (*ref_0).gc.u.type_info & (GC_TYPE_MASK | GC_FLAGS_MASK) as uint32_t
         | (idx | 0 as uint32_t) << GC_INFO_SHIFT;
-    gc_globals.num_roots = gc_globals.num_roots.wrapping_add(1);
+    (*gc_globals.as_ptr()).num_roots = (*gc_globals.as_ptr()).num_roots.wrapping_add(1);
 }
 unsafe fn gc_collect_white(
     mut ref_0: *mut zend_refcounted,
@@ -2349,8 +2349,8 @@ unsafe fn gc_collect_roots(
     let mut end: uint32_t = 0;
     let mut ref_0: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     let mut count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut current: *mut gc_root_buffer = gc_globals.buf.offset(1 as ::core::ffi::c_int as isize);
-    let mut last: *mut gc_root_buffer = gc_globals.buf.offset(gc_globals.first_unused as isize);
+    let mut current: *mut gc_root_buffer = (*gc_globals.as_ptr()).buf.offset(1 as ::core::ffi::c_int as isize);
+    let mut last: *mut gc_root_buffer = (*gc_globals.as_ptr()).buf.offset((*gc_globals.as_ptr()).first_unused as isize);
     while current != last {
         if (*current).ref_0 as uintptr_t & GC_BITS as uintptr_t == GC_ROOT as uintptr_t {
             if (*(*current).ref_0).gc.u.type_info & (GC_COLOR as uint32_t) << GC_INFO_SHIFT
@@ -2366,9 +2366,9 @@ unsafe fn gc_collect_roots(
     }
     gc_compact();
     idx = GC_FIRST_ROOT as uint32_t;
-    end = gc_globals.first_unused;
+    end = (*gc_globals.as_ptr()).first_unused;
     while idx != end {
-        current = gc_globals.buf.offset(idx as isize);
+        current = (*gc_globals.as_ptr()).buf.offset(idx as isize);
         ref_0 = (*current).ref_0;
         (*current).ref_0 = (ref_0 as uintptr_t | GC_GARBAGE as uintptr_t)
             as *mut ::core::ffi::c_void as *mut zend_refcounted;
@@ -2620,14 +2620,14 @@ unsafe fn gc_call_destructors(
     let mut current: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     let mut p: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     while idx != end {
-        current = gc_globals.buf.offset(idx as isize);
+        current = (*gc_globals.as_ptr()).buf.offset(idx as isize);
         if (*current).ref_0 as uintptr_t & GC_BITS as uintptr_t == GC_DTOR_GARBAGE as uintptr_t {
             p = ((*current).ref_0 as uintptr_t & !GC_BITS as uintptr_t) as *mut ::core::ffi::c_void
                 as *mut zend_refcounted;
             (*current).ref_0 = p;
             if crate::zend_type_core::flags_are_clear(zval_gc_flags((*p).gc.u.type_info), IS_OBJ_DESTRUCTOR_CALLED as uint32_t) {
                 if crate::zend_type_core::ptr_is_present(fiber.is_null()) {
-                    gc_globals.dtor_idx = idx;
+                    (*gc_globals.as_ptr()).dtor_idx = idx;
                 }
                 let mut obj: *mut zend_object = p as *mut zend_object;
                 (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 8).bits();
@@ -2636,7 +2636,7 @@ unsafe fn gc_call_destructors(
                     .dtor_obj
                     .expect("non-null function pointer")(obj);
                 zend_gc_delref(&mut (*obj).gc);
-                if (crate::zend_type_core::ptr_is_present(fiber.is_null()) && gc_globals.dtor_fiber != fiber) as ::core::ffi::c_int
+                if (crate::zend_type_core::ptr_is_present(fiber.is_null()) && (*gc_globals.as_ptr()).dtor_fiber != fiber) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -2664,7 +2664,7 @@ unsafe fn gc_create_destructor_fiber() -> *mut zend_fiber {
     fiber = zobj.value.obj as *mut zend_fiber;
     (*fiber).fci.size = ::core::mem::size_of::<zend_fcall_info>() as usize as size_t;
     (*fiber).fci_cache.function_handler = &raw mut gc_destructor_fiber as *mut zend_function;
-    gc_globals.dtor_fiber = fiber;
+    (*gc_globals.as_ptr()).dtor_fiber = fiber;
     if (zend_fiber_start(fiber as *mut _, ::core::ptr::null_mut::<zval>()) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int)
     {
@@ -2683,9 +2683,9 @@ unsafe fn remember_prev_exception(mut prev_exception: *mut *mut zend_object) {
 }
 #[inline(never)]
 unsafe fn gc_call_destructors_in_fiber(mut end: uint32_t) {
-    let mut fiber: *mut zend_fiber = gc_globals.dtor_fiber;
-    gc_globals.dtor_idx = GC_FIRST_ROOT as uint32_t;
-    gc_globals.dtor_end = gc_globals.first_unused;
+    let mut fiber: *mut zend_fiber = (*gc_globals.as_ptr()).dtor_fiber;
+    (*gc_globals.as_ptr()).dtor_idx = GC_FIRST_ROOT as uint32_t;
+    (*gc_globals.as_ptr()).dtor_end = (*gc_globals.as_ptr()).first_unused;
     let mut exception: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut opline_before_exception: *const zend_op = (*executor_globals.as_ptr()).opline_before_exception;
     remember_prev_exception(&raw mut exception);
@@ -2700,9 +2700,9 @@ unsafe fn gc_call_destructors_in_fiber(mut end: uint32_t) {
         );
     }
     remember_prev_exception(&raw mut exception);
-    while gc_globals.dtor_fiber_running {
-        gc_globals.dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
-        gc_globals.dtor_idx = gc_globals.dtor_idx.wrapping_add(1);
+    while (*gc_globals.as_ptr()).dtor_fiber_running {
+        (*gc_globals.as_ptr()).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
+        (*gc_globals.as_ptr()).dtor_idx = (*gc_globals.as_ptr()).dtor_idx.wrapping_add(1);
         zend_object_release(&raw mut (*fiber).std);
         remember_prev_exception(&raw mut exception);
         fiber = gc_create_destructor_fiber();
@@ -2727,11 +2727,11 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
     let mut should_rerun_gc: bool = false;
     let mut did_rerun_gc: bool = false;
     let mut start_time: zend_hrtime_t = zend_hrtime();
-    if crate::zend_type_core::value_is_nonzero(gc_globals.num_roots) && !gc_globals.gc_active {
+    if crate::zend_type_core::value_is_nonzero((*gc_globals.as_ptr()).num_roots) && !(*gc_globals.as_ptr()).gc_active {
         zend_gc_remove_root_tmpvars();
     }
     loop {
-        if crate::zend_type_core::value_is_nonzero(gc_globals.num_roots) {
+        if crate::zend_type_core::value_is_nonzero((*gc_globals.as_ptr()).num_roots) {
             let mut count: ::core::ffi::c_int = 0;
             let mut current: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
             let mut last: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
@@ -2746,27 +2746,27 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
             };
             stack.prev = ::core::ptr::null_mut::<gc_stack>();
             stack.next = ::core::ptr::null_mut::<gc_stack>();
-            if gc_globals.gc_active {
-                gc_globals.collector_time = gc_globals
+            if (*gc_globals.as_ptr()).gc_active {
+                (*gc_globals.as_ptr()).collector_time = gc_globals.get()
                     .collector_time
                     .wrapping_add(zend_hrtime().wrapping_sub(start_time));
                 return 0 as ::core::ffi::c_int;
             }
-            gc_globals.gc_runs = gc_globals.gc_runs.wrapping_add(1);
-            gc_globals.gc_active = true;
+            (*gc_globals.as_ptr()).gc_runs = (*gc_globals.as_ptr()).gc_runs.wrapping_add(1);
+            (*gc_globals.as_ptr()).gc_active = true;
             gc_mark_roots(&raw mut stack);
             gc_scan_roots(&raw mut stack);
             count = gc_collect_roots(&raw mut gc_flags, &raw mut stack);
-            if crate::zend_type_core::value_is_zero(gc_globals.num_roots) {
+            if crate::zend_type_core::value_is_zero((*gc_globals.as_ptr()).num_roots) {
                 gc_stack_free(&raw mut stack);
-                gc_globals.gc_active = false;
+                (*gc_globals.as_ptr()).gc_active = false;
                 break;
             } else {
-                end = gc_globals.first_unused;
+                end = (*gc_globals.as_ptr()).first_unused;
                 if crate::zend_type_core::flags_any_set(gc_flags, GC_HAS_DESTRUCTORS as uint32_t) {
                     should_rerun_gc = true;
                     idx = GC_FIRST_ROOT as uint32_t;
-                    current = gc_globals.buf.offset(1 as ::core::ffi::c_int as isize);
+                    current = (*gc_globals.as_ptr()).buf.offset(1 as ::core::ffi::c_int as isize);
                     while idx != end {
                         if (*current).ref_0 as uintptr_t & GC_BITS as uintptr_t
                             == GC_GARBAGE as uintptr_t
@@ -2801,7 +2801,7 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                         idx = idx.wrapping_add(1);
                     }
                     idx = GC_FIRST_ROOT as uint32_t;
-                    current = gc_globals.buf.offset(1 as ::core::ffi::c_int as isize);
+                    current = (*gc_globals.as_ptr()).buf.offset(1 as ::core::ffi::c_int as isize);
                     while idx != end {
                         if (*current).ref_0 as uintptr_t & GC_BITS as uintptr_t
                             == GC_DTOR_GARBAGE as uintptr_t
@@ -2827,12 +2827,12 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                     } else {
                         gc_call_destructors_in_fiber(end);
                     }
-                    gc_globals.dtor_time = gc_globals
+                    (*gc_globals.as_ptr()).dtor_time = gc_globals.get()
                         .dtor_time
                         .wrapping_add(zend_hrtime().wrapping_sub(dtor_start_time));
-                    if gc_globals.gc_protected {
+                    if (*gc_globals.as_ptr()).gc_protected {
                         zend_get_gc_buffer_release();
-                        gc_globals.collector_time = gc_globals
+                        (*gc_globals.as_ptr()).collector_time = gc_globals.get()
                             .collector_time
                             .wrapping_add(zend_hrtime().wrapping_sub(start_time));
                         return 0 as ::core::ffi::c_int;
@@ -2842,7 +2842,7 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                 let mut free_start_time: zend_hrtime_t = zend_hrtime();
                 idx = GC_FIRST_ROOT as uint32_t;
                 while idx != end {
-                    current = gc_globals.buf.offset(idx as isize);
+                    current = (*gc_globals.as_ptr()).buf.offset(idx as isize);
                     if (*current).ref_0 as uintptr_t & GC_BITS as uintptr_t
                         == GC_GARBAGE as uintptr_t
                     {
@@ -2897,8 +2897,8 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                     }
                     idx = idx.wrapping_add(1);
                 }
-                current = gc_globals.buf.offset(1 as ::core::ffi::c_int as isize);
-                last = gc_globals.buf.offset(end as isize);
+                current = (*gc_globals.as_ptr()).buf.offset(1 as ::core::ffi::c_int as isize);
+                last = (*gc_globals.as_ptr()).buf.offset(end as isize);
                 while current != last {
                     if (*current).ref_0 as uintptr_t & GC_BITS as uintptr_t
                         == GC_GARBAGE as uintptr_t
@@ -2907,17 +2907,17 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                             as *mut ::core::ffi::c_void
                             as *mut zend_refcounted;
                         gc_link_unused(current);
-                        gc_globals.num_roots = gc_globals.num_roots.wrapping_sub(1);
+                        (*gc_globals.as_ptr()).num_roots = (*gc_globals.as_ptr()).num_roots.wrapping_sub(1);
                         _efree(p as *mut ::core::ffi::c_void);
                     }
                     current = current.offset(1);
                 }
-                gc_globals.free_time = gc_globals
+                (*gc_globals.as_ptr()).free_time = gc_globals.get()
                     .free_time
                     .wrapping_add(zend_hrtime().wrapping_sub(free_start_time));
-                gc_globals.collected = gc_globals.collected.wrapping_add(count as uint32_t);
+                (*gc_globals.as_ptr()).collected = (*gc_globals.as_ptr()).collected.wrapping_add(count as uint32_t);
                 total_count += count;
-                gc_globals.gc_active = false;
+                (*gc_globals.as_ptr()).gc_active = false;
             }
         }
         gc_compact();
@@ -2927,27 +2927,27 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
         did_rerun_gc = true;
     }
     zend_get_gc_buffer_release();
-    gc_globals.gc_active = true;
+    (*gc_globals.as_ptr()).gc_active = true;
     zend_gc_check_root_tmpvars();
-    gc_globals.gc_active = false;
-    gc_globals.collector_time = gc_globals
+    (*gc_globals.as_ptr()).gc_active = false;
+    (*gc_globals.as_ptr()).collector_time = gc_globals.get()
         .collector_time
         .wrapping_add(zend_hrtime().wrapping_sub(start_time));
     return total_count;
 }
 pub unsafe fn zend_gc_get_status(mut status: *mut zend_gc_status) {
-    (*status).active = gc_globals.gc_active;
-    (*status).gc_protected = gc_globals.gc_protected;
-    (*status).full = gc_globals.gc_full;
-    (*status).runs = gc_globals.gc_runs;
-    (*status).collected = gc_globals.collected;
-    (*status).threshold = gc_globals.gc_threshold;
-    (*status).buf_size = gc_globals.buf_size;
-    (*status).num_roots = gc_globals.num_roots;
-    (*status).application_time = zend_hrtime().wrapping_sub(gc_globals.activated_at);
-    (*status).collector_time = gc_globals.collector_time;
-    (*status).dtor_time = gc_globals.dtor_time;
-    (*status).free_time = gc_globals.free_time;
+    (*status).active = (*gc_globals.as_ptr()).gc_active;
+    (*status).gc_protected = (*gc_globals.as_ptr()).gc_protected;
+    (*status).full = (*gc_globals.as_ptr()).gc_full;
+    (*status).runs = (*gc_globals.as_ptr()).gc_runs;
+    (*status).collected = (*gc_globals.as_ptr()).collected;
+    (*status).threshold = (*gc_globals.as_ptr()).gc_threshold;
+    (*status).buf_size = (*gc_globals.as_ptr()).buf_size;
+    (*status).num_roots = (*gc_globals.as_ptr()).num_roots;
+    (*status).application_time = zend_hrtime().wrapping_sub((*gc_globals.as_ptr()).activated_at);
+    (*status).collector_time = (*gc_globals.as_ptr()).collector_time;
+    (*status).dtor_time = (*gc_globals.as_ptr()).dtor_time;
+    (*status).free_time = (*gc_globals.as_ptr()).free_time;
 }
 pub unsafe fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
     let mut gc_buffer: *mut zend_get_gc_buffer = &raw mut (*executor_globals.as_ptr()).get_gc_buffer;
@@ -3084,11 +3084,11 @@ unsafe fn zif_gc_destructor_fiber(
 ) {
     let mut idx: uint32_t = 0;
     let mut end: uint32_t = 0;
-    let mut fiber: *mut zend_fiber = gc_globals.dtor_fiber;
+    let mut fiber: *mut zend_fiber = (*gc_globals.as_ptr()).dtor_fiber;
     loop {
-        gc_globals.dtor_fiber_running = true_0 != 0;
-        idx = gc_globals.dtor_idx;
-        end = gc_globals.dtor_end;
+        (*gc_globals.as_ptr()).dtor_fiber_running = true_0 != 0;
+        idx = (*gc_globals.as_ptr()).dtor_idx;
+        end = (*gc_globals.as_ptr()).dtor_end;
         if (gc_call_destructors(idx, end, fiber) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -3096,7 +3096,7 @@ unsafe fn zif_gc_destructor_fiber(
         {
             return;
         }
-        gc_globals.dtor_fiber_running = false_0 != 0;
+        (*gc_globals.as_ptr()).dtor_fiber_running = false_0 != 0;
         zend_fiber_suspend(
             fiber as *mut _,
             ::core::ptr::null_mut::<zval>(),
@@ -3104,8 +3104,8 @@ unsafe fn zif_gc_destructor_fiber(
         );
         if (crate::zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int))
         {
-            if gc_globals.dtor_fiber == fiber {
-                gc_globals.dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
+            if (*gc_globals.as_ptr()).dtor_fiber == fiber {
+                (*gc_globals.as_ptr()).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
             }
             zend_gc_delref(&mut (*fiber).std.gc);
             gc_check_possible_root(&raw mut (*fiber).std.gc as *mut zend_refcounted);

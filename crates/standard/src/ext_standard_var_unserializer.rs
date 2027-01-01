@@ -3071,10 +3071,10 @@ unsafe fn php_var_unserialize_internal(
                                                             return 0 as ::core::ffi::c_int;
                                                         }
                                                         if php_zend_type_core::ptr_is_absent(ce.is_null()) {
-                                                            if core_globals
+                                                            if core_globals.get()
                                                                 .unserialize_callback_func
                                                                 .is_null()
-                                                                || *core_globals
+                                                                || *core_globals.get()
                                                                     .unserialize_callback_func
                                                                     .offset(
                                                                         0 as ::core::ffi::c_int
@@ -3087,7 +3087,7 @@ unsafe fn php_var_unserialize_internal(
                                                                     true;
                                                                 ce = php_ce_incomplete_class.get();
                                                             } else {
-                                                                let mut _s: *const ::core::ffi::c_char = core_globals
+                                                                let mut _s: *const ::core::ffi::c_char = core_globals.get()
                                                                     .unserialize_callback_func;
                                                                 let mut __z_1: *mut zval =
                                                                     &raw mut user_func;

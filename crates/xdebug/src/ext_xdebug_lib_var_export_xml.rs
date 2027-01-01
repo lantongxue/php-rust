@@ -1486,7 +1486,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
                 node,
                 xdebug_sprintf(
                     b"%.*H\0" as *const u8 as *const ::core::ffi::c_char,
-                    core_globals.serialize_precision as ::core::ffi::c_int,
+                    (*core_globals.as_ptr()).serialize_precision as ::core::ffi::c_int,
                     (**struc).value.dval,
                 ),
             );

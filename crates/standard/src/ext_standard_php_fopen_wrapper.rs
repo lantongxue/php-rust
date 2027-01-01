@@ -697,7 +697,7 @@ unsafe fn php_stream_url_wrap_php(
     }
     if strcasecmp(path, b"input\0" as *const u8 as *const ::core::ffi::c_char) == 0 {
         let mut input: *mut php_stream_input_t = ::core::ptr::null_mut::<php_stream_input_t>();
-        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) && !core_globals.allow_url_include {
+        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) && !(*core_globals.as_ptr()).allow_url_include {
             if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -719,7 +719,7 @@ unsafe fn php_stream_url_wrap_php(
             (*input).body = _php_stream_temp_create_ex(
                 0 as ::core::ffi::c_int,
                 0x4000 as size_t,
-                core_globals.upload_tmp_dir,
+                (*core_globals.as_ptr()).upload_tmp_dir,
             );
             sapi_globals.request_info.request_body = (*input).body as *mut _php_stream;
         }
@@ -731,7 +731,7 @@ unsafe fn php_stream_url_wrap_php(
         );
     }
     if strcasecmp(path, b"stdin\0" as *const u8 as *const ::core::ffi::c_char) == 0 {
-        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) && !core_globals.allow_url_include {
+        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) && !(*core_globals.as_ptr()).allow_url_include {
             if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -821,7 +821,7 @@ unsafe fn php_stream_url_wrap_php(
             }
             return ::core::ptr::null_mut::<php_stream>();
         }
-        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) && !core_globals.allow_url_include {
+        if php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE) && !(*core_globals.as_ptr()).allow_url_include {
             if php_zend_type_core::flags_any_set(options, REPORT_ERRORS) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),

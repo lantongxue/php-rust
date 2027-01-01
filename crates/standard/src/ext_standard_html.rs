@@ -485,13 +485,13 @@ use php_zend_helpers::zend_safe_address;
 
 use crate::ext_standard_math::zend_safe_addmult as zend_safe_addmult;
 unsafe fn get_default_charset() -> *mut ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present(core_globals.internal_encoding.is_null())
-        && *core_globals
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).internal_encoding.is_null())
+        && *core_globals.get()
             .internal_encoding
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != 0
     {
-        return core_globals.internal_encoding;
+        return (*core_globals.as_ptr()).internal_encoding;
     } else if php_zend_type_core::ptr_is_present(sapi_globals.default_charset.is_null())
         && *sapi_globals
             .default_charset

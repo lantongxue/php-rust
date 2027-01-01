@@ -2830,16 +2830,16 @@ unsafe fn xdebug_create_doc_link(
     retval = xdebug_sprintf(
         b"<a href='%s%s%s' target='_new'>%s</a>\0" as *const u8
             as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present(core_globals.docref_root.is_null())
-            && *core_globals.docref_root.offset(0 as ::core::ffi::c_int as isize)
+        if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).docref_root.is_null())
+            && *(*core_globals.as_ptr()).docref_root.offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int != 0
         {
-            core_globals.docref_root as *const ::core::ffi::c_char
+            (*core_globals.as_ptr()).docref_root as *const ::core::ffi::c_char
         } else {
             b"http://www.php.net/\0" as *const u8 as *const ::core::ffi::c_char
         },
         tmp_target,
-        core_globals.docref_ext,
+        (*core_globals.as_ptr()).docref_ext,
         &raw mut (*f.function).val as *mut ::core::ffi::c_char,
     );
     free(tmp_target as *mut ::core::ffi::c_void);
@@ -2852,7 +2852,7 @@ pub unsafe extern "C" fn xdebug_show_fname(
 ) -> *mut ::core::ffi::c_char {
     match f.type_0 {
         XFUNC_NORMAL => {
-            if php_zend_type_core::value_is_nonzero(core_globals.html_errors as ::core::ffi::c_int)
+            if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).html_errors as ::core::ffi::c_int)
                 && php_zend_type_core::flags_any_set(flags, XDEBUG_SHOW_FNAME_ALLOW_HTML) && php_zend_type_core::value_is_nonzero(f.internal)
             {
                 return xdebug_create_doc_link(f)
@@ -2864,7 +2864,7 @@ pub unsafe extern "C" fn xdebug_show_fname(
             }
         }
         XFUNC_STATIC_MEMBER | XFUNC_MEMBER => {
-            if php_zend_type_core::value_is_nonzero(core_globals.html_errors as ::core::ffi::c_int)
+            if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).html_errors as ::core::ffi::c_int)
                 && php_zend_type_core::flags_any_set(flags, XDEBUG_SHOW_FNAME_ALLOW_HTML) && php_zend_type_core::value_is_nonzero(f.internal)
             {
                 return xdebug_create_doc_link(f)

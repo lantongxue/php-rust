@@ -679,7 +679,7 @@ unsafe fn xdebug_var_export_text_ansi(
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                core_globals.serialize_precision as ::core::ffi::c_int,
+                (*core_globals.as_ptr()).serialize_precision as ::core::ffi::c_int,
                 (**struc).value.dval,
                 if mode == 1 as ::core::ffi::c_int {
                     b"\x1B[0m\0" as *const u8 as *const ::core::ffi::c_char

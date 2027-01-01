@@ -1067,7 +1067,7 @@ unsafe fn get_client_discovery_address(
             header_name,
         );
         remote_addr = zend_hash_str_find(
-            core_globals.http_globals[3 as ::core::ffi::c_int as usize].value.arr,
+            (*core_globals.as_ptr()).http_globals[3 as ::core::ffi::c_int as usize].value.arr,
             header_name,
             strlen(header_name),
         ) as *mut zval;
@@ -1607,7 +1607,7 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
         ::core::ffi::c_char,
     >();
     dummy = zend_hash_str_find(
-        core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr,
+        (*core_globals.as_ptr()).http_globals[4 as ::core::ffi::c_int as usize].value.arr,
         b"XDEBUG_SESSION_START\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -1615,7 +1615,7 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
     if (!dummy.is_null()
         || {
             dummy = zend_hash_str_find(
-                core_globals.http_globals[1 as ::core::ffi::c_int as usize].value.arr,
+                (*core_globals.as_ptr()).http_globals[1 as ::core::ffi::c_int as usize].value.arr,
                 b"XDEBUG_SESSION_START\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -1624,7 +1624,7 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
         }
         || {
             dummy = zend_hash_str_find(
-                core_globals.http_globals[0 as ::core::ffi::c_int as usize].value.arr,
+                (*core_globals.as_ptr()).http_globals[0 as ::core::ffi::c_int as usize].value.arr,
                 b"XDEBUG_SESSION_START\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -1743,14 +1743,14 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
 }
 unsafe fn xdebug_handle_stop_session() {
     if (!zend_hash_str_find(
-            core_globals.http_globals[1 as ::core::ffi::c_int as usize].value.arr,
+            (*core_globals.as_ptr()).http_globals[1 as ::core::ffi::c_int as usize].value.arr,
             b"XDEBUG_SESSION_STOP\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
         )
         .is_null()
         || !zend_hash_str_find(
-                core_globals.http_globals[0 as ::core::ffi::c_int as usize].value.arr,
+                (*core_globals.as_ptr()).http_globals[0 as ::core::ffi::c_int as usize].value.arr,
                 b"XDEBUG_SESSION_STOP\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                     .wrapping_sub(1 as size_t),

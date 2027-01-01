@@ -3103,10 +3103,10 @@ pub unsafe fn zm_startup_xmlreader(
         ::core::mem::size_of::<zend_internal_function>() as size_t,
     );
     (*xmlreader_xml_fn.as_ptr()).fn_flags &= !ZEND_ACC_STATIC as uint32_t;
-    prev_zend_post_startup_cb = zend_post_startup_cb;
-    zend_post_startup_cb = Some(
+    prev_zend_post_startup_cb = zend_post_startup_cb.get();
+    zend_post_startup_cb.set(Some(
         xmlreader_fixup_temporaries,
-    );
+    ));
     _zend_hash_init(
         &raw mut xmlreader_prop_handlers,
         14 as uint32_t,

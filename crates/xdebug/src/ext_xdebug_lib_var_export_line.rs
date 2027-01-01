@@ -494,7 +494,7 @@ pub unsafe fn xdebug_var_export_line(
             xdebug_str_add_fmt(
                 str,
                 b"%.*H\0" as *const u8 as *const ::core::ffi::c_char,
-                core_globals.serialize_precision as ::core::ffi::c_int,
+                (*core_globals.as_ptr()).serialize_precision as ::core::ffi::c_int,
                 (**struc).value.dval,
             );
         }

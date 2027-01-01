@@ -1705,7 +1705,7 @@ pub unsafe fn php_mail(
         return false;
     }
     let mut line_sep: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut cr_lf_mode: *mut zend_string = core_globals.mail_cr_lf_mode;
+    let mut cr_lf_mode: *mut zend_string = (*core_globals.as_ptr()).mail_cr_lf_mode;
     if php_zend_type_core::ptr_is_present(cr_lf_mode.is_null())
         && !zend_string_equals_cstr(
             cr_lf_mode,
@@ -1740,13 +1740,13 @@ pub unsafe fn php_mail(
                 b"\n\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         }
     } else {
-        line_sep = (if php_zend_type_core::value_is_nonzero(core_globals.mail_mixed_lf_and_crlf as ::core::ffi::c_int) {
+        line_sep = (if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).mail_mixed_lf_and_crlf as ::core::ffi::c_int) {
             b"\n\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\r\n\0" as *const u8 as *const ::core::ffi::c_char
         }) as *mut ::core::ffi::c_char;
     }
-    if core_globals.mail_x_header {
+    if (*core_globals.as_ptr()).mail_x_header {
         let mut tmp_0: *const ::core::ffi::c_char = zend_get_executed_filename();
         let mut f: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         f = php_basename(

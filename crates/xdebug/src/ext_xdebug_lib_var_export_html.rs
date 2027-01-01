@@ -669,7 +669,7 @@ pub unsafe fn xdebug_var_export_html(
                 b"<small>float</small> <font color='%s'>%.*H</font>\0" as *const u8
                     as *const ::core::ffi::c_char,
                 COLOR_DOUBLE.as_ptr(),
-                core_globals.serialize_precision as ::core::ffi::c_int,
+                (*core_globals.as_ptr()).serialize_precision as ::core::ffi::c_int,
                 (**struc).value.dval,
             );
         }

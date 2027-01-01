@@ -396,7 +396,7 @@ pub unsafe fn zif_dl(
         }
         return;
     }
-    if !core_globals.enable_dl {
+    if !(*core_globals.as_ptr()).enable_dl {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
@@ -466,7 +466,7 @@ pub unsafe extern "C" fn php_load_extension(
             ::core::ptr::null_mut::<bool>(),
         );
     } else {
-        extension_dir = core_globals.extension_dir;
+        extension_dir = (*core_globals.as_ptr()).extension_dir;
     }
     if type_0 == MODULE_TEMPORARY {
         error_type = E_WARNING;

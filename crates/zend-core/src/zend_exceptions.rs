@@ -483,18 +483,15 @@ pub static mut zend_ce_throwable: *mut zend_class_entry =
 #[no_mangle]
 pub static mut zend_ce_exception: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_error_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_error_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static zend_ce_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut zend_ce_compile_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_compile_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_parse_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut zend_ce_type_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_argument_count_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_argument_count_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut zend_ce_value_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
@@ -504,8 +501,7 @@ pub static mut zend_ce_arithmetic_error: *mut zend_class_entry =
 #[no_mangle]
 pub static mut zend_ce_division_by_zero_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_unhandled_match_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_unhandled_match_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_request_parse_body_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut zend_ce_unwind_exit: zend_class_entry = _zend_class_entry {
     type_0: 0,
@@ -787,7 +783,7 @@ static zend_ce_graceful_exit: php_zend_helpers::SyncCell<zend_class_entry> = php
 });
 #[no_mangle]
 pub static zend_throw_exception_hook: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_object, ()>> = php_zend_helpers::SyncCell::new(None);
-static mut default_exception_handlers: zend_object_handlers = _zend_object_handlers {
+static default_exception_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -814,7 +810,7 @@ static mut default_exception_handlers: zend_object_handlers = _zend_object_handl
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn zend_implement_throwable(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
@@ -1045,7 +1041,7 @@ pub unsafe fn zend_throw_exception_internal(mut exception: *mut zend_object) {
         if crate::zend_type_core::throw_internal_silent_parse_error(
             crate::zend_type_core::ptr_is_present(exception.is_null()),
             crate::zend_type_core::ptr_is_present(exception.is_null()) && (*exception).ce == zend_ce_parse_error.get(),
-            crate::zend_type_core::ptr_is_present(exception.is_null()) && (*exception).ce == zend_ce_compile_error,
+            crate::zend_type_core::ptr_is_present(exception.is_null()) && (*exception).ce == zend_ce_compile_error.get(),
         ) {
             return;
         }
@@ -1172,7 +1168,7 @@ unsafe fn zend_default_exception_new(
         &raw mut trace,
     );
     let mut use_executed = crate::zend_type_core::exception_use_executed_location(false, false);
-    if class_type == zend_ce_parse_error.get() || class_type == zend_ce_compile_error {
+    if class_type == zend_ce_parse_error.get() || class_type == zend_ce_compile_error.get() {
         filename = zend_get_compiled_filename();
         use_executed = crate::zend_type_core::exception_use_executed_location(
             true,
@@ -2225,7 +2221,7 @@ pub unsafe fn zim_Exception___toString(
         }
         if crate::zend_type_core::exception_called_in_applies(
             (*(*exception).value.obj).ce == zend_ce_type_error,
-            (*(*exception).value.obj).ce == zend_ce_argument_count_error,
+            (*(*exception).value.obj).ce == zend_ce_argument_count_error.get(),
             !strstr(
                 &raw mut (*message).val as *mut ::core::ffi::c_char,
                 crate::zend_type_core::exception_called_in_needle().as_ptr()
@@ -2383,7 +2379,7 @@ unsafe fn zend_init_exception_class_entry(mut ce: *mut zend_class_entry) {
            ,
     )
        ;
-    (*ce).default_object_handlers = &raw mut default_exception_handlers;
+    (*ce).default_object_handlers = default_exception_handlers.as_ptr();
 }
 pub unsafe fn zend_register_default_exception() {
     zend_ce_throwable = register_class_Throwable(zend_ce_stringable);
@@ -2395,33 +2391,33 @@ pub unsafe fn zend_register_default_exception() {
     )
        ;
     memcpy(
-        &raw mut default_exception_handlers as *mut ::core::ffi::c_void,
+        default_exception_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    default_exception_handlers.clone_obj = None;
+    (*default_exception_handlers.as_ptr()).clone_obj = None;
     zend_ce_exception = register_class_Exception(zend_ce_throwable);
     zend_init_exception_class_entry(zend_ce_exception);
-    zend_ce_error_exception = register_class_ErrorException(zend_ce_exception);
-    zend_init_exception_class_entry(zend_ce_error_exception);
+    zend_ce_error_exception.set(register_class_ErrorException(zend_ce_exception));
+    zend_init_exception_class_entry(zend_ce_error_exception.get());
     zend_ce_error.set(register_class_Error(zend_ce_throwable));
     zend_init_exception_class_entry(zend_ce_error.get());
-    zend_ce_compile_error = register_class_CompileError(zend_ce_error.get());
-    zend_init_exception_class_entry(zend_ce_compile_error);
-    zend_ce_parse_error.set(register_class_ParseError(zend_ce_compile_error));
+    zend_ce_compile_error.set(register_class_CompileError(zend_ce_error.get()));
+    zend_init_exception_class_entry(zend_ce_compile_error.get());
+    zend_ce_parse_error.set(register_class_ParseError(zend_ce_compile_error.get()));
     zend_init_exception_class_entry(zend_ce_parse_error.get());
     zend_ce_type_error = register_class_TypeError(zend_ce_error.get());
     zend_init_exception_class_entry(zend_ce_type_error);
-    zend_ce_argument_count_error = register_class_ArgumentCountError(zend_ce_type_error);
-    zend_init_exception_class_entry(zend_ce_argument_count_error);
+    zend_ce_argument_count_error.set(register_class_ArgumentCountError(zend_ce_type_error));
+    zend_init_exception_class_entry(zend_ce_argument_count_error.get());
     zend_ce_value_error = register_class_ValueError(zend_ce_error.get());
     zend_init_exception_class_entry(zend_ce_value_error);
     zend_ce_arithmetic_error = register_class_ArithmeticError(zend_ce_error.get());
     zend_init_exception_class_entry(zend_ce_arithmetic_error);
     zend_ce_division_by_zero_error = register_class_DivisionByZeroError(zend_ce_arithmetic_error);
     zend_init_exception_class_entry(zend_ce_division_by_zero_error);
-    zend_ce_unhandled_match_error = register_class_UnhandledMatchError(zend_ce_error.get());
-    zend_init_exception_class_entry(zend_ce_unhandled_match_error);
+    zend_ce_unhandled_match_error.set(register_class_UnhandledMatchError(zend_ce_error.get()));
+    zend_init_exception_class_entry(zend_ce_unhandled_match_error.get());
     zend_ce_request_parse_body_exception.set(register_class_RequestParseBodyException(zend_ce_exception));
     zend_init_exception_class_entry(zend_ce_request_parse_body_exception.get());
     memset(
@@ -2552,7 +2548,7 @@ pub unsafe extern "C" fn zend_throw_error_exception(
     if crate::zend_type_core::throw_error_update_severity(
         crate::zend_type_core::ptr_is_present(exception_ce.is_null()),
         crate::zend_type_core::ptr_is_present(exception_ce.is_null())
-            && crate::zend_type_core::value_is_nonzero(instanceof_function(exception_ce, zend_ce_error_exception) as ::core::ffi::c_int),
+            && crate::zend_type_core::value_is_nonzero(instanceof_function(exception_ce, zend_ce_error_exception.get()) as ::core::ffi::c_int),
     ) {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -2563,7 +2559,7 @@ pub unsafe extern "C" fn zend_throw_error_exception(
         (*__z).value.lval = severity as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
         zend_update_property_ex(
-            zend_ce_error_exception,
+            zend_ce_error_exception.get(),
             obj,
             *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SEVERITY as ::core::ffi::c_int as isize)
                 as *mut zend_string,
@@ -2616,7 +2612,7 @@ pub unsafe fn zend_exception_error(
     (*executor_globals.as_ptr()).last_fatal_error_backtrace.u1.type_info = IS_UNDEF as uint32_t;
     if crate::zend_type_core::exception_error_kind(
         ce_exception == zend_ce_parse_error.get(),
-        ce_exception == zend_ce_compile_error,
+        ce_exception == zend_ce_compile_error.get(),
         false,
         false,
         false,

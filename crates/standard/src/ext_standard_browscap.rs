@@ -2497,7 +2497,7 @@ pub unsafe fn zif_get_browser(
     }
     if php_zend_type_core::ptr_is_absent(agent_name.is_null()) {
         let mut http_user_agent: *mut zval = ::core::ptr::null_mut::<zval>();
-        if zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+        if zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                 .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int
             == IS_ARRAY
             || zend_is_auto_global(
@@ -2508,7 +2508,7 @@ pub unsafe fn zif_get_browser(
                 != 0
         {
             http_user_agent = zend_hash_str_find(
-                core_globals.http_globals[3 as ::core::ffi::c_int as usize]
+                (*core_globals.as_ptr()).http_globals[3 as ::core::ffi::c_int as usize]
                     .value
                     .arr,
                 b"HTTP_USER_AGENT\0" as *const u8 as *const ::core::ffi::c_char,

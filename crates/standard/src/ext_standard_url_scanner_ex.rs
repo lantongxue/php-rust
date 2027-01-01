@@ -1034,7 +1034,7 @@ unsafe fn tag_arg(
             &raw mut (*ctx).val,
             &raw mut (*ctx).result,
             &raw mut (*ctx).url_app,
-            core_globals.arg_separator.output,
+            (*core_globals.as_ptr()).arg_separator.output,
             (*ctx).type_0,
         );
     } else {
@@ -3563,7 +3563,7 @@ unsafe fn php_url_scanner_add_var_impl(
     if php_zend_type_core::ptr_is_present((*url_state).url_app.s.is_null()) && (*(*url_state).url_app.s).len != 0 as size_t {
         smart_str_append(
             &raw mut (*url_state).url_app,
-            core_globals.arg_separator.output,
+            (*core_globals.as_ptr()).arg_separator.output,
         );
     }
     if encode {
@@ -3798,11 +3798,11 @@ unsafe fn php_url_scanner_reset_var_impl(
         limit = (&raw mut (*(*url_state).url_app.s).val as *mut ::core::ffi::c_char)
             .offset((*(*url_state).url_app.s).len as isize);
         end = start.offset((*url_app.s).len as isize);
-        separator_len = (*core_globals.arg_separator.output).len;
+        separator_len = (*(*core_globals.as_ptr()).arg_separator.output).len;
         while end < limit {
             if memcmp(
                 end as *const ::core::ffi::c_void,
-                &raw mut (*core_globals.arg_separator.output).val as *mut ::core::ffi::c_char
+                &raw mut (*(*core_globals.as_ptr()).arg_separator.output).val as *mut ::core::ffi::c_char
                     as *const ::core::ffi::c_void,
                 separator_len,
             ) == 0
@@ -3820,12 +3820,12 @@ unsafe fn php_url_scanner_reset_var_impl(
         } else {
             if !sep_removed
                 && start.offset_from(
-                    &raw mut (*core_globals.arg_separator.output).val as *mut ::core::ffi::c_char,
+                    &raw mut (*(*core_globals.as_ptr()).arg_separator.output).val as *mut ::core::ffi::c_char,
                 ) as ::core::ffi::c_long as size_t
                     >= separator_len
                 && memcmp(
                     start.offset(-(separator_len as isize)) as *const ::core::ffi::c_void,
-                    &raw mut (*core_globals.arg_separator.output).val as *mut ::core::ffi::c_char
+                    &raw mut (*(*core_globals.as_ptr()).arg_separator.output).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_void,
                     separator_len,
                 ) == 0

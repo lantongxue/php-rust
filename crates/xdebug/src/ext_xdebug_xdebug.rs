@@ -3651,10 +3651,10 @@ pub unsafe fn xdebug_zend_startup(
     xdebug_library_zend_startup();
     xdebug_debugger_zend_startup();
     zend_xdebug_initialised.set(1 as ::core::ffi::c_int);
-    xdebug_orig_post_startup_cb.set(zend_post_startup_cb);
-    zend_post_startup_cb = Some(
+    xdebug_orig_post_startup_cb.set(zend_post_startup_cb.get());
+    zend_post_startup_cb.set(Some(
         xdebug_post_startup,
-    );
+    ));
     return zend_startup_module(xdebug_module_entry.as_ptr()) as ::core::ffi::c_int;
 }
 unsafe fn xdebug_post_startup() -> zend_result {

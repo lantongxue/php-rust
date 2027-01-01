@@ -836,7 +836,7 @@ pub unsafe fn zend_optimizer_eval_special_func_call(
                 as *mut zend_module_entry;
         zend_string_release_ex(lc_name_0 as *mut zend_string, false);
         if crate::zend_type_core::ptr_is_absent(m.is_null()) {
-            if core_globals.enable_dl {
+            if (*core_globals.as_ptr()).enable_dl {
                 return FAILURE;
             }
             (*result).u1.type_info = IS_FALSE as uint32_t;
@@ -909,7 +909,7 @@ pub unsafe fn zend_optimizer_eval_special_func_call(
             zend_hash_find_ptr((*executor_globals.as_ptr()).ini_directives, arg as *mut zend_string)
                 as *mut zend_ini_entry;
         if crate::zend_type_core::ptr_is_absent(ini_entry.is_null()) {
-            if core_globals.enable_dl {
+            if (*core_globals.as_ptr()).enable_dl {
                 return FAILURE;
             }
             (*result).u1.type_info = IS_FALSE as uint32_t;

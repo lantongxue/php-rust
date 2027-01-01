@@ -3028,7 +3028,7 @@ pub unsafe fn zend_match_unhandled_error(mut value: *const zval) {
     }
     smart_str_0(&raw mut msg);
     zend_throw_exception_ex(
-        zend_ce_unhandled_match_error,
+        zend_ce_unhandled_match_error.get(),
         0 as zend_long,
         b"Unhandled match case %s\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut (*msg.s).val as *mut ::core::ffi::c_char,
@@ -3707,7 +3707,7 @@ pub unsafe extern "C" fn zend_missing_arg_error(mut execute_data: *const zend_ex
         },
     ) {
         zend_throw_error(
-            zend_ce_argument_count_error as *mut zend_class_entry,
+            zend_ce_argument_count_error.get() as *mut zend_class_entry,
             b"Too few arguments to function %s%s%s(), %d passed in %s on line %d and %s %d expected\0"
                 as *const u8 as *const ::core::ffi::c_char,
             if crate::zend_type_core::ptr_is_present((*(*execute_data).func).common.scope.is_null()) {
@@ -3734,7 +3734,7 @@ pub unsafe extern "C" fn zend_missing_arg_error(mut execute_data: *const zend_ex
         );
     } else {
         zend_throw_error(
-            zend_ce_argument_count_error as *mut zend_class_entry,
+            zend_ce_argument_count_error.get() as *mut zend_class_entry,
             b"Too few arguments to function %s%s%s(), %d passed and %s %d expected\0" as *const u8
                 as *const ::core::ffi::c_char,
             if crate::zend_type_core::ptr_is_present((*(*execute_data).func).common.scope.is_null()) {
@@ -11621,7 +11621,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                 } else {
                     let mut old_0: *mut zend_execute_data = start_fake_frame(call, opline);
                     zend_argument_error(
-                        zend_ce_argument_count_error,
+                        zend_ce_argument_count_error.get(),
                         i.wrapping_add(1 as uint32_t),
                         b"not passed\0" as *const u8 as *const ::core::ffi::c_char,
                     );
@@ -11652,7 +11652,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                     let mut old_1: *mut zend_execute_data =
                         start_fake_frame(call, ::core::ptr::null::<zend_op>());
                     zend_argument_error(
-                        zend_ce_argument_count_error,
+                        zend_ce_argument_count_error.get(),
                         i_0.wrapping_add(1 as uint32_t),
                         b"not passed\0" as *const u8 as *const ::core::ffi::c_char,
                     );
@@ -11671,7 +11671,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                     let mut old_2: *mut zend_execute_data =
                         start_fake_frame(call, ::core::ptr::null::<zend_op>());
                     zend_argument_error(
-                        zend_ce_argument_count_error,
+                        zend_ce_argument_count_error.get(),
                         i_0.wrapping_add(1 as uint32_t),
                         b"must be passed explicitly, because the default value is not known\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -161788,8 +161788,8 @@ unsafe fn ZEND_NULL_HANDLER(
 //   exception_op, serialized handler indices stay consistent).
 // - The generic trampoline calls the Rust handler with
 //   (r14, r15), then writes the result back: NULL or ENTER_BIT|NULL
-//   -> r15 = &hybrid_halt_op (upstream HYBRID ZEND_VM_RETURN:
-//   opline = &hybrid_halt_op, so JIT code tail-jumping to
+//   -> r15 = &*hybrid_halt_op.as_ptr() (upstream HYBRID ZEND_VM_RETURN:
+//   opline = &*hybrid_halt_op.as_ptr(), so JIT code tail-jumping to
 //   *IP lands in the halt handler instead of dereferencing
 //   NULL; side traces ending in ECHO+RETURN crashed here);
 //   ENTER_BIT -> r14 =
@@ -162001,7 +162001,7 @@ pub unsafe extern "C" fn php_rust_interrupt_helper(
     "mov r15, rax",
     "jmp 7f",
     "4:",
-    // ZEND_VM_RETURN (HYBRID): opline = &hybrid_halt_op.
+    // ZEND_VM_RETURN (HYBRID): opline = &(*hybrid_halt_op.as_ptr()).
     "lea r15, [rip + hybrid_halt_op]",
     // Exit: jmp-entry (rsp = red zone base, magic frame)
     // jumps to the loop continue address; call-entry
@@ -162040,15 +162040,14 @@ extern "C" {
 }
 
 #[no_mangle]
-static mut hybrid_halt_op: zend_op = unsafe { ::core::mem::zeroed() };
-static mut hybrid_trampoline_handlers: [zend_vm_opcode_handler_t; 3494] =
-    [None; 3494];
+static hybrid_halt_op: php_zend_helpers::SyncCell<zend_op> = php_zend_helpers::SyncCell::new(unsafe { ::core::mem::zeroed() });
+static hybrid_trampoline_handlers: php_zend_helpers::SyncCell<[zend_vm_opcode_handler_t; 3494]> = php_zend_helpers::SyncCell::new([None; 3494]);
 // Round 626: trampoline slot range for the vm_loop direct
 // dispatch fast path (see php_rust_vm_loop_continue).
 #[no_mangle]
-static mut php_rust_trampoline_base: usize = 0;
+static php_rust_trampoline_base: php_zend_helpers::SyncCell<usize> = php_zend_helpers::SyncCell::new(0);
 #[no_mangle]
-static mut php_rust_trampoline_size: usize = 0;
+static php_rust_trampoline_size: php_zend_helpers::SyncCell<usize> = php_zend_helpers::SyncCell::new(0);
 
 unsafe fn zend_vm_init_hybrid_trampolines(
     funcs: *const zend_vm_opcode_handler_func_t,
@@ -162067,8 +162066,8 @@ unsafe fn zend_vm_init_hybrid_trampolines(
         0,
     );
     assert!(mem != libc::MAP_FAILED, "handler trampoline mmap failed");
-    php_rust_trampoline_base = mem as usize;
-    php_rust_trampoline_size = size;
+    php_rust_trampoline_base.set(mem as usize);
+    php_rust_trampoline_size.set(size);
     let generic = php_rust_handler_trampoline as usize;
     for i in 0..count {
         let slot = (mem as *mut u8).add(i * 32);
@@ -162083,13 +162082,13 @@ unsafe fn zend_vm_init_hybrid_trampolines(
         *slot.add(20) = 0x41;
         *slot.add(21) = 0xff;
         *slot.add(22) = 0xe2;
-        hybrid_trampoline_handlers[i] =
+        (*hybrid_trampoline_handlers.as_ptr())[i] =
             ::core::mem::transmute::<usize, zend_vm_opcode_handler_t>(slot as usize);
     }
-    hybrid_halt_op.handler = ::core::mem::transmute::<usize, zend_vm_opcode_handler_t>(
+    (*hybrid_halt_op.as_ptr()).handler = ::core::mem::transmute::<usize, zend_vm_opcode_handler_t>(
         php_rust_halt_trampoline as usize,
     );
-    zend_opcode_handlers.set(&raw const hybrid_trampoline_handlers as *const zend_vm_opcode_handler_t);
+    zend_opcode_handlers.set((hybrid_trampoline_handlers.as_ptr() as *const _) as *const zend_vm_opcode_handler_t);
 }
 
 #[no_mangle]
@@ -176519,13 +176518,13 @@ pub unsafe extern "C" fn zend_get_opcode_handler_func(
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_halt_op() -> *const zend_op {
     // HYBRID halt op (round 604 bridge): handler sets r15 = NULL.
-    if hybrid_halt_op.handler.is_none() {
-        hybrid_halt_op.handler =
+    if (*hybrid_halt_op.as_ptr()).handler.is_none() {
+        (*hybrid_halt_op.as_ptr()).handler =
             ::core::mem::transmute::<usize, zend_vm_opcode_handler_t>(
                 php_rust_halt_trampoline as usize,
             );
     }
-    return &raw const hybrid_halt_op;
+    return (hybrid_halt_op.as_ptr() as *const _);
 }
 #[no_mangle]
 pub extern "C" fn zend_get_interrupt_op() -> *const zend_op {
@@ -177141,9 +177140,9 @@ pub unsafe fn zend_vm_call_opcode_handler(
         &raw mut new_opline,
     );
     // HYBRID upstream: if (EXPECTED(opline !=
-    // &hybrid_halt_op)) ... else ret = -1. NULL kept
+    // &*hybrid_halt_op.as_ptr())) ... else ret = -1. NULL kept
     // for the halt handler itself.
-    if new_opline.is_null() || new_opline == &raw const hybrid_halt_op {
+    if new_opline.is_null() || new_opline == (hybrid_halt_op.as_ptr() as *const _) {
         return -1;
     }
     (*new_ex).opline = new_opline;

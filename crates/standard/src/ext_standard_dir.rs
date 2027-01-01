@@ -1650,8 +1650,8 @@ pub unsafe fn zif_glob(
         let mut current_block_128: u64;
         n = 0 as size_t;
         while n < globbuf.gl_pathc {
-            if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
-                && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
+            if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
+                && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
             {
                 if php_check_open_basedir_ex(
                     *globbuf.gl_pathv.offset(n as isize),

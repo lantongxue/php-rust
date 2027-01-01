@@ -5632,8 +5632,8 @@ unsafe fn zif_get_open_basedir(
         zend_wrong_parameters_none_error();
         return;
     }
-    if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) {
-        let mut _s: *const ::core::ffi::c_char = core_globals.open_basedir;
+    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) {
+        let mut _s: *const ::core::ffi::c_char = (*core_globals.as_ptr()).open_basedir;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
             _s,
@@ -5967,7 +5967,7 @@ unsafe fn zend_test_reset_track_vars(
     mut name_len: size_t,
 ) {
     zend_is_auto_global_str(name, name_len);
-    let mut zv: *mut zval = (&raw mut core_globals.http_globals as *mut zval)
+    let mut zv: *mut zval = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
         .offset(track_vars as isize) as *mut zval;
     zval_ptr_dtor_nogc(zv as *mut zval);
     let mut __arr: *mut zend_array = if false {
@@ -5988,7 +5988,7 @@ unsafe fn zend_test_publish_track_vars(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) {
-    let mut zv: *mut zval = (&raw mut core_globals.http_globals as *mut zval)
+    let mut zv: *mut zval = (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
         .offset(track_vars as isize) as *mut zval;
     zend_hash_str_update(
         &raw mut (*executor_globals.as_ptr()).symbol_table,
@@ -6214,7 +6214,7 @@ unsafe fn zif_zend_test_handle_post_data(
     {
         sapi_read_post_data();
         sapi_handle_post(
-            (&raw mut core_globals.http_globals as *mut zval)
+            (&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                 .offset(TRACK_VARS_POST as isize) as *mut zval
                 as *mut ::core::ffi::c_void,
         );

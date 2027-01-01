@@ -4022,8 +4022,8 @@ unsafe fn zend_timeout_handler(mut dummy: ::core::ffi::c_int) {
         }
         _exit(124 as ::core::ffi::c_int);
     }
-    if zend_on_timeout.is_some() {
-        zend_on_timeout.expect("non-null function pointer")(
+    if (*zend_on_timeout.as_ptr()).is_some() {
+        (*zend_on_timeout.as_ptr()).expect("non-null function pointer")(
             (*executor_globals.as_ptr()).timeout_seconds as ::core::ffi::c_int,
         );
     }

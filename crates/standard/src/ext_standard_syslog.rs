@@ -309,7 +309,7 @@ pub unsafe fn zm_deactivate_syslog(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if core_globals.have_called_openlog {
+    if (*core_globals.as_ptr()).have_called_openlog {
         php_closelog();
     }
     if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).syslog_device.is_null()) {
@@ -596,11 +596,11 @@ pub unsafe fn zif_syslog(
         }
         return;
     }
-    if !core_globals.have_called_openlog {
+    if !(*core_globals.as_ptr()).have_called_openlog {
         php_openlog(
-            core_globals.syslog_ident,
+            (*core_globals.as_ptr()).syslog_ident,
             0 as ::core::ffi::c_int,
-            core_globals.syslog_facility as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).syslog_facility as ::core::ffi::c_int,
         );
     }
     php_syslog_str(priority as ::core::ffi::c_int, message);

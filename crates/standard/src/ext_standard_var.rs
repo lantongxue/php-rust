@@ -906,7 +906,7 @@ pub unsafe fn php_var_dump(mut struc: *mut zval, mut level: ::core::ffi::c_int) 
                         .as_ptr() as *const ::core::ffi::c_char,
                     crate::var_core::var_dump_ref_prefix(php_zend_type_core::value_is_nonzero(is_ref)).as_ptr()
                         as *const ::core::ffi::c_char,
-                    core_globals.serialize_precision as ::core::ffi::c_int,
+                    (*core_globals.as_ptr()).serialize_precision as ::core::ffi::c_int,
                     (*struc).value.dval,
                 );
                 break;
@@ -1425,7 +1425,7 @@ pub unsafe fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::core::ffi::
                 crate::var_core::debug_scalar_format(zval_get_type(struc) as i32)
                         .expect("debug scalar format")
                         .as_ptr() as *const ::core::ffi::c_char,
-                core_globals.serialize_precision as ::core::ffi::c_int,
+                (*core_globals.as_ptr()).serialize_precision as ::core::ffi::c_int,
                 (*struc).value.dval,
             );
         }
@@ -1970,7 +1970,7 @@ pub unsafe fn php_var_export_ex(
                 smart_str_append_double(
                     buf,
                     (*struc).value.dval,
-                    core_globals.serialize_precision as ::core::ffi::c_int,
+                    (*core_globals.as_ptr()).serialize_precision as ::core::ffi::c_int,
                     php_zend_type_core::value_is_nonzero(true_0),
                 );
                 current_block_250 = 14800950693471784367;
@@ -3273,7 +3273,7 @@ unsafe fn php_var_serialize_intern(
                 let mut tmp_str: [::core::ffi::c_char; 1077] = [0; 1077];
                 zend_gcvt(
                     (*struc).value.dval,
-                    core_globals.serialize_precision as ::core::ffi::c_int,
+                    (*core_globals.as_ptr()).serialize_precision as ::core::ffi::c_int,
                     '.' as i32 as ::core::ffi::c_char,
                     'E' as i32 as ::core::ffi::c_char,
                     &raw mut tmp_str as *mut ::core::ffi::c_char,

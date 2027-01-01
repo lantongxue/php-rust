@@ -31580,7 +31580,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                         150 => {
                             yyval.ast = ::core::ptr::null_mut::<zend_ast>();
                             zend_throw_exception(
-                                zend_ce_compile_error,
+                                zend_ce_compile_error.get(),
                                 b"__HALT_COMPILER() can only be used from the outermost scope\0"
                                     as *const u8
                                     as *const ::core::ffi::c_char,

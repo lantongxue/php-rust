@@ -2353,7 +2353,7 @@ pub unsafe fn xdebug_base_rinit() {
     if (xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
         || xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0)
         && zend_hash_str_find(
-            core_globals.http_globals[3].value.arr,
+            (*core_globals.as_ptr()).http_globals[3].value.arr,
             b"HTTP_SOAPACTION\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),

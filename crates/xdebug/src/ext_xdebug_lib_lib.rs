@@ -937,7 +937,7 @@ pub unsafe fn xdebug_lib_find_in_globals(
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
     trigger_val = zend_hash_str_find_deref(
-        core_globals.http_globals[1 as ::core::ffi::c_int as usize].value.arr,
+        (*core_globals.as_ptr()).http_globals[1 as ::core::ffi::c_int as usize].value.arr,
         element,
         strlen(element),
     ) as *mut zval;
@@ -946,7 +946,7 @@ pub unsafe fn xdebug_lib_find_in_globals(
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
     trigger_val = zend_hash_str_find_deref(
-        core_globals.http_globals[0 as ::core::ffi::c_int as usize].value.arr,
+        (*core_globals.as_ptr()).http_globals[0 as ::core::ffi::c_int as usize].value.arr,
         element,
         strlen(element),
     ) as *mut zval;
@@ -955,7 +955,7 @@ pub unsafe fn xdebug_lib_find_in_globals(
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
     trigger_val = zend_hash_str_find_deref(
-        core_globals.http_globals[2 as ::core::ffi::c_int as usize].value.arr,
+        (*core_globals.as_ptr()).http_globals[2 as ::core::ffi::c_int as usize].value.arr,
         element,
         strlen(element),
     ) as *mut zval;
@@ -986,7 +986,7 @@ pub unsafe fn xdebug_lib_find_in_globals(
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
     trigger_val = zend_hash_str_find_deref(
-        core_globals.http_globals[4 as ::core::ffi::c_int as usize].value.arr,
+        (*core_globals.as_ptr()).http_globals[4 as ::core::ffi::c_int as usize].value.arr,
         element,
         strlen(element),
     ) as *mut zval;

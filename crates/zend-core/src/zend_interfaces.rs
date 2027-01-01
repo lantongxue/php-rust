@@ -483,22 +483,19 @@ use php_zend_helpers::zend_arena_alloc;
 
 #[no_mangle]
 pub static zend_ce_traversable: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut zend_ce_aggregate: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_aggregate: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_iterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut zend_ce_arrayaccess: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_serializable: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_serializable: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut zend_ce_countable: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
 pub static mut zend_ce_stringable: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_internal_iterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_internal_iterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static zend_internal_iterator_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -922,7 +919,7 @@ unsafe fn zend_implement_traversable(
     if crate::zend_type_core::value_is_nonzero((*class_type).num_interfaces) {
         let mut i: uint32_t = 0 as uint32_t;
         while i < (*class_type).num_interfaces {
-            if *(*class_type).c2rust_unnamed_1.interfaces.offset(i as isize) == zend_ce_aggregate
+            if *(*class_type).c2rust_unnamed_1.interfaces.offset(i as isize) == zend_ce_aggregate.get()
                 || *(*class_type).c2rust_unnamed_1.interfaces.offset(i as isize) == zend_ce_iterator.get()
             {
                 return SUCCESS as ::core::ffi::c_int;
@@ -938,7 +935,7 @@ unsafe fn zend_implement_traversable(
         &raw mut (*(*class_type).name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*zend_ce_traversable.get()).name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*zend_ce_iterator.get()).name).val as *mut ::core::ffi::c_char,
-        &raw mut (*(*zend_ce_aggregate).name).val as *mut ::core::ffi::c_char,
+        &raw mut (*(*zend_ce_aggregate.get()).name).val as *mut ::core::ffi::c_char,
     );
 }
 unsafe fn zend_implement_aggregate(
@@ -1086,7 +1083,7 @@ unsafe fn zend_implement_iterator(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    if zend_class_implements_interface(class_type, zend_ce_aggregate) {
+    if zend_class_implements_interface(class_type, zend_ce_aggregate.get()) {
         zend_error_noreturn(
             E_ERROR,
             b"Class %s cannot implement both Iterator and IteratorAggregate at the same time\0"
@@ -1507,7 +1504,7 @@ unsafe fn zend_implement_serializable(
             || (*(*class_type).c2rust_unnamed.parent).unserialize.is_some())
         && !zend_class_implements_interface(
             (*class_type).c2rust_unnamed.parent,
-            zend_ce_serializable,
+            zend_ce_serializable.get(),
         )
     {
         return FAILURE as ::core::ffi::c_int;
@@ -1642,7 +1639,7 @@ pub unsafe extern "C" fn zend_create_internal_iterator_zval(
         return FAILURE;
     }
     let mut intern: *mut zend_internal_iterator =
-        zend_internal_iterator_create(zend_ce_internal_iterator) as *mut zend_internal_iterator;
+        zend_internal_iterator_create(zend_ce_internal_iterator.get()) as *mut zend_internal_iterator;
     (*intern).iter = iter;
     (*(*intern).iter).index = 0 as zend_ulong;
     let mut __z: *mut zval = return_value;
@@ -1884,8 +1881,8 @@ pub unsafe fn zend_register_interfaces() {
            ,
     )
        ;
-    zend_ce_aggregate = register_class_IteratorAggregate(zend_ce_traversable.get());
-    (*zend_ce_aggregate)
+    zend_ce_aggregate.set(register_class_IteratorAggregate(zend_ce_traversable.get()));
+    (*zend_ce_aggregate.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_aggregate
@@ -1900,8 +1897,8 @@ pub unsafe fn zend_register_interfaces() {
            ,
     )
        ;
-    zend_ce_serializable = register_class_Serializable();
-    (*zend_ce_serializable)
+    zend_ce_serializable.set(register_class_Serializable());
+    (*zend_ce_serializable.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_serializable
@@ -1918,13 +1915,13 @@ pub unsafe fn zend_register_interfaces() {
        ;
     zend_ce_countable = register_class_Countable();
     zend_ce_stringable = register_class_Stringable();
-    zend_ce_internal_iterator = register_class_InternalIterator(zend_ce_iterator.get());
-    (*zend_ce_internal_iterator).c2rust_unnamed_0.create_object = Some(
+    zend_ce_internal_iterator.set(register_class_InternalIterator(zend_ce_iterator.get()));
+    (*zend_ce_internal_iterator.get()).c2rust_unnamed_0.create_object = Some(
         zend_internal_iterator_create
            ,
     )
        ;
-    (*zend_ce_internal_iterator).default_object_handlers = zend_internal_iterator_handlers.as_ptr();
+    (*zend_ce_internal_iterator.get()).default_object_handlers = zend_internal_iterator_handlers.as_ptr();
     memcpy(
         zend_internal_iterator_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

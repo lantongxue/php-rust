@@ -1675,7 +1675,7 @@ unsafe fn xdebug_dump_used_var_with_contents(
     }
     xdebug_get_php_symbol(&raw mut zvar, name);
     xdebug_lib_set_active_symbol_table(tmp_ht);
-    formats = get_var_format_string(core_globals.html_errors as ::core::ffi::c_int);
+    formats = get_var_format_string((*core_globals.as_ptr()).html_errors as ::core::ffi::c_int);
     if zval_get_type(&raw mut zvar) as ::core::ffi::c_int == IS_UNDEF {
         xdebug_str_add_fmt(
             str,
@@ -2520,7 +2520,7 @@ pub unsafe fn xdebug_get_printable_stack(
     return str.d;
 }
 unsafe fn php_output_error(mut error: *const ::core::ffi::c_char) {
-    if core_globals.display_errors as ::core::ffi::c_int == PHP_DISPLAY_ERRORS_STDERR {
+    if (*core_globals.as_ptr()).display_errors as ::core::ffi::c_int == PHP_DISPLAY_ERRORS_STDERR {
         fputs(error, stderr);
         fflush(stderr);
         return;
@@ -2610,12 +2610,12 @@ unsafe fn xdebug_handle_stack_trace(
         }
         xdebug_append_error_head(
             &raw mut str,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
             b"uncaught-exception\0" as *const u8 as *const ::core::ffi::c_char,
         );
         xdebug_append_error_description(
             &raw mut str,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
             error_type_str,
             tmp_buf,
             error_filename,
@@ -2623,7 +2623,7 @@ unsafe fn xdebug_handle_stack_trace(
         );
         xdebug_append_printable_stack(
             &raw mut str,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
         );
         if !(*xdebug_globals.as_ptr()).globals.base.last_exception_trace.is_null() {
             xdebug_str_add(
@@ -2634,7 +2634,7 @@ unsafe fn xdebug_handle_stack_trace(
         }
         xdebug_append_error_footer(
             &raw mut str,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
         );
         if !append_string.is_null() {
             xdebug_str_add(&raw mut str, append_string, 0 as ::core::ffi::c_int);
@@ -2643,7 +2643,7 @@ unsafe fn xdebug_handle_stack_trace(
         printable_stack = str.d;
     } else {
         printable_stack = xdebug_get_printable_stack(
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
             type_0,
             buffer,
             error_filename,
@@ -2654,13 +2654,13 @@ unsafe fn xdebug_handle_stack_trace(
     return printable_stack;
 }
 unsafe fn clear_last_error() {
-    if !core_globals.last_error_message.is_null() {
-        zend_string_release(core_globals.last_error_message as *mut zend_string);
-        core_globals.last_error_message = ::core::ptr::null_mut::<zend_string>();
+    if !(*core_globals.as_ptr()).last_error_message.is_null() {
+        zend_string_release((*core_globals.as_ptr()).last_error_message as *mut zend_string);
+        (*core_globals.as_ptr()).last_error_message = ::core::ptr::null_mut::<zend_string>();
     }
-    if !core_globals.last_error_file.is_null() {
-        zend_string_release(core_globals.last_error_file as *mut zend_string);
-        core_globals.last_error_file = ::core::ptr::null_mut::<zend_string>();
+    if !(*core_globals.as_ptr()).last_error_file.is_null() {
+        zend_string_release((*core_globals.as_ptr()).last_error_file as *mut zend_string);
+        (*core_globals.as_ptr()).last_error_file = ::core::ptr::null_mut::<zend_string>();
     }
 }
 pub unsafe fn xdebug_develop_error_cb(
@@ -2679,13 +2679,13 @@ pub unsafe fn xdebug_develop_error_cb(
         zend_class_entry,
     >();
     error_type_str = xdebug_error_type(type_0);
-    if php_zend_type_core::value_is_nonzero(core_globals.ignore_repeated_errors as ::core::ffi::c_int)
-        && !core_globals.last_error_message.is_null()
+    if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).ignore_repeated_errors as ::core::ffi::c_int)
+        && !(*core_globals.as_ptr()).last_error_message.is_null()
     {
-        if !zend_string_equals(core_globals.last_error_message, message)
-            || !core_globals.ignore_repeated_source
-                && (core_globals.last_error_lineno != error_lineno as ::core::ffi::c_int
-                    || !zend_string_equals(core_globals.last_error_file, error_filename))
+        if !zend_string_equals((*core_globals.as_ptr()).last_error_message, message)
+            || !(*core_globals.as_ptr()).ignore_repeated_source
+                && ((*core_globals.as_ptr()).last_error_lineno != error_lineno as ::core::ffi::c_int
+                    || !zend_string_equals((*core_globals.as_ptr()).last_error_file, error_filename))
         {
             display = 1 as ::core::ffi::c_int;
         } else {
@@ -2734,19 +2734,19 @@ pub unsafe fn xdebug_develop_error_cb(
                 false,
             ) as *mut zend_string;
         }
-        core_globals.last_error_type = type_0;
-        core_globals.last_error_message = zend_string_copy(message as *mut zend_string)
+        (*core_globals.as_ptr()).last_error_type = type_0;
+        (*core_globals.as_ptr()).last_error_message = zend_string_copy(message as *mut zend_string)
             as *mut zend_string;
-        core_globals.last_error_file = zend_string_copy(
+        (*core_globals.as_ptr()).last_error_file = zend_string_copy(
             error_filename as *mut zend_string,
         ) as *mut zend_string;
-        core_globals.last_error_lineno = error_lineno as ::core::ffi::c_int;
+        (*core_globals.as_ptr()).last_error_lineno = error_lineno as ::core::ffi::c_int;
     }
     if ((*executor_globals.as_ptr()).error_reporting as zend_long
         | (*xdebug_globals.as_ptr()).settings.develop.force_error_reporting) & type_0 as zend_long
         != 0
     {
-        if core_globals.log_errors {
+        if (*core_globals.as_ptr()).log_errors {
             xdebug_log_stack(
                 error_type_str,
                 &raw mut (*message).val as *mut ::core::ffi::c_char,
@@ -2789,9 +2789,9 @@ pub unsafe fn xdebug_develop_error_cb(
                 }
             }
         }
-        if (php_zend_type_core::value_is_nonzero(core_globals.display_errors as ::core::ffi::c_int)
+        if (php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).display_errors as ::core::ffi::c_int)
             || (*xdebug_globals.as_ptr()).settings.develop.force_display_errors as ::core::ffi::c_int
-                != 0) && !core_globals.during_request_startup
+                != 0) && !(*core_globals.as_ptr()).during_request_startup
         {
             let mut printable_stack_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                 ::core::ffi::c_char,
@@ -2821,7 +2821,7 @@ pub unsafe fn xdebug_develop_error_cb(
                 ::core::ffi::c_char,
             >();
             printable_stack_1 = xdebug_get_printable_stack(
-                core_globals.html_errors as ::core::ffi::c_int,
+                (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
                 type_0,
                 &raw mut (*message).val as *mut ::core::ffi::c_char,
                 &raw mut (*error_filename).val as *mut ::core::ffi::c_char,
@@ -2870,7 +2870,7 @@ pub unsafe fn xdebug_develop_error_cb(
         5117554757328760060 => {
             (*executor_globals.as_ptr()).exit_status = 255 as ::core::ffi::c_int;
             if php_get_module_initialized() {
-                if core_globals.display_errors == 0 && sapi_globals.headers_sent == 0
+                if (*core_globals.as_ptr()).display_errors == 0 && sapi_globals.headers_sent == 0
                     && sapi_globals.sapi_headers.http_response_code
                         == 200 as ::core::ffi::c_int
                 {
@@ -2892,7 +2892,7 @@ pub unsafe fn xdebug_develop_error_cb(
                     );
                 }
                 if php_zend_type_core::flags_are_clear(orig_type, E_DONT_BAIL) {
-                    zend_set_memory_limit(core_globals.memory_limit as size_t);
+                    zend_set_memory_limit((*core_globals.as_ptr()).memory_limit as size_t);
                     zend_objects_store_mark_destructed(
                         &raw mut (*executor_globals.as_ptr()).objects_store,
                     );
@@ -2937,12 +2937,12 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if !core_globals.html_errors {
+    if !(*core_globals.as_ptr()).html_errors {
         xdebug_str_addc(&raw mut tmp_str, '\n' as i32 as ::core::ffi::c_char);
     }
     xdebug_append_error_description(
         &raw mut tmp_str,
-        core_globals.html_errors as ::core::ffi::c_int,
+        (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
         &raw mut (*(*exception_ce).name).val as *mut ::core::ffi::c_char,
         if !message.is_null() {
             &raw mut (*(*message).value.str_0).val as *mut ::core::ffi::c_char
@@ -2959,12 +2959,12 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
             &raw mut tmp_str,
             false_0 != 0,
             z_previous_trace,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
         );
     } else {
         xdebug_append_printable_stack(
             &raw mut tmp_str,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
         );
     }
     let mut first: bool = true_0 != 0;
@@ -2990,16 +2990,16 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
             xdebug_append_nested_section_header(
                 &raw mut tmp_str,
                 true_0 != 0,
-                core_globals.html_errors as ::core::ffi::c_int,
+                (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
             );
         }
         xdebug_append_sub_header(
             &raw mut tmp_str,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
         );
         xdebug_append_error_description_from_object(
             &raw mut tmp_str,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
             z_previous_exception,
         );
         z_previous_trace = last_exception_find_trace(
@@ -3009,14 +3009,14 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
             &raw mut tmp_str,
             true_0 != 0,
             z_previous_trace,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
         );
         previous_exception_obj = (*z_previous_exception).value.obj as *mut zend_object;
     }
     if found {
         xdebug_append_nested_section_footer(
             &raw mut tmp_str,
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
         );
     }
     z_last_exception_slot = last_exception_get_slot(exception);
@@ -3044,7 +3044,7 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
             && (*xdebug_globals.as_ptr()).settings.develop.show_error_trace as ::core::ffi::c_int
                 != 0
     {
-        if core_globals.log_errors {
+        if (*core_globals.as_ptr()).log_errors {
             xdebug_log_stack(
                 &raw mut (*(*exception_ce).name).val as *mut ::core::ffi::c_char,
                 &raw mut (*(*message).value.str_0).val as *mut ::core::ffi::c_char,
@@ -3052,7 +3052,7 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
                 (*line).value.lval as ::core::ffi::c_int,
             );
         }
-        if core_globals.display_errors != 0 {
+        if (*core_globals.as_ptr()).display_errors != 0 {
             let mut displ_tmp_str: xdebug_str = xdebug_str {
                 l: 0 as size_t,
                 a: 0 as size_t,
@@ -3089,7 +3089,7 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
             }
             xdebug_append_error_head(
                 &raw mut displ_tmp_str,
-                core_globals.html_errors as ::core::ffi::c_int,
+                (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
                 b"exception\0" as *const u8 as *const ::core::ffi::c_char,
             );
             xdebug_str_add(
@@ -3099,7 +3099,7 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
             );
             xdebug_append_error_footer(
                 &raw mut displ_tmp_str,
-                core_globals.html_errors as ::core::ffi::c_int,
+                (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
             );
             if !append_string.is_null() {
                 xdebug_str_add(

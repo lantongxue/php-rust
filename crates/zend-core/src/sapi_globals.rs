@@ -33,7 +33,7 @@ pub static mut sapi_globals: sapi_globals_struct = unsafe { ::core::mem::zeroed(
 #[no_mangle]
 pub static mut sapi_module: sapi_module_struct = unsafe { ::core::mem::zeroed() };
 pub type php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
-pub static mut core_globals: php_core_globals = unsafe { ::core::mem::zeroed() };
+pub static core_globals: php_zend_helpers::SyncCell<php_core_globals> = php_zend_helpers::SyncCell::new(unsafe { ::core::mem::zeroed() });
 pub type _php_stream_context = php_zend_layout::PhpStreamContext<zval, zend_resource, ssize_t>;
 pub type php_stream_context = _php_stream_context;
 pub type hostent = php_zend_layout::Hostent;

@@ -1923,12 +1923,12 @@ pub unsafe fn xdebug_debugger_rinit() {
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
     if (!zend_hash_find(
-            core_globals.http_globals[1 as ::core::ffi::c_int as usize].value.arr,
+            (*core_globals.as_ptr()).http_globals[1 as ::core::ffi::c_int as usize].value.arr,
             stop_no_exec as *mut zend_string,
         )
         .is_null()
         || !zend_hash_find(
-                core_globals.http_globals[0 as ::core::ffi::c_int as usize].value.arr,
+                (*core_globals.as_ptr()).http_globals[0 as ::core::ffi::c_int as usize].value.arr,
                 stop_no_exec as *mut zend_string,
             )
             .is_null()) && sapi_globals.headers_sent == 0

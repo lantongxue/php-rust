@@ -1514,7 +1514,7 @@ unsafe fn zend_verify_enum_magic_methods(mut ce: *const zend_class_entry) {
     }
 }
 unsafe fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
-    if zend_class_implements_interface(ce, zend_ce_serializable) {
+    if zend_class_implements_interface(ce, zend_ce_serializable.get()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot implement the Serializable interface\0" as *const u8

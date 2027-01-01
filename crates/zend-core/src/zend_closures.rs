@@ -637,7 +637,7 @@ use php_zend_helpers::zend_arena_alloc;
 
 #[no_mangle]
 pub static zend_ce_closure: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut closure_handlers: zend_object_handlers = _zend_object_handlers {
+static closure_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -664,7 +664,7 @@ static mut closure_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn zim_Closure___invoke(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3022,21 +3022,21 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 pub unsafe fn zend_register_closure_ce() {
     zend_ce_closure.set(register_class_Closure());
     (*zend_ce_closure.get()).c2rust_unnamed_0.create_object = Some(zend_closure_new);
-    (*zend_ce_closure.get()).default_object_handlers = &raw const closure_handlers;
+    (*zend_ce_closure.get()).default_object_handlers = (closure_handlers.as_ptr() as *const _);
 
     memcpy(
-        &raw mut closure_handlers as *mut ::core::ffi::c_void,
+        closure_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    closure_handlers.free_obj = Some(zend_closure_free_storage);
-    closure_handlers.get_constructor = Some(zend_closure_get_constructor);
-    closure_handlers.get_method = Some(zend_closure_get_method);
-    closure_handlers.compare = Some(zend_closure_compare);
-    closure_handlers.clone_obj = Some(zend_closure_clone);
-    closure_handlers.get_debug_info = Some(zend_closure_get_debug_info);
-    closure_handlers.get_closure = Some(zend_closure_get_closure);
-    closure_handlers.get_gc = Some(zend_closure_get_gc);
+    (*closure_handlers.as_ptr()).free_obj = Some(zend_closure_free_storage);
+    (*closure_handlers.as_ptr()).get_constructor = Some(zend_closure_get_constructor);
+    (*closure_handlers.as_ptr()).get_method = Some(zend_closure_get_method);
+    (*closure_handlers.as_ptr()).compare = Some(zend_closure_compare);
+    (*closure_handlers.as_ptr()).clone_obj = Some(zend_closure_clone);
+    (*closure_handlers.as_ptr()).get_debug_info = Some(zend_closure_get_debug_info);
+    (*closure_handlers.as_ptr()).get_closure = Some(zend_closure_get_closure);
+    (*closure_handlers.as_ptr()).get_gc = Some(zend_closure_get_gc);
 }
 
 unsafe fn zend_create_closure_ex(

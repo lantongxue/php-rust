@@ -4628,7 +4628,7 @@ unsafe fn php_zlib_output_encoding() -> ::core::ffi::c_int {
         if !(*executor_globals.as_ptr()).active {
             return 0 as ::core::ffi::c_int;
         }
-        if (zval_get_type((&raw mut core_globals.http_globals as *mut zval)
+        if (zval_get_type((&raw mut (*core_globals.as_ptr()).http_globals as *mut zval)
                 .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
             || zend_is_auto_global(
                 *zend_known_strings.get()
@@ -4637,7 +4637,7 @@ unsafe fn php_zlib_output_encoding() -> ::core::ffi::c_int {
             ) as ::core::ffi::c_int != 0)
             && {
                 enc = zend_hash_str_find(
-                    core_globals
+                    core_globals.get()
                         .http_globals[3 as ::core::ffi::c_int as usize]
                         .value
                         .arr,

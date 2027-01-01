@@ -3192,7 +3192,7 @@ pub unsafe fn zend_modifier_token_to_flag(
         unreachable!();
     }
     zend_throw_exception_ex(
-        zend_ce_compile_error,
+        zend_ce_compile_error.get(),
         0 as zend_long,
         b"Cannot use the %s modifier on a %s\0" as *const u8 as *const ::core::ffi::c_char,
         zend_modifier_token_to_string(token),
@@ -3222,7 +3222,7 @@ pub unsafe fn zend_modifier_list_to_flags(
         }
         if duplicate_flag {
             zend_throw_exception_ex(
-                zend_ce_compile_error,
+                zend_ce_compile_error.get(),
                 0 as zend_long,
                 b"Multiple %s modifiers are not allowed\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -3243,7 +3243,7 @@ pub unsafe fn zend_add_class_modifier(
         && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t)
     {
         zend_throw_exception(
-            zend_ce_compile_error,
+            zend_ce_compile_error.get(),
             b"Multiple abstract modifiers are not allowed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3252,7 +3252,7 @@ pub unsafe fn zend_add_class_modifier(
     }
     if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_FINAL as uint32_t) && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_FINAL as uint32_t) {
         zend_throw_exception(
-            zend_ce_compile_error,
+            zend_ce_compile_error.get(),
             b"Multiple final modifiers are not allowed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3263,7 +3263,7 @@ pub unsafe fn zend_add_class_modifier(
         && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_READONLY_CLASS as uint32_t)
     {
         zend_throw_exception(
-            zend_ce_compile_error,
+            zend_ce_compile_error.get(),
             b"Multiple readonly modifiers are not allowed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3274,7 +3274,7 @@ pub unsafe fn zend_add_class_modifier(
         && crate::zend_type_core::flags_any_set(new_flags, ZEND_ACC_FINAL as uint32_t)
     {
         zend_throw_exception(
-            zend_ce_compile_error,
+            zend_ce_compile_error.get(),
             b"Cannot use the final modifier on an abstract class\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3290,7 +3290,7 @@ pub unsafe fn zend_add_anonymous_class_modifier(
     let mut new_flags: uint32_t = flags | new_flag;
     if crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t) {
         zend_throw_exception(
-            zend_ce_compile_error,
+            zend_ce_compile_error.get(),
             b"Cannot use the abstract modifier on an anonymous class\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3299,7 +3299,7 @@ pub unsafe fn zend_add_anonymous_class_modifier(
     }
     if crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_FINAL as uint32_t) {
         zend_throw_exception(
-            zend_ce_compile_error,
+            zend_ce_compile_error.get(),
             b"Cannot use the final modifier on an anonymous class\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3310,7 +3310,7 @@ pub unsafe fn zend_add_anonymous_class_modifier(
         && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_READONLY_CLASS as uint32_t)
     {
         zend_throw_exception(
-            zend_ce_compile_error,
+            zend_ce_compile_error.get(),
             b"Multiple readonly modifiers are not allowed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3327,7 +3327,7 @@ pub unsafe fn zend_add_member_modifier(
     let mut new_flags: uint32_t = flags | new_flag;
     if crate::zend_type_core::flags_any_set(flags, ZEND_ACC_PPP_MASK as uint32_t) && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_PPP_MASK as uint32_t) {
         zend_throw_exception(
-            zend_ce_compile_error,
+            zend_ce_compile_error.get(),
             b"Multiple access type modifiers are not allowed\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3340,7 +3340,7 @@ pub unsafe fn zend_add_member_modifier(
             == ZEND_MODIFIER_TARGET_METHOD as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             zend_throw_exception(
-                zend_ce_compile_error,
+                zend_ce_compile_error.get(),
                 b"Cannot use the final modifier on an abstract method\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -3351,7 +3351,7 @@ pub unsafe fn zend_add_member_modifier(
             == ZEND_MODIFIER_TARGET_PROPERTY as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             zend_throw_exception(
-                zend_ce_compile_error,
+                zend_ce_compile_error.get(),
                 b"Cannot use the final modifier on an abstract property\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -3368,7 +3368,7 @@ pub unsafe fn zend_add_member_modifier(
             && crate::zend_type_core::flags_any_set(new_flag, ZEND_ACC_PPP_SET_MASK as uint32_t)
         {
             zend_throw_exception(
-                zend_ce_compile_error,
+                zend_ce_compile_error.get(),
                 b"Multiple access type modifiers are not allowed\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -12913,7 +12913,7 @@ pub unsafe fn zend_handle_encoding_declaration(mut ast: *mut zend_ast) -> bool {
         {
             if (*value_ast).kind as ::core::ffi::c_int != ZEND_AST_ZVAL as ::core::ffi::c_int {
                 zend_throw_exception(
-                    zend_ce_compile_error,
+                    zend_ce_compile_error.get(),
                     b"Encoding must be a literal\0" as *const u8 as *const ::core::ffi::c_char,
                     0 as zend_long,
                 );

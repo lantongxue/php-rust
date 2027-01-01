@@ -415,7 +415,7 @@ pub unsafe fn zif_xdebug_var_dump(
     }
     i = 0 as ::core::ffi::c_int;
     while i < argc {
-        if core_globals.html_errors {
+        if (*core_globals.as_ptr()).html_errors {
             val = xdebug_get_zval_value_html(
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 args.offset(i as isize) as *mut zval,
@@ -511,7 +511,7 @@ pub unsafe fn zif_xdebug_debug_zval(
                     as *mut ::core::ffi::c_char,
             );
             if zval_get_type(&raw mut debugzval) as ::core::ffi::c_int != IS_UNDEF {
-                if core_globals.html_errors {
+                if (*core_globals.as_ptr()).html_errors {
                     val = xdebug_get_zval_value_html(
                         ::core::ptr::null_mut::<::core::ffi::c_char>(),
                         &raw mut debugzval,
@@ -797,7 +797,7 @@ pub unsafe fn zif_xdebug_print_function_stack(
     fse = xdebug_get_stack_frame(0 as ::core::ffi::c_int);
     if !message.is_null() {
         tmp = xdebug_get_printable_stack(
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
             message,
             &raw mut (*(*fse).filename).val as *mut ::core::ffi::c_char,
@@ -806,7 +806,7 @@ pub unsafe fn zif_xdebug_print_function_stack(
         );
     } else {
         tmp = xdebug_get_printable_stack(
-            core_globals.html_errors as ::core::ffi::c_int,
+            (*core_globals.as_ptr()).html_errors as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
             b"user triggered\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*fse).filename).val as *mut ::core::ffi::c_char,

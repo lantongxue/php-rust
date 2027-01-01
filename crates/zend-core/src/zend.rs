@@ -1002,14 +1002,14 @@ pub static mut zend_printf_to_smart_str: Option<
 pub static zend_getenv: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static zend_resolve_path: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
-pub static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
+pub static zend_post_startup_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub static zend_post_shutdown_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static zend_accel_schedule_restart_hook: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
-pub static mut zend_random_bytes: php_zend_layout::OptRustFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result> = None;
+pub static zend_random_bytes: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static mut zend_random_bytes_insecure: php_zend_layout::OptRustFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()> = Some(zend_random_bytes_insecure_impl);
-pub static mut zend_on_timeout: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
+pub static zend_on_timeout: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>> = php_zend_helpers::SyncCell::new(None);
 // Round 18: made pub — the harness wires this to
 // php_message_handler_for_zend (the zend_startup equivalent,
 // Zend/zend.c:968), so ZMSG_FAILED_HIGHLIGHT_FOPEN /
@@ -2148,7 +2148,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     
     
     zend_cpu_startup();
-    zend_random_bytes = (*utility_functions).random_bytes_function;
+    zend_random_bytes.set((*utility_functions).random_bytes_function);
     zend_random_bytes_insecure = (*utility_functions).random_bytes_insecure_function;
     start_memory_manager();
     virtual_cwd_startup();
@@ -2170,7 +2170,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_get_configuration_directive_p.set((*utility_functions).get_configuration_directive
        );
     zend_ticks_function = (*utility_functions).ticks_function;
-    zend_on_timeout = (*utility_functions).on_timeout;
+    zend_on_timeout.set((*utility_functions).on_timeout);
     zend_printf_to_smart_string = (*utility_functions).printf_to_smart_string_function;
     zend_printf_to_smart_str = (*utility_functions).printf_to_smart_str_function;
     zend_getenv.set((*utility_functions).getenv_function);
@@ -2280,9 +2280,9 @@ pub unsafe fn zend_register_standard_ini_entries() {
 #[no_mangle]
 pub unsafe extern "C" fn zend_post_startup() -> zend_result {
     startup_done = true_0 != 0;
-    if zend_post_startup_cb.is_some() {
-        let mut cb: php_zend_layout::OptRustFn0<zend_result> = zend_post_startup_cb;
-        zend_post_startup_cb = None;
+    if (*zend_post_startup_cb.as_ptr()).is_some() {
+        let mut cb: php_zend_layout::OptRustFn0<zend_result> = zend_post_startup_cb.get();
+        zend_post_startup_cb.set(None);
         if cb.expect("non-null function pointer")() as ::core::ffi::c_int
             != SUCCESS as ::core::ffi::c_int
         {
@@ -3314,7 +3314,7 @@ pub unsafe extern "C" fn zend_argument_count_error(
     // message (round-3 lossy version).
     let mut va = VaListImpl::from_va_list(args.clone());
     let mut message: *mut zend_string = zend_vstrpprintf(0 as size_t, format, va.as_va_list());
-    zend_throw_exception(zend_ce_argument_count_error, &raw mut (*message).val as *mut ::core::ffi::c_char, 0 as zend_long);
+    zend_throw_exception(zend_ce_argument_count_error.get(), &raw mut (*message).val as *mut ::core::ffi::c_char, 0 as zend_long);
     zend_string_release(message as *mut zend_string);
 }
 #[no_mangle]
