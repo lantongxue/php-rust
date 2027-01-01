@@ -1,4 +1,5 @@
 
+use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_mysqlnd_object_factory_methods;
 use crate::ext_mysqlnd_mysqlnd_auth::mysqlnd_run_authentication;
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_cset_escape_quotes;
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_cset_escape_slashes;
@@ -38,7 +39,6 @@ extern "C" {
 
 
 
-    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
 
 
 }
@@ -4826,7 +4826,7 @@ pub unsafe extern "C" fn mysqlnd_connection_init(
     let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
-        &raw mut mysqlnd_mysqlnd_object_factory_methods
+        mysqlnd_mysqlnd_object_factory_methods.as_ptr()
     };
     let mut ret: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     DBG_ENTER(b"mysqlnd_connection_init\0" as *const u8 as *const ::core::ffi::c_char);

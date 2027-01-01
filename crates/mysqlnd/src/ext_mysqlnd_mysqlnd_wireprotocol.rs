@@ -1,4 +1,5 @@
 
+use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_mysqlnd_object_factory_methods;
 use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
 use php_zend_core::zend_alloc::_efree;
@@ -53,7 +54,6 @@ use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
 use crate::ext_mysqlnd_mysqlnd_ps_codec::mysqlnd_ps_fetch_functions;
 use crate::ext_mysqlnd_mysqlnd_ps_codec::ps_fetch_from_1_to_8_bytes;
 extern "C" {
-    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -7053,7 +7053,7 @@ pub unsafe extern "C" fn mysqlnd_protocol_payload_decoder_factory_init(
         b"mysqlnd_protocol_payload_decoder_factory_init\0" as *const u8
             as *const ::core::ffi::c_char,
     );
-    ret = mysqlnd_mysqlnd_object_factory_methods
+    ret = mysqlnd_mysqlnd_object_factory_methods.get()
         .get_protocol_payload_decoder_factory
         .expect("non-null function pointer")(conn, persistent);
     return ret;

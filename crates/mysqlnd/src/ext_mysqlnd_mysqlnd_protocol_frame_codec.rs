@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_mysqlnd_object_factory_methods;
 use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
 use php_zend_core::zend::zend_error;
@@ -7,7 +8,6 @@ use php_zend_helpers::sys::{memcpy};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 use crate::ext_mysqlnd_mysqlnd_read_buffer::mysqlnd_create_read_buffer;
 extern "C" {
-    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     fn compress(
         dest: *mut Bytef,
         destLen: *mut uLongf,
@@ -1839,7 +1839,7 @@ pub unsafe extern "C" fn mysqlnd_pfc_init(
     let mut factory: *mut st_mysqlnd_object_factory_methods = if php_zend_type_core::ptr_is_present(object_factory.is_null()) {
         object_factory
     } else {
-        &raw mut mysqlnd_mysqlnd_object_factory_methods
+        mysqlnd_mysqlnd_object_factory_methods.as_ptr()
     };
     let mut pfc: *mut MYSQLND_PFC = ::core::ptr::null_mut::<MYSQLND_PFC>();
     DBG_ENTER(b"mysqlnd_pfc_init\0" as *const u8 as *const ::core::ffi::c_char);

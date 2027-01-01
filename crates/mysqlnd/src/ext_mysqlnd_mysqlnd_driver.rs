@@ -1350,7 +1350,7 @@ unsafe fn mysqlnd_mysqlnd_object_factory_get_protocol_payload_decoder_factory_pu
     return ret;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods = {
+pub static mysqlnd_mysqlnd_object_factory_methods: php_zend_helpers::SyncCell<st_mysqlnd_object_factory_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_object_factory_methods {
         get_connection: Some(
             mysqlnd_mysqlnd_object_factory_get_connection_pub
@@ -1377,7 +1377,7 @@ pub static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory
                ,
         ),
     }
-};
+});
 pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
 pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_VERSION_ID: ::core::ffi::c_int = 80514 as ::core::ffi::c_int;
