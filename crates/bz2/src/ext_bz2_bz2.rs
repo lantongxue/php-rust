@@ -1128,10 +1128,11 @@ unsafe fn zm_info_bz2(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_bzread(
+pub fn zif_bzread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut len: zend_long = 1024 as zend_long;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut data: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1263,11 +1264,13 @@ pub unsafe fn zif_bzread(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_bzopen(
+pub fn zif_bzopen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut file: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut mode: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1436,29 +1439,37 @@ pub unsafe fn zif_bzopen(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_bzerrno(
+pub fn zif_bzerrno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_bz2_error(execute_data, return_value, PHP_BZ_ERRNO);
+    }
 }
-pub unsafe fn zif_bzerrstr(
+pub fn zif_bzerrstr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_bz2_error(execute_data, return_value, PHP_BZ_ERRSTR);
+    }
 }
-pub unsafe fn zif_bzerror(
+pub fn zif_bzerror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_bz2_error(execute_data, return_value, PHP_BZ_ERRBOTH);
+    }
 }
-pub unsafe fn zif_bzcompress(
+pub fn zif_bzcompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut source: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1565,11 +1576,13 @@ pub unsafe fn zif_bzcompress(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_bzdecompress(
+pub fn zif_bzdecompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut source: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1731,6 +1744,7 @@ pub unsafe fn zif_bzdecompress(
         zend_string_efree(dest as *mut zend_string);
     }
     BZ2_bzDecompressEnd(&raw mut bzs);
+    }
 }
 unsafe fn php_bz2_error(
     mut execute_data: *mut zend_execute_data,

@@ -173,10 +173,11 @@ pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type tm = php_zend_layout::Tm;
 pub const IS_FALSE: ::core::ffi::c_int = 2;
 pub const IS_LONG: ::core::ffi::c_int = 4;
-pub unsafe fn zif_unixtojd(
+pub fn zif_unixtojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ts: time_t = 0;
     let mut tl: zend_long = 0 as zend_long;
     let mut tl_is_null: bool = true;
@@ -227,11 +228,13 @@ pub unsafe fn zif_unixtojd(
         (*ta).tm_mday,
     ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_jdtounix(
+pub fn zif_jdtounix(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut day: zend_long = 0;
     if zend_parse_parameters((*execute_data).This.u2.num_args, c"l".as_ptr(), &raw mut day)
         == FAILURE
@@ -249,6 +252,7 @@ pub unsafe fn zif_jdtounix(
     };
     (*return_value).value.lval = timestamp;
     (*return_value).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

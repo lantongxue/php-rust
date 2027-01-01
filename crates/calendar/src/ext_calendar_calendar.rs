@@ -498,10 +498,11 @@ unsafe fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zval) {
         (*calendar).symbol,
     );
 }
-pub unsafe fn zif_cal_info(
+pub fn zif_cal_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut cal: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -549,11 +550,13 @@ pub unsafe fn zif_cal_info(
         return;
     }
     _php_cal_info(cal as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_cal_days_in_month(
+pub fn zif_cal_days_in_month(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut cal: zend_long = 0;
     let mut month: zend_long = 0;
     let mut year: zend_long = 0;
@@ -636,11 +639,13 @@ pub unsafe fn zif_cal_days_in_month(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = sdn_next - sdn_start;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_cal_to_jd(
+pub fn zif_cal_to_jd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut cal: zend_long = 0;
     let mut month: zend_long = 0;
     let mut day: zend_long = 0;
@@ -696,11 +701,13 @@ pub unsafe fn zif_cal_to_jd(
         day as ::core::ffi::c_int,
     );
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_cal_from_jd(
+pub fn zif_cal_from_jd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut jd: zend_long = 0;
     let mut cal: zend_long = 0;
     let mut month: ::core::ffi::c_int = 0;
@@ -843,11 +850,13 @@ pub unsafe fn zif_cal_from_jd(
             *(*calendar).month_name_long.offset(month as isize),
         );
     };
+    }
 }
-pub unsafe fn zif_jdtogregorian(
+pub fn zif_jdtogregorian(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut julday: zend_long = 0;
     let mut year: ::core::ffi::c_int = 0;
     let mut month: ::core::ffi::c_int = 0;
@@ -871,11 +880,13 @@ pub unsafe fn zif_jdtogregorian(
     );
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_gregoriantojd(
+pub fn zif_gregoriantojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut year: zend_long = 0;
     let mut month: zend_long = 0;
     let mut day: zend_long = 0;
@@ -896,11 +907,13 @@ pub unsafe fn zif_gregoriantojd(
         day as ::core::ffi::c_int,
     ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_jdtojulian(
+pub fn zif_jdtojulian(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut julday: zend_long = 0;
     let mut year: ::core::ffi::c_int = 0;
     let mut month: ::core::ffi::c_int = 0;
@@ -924,11 +937,13 @@ pub unsafe fn zif_jdtojulian(
     );
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_juliantojd(
+pub fn zif_juliantojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut year: zend_long = 0;
     let mut month: zend_long = 0;
     let mut day: zend_long = 0;
@@ -949,11 +964,13 @@ pub unsafe fn zif_juliantojd(
         day as ::core::ffi::c_int,
     ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_jdtojewish(
+pub fn zif_jdtojewish(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut julday: zend_long = 0;
     let mut fl: zend_long = 0 as zend_long;
     let mut heb: bool = false;
@@ -1017,11 +1034,13 @@ pub unsafe fn zif_jdtojewish(
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_jewishtojd(
+pub fn zif_jewishtojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut year: zend_long = 0;
     let mut month: zend_long = 0;
     let mut day: zend_long = 0;
@@ -1048,11 +1067,13 @@ pub unsafe fn zif_jewishtojd(
     (*__z).value.lval =
         hebrew_to_sdn(year as i32, month as i32, day as i32).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_jdtofrench(
+pub fn zif_jdtofrench(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut julday: zend_long = 0;
     let mut year: ::core::ffi::c_int = 0;
     let mut month: ::core::ffi::c_int = 0;
@@ -1076,11 +1097,13 @@ pub unsafe fn zif_jdtofrench(
     );
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_frenchtojd(
+pub fn zif_frenchtojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut year: zend_long = 0;
     let mut month: zend_long = 0;
     let mut day: zend_long = 0;
@@ -1101,11 +1124,13 @@ pub unsafe fn zif_frenchtojd(
         day as ::core::ffi::c_int,
     ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_jddayofweek(
+pub fn zif_jddayofweek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut julday: zend_long = 0;
     let mut mode: zend_long = CAL_DOW_DAYNO as ::core::ffi::c_int as zend_long;
     let mut day: ::core::ffi::c_int = 0;
@@ -1159,11 +1184,13 @@ pub unsafe fn zif_jddayofweek(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_jdmonthname(
+pub fn zif_jdmonthname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut julday: zend_long = 0;
     let mut mode: zend_long = 0;
     let mut monthname: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -1226,6 +1253,7 @@ pub unsafe fn zif_jdmonthname(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub const PHP_CALENDAR_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 static arginfo_cal_days_in_month: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([

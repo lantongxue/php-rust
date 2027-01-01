@@ -332,10 +332,11 @@ unsafe fn ctype_fallback(
         crate::ctype_core::Fallback::False => IS_FALSE,
     }) as uint32_t;
 }
-pub unsafe fn zif_ctype_alnum(
+pub fn zif_ctype_alnum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -419,11 +420,13 @@ pub unsafe fn zif_ctype_alnum(
         true,
         false,
     );
+    }
 }
-pub unsafe fn zif_ctype_alpha(
+pub fn zif_ctype_alpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -507,11 +510,13 @@ pub unsafe fn zif_ctype_alpha(
         false,
         false,
     );
+    }
 }
-pub unsafe fn zif_ctype_cntrl(
+pub fn zif_ctype_cntrl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -595,11 +600,13 @@ pub unsafe fn zif_ctype_cntrl(
         false,
         false,
     );
+    }
 }
-pub unsafe fn zif_ctype_digit(
+pub fn zif_ctype_digit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -683,11 +690,13 @@ pub unsafe fn zif_ctype_digit(
         true,
         false,
     );
+    }
 }
-pub unsafe fn zif_ctype_lower(
+pub fn zif_ctype_lower(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -771,11 +780,13 @@ pub unsafe fn zif_ctype_lower(
         false,
         false,
     );
+    }
 }
-pub unsafe fn zif_ctype_graph(
+pub fn zif_ctype_graph(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -859,11 +870,13 @@ pub unsafe fn zif_ctype_graph(
         true,
         true,
     );
+    }
 }
-pub unsafe fn zif_ctype_print(
+pub fn zif_ctype_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -947,11 +960,13 @@ pub unsafe fn zif_ctype_print(
         true,
         true,
     );
+    }
 }
-pub unsafe fn zif_ctype_punct(
+pub fn zif_ctype_punct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1035,11 +1050,13 @@ pub unsafe fn zif_ctype_punct(
         false,
         false,
     );
+    }
 }
-pub unsafe fn zif_ctype_space(
+pub fn zif_ctype_space(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1123,11 +1140,13 @@ pub unsafe fn zif_ctype_space(
         false,
         false,
     );
+    }
 }
-pub unsafe fn zif_ctype_upper(
+pub fn zif_ctype_upper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1211,11 +1230,13 @@ pub unsafe fn zif_ctype_upper(
         false,
         false,
     );
+    }
 }
-pub unsafe fn zif_ctype_xdigit(
+pub fn zif_ctype_xdigit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut c: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1299,6 +1320,7 @@ pub unsafe fn zif_ctype_xdigit(
         true,
         false,
     );
+    }
 }
 static arginfo_ctype_alnum: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

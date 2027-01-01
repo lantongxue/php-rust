@@ -282,17 +282,21 @@ unsafe fn _cal_easter(
     (*__z).value.lval = result;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe fn zif_easter_date(
+pub fn zif_easter_date(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _cal_easter(execute_data, return_value, true_0 != 0);
+    }
 }
-pub unsafe fn zif_easter_days(
+pub fn zif_easter_days(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _cal_easter(execute_data, return_value, false_0 != 0);
+    }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
