@@ -210,7 +210,8 @@ pub type zend_test_fiber = _zend_test_fiber;
 pub type _zend_zend_test_globals = php_zend_layout::ZendZendTestGlobals<zend_string, HashTable, zend_array, zend_mm_heap, zend_test_fiber>;
 pub type zend_zend_test_globals = _zend_zend_test_globals;
 pub const MODULE_TEMPORARY: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe fn observe_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+pub fn observe_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ptr: *mut ::core::ffi::c_void = NULL;
     if (*zend_test_globals.as_ptr()).custom_malloc.is_some() {
         zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
@@ -225,8 +226,10 @@ pub unsafe fn observe_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
         ptr,
     );
     return ptr;
+    }
 }
-pub unsafe fn observe_free(mut ptr: *mut ::core::ffi::c_void) {
+pub fn observe_free(mut ptr: *mut ::core::ffi::c_void) {
+    unsafe {
     if (*zend_test_globals.as_ptr()).custom_free.is_some() {
         zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
         (*zend_test_globals.as_ptr()).custom_free.expect("non-null function pointer")(ptr);
@@ -235,11 +238,13 @@ pub unsafe fn observe_free(mut ptr: *mut ::core::ffi::c_void) {
         _zend_mm_free((*zend_test_globals.as_ptr()).original_heap, ptr);
     }
     printf(b"Freed memory at %p\n\0" as *const u8 as *const ::core::ffi::c_char, ptr);
+    }
 }
-pub unsafe fn observe_realloc(
+pub fn observe_realloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut new_ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -260,8 +265,10 @@ pub unsafe fn observe_realloc(
         new_ptr,
     );
     return new_ptr;
+    }
 }
-pub unsafe fn observe_gc() -> size_t {
+pub fn observe_gc() -> size_t {
+    unsafe {
     let mut size: size_t = 0 as size_t;
     if (*zend_test_globals.as_ptr()).custom_gc.is_some() {
         zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
@@ -275,8 +282,10 @@ pub unsafe fn observe_gc() -> size_t {
         size,
     );
     return size;
+    }
 }
-pub unsafe fn observe_shutdown(mut full: bool, mut silent: bool) {
+pub fn observe_shutdown(mut full: bool, mut silent: bool) {
+    unsafe {
     if (*zend_test_globals.as_ptr()).custom_shutdown.is_some() {
         zend_mm_set_heap((*zend_test_globals.as_ptr()).original_heap);
         zend_test_globals.get()
@@ -292,8 +301,10 @@ pub unsafe fn observe_shutdown(mut full: bool, mut silent: bool) {
         full as ::core::ffi::c_int,
         silent as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zend_test_mm_custom_handlers_init() {
+pub fn zend_test_mm_custom_handlers_init() {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*zend_test_globals.as_ptr()).observed_heap.is_null()) {
         return;
     }
@@ -336,8 +347,10 @@ pub unsafe fn zend_test_mm_custom_handlers_init() {
         (*zend_test_globals.as_ptr()).observed_heap,
         (*zend_test_globals.as_ptr()).original_heap,
     );
+    }
 }
-pub unsafe fn zend_test_mm_custom_handlers_shutdown() {
+pub fn zend_test_mm_custom_handlers_shutdown() {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*zend_test_globals.as_ptr()).observed_heap.is_null()) {
         return;
     }
@@ -357,13 +370,18 @@ pub unsafe fn zend_test_mm_custom_handlers_shutdown() {
             as *const ::core::ffi::c_char,
         (*zend_test_globals.as_ptr()).original_heap,
     );
+    }
 }
-pub unsafe fn zend_test_mm_custom_handlers_rshutdown() {
+pub fn zend_test_mm_custom_handlers_rshutdown() {
+    unsafe {
     zend_test_mm_custom_handlers_shutdown();
+    }
 }
-pub unsafe fn zend_test_mm_custom_handlers_rinit() {
+pub fn zend_test_mm_custom_handlers_rinit() {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).zend_mm_custom_handlers_enabled) {
         zend_test_mm_custom_handlers_init();
+    }
     }
 }
 unsafe fn OnUpdateZendTestMMCustomHandlersEnabled(
@@ -421,16 +439,18 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zend_test_mm_custom_handlers_minit(
+pub fn zend_test_mm_custom_handlers_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     if type_0 != MODULE_TEMPORARY {
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
             type_0,
         );
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

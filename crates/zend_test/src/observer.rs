@@ -874,10 +874,11 @@ unsafe fn fiber_suspend_observer(
         }
     }
 }
-pub unsafe fn declared_function_observer(
+pub fn declared_function_observer(
     mut op_array: *mut zend_op_array,
     mut name: *mut zend_string,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_observe_declaring) {
         php_printf(
             b"%*s<!-- declared function '%s' -->\n\0" as *const u8
@@ -887,11 +888,13 @@ pub unsafe fn declared_function_observer(
             &raw mut (*name).val as *mut ::core::ffi::c_char,
         );
     }
+    }
 }
-pub unsafe fn declared_class_observer(
+pub fn declared_class_observer(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_observe_declaring) {
         php_printf(
             b"%*s<!-- declared class '%s' -->\n\0" as *const u8
@@ -900,6 +903,7 @@ pub unsafe fn declared_class_observer(
             b"\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*name).val as *mut ::core::ffi::c_char,
         );
+    }
     }
 }
 static zend_test_prev_execute_internal: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>> = php_zend_helpers::SyncCell::new(None);
@@ -1561,10 +1565,11 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 21]> = php
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zend_test_observer_init(
+pub fn zend_test_observer_init(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     if type_0 != MODULE_TEMPORARY {
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
@@ -1656,11 +1661,13 @@ pub unsafe fn zend_test_observer_init(
                ,
         ));
     }
+    }
 }
-pub unsafe fn zend_test_observer_shutdown(
+pub fn zend_test_observer_shutdown(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     if zend_interrupt_function.get()
         == Some(
             zend_test_interrupt_function
@@ -1673,10 +1680,12 @@ pub unsafe fn zend_test_observer_shutdown(
     if type_0 != MODULE_TEMPORARY {
         zend_unregister_ini_entries_ex(module_number, type_0);
     }
+    }
 }
-pub unsafe fn zend_test_observer_ginit(
+pub fn zend_test_observer_ginit(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
+    unsafe {
     (*zend_test_globals_0).observer_observe_function_names = malloc(
         ::core::mem::size_of::<HashTable>() as size_t,
     ) as *mut zend_array;
@@ -1686,13 +1695,16 @@ pub unsafe fn zend_test_observer_ginit(
         Some(zval_ptr_dtor),
         true,
     );
+    }
 }
-pub unsafe fn zend_test_observer_gshutdown(
+pub fn zend_test_observer_gshutdown(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
+    unsafe {
     zend_hash_release(
         (*zend_test_globals_0).observer_observe_function_names as *mut zend_array,
     );
+    }
 }
 use php_zend_helpers::smart_str_falloc;
 

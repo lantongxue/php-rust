@@ -773,7 +773,8 @@ fn zim_ZendTest_Iterators_TraversableTest_getIterator(
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
     }
 }
-pub unsafe fn zend_test_iterators_init() {
+pub fn zend_test_iterators_init() {
+    unsafe {
     traversable_test_ce.set(register_class_ZendTest_Iterators_TraversableTest(
         zend_ce_aggregate.get(),
     ));
@@ -782,6 +783,7 @@ pub unsafe fn zend_test_iterators_init() {
            ,
     )
        ;
+    }
 }
 fn run_static_initializers() {
 }

@@ -2838,7 +2838,8 @@ unsafe fn dimension_handlers_no_ArrayAccess_unset_dimension(
 ) {
     dimension_common_helper(object, offset, 3 as ::core::ffi::c_int);
 }
-pub unsafe fn zend_test_object_handlers_init() {
+pub fn zend_test_object_handlers_init() {
+    unsafe {
     donc_ce.set(register_class_DoOperationNoCast());
     (*donc_ce.get()).c2rust_unnamed_0.create_object = Some(
         donc_object_create
@@ -2937,6 +2938,7 @@ pub unsafe fn zend_test_object_handlers_init() {
         dimension_handlers_no_ArrayAccess_unset_dimension
            ,
     );
+    }
 }
 pub const __ATOMIC_SEQ_CST: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 fn run_static_initializers() {

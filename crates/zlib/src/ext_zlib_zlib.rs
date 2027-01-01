@@ -15492,10 +15492,11 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_startup_zlib(
+pub fn zm_startup_zlib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -15598,6 +15599,7 @@ pub unsafe fn zm_startup_zlib(
     // Round 488: REGISTER_INI_ENTRIES stripped (round-20 pattern);
     // the harness registers the zlib ini table once in INI_INIT.
     return SUCCESS;
+    }
 }
 unsafe fn zm_shutdown_zlib(
     mut type_0: ::core::ffi::c_int,
@@ -15612,24 +15614,28 @@ unsafe fn zm_shutdown_zlib(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe fn zm_activate_zlib(
+pub fn zm_activate_zlib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*zlib_globals.as_ptr()).compression_coding = 0 as ::core::ffi::c_int;
     if !(*zlib_globals.as_ptr()).handler_registered {
         (*zlib_globals.as_ptr()).output_compression = (*zlib_globals.as_ptr()).output_compression_default;
         php_zlib_output_compression_start();
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_zlib(
+pub fn zm_deactivate_zlib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_zlib_cleanup_ob_gzhandler_mess();
     (*zlib_globals.as_ptr()).handler_registered = false;
     return SUCCESS;
+    }
 }
 unsafe fn zm_info_zlib(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
@@ -15661,9 +15667,11 @@ unsafe fn zm_info_zlib(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe fn zm_globals_ctor_zlib(mut zlib_globals_0: *mut zend_zlib_globals) {
+pub fn zm_globals_ctor_zlib(mut zlib_globals_0: *mut zend_zlib_globals) {
+    unsafe {
     (*zlib_globals_0).ob_gzhandler = ::core::ptr::null_mut::<php_zlib_context>();
     (*zlib_globals_0).handler_registered = false;
+    }
 }
 pub static php_zlib_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {

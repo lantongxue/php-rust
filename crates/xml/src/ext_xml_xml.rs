@@ -1083,9 +1083,11 @@ static php_xml_mem_hdlrs: php_zend_helpers::SyncCell<XML_Memory_Handling_Suite> 
     realloc_fcn: None,
     free_fcn: None,
 });
-pub unsafe fn zm_globals_ctor_xml(mut xml_globals_0: *mut zend_xml_globals) {
+pub fn zm_globals_ctor_xml(mut xml_globals_0: *mut zend_xml_globals) {
+    unsafe {
     (*xml_globals_0).default_encoding = b"UTF-8\0" as *const u8
         as *const ::core::ffi::c_char as *mut XML_Char;
+    }
 }
 unsafe fn php_xml_malloc_wrapper(mut sz: size_t) -> *mut ::core::ffi::c_void {
     return if false {
@@ -1169,10 +1171,11 @@ unsafe fn php_xml_free_wrapper(mut ptr: *mut ::core::ffi::c_void) {
         _efree(ptr);
     }
 }
-pub unsafe fn zm_startup_xml(
+pub fn zm_startup_xml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     xml_parser_ce.set(register_class_XMLParser());
     (*xml_parser_ce.get()).c2rust_unnamed_0.create_object = Some(
         xml_parser_create_object
@@ -1216,8 +1219,10 @@ pub unsafe fn zm_startup_xml(
         php_xml_free_wrapper,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_xml(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_xml(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1235,6 +1240,7 @@ pub unsafe fn zm_info_xml(mut zend_module: *mut zend_module_entry) {
         LIBXML_DOTTED_VERSION.as_ptr(),
     );
     php_info_print_table_end();
+    }
 }
 unsafe fn xml_parse_helper(
     mut parser: *mut xml_parser,
@@ -1705,11 +1711,12 @@ unsafe fn xml_handler_aborted() -> bool {
         || ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint);
 }
-pub unsafe fn xml_startElementHandler(
+pub fn xml_startElementHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut name: *const XML_Char,
     mut attributes: *mut *const XML_Char,
 ) {
+    unsafe {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
     let mut attrs: *mut *const ::core::ffi::c_char = attributes
         as *mut *const ::core::ffi::c_char;
@@ -1985,11 +1992,13 @@ pub unsafe fn xml_startElementHandler(
         }
     }
     zend_string_release_ex(tag_name as *mut zend_string, false);
+    }
 }
-pub unsafe fn xml_endElementHandler(
+pub fn xml_endElementHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut name: *const XML_Char,
 ) {
+    unsafe {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return;
@@ -2118,12 +2127,14 @@ pub unsafe fn xml_endElementHandler(
         }
     }
     (*parser).level -= 1;
+    }
 }
-pub unsafe fn xml_characterDataHandler(
+pub fn xml_characterDataHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut s: *const XML_Char,
     mut len: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return;
@@ -2392,12 +2403,14 @@ pub unsafe fn xml_characterDataHandler(
             zend_string_release_ex(decoded_value as *mut zend_string, false_0 != 0);
         }
     };
+    }
 }
-pub unsafe fn xml_processingInstructionHandler(
+pub fn xml_processingInstructionHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut target: *const XML_Char,
     mut data: *const XML_Char,
 ) {
+    unsafe {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
     if php_zend_type_core::ptr_is_absent(parser.is_null())
         || php_zend_type_core::ptr_is_absent((*parser).processingInstructionHandler.function_handler.is_null())
@@ -2452,12 +2465,14 @@ pub unsafe fn xml_processingInstructionHandler(
         (&raw mut args as *mut zval).offset(2 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
-pub unsafe fn xml_defaultHandler(
+pub fn xml_defaultHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut s: *const XML_Char,
     mut len: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).defaultHandler.function_handler.is_null()) {
         return;
@@ -2499,8 +2514,9 @@ pub unsafe fn xml_defaultHandler(
         (&raw mut args as *mut zval).offset(1 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
-pub unsafe fn xml_unparsedEntityDeclHandler(
+pub fn xml_unparsedEntityDeclHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut entityName: *const XML_Char,
     mut base: *const XML_Char,
@@ -2508,6 +2524,7 @@ pub unsafe fn xml_unparsedEntityDeclHandler(
     mut publicId: *const XML_Char,
     mut notationName: *const XML_Char,
 ) {
+    unsafe {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).unparsedEntityDeclHandler.function_handler.is_null())
     {
@@ -2594,14 +2611,16 @@ pub unsafe fn xml_unparsedEntityDeclHandler(
         (&raw mut args as *mut zval).offset(5 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
-pub unsafe fn xml_notationDeclHandler(
+pub fn xml_notationDeclHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut notationName: *const XML_Char,
     mut base: *const XML_Char,
     mut systemId: *const XML_Char,
     mut publicId: *const XML_Char,
 ) {
+    unsafe {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).notationDeclHandler.function_handler.is_null()) {
         return;
@@ -2676,14 +2695,16 @@ pub unsafe fn xml_notationDeclHandler(
         (&raw mut args as *mut zval).offset(4 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
-pub unsafe fn xml_externalEntityRefHandler(
+pub fn xml_externalEntityRefHandler(
     mut userData: XML_Parser,
     mut openEntityNames: *const XML_Char,
     mut base: *const XML_Char,
     mut systemId: *const XML_Char,
     mut publicId: *const XML_Char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut parser: *mut xml_parser = XML_GetUserData(userData) as *mut xml_parser;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).externalEntityRefHandler.function_handler.is_null())
     {
@@ -2772,12 +2793,14 @@ pub unsafe fn xml_externalEntityRefHandler(
         ret = 0 as ::core::ffi::c_int;
     }
     return ret;
+    }
 }
-pub unsafe fn xml_startNamespaceDeclHandler(
+pub fn xml_startNamespaceDeclHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut prefix: *const XML_Char,
     mut uri: *const XML_Char,
 ) {
+    unsafe {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).startNamespaceDeclHandler.function_handler.is_null())
     {
@@ -2831,11 +2854,13 @@ pub unsafe fn xml_startNamespaceDeclHandler(
         (&raw mut args as *mut zval).offset(2 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
-pub unsafe fn xml_endNamespaceDeclHandler(
+pub fn xml_endNamespaceDeclHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut prefix: *const XML_Char,
 ) {
+    unsafe {
     let mut parser: *mut xml_parser = userData as *mut xml_parser;
     if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::ptr_is_absent((*parser).endNamespaceDeclHandler.function_handler.is_null()) {
         return;
@@ -2877,6 +2902,7 @@ pub unsafe fn xml_endNamespaceDeclHandler(
         (&raw mut args as *mut zval).offset(1 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
+    }
 }
 unsafe fn php_xml_parser_create_impl(
     mut execute_data: *mut zend_execute_data,

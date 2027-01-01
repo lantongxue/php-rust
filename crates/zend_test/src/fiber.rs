@@ -1256,7 +1256,8 @@ fn zim__ZendTestFiber_pipeTo(
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
     }
 }
-pub unsafe fn zend_test_fiber_init() {
+pub fn zend_test_fiber_init() {
+    unsafe {
     zend_test_fiber_class.set(register_class__ZendTestFiber());
     (*zend_test_fiber_class.get()).c2rust_unnamed_0.create_object = Some(
         zend_test_fiber_object_create
@@ -1271,6 +1272,7 @@ pub unsafe fn zend_test_fiber_init() {
         zend_test_fiber_object_free,
     );
     (*zend_test_fiber_handlers.as_ptr()).clone_obj = None;
+    }
 }
 static arginfo_class__ZendTestFiber___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

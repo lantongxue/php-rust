@@ -696,7 +696,7 @@ unsafe fn try_open_rust_gzip(
     Some(stream)
 }
 
-pub unsafe fn php_stream_gzopen(
+pub fn php_stream_gzopen(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -704,6 +704,7 @@ pub unsafe fn php_stream_gzopen(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut self_0: *mut php_gz_stream_data_t = ::core::ptr::null_mut::<
         php_gz_stream_data_t,
     >();
@@ -943,6 +944,7 @@ pub unsafe fn php_stream_gzopen(
         _php_stream_free(innerstream, PHP_STREAM_FREE_CLOSE);
     }
     return ::core::ptr::null_mut::<php_stream>();
+    }
 }
 static gzip_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {

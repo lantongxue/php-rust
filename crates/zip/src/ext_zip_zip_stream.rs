@@ -809,7 +809,7 @@ pub unsafe extern "C" fn php_stream_zip_open(
     }
     return stream;
 }
-pub unsafe fn php_stream_zip_opener(
+pub fn php_stream_zip_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -817,6 +817,7 @@ pub unsafe fn php_stream_zip_opener(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut path_len: size_t = 0;
     let mut file_basename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut file_dirname: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -1070,6 +1071,7 @@ pub unsafe fn php_stream_zip_opener(
     } else {
         return stream
     };
+    }
 }
 static zip_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {

@@ -1879,12 +1879,13 @@ unsafe fn php_zipobj_closing(mut obj: *mut ze_zip_object) -> bool {
     }
     return false_0 != 0;
 }
-pub unsafe fn php_zip_glob(
+pub fn php_zip_glob(
     mut pattern: *mut ::core::ffi::c_char,
     mut pattern_len: ::core::ffi::c_int,
     mut flags: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut cwd_skip: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut globbuf: php_glob_t = php_glob_t {
         gl_pathc: 0,
@@ -2003,13 +2004,15 @@ pub unsafe fn php_zip_glob(
     ret = globbuf.gl_pathc as ::core::ffi::c_int;
     php_globfree(&raw mut globbuf);
     return ret;
+    }
 }
-pub unsafe fn php_zip_pcre(
+pub fn php_zip_pcre(
     mut regexp: *mut zend_string,
     mut path: *mut ::core::ffi::c_char,
     mut path_len: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut files_cnt: ::core::ffi::c_int = 0;
     let mut namelist: *mut *mut zend_string = ::core::ptr::null_mut::<
         *mut zend_string,
@@ -2212,6 +2215,7 @@ pub unsafe fn php_zip_pcre(
         _efree(namelist as *mut ::core::ffi::c_void);
     }
     return files_cnt;
+    }
 }
 static zip_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -7281,10 +7285,11 @@ unsafe fn php_zip_free_prop_handler(mut el: *mut zval) {
         _efree((*el).value.ptr);
     };
 }
-pub unsafe fn zm_startup_zip(
+pub fn zm_startup_zip(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     memcpy(
         zip_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -7408,18 +7413,22 @@ pub unsafe fn zm_startup_zip(
         module_number,
     ));
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_zip(
+pub fn zm_shutdown_zip(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_hash_destroy(zip_prop_handlers.as_ptr());
     php_unregister_url_stream_wrapper(
         b"zip\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_zip(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_zip(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -7520,6 +7529,7 @@ pub unsafe fn zm_info_zip(mut zend_module: *mut zend_module_entry) {
         },
     );
     php_info_print_table_end();
+    }
 }
 pub const LIBZIP_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"1.7.3\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZIP_TRUNCATE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

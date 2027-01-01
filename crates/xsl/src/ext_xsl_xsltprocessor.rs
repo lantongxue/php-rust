@@ -1184,17 +1184,21 @@ unsafe fn xsl_ext_function_php(
         );
     };
 }
-pub unsafe fn xsl_ext_function_string_php(
+pub fn xsl_ext_function_string_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
+    unsafe {
     xsl_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_STRING);
+    }
 }
-pub unsafe fn xsl_ext_function_object_php(
+pub fn xsl_ext_function_object_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
+    unsafe {
     xsl_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_NODESET);
+    }
 }
 unsafe fn xsl_ext_function_trampoline(
     mut ctxt: xmlXPathParserContextPtr,

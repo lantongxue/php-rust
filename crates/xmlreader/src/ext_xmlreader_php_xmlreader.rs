@@ -1206,11 +1206,12 @@ unsafe fn xmlreader_write_property(
     }
     return value;
 }
-pub unsafe fn xmlreader_unset_property(
+pub fn xmlreader_unset_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut hnd: *mut xmlreader_prop_handler = xmlreader_get_prop_handler(
         name,
         cache_slot,
@@ -1225,6 +1226,7 @@ pub unsafe fn xmlreader_unset_property(
         return;
     }
     zend_std_unset_property(object, name, cache_slot);
+    }
 }
 unsafe fn xmlreader_get_method(
     mut obj: *mut *mut zend_object,
@@ -1304,11 +1306,12 @@ unsafe fn xmlreader_get_debug_info(
     }
     return debug_info;
 }
-pub unsafe fn _xmlreader_get_valid_file_path(
+pub fn _xmlreader_get_valid_file_path(
     mut source: *mut ::core::ffi::c_char,
     mut resolved_path: *mut ::core::ffi::c_char,
     mut resolved_path_len: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut uri: *mut xmlURI = ::core::ptr::null_mut::<xmlURI>();
     let mut escsource: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut file_dest: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1346,6 +1349,7 @@ pub unsafe fn _xmlreader_get_valid_file_path(
     }
     xmlFreeURI(uri as xmlURIPtr);
     return file_dest;
+    }
 }
 unsafe fn _xmlreader_get_relaxNG(
     mut source: *mut ::core::ffi::c_char,
@@ -1489,14 +1493,17 @@ unsafe fn xmlreader_free_resources(mut intern: *mut xmlreader_object) {
         (*intern).schema = NULL_0;
     }
 }
-pub unsafe fn xmlreader_objects_free_storage(mut object: *mut zend_object) {
+pub fn xmlreader_objects_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut xmlreader_object = php_xmlreader_fetch_object(object);
     zend_object_std_dtor(&raw mut (*intern).std);
     xmlreader_free_resources(intern);
+    }
 }
-pub unsafe fn xmlreader_objects_new(
+pub fn xmlreader_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut xmlreader_object = ::core::ptr::null_mut::<xmlreader_object>();
     intern = zend_object_alloc(
         ::core::mem::size_of::<xmlreader_object>() as size_t,
@@ -1505,6 +1512,7 @@ pub unsafe fn xmlreader_objects_new(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
 unsafe fn php_xmlreader_string_arg(
     mut execute_data: *mut zend_execute_data,
@@ -3065,7 +3073,8 @@ pub fn zim_XMLReader_expand(
     }
 }
 static mut prev_zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
-pub unsafe fn xmlreader_fixup_temporaries() -> zend_result {
+pub fn xmlreader_fixup_temporaries() -> zend_result {
+    unsafe {
     if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
         (*xmlreader_open_fn.as_ptr()).T = (*xmlreader_open_fn.as_ptr()).T.wrapping_add(1);
         (*xmlreader_xml_fn.as_ptr()).T = (*xmlreader_xml_fn.as_ptr()).T.wrapping_add(1);
@@ -3088,11 +3097,13 @@ pub unsafe fn xmlreader_fixup_temporaries() -> zend_result {
         return prev_zend_post_startup_cb.expect("non-null function pointer")();
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_startup_xmlreader(
+pub fn zm_startup_xmlreader(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     memcpy(
         xmlreader_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3408,15 +3419,19 @@ pub unsafe fn zm_startup_xmlreader(
         &raw const hnd_12,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_xmlreader(
+pub fn zm_shutdown_xmlreader(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_hash_destroy(xmlreader_prop_handlers.as_ptr());
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_xmlreader(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_xmlreader(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -3424,6 +3439,7 @@ pub unsafe fn zm_info_xmlreader(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 use php_dom_helpers::php_libxml_node_fetch_object;
 

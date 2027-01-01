@@ -3203,10 +3203,11 @@ pub fn zif_xmlwriter_flush(
     php_xmlwriter_flush(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
 }
-pub unsafe fn zm_startup_xmlwriter(
+pub fn zm_startup_xmlwriter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     memcpy(
         xmlwriter_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3224,8 +3225,10 @@ pub unsafe fn zm_startup_xmlwriter(
     );
     (*xmlwriter_class_entry_ce.get()).default_object_handlers = xmlwriter_object_handlers.as_ptr();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_xmlwriter(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_xmlwriter(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -3233,6 +3236,7 @@ pub unsafe fn zm_info_xmlwriter(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 static arginfo_xmlwriter_open_uri: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
