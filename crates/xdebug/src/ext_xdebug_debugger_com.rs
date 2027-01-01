@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
@@ -53,7 +54,6 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
     static mut xdebug_handler_dbgp: xdebug_remote_handler;
-    static mut xdebug_globals: zend_xdebug_globals;
     fn sprintf(
         __s: *mut ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,
@@ -1019,14 +1019,14 @@ unsafe fn xdebug_create_socket(
             ::core::mem::size_of::<::core::ffi::c_long>() as socklen_t,
         );
         set_keepalive_options(sockfd);
-        if !xdebug_globals.globals.debugger.context.connected_hostname.is_null() {
+        if !(*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname.is_null() {
             free(
-                xdebug_globals.globals.debugger.context.connected_hostname
+                (*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname
                     as *mut ::core::ffi::c_void,
             );
         }
-        xdebug_globals.globals.debugger.context.connected_hostname = strdup(hostname);
-        xdebug_globals.globals.debugger.context.connected_port = dport;
+        (*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname = strdup(hostname);
+        (*xdebug_globals.as_ptr()).globals.debugger.context.connected_port = dport;
     }
     return sockfd;
 }
@@ -1045,12 +1045,12 @@ unsafe fn get_client_discovery_address(
         ::core::ptr::null::<::core::ffi::c_char>(),
         b"Checking for client discovery headers: '%s'.\0" as *const u8
             as *const ::core::ffi::c_char,
-        xdebug_globals.settings.debugger.client_discovery_header,
+        (*xdebug_globals.as_ptr()).settings.debugger.client_discovery_header,
     );
     headers = xdebug_arg_ctor();
     xdebug_explode(
         b",\0" as *const u8 as *const ::core::ffi::c_char,
-        xdebug_globals.settings.debugger.client_discovery_header,
+        (*xdebug_globals.as_ptr()).settings.debugger.client_discovery_header,
         headers,
         -(1 as ::core::ffi::c_int),
     );
@@ -1092,9 +1092,9 @@ unsafe fn xdebug_init_normal_debugger(
     let mut header: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if !xdebug_globals.settings.debugger.discover_client_host {
+    if !(*xdebug_globals.as_ptr()).settings.debugger.discover_client_host {
         let mut pseudo_hostname: *mut ::core::ffi::c_char = resolve_pseudo_hosts(
-            xdebug_globals.settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
         );
         if !pseudo_hostname.is_null() {
             xdebug_str_add_fmt(
@@ -1102,8 +1102,8 @@ unsafe fn xdebug_init_normal_debugger(
                 b"%s:%ld (through xdebug.client_host/xdebug.client_port, from %s)\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 pseudo_hostname,
-                xdebug_globals.settings.debugger.client_port,
-                xdebug_globals.settings.debugger.client_host,
+                (*xdebug_globals.as_ptr()).settings.debugger.client_port,
+                (*xdebug_globals.as_ptr()).settings.debugger.client_host,
             );
             xdebug_log_ex(
                 2 as ::core::ffi::c_int,
@@ -1112,12 +1112,12 @@ unsafe fn xdebug_init_normal_debugger(
                 b"Connecting to resolved address/port: %s:%ld.\0" as *const u8
                     as *const ::core::ffi::c_char,
                 pseudo_hostname,
-                xdebug_globals.settings.debugger.client_port as ::core::ffi::c_long,
+                (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_long,
             );
-            xdebug_globals.globals.debugger.context.socket = xdebug_create_socket(
+            (*xdebug_globals.as_ptr()).globals.debugger.context.socket = xdebug_create_socket(
                 pseudo_hostname,
-                xdebug_globals.settings.debugger.client_port as ::core::ffi::c_int,
-                xdebug_globals.settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
+                (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_int,
+                (*xdebug_globals.as_ptr()).settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
             );
             free(pseudo_hostname as *mut ::core::ffi::c_void);
             return;
@@ -1126,8 +1126,8 @@ unsafe fn xdebug_init_normal_debugger(
             connection_attempts,
             b"%s:%ld (through xdebug.client_host/xdebug.client_port)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            xdebug_globals.settings.debugger.client_host,
-            xdebug_globals.settings.debugger.client_port,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_port,
         );
         xdebug_log_ex(
             2 as ::core::ffi::c_int,
@@ -1135,13 +1135,13 @@ unsafe fn xdebug_init_normal_debugger(
             ::core::ptr::null::<::core::ffi::c_char>(),
             b"Connecting to configured address/port: %s:%ld.\0" as *const u8
                 as *const ::core::ffi::c_char,
-            xdebug_globals.settings.debugger.client_host,
-            xdebug_globals.settings.debugger.client_port as ::core::ffi::c_long,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_long,
         );
-        xdebug_globals.globals.debugger.context.socket = xdebug_create_socket(
-            xdebug_globals.settings.debugger.client_host,
-            xdebug_globals.settings.debugger.client_port as ::core::ffi::c_int,
-            xdebug_globals.settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
+        (*xdebug_globals.as_ptr()).globals.debugger.context.socket = xdebug_create_socket(
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_int,
+            (*xdebug_globals.as_ptr()).settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
         );
         return;
     }
@@ -1169,8 +1169,8 @@ unsafe fn xdebug_init_normal_debugger(
             connection_attempts,
             b"%s:%ld (fallback through xdebug.client_host/xdebug.client_port)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.settings.debugger.client_host,
-            xdebug_globals.settings.debugger.client_port,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_port,
         );
         xdebug_log_ex(
             XLOG_CHAN_DEBUG,
@@ -1178,13 +1178,13 @@ unsafe fn xdebug_init_normal_debugger(
             b"HDR\0" as *const u8 as *const ::core::ffi::c_char,
             b"Could not discover client host through HTTP headers, connecting to configured address/port: %s:%ld.\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.settings.debugger.client_host,
-            xdebug_globals.settings.debugger.client_port as ::core::ffi::c_long,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_long,
         );
-        xdebug_globals.globals.debugger.context.socket = xdebug_create_socket(
-            xdebug_globals.settings.debugger.client_host,
-            xdebug_globals.settings.debugger.client_port as ::core::ffi::c_int,
-            xdebug_globals.settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
+        (*xdebug_globals.as_ptr()).globals.debugger.context.socket = xdebug_create_socket(
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_int,
+            (*xdebug_globals.as_ptr()).settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
         );
         return;
     }
@@ -1200,7 +1200,7 @@ unsafe fn xdebug_init_normal_debugger(
         connection_attempts,
         b"%s:%ld (from %s HTTP header)\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut (*(*remote_addr).value.str_0).val as *mut ::core::ffi::c_char,
-        xdebug_globals.settings.debugger.client_port,
+        (*xdebug_globals.as_ptr()).settings.debugger.client_port,
         header,
     );
     xdebug_log_ex(
@@ -1210,21 +1210,21 @@ unsafe fn xdebug_init_normal_debugger(
         b"Client host discovered through HTTP header, connecting to %s:%ld.\0"
             as *const u8 as *const ::core::ffi::c_char,
         &raw mut (*(*remote_addr).value.str_0).val as *mut ::core::ffi::c_char,
-        xdebug_globals.settings.debugger.client_port as ::core::ffi::c_long,
+        (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_long,
     );
     free(header as *mut ::core::ffi::c_void);
-    xdebug_globals.globals.debugger.context.socket = xdebug_create_socket(
+    (*xdebug_globals.as_ptr()).globals.debugger.context.socket = xdebug_create_socket(
         &raw mut (*(*remote_addr).value.str_0).val as *mut ::core::ffi::c_char,
-        xdebug_globals.settings.debugger.client_port as ::core::ffi::c_int,
-        xdebug_globals.settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
+        (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_int,
+        (*xdebug_globals.as_ptr()).settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
     );
-    if xdebug_globals.globals.debugger.context.socket < 0 as ::core::ffi::c_int {
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.socket < 0 as ::core::ffi::c_int {
         xdebug_str_add_fmt(
             connection_attempts,
             b", %s:%ld (fallback through xdebug.client_host/xdebug.client_port)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.settings.debugger.client_host,
-            xdebug_globals.settings.debugger.client_port,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_port,
         );
         xdebug_log_ex(
             XLOG_CHAN_DEBUG,
@@ -1232,13 +1232,13 @@ unsafe fn xdebug_init_normal_debugger(
             b"CON\0" as *const u8 as *const ::core::ffi::c_char,
             b"Could not connect to client host discovered through HTTP headers, connecting to configured address/port: %s:%ld.\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.settings.debugger.client_host,
-            xdebug_globals.settings.debugger.client_port as ::core::ffi::c_long,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_long,
         );
-        xdebug_globals.globals.debugger.context.socket = xdebug_create_socket(
-            xdebug_globals.settings.debugger.client_host,
-            xdebug_globals.settings.debugger.client_port as ::core::ffi::c_int,
-            xdebug_globals.settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
+        (*xdebug_globals.as_ptr()).globals.debugger.context.socket = xdebug_create_socket(
+            (*xdebug_globals.as_ptr()).settings.debugger.client_host,
+            (*xdebug_globals.as_ptr()).settings.debugger.client_port as ::core::ffi::c_int,
+            (*xdebug_globals.as_ptr()).settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
         );
     }
     if cp_found != 0 {
@@ -1269,15 +1269,15 @@ unsafe fn xdebug_init_cloud_debugger(
         host,
         XDEBUG_CLOUD_PORT,
     );
-    xdebug_globals.globals.debugger.context.socket = xdebug_create_socket(
+    (*xdebug_globals.as_ptr()).globals.debugger.context.socket = xdebug_create_socket(
         host,
         XDEBUG_CLOUD_PORT as ::core::ffi::c_int,
-        xdebug_globals.settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
+        (*xdebug_globals.as_ptr()).settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
     );
     free(host as *mut ::core::ffi::c_void);
 }
 unsafe fn ide_key_is_cloud_id() -> ::core::ffi::c_int {
-    let mut k: *const ::core::ffi::c_char = xdebug_globals.globals.debugger.ide_key;
+    let mut k: *const ::core::ffi::c_char = (*xdebug_globals.as_ptr()).globals.debugger.ide_key;
     if strlen(k) != 36 as size_t {
         return 0 as ::core::ffi::c_int;
     }
@@ -1388,25 +1388,25 @@ unsafe fn warn_if_opcache_is_loaded_after_xdebug() {
 }
 unsafe fn xdebug_init_debugger() {
     let mut connection_attempts: *mut xdebug_str = xdebug_str_new();
-    xdebug_globals.globals.debugger.context.handler = &raw mut xdebug_handler_dbgp;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.handler = &raw mut xdebug_handler_dbgp as *mut _;
     warn_if_opcache_is_loaded_after_xdebug();
     if strcmp(
-        xdebug_globals.settings.debugger.cloud_id,
+        (*xdebug_globals.as_ptr()).settings.debugger.cloud_id,
         b"\0" as *const u8 as *const ::core::ffi::c_char,
     ) != 0 as ::core::ffi::c_int
     {
-        xdebug_init_cloud_debugger(xdebug_globals.settings.debugger.cloud_id);
-        xdebug_globals.globals.debugger.context.host_type = XDEBUG_CLOUD;
-    } else if !xdebug_globals.globals.debugger.ide_key.is_null()
+        xdebug_init_cloud_debugger((*xdebug_globals.as_ptr()).settings.debugger.cloud_id);
+        (*xdebug_globals.as_ptr()).globals.debugger.context.host_type = XDEBUG_CLOUD;
+    } else if !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null()
         && ide_key_is_cloud_id() != 0
     {
-        xdebug_init_cloud_debugger(xdebug_globals.globals.debugger.ide_key);
-        xdebug_globals.globals.debugger.context.host_type = XDEBUG_CLOUD_FROM_TRIGGER_VALUE;
+        xdebug_init_cloud_debugger((*xdebug_globals.as_ptr()).globals.debugger.ide_key);
+        (*xdebug_globals.as_ptr()).globals.debugger.context.host_type = XDEBUG_CLOUD_FROM_TRIGGER_VALUE;
     } else {
         xdebug_init_normal_debugger(connection_attempts);
-        xdebug_globals.globals.debugger.context.host_type = XDEBUG_NORMAL;
+        (*xdebug_globals.as_ptr()).globals.debugger.context.host_type = XDEBUG_NORMAL;
     }
-    if xdebug_globals.globals.debugger.context.socket >= 0 as ::core::ffi::c_int {
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.socket >= 0 as ::core::ffi::c_int {
         xdebug_log_ex(
             2 as ::core::ffi::c_int,
             7 as ::core::ffi::c_int,
@@ -1416,11 +1416,11 @@ unsafe fn xdebug_init_debugger() {
             (*connection_attempts).d,
         );
         xdebug_mark_debug_connection_pending();
-        if (*xdebug_globals.globals.debugger.context.handler)
+        if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
             .remote_init
             .expect(
                 "non-null function pointer",
-            )(&raw mut xdebug_globals.globals.debugger.context, XDEBUG_REQ) == 0
+            )(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context, XDEBUG_REQ) == 0
         {
             xdebug_log_ex(
                 XLOG_CHAN_DEBUG,
@@ -1438,7 +1438,7 @@ unsafe fn xdebug_init_debugger() {
                 0 as ::core::ffi::c_int != 0,
             );
         }
-    } else if xdebug_globals.globals.debugger.context.socket
+    } else if (*xdebug_globals.as_ptr()).globals.debugger.context.socket
         == -(1 as ::core::ffi::c_int)
     {
         xdebug_log_ex(
@@ -1449,7 +1449,7 @@ unsafe fn xdebug_init_debugger() {
                 as *const ::core::ffi::c_char,
             (*connection_attempts).d,
         );
-    } else if xdebug_globals.globals.debugger.context.socket
+    } else if (*xdebug_globals.as_ptr()).globals.debugger.context.socket
         == -(2 as ::core::ffi::c_int)
     {
         xdebug_log_ex(
@@ -1458,10 +1458,10 @@ unsafe fn xdebug_init_debugger() {
             b"TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
             b"Time-out connecting to debugging client, waited: %ld ms. Tried: %s.\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.settings.debugger.connect_timeout_ms,
+            (*xdebug_globals.as_ptr()).settings.debugger.connect_timeout_ms,
             (*connection_attempts).d,
         );
-    } else if xdebug_globals.globals.debugger.context.socket
+    } else if (*xdebug_globals.as_ptr()).globals.debugger.context.socket
         == -(3 as ::core::ffi::c_int)
     {
         xdebug_log_ex(
@@ -1476,7 +1476,7 @@ unsafe fn xdebug_init_debugger() {
     xdebug_str_free(connection_attempts);
 }
 pub unsafe fn xdebug_abort_debugger() {
-    if xdebug_globals.globals.debugger.remote_connection_enabled {
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         xdebug_mark_debug_connection_not_active();
     }
 }
@@ -1485,22 +1485,22 @@ pub unsafe fn xdebug_restart_debugger() {
     xdebug_init_debugger();
 }
 pub unsafe fn xdebug_mark_debug_connection_active() {
-    xdebug_globals.globals.debugger.remote_connection_enabled = 1 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled = 1 as ::core::ffi::c_int
         != 0;
-    xdebug_globals.globals.debugger.remote_connection_pid = xdebug_get_pid();
+    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid = xdebug_get_pid();
 }
 pub unsafe fn xdebug_mark_debug_connection_pending() {
-    xdebug_globals.globals.debugger.remote_connection_enabled = 0 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled = 0 as ::core::ffi::c_int
         != 0;
-    xdebug_globals.globals.debugger.remote_connection_pid = 0 as zend_ulong;
+    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid = 0 as zend_ulong;
 }
 pub unsafe fn xdebug_mark_debug_connection_not_active() {
-    if xdebug_globals.globals.debugger.remote_connection_enabled {
-        xdebug_close_socket(xdebug_globals.globals.debugger.context.socket);
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
+        xdebug_close_socket((*xdebug_globals.as_ptr()).globals.debugger.context.socket);
     }
-    xdebug_globals.globals.debugger.remote_connection_enabled = 0 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled = 0 as ::core::ffi::c_int
         != 0;
-    xdebug_globals.globals.debugger.remote_connection_pid = 0 as zend_ulong;
+    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid = 0 as zend_ulong;
 }
 pub unsafe fn xdebug_should_ignore() -> bool {
     let mut ignore_value: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -1556,7 +1556,7 @@ pub unsafe fn xdebug_debug_init_if_requested_on_connect_to_client() {
     if xdebug_should_ignore() {
         return;
     }
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         xdebug_init_debugger();
     }
 }
@@ -1573,7 +1573,7 @@ pub unsafe fn xdebug_debug_init_if_requested_on_error() {
     if xdebug_lib_start_upon_error() == 0 {
         return;
     }
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         xdebug_init_debugger();
     }
 }
@@ -1587,7 +1587,7 @@ pub unsafe fn xdebug_debug_init_if_requested_on_xdebug_break() {
     {
         return;
     }
-    if xdebug_globals.globals.debugger.remote_connection_enabled {
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         return;
     }
     if xdebug_lib_start_if_mode_is_trigger(XDEBUG_MODE_STEP_DEBUG) != 0 {
@@ -1595,10 +1595,10 @@ pub unsafe fn xdebug_debug_init_if_requested_on_xdebug_break() {
     }
 }
 unsafe fn xdebug_update_ide_key(mut new_key: *mut ::core::ffi::c_char) {
-    if !xdebug_globals.globals.debugger.ide_key.is_null() {
-        free(xdebug_globals.globals.debugger.ide_key as *mut ::core::ffi::c_void);
+    if !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null() {
+        free((*xdebug_globals.as_ptr()).globals.debugger.ide_key as *mut ::core::ffi::c_void);
     }
-    xdebug_globals.globals.debugger.ide_key = strdup(new_key);
+    (*xdebug_globals.as_ptr()).globals.debugger.ide_key = strdup(new_key);
 }
 unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
     let mut activate_session: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1681,8 +1681,8 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
                     b"XDEBUG_SESSION\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
                         .wrapping_sub(1 as usize) as ::core::ffi::c_int,
-                    xdebug_globals.globals.debugger.ide_key,
-                    strlen(xdebug_globals.globals.debugger.ide_key)
+                    (*xdebug_globals.as_ptr()).globals.debugger.ide_key,
+                    strlen((*xdebug_globals.as_ptr()).globals.debugger.ide_key)
                         as ::core::ffi::c_int,
                     0 as time_t,
                     b"/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1705,16 +1705,16 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
                 b"Found 'XDEBUG_CONFIG' ENV variable\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            if !xdebug_globals.globals.debugger.ide_key.is_null()
-                && *xdebug_globals.globals.debugger.ide_key as ::core::ffi::c_int != 0
+            if !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null()
+                && *(*xdebug_globals.as_ptr()).globals.debugger.ide_key as ::core::ffi::c_int != 0
                 && (*sapi_globals.as_ptr()).headers_sent == 0
             {
                 xdebug_setcookie(
                     b"XDEBUG_SESSION\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
                         .wrapping_sub(1 as usize) as ::core::ffi::c_int,
-                    xdebug_globals.globals.debugger.ide_key,
-                    strlen(xdebug_globals.globals.debugger.ide_key)
+                    (*xdebug_globals.as_ptr()).globals.debugger.ide_key,
+                    strlen((*xdebug_globals.as_ptr()).globals.debugger.ide_key)
                         as ::core::ffi::c_int,
                     0 as time_t,
                     b"/\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1778,10 +1778,10 @@ pub unsafe fn xdebug_debug_init_if_requested_at_startup() {
     let mut found_trigger_value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if xdebug_globals.globals.debugger.detached {
+    if (*xdebug_globals.as_ptr()).globals.debugger.detached {
         return;
     }
-    if xdebug_globals.globals.debugger.remote_connection_enabled {
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         return;
     }
     if xdebug_should_ignore() {

@@ -1,3 +1,4 @@
+use php_c2rust_main::main_output::output_globals;
 use crate::phpdbg_help::phpdbg_do_help;
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
@@ -146,7 +147,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut output_globals: zend_output_globals;
     fn php_stream_open_for_zend_ex(
         handle: *mut zend_file_handle,
         mode: ::core::ffi::c_int,
@@ -3395,7 +3395,7 @@ pub unsafe fn phpdbg_do_ev(
         output_start_lineno: 0,
         flags: 0,
     };
-    output_globals_ptr = &raw mut output_globals;
+    output_globals_ptr = output_globals.as_ptr() as *mut _;
     original_output_globals = *output_globals_ptr;
     memset(
         output_globals_ptr as *mut ::core::ffi::c_void,

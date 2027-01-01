@@ -1,3 +1,4 @@
+use php_c2rust_main::main_output::output_globals;
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
@@ -38,7 +39,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut output_globals: zend_output_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -991,7 +991,7 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
         output_start_lineno: 0,
         flags: 0,
     };
-    output_globals_ptr = &raw mut output_globals;
+    output_globals_ptr = output_globals.as_ptr() as *mut _;
     original_output_globals = *output_globals_ptr;
     memset(
         output_globals_ptr as *mut ::core::ffi::c_void,

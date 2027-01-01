@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_c2rust_main::main_streams::_php_stream_eof;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_get_line;
@@ -140,7 +141,6 @@ extern "C" {
         num_key: ::core::ffi::c_ulong,
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     fn xdebug_debugger_set_has_line_breakpoints(fse: *mut function_stack_entry);
@@ -1434,8 +1434,8 @@ unsafe fn send_message_ex(
 ) {
     let mut tmp: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut bytes_written: size_t = 0;
-    if xdebug_globals.globals.debugger.status != DBGP_STATUS_STARTING
-        && !xdebug_globals.globals.debugger.remote_connection_enabled
+    if (*xdebug_globals.as_ptr()).globals.debugger.status != DBGP_STATUS_STARTING
+        && !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
     {
         return;
     }
@@ -1683,7 +1683,7 @@ unsafe fn return_eval_source(
     }
     key = create_eval_key_id(atoi(id));
     if xdebug_hash_extended_find(
-        xdebug_globals.globals.debugger.context.eval_id_lookup,
+        (*xdebug_globals.as_ptr()).globals.debugger.context.eval_id_lookup,
         key,
         strlen(key) as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -2030,14 +2030,14 @@ unsafe fn breakpoint_admin_add(
     let mut hkey: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    xdebug_globals.globals.debugger.breakpoint_count = xdebug_globals
+    (*xdebug_globals.as_ptr()).globals.debugger.breakpoint_count = xdebug_globals.get()
         .globals
         .debugger
         .breakpoint_count
         .wrapping_add(1);
     (*admin).id = (xdebug_get_pid() & 0x1ffff as zend_ulong)
         .wrapping_mul(10000 as zend_ulong)
-        .wrapping_add(xdebug_globals.globals.debugger.breakpoint_count as zend_ulong)
+        .wrapping_add((*xdebug_globals.as_ptr()).globals.debugger.breakpoint_count as zend_ulong)
         as ::core::ffi::c_int;
     (*admin).type_0 = type_0;
     (*admin).key = strdup(key);
@@ -2095,7 +2095,7 @@ unsafe fn breakpoint_brk_info_add_resolved(
     mut xml: *mut xdebug_xml_node,
     mut brk_info: *mut xdebug_brk_info,
 ) {
-    if xdebug_globals.globals.debugger.context.resolved_breakpoints == 0 {
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.resolved_breakpoints == 0 {
         return;
     }
     if (*brk_info).resolved == XDEBUG_BRK_RESOLVED {
@@ -2436,7 +2436,7 @@ unsafe fn breakpoint_brk_info_fetch(
                 parts,
                 -(1 as ::core::ffi::c_int),
             );
-            le = (*xdebug_globals.globals.debugger.context.line_breakpoints).head;
+            le = (*(*xdebug_globals.as_ptr()).globals.debugger.context.line_breakpoints).head;
             while !le.is_null() {
                 brk_info = (*le).ptr as *mut xdebug_brk_info;
                 if atoi(*(*parts).args.offset(1 as ::core::ffi::c_int as isize))
@@ -2458,7 +2458,7 @@ unsafe fn breakpoint_brk_info_fetch(
         }
         XDEBUG_BREAKPOINT_TYPE_CALL | XDEBUG_BREAKPOINT_TYPE_RETURN => {
             if xdebug_hash_extended_find(
-                xdebug_globals.globals.debugger.context.function_breakpoints,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.function_breakpoints,
                 hkey,
                 strlen(hkey) as ::core::ffi::c_uint,
                 0 as ::core::ffi::c_ulong,
@@ -2471,7 +2471,7 @@ unsafe fn breakpoint_brk_info_fetch(
         }
         XDEBUG_BREAKPOINT_TYPE_EXCEPTION => {
             if xdebug_hash_extended_find(
-                xdebug_globals.globals.debugger.context.exception_breakpoints,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.exception_breakpoints,
                 hkey,
                 strlen(hkey) as ::core::ffi::c_uint,
                 0 as ::core::ffi::c_ulong,
@@ -2505,7 +2505,7 @@ unsafe fn breakpoint_remove(
                 parts,
                 -(1 as ::core::ffi::c_int),
             );
-            le = (*xdebug_globals.globals.debugger.context.line_breakpoints).head;
+            le = (*(*xdebug_globals.as_ptr()).globals.debugger.context.line_breakpoints).head;
             while !le.is_null() {
                 brk_info = (*le).ptr as *mut xdebug_brk_info;
                 if atoi(*(*parts).args.offset(1 as ::core::ffi::c_int as isize))
@@ -2519,7 +2519,7 @@ unsafe fn breakpoint_remove(
                     ) == 0 as ::core::ffi::c_int
                 {
                     xdebug_llist_remove(
-                        xdebug_globals.globals.debugger.context.line_breakpoints,
+                        (*xdebug_globals.as_ptr()).globals.debugger.context.line_breakpoints,
                         le,
                         NULL_1,
                     );
@@ -2533,7 +2533,7 @@ unsafe fn breakpoint_remove(
         }
         XDEBUG_BREAKPOINT_TYPE_CALL | XDEBUG_BREAKPOINT_TYPE_RETURN => {
             if xdebug_hash_extended_delete(
-                xdebug_globals.globals.debugger.context.function_breakpoints,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.function_breakpoints,
                 hkey,
                 strlen(hkey) as ::core::ffi::c_uint,
                 0 as ::core::ffi::c_ulong,
@@ -2544,7 +2544,7 @@ unsafe fn breakpoint_remove(
         }
         XDEBUG_BREAKPOINT_TYPE_EXCEPTION => {
             if xdebug_hash_extended_delete(
-                xdebug_globals.globals.debugger.context.exception_breakpoints,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.exception_breakpoints,
                 hkey,
                 strlen(hkey) as ::core::ffi::c_uint,
                 0 as ::core::ffi::c_ulong,
@@ -2594,7 +2594,7 @@ unsafe fn breakpoint_do_action(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -2609,7 +2609,7 @@ unsafe fn breakpoint_do_action(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -2666,7 +2666,7 @@ unsafe fn breakpoint_do_action(
         );
         let mut ta_2: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -2681,7 +2681,7 @@ unsafe fn breakpoint_do_action(
         );
         let mut ta_3: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -2754,7 +2754,7 @@ unsafe fn breakpoint_do_action(
                 );
                 let mut ta_5: *const ::core::ffi::c_char = b"status\0" as *const u8
                     as *const ::core::ffi::c_char;
-                let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+                let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                     .globals
                     .debugger
                     .status as usize];
@@ -2769,7 +2769,7 @@ unsafe fn breakpoint_do_action(
                 );
                 let mut ta_6: *const ::core::ffi::c_char = b"reason\0" as *const u8
                     as *const ::core::ffi::c_char;
-                let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+                let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                     .globals
                     .debugger
                     .reason as usize];
@@ -2882,7 +2882,7 @@ unsafe fn breakpoint_do_action(
                 );
                 let mut ta_8: *const ::core::ffi::c_char = b"status\0" as *const u8
                     as *const ::core::ffi::c_char;
-                let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+                let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                     .globals
                     .debugger
                     .status as usize];
@@ -2897,7 +2897,7 @@ unsafe fn breakpoint_do_action(
                 );
                 let mut ta_9: *const ::core::ffi::c_char = b"reason\0" as *const u8
                     as *const ::core::ffi::c_char;
-                let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+                let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                     .globals
                     .debugger
                     .reason as usize];
@@ -3107,7 +3107,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -3122,7 +3122,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -3190,7 +3190,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_2: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -3205,7 +3205,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_3: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -3277,7 +3277,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_5: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -3292,7 +3292,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_6: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -3392,7 +3392,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_9: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -3407,7 +3407,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_10: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_10: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_10: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -3492,8 +3492,8 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             ::core::ffi::c_char,
         >();
         let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
-            xdebug_globals.globals.base.stack,
-            (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+            (*xdebug_globals.as_ptr()).globals.base.stack,
+            (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
         ) as *mut function_stack_entry;
         if if 'n' as i32 == '-' as i32 {
             (*args).value[26 as ::core::ffi::c_int as usize]
@@ -3512,7 +3512,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_12: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_12: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_12: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -3527,7 +3527,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_13: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_13: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_13: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -3591,7 +3591,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
                 );
                 let mut ta_15: *const ::core::ffi::c_char = b"status\0" as *const u8
                     as *const ::core::ffi::c_char;
-                let mut tv_15: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+                let mut tv_15: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                     .globals
                     .debugger
                     .status as usize];
@@ -3606,7 +3606,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
                 );
                 let mut ta_16: *const ::core::ffi::c_char = b"reason\0" as *const u8
                     as *const ::core::ffi::c_char;
-                let mut tv_16: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+                let mut tv_16: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                     .globals
                     .debugger
                     .reason as usize];
@@ -3729,7 +3729,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_18: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_18: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_18: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -3744,7 +3744,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_19: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_19: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_19: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -3807,12 +3807,12 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             (*(*context).line_breakpoints).tail,
             brk_info as *mut ::core::ffi::c_void,
         );
-        if xdebug_globals.globals.debugger.context.resolved_breakpoints != 0 {
+        if (*xdebug_globals.as_ptr()).globals.debugger.context.resolved_breakpoints != 0 {
             let mut lines_list: *mut xdebug_lines_list = ::core::ptr::null_mut::<
                 xdebug_lines_list,
             >();
             if xdebug_hash_extended_find(
-                xdebug_globals.globals.debugger.breakable_lines_map,
+                (*xdebug_globals.as_ptr()).globals.debugger.breakable_lines_map,
                 &raw mut (*(*brk_info).filename).val as *mut ::core::ffi::c_char,
                 (*(*brk_info).filename).len as ::core::ffi::c_uint,
                 0 as ::core::ffi::c_ulong,
@@ -3826,7 +3826,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
         if !fse.is_null() {
             let mut loop_fse: *mut function_stack_entry = fse;
             let mut i_0: ::core::ffi::c_int = 0;
-            let mut stack_size: size_t = (*xdebug_globals.globals.base.stack).count;
+            let mut stack_size: size_t = (*(*xdebug_globals.as_ptr()).globals.base.stack).count;
             i_0 = 0 as ::core::ffi::c_int;
             while (i_0 as size_t) < stack_size {
                 xdebug_debugger_set_has_line_breakpoints(loop_fse);
@@ -3885,7 +3885,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_21: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_21: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_21: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -3900,7 +3900,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_22: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_22: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_22: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -4009,7 +4009,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_24: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_24: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_24: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -4024,7 +4024,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_25: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_25: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_25: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -4079,7 +4079,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_27: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_27: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_27: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -4094,7 +4094,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_28: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_28: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_28: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -4170,7 +4170,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_30: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_30: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_30: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -4185,7 +4185,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_31: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_31: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_31: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -4254,7 +4254,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_33: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_33: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_33: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -4269,7 +4269,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
             );
             let mut ta_34: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_34: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_34: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -4335,7 +4335,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
         );
         let mut ta_36: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_36: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_36: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -4350,7 +4350,7 @@ unsafe fn xdebug_dbgp_handle_breakpoint_set(
         );
         let mut ta_37: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_37: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_37: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -4440,7 +4440,7 @@ unsafe fn xdebug_dbgp_handle_eval(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -4455,7 +4455,7 @@ unsafe fn xdebug_dbgp_handle_eval(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -4536,7 +4536,7 @@ unsafe fn xdebug_dbgp_handle_eval(
         );
         let mut ta_2: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -4551,7 +4551,7 @@ unsafe fn xdebug_dbgp_handle_eval(
         );
         let mut ta_3: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -4606,7 +4606,7 @@ unsafe fn xdebug_dbgp_handle_eval(
             );
             let mut ta_5: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -4621,7 +4621,7 @@ unsafe fn xdebug_dbgp_handle_eval(
             );
             let mut ta_6: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -4671,7 +4671,7 @@ unsafe fn xdebug_dbgp_handle_eval(
             );
             let mut ta_8: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -4686,7 +4686,7 @@ unsafe fn xdebug_dbgp_handle_eval(
             );
             let mut ta_9: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -4739,7 +4739,7 @@ unsafe fn xdebug_send_stream(
     mut str_length: ::core::ffi::c_uint,
 ) {
     let mut message: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         return;
     }
     message = xdebug_xml_node_init_ex(
@@ -4791,7 +4791,7 @@ unsafe fn xdebug_send_stream(
         1 as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
     );
-    send_message(&raw mut xdebug_globals.globals.debugger.context, message);
+    send_message(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context as *mut _, message);
     xdebug_xml_node_dtor(message);
 }
 unsafe fn xdebug_dbgp_handle_stderr(
@@ -4838,7 +4838,7 @@ unsafe fn xdebug_dbgp_handle_stdout(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -4853,7 +4853,7 @@ unsafe fn xdebug_dbgp_handle_stdout(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -4898,7 +4898,7 @@ unsafe fn xdebug_dbgp_handle_stdout(
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
         10 as ::core::ffi::c_int,
     ) as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.stdout_mode = mode;
+    (*xdebug_globals.as_ptr()).globals.debugger.stdout_mode = mode;
     success = b"1\0" as *const u8 as *const ::core::ffi::c_char;
     let mut ta_2: *const ::core::ffi::c_char = b"success\0" as *const u8
         as *const ::core::ffi::c_char;
@@ -4918,10 +4918,10 @@ unsafe fn xdebug_dbgp_handle_stop(
     mut context: *mut xdebug_con,
     mut args: *mut xdebug_dbgp_arg,
 ) {
-    xdebug_globals.globals.debugger.status = DBGP_STATUS_STOPPED;
+    (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_STOPPED;
     let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+    let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
         .globals
         .debugger
         .status as usize];
@@ -4936,7 +4936,7 @@ unsafe fn xdebug_dbgp_handle_stop(
     );
     let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+    let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
         .globals
         .debugger
         .reason as usize];
@@ -4974,9 +4974,9 @@ unsafe fn xdebug_dbgp_handle_step_into(
     mut context: *mut xdebug_con,
     mut args: *mut xdebug_dbgp_arg,
 ) {
-    xdebug_globals.globals.debugger.context.do_next = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_step = 1 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_next = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_step = 1 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
 }
 unsafe fn xdebug_dbgp_handle_step_out(
     mut retval: *mut *mut xdebug_xml_node,
@@ -4986,22 +4986,22 @@ unsafe fn xdebug_dbgp_handle_step_out(
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
-    xdebug_globals.globals.debugger.context.do_next = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_finish = 1 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_next = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_finish = 1 as ::core::ffi::c_int;
     fse = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
-        (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+        (*xdebug_globals.as_ptr()).globals.base.stack,
+        (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     if !fse.is_null() {
-        xdebug_globals.globals.debugger.context.finish_level = (*fse).level()
+        (*xdebug_globals.as_ptr()).globals.debugger.context.finish_level = (*fse).level()
             as ::core::ffi::c_int;
-        xdebug_globals.globals.debugger.context.finish_func_nr = (*fse).function_nr
+        (*xdebug_globals.as_ptr()).globals.debugger.context.finish_func_nr = (*fse).function_nr
             as ::core::ffi::c_int;
     } else {
-        xdebug_globals.globals.debugger.context.finish_level = -(1
+        (*xdebug_globals.as_ptr()).globals.debugger.context.finish_level = -(1
             as ::core::ffi::c_int);
-        xdebug_globals.globals.debugger.context.finish_func_nr = -(1
+        (*xdebug_globals.as_ptr()).globals.debugger.context.finish_func_nr = -(1
             as ::core::ffi::c_int);
     };
 }
@@ -5013,23 +5013,23 @@ unsafe fn xdebug_dbgp_handle_step_over(
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
-    xdebug_globals.globals.debugger.context.do_next = 1 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_next = 1 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
     fse = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
-        (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+        (*xdebug_globals.as_ptr()).globals.base.stack,
+        (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     if !fse.is_null() {
-        xdebug_globals.globals.debugger.context.next_level = (*fse).level()
+        (*xdebug_globals.as_ptr()).globals.debugger.context.next_level = (*fse).level()
             as ::core::ffi::c_int;
-        xdebug_globals.globals.debugger.context.next_stack = xdebug_globals
+        (*xdebug_globals.as_ptr()).globals.debugger.context.next_stack = xdebug_globals.get()
             .globals
             .base
             .stack;
     } else {
-        xdebug_globals.globals.debugger.context.next_level = 0 as ::core::ffi::c_int;
-        xdebug_globals.globals.debugger.context.next_stack = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.debugger.context.next_level = 0 as ::core::ffi::c_int;
+        (*xdebug_globals.as_ptr()).globals.debugger.context.next_stack = ::core::ptr::null_mut::<
             xdebug_vector,
         >();
     };
@@ -5039,7 +5039,7 @@ unsafe fn xdebug_dbgp_handle_detach(
     mut context: *mut xdebug_con,
     mut args: *mut xdebug_dbgp_arg,
 ) {
-    xdebug_globals.globals.debugger.status = DBGP_STATUS_DETACHED;
+    (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_DETACHED;
     let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
         as *const ::core::ffi::c_char;
     let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[3
@@ -5055,7 +5055,7 @@ unsafe fn xdebug_dbgp_handle_detach(
     );
     let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+    let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
         .globals
         .debugger
         .reason as usize];
@@ -5068,14 +5068,14 @@ unsafe fn xdebug_dbgp_handle_detach(
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
-    (*xdebug_globals.globals.debugger.context.handler)
+    (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
         .remote_deinit
         .expect(
             "non-null function pointer",
-        )(&raw mut xdebug_globals.globals.debugger.context);
+        )(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context);
     xdebug_mark_debug_connection_not_active();
-    xdebug_globals.globals.debugger.stdout_mode = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.detached = 1 as ::core::ffi::c_int != 0;
+    (*xdebug_globals.as_ptr()).globals.debugger.stdout_mode = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.detached = 1 as ::core::ffi::c_int != 0;
     if !(if '-' as i32 == '-' as i32 {
         (*args).value[26 as ::core::ffi::c_int as usize]
     } else {
@@ -5107,11 +5107,11 @@ unsafe fn xdebug_dbgp_handle_detach(
         );
         if !new_value.is_null() {
             if xdebug_is_printable(new_value as *mut ::core::ffi::c_char, new_length) {
-                xdebug_globals.globals.debugger.context.detached_message = new_value
+                (*xdebug_globals.as_ptr()).globals.debugger.context.detached_message = new_value
                     as *mut ::core::ffi::c_char;
             } else {
                 free(new_value as *mut ::core::ffi::c_void);
-                xdebug_globals.globals.debugger.context.detached_message = strdup(
+                (*xdebug_globals.as_ptr()).globals.debugger.context.detached_message = strdup(
                     if '-' as i32 == '-' as i32 {
                         (*(*args).value[26 as ::core::ffi::c_int as usize]).d
                     } else {
@@ -5120,7 +5120,7 @@ unsafe fn xdebug_dbgp_handle_detach(
                 );
             }
         } else {
-            xdebug_globals.globals.debugger.context.detached_message = strdup(
+            (*xdebug_globals.as_ptr()).globals.debugger.context.detached_message = strdup(
                 if '-' as i32 == '-' as i32 {
                     (*(*args).value[26 as ::core::ffi::c_int as usize]).d
                 } else {
@@ -5133,7 +5133,7 @@ unsafe fn xdebug_dbgp_handle_detach(
             XLOG_WARN,
             b"DETACH\0" as *const u8 as *const ::core::ffi::c_char,
             b"Debug client detached: %s\0" as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.globals.debugger.context.detached_message,
+            (*xdebug_globals.as_ptr()).globals.debugger.context.detached_message,
         );
     }
 }
@@ -5157,8 +5157,8 @@ unsafe fn xdebug_dbgp_handle_source(
         .is_null()
     {
         fse = xdebug_vector_element_get(
-            xdebug_globals.globals.base.stack,
-            (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+            (*xdebug_globals.as_ptr()).globals.base.stack,
+            (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
         ) as *mut function_stack_entry;
         if !fse.is_null() {
             filename = zend_string_copy((*fse).filename as *mut zend_string)
@@ -5174,7 +5174,7 @@ unsafe fn xdebug_dbgp_handle_source(
             );
             let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -5189,7 +5189,7 @@ unsafe fn xdebug_dbgp_handle_source(
             );
             let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -5274,9 +5274,9 @@ unsafe fn xdebug_dbgp_handle_source(
             10 as ::core::ffi::c_int,
         ) as ::core::ffi::c_int;
     }
-    xdebug_globals.globals.debugger.breakpoints_allowed = 0 as ::core::ffi::c_int != 0;
+    (*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed = 0 as ::core::ffi::c_int != 0;
     source = return_source(filename, begin, end);
-    xdebug_globals.globals.debugger.breakpoints_allowed = 1 as ::core::ffi::c_int != 0;
+    (*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed = 1 as ::core::ffi::c_int != 0;
     zend_string_release(filename as *mut zend_string);
     if source.is_null() {
         let mut error_0: *mut xdebug_xml_node = xdebug_xml_node_init_ex(
@@ -5289,7 +5289,7 @@ unsafe fn xdebug_dbgp_handle_source(
         );
         let mut ta_2: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -5304,7 +5304,7 @@ unsafe fn xdebug_dbgp_handle_source(
         );
         let mut ta_3: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -5379,7 +5379,7 @@ unsafe fn xdebug_dbgp_handle_feature_get(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -5394,7 +5394,7 @@ unsafe fn xdebug_dbgp_handle_feature_get(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -5609,7 +5609,7 @@ unsafe fn xdebug_dbgp_handle_feature_get(
     {
         xdebug_xml_add_text(
             *retval,
-            strdup(xdebug_globals.globals.base.php_version_run_time),
+            strdup((*xdebug_globals.as_ptr()).globals.base.php_version_run_time),
         );
         let mut ta_10: *const ::core::ffi::c_char = b"supported\0" as *const u8
             as *const ::core::ffi::c_char;
@@ -5843,7 +5843,7 @@ unsafe fn xdebug_dbgp_handle_feature_get(
             *retval,
             xdebug_sprintf(
                 b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-                xdebug_globals.globals.debugger.context.send_notifications,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.send_notifications,
             ),
         );
         let mut ta_20: *const ::core::ffi::c_char = b"supported\0" as *const u8
@@ -5868,7 +5868,7 @@ unsafe fn xdebug_dbgp_handle_feature_get(
             *retval,
             xdebug_sprintf(
                 b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-                xdebug_globals.globals.debugger.context.resolved_breakpoints,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.resolved_breakpoints,
             ),
         );
         let mut ta_21: *const ::core::ffi::c_char = b"supported\0" as *const u8
@@ -5893,7 +5893,7 @@ unsafe fn xdebug_dbgp_handle_feature_get(
             *retval,
             xdebug_sprintf(
                 b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-                xdebug_globals.globals.debugger.context.breakpoint_details,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_details,
             ),
         );
         let mut ta_22: *const ::core::ffi::c_char = b"supported\0" as *const u8
@@ -5918,7 +5918,7 @@ unsafe fn xdebug_dbgp_handle_feature_get(
             *retval,
             xdebug_sprintf(
                 b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-                xdebug_globals.globals.debugger.context.breakpoint_include_return_value,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_include_return_value,
             ),
         );
         let mut ta_23: *const ::core::ffi::c_char = b"supported\0" as *const u8
@@ -5943,7 +5943,7 @@ unsafe fn xdebug_dbgp_handle_feature_get(
             *retval,
             xdebug_sprintf(
                 b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-                xdebug_globals.globals.debugger.context.virtual_exception_value,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.virtual_exception_value,
             ),
         );
         let mut ta_24: *const ::core::ffi::c_char = b"supported\0" as *const u8
@@ -6039,7 +6039,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -6054,7 +6054,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -6119,7 +6119,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
             );
             let mut ta_2: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -6134,7 +6134,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
             );
             let mut ta_3: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -6260,7 +6260,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
         b"notify_ok\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_globals.globals.debugger.context.send_notifications = strtol(
+        (*xdebug_globals.as_ptr()).globals.debugger.context.send_notifications = strtol(
             if 'v' as i32 == '-' as i32 {
                 (*(*args).value[26 as ::core::ffi::c_int as usize]).d
             } else {
@@ -6274,7 +6274,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
         b"resolved_breakpoints\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_globals.globals.debugger.context.resolved_breakpoints = strtol(
+        (*xdebug_globals.as_ptr()).globals.debugger.context.resolved_breakpoints = strtol(
             if 'v' as i32 == '-' as i32 {
                 (*(*args).value[26 as ::core::ffi::c_int as usize]).d
             } else {
@@ -6288,7 +6288,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
         b"breakpoint_details\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_globals.globals.debugger.context.breakpoint_details = strtol(
+        (*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_details = strtol(
             if 'v' as i32 == '-' as i32 {
                 (*(*args).value[26 as ::core::ffi::c_int as usize]).d
             } else {
@@ -6302,7 +6302,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
         b"breakpoint_include_return_value\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_globals.globals.debugger.context.breakpoint_include_return_value = strtol(
+        (*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_include_return_value = strtol(
             if 'v' as i32 == '-' as i32 {
                 (*(*args).value[26 as ::core::ffi::c_int as usize]).d
             } else {
@@ -6316,7 +6316,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
         b"virtual_exception_value\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int
     {
-        xdebug_globals.globals.debugger.context.virtual_exception_value = strtol(
+        (*xdebug_globals.as_ptr()).globals.debugger.context.virtual_exception_value = strtol(
             if 'v' as i32 == '-' as i32 {
                 (*(*args).value[26 as ::core::ffi::c_int as usize]).d
             } else {
@@ -6336,7 +6336,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
         );
         let mut ta_5: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -6351,7 +6351,7 @@ unsafe fn xdebug_dbgp_handle_feature_set(
         );
         let mut ta_6: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -6606,7 +6606,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -6621,7 +6621,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -6717,7 +6717,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             );
             let mut ta_2: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -6732,7 +6732,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             );
             let mut ta_3: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -6781,7 +6781,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
         );
         let mut ta_5: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -6796,7 +6796,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
         );
         let mut ta_6: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -6896,7 +6896,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             );
             let mut ta_8: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -6911,7 +6911,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             );
             let mut ta_9: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -6969,7 +6969,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             );
             let mut ta_11: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_11: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_11: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -6984,7 +6984,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             );
             let mut ta_12: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_12: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_12: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -7022,7 +7022,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
         }
     } else {
         let mut add_var_retval: ::core::ffi::c_int = 0;
-        xdebug_globals.globals.debugger.context.inhibit_notifications = 1
+        (*xdebug_globals.as_ptr()).globals.debugger.context.inhibit_notifications = 1
             as ::core::ffi::c_int;
         add_var_retval = add_variable_node(
             *retval,
@@ -7036,7 +7036,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             0 as ::core::ffi::c_int,
             options,
         );
-        xdebug_globals.globals.debugger.context.inhibit_notifications = 0
+        (*xdebug_globals.as_ptr()).globals.debugger.context.inhibit_notifications = 0
             as ::core::ffi::c_int;
         if add_var_retval == FAILURE as ::core::ffi::c_int {
             (*options).max_data = old_max_data;
@@ -7050,7 +7050,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             );
             let mut ta_14: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_14: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_14: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -7065,7 +7065,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             );
             let mut ta_15: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_15: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_15: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -7155,7 +7155,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -7170,7 +7170,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -7223,7 +7223,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
         );
         let mut ta_2: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -7238,7 +7238,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
         );
         let mut ta_3: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -7334,7 +7334,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
             );
             let mut ta_5: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -7349,7 +7349,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
             );
             let mut ta_6: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -7432,7 +7432,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
         );
         let mut ta_8: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -7447,7 +7447,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
         );
         let mut ta_9: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -7644,7 +7644,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -7659,7 +7659,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -7755,7 +7755,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
             );
             let mut ta_2: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -7770,7 +7770,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
             );
             let mut ta_3: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -7859,7 +7859,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
         );
         let mut ta_5: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_5: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -7874,7 +7874,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
         );
         let mut ta_6: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_6: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -7934,7 +7934,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
         );
         let mut ta_8: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_8: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -7949,7 +7949,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
         );
         let mut ta_9: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -8319,8 +8319,8 @@ unsafe fn attach_context_vars(
         }
         return 0 as ::core::ffi::c_int;
     }
-    if xdebug_globals.globals.debugger.context.breakpoint_include_return_value != 0
-        && !xdebug_globals.globals.debugger.current_return_value.is_null()
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_include_return_value != 0
+        && !(*xdebug_globals.as_ptr()).globals.debugger.current_return_value.is_null()
         && depth == 0 as ::core::ffi::c_long
     {
         let mut tmp_node: *mut xdebug_xml_node = ::core::ptr::null_mut::<
@@ -8332,7 +8332,7 @@ unsafe fn attach_context_vars(
         );
         tmp_node = xdebug_get_zval_value_xml_node_ex(
             name,
-            xdebug_globals.globals.debugger.current_return_value,
+            (*xdebug_globals.as_ptr()).globals.debugger.current_return_value,
             XDEBUG_VAR_TYPE_NORMAL,
             options,
         );
@@ -8423,7 +8423,7 @@ unsafe fn attach_context_vars(
         xdebug_xml_add_child(node, tmp_node_0);
         xdebug_str_free(name_0);
     }
-    if xdebug_globals.globals.debugger.context.virtual_exception_value != 0
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.virtual_exception_value != 0
         && !(*executor_globals.as_ptr()).exception.is_null() && depth == 0 as ::core::ffi::c_long
     {
         let mut tmp_node_1: *mut xdebug_xml_node = ::core::ptr::null_mut::<
@@ -8584,7 +8584,7 @@ unsafe fn xdebug_dbgp_handle_stack_depth(
         as *const ::core::ffi::c_char;
     let mut tv: *const ::core::ffi::c_char = xdebug_sprintf(
         b"%lu\0" as *const u8 as *const ::core::ffi::c_char,
-        (*xdebug_globals.globals.base.stack).count,
+        (*(*xdebug_globals.as_ptr()).globals.base.stack).count,
     );
     xdebug_xml_add_attribute_exl(
         *retval,
@@ -8622,7 +8622,7 @@ unsafe fn xdebug_dbgp_handle_stack_get(
             10 as ::core::ffi::c_int,
         );
         if depth >= 0 as ::core::ffi::c_long
-            && depth < (*xdebug_globals.globals.base.stack).count as ::core::ffi::c_long
+            && depth < (*(*xdebug_globals.as_ptr()).globals.base.stack).count as ::core::ffi::c_long
         {
             stackframe = return_stackframe(depth as ::core::ffi::c_int);
             xdebug_xml_add_child(*retval, stackframe);
@@ -8637,7 +8637,7 @@ unsafe fn xdebug_dbgp_handle_stack_get(
             );
             let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -8652,7 +8652,7 @@ unsafe fn xdebug_dbgp_handle_stack_get(
             );
             let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -8690,12 +8690,12 @@ unsafe fn xdebug_dbgp_handle_stack_get(
         }
     } else {
         let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
-            xdebug_globals.globals.base.stack,
-            (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+            (*xdebug_globals.as_ptr()).globals.base.stack,
+            (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
         ) as *mut function_stack_entry;
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         i = 0 as ::core::ffi::c_int;
-        while (i as size_t) < (*xdebug_globals.globals.base.stack).count {
+        while (i as size_t) < (*(*xdebug_globals.as_ptr()).globals.base.stack).count {
             stackframe = return_stackframe(i);
             xdebug_xml_add_child(*retval, stackframe);
             i += 1;
@@ -8710,7 +8710,7 @@ unsafe fn xdebug_dbgp_handle_status(
 ) {
     let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+    let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
         .globals
         .debugger
         .status as usize];
@@ -8725,7 +8725,7 @@ unsafe fn xdebug_dbgp_handle_status(
     );
     let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+    let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
         .globals
         .debugger
         .reason as usize];
@@ -8903,7 +8903,7 @@ unsafe fn xdebug_dbgp_handle_context_get(
             );
             let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+            let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .status as usize];
@@ -8918,7 +8918,7 @@ unsafe fn xdebug_dbgp_handle_context_get(
             );
             let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+            let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
                 .globals
                 .debugger
                 .reason as usize];
@@ -8989,7 +8989,7 @@ unsafe fn xdebug_dbgp_handle_xcmd_profiler_name_get(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -9004,7 +9004,7 @@ unsafe fn xdebug_dbgp_handle_xcmd_profiler_name_get(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -9071,7 +9071,7 @@ unsafe fn xdebug_dbgp_handle_xcmd_get_executable_lines(
         );
         let mut ta: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -9086,7 +9086,7 @@ unsafe fn xdebug_dbgp_handle_xcmd_get_executable_lines(
         );
         let mut ta_0: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_0: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -9132,7 +9132,7 @@ unsafe fn xdebug_dbgp_handle_xcmd_get_executable_lines(
         10 as ::core::ffi::c_int,
     );
     if depth >= 0 as ::core::ffi::c_long
-        && depth < (*xdebug_globals.globals.base.stack).count as ::core::ffi::c_long
+        && depth < (*(*xdebug_globals.as_ptr()).globals.base.stack).count as ::core::ffi::c_long
     {
         fse = xdebug_get_stack_frame(depth as ::core::ffi::c_int);
     } else {
@@ -9146,7 +9146,7 @@ unsafe fn xdebug_dbgp_handle_xcmd_get_executable_lines(
         );
         let mut ta_2: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_2: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -9161,7 +9161,7 @@ unsafe fn xdebug_dbgp_handle_xcmd_get_executable_lines(
         );
         let mut ta_3: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -9326,25 +9326,25 @@ unsafe fn xdebug_dbgp_parse_option(
         command = lookup_cmd(cmd);
         if !command.is_null() {
             if (*command).cont != 0 {
-                xdebug_globals.globals.debugger.status = DBGP_STATUS_RUNNING;
-                xdebug_globals.globals.debugger.reason = DBGP_REASON_OK;
+                (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_RUNNING;
+                (*xdebug_globals.as_ptr()).globals.debugger.reason = DBGP_REASON_OK;
             }
-            xdebug_globals.globals.debugger.lastcmd = (*command).name;
-            if !xdebug_globals.globals.debugger.lasttransid.is_null() {
+            (*xdebug_globals.as_ptr()).globals.debugger.lastcmd = (*command).name;
+            if !(*xdebug_globals.as_ptr()).globals.debugger.lasttransid.is_null() {
                 free(
-                    xdebug_globals.globals.debugger.lasttransid
+                    (*xdebug_globals.as_ptr()).globals.debugger.lasttransid
                         as *mut ::core::ffi::c_void,
                 );
             }
-            xdebug_globals.globals.debugger.lasttransid = strdup(
+            (*xdebug_globals.as_ptr()).globals.debugger.lasttransid = strdup(
                 if 'i' as i32 == '-' as i32 {
                     (*(*args).value[26 as ::core::ffi::c_int as usize]).d
                 } else {
                     (*(*args).value[('i' as i32 - 'a' as i32) as usize]).d
                 },
             );
-            if xdebug_globals.globals.debugger.status != DBGP_STATUS_STOPPING
-                || xdebug_globals.globals.debugger.status == DBGP_STATUS_STOPPING
+            if (*xdebug_globals.as_ptr()).globals.debugger.status != DBGP_STATUS_STOPPING
+                || (*xdebug_globals.as_ptr()).globals.debugger.status == DBGP_STATUS_STOPPING
                     && php_zend_type_core::flags_any_set((*command).flags, XDEBUG_DBGP_POST_MORTEM)
             {
                 (*command)
@@ -9614,7 +9614,7 @@ unsafe fn xdebug_dbgp_cmdloop(
             break;
         }
     }
-    if bail != 0 && xdebug_globals.globals.debugger.status == DBGP_STATUS_STOPPED {
+    if bail != 0 && (*xdebug_globals.as_ptr()).globals.debugger.status == DBGP_STATUS_STOPPED {
         _zend_bailout(
             b"/home/hatch/workspace/php-rust/tmp/r607/build/src/debugger/handler_dbgp.c\0"
                 as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
@@ -9644,14 +9644,14 @@ pub unsafe fn xdebug_dbgp_init(
     let mut child: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
     let mut i: ::core::ffi::c_int = 0;
     if mode == XDEBUG_REQ {
-        xdebug_globals.globals.debugger.status = DBGP_STATUS_STARTING;
-        xdebug_globals.globals.debugger.reason = DBGP_REASON_OK;
+        (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_STARTING;
+        (*xdebug_globals.as_ptr()).globals.debugger.reason = DBGP_REASON_OK;
     } else if mode == XDEBUG_JIT {
-        xdebug_globals.globals.debugger.status = DBGP_STATUS_BREAK;
-        xdebug_globals.globals.debugger.reason = DBGP_REASON_ERROR;
+        (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_BREAK;
+        (*xdebug_globals.as_ptr()).globals.debugger.reason = DBGP_REASON_ERROR;
     }
-    xdebug_globals.globals.debugger.lastcmd = ::core::ptr::null::<::core::ffi::c_char>();
-    xdebug_globals.globals.debugger.lasttransid = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.lastcmd = ::core::ptr::null::<::core::ffi::c_char>();
+    (*xdebug_globals.as_ptr()).globals.debugger.lasttransid = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
     response = xdebug_xml_node_init_ex(
@@ -9792,7 +9792,7 @@ pub unsafe fn xdebug_dbgp_init(
     );
     let mut ta_5: *const ::core::ffi::c_char = b"xdebug:language_version\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv_5: *const ::core::ffi::c_char = xdebug_globals
+    let mut tv_5: *const ::core::ffi::c_char = xdebug_globals.get()
         .globals
         .base
         .php_version_run_time;
@@ -9849,14 +9849,14 @@ pub unsafe fn xdebug_dbgp_init(
             1 as ::core::ffi::c_int,
         );
     }
-    if xdebug_globals.globals.debugger.context.host_type == XDEBUG_CLOUD
-        && !xdebug_globals.settings.debugger.cloud_id.is_null()
-        && *xdebug_globals.settings.debugger.cloud_id as ::core::ffi::c_int != 0
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.host_type == XDEBUG_CLOUD
+        && !(*xdebug_globals.as_ptr()).settings.debugger.cloud_id.is_null()
+        && *(*xdebug_globals.as_ptr()).settings.debugger.cloud_id as ::core::ffi::c_int != 0
     {
         let mut ta_9: *const ::core::ffi::c_char = b"xdebug:userid\0" as *const u8
             as *const ::core::ffi::c_char;
         let mut tv_9: *const ::core::ffi::c_char = strdup(
-            xdebug_globals.settings.debugger.cloud_id,
+            (*xdebug_globals.as_ptr()).settings.debugger.cloud_id,
         );
         xdebug_xml_add_attribute_exl(
             response,
@@ -9868,15 +9868,15 @@ pub unsafe fn xdebug_dbgp_init(
             1 as ::core::ffi::c_int,
         );
     }
-    if xdebug_globals.globals.debugger.context.host_type
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.host_type
         == XDEBUG_CLOUD_FROM_TRIGGER_VALUE
-        && !xdebug_globals.globals.debugger.ide_key.is_null()
-        && *xdebug_globals.globals.debugger.ide_key as ::core::ffi::c_int != 0
+        && !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null()
+        && *(*xdebug_globals.as_ptr()).globals.debugger.ide_key as ::core::ffi::c_int != 0
     {
         let mut ta_10: *const ::core::ffi::c_char = b"xdebug:userid\0" as *const u8
             as *const ::core::ffi::c_char;
         let mut tv_10: *const ::core::ffi::c_char = strdup(
-            xdebug_globals.globals.debugger.ide_key,
+            (*xdebug_globals.as_ptr()).globals.debugger.ide_key,
         );
         xdebug_xml_add_attribute_exl(
             response,
@@ -9888,14 +9888,14 @@ pub unsafe fn xdebug_dbgp_init(
             1 as ::core::ffi::c_int,
         );
     }
-    if xdebug_globals.globals.debugger.context.host_type == XDEBUG_NORMAL
-        && !xdebug_globals.globals.debugger.ide_key.is_null()
-        && *xdebug_globals.globals.debugger.ide_key as ::core::ffi::c_int != 0
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.host_type == XDEBUG_NORMAL
+        && !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null()
+        && *(*xdebug_globals.as_ptr()).globals.debugger.ide_key as ::core::ffi::c_int != 0
     {
         let mut ta_11: *const ::core::ffi::c_char = b"idekey\0" as *const u8
             as *const ::core::ffi::c_char;
         let mut tv_11: *const ::core::ffi::c_char = strdup(
-            xdebug_globals.globals.debugger.ide_key,
+            (*xdebug_globals.as_ptr()).globals.debugger.ide_key,
         );
         xdebug_xml_add_attribute_exl(
             response,
@@ -9907,11 +9907,11 @@ pub unsafe fn xdebug_dbgp_init(
             1 as ::core::ffi::c_int,
         );
     }
-    if !xdebug_globals.globals.base.control_socket_path.is_null() {
+    if !(*xdebug_globals.as_ptr()).globals.base.control_socket_path.is_null() {
         let mut ta_12: *const ::core::ffi::c_char = b"xdebug:ctrl_socket\0" as *const u8
             as *const ::core::ffi::c_char;
         let mut tv_12: *const ::core::ffi::c_char = strdup(
-            xdebug_globals.globals.base.control_socket_path,
+            (*xdebug_globals.as_ptr()).globals.base.control_socket_path,
         );
         xdebug_xml_add_attribute_exl(
             response,
@@ -10021,11 +10021,11 @@ pub unsafe fn xdebug_dbgp_deinit(
     let mut options: *mut xdebug_var_export_options = ::core::ptr::null_mut::<
         xdebug_var_export_options,
     >();
-    let mut detaching: ::core::ffi::c_int = (xdebug_globals.globals.debugger.status
+    let mut detaching: ::core::ffi::c_int = ((*xdebug_globals.as_ptr()).globals.debugger.status
         == DBGP_STATUS_DETACHED) as ::core::ffi::c_int;
-    if xdebug_globals.globals.debugger.remote_connection_enabled {
-        xdebug_globals.globals.debugger.status = DBGP_STATUS_STOPPING;
-        xdebug_globals.globals.debugger.reason = DBGP_REASON_OK;
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
+        (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_STOPPING;
+        (*xdebug_globals.as_ptr()).globals.debugger.reason = DBGP_REASON_OK;
         response = xdebug_xml_node_init_ex(
             b"response\0" as *const u8 as *const ::core::ffi::c_char,
             0 as ::core::ffi::c_int,
@@ -10056,12 +10056,12 @@ pub unsafe fn xdebug_dbgp_deinit(
             0 as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
-        if !xdebug_globals.globals.debugger.lastcmd.is_null()
-            && !xdebug_globals.globals.debugger.lasttransid.is_null()
+        if !(*xdebug_globals.as_ptr()).globals.debugger.lastcmd.is_null()
+            && !(*xdebug_globals.as_ptr()).globals.debugger.lasttransid.is_null()
         {
             let mut ta_1: *const ::core::ffi::c_char = b"command\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_1: *const ::core::ffi::c_char = xdebug_globals
+            let mut tv_1: *const ::core::ffi::c_char = xdebug_globals.get()
                 .globals
                 .debugger
                 .lastcmd;
@@ -10076,7 +10076,7 @@ pub unsafe fn xdebug_dbgp_deinit(
             );
             let mut ta_2: *const ::core::ffi::c_char = b"transaction_id\0" as *const u8
                 as *const ::core::ffi::c_char;
-            let mut tv_2: *const ::core::ffi::c_char = xdebug_globals
+            let mut tv_2: *const ::core::ffi::c_char = xdebug_globals.get()
                 .globals
                 .debugger
                 .lasttransid;
@@ -10092,7 +10092,7 @@ pub unsafe fn xdebug_dbgp_deinit(
         }
         let mut ta_3: *const ::core::ffi::c_char = b"status\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+        let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
             .globals
             .debugger
             .status as usize];
@@ -10107,7 +10107,7 @@ pub unsafe fn xdebug_dbgp_deinit(
         );
         let mut ta_4: *const ::core::ffi::c_char = b"reason\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_4: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+        let mut tv_4: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
             .globals
             .debugger
             .reason as usize];
@@ -10126,7 +10126,7 @@ pub unsafe fn xdebug_dbgp_deinit(
             xdebug_dbgp_cmdloop(context, XDEBUG_CMDLOOP_NONBAIL);
         }
     }
-    if xdebug_globals.globals.debugger.remote_connection_enabled {
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         options = (*context).options as *mut xdebug_var_export_options;
         free((*options).runtime as *mut ::core::ffi::c_void);
         free((*context).options);
@@ -10138,9 +10138,9 @@ pub unsafe fn xdebug_dbgp_deinit(
         free((*context).buffer as *mut ::core::ffi::c_void);
         (*context).buffer = ::core::ptr::null_mut::<fd_buf>();
     }
-    if !xdebug_globals.globals.debugger.lasttransid.is_null() {
-        free(xdebug_globals.globals.debugger.lasttransid as *mut ::core::ffi::c_void);
-        xdebug_globals.globals.debugger.lasttransid = ::core::ptr::null_mut::<
+    if !(*xdebug_globals.as_ptr()).globals.debugger.lasttransid.is_null() {
+        free((*xdebug_globals.as_ptr()).globals.debugger.lasttransid as *mut ::core::ffi::c_void);
+        (*xdebug_globals.as_ptr()).globals.debugger.lasttransid = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
@@ -10167,17 +10167,17 @@ pub unsafe fn xdebug_dbgp_error(
         errortype = xdebug_error_type(type_0);
     }
     if !exception_type.is_null() {
-        xdebug_globals.globals.debugger.status = DBGP_STATUS_BREAK;
-        xdebug_globals.globals.debugger.reason = DBGP_REASON_EXCEPTION;
+        (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_BREAK;
+        (*xdebug_globals.as_ptr()).globals.debugger.reason = DBGP_REASON_EXCEPTION;
     } else {
         match type_0 {
             E_CORE_ERROR | E_ERROR | E_COMPILE_ERROR | E_USER_ERROR => {
-                xdebug_globals.globals.debugger.status = DBGP_STATUS_STOPPING;
-                xdebug_globals.globals.debugger.reason = DBGP_REASON_ABORTED;
+                (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_STOPPING;
+                (*xdebug_globals.as_ptr()).globals.debugger.reason = DBGP_REASON_ABORTED;
             }
             _ => {
-                xdebug_globals.globals.debugger.status = DBGP_STATUS_BREAK;
-                xdebug_globals.globals.debugger.reason = DBGP_REASON_ERROR;
+                (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_BREAK;
+                (*xdebug_globals.as_ptr()).globals.debugger.reason = DBGP_REASON_ERROR;
             }
         }
     }
@@ -10211,12 +10211,12 @@ pub unsafe fn xdebug_dbgp_error(
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
-    if !xdebug_globals.globals.debugger.lastcmd.is_null()
-        && !xdebug_globals.globals.debugger.lasttransid.is_null()
+    if !(*xdebug_globals.as_ptr()).globals.debugger.lastcmd.is_null()
+        && !(*xdebug_globals.as_ptr()).globals.debugger.lasttransid.is_null()
     {
         let mut ta_1: *const ::core::ffi::c_char = b"command\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_1: *const ::core::ffi::c_char = xdebug_globals
+        let mut tv_1: *const ::core::ffi::c_char = xdebug_globals.get()
             .globals
             .debugger
             .lastcmd;
@@ -10231,7 +10231,7 @@ pub unsafe fn xdebug_dbgp_error(
         );
         let mut ta_2: *const ::core::ffi::c_char = b"transaction_id\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_2: *const ::core::ffi::c_char = xdebug_globals
+        let mut tv_2: *const ::core::ffi::c_char = xdebug_globals.get()
             .globals
             .debugger
             .lasttransid;
@@ -10247,7 +10247,7 @@ pub unsafe fn xdebug_dbgp_error(
     }
     let mut ta_3: *const ::core::ffi::c_char = b"status\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+    let mut tv_3: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
         .globals
         .debugger
         .status as usize];
@@ -10262,7 +10262,7 @@ pub unsafe fn xdebug_dbgp_error(
     );
     let mut ta_4: *const ::core::ffi::c_char = b"reason\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv_4: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+    let mut tv_4: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
         .globals
         .debugger
         .reason as usize];
@@ -10543,8 +10543,8 @@ pub unsafe fn xdebug_dbgp_breakpoint(
     if !message.is_null() {
         xdebug_xml_add_text(message_container, strdup(message));
     }
-    xdebug_globals.globals.debugger.status = DBGP_STATUS_BREAK;
-    xdebug_globals.globals.debugger.reason = DBGP_REASON_OK;
+    (*xdebug_globals.as_ptr()).globals.debugger.status = DBGP_STATUS_BREAK;
+    (*xdebug_globals.as_ptr()).globals.debugger.reason = DBGP_REASON_OK;
     response = xdebug_xml_node_init_ex(
         b"response\0" as *const u8 as *const ::core::ffi::c_char,
         0 as ::core::ffi::c_int,
@@ -10575,12 +10575,12 @@ pub unsafe fn xdebug_dbgp_breakpoint(
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
-    if !xdebug_globals.globals.debugger.lastcmd.is_null()
-        && !xdebug_globals.globals.debugger.lasttransid.is_null()
+    if !(*xdebug_globals.as_ptr()).globals.debugger.lastcmd.is_null()
+        && !(*xdebug_globals.as_ptr()).globals.debugger.lasttransid.is_null()
     {
         let mut ta_7: *const ::core::ffi::c_char = b"command\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_7: *const ::core::ffi::c_char = xdebug_globals
+        let mut tv_7: *const ::core::ffi::c_char = xdebug_globals.get()
             .globals
             .debugger
             .lastcmd;
@@ -10595,7 +10595,7 @@ pub unsafe fn xdebug_dbgp_breakpoint(
         );
         let mut ta_8: *const ::core::ffi::c_char = b"transaction_id\0" as *const u8
             as *const ::core::ffi::c_char;
-        let mut tv_8: *const ::core::ffi::c_char = xdebug_globals
+        let mut tv_8: *const ::core::ffi::c_char = xdebug_globals.get()
             .globals
             .debugger
             .lasttransid;
@@ -10611,7 +10611,7 @@ pub unsafe fn xdebug_dbgp_breakpoint(
     }
     let mut ta_9: *const ::core::ffi::c_char = b"status\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals
+    let mut tv_9: *const ::core::ffi::c_char = xdebug_dbgp_status_strings[xdebug_globals.get()
         .globals
         .debugger
         .status as usize];
@@ -10626,7 +10626,7 @@ pub unsafe fn xdebug_dbgp_breakpoint(
     );
     let mut ta_10: *const ::core::ffi::c_char = b"reason\0" as *const u8
         as *const ::core::ffi::c_char;
-    let mut tv_10: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals
+    let mut tv_10: *const ::core::ffi::c_char = xdebug_dbgp_reason_strings[xdebug_globals.get()
         .globals
         .debugger
         .reason as usize];
@@ -10640,7 +10640,7 @@ pub unsafe fn xdebug_dbgp_breakpoint(
         0 as ::core::ffi::c_int,
     );
     xdebug_xml_add_child(response, message_container);
-    if xdebug_globals.globals.debugger.context.breakpoint_include_return_value != 0
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_include_return_value != 0
         && !return_value.is_null()
     {
         let mut return_value_container: *mut xdebug_xml_node = ::core::ptr::null_mut::<
@@ -10664,7 +10664,7 @@ pub unsafe fn xdebug_dbgp_breakpoint(
         xdebug_xml_add_child(return_value_container, tmp_node);
         xdebug_xml_add_child(response, return_value_container);
     }
-    if xdebug_globals.globals.debugger.context.breakpoint_details != 0
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_details != 0
         && !brk_info.is_null()
     {
         let mut breakpoint_node: *mut xdebug_xml_node = xdebug_xml_node_init_ex(
@@ -10676,31 +10676,31 @@ pub unsafe fn xdebug_dbgp_breakpoint(
     }
     send_message(context, response);
     xdebug_xml_node_dtor(response);
-    xdebug_globals.globals.debugger.lastcmd = ::core::ptr::null::<::core::ffi::c_char>();
-    if !xdebug_globals.globals.debugger.lasttransid.is_null() {
-        free(xdebug_globals.globals.debugger.lasttransid as *mut ::core::ffi::c_void);
-        xdebug_globals.globals.debugger.lasttransid = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.lastcmd = ::core::ptr::null::<::core::ffi::c_char>();
+    if !(*xdebug_globals.as_ptr()).globals.debugger.lasttransid.is_null() {
+        free((*xdebug_globals.as_ptr()).globals.debugger.lasttransid as *mut ::core::ffi::c_void);
+        (*xdebug_globals.as_ptr()).globals.debugger.lasttransid = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
-    xdebug_globals.globals.debugger.current_return_value = return_value;
-    if !xdebug_globals.globals.debugger.current_return_value.is_null() {
-        let mut _pz: *mut zval = xdebug_globals.globals.debugger.current_return_value;
+    (*xdebug_globals.as_ptr()).globals.debugger.current_return_value = return_value;
+    if !(*xdebug_globals.as_ptr()).globals.debugger.current_return_value.is_null() {
+        let mut _pz: *mut zval = (*xdebug_globals.as_ptr()).globals.debugger.current_return_value;
         if (*_pz).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
             zval_addref_p(_pz as *mut zval);
         }
     }
     xdebug_dbgp_cmdloop(context, XDEBUG_CMDLOOP_BAIL);
-    if !xdebug_globals.globals.debugger.current_return_value.is_null() {
-        let mut _pz_0: *mut zval = xdebug_globals.globals.debugger.current_return_value;
+    if !(*xdebug_globals.as_ptr()).globals.debugger.current_return_value.is_null() {
+        let mut _pz_0: *mut zval = (*xdebug_globals.as_ptr()).globals.debugger.current_return_value;
         if (*_pz_0).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
             zval_delref_p(_pz_0 as *mut zval);
         }
     }
-    xdebug_globals.globals.debugger.current_return_value = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.current_return_value = ::core::ptr::null_mut::<
         zval,
     >();
-    return xdebug_globals.globals.debugger.remote_connection_enabled
+    return (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
         as ::core::ffi::c_int;
 }
 unsafe fn xdebug_dbgp_resolved_breakpoint_notification(
@@ -11016,9 +11016,9 @@ pub unsafe fn xdebug_dbgp_resolve_breakpoints(
     let mut lines_list: *mut xdebug_lines_list = ::core::ptr::null_mut::<
         xdebug_lines_list,
     >();
-    if xdebug_globals.globals.debugger.breakable_lines_map.is_null()
+    if (*xdebug_globals.as_ptr()).globals.debugger.breakable_lines_map.is_null()
         || xdebug_hash_extended_find(
-            xdebug_globals.globals.debugger.breakable_lines_map,
+            (*xdebug_globals.as_ptr()).globals.debugger.breakable_lines_map,
             &raw mut (*filename).val as *mut ::core::ffi::c_char,
             (*filename).len as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -11054,8 +11054,8 @@ pub unsafe fn xdebug_dbgp_stream_output(
     mut string: *const ::core::ffi::c_char,
     mut length: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    if (xdebug_globals.globals.debugger.stdout_mode == 1 as ::core::ffi::c_int
-        || xdebug_globals.globals.debugger.stdout_mode == 2 as ::core::ffi::c_int)
+    if ((*xdebug_globals.as_ptr()).globals.debugger.stdout_mode == 1 as ::core::ffi::c_int
+        || (*xdebug_globals.as_ptr()).globals.debugger.stdout_mode == 2 as ::core::ffi::c_int)
         && length != 0
     {
         xdebug_send_stream(
@@ -11064,8 +11064,8 @@ pub unsafe fn xdebug_dbgp_stream_output(
             length,
         );
     }
-    if xdebug_globals.globals.debugger.stdout_mode == 0 as ::core::ffi::c_int
-        || xdebug_globals.globals.debugger.stdout_mode == 1 as ::core::ffi::c_int
+    if (*xdebug_globals.as_ptr()).globals.debugger.stdout_mode == 0 as ::core::ffi::c_int
+        || (*xdebug_globals.as_ptr()).globals.debugger.stdout_mode == 1 as ::core::ffi::c_int
     {
         return 0 as ::core::ffi::c_int;
     }
