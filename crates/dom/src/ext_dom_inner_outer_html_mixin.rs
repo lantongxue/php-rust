@@ -1698,10 +1698,8 @@ pub fn dom_parse_fragment(
     mut context_node: xmlNodePtr,
     mut input: *const zend_string,
 ) -> xmlNodePtr {
-    unsafe {
     return dom_parse_fragment_ex(obj, context_node, input, false_0 != 0);
     }
-}
 pub fn dom_element_inner_html_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,

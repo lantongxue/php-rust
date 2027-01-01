@@ -599,10 +599,8 @@ pub fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
     }
 }
 pub fn zstr_bytes(s: *mut zend_string) -> Vec<u8> {
-    unsafe {
     bytes_of(zstr_val(s), zstr_len(s))
     }
-}
 /// NUL-terminated copy for ICU C-string APIs.
 pub fn cstring(bytes: &[u8]) -> Vec<u8> {
     let mut v = bytes.to_vec();

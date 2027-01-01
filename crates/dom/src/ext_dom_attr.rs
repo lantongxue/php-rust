@@ -543,10 +543,8 @@ pub(crate) fn dom_mark_document_cache_as_modified_since_parsing(
 }
 #[inline(always)]
 pub(crate) fn dom_mark_ids_modified(mut doc_ptr: *mut php_libxml_ref_obj) {
-    unsafe {
     dom_mark_document_cache_as_modified_since_parsing(doc_ptr);
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

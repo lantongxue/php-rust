@@ -12990,18 +12990,14 @@ pub fn zim_Imagick_setImageBiasQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     s_set_image_bias(execute_data, return_value, true);
     }
-}
 pub fn zim_Imagick_setImageBias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     s_set_image_bias(execute_data, return_value, false);
     }
-}
 pub fn zim_Imagick_setImageBluePrimary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

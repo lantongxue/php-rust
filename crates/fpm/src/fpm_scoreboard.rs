@@ -730,13 +730,11 @@ pub fn fpm_scoreboard_acquire(
     }
 }
 pub fn fpm_scoreboard_release(mut scoreboard: *mut fpm_scoreboard_s) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;
     }
     fpm_scoreboard_readers_decrement(scoreboard);
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn fpm_scoreboard_copy(
     mut scoreboard: *mut fpm_scoreboard_s,

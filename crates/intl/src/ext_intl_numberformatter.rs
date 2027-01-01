@@ -192,10 +192,8 @@ fn unum_of(nfo: &mut intl_object_layout) -> *mut UNumberFormat {
     (*nfo).handle as *mut UNumberFormat
 }
 fn fetch_fmt(object: *mut zval) -> *mut intl_object_layout {
-    unsafe {
     fetch_constructed(object, b"Found unconstructed NumberFormatter\0")
     }
-}
 
 // ---- formatter_data.c / formatter_class.c ----
 

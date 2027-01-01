@@ -496,10 +496,8 @@ pub fn zim_Dom_CharacterData_appendData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_character_data_append_data(execute_data, return_value);
     }
-}
 fn dom_character_data_insert_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -577,18 +575,14 @@ pub fn zim_DOMCharacterData_insertData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_character_data_insert_data(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_Dom_CharacterData_insertData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_character_data_insert_data(execute_data, return_value, false_0 != 0);
     }
-}
 fn dom_character_data_delete_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -671,18 +665,14 @@ pub fn zim_DOMCharacterData_deleteData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_character_data_delete_data(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_Dom_CharacterData_deleteData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_character_data_delete_data(execute_data, return_value, false_0 != 0);
     }
-}
 fn dom_character_data_replace_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -777,18 +767,14 @@ pub fn zim_DOMCharacterData_replaceData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_character_data_replace_data(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_Dom_CharacterData_replaceData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_character_data_replace_data(execute_data, return_value, false_0 != 0);
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

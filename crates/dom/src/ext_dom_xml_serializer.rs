@@ -710,10 +710,8 @@ fn dom_xml_local_prefix_map_contains(
     mut prefix: *const xmlChar,
     mut prefix_len: size_t,
 ) -> bool {
-    unsafe {
     return !dom_xml_local_prefix_map_find(map, prefix, prefix_len).is_null();
     }
-}
 fn dom_xml_ns_prefix_map_add(
     mut map: *mut dom_xml_ns_prefix_map,
     mut prefix: *const xmlChar,

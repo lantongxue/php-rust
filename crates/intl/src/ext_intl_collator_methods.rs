@@ -1261,18 +1261,14 @@ pub fn zif_collator_sort(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     collator_sort_internal(true, execute_data, return_value);
     }
-}
 pub fn zif_collator_asort(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     collator_sort_internal(false, execute_data, return_value);
     }
-}
 
 #[repr(C)]
 struct CollatorSortKeyIndex {

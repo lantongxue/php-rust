@@ -923,14 +923,12 @@ fn XXH_swap32(mut x: xxh_u32) -> xxh_u32 {
 }
 #[inline(always)]
 fn XXH_readLE32(mut ptr: *const ::core::ffi::c_void) -> xxh_u32 {
-    unsafe {
     return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
         XXH_read32(ptr)
     } else {
         XXH_swap32(XXH_read32(ptr))
     };
     }
-}
 pub const XXH_PRIME32_1: ::core::ffi::c_uint = 0x9e3779b1 as ::core::ffi::c_uint;
 pub const XXH_PRIME32_2: ::core::ffi::c_uint = 0x85ebca77 as ::core::ffi::c_uint;
 pub const XXH_PRIME32_3: ::core::ffi::c_uint = 0xc2b2ae3d as ::core::ffi::c_uint;
@@ -967,14 +965,12 @@ fn XXH_swap64(mut x: xxh_u64) -> xxh_u64 {
 }
 #[inline(always)]
 fn XXH_readLE64(mut ptr: *const ::core::ffi::c_void) -> xxh_u64 {
-    unsafe {
     return if php_zend_type_core::value_is_nonzero(XXH_CPU_LITTLE_ENDIAN) {
         XXH_read64(ptr)
     } else {
         XXH_swap64(XXH_read64(ptr))
     };
     }
-}
 pub const XXH_PRIME64_1: ::core::ffi::c_ulonglong = 0x9e3779b185ebca87 as ::core::ffi::c_ulonglong;
 pub const XXH_PRIME64_2: ::core::ffi::c_ulonglong = 0xc2b2ae3d27d4eb4f as ::core::ffi::c_ulonglong;
 pub const XXH_PRIME64_3: ::core::ffi::c_ulonglong = 0x165667b19e3779f9 as ::core::ffi::c_ulonglong;
@@ -1907,7 +1903,6 @@ fn XXH_INLINE_XXH3_64bits_reset_withSecret(
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(statePtr.is_null()) {
         return XXH_NAMESPACEXXH_ERROR;
     }
@@ -1920,7 +1915,6 @@ fn XXH_INLINE_XXH3_64bits_reset_withSecret(
     }
     return XXH_NAMESPACEXXH_OK;
     }
-}
 #[inline]
 fn XXH_INLINE_XXH3_64bits_reset_withSeed(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
@@ -2871,19 +2865,15 @@ fn XXH_INLINE_XXH3_128bits_reset_withSecret(
     mut secret: *const ::core::ffi::c_void,
     mut secretSize: size_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
-    unsafe {
     return XXH_INLINE_XXH3_64bits_reset_withSecret(statePtr, secret, secretSize);
     }
-}
 #[inline]
 fn XXH_INLINE_XXH3_128bits_reset_withSeed(
     mut statePtr: *mut XXH_NAMESPACEXXH3_state_t,
     mut seed: XXH64_hash_t,
 ) -> XXH_NAMESPACEXXH_errorcode {
-    unsafe {
     return XXH_INLINE_XXH3_64bits_reset_withSeed(statePtr, seed);
     }
-}
 use self::XXH_INLINE_XXH3_64bits_update as XXH_INLINE_XXH3_128bits_update;
 #[inline]
 fn XXH_INLINE_XXH3_128bits_digest(

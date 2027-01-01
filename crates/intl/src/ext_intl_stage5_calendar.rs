@@ -20,10 +20,8 @@ pub static Calendar_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = 
 pub static GregorianCalendar_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
 pub fn calendar_ce() -> *mut zend_class_entry {
-    unsafe {
     Calendar_ce_ptr.get()
     }
-}
 
 static CALENDAR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
@@ -642,58 +640,44 @@ pub fn zif_intlcal_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     field_limit_method(execute_data, return_value, -1);
     }
-}
 pub fn zif_intlcal_get_actual_maximum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     field_limit_method(execute_data, return_value, 5); // UCAL_ACTUAL_MAXIMUM
     }
-}
 pub fn zif_intlcal_get_actual_minimum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     field_limit_method(execute_data, return_value, 4); // UCAL_ACTUAL_MINIMUM
     }
-}
 pub fn zif_intlcal_get_greatest_minimum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     field_limit_method(execute_data, return_value, 2);
     }
-}
 pub fn zif_intlcal_get_least_maximum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     field_limit_method(execute_data, return_value, 3);
     }
-}
 pub fn zif_intlcal_get_maximum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     field_limit_method(execute_data, return_value, 1);
     }
-}
 pub fn zif_intlcal_get_minimum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     field_limit_method(execute_data, return_value, 0);
     }
-}
 
 fn cal_noarg_fetch(
     execute_data: *mut zend_execute_data,
@@ -952,18 +936,14 @@ pub fn zif_intlcal_after(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     before_after(execute_data, return_value, true);
     }
-}
 pub fn zif_intlcal_before(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     before_after(execute_data, return_value, false);
     }
-}
 
 /// ICU Calendar::set(y,m,d[,h,min[,sec]]): sets only the
 /// given fields; the 5-arg form clears SECOND and
@@ -1449,14 +1429,12 @@ pub fn zif_intlcal_get_time_zone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     let co = cal_noarg_fetch(execute_data);
     if php_zend_type_core::ptr_is_absent(co.is_null()) {
         return;
     }
     timezone_object_construct(cal_zone_id(cal_handle(co)), return_value);
     }
-}
 #[no_mangle]
 
 pub fn zif_intlcal_get_type(

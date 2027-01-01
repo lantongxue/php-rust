@@ -879,18 +879,14 @@ pub fn zim_ImagickPixel_isPixelSimilarQuantum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     s_is_pixelwand_similar(execute_data, return_value, false);
     }
-}
 pub fn zim_ImagickPixel_isPixelSimilar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     s_is_pixelwand_similar(execute_data, return_value, true);
     }
-}
 pub fn zim_ImagickPixel_getColorValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

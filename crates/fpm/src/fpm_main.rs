@@ -2599,13 +2599,11 @@ fn sapi_cgi_deactivate() -> ::core::ffi::c_int {
 fn php_cgi_startup(
     mut sapi_module_0: *mut sapi_module_struct,
 ) -> ::core::ffi::c_int {
-    unsafe {
     php_c2rust_main::main_main::php_register_internal_extensions_func
         .set(Some(php_sapi::internal_extensions::php_register_internal_extensions));
     return php_module_startup(sapi_module_0, cgi_module_entry.as_ptr())
         as ::core::ffi::c_int;
     }
-}
 static cgi_sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zend_helpers::SyncCell::new({
     _sapi_module_struct {
         name: b"fpm-fcgi\0" as *const u8 as *const ::core::ffi::c_char

@@ -922,10 +922,8 @@ fn lxb_unicode_compatibility(
     mut op: *mut lxb_unicode_buffer_t,
     mut p: *mut lxb_unicode_buffer_t,
 ) {
-    unsafe {
     lxb_unicode_reorder(op, starter);
     }
-}
 fn lxb_unicode_canonical_composition(
     mut p: *mut lxb_unicode_buffer_t,
     mut end: *const lxb_unicode_buffer_t,
@@ -990,7 +988,6 @@ fn lxb_unicode_canonical_decomposition(
     mut buf: *mut *mut lxb_unicode_buffer_t,
     mut end: *mut *const lxb_unicode_buffer_t,
 ) -> *mut lxb_unicode_buffer_t {
-    unsafe {
     return lxb_unicode_decomposition(
         uc,
         cp,
@@ -1000,14 +997,12 @@ fn lxb_unicode_canonical_decomposition(
             as lxb_unicode_decomposition_type_t,
     );
     }
-}
 fn lxb_unicode_compatibility_decomposition(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cp: lxb_codepoint_t,
     mut buf: *mut *mut lxb_unicode_buffer_t,
     mut end: *mut *const lxb_unicode_buffer_t,
 ) -> *mut lxb_unicode_buffer_t {
-    unsafe {
     return lxb_unicode_decomposition(
         uc,
         cp,
@@ -1017,7 +1012,6 @@ fn lxb_unicode_compatibility_decomposition(
             as lxb_unicode_decomposition_type_t,
     );
     }
-}
 fn lxb_unicode_decomposition(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cp: lxb_codepoint_t,

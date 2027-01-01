@@ -269,13 +269,11 @@ pub fn zim_ResourceBundle___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
-    unsafe {
     let old = ctor_exceptions_on();
     let this = this_ptr(execute_data);
     rb_ctor(execute_data, this);
     ctor_exceptions_restore(old);
     }
-}
 
 pub fn zif_resourcebundle_create(
     execute_data: *mut zend_execute_data,
@@ -867,10 +865,8 @@ pub static IntlDatePatternGenerator_ce_ptr: php_zend_helpers::SyncCell<*mut zend
 static DTPG_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(handlers_box());
 
 fn dtpg_fetch(object: *mut zval) -> *mut intl_object_layout {
-    unsafe {
     fetch_intl_object(object)
     }
-}
 fn dtpg_free_obj(object: *mut ::core::ffi::c_void) {
     unsafe {
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
@@ -999,12 +995,10 @@ pub fn zim_IntlDatePatternGenerator___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
-    unsafe {
     let old = ctor_exceptions_on();
     dtpg_ctor(execute_data, this_ptr(execute_data));
     ctor_exceptions_restore(old);
     }
-}
 pub fn zim_IntlDatePatternGenerator_getBestPattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

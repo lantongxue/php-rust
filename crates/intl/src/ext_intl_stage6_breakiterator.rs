@@ -1452,10 +1452,8 @@ fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
     }
 }
 fn bi_iter_dtor_self(iter: *mut zend_object_iterator_layout) {
-    unsafe {
     bi_iter_destroy_it(iter);
     }
-}
 
 static BI_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
     zend_object_iterator_funcs_layout {

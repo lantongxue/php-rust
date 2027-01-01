@@ -964,11 +964,9 @@ pub fn zim_CURLStringFile___construct(
     }
 }
 pub fn curlfile_register_class() {
-    unsafe {
     curl_CURLFile_class.set(register_class_CURLFile());
     curl_CURLStringFile_class.set(register_class_CURLStringFile());
     }
-}
 static arginfo_class_CURLFile___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,

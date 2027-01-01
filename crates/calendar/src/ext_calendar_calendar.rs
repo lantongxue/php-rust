@@ -383,11 +383,9 @@ pub fn zm_startup_calendar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     register_calendar_symbols(module_number);
     return SUCCESS;
     }
-}
 pub fn zm_info_calendar(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();

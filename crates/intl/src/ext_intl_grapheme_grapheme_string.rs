@@ -788,20 +788,16 @@ pub fn zif_grapheme_strstr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     strstr_common_handler(execute_data, return_value, 0);
     }
-}
 
 /// PHP_FUNCTION(grapheme_stristr)
 pub fn zif_grapheme_stristr(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     strstr_common_handler(execute_data, return_value, 1);
     }
-}
 
 // grapheme_extract iterators (operate on UTF-8 UText positions)
 fn grapheme_extract_charcount_iter(

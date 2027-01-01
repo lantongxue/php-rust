@@ -1318,23 +1318,19 @@ pub fn try_assign_ref_bool(zv: *mut zval, value: bool) {
 
 /// hasThis(): execute_data This is object.
 pub fn has_this(execute_data: *mut zend_execute_data) -> bool {
-    unsafe {
     !this_ptr(execute_data).is_null()
     }
-}
 
 /// Argument position helper: method arg n (1-based in method)
 /// is n, in function form n+1 (object first). Upstream macros
 /// take zpp position (function form) and subtract when hasThis.
 pub fn arg_pos(execute_data: *mut zend_execute_data, zpp_pos: u32) -> u32 {
-    unsafe {
     if has_this(execute_data) {
         zpp_pos - 1
     } else {
         zpp_pos
     }
     }
-}
 
 pub fn value_error_out_of_bound(
     execute_data: *mut zend_execute_data,
@@ -1443,10 +1439,8 @@ pub fn zend_call_method_with_0_params(
     method_name: *const ::core::ffi::c_char,
     retval: *mut zval,
 ) -> *mut zval {
-    unsafe {
     call_method_impl(obj, ce, method_name, retval, ::core::ptr::null_mut(), 0)
     }
-}
 pub fn zend_call_method_with_1_params(
     obj: *mut ::core::ffi::c_void,
     ce: *mut zend_class_entry,
@@ -1455,10 +1449,8 @@ pub fn zend_call_method_with_1_params(
     retval: *mut zval,
     param1: *mut zval,
 ) -> *mut zval {
-    unsafe {
     call_method_impl(obj, ce, method_name, retval, param1, 1)
     }
-}
 
 pub fn zend_call_known_instance_method_with_2_params(
     fn_: *mut ::core::ffi::c_void,

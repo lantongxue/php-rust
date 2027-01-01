@@ -1805,10 +1805,8 @@ pub fn zif_datefmt_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     parse_common(execute_data, return_value, false, false, None);
     }
-}
 
 pub fn zim_IntlDateFormatter_parseToCalendar(
     execute_data: *mut zend_execute_data,
@@ -1952,10 +1950,8 @@ pub fn zif_datefmt_localtime(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     parse_common(execute_data, return_value, false, true, None);
     }
-}
 
 // ---- error code/message (no constructed check) ----
 #[no_mangle]

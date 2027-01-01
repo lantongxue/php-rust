@@ -870,12 +870,10 @@ pub fn zm_shutdown_miconv(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     php_iconv_stream_filter_unregister_factory();
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 pub fn zm_info_miconv(mut zend_module: *mut zend_module_entry) {
     unsafe {
     let mut iconv_impl: *const zval = ::core::ptr::null::<zval>();
@@ -5491,7 +5489,6 @@ fn php_iconv_stream_filter_register_factory() -> php_iconv_err_t {
     }
 }
 fn php_iconv_stream_filter_unregister_factory() -> php_iconv_err_t {
-    unsafe {
     if FAILURE as ::core::ffi::c_int
         == php_stream_filter_unregister_factory(php_iconv_stream_filter_ops.label)
             as ::core::ffi::c_int
@@ -5500,7 +5497,6 @@ fn php_iconv_stream_filter_unregister_factory() -> php_iconv_err_t {
     }
     return PHP_ICONV_ERR_SUCCESS;
     }
-}
 pub const PHP_ICONV_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const ICONV_ASCII_ENCODING: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"ASCII\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ICONV_UCS4_ENCODING: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"UCS-4LE\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

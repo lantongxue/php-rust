@@ -37,10 +37,8 @@ fn conv_from_zo(zo: *mut ::core::ffi::c_void) -> *mut converter_layout {
     (zo as *mut u8).wrapping_sub(CONV_ZO_OFFSET) as *mut converter_layout
 }
 fn conv_fetch(object: *mut zval) -> *mut converter_layout {
-    unsafe {
     conv_from_zo(obj_of_zval(object))
     }
-}
 fn conv_err(obj: *mut converter_layout) -> *mut intl_error_layout {
     unsafe {
     if php_zend_type_core::ptr_is_absent(obj.is_null()) {
@@ -176,7 +174,6 @@ pub fn zim_UConverter_fromUCallback(
 
 /// php_converter_check_limits
 fn check_limits(obj: *mut converter_layout, available: i64, needed: i64) -> bool {
-    unsafe {
     if available < needed {
         let msg = format!(
             "Buffer overrun {} bytes needed, {} available",
@@ -187,7 +184,6 @@ fn check_limits(obj: *mut converter_layout, available: i64, needed: i64) -> bool
     }
     true
     }
-}
 
 /// U8_NEXT equivalent: decode one codepoint (ICU semantics:
 /// invalid sequences yield the negative error codepoint).
@@ -651,18 +647,14 @@ pub fn zim_UConverter_setSourceEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     do_set_encoding(execute_data, return_value, true);
     }
-}
 pub fn zim_UConverter_setDestinationEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     do_set_encoding(execute_data, return_value, false);
     }
-}
 
 fn do_get_encoding(
     execute_data: *mut zend_execute_data,
@@ -697,18 +689,14 @@ pub fn zim_UConverter_getSourceEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     do_get_encoding(execute_data, return_value, true);
     }
-}
 pub fn zim_UConverter_getDestinationEncoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     do_get_encoding(execute_data, return_value, false);
     }
-}
 
 fn do_get_type(
     execute_data: *mut zend_execute_data,
@@ -743,18 +731,14 @@ pub fn zim_UConverter_getSourceType(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     do_get_type(execute_data, return_value, true);
     }
-}
 pub fn zim_UConverter_getDestinationType(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     do_get_type(execute_data, return_value, false);
     }
-}
 
 pub fn zim_UConverter___construct(
     execute_data: *mut zend_execute_data,

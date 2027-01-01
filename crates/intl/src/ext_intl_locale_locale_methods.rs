@@ -191,7 +191,6 @@ fn is_id_separator(a: u8) -> bool {
 
 // findOffset
 fn find_offset(list: &[&[u8]], key: *const ::core::ffi::c_char) -> i16 {
-    unsafe {
     for (i, item) in list.iter().enumerate() {
         if libc_strcasecmp(key, cstr(item)) == 0 {
             return i as i16;
@@ -199,7 +198,6 @@ fn find_offset(list: &[&[u8]], key: *const ::core::ffi::c_char) -> i16 {
     }
     -1
     }
-}
 
 // getPreferredTag
 fn get_preferred_tag(gf_tag: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char {
@@ -487,37 +485,29 @@ pub fn zif_locale_get_script(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     get_icu_value_src_php(LOC_SCRIPT_TAG, execute_data, return_value);
     }
-}
 /// PHP_FUNCTION(locale_get_region)
 pub fn zif_locale_get_region(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     get_icu_value_src_php(LOC_REGION_TAG, execute_data, return_value);
     }
-}
 /// PHP_FUNCTION(locale_get_primary_language)
 pub fn zif_locale_get_primary_language(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     get_icu_value_src_php(LOC_LANG_TAG, execute_data, return_value);
     }
-}
 /// PHP_FUNCTION(locale_canonicalize)
 pub fn zif_locale_canonicalize(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     get_icu_value_src_php(LOC_CANONICALIZE_TAG, execute_data, return_value);
     }
-}
 
 // get_icu_disp_value_src_php
 fn get_icu_disp_value_src_php(
@@ -656,46 +646,36 @@ pub fn zif_locale_get_display_name(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     get_icu_disp_value_src_php(DISP_NAME, execute_data, return_value);
     }
-}
 /// PHP_FUNCTION(locale_get_display_language)
 pub fn zif_locale_get_display_language(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     get_icu_disp_value_src_php(LOC_LANG_TAG, execute_data, return_value);
     }
-}
 /// PHP_FUNCTION(locale_get_display_script)
 pub fn zif_locale_get_display_script(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     get_icu_disp_value_src_php(LOC_SCRIPT_TAG, execute_data, return_value);
     }
-}
 /// PHP_FUNCTION(locale_get_display_region)
 pub fn zif_locale_get_display_region(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     get_icu_disp_value_src_php(LOC_REGION_TAG, execute_data, return_value);
     }
-}
 /// PHP_FUNCTION(locale_get_display_variant)
 pub fn zif_locale_get_display_variant(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     get_icu_disp_value_src_php(LOC_VARIANT_TAG, execute_data, return_value);
     }
-}
 
 /// PHP_FUNCTION(locale_get_keywords)
 pub fn zif_locale_get_keywords(

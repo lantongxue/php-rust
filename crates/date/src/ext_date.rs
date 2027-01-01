@@ -1730,10 +1730,8 @@ fn php_date_parse_tzfile_wrapper(
     mut tzdb: *const timelib_tzdb,
     mut dummy_error_code: *mut ::core::ffi::c_int,
 ) -> *mut timelib_tzinfo {
-    unsafe {
     return php_date_parse_tzfile(formal_tzname, tzdb);
     }
-}
 fn OnUpdate_date_timezone(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -3067,18 +3065,14 @@ pub fn zif_date(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_date(execute_data, return_value, true);
     }
-}
 pub fn zif_gmdate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_date(execute_data, return_value, false);
     }
-}
 pub fn zif_idate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3749,18 +3743,14 @@ pub fn zif_mktime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_mktime(execute_data, return_value, false);
     }
-}
 pub fn zif_gmmktime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_mktime(execute_data, return_value, true);
     }
-}
 pub fn zif_checkdate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4128,18 +4118,14 @@ pub fn zif_strftime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_strftime(execute_data, return_value, false);
     }
-}
 pub fn zif_gmstrftime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_strftime(execute_data, return_value, true);
     }
-}
 pub fn zif_time(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15762,18 +15748,14 @@ pub fn zif_date_sunrise(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_date_sunrise_sunset(execute_data, return_value, false);
     }
-}
 pub fn zif_date_sunset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_do_date_sunrise_sunset(execute_data, return_value, true);
     }
-}
 pub fn zif_date_sun_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

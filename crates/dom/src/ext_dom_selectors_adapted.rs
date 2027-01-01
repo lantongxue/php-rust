@@ -1152,13 +1152,11 @@ fn lxb_selectors_close(
     mut entry: *mut lxb_selectors_entry_t,
     mut node: *const xmlNode,
 ) -> *const xmlNode {
-    unsafe {
     if lxb_selectors_match(selectors, entry, node) {
         return node;
     }
     return ::core::ptr::null::<xmlNode>();
     }
-}
 use self::lxb_selectors_close as lxb_selectors_close_forward;
 #[inline]
 fn lxb_selectors_child(

@@ -4038,11 +4038,9 @@ fn zm_shutdown_bcmath(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 fn zm_info_bcmath(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();
@@ -6291,18 +6289,14 @@ pub fn zif_bcfloor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcfloor_or_bcceil(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zif_bcceil(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcfloor_or_bcceil(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zif_bcround(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7979,50 +7973,38 @@ pub fn zim_BcMath_Number_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcmath_number_calc_method(execute_data, return_value, ZEND_ADD as uint8_t);
     }
-}
 pub fn zim_BcMath_Number_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcmath_number_calc_method(execute_data, return_value, ZEND_SUB as uint8_t);
     }
-}
 pub fn zim_BcMath_Number_mul(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcmath_number_calc_method(execute_data, return_value, ZEND_MUL as uint8_t);
     }
-}
 pub fn zim_BcMath_Number_div(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcmath_number_calc_method(execute_data, return_value, ZEND_DIV as uint8_t);
     }
-}
 pub fn zim_BcMath_Number_mod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcmath_number_calc_method(execute_data, return_value, ZEND_MOD as uint8_t);
     }
-}
 pub fn zim_BcMath_Number_pow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcmath_number_calc_method(execute_data, return_value, ZEND_POW as uint8_t);
     }
-}
 pub fn zim_BcMath_Number_divmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8856,18 +8838,14 @@ pub fn zim_BcMath_Number_floor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcmath_number_floor_or_ceil(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_BcMath_Number_ceil(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     bcmath_number_floor_or_ceil(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_BcMath_Number_round(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

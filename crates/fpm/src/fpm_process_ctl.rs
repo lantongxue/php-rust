@@ -196,13 +196,11 @@ fn fpm_pctl_action(
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     fpm_pctl(
         FPM_PCTL_STATE_UNSPECIFIED as ::core::ffi::c_int,
         FPM_PCTL_ACTION_TIMEOUT as ::core::ffi::c_int,
     );
     }
-}
 fn fpm_pctl_timeout_set(
     mut sec: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -440,7 +438,6 @@ fn fpm_pctl_exec() {
     }
 }
 fn fpm_pctl_action_last() {
-    unsafe {
     match fpm_state.get() {
         2 => {
             fpm_pctl_exec();
@@ -451,7 +448,6 @@ fn fpm_pctl_action_last() {
         _ => {}
     };
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn fpm_pctl_kill(
     mut pid: pid_t,

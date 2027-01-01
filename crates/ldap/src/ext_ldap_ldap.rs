@@ -4962,26 +4962,20 @@ pub fn zif_ldap_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_search(execute_data, return_value, LDAP_SCOPE_BASE);
     }
-}
 pub fn zif_ldap_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_search(execute_data, return_value, LDAP_SCOPE_ONELEVEL);
     }
-}
 pub fn zif_ldap_search(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_search(execute_data, return_value, LDAP_SCOPE_SUBTREE);
     }
-}
 pub fn zif_ldap_free_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6708,66 +6702,50 @@ pub fn zif_ldap_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_modify(execute_data, return_value, PHP_LD_FULL_ADD, false_0 != 0);
     }
-}
 pub fn zif_ldap_add_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_modify(execute_data, return_value, PHP_LD_FULL_ADD, true_0 != 0);
     }
-}
 pub fn zif_ldap_mod_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_REPLACE, false_0 != 0);
     }
-}
 pub fn zif_ldap_mod_replace_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_REPLACE, true_0 != 0);
     }
-}
 pub fn zif_ldap_mod_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_ADD, false_0 != 0);
     }
-}
 pub fn zif_ldap_mod_add_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_ADD, true_0 != 0);
     }
-}
 pub fn zif_ldap_mod_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_DELETE, false_0 != 0);
     }
-}
 pub fn zif_ldap_mod_del_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_modify(execute_data, return_value, LDAP_MOD_DELETE, true_0 != 0);
     }
-}
 fn php_ldap_do_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6890,18 +6868,14 @@ pub fn zif_ldap_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_delete(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zif_ldap_delete_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_delete(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zif_ldap_modify_batch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8976,18 +8950,14 @@ pub fn zif_ldap_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_rename(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zif_ldap_rename_ext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_do_rename(execute_data, return_value, true_0 != 0);
     }
-}
 fn _php_ldap_tls_newctx(mut ld: *mut LDAP) -> ::core::ffi::c_int {
     unsafe {
     let mut val: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -9942,18 +9912,14 @@ pub fn zif_ldap_exop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_exop(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zif_ldap_exop_sync(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_ldap_exop(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zif_ldap_exop_passwd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

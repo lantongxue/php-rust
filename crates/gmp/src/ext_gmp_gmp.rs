@@ -834,7 +834,6 @@ fn gmp_zend_parse_arg_into_mpz(
     mut destination_mpz_ptr: *mut mpz_ptr,
     mut arg_num: uint32_t,
 ) -> bool {
-    unsafe {
     return gmp_zend_parse_arg_into_mpz_ex(
         arg,
         destination_mpz_ptr,
@@ -842,7 +841,6 @@ fn gmp_zend_parse_arg_into_mpz(
         false_0 != 0,
     );
     }
-}
 fn gmp_free_object_storage(mut obj: *mut zend_object) {
     unsafe {
     let mut intern: *mut gmp_object = php_gmp_object_from_zend_object(obj);

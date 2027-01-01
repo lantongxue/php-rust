@@ -2124,18 +2124,14 @@ pub fn zim_DOMDocument_createProcessingInstruction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_create_processing_instruction(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_Dom_Document_createProcessingInstruction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_create_processing_instruction(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_DOMDocument_createAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2486,22 +2482,18 @@ pub fn zim_Dom_Document_importNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_modern_document_import_node(
         execute_data,
         return_value,
         dom_modern_node_class_entry.get(),
     );
     }
-}
 pub fn zim_Dom_Document_importLegacyNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_modern_document_import_node(execute_data, return_value, dom_node_class_entry.get());
     }
-}
 pub fn zim_DOMDocument_createElementNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3324,18 +3316,14 @@ pub fn zim_DOMDocument_adoptNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_adopt_node(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_Dom_Document_adoptNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_adopt_node(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_DOMDocument_normalizeDocument(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3765,22 +3753,18 @@ pub fn zim_DOMDocument_load(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_parse_document(execute_data, return_value, DOM_LOAD_FILE as ::core::ffi::c_int);
     }
-}
 pub fn zim_DOMDocument_loadXML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_parse_document(
         execute_data,
         return_value,
         DOM_LOAD_STRING as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_DOMDocument_save(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3975,18 +3959,14 @@ pub fn zim_DOMDocument_saveXML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_save_xml(execute_data, return_value, dom_node_class_entry.get());
     }
-}
 pub fn zim_Dom_XMLDocument_saveXml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_save_xml(execute_data, return_value, dom_modern_node_class_entry.get());
     }
-}
 fn dom_xinclude_strip_references_for_attributes(
     mut basep: xmlNodePtr,
 ) {
@@ -4599,26 +4579,22 @@ pub fn zim_DOMDocument_schemaValidate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_schema_validate(
         execute_data,
         return_value,
         DOM_LOAD_FILE as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_DOMDocument_schemaValidateSource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_schema_validate(
         execute_data,
         return_value,
         DOM_LOAD_STRING as ::core::ffi::c_int,
     );
     }
-}
 fn dom_document_relaxNG_validate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4839,26 +4815,22 @@ pub fn zim_DOMDocument_relaxNGValidate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_relaxNG_validate(
         execute_data,
         return_value,
         DOM_LOAD_FILE as ::core::ffi::c_int,
     );
     }
-}
 pub fn zim_DOMDocument_relaxNGValidateSource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_relaxNG_validate(
         execute_data,
         return_value,
         DOM_LOAD_STRING as ::core::ffi::c_int,
     );
     }
-}
 fn dom_load_html(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4961,18 +4933,14 @@ pub fn zim_DOMDocument_loadHTMLFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_load_html(execute_data, return_value, DOM_LOAD_FILE as ::core::ffi::c_int);
     }
-}
 pub fn zim_DOMDocument_loadHTML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_load_html(execute_data, return_value, DOM_LOAD_STRING as ::core::ffi::c_int);
     }
-}
 pub fn zim_DOMDocument_saveHTMLFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5267,18 +5235,14 @@ pub fn zim_DOMDocument_registerNodeClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_register_node_class(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_Dom_Document_registerNodeClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_document_register_node_class(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_DOMDocument_replaceChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

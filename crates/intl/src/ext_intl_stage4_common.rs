@@ -140,12 +140,10 @@ pub fn zval_get_tmp_string(op: *mut zval) -> (*mut zend_string, *mut zend_string
     }
 }
 pub fn zend_tmp_string_release(tmp: *mut zend_string) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp, false);
     }
     }
-}
 
 /// ZEND_TRY_ASSIGN_REF_NEW_STR(zv, str)
 pub fn try_assign_ref_new_str(zv: *mut zval, str_: *mut zend_string) {

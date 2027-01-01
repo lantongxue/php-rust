@@ -829,18 +829,14 @@ fn dom_xpath_ext_function_string_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
-    unsafe {
     dom_xpath_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_STRING);
     }
-}
 fn dom_xpath_ext_function_object_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
-    unsafe {
     dom_xpath_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_NODESET);
     }
-}
 fn dom_xpath_ext_function_trampoline(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
@@ -957,22 +953,18 @@ pub fn zim_DOMXPath___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_xpath_construct(execute_data, return_value, dom_document_class_entry.get());
     }
-}
 pub fn zim_Dom_XPath___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_xpath_construct(
         execute_data,
         return_value,
         dom_abstract_base_document_class_entry.get(),
     );
     }
-}
 pub fn dom_xpath_document_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -1388,34 +1380,26 @@ pub fn zim_DOMXPath_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_QUERY, false_0 != 0);
     }
-}
 pub fn zim_Dom_XPath_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_QUERY, true_0 != 0);
     }
-}
 pub fn zim_DOMXPath_evaluate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_EVALUATE, false_0 != 0);
     }
-}
 pub fn zim_Dom_XPath_evaluate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_EVALUATE, true_0 != 0);
     }
-}
 pub fn zim_DOMXPath_registerPhpFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

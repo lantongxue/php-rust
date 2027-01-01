@@ -2676,18 +2676,14 @@ pub fn zif_dba_popen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_dba_open(execute_data, return_value, true);
     }
-}
 pub fn zif_dba_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_dba_open(execute_data, return_value, false);
     }
-}
 pub fn zif_dba_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3664,18 +3660,14 @@ pub fn zif_dba_insert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_dba_update(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_dba_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_dba_update(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_dba_optimize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -304,10 +304,8 @@ pub fn array_init(rv: *mut zval) {
     }
 }
 pub fn retval_empty_array(rv: *mut zval) {
-    unsafe {
     array_init(rv);
     }
-}
 
 /// add_assoc_string(arg, key, str)
 pub fn add_assoc_string(

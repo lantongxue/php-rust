@@ -1510,7 +1510,6 @@ static zend_ffi_type_fn: php_zend_helpers::SyncCell<zend_internal_function> = ph
 });
 #[inline(always)]
 fn zend_ffi_type_dtor(mut type_0: *mut zend_ffi_type) {
-    unsafe {
     if (type_0 as uintptr_t
         & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uintptr_t != 0)
     {
@@ -1518,7 +1517,6 @@ fn zend_ffi_type_dtor(mut type_0: *mut zend_ffi_type) {
         return;
     }
     }
-}
 #[inline(always)]
 fn zend_ffi_object_init(
     mut object: *mut zend_object,
@@ -15833,49 +15831,39 @@ fn zend_ffi_use_after_free() {
 fn zend_ffi_free_clone_obj(
     mut obj: *mut zend_object,
 ) -> *mut zend_object {
-    unsafe {
     zend_ffi_use_after_free();
     return ::core::ptr::null_mut::<zend_object>();
     }
-}
 fn zend_ffi_free_read_dimension(
     mut obj: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    unsafe {
     zend_ffi_use_after_free();
     return ::core::ptr::null_mut::<zval>();
     }
-}
 fn zend_ffi_free_write_dimension(
     mut obj: *mut zend_object,
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
-    unsafe {
     zend_ffi_use_after_free();
     }
-}
 fn zend_ffi_free_has_dimension(
     mut obj: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     zend_ffi_use_after_free();
     return 0 as ::core::ffi::c_int;
     }
-}
 fn zend_ffi_free_unset_dimension(
     mut obj: *mut zend_object,
     mut offset: *mut zval,
 ) {
-    unsafe {
     zend_ffi_use_after_free();
     }
-}
 fn zend_ffi_free_read_property(
     mut obj: *mut zend_object,
     mut member: *mut zend_string,
@@ -15894,40 +15882,32 @@ fn zend_ffi_free_write_property(
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
-    unsafe {
     zend_ffi_use_after_free();
     return value;
     }
-}
 fn zend_ffi_free_has_property(
     mut obj: *mut zend_object,
     mut member: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
-    unsafe {
     zend_ffi_use_after_free();
     return 0 as ::core::ffi::c_int;
     }
-}
 fn zend_ffi_free_unset_property(
     mut obj: *mut zend_object,
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     zend_ffi_use_after_free();
     }
-}
 fn zend_ffi_free_get_debug_info(
     mut obj: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     zend_ffi_use_after_free();
     return ::core::ptr::null_mut::<HashTable>();
     }
-}
 fn OnUpdateFFIEnable(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,

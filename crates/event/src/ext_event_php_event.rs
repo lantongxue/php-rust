@@ -1418,10 +1418,8 @@ fn free_prop_handler(mut el: *mut zval) {
     }
 }
 fn php_event_event_dtor_obj(mut object: *mut zend_object) {
-    unsafe {
     zend_objects_destroy_object(object);
     }
-}
 use self::php_event_event_dtor_obj as php_event_base_dtor_obj;
 use self::php_event_event_dtor_obj as php_event_config_dtor_obj;
 fn php_event_bevent_dtor_obj(mut object: *mut zend_object) {
@@ -1745,10 +1743,8 @@ use self::php_event_event_dtor_obj as php_event_ssl_context_dtor_obj;
 fn event_zend_objects_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return zend_objects_new(ce);
     }
-}
 fn event_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {

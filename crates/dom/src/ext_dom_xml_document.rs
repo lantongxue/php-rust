@@ -802,18 +802,14 @@ pub fn zim_Dom_XMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     load_from_helper(execute_data, return_value, DOM_LOAD_STRING as ::core::ffi::c_int);
     }
-}
 pub fn zim_Dom_XMLDocument_createFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     load_from_helper(execute_data, return_value, DOM_LOAD_FILE as ::core::ffi::c_int);
     }
-}
 use crate::ext_dom_inner_outer_html_mixin::dom_write_smart_str as php_new_dom_write_smart_str;
 fn get_private_data_from_node(
     mut node: xmlNodePtr,
@@ -892,7 +888,6 @@ extern "C" fn php_new_dom_dump_node_to_str(
     mut format: bool,
     mut encoding: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
-    unsafe {
     return php_new_dom_dump_node_to_str_ex(
         node,
         0 as ::core::ffi::c_int,
@@ -900,7 +895,6 @@ extern "C" fn php_new_dom_dump_node_to_str(
         encoding,
     );
     }
-}
 extern "C" fn php_new_dom_dump_doc_to_str(
     mut doc: xmlDocPtr,
     mut options: ::core::ffi::c_int,
@@ -969,7 +963,6 @@ extern "C" fn php_new_dom_dump_doc_to_file(
     mut format: bool,
     mut encoding: *const ::core::ffi::c_char,
 ) -> zend_long {
-    unsafe {
     return php_new_dom_dump_node_to_file(
         filename,
         doc,
@@ -978,7 +971,6 @@ extern "C" fn php_new_dom_dump_doc_to_file(
         encoding,
     );
     }
-}
 static php_new_dom_default_document_handlers: php_zend_helpers::SyncStatic<php_libxml_document_handlers> = php_zend_helpers::SyncStatic({
     php_libxml_document_handlers {
         dump_node_to_str: Some(

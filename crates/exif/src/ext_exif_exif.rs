@@ -5269,10 +5269,8 @@ fn php_ifd_get16s(
     mut value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_short {
-    unsafe {
     return php_ifd_get16u(value, motorola_intel) as ::core::ffi::c_short;
     }
-}
 fn php_ifd_get32u(
     mut void_value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
@@ -5299,11 +5297,9 @@ fn php_ifd_get32s(
     mut value: *mut ::core::ffi::c_void,
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uint {
-    unsafe {
     return php_ifd_get32u(value, motorola_intel) as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     }
-}
 fn php_ifd_set16u(
     mut data: *mut ::core::ffi::c_char,
     mut value: ::core::ffi::c_uint,

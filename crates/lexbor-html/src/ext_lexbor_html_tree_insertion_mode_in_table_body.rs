@@ -634,10 +634,8 @@ fn lxb_html_tree_insertion_mode_in_table_body_anything_else_closed(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
     return lxb_html_tree_insertion_mode_in_table_body_anything_else(tree, token);
     }
-}
 #[no_mangle]
 pub unsafe fn lxb_html_tree_insertion_mode_in_table_body(
     mut tree: *mut lxb_html_tree_t,

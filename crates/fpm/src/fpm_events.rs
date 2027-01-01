@@ -104,20 +104,16 @@ fn fpm_event_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     fpm_event_queue_destroy(fpm_event_queue_timer.as_ptr());
     fpm_event_queue_destroy(fpm_event_queue_fd.as_ptr());
     }
-}
 fn fpm_postponed_children_bury(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     fpm_children_bury();
     }
-}
 fn fpm_got_signal(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,

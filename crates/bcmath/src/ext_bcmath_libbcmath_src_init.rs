@@ -180,10 +180,8 @@ pub fn _bc_new_num_nonzeroed_ex(
     mut scale: size_t,
     mut persistent: bool,
 ) -> bc_num {
-    unsafe {
     return _bc_new_num_nonzeroed_ex_internal(length, scale, persistent);
     }
-}
 pub fn _bc_free_num_ex(mut num: *mut bc_num, mut persistent: bool) {
     unsafe {
     if php_zend_type_core::ptr_is_absent((*num).is_null()) {

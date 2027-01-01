@@ -3019,10 +3019,8 @@ fn dom_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     return dom_get_debug_info_helper(object, is_temp);
     }
-}
 pub fn php_dom_export_node(
     mut object: *mut zval,
 ) -> *mut ::core::ffi::c_void {
@@ -3117,18 +3115,14 @@ pub fn zif_dom_import_simplexml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_import_simplexml_common(execute_data, return_value, PHP_LIBXML_CLASS_LEGACY);
     }
-}
 pub fn zif_Dom_import_simplexml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_import_simplexml_common(execute_data, return_value, PHP_LIBXML_CLASS_MODERN);
     }
-}
 pub fn php_dom_update_document_after_clone(
     mut original: *mut dom_object,
     mut original_node: xmlNodePtr,

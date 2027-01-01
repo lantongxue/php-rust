@@ -384,10 +384,8 @@ fn smart_str_extend(
     mut dest: *mut smart_str,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     return smart_str_extend_ex(dest, length, false_0 != 0);
     }
-}
 use php_zend_helpers::smart_str_appendc_ex;
 
 use php_zend_helpers::smart_str_fappendl_ex;

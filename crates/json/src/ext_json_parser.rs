@@ -1646,13 +1646,11 @@ fn php_json_parser_array_create(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if !_array_finit(array, 0 as size_t) {
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn php_json_parser_array_append(
     mut parser: *mut php_json_parser,
     mut array: *mut zval,

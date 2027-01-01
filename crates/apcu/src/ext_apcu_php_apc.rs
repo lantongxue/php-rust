@@ -2014,18 +2014,14 @@ pub fn zif_apcu_store(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     apc_store_helper(execute_data, return_value, false);
     }
-}
 pub fn zif_apcu_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     apc_store_helper(execute_data, return_value, true);
     }
-}
 fn php_inc_updater(
     mut cache: *mut apc_cache_t,
     mut entry: *mut zend_long,

@@ -2008,7 +2008,6 @@ pub fn igbinary_unserialize(
     mut buf_len: size_t,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return igbinary_unserialize_with_options(
         buf,
         buf_len,
@@ -2017,7 +2016,6 @@ pub fn igbinary_unserialize(
         -(1 as ::core::ffi::c_int) as zend_long,
     );
     }
-}
 fn igbinary_unserialize_with_options(
     mut buf: *const uint8_t,
     mut buf_len: size_t,
@@ -3071,19 +3069,16 @@ fn igbinary_serialize8_and_64(
 fn igbinary_serialize_null(
     mut igsd: *mut igbinary_serialize_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return igbinary_serialize8(
         igsd,
         igbinary_type_null as ::core::ffi::c_int as uint8_t,
     );
     }
-}
 #[inline(always)]
 fn igbinary_serialize_bool(
     mut igsd: *mut igbinary_serialize_data,
     mut b: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return igbinary_serialize8(
         igsd,
         (if b != 0 {
@@ -3093,13 +3088,11 @@ fn igbinary_serialize_bool(
         }) as uint8_t,
     );
     }
-}
 #[inline(always)]
 fn igbinary_serialize_long(
     mut igsd: *mut igbinary_serialize_data,
     mut l: zend_long,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let enc = crate::igbinary_core::encode_long(l);
     let rc = match enc.width {
         1 => igbinary_serialize8_and_8(igsd, enc.type_code, enc.magnitude as uint8_t),
@@ -3112,7 +3105,6 @@ fn igbinary_serialize_long(
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 #[inline(always)]
 fn igbinary_serialize_double(
     mut igsd: *mut igbinary_serialize_data,

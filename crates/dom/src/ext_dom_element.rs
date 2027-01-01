@@ -2140,7 +2140,6 @@ pub fn zim_DOMElement_setAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_set_attribute_node_common(
         execute_data,
         return_value,
@@ -2148,7 +2147,6 @@ pub fn zim_DOMElement_setAttributeNode(
         false_0 != 0,
     );
     }
-}
 fn dom_element_remove_attribute_node(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2273,22 +2271,18 @@ pub fn zim_DOMElement_removeAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_remove_attribute_node(execute_data, return_value, dom_attr_class_entry.get());
     }
-}
 pub fn zim_Dom_Element_removeAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_remove_attribute_node(
         execute_data,
         return_value,
         dom_modern_attr_class_entry.get(),
     );
     }
-}
 fn dom_element_get_elements_by_tag_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2338,26 +2332,22 @@ pub fn zim_DOMElement_getElementsByTagName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_get_elements_by_tag_name(
         execute_data,
         return_value,
         dom_nodelist_class_entry.get(),
     );
     }
-}
 pub fn zim_Dom_Element_getElementsByTagName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_get_elements_by_tag_name(
         execute_data,
         return_value,
         dom_html_collection_class_entry.get(),
     );
     }
-}
 pub fn zim_Dom_Element_getElementsByClassName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3175,7 +3165,6 @@ pub fn zim_DOMElement_setAttributeNodeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_set_attribute_node_common(
         execute_data,
         return_value,
@@ -3183,12 +3172,10 @@ pub fn zim_DOMElement_setAttributeNodeNS(
         false_0 != 0,
     );
     }
-}
 pub fn zim_Dom_Element_setAttributeNodeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_set_attribute_node_common(
         execute_data,
         return_value,
@@ -3196,7 +3183,6 @@ pub fn zim_Dom_Element_setAttributeNodeNS(
         true_0 != 0,
     );
     }
-}
 fn dom_element_get_elements_by_tag_name_ns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3258,26 +3244,22 @@ pub fn zim_DOMElement_getElementsByTagNameNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_get_elements_by_tag_name_ns(
         execute_data,
         return_value,
         dom_nodelist_class_entry.get(),
     );
     }
-}
 pub fn zim_Dom_Element_getElementsByTagNameNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_get_elements_by_tag_name_ns(
         execute_data,
         return_value,
         dom_html_collection_class_entry.get(),
     );
     }
-}
 pub fn zim_DOMElement_hasAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3523,18 +3505,14 @@ pub fn zim_DOMElement_setIdAttributeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_set_id_attribute_ns(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_Dom_Element_setIdAttributeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_set_id_attribute_ns(execute_data, return_value, true_0 != 0);
     }
-}
 fn dom_element_set_id_attribute_node(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3590,22 +3568,18 @@ pub fn zim_DOMElement_setIdAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_set_id_attribute_node(execute_data, return_value, dom_attr_class_entry.get());
     }
-}
 pub fn zim_Dom_Element_setIdAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_element_set_id_attribute_node(
         execute_data,
         return_value,
         dom_modern_attr_class_entry.get(),
     );
     }
-}
 pub fn zim_DOMElement_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5114,18 +5088,14 @@ pub fn zim_Dom_Element_querySelector(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_dom_dispatch_query_selector(execute_data, return_value, false_0 != 0);
     }
-}
 pub fn zim_Dom_Element_querySelectorAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_dom_dispatch_query_selector(execute_data, return_value, true_0 != 0);
     }
-}
 pub fn zim_Dom_Element_matches(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5904,14 +5874,12 @@ pub const DOM_XHTML_NS_URI: [::core::ffi::c_char; 29] = { const __S: &[u8; 29] =
 pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
 pub(crate) fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
-    unsafe {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_attr_class_entry.get()
     } else {
         dom_attr_class_entry.get()
     };
     }
-}
 use php_dom_helpers::dom_minimum_modification_nr_since_parsing;
 
 use crate::ext_dom_attr::dom_mark_document_cache_as_modified_since_parsing as dom_mark_document_cache_as_modified_since_parsing;

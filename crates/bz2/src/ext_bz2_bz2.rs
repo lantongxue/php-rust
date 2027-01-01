@@ -1469,26 +1469,20 @@ pub fn zif_bzerrno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_bz2_error(execute_data, return_value, PHP_BZ_ERRNO);
     }
-}
 pub fn zif_bzerrstr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_bz2_error(execute_data, return_value, PHP_BZ_ERRSTR);
     }
-}
 pub fn zif_bzerror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_bz2_error(execute_data, return_value, PHP_BZ_ERRBOTH);
     }
-}
 pub fn zif_bzcompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -10035,7 +10035,6 @@ fn skip_COMMENT(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
 }
 fn get_sym() -> ::core::ffi::c_int {
-    unsafe {
     let mut sym: ::core::ffi::c_int = 0;
     sym = get_skip_sym();
     while sym == YY_EOL || sym == YY_WS || sym == YY_ONE_LINE_COMMENT
@@ -10053,7 +10052,6 @@ fn get_sym() -> ::core::ffi::c_int {
     }
     return sym;
     }
-}
 fn check_nested_declarator_start(
     mut sym: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -10213,14 +10211,12 @@ fn check_type_name_start(
     }
 }
 fn check_ID(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
     if sym != YY_ID {
         return -(1 as ::core::ffi::c_int);
     }
     sym = get_sym();
     return sym;
     }
-}
 fn synpred_1(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     unsafe {
     let mut ret: ::core::ffi::c_int = 0;
@@ -10265,7 +10261,6 @@ fn synpred_2(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
 }
 use self::synpred_2 as synpred_3;
 fn _synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
-    unsafe {
     if sym != YY__LPAREN {
         return -(1 as ::core::ffi::c_int);
     }
@@ -10276,7 +10271,6 @@ fn _synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
     return sym;
     }
-}
 fn synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
     unsafe {
     let mut ret: ::core::ffi::c_int = 0;
@@ -11807,12 +11801,10 @@ fn parse_type_name(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
 ) -> ::core::ffi::c_int {
-    unsafe {
     sym = parse_specifier_qualifier_list(sym, dcl);
     sym = parse_abstract_declarator(sym, dcl);
     return sym;
     }
-}
 fn parse_attributes(
     mut sym: ::core::ffi::c_int,
     mut dcl: *mut zend_ffi_dcl,
@@ -12173,7 +12165,6 @@ fn parse_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
     sym = parse_assignment_expression(sym, val);
     while sym == YY__COMMA {
         sym = get_sym();
@@ -12181,16 +12172,13 @@ fn parse_expression(
     }
     return sym;
     }
-}
 fn parse_assignment_expression(
     mut sym: ::core::ffi::c_int,
     mut val: *mut zend_ffi_val,
 ) -> ::core::ffi::c_int {
-    unsafe {
     sym = parse_conditional_expression(sym, val);
     return sym;
     }
-}
 use self::parse_assignment_expression as parse_constant_expression;
 fn parse_conditional_expression(
     mut sym: ::core::ffi::c_int,

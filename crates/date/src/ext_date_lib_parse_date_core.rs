@@ -8331,14 +8331,12 @@ pub(crate) fn timelib_get_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
 ) -> timelib_sll {
-    unsafe {
     return timelib_get_nr_ex(
         ptr,
         max_length,
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
     }
-}
 
 pub(crate) fn timelib_skip_day_suffix(mut ptr: *mut *const ::core::ffi::c_char) {
     unsafe {
