@@ -554,7 +554,7 @@ unsafe fn createKernelZval(
     let mut intern_return: *mut php_imagickkernel_object = ::core::ptr::null_mut::<
         php_imagickkernel_object,
     >();
-    object_init_ex(pzval, php_imagickkernel_sc_entry);
+    object_init_ex(pzval, php_imagickkernel_sc_entry.get());
     intern_return = php_imagickkernel_fetch_object(
         (*pzval).value.obj as *mut zend_object,
     );
@@ -758,7 +758,7 @@ pub unsafe fn zim_ImagickKernel_fromMatrix(
                     origin_x = (*tmp).value.lval as size_t;
                     if origin_x >= num_columns as size_t {
                         zend_throw_exception_ex(
-                            php_imagickkernel_exception_class_entry,
+                            php_imagickkernel_exception_class_entry.get(),
                             5 as zend_long,
                             b"origin_x for matrix is outside bounds of columns: %zu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
@@ -778,7 +778,7 @@ pub unsafe fn zim_ImagickKernel_fromMatrix(
                             origin_y = (*tmp).value.lval as size_t;
                             if origin_y >= num_rows as size_t {
                                 zend_throw_exception_ex(
-                                    php_imagickkernel_exception_class_entry,
+                                    php_imagickkernel_exception_class_entry.get(),
                                     5 as zend_long,
                                     b"origin_y for matrix is outside bounds of rows: %zu\0"
                                         as *const u8 as *const ::core::ffi::c_char,
@@ -965,7 +965,7 @@ pub unsafe fn zim_ImagickKernel_addKernel(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagickkernel_sc_entry,
+        php_imagickkernel_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -984,7 +984,7 @@ pub unsafe fn zim_ImagickKernel_addKernel(
     );
     if php_zend_type_core::ptr_is_absent((*kernel).kernel_info.is_null()) {
         zend_throw_exception(
-            php_imagickkernel_exception_class_entry,
+            php_imagickkernel_exception_class_entry.get(),
             b"ImagickKernel is empty, cannot be used\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as ::core::ffi::c_int as zend_long,
@@ -1045,7 +1045,7 @@ pub unsafe fn zim_ImagickKernel_separate(
     );
     if php_zend_type_core::ptr_is_absent((*internp).kernel_info.is_null()) {
         zend_throw_exception(
-            php_imagickkernel_exception_class_entry,
+            php_imagickkernel_exception_class_entry.get(),
             b"ImagickKernel is empty, cannot be used\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as ::core::ffi::c_int as zend_long,
@@ -1123,7 +1123,7 @@ pub unsafe fn zim_ImagickKernel_getMatrix(
     );
     if php_zend_type_core::ptr_is_absent((*internp).kernel_info.is_null()) {
         zend_throw_exception(
-            php_imagickkernel_exception_class_entry,
+            php_imagickkernel_exception_class_entry.get(),
             b"ImagickKernel is empty, cannot be used\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as ::core::ffi::c_int as zend_long,
@@ -1175,7 +1175,7 @@ pub unsafe fn zim_ImagickKernel_scale(
     );
     if php_zend_type_core::ptr_is_absent((*internp).kernel_info.is_null()) {
         zend_throw_exception(
-            php_imagickkernel_exception_class_entry,
+            php_imagickkernel_exception_class_entry.get(),
             b"ImagickKernel is empty, cannot be used\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as ::core::ffi::c_int as zend_long,
@@ -1213,7 +1213,7 @@ pub unsafe fn zim_ImagickKernel_addUnityKernel(
     );
     if php_zend_type_core::ptr_is_absent((*internp).kernel_info.is_null()) {
         zend_throw_exception(
-            php_imagickkernel_exception_class_entry,
+            php_imagickkernel_exception_class_entry.get(),
             b"ImagickKernel is empty, cannot be used\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as ::core::ffi::c_int as zend_long,

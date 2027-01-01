@@ -30,7 +30,7 @@ struct converter_layout {
 const CONV_ZO_OFFSET: usize = 120;
 const CONV_OBJECT_SIZE: usize = 176;
 
-static mut UConverter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+static UConverter_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static mut CONV_HANDLERS: zend_object_handlers = handlers_box();
 
 fn conv_from_zo(zo: *mut ::core::ffi::c_void) -> *mut converter_layout {
@@ -487,7 +487,7 @@ unsafe fn from_u_callback(
 unsafe fn set_callbacks(objval: *mut converter_layout, cnv: *mut UConverter) -> bool {
     let mut ret = true;
     if ce_of_object((objval as *mut u8).add(CONV_ZO_OFFSET) as *mut ::core::ffi::c_void)
-        == UConverter_ce_ptr
+        == UConverter_ce_ptr.get()
     {
         return true;
     }
@@ -1284,7 +1284,7 @@ pub unsafe fn php_converter_minit(
         &raw const CLASS_UCONVERTER_METHODS as *const zend_function_entry,
         0,
     );
-    UConverter_ce_ptr = ce;
+    UConverter_ce_ptr.set(ce);
     for (name, value) in UCONVERTER_CONSTS {
         declare_long_const(ce, name, *value);
     }

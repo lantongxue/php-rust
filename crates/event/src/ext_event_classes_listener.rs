@@ -760,7 +760,7 @@ pub unsafe fn zim_EventListener___construct(
         (*execute_data).This.u2.num_args,
         b"Ozz!llz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut zcb,
         &raw mut zdata,
         &raw mut flags,
@@ -1229,7 +1229,7 @@ pub unsafe fn zim_EventListener_getBase(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(return_value, php_event_base_ce);
+    object_init_ex(return_value, php_event_base_ce.get());
     b = if !return_value.is_null() {
         php_event_base_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {

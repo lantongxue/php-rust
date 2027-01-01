@@ -1389,7 +1389,7 @@ pub unsafe fn zim_ImagickPixel_setColorFromPixel(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagickpixel_sc_entry,
+        php_imagickpixel_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

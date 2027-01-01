@@ -18,7 +18,7 @@ use crate::ext_intl_collator_methods::{
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
 
-pub static mut Collator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static Collator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static mut COLLATOR_HANDLERS: zend_object_handlers = zend_object_handlers {
     offset: 0,
     _pad: 0,
@@ -251,9 +251,9 @@ pub unsafe fn collator_register_Collator_symbols(module_number: ::core::ffi::c_i
         CONST_PERSISTENT,
         module_number,
     );
-    Collator_ce_ptr = register_class_collator();
-    (*Collator_ce_ptr).create_object = Some(collator_object_create);
-    (*Collator_ce_ptr).default_object_handlers =
+    Collator_ce_ptr.set(register_class_collator());
+    (*Collator_ce_ptr.get()).create_object = Some(collator_object_create);
+    (*Collator_ce_ptr.get()).default_object_handlers =
         &raw const COLLATOR_HANDLERS as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
         &raw const std_object_handlers as *const _,

@@ -1370,9 +1370,9 @@ pub const PHP_GD_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 
 
 
-pub static mut gd_image_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static gd_image_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut php_gd_image_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1460,7 +1460,7 @@ pub unsafe fn php_gd_assign_libgdimageptr_as_extgdimage(
     mut val: *mut zval,
     mut image: gdImagePtr,
 ) {
-    object_init_ex(val, gd_image_ce);
+    object_init_ex(val, gd_image_ce.get());
     let ref mut fresh2 = (*php_gd_exgdimage_from_zobj_p(
         (*val).value.obj as *mut zend_object,
     ))
@@ -1468,12 +1468,12 @@ pub unsafe fn php_gd_assign_libgdimageptr_as_extgdimage(
     *fresh2 = image;
 }
 unsafe fn php_gd_object_minit_helper() {
-    gd_image_ce = register_class_GdImage();
-    (*gd_image_ce).c2rust_unnamed_0.create_object = Some(
+    gd_image_ce.set(register_class_GdImage());
+    (*gd_image_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_gd_image_object_create
            ,
     );
-    (*gd_image_ce).default_object_handlers = &raw mut php_gd_image_object_handlers;
+    (*gd_image_ce.get()).default_object_handlers = &raw mut php_gd_image_object_handlers;
     memcpy(
         &raw mut php_gd_image_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -1498,8 +1498,8 @@ unsafe fn php_gd_object_minit_helper() {
     php_gd_image_object_handlers.offset = 40 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
 }
-static mut gd_font_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static gd_font_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static mut php_gd_font_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1576,8 +1576,8 @@ unsafe fn php_gd_font_object_get_constructor(
     return ::core::ptr::null_mut::<zend_function>();
 }
 unsafe fn php_gd_font_minit_helper() {
-    gd_font_ce = register_class_GdFont();
-    (*gd_font_ce).c2rust_unnamed_0.create_object = Some(
+    gd_font_ce.set(register_class_GdFont());
+    (*gd_font_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_gd_font_object_create
            ,
     );
@@ -2285,7 +2285,7 @@ pub unsafe fn zif_imageloadfont(
         return;
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
-    object_init_ex(return_value, gd_font_ce);
+    object_init_ex(return_value, gd_font_ce.get());
     let ref mut fresh6 = (*php_gd_font_object_from_zend_object(
         (*return_value).value.obj as *mut zend_object,
     ))
@@ -2351,12 +2351,12 @@ pub unsafe fn zif_imagesetstyle(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2641,12 +2641,12 @@ pub unsafe fn zif_imageistruecolor(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2734,12 +2734,12 @@ pub unsafe fn zif_imagetruecolortopalette(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2914,12 +2914,12 @@ pub unsafe fn zif_imagepalettetotruecolor(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3010,12 +3010,12 @@ pub unsafe fn zif_imagecolormatch(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM1,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3050,12 +3050,12 @@ pub unsafe fn zif_imagecolormatch(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut IM2,
-                                gd_image_ce,
+                                gd_image_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                                    _error = &raw mut (*(*gd_image_ce).name).val
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                                    _error = &raw mut (*(*gd_image_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3176,12 +3176,12 @@ pub unsafe fn zif_imagesetthickness(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3303,12 +3303,12 @@ pub unsafe fn zif_imagefilledellipse(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3590,12 +3590,12 @@ pub unsafe fn zif_imagefilledarc(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3976,12 +3976,12 @@ pub unsafe fn zif_imagealphablending(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4099,12 +4099,12 @@ pub unsafe fn zif_imagesavealpha(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4222,12 +4222,12 @@ pub unsafe fn zif_imagelayereffect(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4349,12 +4349,12 @@ pub unsafe fn zif_imagecolorallocatealpha(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4628,12 +4628,12 @@ pub unsafe fn zif_imagecolorresolvealpha(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4902,12 +4902,12 @@ pub unsafe fn zif_imagecolorclosestalpha(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5176,12 +5176,12 @@ pub unsafe fn zif_imagecolorexactalpha(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5464,12 +5464,12 @@ pub unsafe fn zif_imagecopyresampled(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut DIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5504,12 +5504,12 @@ pub unsafe fn zif_imagecopyresampled(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut SIM,
-                                gd_image_ce,
+                                gd_image_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                                    _error = &raw mut (*(*gd_image_ce).name).val
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                                    _error = &raw mut (*(*gd_image_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5887,12 +5887,12 @@ pub unsafe fn zif_imagerotate(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut SIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6063,12 +6063,12 @@ pub unsafe fn zif_imagesettile(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6103,12 +6103,12 @@ pub unsafe fn zif_imagesettile(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut TILE,
-                                gd_image_ce,
+                                gd_image_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                                    _error = &raw mut (*(*gd_image_ce).name).val
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                                    _error = &raw mut (*(*gd_image_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6210,12 +6210,12 @@ pub unsafe fn zif_imagesetbrush(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6250,12 +6250,12 @@ pub unsafe fn zif_imagesetbrush(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut TILE,
-                                gd_image_ce,
+                                gd_image_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                                    _error = &raw mut (*(*gd_image_ce).name).val
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                                    _error = &raw mut (*(*gd_image_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -7125,7 +7125,7 @@ unsafe fn _php_image_output(
                 (*execute_data).This.u2.num_args,
                 b"O|p!\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut imgind,
-                gd_image_ce,
+                gd_image_ce.get(),
                 &raw mut file,
                 &raw mut file_len,
             ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -7138,7 +7138,7 @@ unsafe fn _php_image_output(
                 (*execute_data).This.u2.num_args,
                 b"O|p!ll\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut imgind,
-                gd_image_ce,
+                gd_image_ce.get(),
                 &raw mut file,
                 &raw mut file_len,
                 &raw mut quality,
@@ -7334,12 +7334,12 @@ pub unsafe fn zif_imagexbm(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut imgind,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -7504,7 +7504,7 @@ pub unsafe fn zif_imagegif(
         (*execute_data).This.u2.num_args,
         b"O|z!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut imgind,
-        gd_image_ce,
+        gd_image_ce.get(),
         &raw mut to_zval,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -7534,7 +7534,7 @@ pub unsafe fn zif_imagepng(
         (*execute_data).This.u2.num_args,
         b"O|z!ll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut imgind,
-        gd_image_ce,
+        gd_image_ce.get(),
         &raw mut to_zval,
         &raw mut quality,
         &raw mut basefilter,
@@ -7573,7 +7573,7 @@ pub unsafe fn zif_imagewebp(
         (*execute_data).This.u2.num_args,
         b"O|z!l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut imgind,
-        gd_image_ce,
+        gd_image_ce.get(),
         &raw mut to_zval,
         &raw mut quality,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -7612,7 +7612,7 @@ pub unsafe fn zif_imagejpeg(
         (*execute_data).This.u2.num_args,
         b"O|z!l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut imgind,
-        gd_image_ce,
+        gd_image_ce.get(),
         &raw mut to_zval,
         &raw mut quality,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -7693,12 +7693,12 @@ pub unsafe fn zif_imagewbmp(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut imgind,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -7897,12 +7897,12 @@ pub unsafe fn zif_imagebmp(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut imgind,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8049,12 +8049,12 @@ pub unsafe fn zif_imagedestroy(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8139,12 +8139,12 @@ pub unsafe fn zif_imagecolorallocate(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8371,12 +8371,12 @@ pub unsafe fn zif_imagepalettecopy(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut dstim,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8411,12 +8411,12 @@ pub unsafe fn zif_imagepalettecopy(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut srcim,
-                                gd_image_ce,
+                                gd_image_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                                    _error = &raw mut (*(*gd_image_ce).name).val
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                                    _error = &raw mut (*(*gd_image_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8504,12 +8504,12 @@ pub unsafe fn zif_imagecolorat(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8702,12 +8702,12 @@ pub unsafe fn zif_imagecolorclosest(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -8930,12 +8930,12 @@ pub unsafe fn zif_imagecolorclosesthwb(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9157,12 +9157,12 @@ pub unsafe fn zif_imagecolordeallocate(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9297,12 +9297,12 @@ pub unsafe fn zif_imagecolorresolve(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9525,12 +9525,12 @@ pub unsafe fn zif_imagecolorexact(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -9756,12 +9756,12 @@ pub unsafe fn zif_imagecolorset(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10065,12 +10065,12 @@ pub unsafe fn zif_imagecolorsforindex(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10248,12 +10248,12 @@ pub unsafe fn zif_imagegammacorrect(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10495,12 +10495,12 @@ pub unsafe fn zif_imagesetpixel(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10697,12 +10697,12 @@ pub unsafe fn zif_imageline(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10975,12 +10975,12 @@ pub unsafe fn zif_imagedashedline(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11249,12 +11249,12 @@ pub unsafe fn zif_imagerectangle(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11523,12 +11523,12 @@ pub unsafe fn zif_imagefilledrectangle(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11801,12 +11801,12 @@ pub unsafe fn zif_imagearc(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -12155,12 +12155,12 @@ pub unsafe fn zif_imageellipse(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -12428,12 +12428,12 @@ pub unsafe fn zif_imagefilltoborder(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -12664,12 +12664,12 @@ pub unsafe fn zif_imagefill(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -12861,12 +12861,12 @@ pub unsafe fn zif_imagecolorstotal(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -12952,12 +12952,12 @@ pub unsafe fn zif_imagecolortransparent(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -13081,12 +13081,12 @@ pub unsafe fn zif_imageinterlace(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -13220,12 +13220,12 @@ unsafe fn php_imagepolygon(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -13536,14 +13536,14 @@ unsafe fn php_imagefontsize(
                 if !zend_parse_arg_obj_or_long(
                     _arg,
                     &raw mut font_obj,
-                    gd_font_ce,
+                    gd_font_ce.get(),
                     &raw mut font_int,
                     &raw mut _dummy,
                     false,
                     _i,
                 )
                 {
-                    _error = &raw mut (*(*gd_font_ce).name).val
+                    _error = &raw mut (*(*gd_font_ce.get()).name).val
                         as *mut ::core::ffi::c_char;
                     _error_code = if false {
                         ZPP_ERROR_WRONG_CLASS_OR_LONG_OR_NULL
@@ -13681,12 +13681,12 @@ unsafe fn php_imagechar(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -13721,14 +13721,14 @@ unsafe fn php_imagechar(
                             if !zend_parse_arg_obj_or_long(
                                 _arg,
                                 &raw mut font_obj,
-                                gd_font_ce,
+                                gd_font_ce.get(),
                                 &raw mut font_int,
                                 &raw mut _dummy,
                                 false,
                                 _i,
                             )
                             {
-                                _error = &raw mut (*(*gd_font_ce).name).val
+                                _error = &raw mut (*(*gd_font_ce.get()).name).val
                                     as *mut ::core::ffi::c_char;
                                 _error_code = if false {
                                     ZPP_ERROR_WRONG_CLASS_OR_LONG_OR_NULL
@@ -14050,12 +14050,12 @@ pub unsafe fn zif_imagecopy(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut DIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14090,12 +14090,12 @@ pub unsafe fn zif_imagecopy(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut SIM,
-                                gd_image_ce,
+                                gd_image_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                                    _error = &raw mut (*(*gd_image_ce).name).val
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                                    _error = &raw mut (*(*gd_image_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14414,12 +14414,12 @@ pub unsafe fn zif_imagecopymerge(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut DIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14454,12 +14454,12 @@ pub unsafe fn zif_imagecopymerge(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut SIM,
-                                gd_image_ce,
+                                gd_image_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                                    _error = &raw mut (*(*gd_image_ce).name).val
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                                    _error = &raw mut (*(*gd_image_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14814,12 +14814,12 @@ pub unsafe fn zif_imagecopymergegray(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut DIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14854,12 +14854,12 @@ pub unsafe fn zif_imagecopymergegray(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut SIM,
-                                gd_image_ce,
+                                gd_image_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                                    _error = &raw mut (*(*gd_image_ce).name).val
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                                    _error = &raw mut (*(*gd_image_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15216,12 +15216,12 @@ pub unsafe fn zif_imagecopyresized(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut DIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15256,12 +15256,12 @@ pub unsafe fn zif_imagecopyresized(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut SIM,
-                                gd_image_ce,
+                                gd_image_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                                    _error = &raw mut (*(*gd_image_ce).name).val
+                                if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                                    _error = &raw mut (*(*gd_image_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15664,12 +15664,12 @@ pub unsafe fn zif_imagesx(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15753,12 +15753,12 @@ pub unsafe fn zif_imagesy(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -15846,12 +15846,12 @@ pub unsafe fn zif_imagesetclip(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut im_zval,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16083,12 +16083,12 @@ pub unsafe fn zif_imagegetclip(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut im_zval,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16204,7 +16204,7 @@ unsafe fn php_imagettftext_common(
             (*execute_data).This.u2.num_args,
             b"Oddlllss|a\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut IM,
-            gd_image_ce,
+            gd_image_ce.get(),
             &raw mut ptsize,
             &raw mut angle,
             &raw mut x,
@@ -16354,7 +16354,7 @@ unsafe fn php_image_filter_negate(
         1 as uint32_t,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut SIM,
-        gd_image_ce,
+        gd_image_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -16376,7 +16376,7 @@ unsafe fn php_image_filter_grayscale(
         1 as uint32_t,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut SIM,
-        gd_image_ce,
+        gd_image_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -16444,12 +16444,12 @@ unsafe fn php_image_filter_brightness(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut SIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16610,12 +16610,12 @@ unsafe fn php_image_filter_contrast(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut SIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -16779,12 +16779,12 @@ unsafe fn php_image_filter_colorize(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut SIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -17010,7 +17010,7 @@ unsafe fn php_image_filter_edgedetect(
         1 as uint32_t,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut SIM,
-        gd_image_ce,
+        gd_image_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -17034,7 +17034,7 @@ unsafe fn php_image_filter_emboss(
         1 as uint32_t,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut SIM,
-        gd_image_ce,
+        gd_image_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -17056,7 +17056,7 @@ unsafe fn php_image_filter_gaussian_blur(
         1 as uint32_t,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut SIM,
-        gd_image_ce,
+        gd_image_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -17080,7 +17080,7 @@ unsafe fn php_image_filter_selective_blur(
         1 as uint32_t,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut SIM,
-        gd_image_ce,
+        gd_image_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -17104,7 +17104,7 @@ unsafe fn php_image_filter_mean_removal(
         1 as uint32_t,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut SIM,
-        gd_image_ce,
+        gd_image_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -17172,12 +17172,12 @@ unsafe fn php_image_filter_smooth(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut SIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -17339,12 +17339,12 @@ unsafe fn php_image_filter_pixelate(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -17544,12 +17544,12 @@ unsafe fn php_image_filter_scatter(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -17881,7 +17881,7 @@ pub unsafe fn zif_imagefilter(
         2 as uint32_t,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut tmp,
-        gd_image_ce,
+        gd_image_ce.get(),
         &raw mut filtertype,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -17973,12 +17973,12 @@ pub unsafe fn zif_imageconvolution(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut SIM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -18241,12 +18241,12 @@ pub unsafe fn zif_imageflip(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -18382,12 +18382,12 @@ pub unsafe fn zif_imageantialias(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -18515,12 +18515,12 @@ pub unsafe fn zif_imagecrop(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -18736,12 +18736,12 @@ pub unsafe fn zif_imagecropauto(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -18969,12 +18969,12 @@ pub unsafe fn zif_imagescale(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -19255,12 +19255,12 @@ pub unsafe fn zif_imageaffine(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -19938,12 +19938,12 @@ pub unsafe fn zif_imagegetinterpolation(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -20028,12 +20028,12 @@ pub unsafe fn zif_imagesetinterpolation(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -20165,12 +20165,12 @@ pub unsafe fn zif_imageresolution(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut IM,
-                    gd_image_ce,
+                    gd_image_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(gd_image_ce.is_null()) {
-                        _error = &raw mut (*(*gd_image_ce).name).val
+                    if php_zend_type_core::ptr_is_present(gd_image_ce.get().is_null()) {
+                        _error = &raw mut (*(*gd_image_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL

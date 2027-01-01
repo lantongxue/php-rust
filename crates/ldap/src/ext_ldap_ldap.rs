@@ -1217,14 +1217,14 @@ pub static mut ldap_globals: zend_ldap_globals = _zend_ldap_globals {
     max_links: 0,
     tls_newctx: false,
 };
-static mut ldap_result_ce: *mut zend_class_entry = ::core::ptr::null::<
+static ldap_result_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut ldap_link_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
-static mut ldap_result_entry_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static ldap_link_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
+static ldap_result_entry_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut ldap_link_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2976,12 +2976,12 @@ pub unsafe fn zm_startup_ldap(
     // Round 528: REGISTER_INI_ENTRIES stripped from the
     // per-request MINIT; the ldap ini table (1 entry) registers
     // Once in the harness INI_INIT, like the other extensions.
-    ldap_link_ce = register_class_LDAP_Connection();
-    (*ldap_link_ce).c2rust_unnamed_0.create_object = Some(
+    ldap_link_ce.set(register_class_LDAP_Connection());
+    (*ldap_link_ce.get()).c2rust_unnamed_0.create_object = Some(
         ldap_link_create_object
            ,
     );
-    (*ldap_link_ce).default_object_handlers = &raw mut ldap_link_object_handlers;
+    (*ldap_link_ce.get()).default_object_handlers = &raw mut ldap_link_object_handlers;
     memcpy(
         &raw mut ldap_link_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3000,12 +3000,12 @@ pub unsafe fn zm_startup_ldap(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    ldap_result_ce = register_class_LDAP_Result();
-    (*ldap_result_ce).c2rust_unnamed_0.create_object = Some(
+    ldap_result_ce.set(register_class_LDAP_Result());
+    (*ldap_result_ce.get()).c2rust_unnamed_0.create_object = Some(
         ldap_result_create_object
            ,
     );
-    (*ldap_result_ce).default_object_handlers = &raw mut ldap_result_object_handlers;
+    (*ldap_result_ce.get()).default_object_handlers = &raw mut ldap_result_object_handlers;
     memcpy(
         &raw mut ldap_result_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3024,12 +3024,12 @@ pub unsafe fn zm_startup_ldap(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    ldap_result_entry_ce = register_class_LDAP_ResultEntry();
-    (*ldap_result_entry_ce).c2rust_unnamed_0.create_object = Some(
+    ldap_result_entry_ce.set(register_class_LDAP_ResultEntry());
+    (*ldap_result_entry_ce.get()).c2rust_unnamed_0.create_object = Some(
         ldap_result_entry_create_object
            ,
     );
-    (*ldap_result_entry_ce).default_object_handlers = &raw mut ldap_result_entry_object_handlers;
+    (*ldap_result_entry_ce.get()).default_object_handlers = &raw mut ldap_result_entry_object_handlers;
     memcpy(
         &raw mut ldap_result_entry_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3288,7 +3288,7 @@ pub unsafe fn zif_ldap_connect(
         }
         ldap_globals.tls_newctx = false_0 != 0;
     }
-    object_init_ex(return_value, ldap_link_ce);
+    object_init_ex(return_value, ldap_link_ce.get());
     ld = ldap_link_from_obj((*return_value).value.obj as *mut zend_object);
     rc = ldap_initialize(&raw mut ldap, url);
     if url != host {
@@ -3343,7 +3343,7 @@ pub unsafe fn zif_ldap_bind(
         (*execute_data).This.u2.num_args,
         b"O|p!p!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut ldap_bind_dn,
         &raw mut ldap_bind_dnlen,
         &raw mut ldap_bind_pw,
@@ -3414,7 +3414,7 @@ pub unsafe fn zif_ldap_bind_ext(
         (*execute_data).This.u2.num_args,
         b"O|p!p!h!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut ldap_bind_dn,
         &raw mut ldap_bind_dnlen,
         &raw mut ldap_bind_pw,
@@ -3501,7 +3501,7 @@ pub unsafe fn zif_ldap_bind_ext(
                     );
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 } else {
-                    object_init_ex(return_value, ldap_result_ce);
+                    object_init_ex(return_value, ldap_result_ce.get());
                     let mut result: *mut ldap_resultdata = ldap_result_from_obj(
                         (*return_value).value.obj as *mut zend_object,
                     );
@@ -3674,7 +3674,7 @@ pub unsafe fn zif_ldap_sasl_bind(
         (*execute_data).This.u2.num_args,
         b"O|p!p!p!p!p!p!p!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut binddn,
         &raw mut dn_len,
         &raw mut passwd,
@@ -3753,7 +3753,7 @@ pub unsafe fn zif_ldap_unbind(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -4542,7 +4542,7 @@ unsafe fn php_ldap_do_search(
                                             if zval_get_type(link_zv) as ::core::ffi::c_int != IS_OBJECT
                                                 || !instanceof_function(
                                                     (*(*link_zv).value.obj).ce,
-                                                    ldap_link_ce,
+                                                    ldap_link_ce.get(),
                                                 )
                                             {
                                                 zend_argument_value_error(
@@ -4727,7 +4727,7 @@ unsafe fn php_ldap_do_search(
                                                         u1: C2RustUnnamed_0 { type_info: 0 },
                                                         u2: C2RustUnnamed { next: 0 },
                                                     };
-                                                    object_init_ex(&raw mut object, ldap_result_ce);
+                                                    object_init_ex(&raw mut object, ldap_result_ce.get());
                                                     result = ldap_result_from_obj(
                                                         object.value.obj as *mut zend_object,
                                                     );
@@ -4752,7 +4752,7 @@ unsafe fn php_ldap_do_search(
                     }
                 }
             } else if zval_get_type(link) as ::core::ffi::c_int == IS_OBJECT
-                && instanceof_function((*(*link).value.obj).ce, ldap_link_ce)
+                && instanceof_function((*(*link).value.obj).ce, ldap_link_ce.get())
                     as ::core::ffi::c_int != 0
             {
                 ld = ldap_link_from_obj((*link).value.obj as *mut zend_object);
@@ -4849,7 +4849,7 @@ unsafe fn php_ldap_do_search(
                                             as *const u8 as *const ::core::ffi::c_char,
                                     );
                                 }
-                                object_init_ex(return_value, ldap_result_ce);
+                                object_init_ex(return_value, ldap_result_ce.get());
                                 result = ldap_result_from_obj(
                                     (*return_value).value.obj as *mut zend_object,
                                 );
@@ -4920,7 +4920,7 @@ pub unsafe fn zif_ldap_free_result(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut result,
-        ldap_result_ce,
+        ldap_result_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -4951,9 +4951,9 @@ pub unsafe fn zif_ldap_count_entries(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result,
-        ldap_result_ce,
+        ldap_result_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -4996,9 +4996,9 @@ pub unsafe fn zif_ldap_first_entry(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result,
-        ldap_result_ce,
+        ldap_result_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -5025,7 +5025,7 @@ pub unsafe fn zif_ldap_first_entry(
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
-        object_init_ex(return_value, ldap_result_entry_ce);
+        object_init_ex(return_value, ldap_result_entry_ce.get());
         let mut resultentry: *mut ldap_result_entry = ldap_result_entry_from_obj(
             (*return_value).value.obj as *mut zend_object,
         );
@@ -5057,9 +5057,9 @@ pub unsafe fn zif_ldap_next_entry(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result_entry,
-        ldap_result_entry_ce,
+        ldap_result_entry_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -5080,7 +5080,7 @@ pub unsafe fn zif_ldap_next_entry(
     if php_zend_type_core::ptr_is_absent(entry_next.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
-        object_init_ex(return_value, ldap_result_entry_ce);
+        object_init_ex(return_value, ldap_result_entry_ce.get());
         let mut resultentry_next: *mut ldap_result_entry = ldap_result_entry_from_obj(
             (*return_value).value.obj as *mut zend_object,
         );
@@ -5118,9 +5118,9 @@ pub unsafe fn zif_ldap_get_entries(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result,
-        ldap_result_ce,
+        ldap_result_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -5302,9 +5302,9 @@ pub unsafe fn zif_ldap_first_attribute(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result_entry,
-        ldap_result_entry_ce,
+        ldap_result_entry_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -5359,9 +5359,9 @@ pub unsafe fn zif_ldap_next_attribute(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result_entry,
-        ldap_result_entry_ce,
+        ldap_result_entry_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -5428,9 +5428,9 @@ pub unsafe fn zif_ldap_get_attributes(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result_entry,
-        ldap_result_entry_ce,
+        ldap_result_entry_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -5541,9 +5541,9 @@ pub unsafe fn zif_ldap_get_values_len(
         (*execute_data).This.u2.num_args,
         b"OOp\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result_entry,
-        ldap_result_entry_ce,
+        ldap_result_entry_ce.get(),
         &raw mut attr,
         &raw mut attr_len,
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
@@ -5620,9 +5620,9 @@ pub unsafe fn zif_ldap_get_dn(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result_entry,
-        ldap_result_entry_ce,
+        ldap_result_entry_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -5780,7 +5780,7 @@ unsafe fn php_ldap_do_modify(
         (*execute_data).This.u2.num_args,
         b"Oph/|h!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut dn,
         &raw mut dn_len,
         &raw mut attributes_ht,
@@ -6515,7 +6515,7 @@ unsafe fn php_ldap_do_modify(
                                 );
                                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                             } else {
-                                object_init_ex(return_value, ldap_result_ce);
+                                object_init_ex(return_value, ldap_result_ce.get());
                                 result = ldap_result_from_obj(
                                     (*return_value).value.obj as *mut zend_object,
                                 );
@@ -6568,7 +6568,7 @@ unsafe fn php_ldap_do_modify(
                                 );
                                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                             } else {
-                                object_init_ex(return_value, ldap_result_ce);
+                                object_init_ex(return_value, ldap_result_ce.get());
                                 result = ldap_result_from_obj(
                                     (*return_value).value.obj as *mut zend_object,
                                 );
@@ -6674,7 +6674,7 @@ unsafe fn php_ldap_do_delete(
         (*execute_data).This.u2.num_args,
         b"Op|h!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut dn,
         &raw mut dn_len,
         &raw mut server_controls_ht,
@@ -6752,7 +6752,7 @@ unsafe fn php_ldap_do_delete(
                     );
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 } else {
-                    object_init_ex(return_value, ldap_result_ce);
+                    object_init_ex(return_value, ldap_result_ce.get());
                     let mut result: *mut ldap_resultdata = ldap_result_from_obj(
                         (*return_value).value.obj as *mut zend_object,
                     );
@@ -6800,7 +6800,7 @@ pub unsafe fn zif_ldap_modify_batch(
         (*execute_data).This.u2.num_args,
         b"Oph/|h!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut dn,
         &raw mut dn_len,
         &raw mut modifications,
@@ -7293,7 +7293,7 @@ pub unsafe fn zif_ldap_errno(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -7347,7 +7347,7 @@ pub unsafe fn zif_ldap_error(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -7400,7 +7400,7 @@ pub unsafe fn zif_ldap_compare(
         (*execute_data).This.u2.num_args,
         b"Opps|h!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut dn,
         &raw mut dn_len,
         &raw mut attr,
@@ -7485,7 +7485,7 @@ pub unsafe fn zif_ldap_get_option(
         (*execute_data).This.u2.num_args,
         b"O!lz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut option,
         &raw mut retval,
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
@@ -7747,7 +7747,7 @@ pub unsafe fn zif_ldap_set_option(
         (*execute_data).This.u2.num_args,
         b"O!lz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut option,
         &raw mut newval,
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
@@ -7991,9 +7991,9 @@ pub unsafe fn zif_ldap_parse_result(
         (*execute_data).This.u2.num_args,
         b"OOz|zzzz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result,
-        ldap_result_ce,
+        ldap_result_ce.get(),
         &raw mut errcode,
         &raw mut matcheddn,
         &raw mut errmsg,
@@ -8267,9 +8267,9 @@ pub unsafe fn zif_ldap_parse_exop(
         (*execute_data).This.u2.num_args,
         b"OO|zz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result,
-        ldap_result_ce,
+        ldap_result_ce.get(),
         &raw mut retdata,
         &raw mut retoid,
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
@@ -8482,9 +8482,9 @@ pub unsafe fn zif_ldap_count_references(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result,
-        ldap_result_ce,
+        ldap_result_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -8527,9 +8527,9 @@ pub unsafe fn zif_ldap_first_reference(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result,
-        ldap_result_ce,
+        ldap_result_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -8556,7 +8556,7 @@ pub unsafe fn zif_ldap_first_reference(
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
-        object_init_ex(return_value, ldap_result_entry_ce);
+        object_init_ex(return_value, ldap_result_entry_ce.get());
         let mut resultentry: *mut ldap_result_entry = ldap_result_entry_from_obj(
             (*return_value).value.obj as *mut zend_object,
         );
@@ -8588,9 +8588,9 @@ pub unsafe fn zif_ldap_next_reference(
         (*execute_data).This.u2.num_args,
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result_entry,
-        ldap_result_entry_ce,
+        ldap_result_entry_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -8611,7 +8611,7 @@ pub unsafe fn zif_ldap_next_reference(
     if php_zend_type_core::ptr_is_absent(entry_next.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
-        object_init_ex(return_value, ldap_result_entry_ce);
+        object_init_ex(return_value, ldap_result_entry_ce.get());
         let mut resultentry_next: *mut ldap_result_entry = ldap_result_entry_from_obj(
             (*return_value).value.obj as *mut zend_object,
         );
@@ -8646,9 +8646,9 @@ pub unsafe fn zif_ldap_parse_reference(
         (*execute_data).This.u2.num_args,
         b"OOz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut result_entry,
-        ldap_result_entry_ce,
+        ldap_result_entry_ce.get(),
         &raw mut referrals,
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
@@ -8723,7 +8723,7 @@ unsafe fn php_ldap_do_rename(
         (*execute_data).This.u2.num_args,
         b"Opppb|h!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut dn,
         &raw mut dn_len,
         &raw mut newrdn,
@@ -8806,7 +8806,7 @@ unsafe fn php_ldap_do_rename(
                     );
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 } else {
-                    object_init_ex(return_value, ldap_result_ce);
+                    object_init_ex(return_value, ldap_result_ce.get());
                     let mut result: *mut ldap_resultdata = ldap_result_from_obj(
                         (*return_value).value.obj as *mut zend_object,
                     );
@@ -8925,7 +8925,7 @@ pub unsafe fn zif_ldap_start_tls(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -9070,7 +9070,7 @@ pub unsafe fn zif_ldap_set_rebind_proc(
         (*execute_data).This.u2.num_args,
         b"OF!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut dummy_fci,
         &raw mut fcc,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -9487,7 +9487,7 @@ unsafe fn php_ldap_exop(
         (*execute_data).This.u2.num_args,
         b"OP|S!h!zz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut reqoid,
         &raw mut reqdata,
         &raw mut server_controls_ht,
@@ -9755,7 +9755,7 @@ unsafe fn php_ldap_exop(
                         );
                         (*return_value).u1.type_info = IS_FALSE as uint32_t;
                     } else {
-                        object_init_ex(return_value, ldap_result_ce);
+                        object_init_ex(return_value, ldap_result_ce.get());
                         result = ldap_result_from_obj(
                             (*return_value).value.obj as *mut zend_object,
                         );
@@ -9824,7 +9824,7 @@ pub unsafe fn zif_ldap_exop_passwd(
         (*execute_data).This.u2.num_args,
         b"O|sssz/\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut luser.bv_val,
         &raw mut luser.bv_len,
         &raw mut loldpw.bv_val,
@@ -10006,7 +10006,7 @@ pub unsafe fn zif_ldap_exop_whoami(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -10074,7 +10074,7 @@ pub unsafe fn zif_ldap_exop_refresh(
         (*execute_data).This.u2.num_args,
         b"Osl\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut link,
-        ldap_link_ce,
+        ldap_link_ce.get(),
         &raw mut ldn.bv_val,
         &raw mut ldn.bv_len,
         &raw mut ttl,

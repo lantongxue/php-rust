@@ -16,11 +16,11 @@ use crate::ext_intl_stage5_handlers::{
     intl_iterator_from_strings, timezone_object_construct,
 };
 
-pub static mut Calendar_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
-pub static mut GregorianCalendar_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static Calendar_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
+pub static GregorianCalendar_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
 pub unsafe fn calendar_ce() -> *mut zend_class_entry {
-    Calendar_ce_ptr
+    Calendar_ce_ptr.get()
 }
 
 static mut CALENDAR_HANDLERS: zend_object_handlers = zend_object_handlers {
@@ -81,9 +81,9 @@ pub unsafe fn cal_type(cal: *mut UCalendar) -> String {
 /// calendar type is gregorian (upstream classId check).
 pub unsafe fn calendar_object_create(object: *mut zval, cal: *mut UCalendar) {
     let ce = if cal_type(cal) == "gregorian" {
-        GregorianCalendar_ce_ptr
+        GregorianCalendar_ce_ptr.get()
     } else {
-        Calendar_ce_ptr
+        Calendar_ce_ptr.get()
     };
     object_init_ex(object, ce);
     let co = cal_fetch_no_reset(object);
@@ -306,7 +306,7 @@ pub unsafe fn calendar_register_IntlCalendar_class() {
         &raw const CLASS_INTLCALENDAR_METHODS as *const zend_function_entry,
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    Calendar_ce_ptr = ce;
+    Calendar_ce_ptr.set(ce);
     for (name, value) in [
         (&b"FIELD_ERA\0"[..], 0i64),
         (b"FIELD_YEAR\0", 1),
@@ -370,10 +370,10 @@ pub unsafe fn calendar_register_IntlCalendar_class() {
         &raw const CLASS_INTLGREGORIANCALENDAR_METHODS as *const zend_function_entry;
     let greg = zend_register_internal_class_with_flags(
         &raw mut gce,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    GregorianCalendar_ce_ptr = greg;
+    GregorianCalendar_ce_ptr.set(greg);
     (*greg).create_object = Some(calendar_create_object);
     (*greg).default_object_handlers =
         &raw const CALENDAR_HANDLERS as *const ::core::ffi::c_void;
@@ -564,7 +564,7 @@ unsafe fn field_limit_method(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut field,
     ) == FAILURE
     {
@@ -647,7 +647,7 @@ unsafe fn cal_noarg_fetch(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
     ) == FAILURE
     {
         return ::core::ptr::null_mut();
@@ -684,7 +684,7 @@ pub unsafe fn zif_intlcal_set_time(
         this_ptr(execute_data),
         b"Od\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut time_arg,
     ) == FAILURE
     {
@@ -724,7 +724,7 @@ pub unsafe fn zif_intlcal_add(
         this_ptr(execute_data),
         b"Oll\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut field,
         &raw mut amount,
     ) == FAILURE
@@ -788,7 +788,7 @@ pub unsafe fn zif_intlcal_set_time_zone(
         this_ptr(execute_data),
         b"Oz\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut timezone_z,
     ) == FAILURE
     {
@@ -842,9 +842,9 @@ unsafe fn before_after(
         this_ptr(execute_data),
         b"OO\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut when_object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -933,7 +933,7 @@ pub unsafe fn zif_intlcal_set(
         this,
         b"Oll|llll\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut args[0],
         &raw mut args[1],
         &raw mut args[2],
@@ -1013,7 +1013,7 @@ pub unsafe fn zim_IntlCalendar_setDate(
         this_ptr(execute_data),
         b"Olll\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut year,
         &raw mut month,
         &raw mut day,
@@ -1051,7 +1051,7 @@ pub unsafe fn zim_IntlCalendar_setDateTime(
         this_ptr(execute_data),
         b"Olllll|l!\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut year,
         &raw mut month,
         &raw mut day,
@@ -1118,7 +1118,7 @@ pub unsafe fn zif_intlcal_roll(
         this_ptr(execute_data),
         b"Olz\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut field,
         &raw mut zvalue,
     ) == FAILURE
@@ -1174,7 +1174,7 @@ pub unsafe fn zif_intlcal_clear(
         this_ptr(execute_data),
         b"O|l!\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut field,
         &raw mut field_is_null,
     ) == FAILURE
@@ -1210,7 +1210,7 @@ pub unsafe fn zif_intlcal_field_difference(
         this_ptr(execute_data),
         b"Odl\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut when,
         &raw mut field,
     ) == FAILURE
@@ -1249,7 +1249,7 @@ pub unsafe fn zif_intlcal_get_day_of_week_type(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut dow,
     ) == FAILURE
     {
@@ -1298,7 +1298,7 @@ pub unsafe fn zif_intlcal_get_locale(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut locale_type,
     ) == FAILURE
     {
@@ -1386,7 +1386,7 @@ pub unsafe fn zif_intlcal_get_weekend_transition(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut dow,
     ) == FAILURE
     {
@@ -1435,9 +1435,9 @@ pub unsafe fn zif_intlcal_is_equivalent_to(
         this_ptr(execute_data),
         b"OO\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut other_object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -1483,7 +1483,7 @@ pub unsafe fn zif_intlcal_is_set(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut field,
     ) == FAILURE
     {
@@ -1513,7 +1513,7 @@ pub unsafe fn zif_intlcal_is_weekend(
         this_ptr(execute_data),
         b"O|d!\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut date,
         &raw mut date_is_null,
     ) == FAILURE
@@ -1554,7 +1554,7 @@ pub unsafe fn zif_intlcal_set_first_day_of_week(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut dow,
     ) == FAILURE
     {
@@ -1584,7 +1584,7 @@ pub unsafe fn zif_intlcal_set_lenient(
         this_ptr(execute_data),
         b"Ob\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut is_lenient,
     ) == FAILURE
     {
@@ -1611,7 +1611,7 @@ pub unsafe fn zif_intlcal_set_minimal_days_in_first_week(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut num_days,
     ) == FAILURE
     {
@@ -1645,9 +1645,9 @@ pub unsafe fn zif_intlcal_equals(
         this_ptr(execute_data),
         b"OO\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut other_object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -1709,7 +1709,7 @@ pub unsafe fn zif_intlcal_set_repeated_wall_time_option(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut option,
     ) == FAILURE
     {
@@ -1742,7 +1742,7 @@ pub unsafe fn zif_intlcal_set_skipped_wall_time_option(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
         &raw mut option,
     ) == FAILURE
     {
@@ -2041,7 +2041,7 @@ pub unsafe fn zif_intlcal_get_error_code(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -2060,7 +2060,7 @@ pub unsafe fn zif_intlcal_get_error_message(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Calendar_ce_ptr,
+        Calendar_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -2085,7 +2085,7 @@ unsafe fn greg_fetch(
             this_ptr(execute_data),
             spec.as_ptr() as *const ::core::ffi::c_char,
             object,
-            GregorianCalendar_ce_ptr,
+            GregorianCalendar_ce_ptr.get(),
         )
     } else {
         zend_parse_method_parameters(
@@ -2093,7 +2093,7 @@ unsafe fn greg_fetch(
             this_ptr(execute_data),
             spec.as_ptr() as *const ::core::ffi::c_char,
             object,
-            GregorianCalendar_ce_ptr,
+            GregorianCalendar_ce_ptr.get(),
             a1,
         )
     };
@@ -2116,7 +2116,7 @@ pub unsafe fn zif_intlgregcal_set_gregorian_change(
         this_ptr(execute_data),
         b"Od\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        GregorianCalendar_ce_ptr,
+        GregorianCalendar_ce_ptr.get(),
         &raw mut date,
     ) == FAILURE
     {
@@ -2160,7 +2160,7 @@ pub unsafe fn zif_intlgregcal_is_leap_year(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        GregorianCalendar_ce_ptr,
+        GregorianCalendar_ce_ptr.get(),
         &raw mut year,
     ) == FAILURE
     {
@@ -2252,7 +2252,7 @@ unsafe fn greg_create_from_fields(
         ),
     }
     greg_set_default_zone(cal);
-    object_init_ex(return_value, GregorianCalendar_ce_ptr);
+    object_init_ex(return_value, GregorianCalendar_ce_ptr.get());
     let co = cal_fetch_no_reset(return_value);
     (*co).handle = cal as *mut ::core::ffi::c_void;
     true
@@ -2432,7 +2432,7 @@ pub unsafe fn zif_intlgregcal_create_instance(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    object_init_ex(return_value, GregorianCalendar_ce_ptr);
+    object_init_ex(return_value, GregorianCalendar_ce_ptr.get());
     greg_constructor_body(execute_data, return_value, false);
 }
 

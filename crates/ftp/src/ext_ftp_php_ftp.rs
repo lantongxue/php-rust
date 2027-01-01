@@ -800,8 +800,8 @@ use php_zend_helpers::zend_add_parameter_attribute;
 
 pub const PHP_FTP_TIMEOUT_SEC_MAX: uint64_t = (PHP_TIMEOUT_ULL_MAX
     as ::core::ffi::c_double / 1000000.0f64) as uint64_t;
-static mut php_ftp_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static php_ftp_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static mut ftp_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -913,8 +913,8 @@ pub unsafe fn zm_startup_ftp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    php_ftp_ce = register_class_FTP_Connection();
-    (*php_ftp_ce).c2rust_unnamed_0.create_object = Some(
+    php_ftp_ce.set(register_class_FTP_Connection());
+    (*php_ftp_ce.get()).c2rust_unnamed_0.create_object = Some(
         ftp_object_create
            ,
     );
@@ -994,7 +994,7 @@ pub unsafe fn zif_ftp_connect(
     (*ftp).autoseek = FTP_DEFAULT_AUTOSEEK;
     (*ftp).usepasvaddress = FTP_DEFAULT_USEPASVADDRESS;
     (*ftp).use_ssl = false_0 != 0;
-    object_init_ex(return_value, php_ftp_ce);
+    object_init_ex(return_value, php_ftp_ce.get());
     let ref mut fresh1 = (*ftp_object_from_zend_object(
         (*return_value).value.obj as *mut zend_object,
     ))
@@ -1046,7 +1046,7 @@ pub unsafe fn zif_ftp_ssl_connect(
     (*ftp).autoseek = FTP_DEFAULT_AUTOSEEK;
     (*ftp).usepasvaddress = FTP_DEFAULT_USEPASVADDRESS;
     (*ftp).use_ssl = true_0 != 0;
-    object_init_ex(return_value, php_ftp_ce);
+    object_init_ex(return_value, php_ftp_ce.get());
     let ref mut fresh0 = (*ftp_object_from_zend_object(
         (*return_value).value.obj as *mut zend_object,
     ))
@@ -1071,7 +1071,7 @@ pub unsafe fn zif_ftp_login(
         (*execute_data).This.u2.num_args,
         b"Oss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut user,
         &raw mut user_len,
         &raw mut pass,
@@ -1115,7 +1115,7 @@ pub unsafe fn zif_ftp_pwd(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1163,7 +1163,7 @@ pub unsafe fn zif_ftp_cdup(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1206,7 +1206,7 @@ pub unsafe fn zif_ftp_chdir(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut dir,
         &raw mut dir_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1251,7 +1251,7 @@ pub unsafe fn zif_ftp_exec(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut cmd,
         &raw mut cmd_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1296,7 +1296,7 @@ pub unsafe fn zif_ftp_raw(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut cmd,
         &raw mut cmd_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1330,7 +1330,7 @@ pub unsafe fn zif_ftp_mkdir(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut dir,
         &raw mut dir_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1384,7 +1384,7 @@ pub unsafe fn zif_ftp_rmdir(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut dir,
         &raw mut dir_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1430,7 +1430,7 @@ pub unsafe fn zif_ftp_chmod(
         (*execute_data).This.u2.num_args,
         b"Olp\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut mode,
         &raw mut filename,
         &raw mut filename_len,
@@ -1477,7 +1477,7 @@ pub unsafe fn zif_ftp_alloc(
         (*execute_data).This.u2.num_args,
         b"Ol|z\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut size,
         &raw mut zresponse,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1564,7 +1564,7 @@ pub unsafe fn zif_ftp_nlist(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut dir,
         &raw mut dir_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1626,7 +1626,7 @@ pub unsafe fn zif_ftp_rawlist(
         (*execute_data).This.u2.num_args,
         b"Os|b\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut dir,
         &raw mut dir_len,
         &raw mut recursive,
@@ -1693,7 +1693,7 @@ pub unsafe fn zif_ftp_mlsd(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut dir,
         &raw mut dir_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1768,7 +1768,7 @@ pub unsafe fn zif_ftp_systype(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1866,12 +1866,12 @@ pub unsafe fn zif_ftp_fget(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_ftp,
-                    php_ftp_ce,
+                    php_ftp_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_ftp_ce.is_null()) {
-                        _error = &raw mut (*(*php_ftp_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_ftp_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_ftp_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2145,12 +2145,12 @@ pub unsafe fn zif_ftp_nb_fget(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_ftp,
-                    php_ftp_ce,
+                    php_ftp_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_ftp_ce.is_null()) {
-                        _error = &raw mut (*(*php_ftp_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_ftp_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_ftp_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2391,7 +2391,7 @@ pub unsafe fn zif_ftp_pasv(
         (*execute_data).This.u2.num_args,
         b"Ob\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut pasv,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -2442,7 +2442,7 @@ pub unsafe fn zif_ftp_get(
         (*execute_data).This.u2.num_args,
         b"Opp|ll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut local,
         &raw mut local_len,
         &raw mut remote,
@@ -2575,7 +2575,7 @@ pub unsafe fn zif_ftp_nb_get(
         (*execute_data).This.u2.num_args,
         b"Oss|ll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut local,
         &raw mut local_len,
         &raw mut remote,
@@ -2717,7 +2717,7 @@ pub unsafe fn zif_ftp_nb_continue(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -2827,12 +2827,12 @@ pub unsafe fn zif_ftp_fput(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_ftp,
-                    php_ftp_ce,
+                    php_ftp_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_ftp_ce.is_null()) {
-                        _error = &raw mut (*(*php_ftp_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_ftp_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_ftp_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3109,12 +3109,12 @@ pub unsafe fn zif_ftp_nb_fput(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_ftp,
-                    php_ftp_ce,
+                    php_ftp_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_ftp_ce.is_null()) {
-                        _error = &raw mut (*(*php_ftp_ce).name).val
+                    if php_zend_type_core::ptr_is_present(php_ftp_ce.get().is_null()) {
+                        _error = &raw mut (*(*php_ftp_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3369,7 +3369,7 @@ pub unsafe fn zif_ftp_put(
         (*execute_data).This.u2.num_args,
         b"Opp|ll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut remote,
         &raw mut remote_len,
         &raw mut local,
@@ -3465,7 +3465,7 @@ pub unsafe fn zif_ftp_append(
         (*execute_data).This.u2.num_args,
         b"Opp|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut remote,
         &raw mut remote_len,
         &raw mut local,
@@ -3548,7 +3548,7 @@ pub unsafe fn zif_ftp_nb_put(
         (*execute_data).This.u2.num_args,
         b"Opp|ll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut remote,
         &raw mut remote_len,
         &raw mut local,
@@ -3651,7 +3651,7 @@ pub unsafe fn zif_ftp_size(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut file,
         &raw mut file_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -3686,7 +3686,7 @@ pub unsafe fn zif_ftp_mdtm(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut file,
         &raw mut file_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -3725,7 +3725,7 @@ pub unsafe fn zif_ftp_rename(
         (*execute_data).This.u2.num_args,
         b"Oss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut src,
         &raw mut src_len,
         &raw mut dest,
@@ -3772,7 +3772,7 @@ pub unsafe fn zif_ftp_delete(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut file,
         &raw mut file_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -3817,7 +3817,7 @@ pub unsafe fn zif_ftp_site(
         (*execute_data).This.u2.num_args,
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut cmd,
         &raw mut cmd_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -3859,7 +3859,7 @@ pub unsafe fn zif_ftp_close(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -3896,7 +3896,7 @@ pub unsafe fn zif_ftp_set_option(
         (*execute_data).This.u2.num_args,
         b"Olz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut option,
         &raw mut z_value,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -4009,7 +4009,7 @@ pub unsafe fn zif_ftp_get_option(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut z_ftp,
-        php_ftp_ce,
+        php_ftp_ce.get(),
         &raw mut option,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {

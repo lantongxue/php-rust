@@ -66,7 +66,7 @@ extern "C" {
     fn uenum_close(en: *mut UEnumeration);
 }
 
-pub static mut Transliterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static Transliterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 pub static mut Transliterator_handlers: zend_object_handlers = zend_object_handlers {
     offset: 0,
     _pad: 0,
@@ -97,7 +97,7 @@ unsafe fn transliterator_object_construct(
         u2: 0,
     };
     zend_update_property(
-        Transliterator_ce_ptr,
+        Transliterator_ce_ptr.get(),
         (*object).value.ptr,
         b"id\0".as_ptr() as *const ::core::ffi::c_char,
         2,
@@ -143,7 +143,7 @@ unsafe fn transliterator_clone_obj(
 ) -> *mut ::core::ffi::c_void {
     let to_orig = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     let ce = *((object as *const u8).add(16) as *const *mut zend_class_entry);
-    let ret_val = (*Transliterator_ce_ptr).create_object.expect("create_object")(ce);
+    let ret_val = (*Transliterator_ce_ptr.get()).create_object.expect("create_object")(ce);
     let to_new = (ret_val as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_objects_clone_members(zo_ptr(to_new), zo_ptr(to_orig));
     if php_zend_type_core::ptr_is_present((*to_orig).handle.is_null()) {
@@ -203,7 +203,7 @@ unsafe fn create_transliterator(
         );
         return FAILURE;
     }
-    object_init_ex(object, Transliterator_ce_ptr);
+    object_init_ex(object, Transliterator_ce_ptr.get());
     let to = fetch_and_reset(object);
     intl_convert_utf8_to_utf16(
         &raw mut ustr_id,
@@ -344,7 +344,7 @@ pub unsafe fn zif_transliterator_create_from_rules(
         );
         return;
     }
-    object_init_ex(return_value, Transliterator_ce_ptr);
+    object_init_ex(return_value, Transliterator_ce_ptr.get());
     let to = fetch_and_reset(return_value);
     intl_convert_utf8_to_utf16(
         &raw mut ustr_rules,
@@ -415,7 +415,7 @@ pub unsafe fn zif_transliterator_create_inverse(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Transliterator_ce_ptr,
+        Transliterator_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -424,7 +424,7 @@ pub unsafe fn zif_transliterator_create_inverse(
     if php_zend_type_core::ptr_is_absent(to_orig.is_null()) {
         return;
     }
-    object_init_ex(return_value, Transliterator_ce_ptr);
+    object_init_ex(return_value, Transliterator_ce_ptr.get());
     let to = fetch_and_reset(return_value);
     let utrans = utrans_openInverse(
         (*to_orig).handle as *const UTransliterator,
@@ -516,7 +516,7 @@ pub unsafe fn zif_transliterator_transliterate(
     let is_method = php_zend_type_core::ptr_is_present(this.is_null());
     let mut object: *mut zval;
     if !is_method {
-        // Z_PARAM_OBJ_OF_CLASS_OR_STR(arg1_obj, Transliterator_ce_ptr, arg1_str)
+        // Z_PARAM_OBJ_OF_CLASS_OR_STR(arg1_obj, Transliterator_ce_ptr.get(), arg1_str)
         // zend_parse_parameters format equivalent: "O!s" is not
         // equivalent; use the dedicated parse via "z" then manual
         // type check mirroring Z_PARAM_OBJ_OF_CLASS_OR_STR.
@@ -792,11 +792,11 @@ extern "C" {
     fn zend_zval_type_name(zv: *mut zval) -> *const ::core::ffi::c_char;
 }
 
-/// instanceof_function(ce, Transliterator_ce_ptr) via parent
+/// instanceof_function(ce, Transliterator_ce_ptr.get()) via parent
 /// chain (ce->parent at offset 16).
 unsafe fn instanceof_transliterator(mut ce: *mut zend_class_entry) -> bool {
     while php_zend_type_core::ptr_is_present(ce.is_null()) {
-        if ce == Transliterator_ce_ptr {
+        if ce == Transliterator_ce_ptr.get() {
             return true;
         }
         ce = *((ce as *const u8).add(16) as *const *mut zend_class_entry);
@@ -828,7 +828,7 @@ pub unsafe fn zif_transliterator_get_error_code(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Transliterator_ce_ptr,
+        Transliterator_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -849,7 +849,7 @@ pub unsafe fn zif_transliterator_get_error_message(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Transliterator_ce_ptr,
+        Transliterator_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -1119,9 +1119,9 @@ unsafe fn register_class_transliterator() -> *mut zend_class_entry {
 
 /// transliterator_register_Transliterator_class()
 pub unsafe fn transliterator_register_Transliterator_class() {
-    Transliterator_ce_ptr = register_class_transliterator();
-    (*Transliterator_ce_ptr).create_object = Some(transliterator_object_create);
-    (*Transliterator_ce_ptr).default_object_handlers =
+    Transliterator_ce_ptr.set(register_class_transliterator());
+    (*Transliterator_ce_ptr.get()).create_object = Some(transliterator_object_create);
+    (*Transliterator_ce_ptr.get()).default_object_handlers =
         &raw const Transliterator_handlers as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
         &raw const std_object_handlers as *const _,

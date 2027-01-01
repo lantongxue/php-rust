@@ -1958,9 +1958,9 @@ pub static mut libxml_globals: zend_libxml_globals = _zend_libxml_globals {
     },
     entity_loader_disabled: false,
 };
-static mut libxmlerror_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+static libxmlerror_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static libxml_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"standard\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3369,7 +3369,7 @@ pub unsafe fn zm_startup_libxml(
 ) -> zend_result {
     php_libxml_initialize();
     register_libxml_symbols(module_number);
-    libxmlerror_class_entry = register_class_LibXMLError();
+    libxmlerror_class_entry.set(register_class_LibXMLError());
     if php_zend_type_core::ptr_is_present(sapi_module.name.is_null()) {
         static mut supported_sapis: [*const ::core::ffi::c_char; 3] = [
             b"cgi-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3816,7 +3816,7 @@ unsafe fn php_libxml_create_error_object(
     mut return_value: *mut zval,
     mut error: *const xmlError,
 ) {
-    object_init_ex(return_value, libxmlerror_class_entry);
+    object_init_ex(return_value, libxmlerror_class_entry.get());
     add_property_long(
         return_value,
         b"level\0" as *const u8 as *const ::core::ffi::c_char,

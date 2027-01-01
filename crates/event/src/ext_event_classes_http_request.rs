@@ -1029,7 +1029,7 @@ pub unsafe fn zim_EventHttpRequest_getInputBuffer(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(return_value, php_event_buffer_ce);
+    object_init_ex(return_value, php_event_buffer_ce.get());
     b = if !return_value.is_null() {
         php_event_buffer_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
@@ -1089,7 +1089,7 @@ pub unsafe fn zim_EventHttpRequest_getOutputBuffer(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(return_value, php_event_buffer_ce);
+    object_init_ex(return_value, php_event_buffer_ce.get());
     b = if !return_value.is_null() {
         php_event_buffer_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
@@ -1155,7 +1155,7 @@ pub unsafe fn zim_EventHttpRequest_getBufferEvent(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    object_init_ex(return_value, php_event_bevent_ce);
+    object_init_ex(return_value, php_event_bevent_ce.get());
     bev = if !return_value.is_null() {
         php_event_bevent_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
@@ -1234,7 +1234,7 @@ pub unsafe fn zim_EventHttpRequest_getConnection(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    object_init_ex(return_value, php_event_http_conn_ce);
+    object_init_ex(return_value, php_event_http_conn_ce.get());
     evcon = if !return_value.is_null()
     {
         php_event_http_conn_fetch_object((*return_value).value.obj as *mut zend_object)
@@ -1387,7 +1387,7 @@ pub unsafe fn zim_EventHttpRequest_sendReply(
         &raw mut reason,
         &raw mut reason_len,
         &raw mut zbuf,
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1451,7 +1451,7 @@ pub unsafe fn zim_EventHttpRequest_sendReplyChunk(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbuf,
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

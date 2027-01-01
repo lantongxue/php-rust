@@ -644,7 +644,7 @@ pub unsafe fn zim_Event___construct(
         (*execute_data).This.u2.num_args,
         b"Ozlz|z!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut pzfd,
         &raw mut what,
         &raw mut zcb,
@@ -816,7 +816,7 @@ pub unsafe fn zim_Event_set(
         (*execute_data).This.u2.num_args,
         b"Oz!|lf!z!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut pzfd,
         &raw mut what,
         &raw mut fci,
@@ -1270,7 +1270,7 @@ pub unsafe fn zim_Event_timer(
         (*execute_data).This.u2.num_args,
         b"Oz|z!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut zcb,
         &raw mut zarg,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1290,7 +1290,7 @@ pub unsafe fn zim_Event_timer(
         );
         return;
     }
-    object_init_ex(return_value, php_event_ce);
+    object_init_ex(return_value, php_event_ce.get());
     e = (if !return_value.is_null() {
         php_event_event_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
@@ -1360,7 +1360,7 @@ pub unsafe fn zim_Event_setTimer(
         (*execute_data).This.u2.num_args,
         b"Of|z!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut fci,
         &raw mut fci_cache,
         &raw mut zarg,
@@ -1474,7 +1474,7 @@ pub unsafe fn zim_Event_signal(
         (*execute_data).This.u2.num_args,
         b"Olz|z!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut signum,
         &raw mut zcb,
         &raw mut zarg,
@@ -1504,7 +1504,7 @@ pub unsafe fn zim_Event_signal(
         );
         return;
     }
-    object_init_ex(return_value, php_event_ce);
+    object_init_ex(return_value, php_event_ce.get());
     e = (if !return_value.is_null() {
         php_event_event_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {

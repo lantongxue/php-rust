@@ -442,14 +442,14 @@ pub unsafe fn zim_EventHttpConnection___construct(
         (*execute_data).This.u2.num_args,
         b"OO!sl|O!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut zdns_base,
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         &raw mut address,
         &raw mut address_len,
         &raw mut port,
         &raw mut zctx,
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -902,7 +902,7 @@ pub unsafe fn zim_EventHttpConnection_makeRequest(
         (*execute_data).This.u2.num_args,
         b"Ols\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zreq,
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         &raw mut type_0,
         &raw mut uri,
         &raw mut uri_len,

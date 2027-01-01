@@ -1451,7 +1451,7 @@ unsafe fn s_rw_fail_to_exception(
     match rc as ::core::ffi::c_uint {
         1 => {
             zend_throw_exception_ex(
-                php_imagick_exception_class_entry,
+                php_imagick_exception_class_entry.get(),
                 1 as zend_long,
                 b"Safe mode restricts user to read the file: %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1460,7 +1460,7 @@ unsafe fn s_rw_fail_to_exception(
         }
         2 => {
             zend_throw_exception_ex(
-                php_imagick_exception_class_entry,
+                php_imagick_exception_class_entry.get(),
                 1 as zend_long,
                 b"open_basedir restriction in effect. File(%s) is not within the allowed path(s)\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -1469,7 +1469,7 @@ unsafe fn s_rw_fail_to_exception(
         }
         4 => {
             zend_throw_exception_ex(
-                php_imagick_exception_class_entry,
+                php_imagick_exception_class_entry.get(),
                 1 as zend_long,
                 b"Permission denied to: %s\0" as *const u8 as *const ::core::ffi::c_char,
                 filename,
@@ -1477,7 +1477,7 @@ unsafe fn s_rw_fail_to_exception(
         }
         5 => {
             zend_throw_exception_ex(
-                php_imagick_exception_class_entry,
+                php_imagick_exception_class_entry.get(),
                 1 as zend_long,
                 b"Filename too long: %s\0" as *const u8 as *const ::core::ffi::c_char,
                 filename,
@@ -1485,7 +1485,7 @@ unsafe fn s_rw_fail_to_exception(
         }
         6 => {
             zend_throw_exception_ex(
-                php_imagick_exception_class_entry,
+                php_imagick_exception_class_entry.get(),
                 1 as zend_long,
                 b"The path does not exist: %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1494,7 +1494,7 @@ unsafe fn s_rw_fail_to_exception(
         }
         7 => {
             zend_throw_exception_ex(
-                php_imagick_exception_class_entry,
+                php_imagick_exception_class_entry.get(),
                 1 as zend_long,
                 b"The path is a directory: %s\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -1503,7 +1503,7 @@ unsafe fn s_rw_fail_to_exception(
         }
         _ => {
             zend_throw_exception_ex(
-                php_imagick_exception_class_entry,
+                php_imagick_exception_class_entry.get(),
                 1 as zend_long,
                 b"Unknown error\0" as *const u8 as *const ::core::ffi::c_char,
             );
@@ -1776,23 +1776,23 @@ pub unsafe fn php_imagick_throw_exception(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     match type_0 as ::core::ffi::c_uint {
         1 => {
-            ce = php_imagickdraw_exception_class_entry;
+            ce = php_imagickdraw_exception_class_entry.get();
             code = 2 as ::core::ffi::c_int;
         }
         2 => {
-            ce = php_imagickpixeliterator_exception_class_entry;
+            ce = php_imagickpixeliterator_exception_class_entry.get();
             code = 3 as ::core::ffi::c_int;
         }
         3 => {
-            ce = php_imagickpixel_exception_class_entry;
+            ce = php_imagickpixel_exception_class_entry.get();
             code = 4 as ::core::ffi::c_int;
         }
         4 => {
-            ce = php_imagickkernel_exception_class_entry;
+            ce = php_imagickkernel_exception_class_entry.get();
             code = 5 as ::core::ffi::c_int;
         }
         0 | _ => {
-            ce = php_imagick_exception_class_entry;
+            ce = php_imagick_exception_class_entry.get();
             code = 1 as ::core::ffi::c_int;
         }
     }
@@ -1810,14 +1810,14 @@ unsafe fn s_convert_exception(
                 as *mut ::core::ffi::c_char;
         }
         zend_throw_exception(
-            php_imagick_exception_class_entry,
+            php_imagick_exception_class_entry.get(),
             default_message,
             code as zend_long,
         );
         return;
     }
     zend_throw_exception(
-        php_imagick_exception_class_entry,
+        php_imagick_exception_class_entry.get(),
         description,
         severity as zend_long,
     );
@@ -1942,7 +1942,7 @@ pub unsafe fn php_imagick_zval_to_pixelwand(
             return ::core::ptr::null_mut::<PixelWand>();
         }
     } else if zval_get_type(param) as ::core::ffi::c_int == IS_OBJECT {
-        if instanceof_function((*(*param).value.obj).ce, php_imagickpixel_sc_entry) {
+        if instanceof_function((*(*param).value.obj).ce, php_imagickpixel_sc_entry.get()) {
             let mut intern: *mut php_imagickpixel_object = php_imagickpixel_fetch_object(
                 (*param).value.obj as *mut zend_object,
             );
@@ -2000,7 +2000,7 @@ pub unsafe fn php_imagick_zval_to_opacity(
         PixelSetOpacity(pixel_wand, (*param).value.dval);
         *allocated = true;
     } else if zval_get_type(param) as ::core::ffi::c_int == IS_OBJECT {
-        if instanceof_function((*(*param).value.obj).ce, php_imagickpixel_sc_entry) {
+        if instanceof_function((*(*param).value.obj).ce, php_imagickpixel_sc_entry.get()) {
             let mut intern: *mut php_imagickpixel_object = php_imagickpixel_fetch_object(
                 (*param).value.obj as *mut zend_object,
             );
@@ -2119,1575 +2119,1575 @@ pub unsafe fn php_imagickpixel_ensure_not_null(
 }
 pub unsafe fn php_imagick_initialize_constants() {
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_BLACK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_BLACK as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_BLUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_BLUE as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_CYAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_CYAN as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_GREEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_GREEN as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_RED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_RED as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_YELLOW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_YELLOW as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_MAGENTA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_MAGENTA as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_OPACITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_OPACITY as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_ALPHA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_ALPHA as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLOR_FUZZ\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_IMAGICK_COLOR_FUZZ as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMAGICK_EXTNUM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         30801 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_string(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMAGICK_EXTVER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         b"3.8.1\0" as *const u8 as *const ::core::ffi::c_char,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"QUANTUM_RANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         atoi(b"65535\0" as *const u8 as *const ::core::ffi::c_char) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"USE_ZEND_MM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         OverCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_NO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         NoCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_ADD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         ModulusAddCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_ATOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         AtopCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_BLEND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         BlendCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_BUMPMAP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         BumpmapCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_CLEAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         ClearCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COLORBURN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         ColorBurnCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COLORDODGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         ColorDodgeCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COLORIZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         ColorizeCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COPYBLACK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyBlackCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COPYBLUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyBlueCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COPY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COPYCYAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyCyanCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COPYGREEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyGreenCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COPYMAGENTA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyMagentaCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COPYOPACITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyOpacityCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COPYRED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyRedCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_COPYYELLOW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyYellowCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DARKEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         DarkenCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DSTATOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         DstAtopCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         DstCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DSTIN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         DstInCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DSTOUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         DstOutCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DSTOVER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         DstOverCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DIFFERENCE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         DifferenceCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DISPLACE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         DisplaceCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DISSOLVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         DissolveCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_EXCLUSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         ExclusionCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_HARDLIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         HardLightCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_HUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         HueCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_IN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         InCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_LIGHTEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         LightenCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_LUMINIZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         LuminizeCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_MINUS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         MinusDstCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_MODULATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         ModulateCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_MULTIPLY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         MultiplyCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_OUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         OutCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_OVER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         OverCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_OVERLAY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         OverlayCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_PLUS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         PlusCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_REPLACE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         ReplaceCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_SATURATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         SaturateCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_SCREEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         ScreenCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_SOFTLIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         SoftLightCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_SRCATOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         SrcAtopCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_SRC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         SrcCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_SRCIN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         SrcInCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_SRCOUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         SrcOutCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_SRCOVER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         SrcOverCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_SUBTRACT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         ModulusSubtractCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_THRESHOLD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThresholdCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_XOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         XorCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_CHANGEMASK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         ChangeMaskCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_LINEARLIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         LinearLightCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DIVIDE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         DivideDstCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DISTORT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         DistortCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_BLUR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         BlurCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_PEGTOPLIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         PegtopLightCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_VIVIDLIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         VividLightCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_PINLIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         PinLightCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_LINEARDODGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         LinearDodgeCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_LINEARBURN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         LinearBurnCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_MATHEMATICS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         MathematicsCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_MODULUSADD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         ModulusAddCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_MODULUSSUBTRACT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         ModulusSubtractCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_MINUSDST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         MinusDstCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DIVIDEDST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         DivideDstCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DIVIDESRC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         DivideSrcCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_MINUSSRC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         MinusSrcCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_DARKENINTENSITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         DarkenIntensityCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_LIGHTENINTENSITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         LightenIntensityCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_HARDMIX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         HardMixCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPOSITE_STEREO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         StereoCompositeOp as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MONTAGEMODE_FRAME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         FrameMode as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MONTAGEMODE_UNFRAME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         UnframeMode as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MONTAGEMODE_CONCATENATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         ConcatenateMode as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STYLE_NORMAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         NormalStyle as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STYLE_ITALIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         ItalicStyle as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STYLE_OBLIQUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         ObliqueStyle as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STYLE_ANY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         AnyStyle as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STYLE_BOLD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         BoldStyle as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_POINT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         PointFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_BOX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         BoxFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_TRIANGLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         TriangleFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_HERMITE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         HermiteFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_HANNING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         HanningFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_HAMMING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         HammingFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_BLACKMAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         BlackmanFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_GAUSSIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         GaussianFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_QUADRATIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         QuadraticFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_CUBIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         CubicFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_CATROM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         CatromFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_MITCHELL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         MitchellFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_LANCZOS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         LanczosFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_BESSEL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         JincFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_SINC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         SincFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_KAISER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         KaiserFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_WELSH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         WelshFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_PARZEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         ParzenFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_LAGRANGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         LagrangeFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_SENTINEL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         SentinelFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_BOHMAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         BohmanFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_BARTLETT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         BartlettFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_JINC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         JincFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_SINCFAST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         SincFastFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_ROBIDOUX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         RobidouxFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_LANCZOSSHARP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         LanczosSharpFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_LANCZOS2\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         Lanczos2Filter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_LANCZOS2SHARP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         Lanczos2SharpFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_ROBIDOUXSHARP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         RobidouxSharpFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_COSINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         CosineFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_SPLINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         SplineFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILTER_LANCZOSRADIUS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         LanczosRadiusFilter as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_BILEVEL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         BilevelType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_GRAYSCALE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         GrayscaleType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_GRAYSCALEMATTE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         GrayscaleMatteType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_PALETTE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         PaletteType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_PALETTEMATTE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         PaletteMatteType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_TRUECOLOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         TrueColorType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_TRUECOLORMATTE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         TrueColorMatteType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_COLORSEPARATION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         ColorSeparationType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_COLORSEPARATIONMATTE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
             .wrapping_sub(1 as size_t),
         ColorSeparationMatteType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_OPTIMIZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         OptimizeType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"IMGTYPE_PALETTEBILEVELMATTE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         PaletteBilevelMatteType as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOLUTION_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedResolution as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOLUTION_PIXELSPERINCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         PixelsPerInchResolution as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOLUTION_PIXELSPERCENTIMETER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
             .wrapping_sub(1 as size_t),
         PixelsPerCentimeterResolution as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_NO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         NoCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_BZIP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         BZipCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_FAX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         FaxCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_GROUP4\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         Group4Compression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_JPEG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         JPEGCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_JPEG2000\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         JPEG2000Compression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_LOSSLESSJPEG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         LosslessJPEGCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_LZW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         LZWCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_RLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         RLECompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_ZIP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         ZipCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_DXT1\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         DXT1Compression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_DXT3\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         DXT3Compression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_DXT5\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         DXT5Compression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_ZIPS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         ZipSCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_PIZ\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         PizCompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_PXR24\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         Pxr24Compression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_B44\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         B44Compression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_B44A\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         B44ACompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_LZMA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         LZMACompression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_JBIG1\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         JBIG1Compression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COMPRESSION_JBIG2\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         JBIG2Compression as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PAINT_POINT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         PointMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PAINT_REPLACE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         ReplaceMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PAINT_FLOODFILL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         FloodfillMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PAINT_FILLTOBORDER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         FillToBorderMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PAINT_RESET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         ResetMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_NORTHWEST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         NorthWestGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_NORTH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         NorthGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_NORTHEAST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         NorthEastGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_WEST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         WestGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_CENTER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         CenterGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_EAST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         EastGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_SOUTHWEST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         SouthWestGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_SOUTH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         SouthGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_SOUTHEAST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         SouthEastGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_FORGET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         ForgetGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"GRAVITY_STATIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         StaticGravity as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_NORMAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         NormalStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_ULTRACONDENSED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         UltraCondensedStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_EXTRACONDENSED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         ExtraCondensedStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_CONDENSED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         CondensedStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_SEMICONDENSED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         SemiCondensedStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_SEMIEXPANDED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         SemiExpandedStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_EXPANDED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         ExpandedStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_EXTRAEXPANDED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         ExtraExpandedStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_ULTRAEXPANDED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         UltraExpandedStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STRETCH_ANY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         AnyStretch as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALIGN_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedAlign as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALIGN_LEFT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         LeftAlign as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALIGN_CENTER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         CenterAlign as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALIGN_RIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         RightAlign as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DECORATION_NO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         NoDecoration as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DECORATION_UNDERLINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         UnderlineDecoration as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DECORATION_OVERLINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         OverlineDecoration as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DECORATION_LINETROUGH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         LineThroughDecoration as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DECORATION_LINETHROUGH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         LineThroughDecoration as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NOISE_UNIFORM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         UniformNoise as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NOISE_GAUSSIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         GaussianNoise as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NOISE_MULTIPLICATIVEGAUSSIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
             .wrapping_sub(1 as size_t),
         MultiplicativeGaussianNoise as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NOISE_IMPULSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         ImpulseNoise as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NOISE_LAPLACIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         LaplacianNoise as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NOISE_POISSON\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         PoissonNoise as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NOISE_RANDOM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         RandomNoise as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_RED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         RedChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_GRAY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         GrayChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_CYAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         CyanChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_GREEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         GreenChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_MAGENTA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         MagentaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_BLUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         BlueChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_YELLOW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         YellowChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_ALPHA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         AlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_OPACITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         OpacityChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_MATTE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         MatteChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_BLACK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         BlackChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_INDEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         IndexChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_ALL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         AllChannels as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         DefaultChannels as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_RGBA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3697,98 +3697,98 @@ pub unsafe fn php_imagick_initialize_constants() {
             | AlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_TRUEALPHA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         TrueAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_RGBS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         RGBChannels as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_GRAY_CHANNELS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         GrayChannels as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_SYNC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         SyncChannels as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"CHANNEL_COMPOSITES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         CompositeChannels as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_ABSOLUTEERRORMETRIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         AbsoluteErrorMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_MEANABSOLUTEERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         MeanAbsoluteErrorMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_MEANERRORPERPIXELMETRIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
             .wrapping_sub(1 as size_t),
         MeanErrorPerPixelMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_MEANSQUAREERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         MeanSquaredErrorMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_PEAKABSOLUTEERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         PeakAbsoluteErrorMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_PEAKSIGNALTONOISERATIO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
             .wrapping_sub(1 as size_t),
         PeakSignalToNoiseRatioMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_ROOTMEANSQUAREDERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         RootMeanSquaredErrorMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_NORMALIZEDCROSSCORRELATIONERRORMETRIC\0" as *const u8
             as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 45]>() as size_t)
@@ -3796,679 +3796,679 @@ pub unsafe fn php_imagick_initialize_constants() {
         NormalizedCrossCorrelationErrorMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_FUZZERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         FuzzErrorMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"METRIC_PERCEPTUALHASH_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         PerceptualHashErrorMetric as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXEL_CHAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         CharPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXELSTORAGE_CHAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         CharPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXEL_DOUBLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         DoublePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXELSTORAGE_DOUBLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         DoublePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXEL_FLOAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         FloatPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXELSTORAGE_FLOAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         FloatPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXEL_INTEGER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         IntegerPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXELSTORAGE_INTEGER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         IntegerPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXEL_LONG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         LongPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXELSTORAGE_LONG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         LongPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXEL_QUANTUM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         QuantumPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXELSTORAGE_QUANTUM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         QuantumPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXEL_SHORT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         ShortPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PIXELSTORAGE_SHORT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         ShortPixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_ADD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         AddEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_AND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         AndEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_DIVIDE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         DivideEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_LEFTSHIFT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         LeftShiftEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_MAX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         MaxEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_MIN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         MinEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_MULTIPLY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         MultiplyEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_OR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         OrEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_RIGHTSHIFT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         RightShiftEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_SET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         SetEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_SUBTRACT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         SubtractEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_XOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         XorEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_POW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         PowEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_LOG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         LogEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_THRESHOLD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThresholdEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_THRESHOLDBLACK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThresholdBlackEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_THRESHOLDWHITE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThresholdWhiteEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_GAUSSIANNOISE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         GaussianNoiseEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_IMPULSENOISE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         ImpulseNoiseEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_LAPLACIANNOISE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         LaplacianNoiseEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_MULTIPLICATIVENOISE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
             .wrapping_sub(1 as size_t),
         MultiplicativeNoiseEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_POISSONNOISE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         PoissonNoiseEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_UNIFORMNOISE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         UniformNoiseEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_COSINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         CosineEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_SINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         SineEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_ADDMODULUS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         AddModulusEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_MEAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         MeanEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_ABS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         AbsEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_EXPONENTIAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         ExponentialEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_MEDIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         MedianEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_SUM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         SumEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"EVALUATE_ROOT_MEAN_SQUARE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         RootMeanSquareEvaluateOperator as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_RGB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         RGBColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_GRAY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         GRAYColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_TRANSPARENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         TransparentColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_OHTA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         OHTAColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_LAB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         LabColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_XYZ\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         XYZColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_YCBCR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         YCbCrColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_YCC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         YCCColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_YIQ\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         YIQColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_YPBPR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         YPbPrColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_YUV\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         YUVColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_CMYK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         CMYKColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_SRGB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         sRGBColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_HSB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         HSBColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_HSL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         HSLColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_HWB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         HWBColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_REC601LUMA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         Rec601LumaColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_REC709LUMA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         Rec709LumaColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_LOG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         LogColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_CMY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         CMYColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_LUV\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         LuvColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_HCL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         HCLColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_LCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         LCHColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_LMS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         LMSColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_LCHAB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         LCHabColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_LCHUV\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         LCHuvColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_SCRGB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         scRGBColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_HSI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         HSIColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_HSV\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         HSVColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_HCLP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         HCLpColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_YDBDR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         YDbDrColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_REC601YCBCR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         Rec601YCbCrColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_REC709YCBCR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         Rec709YCbCrColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_XYY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         xyYColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"COLORSPACE_LINEARGRAY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         LinearGRAYColorspace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_BACKGROUND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
             .wrapping_sub(1 as size_t),
         BackgroundVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_CONSTANT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         ConstantVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_EDGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         EdgeVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_MIRROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         MirrorVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_TILE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         TileVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_TRANSPARENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
             .wrapping_sub(1 as size_t),
         TransparentVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_MASK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         MaskVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_BLACK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         BlackVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_GRAY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         GrayVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_WHITE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         WhiteVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_HORIZONTALTILE\0" as *const u8
             as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as size_t)
@@ -4476,14 +4476,14 @@ pub unsafe fn php_imagick_initialize_constants() {
         HorizontalTileVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_VERTICALTILE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
             .wrapping_sub(1 as size_t),
         VerticalTileVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_HORIZONTALTILEEDGE\0" as *const u8
             as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 38]>() as size_t)
@@ -4491,7 +4491,7 @@ pub unsafe fn php_imagick_initialize_constants() {
         HorizontalTileEdgeVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_VERTICALTILEEDGE\0" as *const u8
             as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 36]>() as size_t)
@@ -4499,1708 +4499,1708 @@ pub unsafe fn php_imagick_initialize_constants() {
         VerticalTileEdgeVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_CHECKERTILE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
             .wrapping_sub(1 as size_t),
         CheckerTileVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_DITHER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         DitherVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"VIRTUALPIXELMETHOD_RANDOM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         RandomVirtualPixelMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_ROTATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         RotatePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_SHEAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         ShearPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_ROLL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         RollPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_HUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         HuePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_SATURATION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         SaturationPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_BRIGHTNESS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         BrightnessPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_GAMMA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         GammaPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_SPIFF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         SpiffPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_DULL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         DullPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_GRAYSCALE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         GrayscalePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_QUANTIZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         QuantizePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_DESPECKLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         DespecklePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_REDUCENOISE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         ReduceNoisePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_ADDNOISE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         AddNoisePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_SHARPEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         SharpenPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_BLUR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         BlurPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_THRESHOLD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThresholdPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_EDGEDETECT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         EdgeDetectPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_SPREAD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         SpreadPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_SOLARIZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         SolarizePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_SHADE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         ShadePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_RAISE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         RaisePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_SEGMENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         SegmentPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_SWIRL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         SwirlPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_IMPLODE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         ImplodePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_WAVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         WavePreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_OILPAINT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         OilPaintPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_CHARCOALDRAWING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         CharcoalDrawingPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PREVIEW_JPEG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         JPEGPreview as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RENDERINGINTENT_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedIntent as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RENDERINGINTENT_SATURATION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         SaturationIntent as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RENDERINGINTENT_PERCEPTUAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         PerceptualIntent as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RENDERINGINTENT_ABSOLUTE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         AbsoluteIntent as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RENDERINGINTENT_RELATIVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         RelativeIntent as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERLACE_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedInterlace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERLACE_NO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         NoInterlace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERLACE_LINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         LineInterlace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERLACE_PLANE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         PlaneInterlace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERLACE_PARTITION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         PartitionInterlace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERLACE_GIF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         GIFInterlace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERLACE_JPEG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         JPEGInterlace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERLACE_PNG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         PNGInterlace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILLRULE_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedRule as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILLRULE_EVENODD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         EvenOddRule as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FILLRULE_NONZERO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         NonZeroRule as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PATHUNITS_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedPathUnits as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PATHUNITS_USERSPACE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         UserSpace as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PATHUNITS_USERSPACEONUSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         UserSpaceOnUse as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"PATHUNITS_OBJECTBOUNDINGBOX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         ObjectBoundingBox as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LINECAP_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedCap as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LINECAP_BUTT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         ButtCap as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LINECAP_ROUND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         RoundCap as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LINECAP_SQUARE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         SquareCap as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LINEJOIN_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedJoin as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LINEJOIN_MITER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         MiterJoin as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LINEJOIN_ROUND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         RoundJoin as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LINEJOIN_BEVEL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         BevelJoin as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_AREA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         AreaResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_DISK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         DiskResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_FILE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         FileResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_MAP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         MapResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_MEMORY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         MemoryResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_TIME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         TimeResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_THROTTLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThrottleResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_THREAD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThreadResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_WIDTH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         WidthResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_HEIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         HeightResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"RESOURCETYPE_LISTLENGTH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         ListLengthResource as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISPOSE_UNRECOGNIZED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         UnrecognizedDispose as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISPOSE_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedDispose as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISPOSE_NONE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         NoneDispose as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISPOSE_BACKGROUND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         BackgroundDispose as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISPOSE_PREVIOUS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         PreviousDispose as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_AVERAGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         AverageInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_BICUBIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         BicubicInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_BILINEAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         BilinearInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_FILTER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         FilterInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_INTEGER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         IntegerInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_MESH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         MeshInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_NEARESTNEIGHBOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         NearestNeighborInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_SPLINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         SplineInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_AVERAGE_9\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         Average9InterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_AVERAGE_16\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         Average16InterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_BLEND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         BlendInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_BACKGROUND_COLOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
             .wrapping_sub(1 as size_t),
         BackgroundInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"INTERPOLATE_CATROM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         CatromInterpolatePixel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_COALESCE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         CoalesceLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_COMPAREANY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         CompareAnyLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_COMPARECLEAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         CompareClearLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_COMPAREOVERLAY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         CompareOverlayLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_DISPOSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         DisposeLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_OPTIMIZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         OptimizeLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_OPTIMIZEPLUS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         OptimizePlusLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_OPTIMIZETRANS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         OptimizeTransLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_COMPOSITE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         CompositeLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_OPTIMIZEIMAGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         OptimizeImageLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_REMOVEDUPS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         RemoveDupsLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_REMOVEZERO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         RemoveZeroLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_TRIMBOUNDS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         TrimBoundsLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ORIENTATION_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedOrientation as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ORIENTATION_TOPLEFT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         TopLeftOrientation as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ORIENTATION_TOPRIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         TopRightOrientation as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ORIENTATION_BOTTOMRIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         BottomRightOrientation as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ORIENTATION_BOTTOMLEFT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         BottomLeftOrientation as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ORIENTATION_LEFTTOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         LeftTopOrientation as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ORIENTATION_RIGHTTOP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         RightTopOrientation as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ORIENTATION_RIGHTBOTTOM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         RightBottomOrientation as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ORIENTATION_LEFTBOTTOM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         LeftBottomOrientation as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_AFFINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         AffineDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_AFFINEPROJECTION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         AffineProjectionDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_ARC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         ArcDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_BILINEAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         BilinearDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_PERSPECTIVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         PerspectiveDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_PERSPECTIVEPROJECTION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t)
             .wrapping_sub(1 as size_t),
         PerspectiveProjectionDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_SCALEROTATETRANSLATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
             .wrapping_sub(1 as size_t),
         ScaleRotateTranslateDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_POLYNOMIAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         PolynomialDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_POLAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         PolarDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_DEPOLAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         DePolarDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_BARREL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         BarrelDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_SHEPARDS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         ShepardsDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_SENTINEL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         SentinelDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_BARRELINVERSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         BarrelInverseDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_BILINEARFORWARD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         BilinearForwardDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_BILINEARREVERSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         BilinearReverseDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_RESIZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         ResizeDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_CYLINDER2PLANE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         Cylinder2PlaneDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DISTORTION_PLANE2CYLINDER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         Plane2CylinderDistortion as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_MERGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         MergeLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_FLATTEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         FlattenLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"LAYERMETHOD_MOSAIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         MosaicLayer as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_ACTIVATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         ActivateAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_RESET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         ResetAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_SET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         SetAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_COPY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         CopyAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_DEACTIVATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         DeactivateAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_EXTRACT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         ExtractAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_OPAQUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         OpaqueAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_SHAPE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         ShapeAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_TRANSPARENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),
         TransparentAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_ASSOCIATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         AssociateAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_DISSOCIATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         DisassociateAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"SPARSECOLORMETHOD_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedColorInterpolate as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"SPARSECOLORMETHOD_BARYCENTRIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
             .wrapping_sub(1 as size_t),
         BarycentricColorInterpolate as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"SPARSECOLORMETHOD_BILINEAR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         BilinearColorInterpolate as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"SPARSECOLORMETHOD_POLYNOMIAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
             .wrapping_sub(1 as size_t),
         PolynomialColorInterpolate as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"SPARSECOLORMETHOD_SPEPARDS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         ShepardsColorInterpolate as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"SPARSECOLORMETHOD_VORONOI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         VoronoiColorInterpolate as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"SPARSECOLORMETHOD_INVERSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         InverseColorInterpolate as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"SPARSECOLORMETHOD_MANHATTAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         ManhattanColorInterpolate as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DITHERMETHOD_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedDitherMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DITHERMETHOD_NO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         NoDitherMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DITHERMETHOD_RIEMERSMA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         RiemersmaDitherMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DITHERMETHOD_FLOYDSTEINBERG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         FloydSteinbergDitherMethod as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FUNCTION_UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         UndefinedFunction as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FUNCTION_POLYNOMIAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         PolynomialFunction as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FUNCTION_SINUSOID\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         SinusoidFunction as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_BACKGROUND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         BackgroundAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FUNCTION_ARCSIN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         ArcsinFunction as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"FUNCTION_ARCTAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         ArctanFunction as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_FLATTEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         FlattenAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"ALPHACHANNEL_REMOVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         RemoveAlphaChannel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STATISTIC_GRADIENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         GradientStatistic as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STATISTIC_MAXIMUM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         MaximumStatistic as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STATISTIC_MEAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         MeanStatistic as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STATISTIC_MEDIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         MedianStatistic as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STATISTIC_MINIMUM\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         MinimumStatistic as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STATISTIC_MODE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         ModeStatistic as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STATISTIC_NONPEAK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         NonpeakStatistic as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STATISTIC_STANDARD_DEVIATION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
             .wrapping_sub(1 as size_t),
         StandardDeviationStatistic as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"STATISTIC_ROOT_MEAN_SQUARE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         RootMeanSquareStatistic as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_CONVOLVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         ConvolveMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_CORRELATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         CorrelateMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_ERODE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         ErodeMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_DILATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         DilateMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_ERODE_INTENSITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         ErodeIntensityMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_DILATE_INTENSITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
             .wrapping_sub(1 as size_t),
         DilateIntensityMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_DISTANCE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         DistanceMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_OPEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         OpenMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_CLOSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         CloseMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_OPEN_INTENSITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
             .wrapping_sub(1 as size_t),
         OpenIntensityMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_CLOSE_INTENSITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         CloseIntensityMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_SMOOTH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         SmoothMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_EDGE_IN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         EdgeInMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_EDGE_OUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         EdgeOutMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_EDGE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         EdgeMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_TOP_HAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         TopHatMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_BOTTOM_HAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         BottomHatMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_HIT_AND_MISS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         HitAndMissMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_THINNING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThinningMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_THICKEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThickenMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_VORONOI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         VoronoiMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"MORPHOLOGY_ITERATIVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         IterativeDistanceMorphology as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_UNITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         UnityKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_GAUSSIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         GaussianKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_DIFFERENCE_OF_GAUSSIANS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
             .wrapping_sub(1 as size_t),
         DoGKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_LAPLACIAN_OF_GAUSSIANS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
             .wrapping_sub(1 as size_t),
         LoGKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_BLUR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         BlurKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_COMET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         CometKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_LAPLACIAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         LaplacianKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_SOBEL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         SobelKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_FREI_CHEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         FreiChenKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_ROBERTS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         RobertsKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_PREWITT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         PrewittKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_COMPASS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         CompassKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_KIRSCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         KirschKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_DIAMOND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         DiamondKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_SQUARE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         SquareKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_RECTANGLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         RectangleKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_OCTAGON\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         OctagonKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_DISK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         DiskKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_PLUS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         PlusKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_CROSS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         CrossKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_RING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         RingKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_PEAKS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         PeaksKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_EDGES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         EdgesKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_CORNERS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         CornersKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_DIAGONALS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         DiagonalsKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_LINE_ENDS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         LineEndsKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_LINE_JUNCTIONS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         LineJunctionsKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_RIDGES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         RidgesKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_CONVEX_HULL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         ConvexHullKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_THIN_SE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         ThinSEKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_SKELETON\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         SkeletonKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_CHEBYSHEV\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         ChebyshevKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_MANHATTAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         ManhattanKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_OCTAGONAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         OctagonalKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_EUCLIDEAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         EuclideanKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_USER_DEFINED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         UserDefinedKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"KERNEL_BINOMIAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         BinomialKernel as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DIRECTION_LEFT_TO_RIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         LeftToRightDirection as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"DIRECTION_RIGHT_TO_LEFT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         RightToLeftDirection as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NORMALIZE_KERNEL_NONE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NORMALIZE_KERNEL_VALUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         NormalizeValue as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NORMALIZE_KERNEL_CORRELATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         CorrelateNormalizeValue as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         b"NORMALIZE_KERNEL_PERCENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
             .wrapping_sub(1 as size_t),

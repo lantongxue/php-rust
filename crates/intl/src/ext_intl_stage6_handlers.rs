@@ -36,7 +36,7 @@ struct resourcebundle_layout {
 const RB_ZO_OFFSET: usize = 32;
 const RB_OBJECT_SIZE: usize = 88;
 
-pub static mut ResourceBundle_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static ResourceBundle_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static mut RB_HANDLERS: zend_object_handlers = handlers_box();
 
 fn rb_from_zo(zo: &mut ::core::ffi::c_void) -> *mut resourcebundle_layout {
@@ -139,7 +139,7 @@ unsafe fn rb_extract_value(return_value: *mut zval, source: *mut resourcebundle_
             }
         }
         8 | 2 => {
-            object_init_ex(return_value, ResourceBundle_ce_ptr);
+            object_init_ex(return_value, ResourceBundle_ce_ptr.get());
             let newrb = rb_fetch(return_value);
             (*newrb).me = (*source).child;
             (*source).child = ::core::ptr::null_mut();
@@ -267,7 +267,7 @@ pub unsafe fn zif_resourcebundle_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    object_init_ex(return_value, ResourceBundle_ce_ptr);
+    object_init_ex(return_value, ResourceBundle_ce_ptr.get());
     if !rb_ctor(execute_data, return_value) {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
@@ -442,7 +442,7 @@ pub unsafe fn zif_resourcebundle_get(
         num_args(execute_data),
         b"Oz|b\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut resource_bundle,
-        ResourceBundle_ce_ptr,
+        ResourceBundle_ce_ptr.get(),
         &raw mut index_z,
         &raw mut fallback,
     ) == FAILURE
@@ -508,7 +508,7 @@ unsafe fn rb_method_fetch(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        ResourceBundle_ce_ptr,
+        ResourceBundle_ce_ptr.get(),
     ) == FAILURE
     {
         return ::core::ptr::null_mut();
@@ -787,7 +787,7 @@ pub unsafe fn resourcebundle_register_class() {
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     zend_class_implements(ce, 2, zend_ce_aggregate, zend_ce_countable);
-    ResourceBundle_ce_ptr = ce;
+    ResourceBundle_ce_ptr.set(ce);
     (*ce).create_object = Some(rb_create_object);
     (*ce).default_object_handlers = &raw const RB_HANDLERS as *const ::core::ffi::c_void;
     ce_set_get_iterator(ce, rb_get_iterator);
@@ -805,8 +805,7 @@ pub unsafe fn resourcebundle_register_class() {
 // ================= IntlDatePatternGenerator =================
 // IntlDatePatternGenerator_object { intl_error err;
 // DateTimePatternGenerator *dtpg; zend_object zo; } zo@24.
-pub static mut IntlDatePatternGenerator_ce_ptr: *mut zend_class_entry =
-    ::core::ptr::null_mut();
+pub static IntlDatePatternGenerator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static mut DTPG_HANDLERS: zend_object_handlers = handlers_box();
 
 unsafe fn dtpg_fetch(object: *mut zval) -> *mut intl_object_layout {
@@ -920,7 +919,7 @@ pub unsafe fn zim_IntlDatePatternGenerator_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    object_init_ex(return_value, IntlDatePatternGenerator_ce_ptr);
+    object_init_ex(return_value, IntlDatePatternGenerator_ce_ptr.get());
     if !dtpg_ctor(execute_data, return_value) {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
@@ -947,7 +946,7 @@ pub unsafe fn zim_IntlDatePatternGenerator_getBestPattern(
         this_ptr(execute_data),
         b"Os\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDatePatternGenerator_ce_ptr,
+        IntlDatePatternGenerator_ce_ptr.get(),
         &raw mut skeleton_str,
         &raw mut skeleton_len,
     ) == FAILURE
@@ -1026,7 +1025,7 @@ pub unsafe fn dateformat_register_IntlDatePatternGenerator_class() {
         &raw const CLASS_INTLDATEPATTERNGENERATOR_METHODS as *const zend_function_entry,
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    IntlDatePatternGenerator_ce_ptr = ce;
+    IntlDatePatternGenerator_ce_ptr.set(ce);
     (*ce).create_object = Some(dtpg_create_object);
     (*ce).default_object_handlers = &raw const DTPG_HANDLERS as *const ::core::ffi::c_void;
     init_handlers(
@@ -1051,7 +1050,7 @@ struct spoof_layout {
 const SPOOF_ZO_OFFSET: usize = 32;
 const SPOOF_OBJECT_SIZE: usize = 88;
 
-pub static mut Spoofchecker_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static Spoofchecker_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static mut SPOOF_HANDLERS: zend_object_handlers = handlers_box();
 
 fn spoof_from_zo(zo: &mut ::core::ffi::c_void) -> *mut spoof_layout {
@@ -1137,7 +1136,7 @@ pub unsafe fn spoofchecker_register_Spoofchecker_class() {
         &raw const CLASS_SPOOFCHECKER_METHODS as *const zend_function_entry,
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    Spoofchecker_ce_ptr = ce;
+    Spoofchecker_ce_ptr.set(ce);
     for (name, value) in SPOOF_CONSTS {
         declare_long_const(ce, name, *value);
     }

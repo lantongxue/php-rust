@@ -489,7 +489,7 @@ unsafe fn event_bevent_input_prop_read(
         let mut b: *mut php_event_buffer_t = ::core::ptr::null_mut::<
             php_event_buffer_t,
         >();
-        object_init_ex(&raw mut (*bev).input, php_event_buffer_ce);
+        object_init_ex(&raw mut (*bev).input, php_event_buffer_ce.get());
         b = if !(&raw mut (*bev).input).is_null() as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
@@ -523,7 +523,7 @@ unsafe fn event_bevent_output_prop_read(
         let mut b: *mut php_event_buffer_t = ::core::ptr::null_mut::<
             php_event_buffer_t,
         >();
-        object_init_ex(&raw mut (*bev).output, php_event_buffer_ce);
+        object_init_ex(&raw mut (*bev).output, php_event_buffer_ce.get());
         b = if !(&raw mut (*bev).output).is_null() as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {

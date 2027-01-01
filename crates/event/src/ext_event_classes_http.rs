@@ -466,7 +466,7 @@ unsafe fn _http_callback(
     object_init_ex(
         (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
             as *mut zval,
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
     );
     http_req = if !((&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
         as *mut zval)
@@ -598,7 +598,7 @@ unsafe fn _http_default_callback(
     object_init_ex(
         (&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
             as *mut zval,
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
     );
     http_req = if !((&raw mut argv as *mut zval).offset(0 as ::core::ffi::c_int as isize)
         as *mut zval)
@@ -739,9 +739,9 @@ pub unsafe fn zim_EventHttp___construct(
         (*execute_data).This.u2.num_args,
         b"O|O!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut zctx,
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

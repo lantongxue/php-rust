@@ -771,7 +771,7 @@ pub unsafe fn zim_EventBuffer_addBuffer(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbuf_src,
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -815,7 +815,7 @@ pub unsafe fn zim_EventBuffer_appendFrom(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbuf_src,
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
         &raw mut len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -926,7 +926,7 @@ pub unsafe fn zim_EventBuffer_prependBuffer(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbuf_src,
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

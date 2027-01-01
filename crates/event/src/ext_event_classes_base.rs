@@ -239,7 +239,7 @@ pub unsafe fn zim_EventBase___construct(
         (*execute_data).This.u2.num_args,
         b"|O!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zcfg,
-        php_event_config_ce,
+        php_event_config_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -672,7 +672,7 @@ pub unsafe fn zim_EventBase_set(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zevent,
-        php_event_ce,
+        php_event_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

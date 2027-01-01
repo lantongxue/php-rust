@@ -270,7 +270,7 @@ pub unsafe fn php_imagick_pixel_iterator_new(
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
-    object_init_ex(return_value, php_imagickpixeliterator_sc_entry);
+    object_init_ex(return_value, php_imagickpixeliterator_sc_entry.get());
     internpix = php_imagickpixeliterator_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -292,7 +292,7 @@ pub unsafe fn zim_ImagickPixelIterator___construct(
         (*execute_data).This.u2.num_args,
         b"O|llll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut magick_object,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -545,7 +545,7 @@ pub unsafe fn zim_ImagickPixelIterator_getPixelIterator(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut magick_object,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -590,7 +590,7 @@ pub unsafe fn zim_ImagickPixelIterator_newPixelIterator(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut magick_object,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -663,7 +663,7 @@ pub unsafe fn zim_ImagickPixelIterator_getPixelRegionIterator(
         (*execute_data).This.u2.num_args,
         b"Ollll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut magick_object,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut x,
         &raw mut y,
         &raw mut columns,
@@ -722,7 +722,7 @@ pub unsafe fn zim_ImagickPixelIterator_newPixelRegionIterator(
         (*execute_data).This.u2.num_args,
         b"Ollll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut magick_object,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut x,
         &raw mut y,
         &raw mut columns,
@@ -906,7 +906,7 @@ unsafe fn s_pixelwands_to_zval(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     i = 0 as ::core::ffi::c_ulong;
     while i < num_wands {
-        object_init_ex(&raw mut obj, php_imagickpixel_sc_entry);
+        object_init_ex(&raw mut obj, php_imagickpixel_sc_entry.get());
         internp = php_imagickpixel_fetch_object(obj.value.obj as *mut zend_object);
         (*internp).initialized_via_iterator = true;
         php_imagick_replace_pixelwand(internp, *wand_array.offset(i as isize));

@@ -27,7 +27,7 @@ use crate::ext_intl_stage5_calendar::{
 use crate::ext_intl_stage5_common::*;
 use crate::ext_intl_stage5_handlers::timezone_object_construct;
 
-pub static mut IntlDateFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static IntlDateFormatter_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
 static mut DATEFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {
     offset: 0,
@@ -140,7 +140,7 @@ pub unsafe fn dateformat_register_IntlDateFormatter_class() {
         &raw const CLASS_INTLDATEFORMATTER_METHODS as *const zend_function_entry,
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    IntlDateFormatter_ce_ptr = ce;
+    IntlDateFormatter_ce_ptr.set(ce);
     for (name, value) in [
         (&b"FULL\0"[..], 0i64),
         (b"LONG\0", 1),
@@ -598,7 +598,7 @@ pub unsafe fn zif_datefmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    object_init_ex(return_value, IntlDateFormatter_ce_ptr);
+    object_init_ex(return_value, IntlDateFormatter_ce_ptr.get());
     if !datefmt_ctor(execute_data, return_value) {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
@@ -632,7 +632,7 @@ unsafe fn noarg_fetch(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDateFormatter_ce_ptr,
+        IntlDateFormatter_ce_ptr.get(),
     ) == FAILURE
     {
         return ::core::ptr::null_mut();
@@ -729,7 +729,7 @@ pub unsafe fn zif_datefmt_set_pattern(
         this_ptr(execute_data),
         b"Os\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDateFormatter_ce_ptr,
+        IntlDateFormatter_ce_ptr.get(),
         &raw mut value,
         &raw mut value_len,
     ) == FAILURE
@@ -773,7 +773,7 @@ pub unsafe fn zif_datefmt_get_locale(
         this_ptr(execute_data),
         b"O|l\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDateFormatter_ce_ptr,
+        IntlDateFormatter_ce_ptr.get(),
         &raw mut loc_type,
     ) == FAILURE
     {
@@ -821,7 +821,7 @@ pub unsafe fn zif_datefmt_set_lenient(
         this_ptr(execute_data),
         b"Ob\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDateFormatter_ce_ptr,
+        IntlDateFormatter_ce_ptr.get(),
         &raw mut is_lenient,
     ) == FAILURE
     {
@@ -923,7 +923,7 @@ pub unsafe fn zif_datefmt_set_timezone(
         this_ptr(execute_data),
         b"Oz\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDateFormatter_ce_ptr,
+        IntlDateFormatter_ce_ptr.get(),
         &raw mut timezone_z,
     ) == FAILURE
     {
@@ -1034,7 +1034,7 @@ pub unsafe fn zif_datefmt_set_calendar(
             this,
             b"Oz\0".as_ptr() as *const ::core::ffi::c_char,
             &raw mut object,
-            IntlDateFormatter_ce_ptr,
+            IntlDateFormatter_ce_ptr.get(),
             &raw mut calendar_z,
         ) == FAILURE
         {
@@ -1178,7 +1178,7 @@ pub unsafe fn zif_datefmt_format(
         this_ptr(execute_data),
         b"Oz\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDateFormatter_ce_ptr,
+        IntlDateFormatter_ce_ptr.get(),
         &raw mut zarg,
     ) == FAILURE
     {
@@ -1660,7 +1660,7 @@ unsafe fn parse_common(
         this_ptr(execute_data),
         b"Os|z!\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDateFormatter_ce_ptr,
+        IntlDateFormatter_ce_ptr.get(),
         &raw mut text,
         &raw mut text_len,
         &raw mut z_parse_pos,
@@ -1889,7 +1889,7 @@ pub unsafe fn zif_datefmt_get_error_code(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDateFormatter_ce_ptr,
+        IntlDateFormatter_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -1910,7 +1910,7 @@ pub unsafe fn zif_datefmt_get_error_message(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        IntlDateFormatter_ce_ptr,
+        IntlDateFormatter_ce_ptr.get(),
     ) == FAILURE
     {
         return;

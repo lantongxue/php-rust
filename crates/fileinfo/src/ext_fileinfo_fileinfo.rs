@@ -551,9 +551,9 @@ static mut finfo_object_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-pub static mut finfo_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+pub static finfo_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 #[inline]
 fn php_finfo_fetch_object(
     obj: &mut zend_object,
@@ -582,12 +582,12 @@ pub unsafe fn zm_startup_finfo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    finfo_class_entry = register_class_finfo();
-    (*finfo_class_entry).c2rust_unnamed_0.create_object = Some(
+    finfo_class_entry.set(register_class_finfo());
+    (*finfo_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         finfo_objects_new
            ,
     );
-    (*finfo_class_entry).default_object_handlers = &raw mut finfo_object_handlers;
+    (*finfo_class_entry.get()).default_object_handlers = &raw mut finfo_object_handlers;
     memcpy(
         &raw mut finfo_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -753,7 +753,7 @@ pub unsafe fn zif_finfo_open(
                 (*obj).magic = magic;
                 return;
             } else {
-                let mut zobj: *mut zend_object = finfo_objects_new(finfo_class_entry);
+                let mut zobj: *mut zend_object = finfo_objects_new(finfo_class_entry.get());
                 let mut obj_0: *mut finfo_object = php_finfo_fetch_object(&mut *(zobj));
                 (*obj_0).magic = magic;
                 let mut __z: *mut zval = return_value;
@@ -785,7 +785,7 @@ pub unsafe fn zif_finfo_close(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        finfo_class_entry,
+        finfo_class_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -809,7 +809,7 @@ pub unsafe fn zif_finfo_set_flags(
         }),
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        finfo_class_entry,
+        finfo_class_entry.get(),
         &raw mut options,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -917,7 +917,7 @@ pub unsafe fn zif_finfo_file(
         }),
         b"OP|lr!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        finfo_class_entry,
+        finfo_class_entry.get(),
         &raw mut path,
         &raw mut options,
         &raw mut zcontext,
@@ -1013,7 +1013,7 @@ pub unsafe fn zif_finfo_buffer(
         }),
         b"OS|lr!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        finfo_class_entry,
+        finfo_class_entry.get(),
         &raw mut buffer,
         &raw mut options,
         &raw mut dummy_context,

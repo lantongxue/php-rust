@@ -511,9 +511,9 @@ use php_zend_helpers::zend_add_function_attribute;
 
 use php_zend_helpers::zend_add_global_constant_attribute;
 
-pub static mut enchant_broker_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static enchant_broker_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut enchant_broker_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -560,9 +560,9 @@ unsafe fn enchant_broker_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-pub static mut enchant_dict_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static enchant_dict_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut enchant_dict_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -783,12 +783,12 @@ pub unsafe fn zm_startup_enchant(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    enchant_broker_ce = register_class_EnchantBroker();
-    (*enchant_broker_ce).c2rust_unnamed_0.create_object = Some(
+    enchant_broker_ce.set(register_class_EnchantBroker());
+    (*enchant_broker_ce.get()).c2rust_unnamed_0.create_object = Some(
         enchant_broker_create_object
            ,
     );
-    (*enchant_broker_ce).default_object_handlers = &raw mut enchant_broker_handlers;
+    (*enchant_broker_ce.get()).default_object_handlers = &raw mut enchant_broker_handlers;
     memcpy(
         &raw mut enchant_broker_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -803,12 +803,12 @@ pub unsafe fn zm_startup_enchant(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    enchant_dict_ce = register_class_EnchantDictionary();
-    (*enchant_dict_ce).c2rust_unnamed_0.create_object = Some(
+    enchant_dict_ce.set(register_class_EnchantDictionary());
+    (*enchant_dict_ce.get()).c2rust_unnamed_0.create_object = Some(
         enchant_dict_create_object
            ,
     );
-    (*enchant_dict_ce).default_object_handlers = &raw mut enchant_dict_handlers;
+    (*enchant_dict_ce.get()).default_object_handlers = &raw mut enchant_dict_handlers;
     memcpy(
         &raw mut enchant_dict_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -880,7 +880,7 @@ pub unsafe fn zif_enchant_broker_init(
     }
     pbroker = enchant_broker_init();
     if php_zend_type_core::ptr_is_present(pbroker.is_null()) {
-        object_init_ex(return_value, enchant_broker_ce);
+        object_init_ex(return_value, enchant_broker_ce.get());
         broker = enchant_broker_from_obj((*return_value).value.obj as *mut zend_object);
         (*broker).pbroker = pbroker;
         (*broker).nb_dict = 0 as ::core::ffi::c_int;
@@ -899,7 +899,7 @@ pub unsafe fn zif_enchant_broker_free(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -937,7 +937,7 @@ pub unsafe fn zif_enchant_broker_get_error(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -979,7 +979,7 @@ pub unsafe fn zif_enchant_broker_set_dict_path(
         (*execute_data).This.u2.num_args,
         b"Olp\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
         &raw mut dict_type,
         &raw mut value,
         &raw mut value_len,
@@ -999,7 +999,7 @@ pub unsafe fn zif_enchant_broker_get_dict_path(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
         &raw mut dict_type,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -1017,7 +1017,7 @@ pub unsafe fn zif_enchant_broker_list_dicts(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1067,7 +1067,7 @@ pub unsafe fn zif_enchant_broker_request_dict(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
         &raw mut tag,
         &raw mut taglen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1089,7 +1089,7 @@ pub unsafe fn zif_enchant_broker_request_dict(
     pdict = enchant_broker_request_dict((*pbroker).pbroker, tag);
     if php_zend_type_core::ptr_is_present(pdict.is_null()) {
         (*pbroker).nb_dict += 1;
-        object_init_ex(return_value, enchant_dict_ce);
+        object_init_ex(return_value, enchant_dict_ce.get());
         dict = enchant_dict_from_obj((*return_value).value.obj as *mut zend_object);
         (*dict).pdict = pdict;
         let mut _z1: *mut zval = &raw mut (*dict).zbroker;
@@ -1120,7 +1120,7 @@ pub unsafe fn zif_enchant_broker_request_pwl_dict(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
         &raw mut pwl,
         &raw mut pwllen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1142,7 +1142,7 @@ pub unsafe fn zif_enchant_broker_request_pwl_dict(
     pdict = enchant_broker_request_pwl_dict((*pbroker).pbroker, pwl);
     if php_zend_type_core::ptr_is_present(pdict.is_null()) {
         (*pbroker).nb_dict += 1;
-        object_init_ex(return_value, enchant_dict_ce);
+        object_init_ex(return_value, enchant_dict_ce.get());
         dict = enchant_dict_from_obj((*return_value).value.obj as *mut zend_object);
         (*dict).pdict = pdict;
         let mut _z1: *mut zval = &raw mut (*dict).zbroker;
@@ -1169,7 +1169,7 @@ pub unsafe fn zif_enchant_broker_free_dict(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1209,7 +1209,7 @@ pub unsafe fn zif_enchant_broker_dict_exists(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
         &raw mut tag,
         &raw mut taglen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1256,7 +1256,7 @@ pub unsafe fn zif_enchant_broker_set_ordering(
         (*execute_data).This.u2.num_args,
         b"Opp\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
         &raw mut ptag,
         &raw mut ptaglen,
         &raw mut pordering,
@@ -1298,7 +1298,7 @@ pub unsafe fn zif_enchant_broker_describe(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut broker,
-        enchant_broker_ce,
+        enchant_broker_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1344,7 +1344,7 @@ pub unsafe fn zif_enchant_dict_quick_check(
         (*execute_data).This.u2.num_args,
         b"Op|z\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
         &raw mut word,
         &raw mut wordlen,
         &raw mut sugg,
@@ -1411,7 +1411,7 @@ pub unsafe fn zif_enchant_dict_check(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
         &raw mut word,
         &raw mut wordlen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1455,7 +1455,7 @@ pub unsafe fn zif_enchant_dict_suggest(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
         &raw mut word,
         &raw mut wordlen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1512,7 +1512,7 @@ pub unsafe fn zif_enchant_dict_add(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
         &raw mut word,
         &raw mut wordlen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1543,7 +1543,7 @@ pub unsafe fn zif_enchant_dict_remove(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
         &raw mut word,
         &raw mut wordlen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1574,7 +1574,7 @@ pub unsafe fn zif_enchant_dict_add_to_session(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
         &raw mut word,
         &raw mut wordlen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1605,7 +1605,7 @@ pub unsafe fn zif_enchant_dict_remove_from_session(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
         &raw mut word,
         &raw mut wordlen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1636,7 +1636,7 @@ pub unsafe fn zif_enchant_dict_is_added(
         (*execute_data).This.u2.num_args,
         b"Op\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
         &raw mut word,
         &raw mut wordlen,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -1680,7 +1680,7 @@ pub unsafe fn zif_enchant_dict_store_replacement(
         (*execute_data).This.u2.num_args,
         b"Opp\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
         &raw mut mis,
         &raw mut mislen,
         &raw mut cor,
@@ -1716,7 +1716,7 @@ pub unsafe fn zif_enchant_dict_get_error(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1754,7 +1754,7 @@ pub unsafe fn zif_enchant_dict_describe(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut dict,
-        enchant_dict_ce,
+        enchant_dict_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

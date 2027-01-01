@@ -831,12 +831,12 @@ static filter_list: php_zend_helpers::SyncStatic<[filter_list_entry; 21]> = php_
         },
     ]
 });
-pub static mut php_filter_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static php_filter_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_filter_failed_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_filter_failed_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut filter_module_entry: zend_module_entry = {
     _zend_module_entry {
@@ -1008,10 +1008,10 @@ pub unsafe fn zm_startup_filter(
         ),
         Some(php_sapi_filter_init),
     );
-    php_filter_exception_ce = register_class_Filter_FilterException(zend_ce_exception);
-    php_filter_failed_exception_ce = register_class_Filter_FilterFailedException(
-        php_filter_exception_ce,
-    );
+    php_filter_exception_ce.set(register_class_Filter_FilterException(zend_ce_exception));
+    php_filter_failed_exception_ce.set(register_class_Filter_FilterFailedException(
+        php_filter_exception_ce.get(),
+    ));
     return SUCCESS;
 }
 pub unsafe fn zm_shutdown_filter(
@@ -1104,7 +1104,7 @@ unsafe fn php_zval_filter(
             zval_ptr_dtor(value as *mut zval);
             if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                 zend_throw_exception_ex(
-                    php_filter_failed_exception_ce,
+                    php_filter_failed_exception_ce.get(),
                     0 as zend_long,
                     b"filter validation failed: object of type %s has no __toString() method\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -1142,7 +1142,7 @@ unsafe fn php_zval_filter(
             if php_zend_type_core::flags_any_set(flags, FILTER_THROW_ON_FAILURE as zend_long) {
                 if result as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
                     zend_throw_exception_ex(
-                        php_filter_failed_exception_ce,
+                        php_filter_failed_exception_ce.get(),
                         0 as zend_long,
                         b"filter validation failed: filter %s not satisfied by '%s'\0"
                             as *const u8 as *const ::core::ffi::c_char,
@@ -1710,7 +1710,7 @@ unsafe fn php_filter_call(
             if php_zend_type_core::flags_any_set(filter_flags, FILTER_THROW_ON_FAILURE as zend_long) {
                 (*filtered).u1.type_info = IS_NULL as uint32_t;
                 zend_throw_exception(
-                    php_filter_failed_exception_ce,
+                    php_filter_failed_exception_ce.get(),
                     b"filter validation failed: not a scalar value (got an array)\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -1728,7 +1728,7 @@ unsafe fn php_filter_call(
     if php_zend_type_core::flags_any_set(filter_flags, FILTER_REQUIRE_ARRAY as zend_long) {
         if php_zend_type_core::flags_any_set(filter_flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zend_throw_exception_ex(
-                php_filter_failed_exception_ce,
+                php_filter_failed_exception_ce.get(),
                 0 as zend_long,
                 b"filter validation failed: not an array (got %s)\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -2213,7 +2213,7 @@ pub unsafe fn zif_filter_input(
         }
         if php_zend_type_core::flags_any_set(filter_flags, FILTER_THROW_ON_FAILURE as zend_long) {
             zend_throw_exception_ex(
-                php_filter_failed_exception_ce,
+                php_filter_failed_exception_ce.get(),
                 0 as zend_long,
                 b"input value '%s' not found\0" as *const u8
                     as *const ::core::ffi::c_char,

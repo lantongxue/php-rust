@@ -370,12 +370,12 @@ pub unsafe fn zim_EventDnsBase___construct(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut zbase,
-                    php_event_base_ce,
+                    php_event_base_ce.get(),
                     0 as ::core::ffi::c_int != 0,
                 )
                 {
-                    if !php_event_base_ce.is_null() {
-                        _error = &raw mut (*(*php_event_base_ce).name).val
+                    if !php_event_base_ce.get().is_null() {
+                        _error = &raw mut (*(*php_event_base_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if 0 as ::core::ffi::c_int != 0 {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL

@@ -166,7 +166,7 @@ pub unsafe fn zif_collator_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    object_init_ex(return_value, Collator_ce_ptr);
+    object_init_ex(return_value, Collator_ce_ptr.get());
     if collator_ctor(execute_data, return_value) == FAILURE {
         zval_ptr_dtor(return_value);
         retval_null(&mut *(return_value));
@@ -210,7 +210,7 @@ pub unsafe fn zif_collator_compare(
         this_ptr(execute_data),
         b"Oss\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
         &raw mut str1,
         &raw mut str1_len,
         &raw mut str2,
@@ -297,7 +297,7 @@ pub unsafe fn zif_collator_get_attribute(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
         &raw mut attribute,
     ) == FAILURE
     {
@@ -332,7 +332,7 @@ pub unsafe fn zif_collator_set_attribute(
         this_ptr(execute_data),
         b"Oll\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
         &raw mut attribute,
         &raw mut value,
     ) == FAILURE
@@ -367,7 +367,7 @@ pub unsafe fn zif_collator_get_strength(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -392,7 +392,7 @@ pub unsafe fn zif_collator_set_strength(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
         &raw mut strength,
     ) == FAILURE
     {
@@ -421,7 +421,7 @@ pub unsafe fn zif_collator_get_locale(
         this_ptr(execute_data),
         b"Ol\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
         &raw mut type_,
     ) == FAILURE
     {
@@ -456,7 +456,7 @@ pub unsafe fn zif_collator_get_error_code(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -477,7 +477,7 @@ pub unsafe fn zif_collator_get_error_message(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -1123,7 +1123,7 @@ unsafe fn collator_sort_internal(
         this_ptr(execute_data),
         b"Oa|l\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
         &raw mut array,
         &raw mut sort_flags,
     ) == FAILURE
@@ -1234,7 +1234,7 @@ pub unsafe fn zif_collator_sort_with_sort_keys(
         this_ptr(execute_data),
         b"Oa\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
         &raw mut array,
     ) == FAILURE
     {
@@ -1387,7 +1387,7 @@ pub unsafe fn zif_collator_get_sort_key(
         this_ptr(execute_data),
         b"Os\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        Collator_ce_ptr,
+        Collator_ce_ptr.get(),
         &raw mut str_,
         &raw mut str_len,
     ) == FAILURE

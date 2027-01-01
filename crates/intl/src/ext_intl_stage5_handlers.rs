@@ -24,11 +24,11 @@ extern "C" {
     );
 }
 
-pub static mut TimeZone_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
-pub static mut IntlIterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static TimeZone_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
+pub static IntlIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
 pub unsafe fn timezone_ce() -> *mut zend_class_entry {
-    TimeZone_ce_ptr
+    TimeZone_ce_ptr.get()
 }
 
 static mut TIMEZONE_HANDLERS: zend_object_handlers = zend_object_handlers {
@@ -78,7 +78,7 @@ unsafe fn tz_fetch_constructed(object: *mut zval) -> *mut timezone_object_layout
 
 /// timezone_object_construct(zone, object, owned)
 pub unsafe fn timezone_object_construct(id: String, object: *mut zval) {
-    object_init_ex(object, TimeZone_ce_ptr);
+    object_init_ex(object, TimeZone_ce_ptr.get());
     let to = tz_fetch_no_reset(object);
     (*to).handle = Box::into_raw(Box::new(id)) as *mut ::core::ffi::c_void;
     (*to).should_delete = true;
@@ -140,7 +140,7 @@ unsafe extern "C" fn timezone_compare_objects(o1: *mut zval, o2: *mut zval) -> i
     }
     let ce1 = ce_of_object(obj_of_zval(o1));
     let ce2 = ce_of_object(obj_of_zval(o2));
-    if !instanceof_ce(ce1, TimeZone_ce_ptr) || !instanceof_ce(ce2, TimeZone_ce_ptr) {
+    if !instanceof_ce(ce1, TimeZone_ce_ptr.get()) || !instanceof_ce(ce2, TimeZone_ce_ptr.get()) {
         return 1;
     }
     let to1 = tz_fetch_no_reset(o1);
@@ -227,7 +227,7 @@ pub unsafe fn timezone_register_IntlTimeZone_class() {
         &raw const CLASS_INTLTIMEZONE_METHODS as *const zend_function_entry,
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    TimeZone_ce_ptr = ce;
+    TimeZone_ce_ptr.set(ce);
     for (name, value) in [
         (&b"DISPLAY_SHORT\0"[..], 1i64),
         (b"DISPLAY_LONG\0", 2),
@@ -764,7 +764,7 @@ pub unsafe fn zif_intltz_get_id(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -789,7 +789,7 @@ pub unsafe fn zif_intltz_use_daylight_time(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -817,7 +817,7 @@ pub unsafe fn zif_intltz_get_offset(
         this_ptr(execute_data),
         b"Odbzz\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
         &raw mut date,
         &raw mut local,
         &raw mut raw_arg,
@@ -852,7 +852,7 @@ pub unsafe fn zif_intltz_get_raw_offset(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -877,9 +877,9 @@ pub unsafe fn zif_intltz_has_same_rules(
         this_ptr(execute_data),
         b"OO\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
         &raw mut other_object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -928,7 +928,7 @@ pub unsafe fn zif_intltz_get_display_name(
         this_ptr(execute_data),
         b"O|bls!\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
         &raw mut daylight,
         &raw mut display_type,
         &raw mut locale_str,
@@ -1090,7 +1090,7 @@ pub unsafe fn zif_intltz_get_dst_savings(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -1114,7 +1114,7 @@ pub unsafe fn zif_intltz_to_date_time_zone(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -1140,7 +1140,7 @@ pub unsafe fn zif_intltz_get_error_code(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -1161,7 +1161,7 @@ pub unsafe fn zif_intltz_get_error_message(
         this_ptr(execute_data),
         b"O\0".as_ptr() as *const ::core::ffi::c_char,
         &raw mut object,
-        TimeZone_ce_ptr,
+        TimeZone_ce_ptr.get(),
     ) == FAILURE
     {
         return;
@@ -1408,7 +1408,7 @@ static STRING_ENUM_FUNCS: zend_object_iterator_funcs_layout =
 
 /// IntlIterator_from_StringEnumeration
 pub unsafe fn intl_iterator_from_strings(items: Vec<String>, object: *mut zval) {
-    object_init_ex(object, IntlIterator_ce_ptr);
+    object_init_ex(object, IntlIterator_ce_ptr.get());
     let ii = iterator_fetch_no_check(object);
     let iter = _emalloc(::core::mem::size_of::<zoi_with_current_layout>())
         as *mut zoi_with_current_layout;
@@ -1523,7 +1523,7 @@ pub unsafe fn intl_register_intliterator_class() {
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     zend_class_implements(class_entry, 1, zend_ce_iterator);
-    IntlIterator_ce_ptr = class_entry;
+    IntlIterator_ce_ptr.set(class_entry);
     (*class_entry).create_object = Some(intliterator_create_object);
     (*class_entry).default_object_handlers =
         &raw const INTLITERATOR_HANDLERS as *const ::core::ffi::c_void;

@@ -3420,7 +3420,7 @@ pub unsafe fn zim_ImagickDraw_clone(
         );
         return;
     }
-    object_init_ex(return_value, php_imagickdraw_sc_entry);
+    object_init_ex(return_value, php_imagickdraw_sc_entry.get());
     intern_return = php_imagickdraw_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -3571,7 +3571,7 @@ pub unsafe fn zim_ImagickDraw_composite(
         &raw mut width,
         &raw mut height,
         &raw mut magick_obj,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -3838,7 +3838,7 @@ pub unsafe fn zim_ImagickDraw_getFillColor(
     );
     tmp_wand = NewPixelWand();
     DrawGetFillColor((*internd).drawing_wand, tmp_wand);
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
+    object_init_ex(return_value, php_imagickpixel_sc_entry.get());
     internp = php_imagickpixel_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -4025,7 +4025,7 @@ pub unsafe fn zim_ImagickDraw_getStrokeColor(
     );
     tmp_wand = NewPixelWand();
     DrawGetStrokeColor((*internd).drawing_wand, tmp_wand);
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
+    object_init_ex(return_value, php_imagickpixel_sc_entry.get());
     internp = php_imagickpixel_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -4536,7 +4536,7 @@ pub unsafe fn zim_ImagickDraw_getTextUnderColor(
         return;
     }
     DrawGetTextUnderColor((*internd).drawing_wand, tmp_wand);
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
+    object_init_ex(return_value, php_imagickpixel_sc_entry.get());
     internp = php_imagickpixel_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -6415,7 +6415,7 @@ pub unsafe fn zim_ImagickDraw_getBorderColor(
     );
     tmp_wand = NewPixelWand();
     DrawGetBorderColor((*internd).drawing_wand, tmp_wand);
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
+    object_init_ex(return_value, php_imagickpixel_sc_entry.get());
     internp = php_imagickpixel_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );

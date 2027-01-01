@@ -39,7 +39,7 @@ extern "C" {
     ) -> i32;
 }
 
-pub static mut ListFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static ListFormatter_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static mut LISTFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {
     offset: 0,
     _pad: 0,
@@ -357,7 +357,7 @@ pub unsafe fn listformatter_register_class() {
         &raw const CLASS_INTLLISTFORMATTER_METHODS as *const zend_function_entry,
         ZEND_ACC_FINAL | ZEND_ACC_NO_DYNAMIC_PROPERTIES | ZEND_ACC_NOT_SERIALIZABLE,
     );
-    ListFormatter_ce_ptr = ce;
+    ListFormatter_ce_ptr.set(ce);
     for (name, value) in [
         (&b"TYPE_AND\0"[..], 0i64),
         (b"TYPE_OR\0", 1),

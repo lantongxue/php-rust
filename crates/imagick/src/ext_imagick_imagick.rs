@@ -938,36 +938,36 @@ pub static mut imagick_globals: zend_imagick_globals = _zend_imagick_globals {
     progress_callback: ::core::ptr::null::<php_imagick_callback>()
         as *mut php_imagick_callback,
 };
-pub static mut php_imagick_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
+pub static php_imagick_sc_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_imagick_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_imagick_exception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_imagickdraw_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_imagickdraw_sc_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_imagickdraw_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_imagickdraw_exception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_imagickpixel_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_imagickpixel_sc_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_imagickpixel_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_imagickpixel_exception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_imagickpixeliterator_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_imagickpixeliterator_sc_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_imagickpixeliterator_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_imagickpixeliterator_exception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_imagickkernel_sc_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_imagickkernel_sc_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_imagickkernel_exception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_imagickkernel_exception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut imagick_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1937,10 +1937,10 @@ pub unsafe fn zm_startup_imagick(
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
-    php_imagick_exception_class_entry = zend_register_internal_class_ex(
+    php_imagick_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
         zend_ce_exception,
-    );
+    ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1956,10 +1956,10 @@ pub unsafe fn zm_startup_imagick(
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
-    php_imagickdraw_exception_class_entry = zend_register_internal_class_ex(
+    php_imagickdraw_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
         zend_ce_exception,
-    );
+    ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1977,10 +1977,10 @@ pub unsafe fn zm_startup_imagick(
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
-    php_imagickpixeliterator_exception_class_entry = zend_register_internal_class_ex(
+    php_imagickpixeliterator_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
         zend_ce_exception,
-    );
+    ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1996,10 +1996,10 @@ pub unsafe fn zm_startup_imagick(
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
-    php_imagickpixel_exception_class_entry = zend_register_internal_class_ex(
+    php_imagickpixel_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
         zend_ce_exception,
-    );
+    ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2015,10 +2015,10 @@ pub unsafe fn zm_startup_imagick(
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
-    php_imagickkernel_exception_class_entry = zend_register_internal_class_ex(
+    php_imagickkernel_exception_class_entry.set(zend_register_internal_class_ex(
         &raw mut ce,
         zend_ce_exception,
-    );
+    ));
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2056,14 +2056,14 @@ pub unsafe fn zm_startup_imagick(
     imagick_object_handlers.free_obj = Some(
         php_imagick_object_free_storage,
     );
-    php_imagick_sc_entry = zend_register_internal_class(&raw mut ce);
-    (*php_imagick_sc_entry).c2rust_unnamed_0.create_object = Some(
+    php_imagick_sc_entry.set(zend_register_internal_class(&raw mut ce));
+    (*php_imagick_sc_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_imagick_object_new
            ,
     );
-    (*php_imagick_sc_entry).default_object_handlers = &raw mut imagick_object_handlers;
+    (*php_imagick_sc_entry.get()).default_object_handlers = &raw mut imagick_object_handlers;
     zend_class_implements(
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         2 as ::core::ffi::c_int,
         zend_ce_iterator,
         zend_ce_countable,
@@ -2093,12 +2093,12 @@ pub unsafe fn zm_startup_imagick(
         php_imagickdraw_object_free_storage
            ,
     );
-    php_imagickdraw_sc_entry = zend_register_internal_class(&raw mut ce);
-    (*php_imagickdraw_sc_entry).c2rust_unnamed_0.create_object = Some(
+    php_imagickdraw_sc_entry.set(zend_register_internal_class(&raw mut ce));
+    (*php_imagickdraw_sc_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_imagickdraw_object_new
            ,
     );
-    (*php_imagickdraw_sc_entry).default_object_handlers = &raw mut imagickdraw_object_handlers;
+    (*php_imagickdraw_sc_entry.get()).default_object_handlers = &raw mut imagickdraw_object_handlers;
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2122,14 +2122,14 @@ pub unsafe fn zm_startup_imagick(
         php_imagickpixeliterator_object_free_storage
            ,
     );
-    php_imagickpixeliterator_sc_entry = zend_register_internal_class(&raw mut ce);
-    (*php_imagickpixeliterator_sc_entry).c2rust_unnamed_0.create_object = Some(
+    php_imagickpixeliterator_sc_entry.set(zend_register_internal_class(&raw mut ce));
+    (*php_imagickpixeliterator_sc_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_imagickpixeliterator_object_new
            ,
     );
-    (*php_imagickpixeliterator_sc_entry).default_object_handlers = &raw mut imagickpixeliterator_object_handlers;
+    (*php_imagickpixeliterator_sc_entry.get()).default_object_handlers = &raw mut imagickpixeliterator_object_handlers;
     zend_class_implements(
-        php_imagickpixeliterator_sc_entry,
+        php_imagickpixeliterator_sc_entry.get(),
         1 as ::core::ffi::c_int,
         zend_ce_iterator,
     );
@@ -2159,12 +2159,12 @@ pub unsafe fn zm_startup_imagick(
         php_imagickpixel_object_free_storage
            ,
     );
-    php_imagickpixel_sc_entry = zend_register_internal_class(&raw mut ce);
-    (*php_imagickpixel_sc_entry).c2rust_unnamed_0.create_object = Some(
+    php_imagickpixel_sc_entry.set(zend_register_internal_class(&raw mut ce));
+    (*php_imagickpixel_sc_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_imagickpixel_object_new
            ,
     );
-    (*php_imagickpixel_sc_entry).default_object_handlers = &raw mut imagickpixel_object_handlers;
+    (*php_imagickpixel_sc_entry.get()).default_object_handlers = &raw mut imagickpixel_object_handlers;
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2195,12 +2195,12 @@ pub unsafe fn zm_startup_imagick(
         php_imagickkernel_object_free_storage
            ,
     );
-    php_imagickkernel_sc_entry = zend_register_internal_class(&raw mut ce);
-    (*php_imagickkernel_sc_entry).c2rust_unnamed_0.create_object = Some(
+    php_imagickkernel_sc_entry.set(zend_register_internal_class(&raw mut ce));
+    (*php_imagickkernel_sc_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_imagickkernel_object_new
            ,
     );
-    (*php_imagickkernel_sc_entry).default_object_handlers = &raw mut imagickkernel_object_handlers;
+    (*php_imagickkernel_sc_entry.get()).default_object_handlers = &raw mut imagickkernel_object_handlers;
     php_imagick_initialize_constants();
     // NOTE (round 554): REGISTER_INI_ENTRIES stripped; harness Once in INI_INIT.
     if imagick_first_minit && !imagick_globals.skip_version_check {

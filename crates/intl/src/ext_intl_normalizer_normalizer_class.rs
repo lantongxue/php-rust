@@ -165,7 +165,7 @@ static CLASS_NORMALIZER_METHODS: php_zend_helpers::SyncStatic<[zend_function_ent
     },
 ]);
 
-pub static mut Normalizer_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static Normalizer_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
 unsafe fn register_class_normalizer() -> *mut zend_class_entry {
     // INIT_CLASS_ENTRY(ce, "Normalizer", class_Normalizer_methods)
@@ -224,6 +224,6 @@ unsafe fn register_class_normalizer() -> *mut zend_class_entry {
 
 /// normalizer_register_Normalizer_class()
 pub unsafe fn normalizer_register_Normalizer_class() {
-    Normalizer_ce_ptr = register_class_normalizer();
-    (*Normalizer_ce_ptr).create_object = None;
+    Normalizer_ce_ptr.set(register_class_normalizer());
+    (*Normalizer_ce_ptr.get()).create_object = None;
 }

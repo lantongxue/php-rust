@@ -4033,7 +4033,7 @@ pub unsafe fn zim_Imagick_transformImage(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -4156,7 +4156,7 @@ pub unsafe fn zim_Imagick_polaroidImage(
         (*execute_data).This.u2.num_args,
         b"Od\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagickdraw_sc_entry,
+        php_imagickdraw_sc_entry.get(),
         &raw mut angle,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -4876,7 +4876,7 @@ pub unsafe fn zim_Imagick_clutImage(
         (*execute_data).This.u2.num_args,
         b"O|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut channel,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -5448,7 +5448,7 @@ pub unsafe fn zim_Imagick_getImageClipMask(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -5470,7 +5470,7 @@ pub unsafe fn zim_Imagick_setImageClipMask(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -5884,7 +5884,7 @@ pub unsafe fn zim_Imagick_mergeImageLayers(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -6549,7 +6549,7 @@ pub unsafe fn zim_Imagick_getImageChannelDistortions(
         (*execute_data).This.u2.num_args,
         b"Ol|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut reference_param,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut metric,
         &raw mut channel,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -6766,7 +6766,7 @@ pub unsafe fn zim_Imagick_importImagePixels(
         != ((width * height) as size_t).wrapping_mul(map_len)
     {
         zend_throw_exception_ex(
-            php_imagick_exception_class_entry,
+            php_imagick_exception_class_entry.get(),
             0 as zend_long,
             b"The map contains incorrect number of elements. Expected %ld, array has %u\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7061,7 +7061,7 @@ pub unsafe fn zim_Imagick_remapImage(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut remap_param,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut dither_method,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -8807,7 +8807,7 @@ pub unsafe fn zim_Imagick_haldClutImage(
         (*execute_data).This.u2.num_args,
         b"O|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut channel,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -9273,7 +9273,7 @@ pub unsafe fn zim_Imagick_smushImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -9660,7 +9660,7 @@ pub unsafe fn zim_Imagick_queryFontMetrics(
         (*execute_data).This.u2.num_args,
         b"Os|z!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagickdraw_sc_entry,
+        php_imagickdraw_sc_entry.get(),
         &raw mut text,
         &raw mut text_len,
         &raw mut multiline,
@@ -11024,7 +11024,7 @@ pub unsafe fn zim_Imagick_coalesceImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -11171,7 +11171,7 @@ pub unsafe fn zim_Imagick_combineImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -11193,7 +11193,7 @@ pub unsafe fn zim_Imagick_setImage(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -11278,7 +11278,7 @@ pub unsafe fn zim_Imagick_getImage(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -11300,7 +11300,7 @@ pub unsafe fn zim_Imagick_addImage(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut add_obj,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -11612,7 +11612,7 @@ pub unsafe fn zim_Imagick_inverseFourierTransformImage(
         (*execute_data).This.u2.num_args,
         b"Ob\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut complement_obj,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut magnitude,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -11782,7 +11782,7 @@ pub unsafe fn zim_Imagick_mapImage(
         (*execute_data).This.u2.num_args,
         b"Ob\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut map_obj,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut dither,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -12140,7 +12140,7 @@ pub unsafe fn zim_Imagick_optimizeImageLayers(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -12256,7 +12256,7 @@ pub unsafe fn zim_Imagick_previewImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -13494,7 +13494,7 @@ pub unsafe fn zim_Imagick_stereoImage(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut magick_object,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -13531,7 +13531,7 @@ pub unsafe fn zim_Imagick_stereoImage(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -13556,7 +13556,7 @@ pub unsafe fn zim_Imagick_textureImage(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut magick_object,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -13593,7 +13593,7 @@ pub unsafe fn zim_Imagick_textureImage(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -13904,7 +13904,7 @@ pub unsafe fn zim_Imagick_deconstructImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -13966,7 +13966,7 @@ pub unsafe fn zim_Imagick_getImageRegion(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -14317,7 +14317,7 @@ pub unsafe fn zim_Imagick_evaluateImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -14553,7 +14553,7 @@ pub unsafe fn zim_Imagick_getImageBackgroundColor(
         );
         return;
     }
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
+    object_init_ex(return_value, php_imagickpixel_sc_entry.get());
     internp = php_imagickpixel_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -14682,7 +14682,7 @@ pub unsafe fn zim_Imagick_getImageBorderColor(
         );
         return;
     }
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
+    object_init_ex(return_value, php_imagickpixel_sc_entry.get());
     internp = php_imagickpixel_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -14748,7 +14748,7 @@ pub unsafe fn zim_Imagick_getImageChannelDistortion(
         (*execute_data).This.u2.num_args,
         b"Oll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut channel_type,
         &raw mut metric_type,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -15128,7 +15128,7 @@ pub unsafe fn zim_Imagick_getImageColormapColor(
         );
         return;
     }
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
+    object_init_ex(return_value, php_imagickpixel_sc_entry.get());
     internp = php_imagickpixel_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -15312,7 +15312,7 @@ pub unsafe fn zim_Imagick_getImageDistortion(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut metric_type,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -15681,7 +15681,7 @@ pub unsafe fn zim_Imagick_getImageHistogram(
     i = 0 as ::core::ffi::c_ulong;
     while (i as size_t) < colors {
         if !(*wand_array.offset(i as isize)).is_null() {
-            object_init_ex(&raw mut tmp_pixelwand, php_imagickpixel_sc_entry);
+            object_init_ex(&raw mut tmp_pixelwand, php_imagickpixel_sc_entry.get());
             internp = php_imagickpixel_fetch_object(
                 tmp_pixelwand.value.obj as *mut zend_object,
             );
@@ -15835,7 +15835,7 @@ pub unsafe fn zim_Imagick_getImageMatteColor(
         );
         return;
     }
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
+    object_init_ex(return_value, php_imagickpixel_sc_entry.get());
     internp = php_imagickpixel_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -15993,7 +15993,7 @@ pub unsafe fn zim_Imagick_getImagePixelColor(
         );
         return;
     }
-    object_init_ex(return_value, php_imagickpixel_sc_entry);
+    object_init_ex(return_value, php_imagickpixel_sc_entry.get());
     internp = php_imagickpixel_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -18688,7 +18688,7 @@ pub unsafe fn zim_Imagick_compareImageChannels(
         (*execute_data).This.u2.num_args,
         b"Oll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut channel_type,
         &raw mut metric_type,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -18744,7 +18744,7 @@ pub unsafe fn zim_Imagick_compareImageChannels(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    object_init_ex(pNewWand, php_imagick_sc_entry);
+    object_init_ex(pNewWand, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object((*pNewWand).value.obj as *mut zend_object);
     php_imagick_replace_magickwand(intern_return, tmp_wand);
     add_next_index_zval(return_value, pNewWand);
@@ -18797,7 +18797,7 @@ pub unsafe fn zim_Imagick_compareImageLayers(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -18850,7 +18850,7 @@ pub unsafe fn zim_Imagick_flattenImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -19073,7 +19073,7 @@ pub unsafe fn zim_Imagick_fxImage(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -19211,7 +19211,7 @@ pub unsafe fn zim_Imagick_compareImages(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut metric_type,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -19265,7 +19265,7 @@ pub unsafe fn zim_Imagick_compareImages(
         );
         return;
     }
-    object_init_ex(pNewWand, php_imagick_sc_entry);
+    object_init_ex(pNewWand, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object((*pNewWand).value.obj as *mut zend_object);
     php_imagick_replace_magickwand(intern_return, tmp_wand);
     add_next_index_zval(return_value, pNewWand);
@@ -20237,7 +20237,7 @@ pub unsafe fn zim_Imagick_drawImage(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagickdraw_sc_entry,
+        php_imagickdraw_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -20283,7 +20283,7 @@ pub unsafe fn zim_Imagick_annotateImage(
         (*execute_data).This.u2.num_args,
         b"Oddds\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagickdraw_sc_entry,
+        php_imagickdraw_sc_entry.get(),
         &raw mut x,
         &raw mut y,
         &raw mut angle,
@@ -20428,7 +20428,7 @@ pub unsafe fn zim_Imagick_compositeImage(
         (*execute_data).This.u2.num_args,
         b"Olll|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut composite_id,
         &raw mut x,
         &raw mut y,
@@ -20601,7 +20601,7 @@ pub unsafe fn zim_Imagick_montageImage(
         (*execute_data).This.u2.num_args,
         b"Ossls\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagickdraw_sc_entry,
+        php_imagickdraw_sc_entry.get(),
         &raw mut tile_geometry,
         &raw mut tile_geometry_len,
         &raw mut thumbnail_geometry,
@@ -20645,7 +20645,7 @@ pub unsafe fn zim_Imagick_montageImage(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -20667,7 +20667,7 @@ pub unsafe fn zim_Imagick_affineTransformImage(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagickdraw_sc_entry,
+        php_imagickdraw_sc_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -20748,7 +20748,7 @@ pub unsafe fn zim_Imagick_averageImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -21159,7 +21159,7 @@ pub unsafe fn zim_Imagick_steganoImage(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut offset,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -21199,7 +21199,7 @@ pub unsafe fn zim_Imagick_steganoImage(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -21253,7 +21253,7 @@ pub unsafe fn zim_Imagick_clone(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -21578,7 +21578,7 @@ pub unsafe fn zim_Imagick_mosaicImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -21628,7 +21628,7 @@ pub unsafe fn zim_Imagick_morphImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -22124,7 +22124,7 @@ pub unsafe fn zim_Imagick_appendImages(
         );
         return;
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -24308,7 +24308,7 @@ pub unsafe fn zim_Imagick_subimageMatch(
         (*execute_data).This.u2.num_args,
         param_string,
         &raw mut reference_obj,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut z_best_match_offset,
         &raw mut z_similarity,
         &raw mut similarity_threshold,
@@ -24388,7 +24388,7 @@ pub unsafe fn zim_Imagick_subimageMatch(
             best_match_offset.height as zend_long,
         );
     }
-    object_init_ex(return_value, php_imagick_sc_entry);
+    object_init_ex(return_value, php_imagick_sc_entry.get());
     intern_return = php_imagick_fetch_object(
         (*return_value).value.obj as *mut zend_object,
     );
@@ -24458,7 +24458,7 @@ pub unsafe fn zim_Imagick_getRegistry(
         as *mut ::core::ffi::c_char;
     if php_zend_type_core::value_is_nonzero((*ex_info).severity as ::core::ffi::c_uint) {
         zend_throw_exception_ex(
-            php_imagick_exception_class_entry,
+            php_imagick_exception_class_entry.get(),
             1 as zend_long,
             b"Imagick::getRegistry exception (%s) \0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -24558,7 +24558,7 @@ pub unsafe fn zim_Imagick_morphology(
         &raw mut morphologyMethod,
         &raw mut iterations,
         &raw mut objvar,
-        php_imagickkernel_sc_entry,
+        php_imagickkernel_sc_entry.get(),
         &raw mut channel,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -24578,7 +24578,7 @@ pub unsafe fn zim_Imagick_morphology(
     kernel = php_imagickkernel_fetch_object((*objvar).value.obj as *mut zend_object);
     if php_zend_type_core::ptr_is_absent((*kernel).kernel_info.is_null()) {
         zend_throw_exception(
-            php_imagickkernel_exception_class_entry,
+            php_imagickkernel_exception_class_entry.get(),
             b"ImagickKernel is empty, cannot be used\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as ::core::ffi::c_int as zend_long,
@@ -24620,7 +24620,7 @@ pub unsafe fn zim_Imagick_filter(
         (*execute_data).This.u2.num_args,
         b"O|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagickkernel_sc_entry,
+        php_imagickkernel_sc_entry.get(),
         &raw mut channel,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -24957,7 +24957,7 @@ pub unsafe fn zim_Imagick_compositeImageGravity(
         (*execute_data).This.u2.num_args,
         b"Oll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut objvar,
-        php_imagick_sc_entry,
+        php_imagick_sc_entry.get(),
         &raw mut composite,
         &raw mut gravity,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int

@@ -1286,20 +1286,20 @@ static zend_ffi_tag_kind_name: php_zend_helpers::SyncStatic<[*const ::core::ffi:
 ]);
 pub const ZEND_FFI_TYPE_OWNED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-static mut zend_ffi_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
+static zend_ffi_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_ffi_parser_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_ffi_parser_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_ffi_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
-static mut zend_ffi_cdata_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_ffi_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
+static zend_ffi_cdata_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_ffi_ctype_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_ffi_ctype_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut zend_ffi_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2071,7 +2071,7 @@ unsafe fn zend_ffi_cdata_to_zval_slow(
     } else {
         _emalloc(::core::mem::size_of::<zend_ffi_cdata>() as size_t)
     }) as *mut zend_ffi_cdata;
-    zend_ffi_object_init(&raw mut (*cdata).std, zend_ffi_cdata_ce);
+    zend_ffi_object_init(&raw mut (*cdata).std, zend_ffi_cdata_ce.get());
     (*cdata).std.handlers = if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2161,7 +2161,7 @@ unsafe fn zend_ffi_cdata_to_zval_slow_ptr(
     } else {
         _emalloc(::core::mem::size_of::<zend_ffi_cdata>() as size_t)
     }) as *mut zend_ffi_cdata;
-    zend_ffi_object_init(&raw mut (*cdata).std, zend_ffi_cdata_ce);
+    zend_ffi_object_init(&raw mut (*cdata).std, zend_ffi_cdata_ce.get());
     (*cdata).type_0 = type_0;
     (*cdata).flags = flags;
     (*cdata).ptr = &raw mut (*cdata).ptr_holder as *mut ::core::ffi::c_void;
@@ -2246,7 +2246,7 @@ unsafe fn zend_ffi_cdata_to_zval_slow_ret(
     } else {
         _emalloc(::core::mem::size_of::<zend_ffi_cdata>() as size_t)
     }) as *mut zend_ffi_cdata;
-    zend_ffi_object_init(&raw mut (*cdata).std, zend_ffi_cdata_ce);
+    zend_ffi_object_init(&raw mut (*cdata).std, zend_ffi_cdata_ce.get());
     (*cdata).std.handlers = if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2678,7 +2678,7 @@ unsafe fn zend_ffi_zval_to_cdata(
     if kind as ::core::ffi::c_uint
         != ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
         && zval_get_type(value) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*value).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*value).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         let mut cdata: *const zend_ffi_cdata = (*value).value.obj as *mut zend_ffi_cdata;
         if zend_ffi_is_compatible_type(
@@ -2805,7 +2805,7 @@ unsafe fn zend_ffi_zval_to_cdata(
     match current_block_67 {
         980989089337379490 => {
             if zval_get_type(value) as ::core::ffi::c_int == IS_OBJECT
-                && (*(*value).value.obj).ce == zend_ffi_cdata_ce
+                && (*(*value).value.obj).ce == zend_ffi_cdata_ce.get()
             {
                 let mut cdata_0: *const zend_ffi_cdata = (*value).value.obj
                     as *mut zend_ffi_cdata;
@@ -2827,7 +2827,7 @@ unsafe fn zend_ffi_zval_to_cdata(
                                 as ::core::ffi::c_uint != 0
                         {
                             zend_throw_error(
-                                zend_ffi_exception_ce as *mut zend_class_entry,
+                                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                                 b"Attempt to perform assign of owned C pointer\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                             );
@@ -2852,7 +2852,7 @@ unsafe fn zend_ffi_zval_to_cdata(
                             as ::core::ffi::c_uint != 0
                     {
                         zend_throw_error(
-                            zend_ffi_exception_ce as *mut zend_class_entry,
+                            zend_ffi_exception_ce.get() as *mut zend_class_entry,
                             b"Attempt to perform assign pointer to owned C data\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                         );
@@ -3200,7 +3200,7 @@ unsafe fn zend_ffi_create_callback(
     >();
     if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_VARIADIC as uint32_t) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Variadic function closures are not supported\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -3215,7 +3215,7 @@ unsafe fn zend_ffi_create_callback(
         &raw mut error,
     ) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to assign an invalid callback, %s\0" as *const u8
                 as *const ::core::ffi::c_char,
             error,
@@ -3229,7 +3229,7 @@ unsafe fn zend_ffi_create_callback(
     };
     if arg_count < (*fcc.function_handler).common.required_num_args {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to assign an invalid callback, insufficient number of arguments\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3242,7 +3242,7 @@ unsafe fn zend_ffi_create_callback(
     );
     if php_zend_type_core::ptr_is_absent(callback.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Cannot allocate callback\0" as *const u8 as *const ::core::ffi::c_char,
         );
         zend_release_fcall_info_cache(&raw mut fcc);
@@ -3584,7 +3584,7 @@ unsafe fn zend_ffi_create_callback(
     ) as ::core::ffi::c_uint != FFI_OK as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Cannot prepare callback CIF\0" as *const u8 as *const ::core::ffi::c_char,
         );
     } else if ffi_prep_closure_loc(
@@ -3599,7 +3599,7 @@ unsafe fn zend_ffi_create_callback(
     ) as ::core::ffi::c_uint != FFI_OK as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Cannot prepare callback\0" as *const u8 as *const ::core::ffi::c_char,
         );
     } else {
@@ -3730,7 +3730,7 @@ unsafe fn zend_ffi_cdata_get(
     )
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Only 'cdata' property may be read\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -3765,7 +3765,7 @@ unsafe fn zend_ffi_cdata_set(
     )
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Only 'cdata' property may be set\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -3966,7 +3966,7 @@ unsafe fn zend_ffi_cdata_read_field(
             != ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to read field '%s' of non C struct/union\0" as *const u8
                     as *const ::core::ffi::c_char,
                 &raw mut (*field_name).val as *mut ::core::ffi::c_char,
@@ -3979,7 +3979,7 @@ unsafe fn zend_ffi_cdata_read_field(
         ) as *mut zend_ffi_field;
         if php_zend_type_core::ptr_is_absent(field.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to read undefined field '%s' of C struct/union\0" as *const u8
                     as *const ::core::ffi::c_char,
                 &raw mut (*field_name).val as *mut ::core::ffi::c_char,
@@ -3999,7 +3999,7 @@ unsafe fn zend_ffi_cdata_read_field(
     {
         if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return &raw mut executor_globals.uninitialized_zval;
@@ -4007,7 +4007,7 @@ unsafe fn zend_ffi_cdata_read_field(
         ptr = *(ptr as *mut *mut ::core::ffi::c_char) as *mut ::core::ffi::c_void;
         if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return &raw mut executor_globals.uninitialized_zval;
@@ -4065,7 +4065,7 @@ unsafe fn zend_ffi_cdata_write_field(
     } else {
         if php_zend_type_core::ptr_is_absent(type_0.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to assign field '%s' to uninitialized FFI\\CData object\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*field_name).val as *mut ::core::ffi::c_char,
@@ -4082,7 +4082,7 @@ unsafe fn zend_ffi_cdata_write_field(
             != ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to assign field '%s' of non C struct/union\0" as *const u8
                     as *const ::core::ffi::c_char,
                 &raw mut (*field_name).val as *mut ::core::ffi::c_char,
@@ -4095,7 +4095,7 @@ unsafe fn zend_ffi_cdata_write_field(
         ) as *mut zend_ffi_field;
         if php_zend_type_core::ptr_is_absent(field.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to assign undefined field '%s' of C struct/union\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*field_name).val as *mut ::core::ffi::c_char,
@@ -4115,7 +4115,7 @@ unsafe fn zend_ffi_cdata_write_field(
     {
         if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return value;
@@ -4123,7 +4123,7 @@ unsafe fn zend_ffi_cdata_write_field(
         ptr = *(ptr as *mut *mut ::core::ffi::c_char) as *mut ::core::ffi::c_void;
         if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return value;
@@ -4133,14 +4133,14 @@ unsafe fn zend_ffi_cdata_write_field(
         & ZEND_FFI_FLAG_CONST as ::core::ffi::c_int as ::core::ffi::c_uint != 0)
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to assign read-only location\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
         return value;
     } else if (*field).is_const {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to assign read-only field '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*field_name).val as *mut ::core::ffi::c_char,
@@ -4181,7 +4181,7 @@ unsafe fn zend_ffi_cdata_read_dim(
     {
         if crate::ffi_core::array_index_out_of_bounds(dim, (*type_0).c2rust_unnamed.array.length as u64) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"C array index out of bounds\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -4227,7 +4227,7 @@ unsafe fn zend_ffi_cdata_read_dim(
         }
         if php_zend_type_core::ptr_is_absent((*cdata).ptr.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return &raw mut executor_globals.uninitialized_zval;
@@ -4237,7 +4237,7 @@ unsafe fn zend_ffi_cdata_read_dim(
             as *mut ::core::ffi::c_void;
     } else {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to read element of non C array\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -4270,7 +4270,7 @@ unsafe fn zend_ffi_cdata_write_dim(
     let mut is_const: zend_ffi_flags = 0 as zend_ffi_flags;
     if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Cannot add next element to object of type FFI\\CData\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -4282,7 +4282,7 @@ unsafe fn zend_ffi_cdata_write_dim(
     {
         if crate::ffi_core::array_index_out_of_bounds(dim, (*type_0).c2rust_unnamed.array.length as u64) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"C array index out of bounds\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -4308,7 +4308,7 @@ unsafe fn zend_ffi_cdata_write_dim(
             & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
         if php_zend_type_core::ptr_is_absent((*cdata).ptr.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return;
@@ -4318,7 +4318,7 @@ unsafe fn zend_ffi_cdata_write_dim(
             as *mut ::core::ffi::c_void;
     } else {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to assign element of non C array\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -4326,7 +4326,7 @@ unsafe fn zend_ffi_cdata_write_dim(
     }
     if (php_zend_type_core::value_is_nonzero(is_const as u64)) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to assign read-only location\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -4560,7 +4560,7 @@ unsafe fn zend_ffi_return_unsupported(mut type_0: *mut zend_ffi_type) {
         == ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI return struct/union is not implemented\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -4568,13 +4568,13 @@ unsafe fn zend_ffi_return_unsupported(mut type_0: *mut zend_ffi_type) {
         == ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI return array is not implemented\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     } else {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI internal error. Unsupported return type\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -4587,7 +4587,7 @@ unsafe fn zend_ffi_pass_unsupported(mut type_0: *mut zend_ffi_type) {
         == ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI passing struct/union is not implemented\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -4595,13 +4595,13 @@ unsafe fn zend_ffi_pass_unsupported(mut type_0: *mut zend_ffi_type) {
         == ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI passing array is not implemented\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     } else {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI internal error. Unsupported parameter type\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -4631,7 +4631,7 @@ unsafe fn zend_ffi_pass_incompatible(
     buf1.start = buf1.end;
     if !zend_ffi_ctype_name(&raw mut buf1, type_0) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Passing incompatible argument %d of C function '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             n.wrapping_add(1 as uint32_t),
@@ -4641,7 +4641,7 @@ unsafe fn zend_ffi_pass_incompatible(
     } else {
         *buf1.end = 0 as ::core::ffi::c_char;
         if zval_get_type(arg) as ::core::ffi::c_int == IS_OBJECT
-            && (*(*arg).value.obj).ce == zend_ffi_cdata_ce
+            && (*(*arg).value.obj).ce == zend_ffi_cdata_ce.get()
         {
             let mut cdata: *const zend_ffi_cdata = (*arg).value.obj
                 as *mut zend_ffi_cdata;
@@ -4655,7 +4655,7 @@ unsafe fn zend_ffi_pass_incompatible(
             buf2.start = buf2.end;
             if !zend_ffi_ctype_name(&raw mut buf2, type_0) {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"Passing incompatible argument %d of C function '%s', expecting '%s'\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     n.wrapping_add(1 as uint32_t),
@@ -4666,7 +4666,7 @@ unsafe fn zend_ffi_pass_incompatible(
             } else {
                 *buf2.end = 0 as ::core::ffi::c_char;
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"Passing incompatible argument %d of C function '%s', expecting '%s', found '%s'\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     n.wrapping_add(1 as uint32_t),
@@ -4678,7 +4678,7 @@ unsafe fn zend_ffi_pass_incompatible(
             }
         } else {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Passing incompatible argument %d of C function '%s', expecting '%s', found PHP '%s'\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 n.wrapping_add(1 as uint32_t),
@@ -4712,14 +4712,14 @@ unsafe fn zend_ffi_assign_incompatible(
     buf1.start = buf1.end;
     if !zend_ffi_ctype_name(&raw mut buf1, type_0) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Incompatible types when assigning\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
     } else {
         *buf1.end = 0 as ::core::ffi::c_char;
         if zval_get_type(arg) as ::core::ffi::c_int == IS_OBJECT
-            && (*(*arg).value.obj).ce == zend_ffi_cdata_ce
+            && (*(*arg).value.obj).ce == zend_ffi_cdata_ce.get()
         {
             let mut cdata: *const zend_ffi_cdata = (*arg).value.obj
                 as *mut zend_ffi_cdata;
@@ -4733,7 +4733,7 @@ unsafe fn zend_ffi_assign_incompatible(
             buf2.start = buf2.end;
             if !zend_ffi_ctype_name(&raw mut buf2, type_0) {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"Incompatible types when assigning to type '%s'\0" as *const u8
                         as *const ::core::ffi::c_char,
                     buf1.start,
@@ -4741,7 +4741,7 @@ unsafe fn zend_ffi_assign_incompatible(
             } else {
                 *buf2.end = 0 as ::core::ffi::c_char;
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"Incompatible types when assigning to type '%s' from type '%s'\0"
                         as *const u8 as *const ::core::ffi::c_char,
                     buf1.start,
@@ -4750,7 +4750,7 @@ unsafe fn zend_ffi_assign_incompatible(
             }
         } else {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Incompatible types when assigning to type '%s' from PHP '%s'\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 buf1.start,
@@ -4802,9 +4802,9 @@ unsafe fn zend_ffi_cdata_compare_objects(
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
     if zval_get_type(o1) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*o1).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*o1).value.obj).ce == zend_ffi_cdata_ce.get()
         && zval_get_type(o2) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*o2).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*o2).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         let mut cdata1: *const zend_ffi_cdata = (*o1).value.obj as *mut zend_ffi_cdata;
         let mut cdata2: *const zend_ffi_cdata = (*o2).value.obj as *mut zend_ffi_cdata;
@@ -4823,7 +4823,7 @@ unsafe fn zend_ffi_cdata_compare_objects(
                 as *mut *mut ::core::ffi::c_void);
             if php_zend_type_core::ptr_is_absent(ptr1.is_null()) || php_zend_type_core::ptr_is_absent(ptr2.is_null()) {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"NULL pointer dereference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -4839,7 +4839,7 @@ unsafe fn zend_ffi_cdata_compare_objects(
         }
     }
     zend_throw_error(
-        zend_ffi_exception_ce as *mut zend_class_entry,
+        zend_ffi_exception_ce.get() as *mut zend_class_entry,
         b"Comparison of incompatible C types\0" as *const u8
             as *const ::core::ffi::c_char,
     );
@@ -4856,7 +4856,7 @@ unsafe fn zend_ffi_cdata_count_elements(
         != ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to count() on non C array\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -4875,7 +4875,7 @@ unsafe fn zend_ffi_add(
         ::core::ffi::c_char,
     >();
     let mut ptr_type: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
-    let mut cdata: *mut zend_ffi_cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce)
+    let mut cdata: *mut zend_ffi_cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce.get())
         as *mut zend_ffi_cdata;
     if (*base_type).kind as ::core::ffi::c_uint
         == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -5029,7 +5029,7 @@ unsafe fn zend_ffi_cdata_do_operation(
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
     if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*op1).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*op1).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         let mut cdata1: *mut zend_ffi_cdata = (*op1).value.obj as *mut zend_ffi_cdata;
         let mut type1: *mut zend_ffi_type = ((*cdata1).type_0 as uintptr_t
@@ -5051,7 +5051,7 @@ unsafe fn zend_ffi_cdata_do_operation(
                 return SUCCESS;
             } else if opcode as ::core::ffi::c_int == ZEND_SUB {
                 if zval_get_type(op2) as ::core::ffi::c_int == IS_OBJECT
-                    && (*(*op2).value.obj).ce == zend_ffi_cdata_ce
+                    && (*(*op2).value.obj).ce == zend_ffi_cdata_ce.get()
                 {
                     let mut cdata2: *const zend_ffi_cdata = (*op2).value.obj
                         as *mut zend_ffi_cdata;
@@ -5124,7 +5124,7 @@ unsafe fn zend_ffi_cdata_do_operation(
             }
         }
     } else if zval_get_type(op2) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*op2).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*op2).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         let mut cdata2_0: *mut zend_ffi_cdata = (*op2).value.obj as *mut zend_ffi_cdata;
         let mut type2_0: *mut zend_ffi_type = ((*cdata2_0).type_0 as uintptr_t
@@ -5180,7 +5180,7 @@ unsafe fn zend_ffi_cdata_it_get_current_data(
     >();
     if php_zend_type_core::ptr_is_absent((*cdata).ptr.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return &raw mut executor_globals.uninitialized_zval;
@@ -5278,7 +5278,7 @@ unsafe fn zend_ffi_cdata_get_iterator(
         != ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to iterate on non C array\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -5443,7 +5443,7 @@ unsafe fn zend_ffi_cdata_get_debug_info(
     };
     if php_zend_type_core::ptr_is_absent((*cdata).ptr.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return ::core::ptr::null_mut::<HashTable>();
@@ -5679,7 +5679,7 @@ unsafe fn zend_ffi_cdata_get_closure(
     {
         if !check_only {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to call non C function pointer\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -5693,7 +5693,7 @@ unsafe fn zend_ffi_cdata_get_closure(
     {
         if !check_only {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to call non C function pointer\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -5703,7 +5703,7 @@ unsafe fn zend_ffi_cdata_get_closure(
     if php_zend_type_core::ptr_is_absent((*cdata).ptr.is_null()) {
         if !check_only {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
@@ -5903,9 +5903,9 @@ unsafe fn zend_ffi_ctype_compare_objects(
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
     if zval_get_type(o1) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*o1).value.obj).ce == zend_ffi_ctype_ce
+        && (*(*o1).value.obj).ce == zend_ffi_ctype_ce.get()
         && zval_get_type(o2) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*o2).value.obj).ce == zend_ffi_ctype_ce
+        && (*(*o2).value.obj).ce == zend_ffi_ctype_ce.get()
     {
         let mut ctype1: *const zend_ffi_ctype = (*o1).value.obj as *mut zend_ffi_ctype;
         let mut ctype2: *const zend_ffi_ctype = (*o2).value.obj as *mut zend_ffi_ctype;
@@ -5920,7 +5920,7 @@ unsafe fn zend_ffi_ctype_compare_objects(
         }
     }
     zend_throw_error(
-        zend_ffi_exception_ce as *mut zend_class_entry,
+        zend_ffi_exception_ce.get() as *mut zend_class_entry,
         b"Comparison of incompatible C types\0" as *const u8
             as *const ::core::ffi::c_char,
     );
@@ -6174,7 +6174,7 @@ unsafe fn zend_ffi_cdata_clone_obj(
     let mut type_0: *mut zend_ffi_type = ((*old_cdata).type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
     let mut new_cdata: *mut zend_ffi_cdata = ::core::ptr::null_mut::<zend_ffi_cdata>();
-    new_cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce) as *mut zend_ffi_cdata;
+    new_cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce.get()) as *mut zend_ffi_cdata;
     if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -6285,7 +6285,7 @@ unsafe fn zend_ffi_read_var(
     }
     if php_zend_type_core::ptr_is_absent(sym.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to read undefined C variable '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*var_name).val as *mut ::core::ffi::c_char,
@@ -6467,7 +6467,7 @@ unsafe fn zend_ffi_read_var(
         } else {
             _emalloc(::core::mem::size_of::<zend_ffi_cdata>() as size_t)
         }) as *mut zend_ffi_cdata;
-        zend_ffi_object_init(&raw mut (*cdata).std, zend_ffi_cdata_ce);
+        zend_ffi_object_init(&raw mut (*cdata).std, zend_ffi_cdata_ce.get());
         (*cdata).type_0 = (new_type as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
             as *mut zend_ffi_type;
         (*cdata).flags = ZEND_FFI_FLAG_CONST;
@@ -6503,7 +6503,7 @@ unsafe fn zend_ffi_write_var(
     }
     if php_zend_type_core::ptr_is_absent(sym.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to assign undefined C variable '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*var_name).val as *mut ::core::ffi::c_char,
@@ -6512,7 +6512,7 @@ unsafe fn zend_ffi_write_var(
     }
     if (*sym).is_const {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to assign read-only C variable '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*var_name).val as *mut ::core::ffi::c_char,
@@ -6662,7 +6662,7 @@ unsafe fn zend_ffi_pass_arg(
             }
             18 => {
                 if zval_get_type(arg) as ::core::ffi::c_int == IS_OBJECT
-                    && (*(*arg).value.obj).ce == zend_ffi_cdata_ce
+                    && (*(*arg).value.obj).ce == zend_ffi_cdata_ce.get()
                 {
                     current_block_78 = 5028470053297453708;
                     break;
@@ -6697,7 +6697,7 @@ unsafe fn zend_ffi_pass_arg(
                 return SUCCESS;
             } else {
                 if zval_get_type(arg) as ::core::ffi::c_int == IS_OBJECT
-                    && (*(*arg).value.obj).ce == zend_ffi_cdata_ce
+                    && (*(*arg).value.obj).ce == zend_ffi_cdata_ce.get()
                 {
                     let mut cdata: *mut zend_ffi_cdata = (*arg).value.obj
                         as *mut zend_ffi_cdata;
@@ -6714,7 +6714,7 @@ unsafe fn zend_ffi_pass_arg(
                         {
                             if php_zend_type_core::ptr_is_absent((*cdata).ptr.is_null()) {
                                 zend_throw_error(
-                                    zend_ffi_exception_ce as *mut zend_class_entry,
+                                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                                     b"NULL pointer dereference\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                 );
@@ -6852,7 +6852,7 @@ unsafe fn zend_ffi_pass_var_arg(
             current_block_27 = 4068382217303356765;
         }
         IS_OBJECT => {
-            if (*(*arg).value.obj).ce == zend_ffi_cdata_ce {
+            if (*(*arg).value.obj).ce == zend_ffi_cdata_ce.get() {
                 let mut cdata: *mut zend_ffi_cdata = (*arg).value.obj
                     as *mut zend_ffi_cdata;
                 let mut type_0: *mut zend_ffi_type = ((*cdata).type_0 as uintptr_t
@@ -6876,7 +6876,7 @@ unsafe fn zend_ffi_pass_var_arg(
         4068382217303356765 => {}
         _ => {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Unsupported argument type\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return FAILURE;
@@ -6926,7 +6926,7 @@ unsafe fn zif_ffi_trampoline(
     if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_VARIADIC as uint32_t) {
         if arg_count > (*execute_data).This.u2.num_args {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Incorrect number of arguments for C function '%s', expecting at least %d parameter%s\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*(*(*execute_data).func).internal_function.function_name).val
@@ -7842,7 +7842,7 @@ unsafe fn zif_ffi_trampoline(
                         != FFI_OK as ::core::ffi::c_int as ::core::ffi::c_uint
                     {
                         zend_throw_error(
-                            zend_ffi_exception_ce as *mut zend_class_entry,
+                            zend_ffi_exception_ce.get() as *mut zend_class_entry,
                             b"Cannot prepare callback CIF\0" as *const u8
                                 as *const ::core::ffi::c_char,
                         );
@@ -7865,7 +7865,7 @@ unsafe fn zif_ffi_trampoline(
         }
     } else if arg_count != (*execute_data).This.u2.num_args {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Incorrect number of arguments for C function '%s', expecting exactly %d parameter%s\0"
                 as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*(*execute_data).func).internal_function.function_name).val
@@ -8756,7 +8756,7 @@ unsafe fn zif_ffi_trampoline(
                     != FFI_OK as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
                     zend_throw_error(
-                        zend_ffi_exception_ce as *mut zend_class_entry,
+                        zend_ffi_exception_ce.get() as *mut zend_class_entry,
                         b"Cannot prepare callback CIF\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
@@ -9280,7 +9280,7 @@ unsafe fn zend_ffi_get_func(
     }
     if php_zend_type_core::ptr_is_absent(sym.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Attempt to call undefined C function '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*name).val as *mut ::core::ffi::c_char,
@@ -9333,7 +9333,7 @@ unsafe fn zend_fake_compare_objects(
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
     zend_throw_error(
-        zend_ffi_exception_ce as *mut zend_class_entry,
+        zend_ffi_exception_ce.get() as *mut zend_class_entry,
         b"Cannot compare FFI objects\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return ZEND_UNCOMPARABLE;
@@ -9341,7 +9341,7 @@ unsafe fn zend_fake_compare_objects(
 #[inline(never)]
 unsafe fn zend_ffi_disabled() -> ::core::ffi::c_int {
     zend_throw_error(
-        zend_ffi_exception_ce as *mut zend_class_entry,
+        zend_ffi_exception_ce.get() as *mut zend_class_entry,
         b"FFI API is restricted by \"ffi.enable\" configuration directive\0" as *const u8
             as *const ::core::ffi::c_char,
     );
@@ -9492,7 +9492,7 @@ pub unsafe fn zim_FFI_cdef(
         if php_zend_type_core::ptr_is_absent(handle.is_null()) {
             let mut err: *mut ::core::ffi::c_char = dlerror();
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Failed loading '%s' (%s)\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*lib).val as *mut ::core::ffi::c_char,
                 err,
@@ -9554,7 +9554,7 @@ pub unsafe fn zim_FFI_cdef(
                         );
                         if php_zend_type_core::ptr_is_absent(addr.is_null()) {
                             zend_throw_error(
-                                zend_ffi_exception_ce as *mut zend_class_entry,
+                                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                                 b"Failed resolving C variable '%s'\0" as *const u8
                                     as *const ::core::ffi::c_char,
                                 &raw mut (*name).val as *mut ::core::ffi::c_char,
@@ -9579,7 +9579,7 @@ pub unsafe fn zim_FFI_cdef(
                         zend_string_release(mangled_name as *mut zend_string);
                         if php_zend_type_core::ptr_is_absent(addr.is_null()) {
                             zend_throw_error(
-                                zend_ffi_exception_ce as *mut zend_class_entry,
+                                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                                 b"Failed resolving C function '%s'\0" as *const u8
                                     as *const ::core::ffi::c_char,
                                 &raw mut (*name).val as *mut ::core::ffi::c_char,
@@ -9616,7 +9616,7 @@ pub unsafe fn zim_FFI_cdef(
             }
         }
     }
-    ffi = zend_ffi_new(zend_ffi_ce) as *mut zend_ffi;
+    ffi = zend_ffi_new(zend_ffi_ce.get()) as *mut zend_ffi;
     (*ffi).lib = handle;
     (*ffi).symbols = ffi_globals.symbols;
     (*ffi).tags = ffi_globals.tags;
@@ -10150,7 +10150,7 @@ unsafe fn zend_ffi_load(
             );
         } else {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Failed loading '%s', file doesn't exist\0" as *const u8
                     as *const ::core::ffi::c_char,
                 filename,
@@ -10168,7 +10168,7 @@ unsafe fn zend_ffi_load(
             );
         } else {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Failed loading '%s', not a regular file\0" as *const u8
                     as *const ::core::ffi::c_char,
                 filename,
@@ -10260,7 +10260,7 @@ unsafe fn zend_ffi_load(
             );
         } else {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Failed loading '%s', cannot read_file\0" as *const u8
                     as *const ::core::ffi::c_char,
                 filename,
@@ -10309,7 +10309,7 @@ unsafe fn zend_ffi_load(
             );
         } else {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Failed loading '%s'\0" as *const u8 as *const ::core::ffi::c_char,
                 filename,
             );
@@ -10328,7 +10328,7 @@ unsafe fn zend_ffi_load(
                 } else {
                     let mut err: *mut ::core::ffi::c_char = dlerror();
                     zend_throw_error(
-                        zend_ffi_exception_ce as *mut zend_class_entry,
+                        zend_ffi_exception_ce.get() as *mut zend_class_entry,
                         b"Failed loading '%s' (%s)\0" as *const u8
                             as *const ::core::ffi::c_char,
                         lib,
@@ -10410,7 +10410,7 @@ unsafe fn zend_ffi_load(
                                         );
                                     } else {
                                         zend_throw_error(
-                                            zend_ffi_exception_ce as *mut zend_class_entry,
+                                            zend_ffi_exception_ce.get() as *mut zend_class_entry,
                                             b"Failed resolving C variable '%s'\0" as *const u8
                                                 as *const ::core::ffi::c_char,
                                             &raw mut (*name).val as *mut ::core::ffi::c_char,
@@ -10449,7 +10449,7 @@ unsafe fn zend_ffi_load(
                                         );
                                     } else {
                                         zend_throw_error(
-                                            zend_ffi_exception_ce as *mut zend_class_entry,
+                                            zend_ffi_exception_ce.get() as *mut zend_class_entry,
                                             b"Failed resolving C function '%s'\0" as *const u8
                                                 as *const ::core::ffi::c_char,
                                             &raw mut (*name).val as *mut ::core::ffi::c_char,
@@ -10709,7 +10709,7 @@ unsafe fn zend_ffi_load(
                                     }
                                     if php_zend_type_core::ptr_is_present(executor_globals.objects_store.object_buckets.is_null())
                                     {
-                                        ffi = zend_ffi_new(zend_ffi_ce) as *mut zend_ffi;
+                                        ffi = zend_ffi_new(zend_ffi_ce.get()) as *mut zend_ffi;
                                     } else {
                                         ffi = _ecalloc(
                                             1 as size_t,
@@ -10723,7 +10723,7 @@ unsafe fn zend_ffi_load(
                                 }
                             }
                         } else {
-                            ffi = zend_ffi_new(zend_ffi_ce) as *mut zend_ffi;
+                            ffi = zend_ffi_new(zend_ffi_ce.get()) as *mut zend_ffi;
                             (*ffi).lib = handle;
                             (*ffi).symbols = ffi_globals.symbols;
                             (*ffi).tags = ffi_globals.tags;
@@ -10848,7 +10848,7 @@ pub unsafe fn zim_FFI_load(
     if php_zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD_IN_CHILD as uint32_t)
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI::load() doesn't work in conjunction with \"opcache.preload_user\". Use \"ffi.preload\" instead.\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
@@ -10951,13 +10951,13 @@ pub unsafe fn zim_FFI_scope(
     }
     if php_zend_type_core::ptr_is_absent(scope.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Failed loading scope '%s'\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*scope_name).val as *mut ::core::ffi::c_char,
         );
         return;
     }
-    ffi = zend_ffi_new(zend_ffi_ce) as *mut zend_ffi;
+    ffi = zend_ffi_new(zend_ffi_ce.get()) as *mut zend_ffi;
     (*ffi).symbols = (*scope).symbols;
     (*ffi).tags = (*scope).tags;
     (*ffi).persistent = true;
@@ -10984,7 +10984,7 @@ unsafe extern "C" fn zend_ffi_throw_parser_error(
     }
     zend_vspprintf(&raw mut message, 0 as size_t, format, args.clone());
     if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
-        zend_throw_exception(zend_ffi_parser_exception_ce, message, 0 as zend_long);
+        zend_throw_exception(zend_ffi_parser_exception_ce.get(), message, 0 as zend_long);
     } else {
         zend_error(
             E_WARNING,
@@ -11399,14 +11399,14 @@ pub unsafe fn zim_FFI_new(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut type_obj,
-                    zend_ffi_ctype_ce,
+                    zend_ffi_ctype_ce.get(),
                     &raw mut type_def,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_ffi_ctype_ce.is_null()) {
-                        _error = &raw mut (*(*zend_ffi_ctype_ce).name).val
+                    if php_zend_type_core::ptr_is_present(zend_ffi_ctype_ce.get().is_null()) {
+                        _error = &raw mut (*(*zend_ffi_ctype_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -11606,7 +11606,7 @@ pub unsafe fn zim_FFI_new(
     }
     if php_zend_type_core::value_is_zero((*type_0).size) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Cannot instantiate FFI\\CData of zero size\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -11687,7 +11687,7 @@ pub unsafe fn zim_FFI_new(
         _emalloc((*type_0).size)
     };
     memset(ptr, 0 as ::core::ffi::c_int, (*type_0).size);
-    cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce) as *mut zend_ffi_cdata;
+    cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce.get()) as *mut zend_ffi_cdata;
     if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -11772,12 +11772,12 @@ pub unsafe fn zim_FFI_free(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut zv,
-                    zend_ffi_cdata_ce,
+                    zend_ffi_cdata_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_ffi_cdata_ce.is_null()) {
-                        _error = &raw mut (*(*zend_ffi_cdata_ce).name).val
+                    if php_zend_type_core::ptr_is_present(zend_ffi_cdata_ce.get().is_null()) {
+                        _error = &raw mut (*(*zend_ffi_cdata_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -11812,7 +11812,7 @@ pub unsafe fn zim_FFI_free(
     {
         if php_zend_type_core::ptr_is_absent((*cdata).ptr.is_null()) {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"NULL pointer dereference\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return;
@@ -11861,7 +11861,7 @@ pub unsafe fn zim_FFI_free(
         (*cdata).std.handlers = &raw mut zend_ffi_cdata_free_handlers;
     } else {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"free() non a C pointer\0" as *const u8 as *const ::core::ffi::c_char,
         );
     };
@@ -11936,14 +11936,14 @@ pub unsafe fn zim_FFI_cast(
                 if !zend_parse_arg_obj_or_str(
                     _arg,
                     &raw mut ztype,
-                    zend_ffi_ctype_ce,
+                    zend_ffi_ctype_ce.get(),
                     &raw mut type_def,
                     false,
                     _i,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_ffi_ctype_ce.is_null()) {
-                        _error = &raw mut (*(*zend_ffi_ctype_ce).name).val
+                    if php_zend_type_core::ptr_is_present(zend_ffi_ctype_ce.get().is_null()) {
+                        _error = &raw mut (*(*zend_ffi_ctype_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL
@@ -12083,13 +12083,13 @@ pub unsafe fn zim_FFI_cast(
         }
     }
     if zval_get_type(zv) as ::core::ffi::c_int != IS_OBJECT
-        || (*(*zv).value.obj).ce != zend_ffi_cdata_ce
+        || (*(*zv).value.obj).ce != zend_ffi_cdata_ce.get()
     {
         if ((*type_0).kind as ::core::ffi::c_uint)
             < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
             && (zval_get_type(zv) as ::core::ffi::c_int) < IS_STRING
         {
-            cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce) as *mut zend_ffi_cdata;
+            cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce.get()) as *mut zend_ffi_cdata;
             (*cdata).std.handlers = &raw mut zend_ffi_cdata_value_handlers;
             (*cdata).type_0 = type_ptr;
             (*cdata).ptr = if false {
@@ -12181,7 +12181,7 @@ pub unsafe fn zim_FFI_cast(
             == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
             && zval_get_type(zv) as ::core::ffi::c_int == IS_LONG
         {
-            cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce) as *mut zend_ffi_cdata;
+            cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce.get()) as *mut zend_ffi_cdata;
             (*cdata).type_0 = type_ptr;
             (*cdata).ptr = &raw mut (*cdata).ptr_holder as *mut ::core::ffi::c_void;
             (*cdata).ptr_holder = (*zv).value.lval as intptr_t
@@ -12204,7 +12204,7 @@ pub unsafe fn zim_FFI_cast(
             == ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
             && zval_get_type(zv) as ::core::ffi::c_int == IS_NULL
         {
-            cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce) as *mut zend_ffi_cdata;
+            cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce.get()) as *mut zend_ffi_cdata;
             (*cdata).type_0 = type_ptr;
             (*cdata).ptr = &raw mut (*cdata).ptr_holder as *mut ::core::ffi::c_void;
             (*cdata).ptr_holder = NULL_0;
@@ -12235,7 +12235,7 @@ pub unsafe fn zim_FFI_cast(
     old_type = ((*old_cdata).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
     ptr = (*old_cdata).ptr;
-    cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce) as *mut zend_ffi_cdata;
+    cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce.get()) as *mut zend_ffi_cdata;
     if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -12280,7 +12280,7 @@ pub unsafe fn zim_FFI_cast(
     } else if (*type_0).size > (*old_type).size {
         zend_object_release(&raw mut (*cdata).std);
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"attempt to cast to larger type\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -12464,7 +12464,7 @@ pub unsafe fn zim_FFI_type(
     }
     ffi_globals.symbols = ::core::ptr::null_mut::<HashTable>();
     ffi_globals.tags = ::core::ptr::null_mut::<HashTable>();
-    ctype = zend_ffi_ctype_new(zend_ffi_ctype_ce) as *mut zend_ffi_ctype;
+    ctype = zend_ffi_ctype_new(zend_ffi_ctype_ce.get()) as *mut zend_ffi_ctype;
     (*ctype).type_0 = dcl.type_0;
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = &raw mut (*ctype).std as *mut zend_object;
@@ -12548,7 +12548,7 @@ pub unsafe fn zim_FFI_typeof(
         zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
     }
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*zv).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*zv).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         let mut cdata: *mut zend_ffi_cdata = (*zv).value.obj as *mut zend_ffi_cdata;
         type_0 = (*cdata).type_0;
@@ -12576,7 +12576,7 @@ pub unsafe fn zim_FFI_typeof(
         );
         return;
     }
-    ctype = zend_ffi_ctype_new(zend_ffi_ctype_ce) as *mut zend_ffi_ctype;
+    ctype = zend_ffi_ctype_new(zend_ffi_ctype_ce.get()) as *mut zend_ffi_ctype;
     (*ctype).type_0 = type_0;
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = &raw mut (*ctype).std as *mut zend_object;
@@ -12642,12 +12642,12 @@ pub unsafe fn zim_FFI_arrayType(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut ztype,
-                    zend_ffi_ctype_ce,
+                    zend_ffi_ctype_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_ffi_ctype_ce.is_null()) {
-                        _error = &raw mut (*(*zend_ffi_ctype_ce).name).val
+                    if php_zend_type_core::ptr_is_present(zend_ffi_ctype_ce.get().is_null()) {
+                        _error = &raw mut (*(*zend_ffi_ctype_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -12715,7 +12715,7 @@ pub unsafe fn zim_FFI_arrayType(
         == ZEND_FFI_TYPE_FUNC as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Array of functions is not allowed\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -12725,7 +12725,7 @@ pub unsafe fn zim_FFI_arrayType(
         && php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t)
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Only the leftmost array can be undimensioned\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -12734,14 +12734,14 @@ pub unsafe fn zim_FFI_arrayType(
         == ZEND_FFI_TYPE_VOID as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Array of void type is not allowed\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
         return;
     } else if php_zend_type_core::flags_any_set((*type_0).attr, ZEND_FFI_ATTR_INCOMPLETE_TAG as uint32_t) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Array of incomplete type is not allowed\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -12783,7 +12783,7 @@ pub unsafe fn zim_FFI_arrayType(
             >();
             if php_zend_type_core::value_is_negative(n) {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"negative array index\0" as *const u8 as *const ::core::ffi::c_char,
                 );
                 zend_ffi_type_dtor(type_0);
@@ -12796,7 +12796,7 @@ pub unsafe fn zim_FFI_arrayType(
                     as *mut zend_ffi_type)).attr & ZEND_FFI_ATTR_INCOMPLETE_ARRAY as uint32_t != 0
             {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"only the leftmost array can be undimensioned\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -12944,7 +12944,7 @@ pub unsafe fn zim_FFI_arrayType(
         }
         _idx = _idx.wrapping_sub(1);
     }
-    ctype = zend_ffi_ctype_new(zend_ffi_ctype_ce) as *mut zend_ffi_ctype;
+    ctype = zend_ffi_ctype_new(zend_ffi_ctype_ce.get()) as *mut zend_ffi_ctype;
     (*ctype).type_0 = type_0;
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.obj = &raw mut (*ctype).std as *mut zend_object;
@@ -13030,7 +13030,7 @@ pub unsafe fn zim_FFI_addr(
         zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
     }
     if zval_get_type(zv) as ::core::ffi::c_int != IS_OBJECT
-        || (*(*zv).value.obj).ce != zend_ffi_cdata_ce
+        || (*(*zv).value.obj).ce != zend_ffi_cdata_ce.get()
     {
         zend_wrong_parameter_class_error(
             1 as uint32_t,
@@ -13049,7 +13049,7 @@ pub unsafe fn zim_FFI_addr(
         && (*cdata).ptr == &raw mut (*cdata).ptr_holder as *mut ::core::ffi::c_void
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI::addr() cannot create a reference to a temporary pointer\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
@@ -13132,7 +13132,7 @@ pub unsafe fn zim_FFI_addr(
         as size_t;
     (*new_type).align = ::core::mem::align_of::<*mut ::core::ffi::c_void>() as uint32_t;
     (*new_type).c2rust_unnamed.pointer.type_0 = type_0;
-    new_cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce) as *mut zend_ffi_cdata;
+    new_cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce.get()) as *mut zend_ffi_cdata;
     (*new_cdata).type_0 = (new_type as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
     (*new_cdata).ptr_holder = (*cdata).ptr;
@@ -13243,13 +13243,13 @@ pub unsafe fn zim_FFI_sizeof(
         zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
     }
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*zv).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*zv).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         let mut cdata: *mut zend_ffi_cdata = (*zv).value.obj as *mut zend_ffi_cdata;
         type_0 = ((*cdata).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
             as *mut zend_ffi_type;
     } else if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*zv).value.obj).ce == zend_ffi_ctype_ce
+        && (*(*zv).value.obj).ce == zend_ffi_ctype_ce.get()
     {
         let mut ctype: *mut zend_ffi_ctype = (*zv).value.obj as *mut zend_ffi_ctype;
         type_0 = ((*ctype).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -13341,13 +13341,13 @@ pub unsafe fn zim_FFI_alignof(
         zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
     }
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*zv).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*zv).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         let mut cdata: *mut zend_ffi_cdata = (*zv).value.obj as *mut zend_ffi_cdata;
         type_0 = ((*cdata).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
             as *mut zend_ffi_type;
     } else if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*zv).value.obj).ce == zend_ffi_ctype_ce
+        && (*(*zv).value.obj).ce == zend_ffi_ctype_ce.get()
     {
         let mut ctype: *mut zend_ffi_ctype = (*zv).value.obj as *mut zend_ffi_ctype;
         type_0 = ((*ctype).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -13438,12 +13438,12 @@ pub unsafe fn zim_FFI_memcpy(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut zv1,
-                    zend_ffi_cdata_ce,
+                    zend_ffi_cdata_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_ffi_cdata_ce.is_null()) {
-                        _error = &raw mut (*(*zend_ffi_cdata_ce).name).val
+                    if php_zend_type_core::ptr_is_present(zend_ffi_cdata_ce.get().is_null()) {
+                        _error = &raw mut (*(*zend_ffi_cdata_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -13550,7 +13550,7 @@ pub unsafe fn zim_FFI_memcpy(
             && size as size_t > (*type1).size
         {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to write over data boundary\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -13566,14 +13566,14 @@ pub unsafe fn zim_FFI_memcpy(
             as *mut ::core::ffi::c_void;
         if size as size_t > (*(*zv2).value.str_0).len {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to read over string boundary\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
             return;
         }
     } else if zval_get_type(zv2) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*zv2).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*zv2).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         cdata2 = (*zv2).value.obj as *mut zend_ffi_cdata;
         type2 = ((*cdata2).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -13589,7 +13589,7 @@ pub unsafe fn zim_FFI_memcpy(
                 && size as size_t > (*type2).size
             {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"Attempt to read over data boundary\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -13762,14 +13762,14 @@ pub unsafe fn zim_FFI_memcmp(
             as *mut ::core::ffi::c_void;
         if size as size_t > (*(*zv1).value.str_0).len {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"attempt to read over string boundary\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
             return;
         }
     } else if zval_get_type(zv1) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*zv1).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*zv1).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         cdata1 = (*zv1).value.obj as *mut zend_ffi_cdata;
         type1 = ((*cdata1).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -13785,7 +13785,7 @@ pub unsafe fn zim_FFI_memcmp(
                 && size as size_t > (*type1).size
             {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"attempt to read over data boundary\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -13809,14 +13809,14 @@ pub unsafe fn zim_FFI_memcmp(
             as *mut ::core::ffi::c_void;
         if size as size_t > (*(*zv2).value.str_0).len {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"Attempt to read over string boundary\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
             return;
         }
     } else if zval_get_type(zv2) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*zv2).value.obj).ce == zend_ffi_cdata_ce
+        && (*(*zv2).value.obj).ce == zend_ffi_cdata_ce.get()
     {
         cdata2 = (*zv2).value.obj as *mut zend_ffi_cdata;
         type2 = ((*cdata2).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -13832,7 +13832,7 @@ pub unsafe fn zim_FFI_memcmp(
                 && size as size_t > (*type2).size
             {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"Attempt to read over data boundary\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -13931,12 +13931,12 @@ pub unsafe fn zim_FFI_memset(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut zv,
-                    zend_ffi_cdata_ce,
+                    zend_ffi_cdata_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_ffi_cdata_ce.is_null()) {
-                        _error = &raw mut (*(*zend_ffi_cdata_ce).name).val
+                    if php_zend_type_core::ptr_is_present(zend_ffi_cdata_ce.get().is_null()) {
+                        _error = &raw mut (*(*zend_ffi_cdata_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14054,7 +14054,7 @@ pub unsafe fn zim_FFI_memset(
             && size as size_t > (*type_0).size
         {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"attempt to write over data boundary\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -14132,12 +14132,12 @@ pub unsafe fn zim_FFI_string(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut zv,
-                    zend_ffi_cdata_ce,
+                    zend_ffi_cdata_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(zend_ffi_cdata_ce.is_null()) {
-                        _error = &raw mut (*(*zend_ffi_cdata_ce).name).val
+                    if php_zend_type_core::ptr_is_present(zend_ffi_cdata_ce.get().is_null()) {
+                        _error = &raw mut (*(*zend_ffi_cdata_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -14222,7 +14222,7 @@ pub unsafe fn zim_FFI_string(
                 && size as size_t > (*type_0).size
             {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"attempt to read over data boundary\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -14257,7 +14257,7 @@ pub unsafe fn zim_FFI_string(
             ptr = (*cdata).ptr;
         } else {
             zend_throw_error(
-                zend_ffi_exception_ce as *mut zend_class_entry,
+                zend_ffi_exception_ce.get() as *mut zend_class_entry,
                 b"FFI\\Cdata is not a C string\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -14351,7 +14351,7 @@ pub unsafe fn zim_FFI_isNull(
         zv = &raw mut (*(*zv).value.ref_0).val as *mut zval;
     }
     if zval_get_type(zv) as ::core::ffi::c_int != IS_OBJECT
-        || (*(*zv).value.obj).ce != zend_ffi_cdata_ce
+        || (*(*zv).value.obj).ce != zend_ffi_cdata_ce.get()
     {
         zend_wrong_parameter_class_error(
             1 as uint32_t,
@@ -14367,7 +14367,7 @@ pub unsafe fn zim_FFI_isNull(
         != ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\Cdata is not a pointer\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -14563,7 +14563,7 @@ pub unsafe fn zim_FFI_CType_getEnumKind(
         != ZEND_FFI_TYPE_ENUM as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not an enumeration\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -14598,12 +14598,12 @@ pub unsafe fn zim_FFI_CType_getArrayElementType(
         != ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not an array\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce) as *mut zend_ffi_ctype;
+    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce.get()) as *mut zend_ffi_ctype;
     (*ret).type_0 = ((*type_0).c2rust_unnamed.array.type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
     let mut __z: *mut zval = return_value;
@@ -14634,7 +14634,7 @@ pub unsafe fn zim_FFI_CType_getArrayLength(
         != ZEND_FFI_TYPE_ARRAY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not an array\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -14668,12 +14668,12 @@ pub unsafe fn zim_FFI_CType_getPointerType(
         != ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not a pointer\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce) as *mut zend_ffi_ctype;
+    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce.get()) as *mut zend_ffi_ctype;
     (*ret).type_0 = ((*type_0).c2rust_unnamed.pointer.type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
     let mut __z: *mut zval = return_value;
@@ -14711,7 +14711,7 @@ pub unsafe fn zim_FFI_CType_getStructFieldNames(
         != ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not a structure\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -14851,7 +14851,7 @@ pub unsafe fn zim_FFI_CType_getStructFieldOffset(
         != ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not a structure\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -14862,7 +14862,7 @@ pub unsafe fn zim_FFI_CType_getStructFieldOffset(
     ) as *const zend_ffi_field;
     if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Wrong field name\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -14955,7 +14955,7 @@ pub unsafe fn zim_FFI_CType_getStructFieldType(
         != ZEND_FFI_TYPE_STRUCT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not a structure\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -14966,12 +14966,12 @@ pub unsafe fn zim_FFI_CType_getStructFieldType(
     ) as *mut zend_ffi_field;
     if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Wrong field name\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce) as *mut zend_ffi_ctype;
+    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce.get()) as *mut zend_ffi_ctype;
     (*ret).type_0 = ((*ptr).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
     let mut __z_0: *mut zval = return_value;
@@ -15002,7 +15002,7 @@ pub unsafe fn zim_FFI_CType_getFuncABI(
         != ZEND_FFI_TYPE_FUNC as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not a function\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -15036,12 +15036,12 @@ pub unsafe fn zim_FFI_CType_getFuncReturnType(
         != ZEND_FFI_TYPE_FUNC as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not a function\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce) as *mut zend_ffi_ctype;
+    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce.get()) as *mut zend_ffi_ctype;
     (*ret).type_0 = ((*type_0).c2rust_unnamed.func.ret_type as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
     let mut __z: *mut zval = return_value;
@@ -15072,7 +15072,7 @@ pub unsafe fn zim_FFI_CType_getFuncParameterCount(
         != ZEND_FFI_TYPE_FUNC as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not a function\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -15170,14 +15170,14 @@ pub unsafe fn zim_FFI_CType_getFuncParameterType(
         != ZEND_FFI_TYPE_FUNC as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"FFI\\CType is not a function\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
     if php_zend_type_core::ptr_is_absent((*type_0).c2rust_unnamed.func.args.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Wrong argument number\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -15186,12 +15186,12 @@ pub unsafe fn zim_FFI_CType_getFuncParameterType(
         as *mut zend_ffi_type;
     if php_zend_type_core::ptr_is_absent(ptr.is_null()) {
         zend_throw_error(
-            zend_ffi_exception_ce as *mut zend_class_entry,
+            zend_ffi_exception_ce.get() as *mut zend_class_entry,
             b"Wrong argument number\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce) as *mut zend_ffi_ctype;
+    ret = zend_ffi_ctype_new(zend_ffi_ctype_ce.get()) as *mut zend_ffi_ctype;
     (*ret).type_0 = (ptr as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
     let mut __z_0: *mut zval = return_value;
@@ -15334,7 +15334,7 @@ unsafe fn zend_ffi_parse_directives(
                 );
             } else {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"Failed loading '%s', bad %s define\0" as *const u8
                         as *const ::core::ffi::c_char,
                     filename,
@@ -15355,7 +15355,7 @@ unsafe fn zend_ffi_parse_directives(
                 );
             } else {
                 zend_throw_error(
-                    zend_ffi_exception_ce as *mut zend_class_entry,
+                    zend_ffi_exception_ce.get() as *mut zend_class_entry,
                     b"Failed loading '%s', %s defined twice\0" as *const u8
                         as *const ::core::ffi::c_char,
                     filename,
@@ -15382,7 +15382,7 @@ unsafe fn zend_ffi_parse_directives(
                         );
                     } else {
                         zend_throw_error(
-                            zend_ffi_exception_ce as *mut zend_class_entry,
+                            zend_ffi_exception_ce.get() as *mut zend_class_entry,
                             b"Failed loading '%s', bad %s define\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             filename,
@@ -15544,7 +15544,7 @@ unsafe fn zend_fake_cast_object(
 #[inline(never)]
 unsafe fn zend_ffi_use_after_free() {
     zend_throw_error(
-        zend_ffi_exception_ce as *mut zend_class_entry,
+        zend_ffi_exception_ce.get() as *mut zend_class_entry,
         b"Use after free()\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
@@ -15855,21 +15855,21 @@ pub unsafe fn ffi_fixup_temporaries() -> zend_result {
         zend_ffi_type_fn.T = zend_ffi_type_fn.T.wrapping_add(1);
     }
     zend_ffi_new_fn.run_time_cache__ptr = (*(zend_hash_str_find_ptr(
-        &raw mut (*zend_ffi_ce).function_table,
+        &raw mut (*zend_ffi_ce.get()).function_table,
         b"new\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_internal_function))
         .run_time_cache__ptr;
     zend_ffi_cast_fn.run_time_cache__ptr = (*(zend_hash_str_find_ptr(
-        &raw mut (*zend_ffi_ce).function_table,
+        &raw mut (*zend_ffi_ce.get()).function_table,
         b"cast\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_internal_function))
         .run_time_cache__ptr;
     zend_ffi_type_fn.run_time_cache__ptr = (*(zend_hash_str_find_ptr(
-        &raw mut (*zend_ffi_ce).function_table,
+        &raw mut (*zend_ffi_ce.get()).function_table,
         b"type\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -15905,19 +15905,19 @@ pub unsafe fn zm_startup_ffi(
         sapi_module.name,
         b"cli\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0 as ::core::ffi::c_int;
-    zend_ffi_exception_ce = register_class_FFI_Exception(zend_ce_error);
-    zend_ffi_parser_exception_ce = register_class_FFI_ParserException(
-        zend_ffi_exception_ce,
-    );
-    zend_ffi_ce = register_class_FFI();
-    (*zend_ffi_ce).c2rust_unnamed_0.create_object = Some(
+    zend_ffi_exception_ce.set(register_class_FFI_Exception(zend_ce_error));
+    zend_ffi_parser_exception_ce.set(register_class_FFI_ParserException(
+        zend_ffi_exception_ce.get(),
+    ));
+    zend_ffi_ce.set(register_class_FFI());
+    (*zend_ffi_ce.get()).c2rust_unnamed_0.create_object = Some(
         zend_ffi_new,
     );
-    (*zend_ffi_ce).default_object_handlers = &raw mut zend_ffi_handlers;
+    (*zend_ffi_ce.get()).default_object_handlers = &raw mut zend_ffi_handlers;
     memcpy(
         &raw mut zend_ffi_new_fn as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(
-            &raw mut (*zend_ffi_ce).function_table,
+            &raw mut (*zend_ffi_ce.get()).function_table,
             b"new\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -15928,7 +15928,7 @@ pub unsafe fn zm_startup_ffi(
     memcpy(
         &raw mut zend_ffi_cast_fn as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(
-            &raw mut (*zend_ffi_ce).function_table,
+            &raw mut (*zend_ffi_ce.get()).function_table,
             b"cast\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -15939,7 +15939,7 @@ pub unsafe fn zm_startup_ffi(
     memcpy(
         &raw mut zend_ffi_type_fn as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(
-            &raw mut (*zend_ffi_ce).function_table,
+            &raw mut (*zend_ffi_ce.get()).function_table,
             b"type\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -16022,13 +16022,13 @@ pub unsafe fn zm_startup_ffi(
         zend_fake_get_gc
            ,
     );
-    zend_ffi_cdata_ce = register_class_FFI_CData();
-    (*zend_ffi_cdata_ce).c2rust_unnamed_0.create_object = Some(
+    zend_ffi_cdata_ce.set(register_class_FFI_CData());
+    (*zend_ffi_cdata_ce.get()).c2rust_unnamed_0.create_object = Some(
         zend_ffi_cdata_new
            ,
     );
-    (*zend_ffi_cdata_ce).default_object_handlers = &raw mut zend_ffi_cdata_handlers;
-    (*zend_ffi_cdata_ce).get_iterator = Some(
+    (*zend_ffi_cdata_ce.get()).default_object_handlers = &raw mut zend_ffi_cdata_handlers;
+    (*zend_ffi_cdata_ce.get()).get_iterator = Some(
         zend_ffi_cdata_get_iterator
            ,
     )
@@ -16289,12 +16289,12 @@ pub unsafe fn zm_startup_ffi(
         zend_fake_get_gc
            ,
     );
-    zend_ffi_ctype_ce = register_class_FFI_CType();
-    (*zend_ffi_ctype_ce).c2rust_unnamed_0.create_object = Some(
+    zend_ffi_ctype_ce.set(register_class_FFI_CType());
+    (*zend_ffi_ctype_ce.get()).c2rust_unnamed_0.create_object = Some(
         zend_ffi_ctype_new
            ,
     );
-    (*zend_ffi_ctype_ce).default_object_handlers = &raw mut zend_ffi_ctype_handlers;
+    (*zend_ffi_ctype_ce.get()).default_object_handlers = &raw mut zend_ffi_ctype_handlers;
     memcpy(
         &raw mut zend_ffi_ctype_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -16797,7 +16797,7 @@ pub unsafe extern "C" fn zend_ffi_parser_error(
         >();
         zend_vspprintf(&raw mut message, 0 as size_t, format, args.clone());
         if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
-            zend_throw_exception(zend_ffi_parser_exception_ce, message, 0 as zend_long);
+            zend_throw_exception(zend_ffi_parser_exception_ce.get(), message, 0 as zend_long);
         } else {
             zend_error(
                 E_WARNING,

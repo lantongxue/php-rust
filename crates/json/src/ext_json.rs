@@ -416,8 +416,7 @@ use php_zend_helpers::smart_str_extract;
 
 pub static mut php_json_serializable_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_json_exception_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static php_json_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mut json_globals: zend_json_globals = _zend_json_globals {
     encoder_depth: 0,
     encode_max_depth: 0,
@@ -442,7 +441,7 @@ pub unsafe fn zm_startup_json(
            ,
     )
        ;
-    php_json_exception_ce = register_class_JsonException(zend_ce_exception);
+    php_json_exception_ce.set(register_class_JsonException(zend_ce_exception));
     register_json_symbols(module_number);
     return SUCCESS;
 }
@@ -622,7 +621,7 @@ pub unsafe fn php_json_decode_ex(
             json_globals.error_code = error_code;
         } else {
             zend_throw_exception(
-                php_json_exception_ce,
+                php_json_exception_ce.get(),
                 php_json_get_error_msg(error_code),
                 error_code as zend_long,
             );
@@ -869,7 +868,7 @@ pub unsafe fn zif_json_encode(
     {
         smart_str_free(&raw mut buf);
         zend_throw_exception(
-            php_json_exception_ce,
+            php_json_exception_ce.get(),
             php_json_get_error_msg(encoder.error_code),
             encoder.error_code as zend_long,
         );
@@ -1084,7 +1083,7 @@ pub unsafe fn zif_json_decode(
             json_globals.error_code = PHP_JSON_ERROR_SYNTAX;
         } else {
             zend_throw_exception(
-                php_json_exception_ce,
+                php_json_exception_ce.get(),
                 php_json_get_error_msg(PHP_JSON_ERROR_SYNTAX),
                 PHP_JSON_ERROR_SYNTAX as ::core::ffi::c_int as zend_long,
             );

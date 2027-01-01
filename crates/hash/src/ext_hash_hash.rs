@@ -875,8 +875,7 @@ static mut php_hash_hashtable: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-pub static mut php_hashcontext_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static php_hashcontext_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut php_hashcontext_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2137,7 +2136,7 @@ pub unsafe fn zif_hash_init(
             return;
         }
     }
-    object_init_ex(return_value, php_hashcontext_ce);
+    object_init_ex(return_value, php_hashcontext_ce.get());
     hash = php_hashcontext_from_object((*return_value).value.obj as *mut zend_object);
     context = php_hash_alloc_context(ops);
     (*ops).hash_init.expect("non-null function pointer")(context, args);
@@ -2267,7 +2266,7 @@ pub unsafe fn zif_hash_update(
         (*execute_data).This.u2.num_args,
         b"OS\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zhash,
-        php_hashcontext_ce,
+        php_hashcontext_ce.get(),
         &raw mut data,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -2343,13 +2342,13 @@ pub unsafe fn zif_hash_update_stream(
                 if !zend_parse_arg_obj(
                     _arg,
                     &raw mut hash_obj,
-                    php_hashcontext_ce,
+                    php_hashcontext_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_hashcontext_ce.is_null()) {
+                    if php_zend_type_core::ptr_is_present(php_hashcontext_ce.get().is_null()) {
                         _error =
-                            &raw mut (*(*php_hashcontext_ce).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*php_hashcontext_ce.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -2507,7 +2506,7 @@ pub unsafe fn zif_hash_update_file(
         (*execute_data).This.u2.num_args,
         b"OP|r!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zhash,
-        php_hashcontext_ce,
+        php_hashcontext_ce.get(),
         &raw mut filename,
         &raw mut zcontext,
     ) as ::core::ffi::c_int
@@ -2584,7 +2583,7 @@ pub unsafe fn zif_hash_final(
         (*execute_data).This.u2.num_args,
         b"O|b\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zhash,
-        php_hashcontext_ce,
+        php_hashcontext_ce.get(),
         &raw mut raw_output,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -2689,7 +2688,7 @@ pub unsafe fn zif_hash_copy(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zhash,
-        php_hashcontext_ce,
+        php_hashcontext_ce.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -4318,8 +4317,8 @@ pub unsafe fn zm_startup_hash(
 /// each time, while the hashtable + algo registration in
 /// zm_startup_hash runs Once.
 pub unsafe fn hash_register_classes() {
-    php_hashcontext_ce = register_class_HashContext();
-    (*php_hashcontext_ce).c2rust_unnamed_0.create_object = Some(
+    php_hashcontext_ce.set(register_class_HashContext());
+    (*php_hashcontext_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_hashcontext_create,
     )
        ;

@@ -606,7 +606,7 @@ unsafe fn php_imagick_read_image_using_php_streams(
     };
     zend_replace_error_handling(
         EH_THROW,
-        php_imagick_exception_class_entry as *mut zend_class_entry,
+        php_imagick_exception_class_entry.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     stream = _php_stream_open_wrapper_ex(
@@ -760,7 +760,7 @@ pub unsafe fn php_imagick_stream_handler(
     };
     zend_replace_error_handling(
         EH_THROW,
-        php_imagick_exception_class_entry as *mut zend_class_entry,
+        php_imagick_exception_class_entry.get() as *mut zend_class_entry,
         &raw mut error_handling,
     );
     if _php_stream_cast(

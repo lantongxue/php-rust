@@ -731,8 +731,8 @@ pub static mut gmp_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut gmp_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static gmp_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static mut gmp_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -771,7 +771,7 @@ unsafe fn gmp_zend_parse_arg_into_mpz_ex(
 ) -> bool {
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
     {
-        if ((*(*arg).value.obj).ce == gmp_ce) as ::core::ffi::c_int
+        if ((*(*arg).value.obj).ce == gmp_ce.get()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             *destination_mpz_ptr = &raw mut (*(php_gmp_object_from_zend_object
@@ -859,7 +859,7 @@ unsafe fn gmp_create_object(
 #[inline]
 unsafe fn gmp_create(mut target: *mut zval, mut gmpnum_target: *mut mpz_ptr) {
     let mut __z: *mut zval = target;
-    (*__z).value.obj = gmp_create_object_ex(gmp_ce, gmpnum_target) as *mut zend_object;
+    (*__z).value.obj = gmp_create_object_ex(gmp_ce.get(), gmpnum_target) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
 unsafe fn gmp_cast_object(
@@ -1063,7 +1063,7 @@ unsafe fn shift_operator_helper(
     if (zval_get_type(op2) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
     {
         if !(zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
-            && (*(*op2).value.obj).ce == gmp_ce) as ::core::ffi::c_int
+            && (*(*op2).value.obj).ce == gmp_ce.get()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             match zval_get_type(op2) as ::core::ffi::c_int {
@@ -1554,18 +1554,18 @@ pub unsafe fn zm_startup_gmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    gmp_ce = register_class_GMP();
-    (*gmp_ce).c2rust_unnamed_0.create_object = Some(
+    gmp_ce.set(register_class_GMP());
+    (*gmp_ce.get()).c2rust_unnamed_0.create_object = Some(
         gmp_create_object
            ,
     );
-    (*gmp_ce).default_object_handlers = &raw mut gmp_object_handlers;
-    (*gmp_ce).serialize = Some(
+    (*gmp_ce.get()).default_object_handlers = &raw mut gmp_object_handlers;
+    (*gmp_ce.get()).serialize = Some(
         gmp_serialize
            ,
     )
        ;
-    (*gmp_ce).unserialize = Some(
+    (*gmp_ce.get()).unserialize = Some(
         gmp_unserialize
            ,
     )
@@ -6597,7 +6597,7 @@ pub unsafe fn zif_gmp_setbit(
         (*execute_data).This.u2.num_args,
         b"Ol|b\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut a_arg,
-        gmp_ce,
+        gmp_ce.get(),
         &raw mut index,
         &raw mut set,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -6634,7 +6634,7 @@ pub unsafe fn zif_gmp_clrbit(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut a_arg,
-        gmp_ce,
+        gmp_ce.get(),
         &raw mut index,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {

@@ -822,7 +822,7 @@ pub unsafe fn zim_EventBufferEvent___construct(
         (*execute_data).This.u2.num_args,
         b"O|z!lf!f!f!z!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut pzfd,
         &raw mut options,
         &raw mut fci_read,
@@ -1022,7 +1022,7 @@ pub unsafe fn zim_EventBufferEvent_createPair(
         (*execute_data).This.u2.num_args,
         b"O|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut options,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -1058,7 +1058,7 @@ pub unsafe fn zim_EventBufferEvent_createPair(
     while i < 2 as ::core::ffi::c_int {
         object_init_ex(
             (&raw mut zbev as *mut zval).offset(i as isize) as *mut zval,
-            php_event_bevent_ce,
+            php_event_bevent_ce.get(),
         );
         b[i as usize] = if !((&raw mut zbev as *mut zval).offset(i as isize)
             as *mut zval)
@@ -1213,7 +1213,7 @@ pub unsafe fn zim_EventBufferEvent_connectHost(
         (*execute_data).This.u2.num_args,
         b"O!sl|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zdns_base,
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         &raw mut hostname,
         &raw mut hostname_len,
         &raw mut port,
@@ -1647,7 +1647,7 @@ pub unsafe fn zim_EventBufferEvent_getInput(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(return_value, php_event_buffer_ce);
+    object_init_ex(return_value, php_event_buffer_ce.get());
     b = if !return_value.is_null() {
         php_event_buffer_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
@@ -1695,7 +1695,7 @@ pub unsafe fn zim_EventBufferEvent_getOutput(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(return_value, php_event_buffer_ce);
+    object_init_ex(return_value, php_event_buffer_ce.get());
     b = if !return_value.is_null() {
         php_event_buffer_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
@@ -1817,7 +1817,7 @@ pub unsafe fn zim_EventBufferEvent_writeBuffer(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbuf,
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1933,7 +1933,7 @@ pub unsafe fn zim_EventBufferEvent_readBuffer(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbuf,
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -2081,9 +2081,9 @@ pub unsafe fn zim_EventBufferEvent_createSslFilter(
         (*execute_data).This.u2.num_args,
         b"OOl|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zunderlying,
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         &raw mut zctx,
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         &raw mut state,
         &raw mut options,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -2128,7 +2128,7 @@ pub unsafe fn zim_EventBufferEvent_createSslFilter(
     } else {
         ::core::ptr::null_mut::<php_event_ssl_context_t>()
     };
-    object_init_ex(return_value, php_event_bevent_ce);
+    object_init_ex(return_value, php_event_bevent_ce.get());
     bev = if !return_value.is_null() {
         php_event_bevent_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {
@@ -2200,10 +2200,10 @@ pub unsafe fn zim_EventBufferEvent_sslSocket(
         (*execute_data).This.u2.num_args,
         b"OzOl|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut zbase,
-        php_event_base_ce,
+        php_event_base_ce.get(),
         &raw mut pzfd,
         &raw mut zctx,
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         &raw mut state,
         &raw mut options,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -2229,7 +2229,7 @@ pub unsafe fn zim_EventBufferEvent_sslSocket(
     } else {
         ::core::ptr::null_mut::<php_event_ssl_context_t>()
     };
-    object_init_ex(return_value, php_event_bevent_ce);
+    object_init_ex(return_value, php_event_bevent_ce.get());
     bev = if !return_value.is_null() {
         php_event_bevent_fetch_object((*return_value).value.obj as *mut zend_object)
     } else {

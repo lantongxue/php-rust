@@ -70,12 +70,10 @@ struct BreakState {
     last_cp: i32,
 }
 
-pub static mut BreakIterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
-pub static mut RuleBasedBreakIterator_ce_ptr: *mut zend_class_entry =
-    ::core::ptr::null_mut();
-pub static mut CodePointBreakIterator_ce_ptr: *mut zend_class_entry =
-    ::core::ptr::null_mut();
-static mut IntlPartsIterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+pub static BreakIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
+pub static RuleBasedBreakIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
+pub static CodePointBreakIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
+static IntlPartsIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static mut BI_HANDLERS: zend_object_handlers = handlers_box();
 
 fn bio_from_zo(zo: &mut ::core::ffi::c_void) -> *mut breakiter_layout {
@@ -503,7 +501,7 @@ pub unsafe fn breakiterator_register_BreakIterator_class() {
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     zend_class_implements(ce, 1, zend_ce_aggregate);
-    BreakIterator_ce_ptr = ce;
+    BreakIterator_ce_ptr.set(ce);
     for (name, value) in BREAKITER_CONSTS {
         declare_long_const(ce, name, *value);
     }
@@ -523,10 +521,10 @@ pub unsafe fn breakiterator_register_BreakIterator_class() {
     let rbbi = register_subclass(
         b"IntlRuleBasedBreakIterator\0",
         &raw const CLASS_INTLRULEBASEDBREAKITERATOR_METHODS as *const zend_function_entry,
-        BreakIterator_ce_ptr,
+        BreakIterator_ce_ptr.get(),
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    RuleBasedBreakIterator_ce_ptr = rbbi;
+    RuleBasedBreakIterator_ce_ptr.set(rbbi);
     (*rbbi).create_object = Some(bi_create_object);
     (*rbbi).default_object_handlers = &raw const BI_HANDLERS as *const ::core::ffi::c_void;
     ce_set_get_iterator(rbbi, bi_get_iterator);
@@ -534,10 +532,10 @@ pub unsafe fn breakiterator_register_BreakIterator_class() {
     let cpbi = register_subclass(
         b"IntlCodePointBreakIterator\0",
         &raw const CLASS_INTLCODEPOINTBREAKITERATOR_METHODS as *const zend_function_entry,
-        BreakIterator_ce_ptr,
+        BreakIterator_ce_ptr.get(),
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    CodePointBreakIterator_ce_ptr = cpbi;
+    CodePointBreakIterator_ce_ptr.set(cpbi);
     (*cpbi).create_object = Some(bi_create_object);
     (*cpbi).default_object_handlers = &raw const BI_HANDLERS as *const ::core::ffi::c_void;
     ce_set_get_iterator(cpbi, bi_get_iterator);
@@ -548,10 +546,10 @@ pub unsafe fn breakiterator_register_IntlPartsIterator_class() {
     let ce = register_subclass(
         b"IntlPartsIterator\0",
         &raw const CLASS_INTLPARTSITERATOR_METHODS as *const zend_function_entry,
-        IntlIterator_ce_ptr,
+        IntlIterator_ce_ptr.get(),
         ZEND_ACC_NOT_SERIALIZABLE,
     );
-    IntlPartsIterator_ce_ptr = ce;
+    IntlPartsIterator_ce_ptr.set(ce);
     for (name, value) in PARTS_CONSTS {
         declare_long_const(ce, name, *value);
     }
@@ -613,7 +611,7 @@ unsafe fn bi_factory(
         retval_null(&mut *(return_value));
         return;
     }
-    object_init_ex(return_value, RuleBasedBreakIterator_ce_ptr);
+    object_init_ex(return_value, RuleBasedBreakIterator_ce_ptr.get());
     let bio = bio_fetch(return_value);
     (*bio).biter = Box::into_raw(Box::new(BreakState {
         kind: BreakKind::RuleBased,
@@ -659,7 +657,7 @@ pub unsafe fn zim_IntlBreakIterator_createCodePointInstance(
         0,
         &raw mut uec,
     );
-    object_init_ex(return_value, CodePointBreakIterator_ce_ptr);
+    object_init_ex(return_value, CodePointBreakIterator_ce_ptr.get());
     let bio = bio_fetch(return_value);
     (*bio).biter = Box::into_raw(Box::new(BreakState {
         kind: BreakKind::CodePoint,
@@ -1501,7 +1499,7 @@ unsafe fn parts_iterator_from_breakiterator(
     object: *mut zval,
     key_type: i32,
 ) {
-    object_init_ex(object, IntlPartsIterator_ce_ptr);
+    object_init_ex(object, IntlPartsIterator_ce_ptr.get());
     let ii = iterator_fetch_no_check(object);
     let iter = _emalloc(::core::mem::size_of::<parts_iter_layout>())
         as *mut parts_iter_layout;

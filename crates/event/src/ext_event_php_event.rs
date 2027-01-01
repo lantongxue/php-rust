@@ -821,45 +821,45 @@ pub const OPENSSL_INIT_ADD_ALL_DIGESTS: ::core::ffi::c_long = 0x8 as ::core::ffi
 pub const SSL_RECEIVED_SHUTDOWN: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const OPENSSL_INIT_LOAD_SSL_STRINGS: ::core::ffi::c_long = 0x200000
     as ::core::ffi::c_long;
-pub static mut php_event_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static php_event_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_base_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_base_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_config_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_config_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_bevent_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_bevent_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_buffer_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_buffer_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_util_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_util_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_dns_base_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_dns_base_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_listener_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_listener_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_http_conn_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_http_conn_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_http_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_http_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_http_req_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_http_req_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_ssl_context_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_ssl_context_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_event_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_event_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut classes: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -1406,7 +1406,7 @@ pub unsafe fn php_event_get_exception_base(
     return zend_ce_exception;
 }
 pub unsafe fn php_event_get_exception() -> *mut zend_class_entry {
-    return php_event_exception_ce;
+    return php_event_exception_ce.get();
 }
 unsafe fn free_prop_handler(mut el: *mut zval) {
     if 1 as ::core::ffi::c_int != 0 {
@@ -5605,8 +5605,8 @@ unsafe fn register_classes() {
         event_object_create
            ,
     );
-    php_event_ce = zend_register_internal_class(&raw mut tmp_ce);
-    ce = php_event_ce;
+    php_event_ce.set(zend_register_internal_class(&raw mut tmp_ce));
+    ce = php_event_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
         &raw mut event_properties,
@@ -5812,8 +5812,8 @@ unsafe fn register_classes() {
         event_base_object_create
            ,
     );
-    php_event_base_ce = zend_register_internal_class(&raw mut tmp_ce_0);
-    ce = php_event_base_ce;
+    php_event_base_ce.set(zend_register_internal_class(&raw mut tmp_ce_0));
+    ce = php_event_base_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     let mut tmp_ce_1: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -5968,8 +5968,8 @@ unsafe fn register_classes() {
         event_config_object_create
            ,
     );
-    php_event_config_ce = zend_register_internal_class(&raw mut tmp_ce_1);
-    ce = php_event_config_ce;
+    php_event_config_ce.set(zend_register_internal_class(&raw mut tmp_ce_1));
+    ce = php_event_config_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     let mut tmp_ce_2: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -6124,8 +6124,8 @@ unsafe fn register_classes() {
         event_bevent_object_create
            ,
     );
-    php_event_bevent_ce = zend_register_internal_class(&raw mut tmp_ce_2);
-    ce = php_event_bevent_ce;
+    php_event_bevent_ce.set(zend_register_internal_class(&raw mut tmp_ce_2));
+    ce = php_event_bevent_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
         &raw mut event_bevent_properties,
@@ -6358,8 +6358,8 @@ unsafe fn register_classes() {
         event_buffer_object_create
            ,
     );
-    php_event_buffer_ce = zend_register_internal_class(&raw mut tmp_ce_3);
-    ce = php_event_buffer_ce;
+    php_event_buffer_ce.set(zend_register_internal_class(&raw mut tmp_ce_3));
+    ce = php_event_buffer_ce.get();
     _zend_hash_init(
         &raw mut event_buffer_properties,
         2 as uint32_t,
@@ -6570,8 +6570,8 @@ unsafe fn register_classes() {
         event_dns_base_object_create
            ,
     );
-    php_event_dns_base_ce = zend_register_internal_class(&raw mut tmp_ce_4);
-    ce = php_event_dns_base_ce;
+    php_event_dns_base_ce.set(zend_register_internal_class(&raw mut tmp_ce_4));
+    ce = php_event_dns_base_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     let mut tmp_ce_5: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -6726,8 +6726,8 @@ unsafe fn register_classes() {
         event_listener_object_create
            ,
     );
-    php_event_listener_ce = zend_register_internal_class(&raw mut tmp_ce_5);
-    ce = php_event_listener_ce;
+    php_event_listener_ce.set(zend_register_internal_class(&raw mut tmp_ce_5));
+    ce = php_event_listener_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
         &raw mut event_listener_properties,
@@ -6932,8 +6932,8 @@ unsafe fn register_classes() {
         event_http_conn_object_create
            ,
     );
-    php_event_http_conn_ce = zend_register_internal_class(&raw mut tmp_ce_6);
-    ce = php_event_http_conn_ce;
+    php_event_http_conn_ce.set(zend_register_internal_class(&raw mut tmp_ce_6));
+    ce = php_event_http_conn_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     let mut tmp_ce_7: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -7088,8 +7088,8 @@ unsafe fn register_classes() {
         event_http_object_create
            ,
     );
-    php_event_http_ce = zend_register_internal_class(&raw mut tmp_ce_7);
-    ce = php_event_http_ce;
+    php_event_http_ce.set(zend_register_internal_class(&raw mut tmp_ce_7));
+    ce = php_event_http_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     let mut tmp_ce_8: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -7244,8 +7244,8 @@ unsafe fn register_classes() {
         event_http_req_object_create
            ,
     );
-    php_event_http_req_ce = zend_register_internal_class(&raw mut tmp_ce_8);
-    ce = php_event_http_req_ce;
+    php_event_http_req_ce.set(zend_register_internal_class(&raw mut tmp_ce_8));
+    ce = php_event_http_req_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     let mut tmp_ce_9: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -7400,8 +7400,8 @@ unsafe fn register_classes() {
         event_zend_objects_new
            ,
     );
-    php_event_util_ce = zend_register_internal_class(&raw mut tmp_ce_9);
-    ce = php_event_util_ce;
+    php_event_util_ce.set(zend_register_internal_class(&raw mut tmp_ce_9));
+    ce = php_event_util_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     let mut tmp_ce_10: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -7556,8 +7556,8 @@ unsafe fn register_classes() {
         event_ssl_context_object_create
            ,
     );
-    php_event_ssl_context_ce = zend_register_internal_class(&raw mut tmp_ce_10);
-    ce = php_event_ssl_context_ce;
+    php_event_ssl_context_ce.set(zend_register_internal_class(&raw mut tmp_ce_10));
+    ce = php_event_ssl_context_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
         &raw mut event_ssl_context_properties,
@@ -7633,12 +7633,12 @@ unsafe fn register_classes() {
     ce_exception.info.internal.builtin_functions = ::core::ptr::null::<
         _zend_function_entry,
     >();
-    php_event_exception_ce = zend_register_internal_class_ex(
+    php_event_exception_ce.set(zend_register_internal_class_ex(
         &raw mut ce_exception,
         php_event_get_exception_base(0 as ::core::ffi::c_int),
-    );
+    ));
     zend_declare_property_null(
-        php_event_exception_ce,
+        php_event_exception_ce.get(),
         b"errorInfo\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8127,427 +8127,427 @@ pub unsafe fn zm_startup_event(
     _zend_hash_init(&raw mut classes, 4 as uint32_t, None, 1 as ::core::ffi::c_int != 0);
     register_classes();
     zend_declare_class_constant_long(
-        php_event_base_ce,
+        php_event_base_ce.get(),
         b"LOOP_ONCE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_base_ce,
+        php_event_base_ce.get(),
         b"LOOP_NONBLOCK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x2 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_base_ce,
+        php_event_base_ce.get(),
         b"NOLOCK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVENT_BASE_FLAG_NOLOCK as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_base_ce,
+        php_event_base_ce.get(),
         b"STARTUP_IOCP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVENT_BASE_FLAG_STARTUP_IOCP as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_base_ce,
+        php_event_base_ce.get(),
         b"NO_CACHE_TIME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVENT_BASE_FLAG_NO_CACHE_TIME as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_base_ce,
+        php_event_base_ce.get(),
         b"EPOLL_USE_CHANGELIST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVENT_BASE_FLAG_EPOLL_USE_CHANGELIST as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_base_ce,
+        php_event_base_ce.get(),
         b"IGNORE_ENV\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVENT_BASE_FLAG_IGNORE_ENV as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_base_ce,
+        php_event_base_ce.get(),
         b"PRECISE_TIMER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVENT_BASE_FLAG_PRECISE_TIMER as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ce,
+        php_event_ce.get(),
         b"ET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x20 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ce,
+        php_event_ce.get(),
         b"PERSIST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x10 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ce,
+        php_event_ce.get(),
         b"READ\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x2 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ce,
+        php_event_ce.get(),
         b"WRITE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x4 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ce,
+        php_event_ce.get(),
         b"SIGNAL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x8 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ce,
+        php_event_ce.get(),
         b"TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_config_ce,
+        php_event_config_ce.get(),
         b"FEATURE_ET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         EV_FEATURE_ET as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_config_ce,
+        php_event_config_ce.get(),
         b"FEATURE_O1\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         EV_FEATURE_O1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_config_ce,
+        php_event_config_ce.get(),
         b"FEATURE_FDS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         EV_FEATURE_FDS as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"READING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"WRITING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x2 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"EOF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x10 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"ERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x20 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x40 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"CONNECTED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x80 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"OPT_CLOSE_ON_FREE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         BEV_OPT_CLOSE_ON_FREE as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"OPT_THREADSAFE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         BEV_OPT_THREADSAFE as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"OPT_DEFER_CALLBACKS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         BEV_OPT_DEFER_CALLBACKS as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"OPT_UNLOCK_CALLBACKS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         BEV_OPT_UNLOCK_CALLBACKS as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"SSL_OPEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         BUFFEREVENT_SSL_OPEN as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"SSL_CONNECTING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         BUFFEREVENT_SSL_CONNECTING as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_bevent_ce,
+        php_event_bevent_ce.get(),
         b"SSL_ACCEPTING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         BUFFEREVENT_SSL_ACCEPTING as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"AF_INET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         2 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"AF_INET6\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         10 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"AF_UNIX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"AF_UNSPEC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         0 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_DEBUG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_REUSEADDR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         2 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_KEEPALIVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         9 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_DONTROUTE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         5 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_LINGER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         13 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_BROADCAST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         6 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_OOBINLINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         10 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_SNDBUF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         7 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_RCVBUF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         8 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_SNDLOWAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         19 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_RCVLOWAT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         18 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_SNDTIMEO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         21 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_RCVTIMEO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         20 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_TYPE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         3 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SO_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         4 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"TCP_NODELAY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SOL_SOCKET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SOL_TCP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         IPPROTO_TCP as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SOL_UDP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         IPPROTO_UDP as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"SOCK_RAW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         SOCK_RAW as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"IPPROTO_IP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         IPPROTO_IP as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"IPPROTO_IPV6\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         IPPROTO_IPV6 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         b"OPTION_SEARCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         b"OPTION_NAMESERVERS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         2 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         b"OPTION_MISC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         4 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         b"OPTION_HOSTSFILE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         8 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         b"OPTIONS_ALL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8555,371 +8555,371 @@ pub unsafe fn zm_startup_event(
             | 8 as ::core::ffi::c_int | 0 as ::core::ffi::c_int) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         b"DISABLE_WHEN_INACTIVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x8000 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         b"INITIALIZE_NAMESERVERS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_dns_base_ce,
+        php_event_dns_base_ce.get(),
         b"NAMESERVERS_NO_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x10000 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_listener_ce,
+        php_event_listener_ce.get(),
         b"OPT_LEAVE_SOCKETS_BLOCKING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
             .wrapping_sub(1 as size_t),
         ((1 as ::core::ffi::c_uint) << 0 as ::core::ffi::c_int) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_listener_ce,
+        php_event_listener_ce.get(),
         b"OPT_CLOSE_ON_FREE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         ((1 as ::core::ffi::c_uint) << 1 as ::core::ffi::c_int) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_listener_ce,
+        php_event_listener_ce.get(),
         b"OPT_CLOSE_ON_EXEC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         ((1 as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_listener_ce,
+        php_event_listener_ce.get(),
         b"OPT_REUSEABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         ((1 as ::core::ffi::c_uint) << 3 as ::core::ffi::c_int) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_listener_ce,
+        php_event_listener_ce.get(),
         b"OPT_DISABLED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         ((1 as ::core::ffi::c_uint) << 5 as ::core::ffi::c_int) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_listener_ce,
+        php_event_listener_ce.get(),
         b"OPT_THREADSAFE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         ((1 as ::core::ffi::c_uint) << 4 as ::core::ffi::c_int) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_listener_ce,
+        php_event_listener_ce.get(),
         b"OPT_DEFERRED_ACCEPT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
         ((1 as ::core::ffi::c_uint) << 6 as ::core::ffi::c_int) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"CMD_GET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVHTTP_REQ_GET as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"CMD_POST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVHTTP_REQ_POST as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"CMD_HEAD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVHTTP_REQ_HEAD as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"CMD_PUT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVHTTP_REQ_PUT as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"CMD_DELETE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVHTTP_REQ_DELETE as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"CMD_OPTIONS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVHTTP_REQ_OPTIONS as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"CMD_TRACE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVHTTP_REQ_TRACE as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"CMD_CONNECT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVHTTP_REQ_CONNECT as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"CMD_PATCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVHTTP_REQ_PATCH as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"INPUT_HEADER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_REQ_HEADER_INPUT as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_http_req_ce,
+        php_event_http_req_ce.get(),
         b"OUTPUT_HEADER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_REQ_HEADER_OUTPUT as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_util_ce,
+        php_event_util_ce.get(),
         b"LIBEVENT_VERSION_NUMBER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x2010c00 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
         b"EOL_ANY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVBUFFER_EOL_ANY as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
         b"EOL_CRLF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVBUFFER_EOL_CRLF as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
         b"EOL_CRLF_STRICT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVBUFFER_EOL_CRLF_STRICT as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
         b"EOL_LF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVBUFFER_EOL_LF as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
         b"EOL_NUL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVBUFFER_EOL_NUL as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
         b"PTR_SET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVBUFFER_PTR_SET as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_buffer_ce,
+        php_event_buffer_ce.get(),
         b"PTR_ADD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         EVBUFFER_PTR_ADD as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"TLS_CLIENT_METHOD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_TLS_CLIENT_METHOD as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"TLS_SERVER_METHOD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_TLS_SERVER_METHOD as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"TLSv11_CLIENT_METHOD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_TLSv11_CLIENT_METHOD as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"TLSv11_SERVER_METHOD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_TLSv11_SERVER_METHOD as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"TLSv12_CLIENT_METHOD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_TLSv12_CLIENT_METHOD as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"TLSv12_SERVER_METHOD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_TLSv12_SERVER_METHOD as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_LOCAL_CERT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_LOCAL_CERT as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_LOCAL_PK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_LOCAL_PK as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_PASSPHRASE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_PASSPHRASE as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_CA_FILE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_CA_FILE as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_CA_PATH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_CA_PATH as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_ALLOW_SELF_SIGNED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_ALLOW_SELF_SIGNED as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_VERIFY_PEER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_VERIFY_PEER as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_VERIFY_DEPTH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_VERIFY_DEPTH as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_CIPHERS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_CIPHERS as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_NO_SSLv2\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_NO_SSLv2 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_NO_SSLv3\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_NO_SSLv3 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_NO_TLSv1\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_NO_TLSv1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_NO_TLSv1_1\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_NO_TLSv1_1 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_NO_TLSv1_2\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_NO_TLSv1_2 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_CIPHER_SERVER_PREFERENCE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_CIPHER_SERVER_PREFERENCE as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_REQUIRE_CLIENT_CERT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_REQUIRE_CLIENT_CERT as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPT_VERIFY_CLIENT_ONCE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
         PHP_EVENT_OPT_VERIFY_CLIENT_ONCE as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_stringl(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPENSSL_VERSION_TEXT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8928,7 +8928,7 @@ pub unsafe fn zm_startup_event(
             .wrapping_sub(1 as size_t),
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"OPENSSL_VERSION_NUMBER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -8938,42 +8938,42 @@ pub unsafe fn zm_startup_event(
             as ::core::ffi::c_long | 0 as ::core::ffi::c_long) as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"SSL3_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x300 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"TLS1_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x301 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"TLS1_1_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x302 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"TLS1_2_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         0x303 as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"DTLS1_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
         0xfeff as ::core::ffi::c_int as zend_long,
     );
     zend_declare_class_constant_long(
-        php_event_ssl_context_ce,
+        php_event_ssl_context_ce.get(),
         b"DTLS1_2_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),

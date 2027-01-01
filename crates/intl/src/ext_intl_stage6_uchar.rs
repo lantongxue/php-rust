@@ -13,7 +13,7 @@ use crate::ext_intl_stage6_arginfo::*;
 use crate::ext_intl_stage6_common::*;
 use crate::ext_intl_stage6_consts::INTLCHAR_CONSTS;
 
-static mut IntlChar_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+static IntlChar_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
 /// convert_cp: string form must be exactly one UTF-8
 /// codepoint (U8_NEXT); range UCHAR_MIN_VALUE..MAX_VALUE.
@@ -944,7 +944,7 @@ pub unsafe fn php_uchar_minit(
         &raw const CLASS_INTLCHAR_METHODS as *const zend_function_entry,
         0,
     );
-    IntlChar_ce_ptr = ce;
+    IntlChar_ce_ptr.set(ce);
     // Stub order: UNICODE_VERSION, CODEPOINT_MIN,
     // CODEPOINT_MAX, NO_NUMERIC_VALUE, then the rest.
     declare_string_const(ce, b"UNICODE_VERSION\0", b"15.1\0");
